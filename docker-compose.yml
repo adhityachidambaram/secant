@@ -1,0 +1,8 @@
+services:
+  secant:
+    build: .
+    container_name: secant-rca
+    volumes:
+      - ./outputs:/app/outputs
+      - ./bundles:/app/bundles:ro
+    command: python -m agent.run_suite

@@ -1,0 +1,25 @@
+{
+  "bundle_id": "sample_01_upstream_schema",
+  "signal": {
+    "signal_id": "sig-01",
+    "timestamp": "2026-12-21T10:00:00Z",
+    "source_system": "airflow",
+    "component": "mart_orders",
+    "severity": "CRITICAL",
+    "title": "Schema column_not_found in mart_orders",
+    "description": "Downstream mart_orders failed with column customer_tier not found"
+  },
+  "lineage_nodes": [
+    {"node_id": "raw_customers", "node_type": "table", "status": "FAILED", "schema_fingerprint": "fp_v2", "prior_healthy_fingerprint": "fp_v1"},
+    {"node_id": "stg_customers", "node_type": "table", "status": "DEGRADED"},
+    {"node_id": "mart_orders", "node_type": "table", "status": "FAILED"}
+  ],
+  "lineage_edges": [
+    {"upstream_id": "raw_customers", "downstream_id": "stg_customers"},
+    {"upstream_id": "stg_customers", "downstream_id": "mart_orders"}
+  ],
+  "fixtures": {
+    "metadata": {"raw_customers": {"columns": ["id", "tier_v2"]}},
+    "git_diffs": [{"repo": "data-models", "commit": "abc1234", "msg": "rename customer_tier to tier_v2"}]
+  }
+}

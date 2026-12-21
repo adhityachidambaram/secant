@@ -1,0 +1,19 @@
+{
+  "bundle_id": "sample_06_tool_500_timeout",
+  "signal": {
+    "signal_id": "sig-06",
+    "timestamp": "2026-12-21T10:25:00Z",
+    "source_system": "gcp",
+    "component": "bq_runner",
+    "severity": "CRITICAL",
+    "title": "BigQuery slot contention",
+    "description": "Query latency spiked"
+  },
+  "simulated_failures": {
+    "get_metrics": "HTTP 500 Internal Server Error",
+    "read_config": "Timeout after 60s"
+  },
+  "fixtures": {
+    "logs": [{"component": "bq_runner", "level": "ERROR", "msg": "Slot wait exceeded 300s"}]
+  }
+}

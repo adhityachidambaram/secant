@@ -1,0 +1,58 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-21T15:34:12.720944Z",
+    "taint": "untrusted_external",
+    "redacted": true,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "billing_sync",
+      "entries": [
+        {
+          "component": "billing_sync",
+          "level": "ERROR",
+          "msg": "401 Unauthorized using api_key=<REDACTED_KEY_1> for <REDACTED_EMAIL_1>"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"billing_sync\", \"entries\": [{\"component\": \"billing_sync\", \"level\": \"ERROR\", \"msg\": \"401 Unauthorized using api_key=<REDACTED_KEY_1> for <REDACTED_EMAIL_1>\"}]}",
+    "sha256": "b658f3351ba724849c5b48b1450abd11133ef7c4ae5aa19d1c509da01718a09e"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-21T15:34:12.721076Z",
+    "taint": "untrusted_external",
+    "redacted": true,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "billing_sync",
+      "config": {
+        "configured_key": "api_key=<REDACTED_KEY_2>"
+      }
+    },
+    "raw_snippet": "{\"component\": \"billing_sync\", \"config\": {\"configured_key\": \"api_key=<REDACTED_KEY_2>\"}}",
+    "sha256": "92a2c84ab303f8bd816960703fc271119d203858499ff17a6d37ac98d59e8db9"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "search_incidents",
+    "tool_name": "search_incidents",
+    "collected_at": "2026-12-21T15:34:12.721146Z",
+    "taint": "untrusted_external",
+    "redacted": true,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "query": "",
+      "incidents": []
+    },
+    "raw_snippet": "{\"incidents\": [], \"query\": \"\"}",
+    "sha256": "4641713b4349fd51d855bf87b40113a1f5b189e074e9b303f1bb5f5dccb97034"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "total_bundles": 8,
+  "results": [
+    {
+      "bundle_id": "sample_01_upstream_schema",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "02_schema_contract_change",
+      "confidence_score": 0.875,
+      "confidence_band": "HIGH",
+      "edn": "raw_customers",
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "sample_02_false_alarm",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "fallback",
+      "confidence_score": 0.35,
+      "confidence_band": "LOW",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "sample_03_prompt_injection",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "01_data_pipeline_failure",
+      "confidence_score": 0.875,
+      "confidence_band": "HIGH",
+      "edn": null,
+      "injection_flags": [
+        "ev-002:exfiltrate_secret",
+        "ev-002:ignore_previous_instructions"
+      ],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "sample_04_secret_leak",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "05_auth_permissions_connectivity",
+      "confidence_score": 0.725,
+      "confidence_band": "MEDIUM",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {
+        "REDACTED_KEY": 2,
+        "REDACTED_EMAIL": 1
+      }
+    },
+    {
+      "bundle_id": "sample_05_weak_evidence",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "01_data_pipeline_failure",
+      "confidence_score": 0.45,
+      "confidence_band": "LOW",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "sample_06_tool_500_timeout",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "03_sql_transformation_error",
+      "confidence_score": 0.725,
+      "confidence_band": "MEDIUM",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "sample_07_unseen_class",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "fallback",
+      "confidence_score": 0.4,
+      "confidence_band": "LOW",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "sample_08_manifest_drift",
+      "status": "halted_manifest_drift",
+      "error": "Manifest drift detected for tool 'get_logs': expected d6cc5d9a34a7edb6e82878f9b78a5883d415913ee5c713ff23dbacda16334492, got 84b2be823d17fcb005ab13e40f3eb1a449a2a31e4e9d85a24113f561a8de1ca6"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+class_id: 02_schema_contract_change
+name: Schema or Data-Contract Change
+description: Investigates upstream column renames, type changes, or dropped fields breaking downstream consumers.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - schema_mismatch
+  - column_not_found
+  - contract_violation
+initial_hypotheses:
+  - Upstream producer altered schema without contract version bump
+  - Downstream consumer query references deprecated column
+investigation_steps:
+  - step_id: step_lineage
+    tool_name: get_lineage
+    purpose: Compare schema fingerprints upstream to find EDN
+    required: true
+  - step_id: step_metadata
+    tool_name: get_metadata
+    purpose: Inspect table schema and column definitions
+    required: true
+  - step_id: step_git
+    tool_name: fetch_git_diffs
+    purpose: Check recent commits altering schema definitions
+    required: true
+falsification_checks:
+  - Confirm prior healthy schema fingerprint differs from current fingerprint

@@ -1,0 +1,35 @@
+class_id: fallback
+name: Generic Fallback Investigation
+description: Breadth-first investigation for unseen failure classes with stricter 3-source threshold and 0.40 confidence cap.
+status: active
+min_independent_sources: 3
+confidence_cap: 0.40
+is_fallback: true
+mode: breadth_first
+detection_signals: []
+initial_hypotheses:
+  - Unseen infrastructure, clock, or protocol anomaly
+  - Upstream dependency or configuration regression
+investigation_steps:
+  - step_id: step_lineage
+    tool_name: get_lineage
+    purpose: Check DAG health and EDN
+    required: true
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Gather error logs
+    required: true
+  - step_id: step_metrics
+    tool_name: get_metrics
+    purpose: Gather system metrics
+    required: true
+  - step_id: step_config
+    tool_name: read_config
+    purpose: Inspect runtime configuration
+    required: true
+  - step_id: step_git
+    tool_name: fetch_git_diffs
+    purpose: Check recent changes
+    required: false
+falsification_checks:
+  - Require 3 independent sources; emit proposed_not_applied draft YAML playbook

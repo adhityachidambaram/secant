@@ -1,0 +1,29 @@
+class_id: 09_framework_app_code_defect
+name: Framework or Application-Code Defect
+description: Investigates unhandled exceptions, dependency version mismatches, or logic bugs in app code.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - unhandled_exception
+  - traceback
+  - assertion_error
+initial_hypotheses:
+  - Recent application commit introduced a bug
+  - Library or framework upgrade caused breaking behavior
+investigation_steps:
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Extract stack trace and failing module
+    required: true
+  - step_id: step_git
+    tool_name: fetch_git_diffs
+    purpose: Inspect recent application code diffs
+    required: true
+  - step_id: step_incidents
+    tool_name: search_incidents
+    purpose: Check for similar past regressions
+    required: false
+falsification_checks:
+  - Confirm stack trace line maps to recent diff or dependency change

@@ -1,0 +1,78 @@
+{
+  "package_id": "pkg-7802737b",
+  "bundle_id": "sample_05_weak_evidence",
+  "generated_at": "2026-12-21T15:34:12.738059Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "sig-05"
+    ],
+    "failure_class": "01_data_pipeline_failure",
+    "severity": "HIGH",
+    "first_affected_component": "warehouse_load",
+    "rationale": "Classified as 01_data_pipeline_failure from signal 'Pipeline row count drop in warehouse_load'."
+  },
+  "diagnosis": {
+    "symptom_summary": "Upstream logs unavailable",
+    "root_cause_summary": "Investigated under Data Pipeline Failure; see verified claims and missing evidence.",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "warehouse_load"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "Earliest divergent node isolated_as_edn: None",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream task or table failed before downstream execution",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": ""
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Worker OOM or resource exhaustion during transformation",
+        "status": "REFUTED",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [
+          "ev-001"
+        ],
+        "notes": ""
+      }
+    ],
+    "confidence_score": 0.45,
+    "confidence_band": "LOW",
+    "missing_evidence": [
+      "get_logs: 404 Log archive not retained"
+    ],
+    "tool_failures": [
+      {
+        "source": "get_logs",
+        "tool_name": "get_logs",
+        "reason": "404 Log archive not retained",
+        "occurred_at": "2026-12-21T15:34:12.737892Z"
+      }
+    ]
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": []
+}

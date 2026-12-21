@@ -1,0 +1,112 @@
+{
+  "trace_id": "trace-aa6a2ad3",
+  "bundle_id": "sample_05_weak_evidence",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:01_data_pipeline_failure",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Classified as 01_data_pipeline_failure from signal 'Pipeline row count drop in warehouse_load'.",
+      "timestamp": "2026-12-21T15:34:12.735701Z"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:01_data_pipeline_failure",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-21T15:34:12.737729Z"
+    },
+    {
+      "step_index": 3,
+      "phase": "investigate",
+      "action": "executed:get_lineage",
+      "tool_name": "get_lineage",
+      "args_hash": "89c25549062fb257",
+      "evidence_ids": [
+        "ev-001"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-21T15:34:12.737878Z"
+    },
+    {
+      "step_index": 4,
+      "phase": "investigate",
+      "action": "tool_failure:get_logs",
+      "tool_name": "get_logs",
+      "args_hash": "3c0ffe723c5c742e",
+      "evidence_ids": [],
+      "notes": "404 Log archive not retained",
+      "timestamp": "2026-12-21T15:34:12.737907Z"
+    },
+    {
+      "step_index": 5,
+      "phase": "investigate",
+      "action": "executed:get_metrics",
+      "tool_name": "get_metrics",
+      "args_hash": "3c0ffe723c5c742e",
+      "evidence_ids": [
+        "ev-002"
+      ],
+      "notes": "metrics_collected",
+      "timestamp": "2026-12-21T15:34:12.737963Z"
+    },
+    {
+      "step_index": 6,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-21T15:34:12.738072Z"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool_name": "get_lineage",
+      "args_hash": "89c25549062fb257",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-21T15:34:12.737862Z"
+    },
+    {
+      "tool_name": "get_logs",
+      "args_hash": "3c0ffe723c5c742e",
+      "status": "failed",
+      "reason": "404 Log archive not retained",
+      "timestamp": "2026-12-21T15:34:12.737899Z"
+    },
+    {
+      "tool_name": "get_metrics",
+      "args_hash": "3c0ffe723c5c742e",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-21T15:34:12.737954Z"
+    }
+  ],
+  "usage": {
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "diagnose_v1.md": "926c86e8cad9d759",
+      "extractor_v1.md": "4ab7c540f70e32af",
+      "observe_v1.md": "a441eefb44ec7a6c",
+      "planner_v1.md": "eac4d0bcc0a082aa"
+    },
+    "wall_clock_seconds": 0.0032,
+    "total_tool_calls": 3,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-7802737b"
+  }
+}

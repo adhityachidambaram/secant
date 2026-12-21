@@ -1,0 +1,56 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-21T15:34:12.756241Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "bq_runner",
+      "entries": [
+        {
+          "component": "bq_runner",
+          "level": "ERROR",
+          "msg": "Slot wait exceeded 300s"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"bq_runner\", \"entries\": [{\"component\": \"bq_runner\", \"level\": \"ERROR\", \"msg\": \"Slot wait exceeded 300s\"}]}",
+    "sha256": "d7934499ee1c842d285c24cbff0fc6890bd75e1693159fb0ab9a245c09c9fc46"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "fetch_git_diffs",
+    "tool_name": "fetch_git_diffs",
+    "collected_at": "2026-12-21T15:34:12.756385Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "repo": null,
+      "diffs": []
+    },
+    "raw_snippet": "{\"diffs\": [], \"repo\": null}",
+    "sha256": "e166bc007581939d04404bc7d8b67cb00c0f19337042eaeb722243653f725e15"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-21T15:34:12.756431Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "bq_runner",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"bq_runner\"}",
+    "sha256": "515591f88bed59908ba7efbbe4dcd28bd432351f5772ae40462a44817ef91798"
+  }
+}

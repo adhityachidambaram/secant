@@ -1,0 +1,56 @@
+{
+  "trace_id": "trace-08de6521",
+  "bundle_id": "sample_02_false_alarm",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:fallback",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Transient self-recovered signal; skipping deep investigation.",
+      "timestamp": "2026-12-21T15:34:12.683857Z"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:fallback",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-21T15:34:12.686433Z"
+    },
+    {
+      "step_index": 3,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-21T15:34:12.686546Z"
+    }
+  ],
+  "audit_log": [],
+  "usage": {
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "diagnose_v1.md": "926c86e8cad9d759",
+      "extractor_v1.md": "4ab7c540f70e32af",
+      "observe_v1.md": "a441eefb44ec7a6c",
+      "planner_v1.md": "eac4d0bcc0a082aa"
+    },
+    "wall_clock_seconds": 0.0034,
+    "total_tool_calls": 0,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-4f92b7bc"
+  }
+}

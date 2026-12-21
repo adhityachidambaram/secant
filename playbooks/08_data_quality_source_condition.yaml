@@ -1,0 +1,29 @@
+class_id: 08_data_quality_source_condition
+name: Data-Quality or Unexpected Source-Data Conditions
+description: Investigates null spikes, encoding issues, duplicate keys, or late-arriving source data.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - null_spike
+  - duplicate_keys
+  - data_quality_failed
+initial_hypotheses:
+  - Upstream source emitted malformed or null records
+  - Late-arriving partition caused completeness check failure
+investigation_steps:
+  - step_id: step_source
+    tool_name: read_source_data
+    purpose: Sample source rows for anomalies
+    required: true
+  - step_id: step_metrics
+    tool_name: get_metrics
+    purpose: Check null rate and row count trends
+    required: true
+  - step_id: step_lineage
+    tool_name: get_lineage
+    purpose: Trace upstream source freshness
+    required: false
+falsification_checks:
+  - Verify transformation code is unchanged before blaming source data

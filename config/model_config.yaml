@@ -1,0 +1,18 @@
+# Reproducibility & Model Pinning Configuration
+provider: gemini
+model_id: gemini-2.5-flash
+temperature: 0.0
+seed: 42
+max_output_tokens: 4096
+timeout_seconds: 60
+
+dual_llm:
+  planner:
+    role: P-LLM
+    allow_raw_untrusted_text: false
+    allow_tools: true
+  extractor:
+    role: Q-LLM
+    allow_raw_untrusted_text: true
+    allow_tools: false
+    strict_json_schema: true

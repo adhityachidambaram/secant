@@ -1,0 +1,72 @@
+{
+  "package_id": "pkg-c0449ff3",
+  "bundle_id": "sample_04_secret_leak",
+  "generated_at": "2026-12-21T15:34:12.721283Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "sig-04"
+    ],
+    "failure_class": "05_auth_permissions_connectivity",
+    "severity": "CRITICAL",
+    "first_affected_component": "billing_sync",
+    "rationale": "Classified as 05_auth_permissions_connectivity from signal '401 Unauthorized key mismatch in billing_sync'."
+  },
+  "diagnosis": {
+    "symptom_summary": "Authentication failed due to rotated API key",
+    "root_cause_summary": "Investigated under Authentication, Permissions, or Connectivity; see verified claims and missing evidence.",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "billing_sync"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "Log entry logged_error: '401 Unauthorized using api_key=<REDACTED_KEY_1> for <REDACTED_EMAIL_1>'",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Secret or API key rotated in one service but stale in another",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-001",
+          "ev-002"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": ""
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "IAM role or firewall rule revoked required access",
+        "status": "REFUTED",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [
+          "ev-001"
+        ],
+        "notes": ""
+      }
+    ],
+    "confidence_score": 0.725,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_KEY": 2,
+    "REDACTED_EMAIL": 1
+  },
+  "injection_flags": []
+}

@@ -1,0 +1,29 @@
+class_id: 03_sql_transformation_error
+name: SQL or Transformation Error
+description: Investigates SQL syntax, division-by-zero, join explosion, or null-handling regressions.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - sql_error
+  - query_failed
+  - division_by_zero
+initial_hypotheses:
+  - Recent SQL commit introduced logic or syntax defect
+  - Unexpected null or duplicate key in source data triggered runtime error
+investigation_steps:
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Extract exact SQL engine error message
+    required: true
+  - step_id: step_git
+    tool_name: fetch_git_diffs
+    purpose: Inspect recent SQL/dbt model changes
+    required: true
+  - step_id: step_source
+    tool_name: read_source_data
+    purpose: Sample source rows for nulls or duplicates
+    required: false
+falsification_checks:
+  - Check if SQL query changed recently; if not, test source data hypothesis

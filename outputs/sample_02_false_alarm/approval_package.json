@@ -1,0 +1,48 @@
+{
+  "package_id": "pkg-4f92b7bc",
+  "bundle_id": "sample_02_false_alarm",
+  "generated_at": "2026-12-21T15:34:12.686529Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": true,
+    "grouped_alert_ids": [
+      "sig-02"
+    ],
+    "failure_class": "fallback",
+    "severity": "INFO",
+    "first_affected_component": "api_gateway",
+    "rationale": "Transient self-recovered signal; skipping deep investigation."
+  },
+  "diagnosis": {
+    "symptom_summary": "Latency spiked for 15s and self-recovered",
+    "root_cause_summary": "No active incident; transient signal self-recovered.",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "api_gateway"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [],
+    "confidence_score": 0.35,
+    "confidence_band": "LOW",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": {
+    "class_id": "draft_sample_02_false_alarm",
+    "name": "Draft Playbook for Transient latency spike",
+    "description": "Auto-generated draft playbook from fallback investigation.",
+    "status": "proposed_not_applied",
+    "min_independent_sources": 3,
+    "confidence_cap": 0.4,
+    "detection_signals": [],
+    "initial_hypotheses": [],
+    "investigation_steps": [],
+    "falsification_checks": [],
+    "is_fallback": false,
+    "mode": "depth_first"
+  },
+  "redaction_summary": {},
+  "injection_flags": []
+}

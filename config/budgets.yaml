@@ -1,0 +1,14 @@
+# Time, Token, and Loop-Back Budgets
+wall_clock_seconds: 900
+max_tool_calls: 40
+max_tokens_total: 120000
+max_loopbacks: 2
+duplicate_tool_call_limit: 2
+stagnation_step_limit: 2
+
+confidence:
+  incomplete_evidence_cap: 0.45
+  fallback_playbook_cap: 0.40
+  bands:
+    high_min: 0.80
+    medium_min: 0.55

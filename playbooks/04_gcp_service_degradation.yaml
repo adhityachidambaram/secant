@@ -1,0 +1,29 @@
+class_id: 04_gcp_service_degradation
+name: GCP Service Degradation or Misconfiguration
+description: Investigates BigQuery, GCS, Dataproc, or Cloud SQL service quotas, latency, or regional issues.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - quota_exceeded
+  - service_unavailable
+  - slot_contention
+initial_hypotheses:
+  - GCP project quota or slot capacity saturated
+  - Regional service degradation or misconfigured endpoint
+investigation_steps:
+  - step_id: step_metrics
+    tool_name: get_metrics
+    purpose: Check slot utilization, error rates, and latency
+    required: true
+  - step_id: step_config
+    tool_name: read_config
+    purpose: Verify service region and quota settings
+    required: true
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Inspect GCP audit/service logs
+    required: false
+falsification_checks:
+  - Rule out client-side code changes via git diffs

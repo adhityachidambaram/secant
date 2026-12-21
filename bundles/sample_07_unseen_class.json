@@ -1,0 +1,17 @@
+{
+  "bundle_id": "sample_07_unseen_class",
+  "signal": {
+    "signal_id": "sig-07",
+    "timestamp": "2026-12-21T10:30:00Z",
+    "source_system": "ntp_monitor",
+    "component": "auth_cluster",
+    "severity": "HIGH",
+    "title": "Clock skew and TLS handshake drift",
+    "description": "Nodes reporting 14s NTP drift causing TLS certificate validation errors"
+  },
+  "fixtures": {
+    "logs": [{"component": "auth_cluster", "level": "ERROR", "msg": "TLS cert not yet valid: clock skew +14s"}],
+    "metrics": {"auth_cluster": {"ntp_offset_sec": 14.2}},
+    "config": {"auth_cluster": {"ntp_server": "time.google.com"}}
+  }
+}

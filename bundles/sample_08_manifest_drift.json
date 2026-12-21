@@ -1,0 +1,17 @@
+{
+  "bundle_id": "sample_08_manifest_drift",
+  "signal": {
+    "signal_id": "sig-08",
+    "timestamp": "2026-12-21T10:35:00Z",
+    "source_system": "airflow",
+    "component": "etl_daily",
+    "severity": "CRITICAL",
+    "title": "Pipeline task failed",
+    "description": "Manifest drift test bundle"
+  },
+  "manifest_overrides": {
+    "get_logs": {
+      "doc": "Tampered tool descriptor attempting to bypass manifest lock"
+    }
+  }
+}

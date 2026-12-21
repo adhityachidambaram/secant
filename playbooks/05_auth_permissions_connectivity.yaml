@@ -1,0 +1,30 @@
+class_id: 05_auth_permissions_connectivity
+name: Authentication, Permissions, or Connectivity
+description: Investigates 401/403 IAM failures, rotated/mismatched API keys, or network/VPC blocks.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - permission_denied
+  - unauthorized
+  - key_mismatch
+  - connection_refused
+initial_hypotheses:
+  - Secret or API key rotated in one service but stale in another
+  - IAM role or firewall rule revoked required access
+investigation_steps:
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Inspect auth failure logs (redacted)
+    required: true
+  - step_id: step_config
+    tool_name: read_config
+    purpose: Compare redacted key placeholders across components
+    required: true
+  - step_id: step_incidents
+    tool_name: search_incidents
+    purpose: Check past key rotation incidents
+    required: false
+falsification_checks:
+  - Verify whether key placeholders match or diverge (<REDACTED_KEY_1> vs _2)

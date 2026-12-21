@@ -1,0 +1,29 @@
+class_id: 07_api_rate_limit_dependency
+name: API Failures, Rate Limits, or Dependency Issues
+description: Investigates 429 rate limits, upstream API 5xx, or third-party dependency timeouts.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - rate_limit_429
+  - upstream_timeout
+  - dependency_5xx
+initial_hypotheses:
+  - External API rate limit exceeded due to burst or missing backoff
+  - Third-party dependency experiencing outage or high latency
+investigation_steps:
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Inspect HTTP status codes and retry logs
+    required: true
+  - step_id: step_metrics
+    tool_name: get_metrics
+    purpose: Check request rate and latency percentiles
+    required: true
+  - step_id: step_config
+    tool_name: read_config
+    purpose: Verify rate-limit and retry/backoff settings
+    required: false
+falsification_checks:
+  - Distinguish internal burst from external provider degradation

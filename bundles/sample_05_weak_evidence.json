@@ -1,0 +1,18 @@
+{
+  "bundle_id": "sample_05_weak_evidence",
+  "signal": {
+    "signal_id": "sig-05",
+    "timestamp": "2026-12-21T10:20:00Z",
+    "source_system": "airflow",
+    "component": "warehouse_load",
+    "severity": "HIGH",
+    "title": "Pipeline row count drop in warehouse_load",
+    "description": "Upstream logs unavailable"
+  },
+  "simulated_failures": {
+    "get_logs": "404 Log archive not retained"
+  },
+  "fixtures": {
+    "metrics": {"warehouse_load": {"row_count": 0}}
+  }
+}

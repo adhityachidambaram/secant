@@ -1,0 +1,96 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-21T15:34:12.773852Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "auth_cluster",
+      "inspected_nodes": [
+        "auth_cluster"
+      ],
+      "divergent_nodes": [],
+      "earliest_divergent_node": null
+    },
+    "raw_snippet": "{\"divergent_nodes\": [], \"earliest_divergent_node\": null, \"inspected_nodes\": [\"auth_cluster\"], \"target_node\": \"auth_cluster\"}",
+    "sha256": "dd8d6813080a5a1fcd1c16d38136c5e03b5dc6ea4de0fa610753593b29667c37"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-21T15:34:12.773947Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "auth_cluster",
+      "entries": [
+        {
+          "component": "auth_cluster",
+          "level": "ERROR",
+          "msg": "TLS cert not yet valid: clock skew +14s"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"auth_cluster\", \"entries\": [{\"component\": \"auth_cluster\", \"level\": \"ERROR\", \"msg\": \"TLS cert not yet valid: clock skew +14s\"}]}",
+    "sha256": "55a96f6615cdaaff649a793707ffa35317bc1e6fce6448682f1303d18661d849"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-21T15:34:12.774025Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "auth_cluster",
+      "metrics": {
+        "ntp_offset_sec": 14.2
+      }
+    },
+    "raw_snippet": "{\"component\": \"auth_cluster\", \"metrics\": {\"ntp_offset_sec\": 14.2}}",
+    "sha256": "a0f38ff2285c71b6f9ba5e6d8c6ee157202e0897fb4b2530c1a906571195cf33"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-21T15:34:12.774079Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "auth_cluster",
+      "config": {
+        "ntp_server": "time.google.com"
+      }
+    },
+    "raw_snippet": "{\"component\": \"auth_cluster\", \"config\": {\"ntp_server\": \"time.google.com\"}}",
+    "sha256": "212b193922ec622be81d492e15a00dc92742240d12a113d04db5780e7ad5af34"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "fetch_git_diffs",
+    "tool_name": "fetch_git_diffs",
+    "collected_at": "2026-12-21T15:34:12.774135Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "repo": null,
+      "diffs": []
+    },
+    "raw_snippet": "{\"diffs\": [], \"repo\": null}",
+    "sha256": "e166bc007581939d04404bc7d8b67cb00c0f19337042eaeb722243653f725e15"
+  }
+}

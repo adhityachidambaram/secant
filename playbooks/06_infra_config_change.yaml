@@ -1,0 +1,29 @@
+class_id: 06_infra_config_change
+name: Infrastructure or Configuration Change
+description: Investigates Terraform, Helm, or environment variable changes causing regressions.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - config_drift
+  - env_var_missing
+  - deploy_regression
+initial_hypotheses:
+  - Recent config or Terraform change altered runtime parameters
+  - Environment variable missing or malformed after deploy
+investigation_steps:
+  - step_id: step_config
+    tool_name: read_config
+    purpose: Inspect active runtime configuration
+    required: true
+  - step_id: step_git
+    tool_name: fetch_git_diffs
+    purpose: Check recent infra/config commits
+    required: true
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Confirm startup or runtime config errors
+    required: false
+falsification_checks:
+  - Correlate commit timestamp with alert onset

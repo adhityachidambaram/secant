@@ -1,0 +1,29 @@
+class_id: 01_data_pipeline_failure
+name: Data Pipeline Failure
+description: Investigates Airflow, Dataflow, or Spark pipeline task failures and upstream delays.
+status: active
+min_independent_sources: 2
+confidence_cap: 1.0
+mode: depth_first
+detection_signals:
+  - task_failed
+  - dag_timeout
+  - row_count_drop
+initial_hypotheses:
+  - Upstream task or table failed before downstream execution
+  - Worker OOM or resource exhaustion during transformation
+investigation_steps:
+  - step_id: step_lineage
+    tool_name: get_lineage
+    purpose: Backtrack DAG to isolate Earliest Divergent Node
+    required: true
+  - step_id: step_logs
+    tool_name: get_logs
+    purpose: Inspect task execution logs for exceptions
+    required: true
+  - step_id: step_metrics
+    tool_name: get_metrics
+    purpose: Check resource and throughput metrics
+    required: false
+falsification_checks:
+  - Verify upstream node status is HEALTHY before blaming downstream task

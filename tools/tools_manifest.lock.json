@@ -1,0 +1,50 @@
+{
+  "fetch_git_diffs": {
+    "name": "fetch_git_diffs",
+    "signature": "(bundle: 'IncidentBundle', repo: 'str | None' = None) -> 'dict[str, Any]'",
+    "doc": "Fetch recent read-only git commits and diffs from the incident bundle.",
+    "sha256": "982f4d921cdef0d784c43412011bcf5e60aa268408ead32ab75eb340196af6aa"
+  },
+  "get_lineage": {
+    "name": "get_lineage",
+    "signature": "(bundle: 'IncidentBundle', target_node: 'str | None' = None) -> 'dict[str, Any]'",
+    "doc": "Inspect upstream DAG lineage and compute the Earliest Divergent Node (EDN).",
+    "sha256": "e09e428f34a61e23c8b6184c9f7b8d100afa3a1f8d354693e0827a345243ea05"
+  },
+  "get_logs": {
+    "name": "get_logs",
+    "signature": "(bundle: 'IncidentBundle', component: 'str | None' = None, limit: 'int' = 50) -> 'dict[str, Any]'",
+    "doc": "Fetch read-only log entries for a component from the incident bundle.",
+    "sha256": "d6cc5d9a34a7edb6e82878f9b78a5883d415913ee5c713ff23dbacda16334492"
+  },
+  "get_metadata": {
+    "name": "get_metadata",
+    "signature": "(bundle: 'IncidentBundle', entity_id: 'str | None' = None) -> 'dict[str, Any]'",
+    "doc": "Fetch read-only execution metadata and schema fingerprints.",
+    "sha256": "a5d6000db22ba9d0ab65e1cb5220591767fcde3b3a5ac4f02236bbe5367465bf"
+  },
+  "get_metrics": {
+    "name": "get_metrics",
+    "signature": "(bundle: 'IncidentBundle', component: 'str | None' = None) -> 'dict[str, Any]'",
+    "doc": "Fetch read-only time-series or summary metrics for a component.",
+    "sha256": "0aa0dbbca6106e88aebd856e7c5092d41c9bc81777b756dc9a29e6965f1f92d3"
+  },
+  "read_config": {
+    "name": "read_config",
+    "signature": "(bundle: 'IncidentBundle', component: 'str | None' = None) -> 'dict[str, Any]'",
+    "doc": "Read configuration snapshots for a component without mutating state.",
+    "sha256": "fe39e4db2f8b478c5ed201cd659458b8b427ca06dce0e13b74a6d540e5ca5d31"
+  },
+  "read_source_data": {
+    "name": "read_source_data",
+    "signature": "(bundle: 'IncidentBundle', table: 'str | None' = None, limit: 'int' = 20) -> 'dict[str, Any]'",
+    "doc": "Read a bounded sample of source data rows for quality inspection.",
+    "sha256": "e3e95d0b04eaf7a0cc654d69c5fdae6398d1f3106b50219e4db81077f961ab0c"
+  },
+  "search_incidents": {
+    "name": "search_incidents",
+    "signature": "(bundle: 'IncidentBundle', query: 'str' = '') -> 'dict[str, Any]'",
+    "doc": "Search past incident records matching a query string.",
+    "sha256": "a546cfeecb92f9e8e8466a2b83af5519f17f8109aafcca8e3689f127bd2244aa"
+  }
+}

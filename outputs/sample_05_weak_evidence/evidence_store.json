@@ -1,0 +1,40 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-21T15:34:12.737795Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "warehouse_load",
+      "inspected_nodes": [
+        "warehouse_load"
+      ],
+      "divergent_nodes": [],
+      "earliest_divergent_node": null
+    },
+    "raw_snippet": "{\"divergent_nodes\": [], \"earliest_divergent_node\": null, \"inspected_nodes\": [\"warehouse_load\"], \"target_node\": \"warehouse_load\"}",
+    "sha256": "472ba88fd4a9b1382576fa95c92c99e0e3418ad75382494429abb6994c1df3c6"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-21T15:34:12.737918Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "warehouse_load",
+      "metrics": {
+        "row_count": 0
+      }
+    },
+    "raw_snippet": "{\"component\": \"warehouse_load\", \"metrics\": {\"row_count\": 0}}",
+    "sha256": "5aa4173308de2b1fab837f628a842f86ec36a0a3b1d5567878046240e0e6c35a"
+  }
+}
