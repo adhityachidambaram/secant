@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-b166543e",
+  "package_id": "pkg-d9b6c0b1",
   "bundle_id": "sample_07_unseen_class",
-  "generated_at": "2026-12-21T15:34:12.774285Z",
+  "generated_at": "2026-12-21T15:49:52.715232Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -15,7 +15,7 @@
   },
   "diagnosis": {
     "symptom_summary": "Nodes reporting 14s NTP drift causing TLS certificate validation errors",
-    "root_cause_summary": "Investigated under Generic Fallback Investigation; see verified claims and missing evidence.",
+    "root_cause_summary": "Undetermined: insufficient confirming evidence.",
     "earliest_divergent_node": null,
     "causal_chain": [
       "auth_cluster"
@@ -49,23 +49,18 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Unseen infrastructure, clock, or protocol anomaly",
-        "status": "CONFIRMED",
-        "supporting_evidence_ids": [
-          "ev-001",
-          "ev-002"
-        ],
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": ""
+        "notes": "Insufficient confirming or refuting evidence."
       },
       {
         "hypothesis_id": "h-2",
         "statement": "Upstream dependency or configuration regression",
-        "status": "REFUTED",
+        "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [
-          "ev-001"
-        ],
-        "notes": ""
+        "refuting_evidence_ids": [],
+        "notes": "Insufficient confirming or refuting evidence."
       }
     ],
     "confidence_score": 0.4,

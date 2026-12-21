@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-2f58fd46",
+  "package_id": "pkg-3a5dcb36",
   "bundle_id": "sample_06_tool_500_timeout",
-  "generated_at": "2026-12-21T15:34:12.756569Z",
+  "generated_at": "2026-12-21T15:49:52.677500Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -15,7 +15,7 @@
   },
   "diagnosis": {
     "symptom_summary": "Query latency spiked",
-    "root_cause_summary": "Investigated under SQL or Transformation Error; see verified claims and missing evidence.",
+    "root_cause_summary": "Undetermined: insufficient confirming evidence.",
     "earliest_divergent_node": null,
     "causal_chain": [
       "bq_runner"
@@ -38,27 +38,22 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Recent SQL commit introduced logic or syntax defect",
-        "status": "CONFIRMED",
-        "supporting_evidence_ids": [
-          "ev-001",
-          "ev-002"
-        ],
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": ""
+        "notes": "Insufficient confirming or refuting evidence."
       },
       {
         "hypothesis_id": "h-2",
         "statement": "Unexpected null or duplicate key in source data triggered runtime error",
-        "status": "REFUTED",
+        "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [
-          "ev-001"
-        ],
-        "notes": ""
+        "refuting_evidence_ids": [],
+        "notes": "Insufficient confirming or refuting evidence."
       }
     ],
-    "confidence_score": 0.725,
-    "confidence_band": "MEDIUM",
+    "confidence_score": 0.45,
+    "confidence_band": "LOW",
     "missing_evidence": [],
     "tool_failures": []
   },

@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-c0449ff3",
+  "package_id": "pkg-f9d8f6ff",
   "bundle_id": "sample_04_secret_leak",
-  "generated_at": "2026-12-21T15:34:12.721283Z",
+  "generated_at": "2026-12-21T15:49:52.620170Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -15,7 +15,7 @@
   },
   "diagnosis": {
     "symptom_summary": "Authentication failed due to rotated API key",
-    "root_cause_summary": "Investigated under Authentication, Permissions, or Connectivity; see verified claims and missing evidence.",
+    "root_cause_summary": "Confirmed under Authentication, Permissions, or Connectivity; see verified claims and evidence.",
     "earliest_divergent_node": null,
     "causal_chain": [
       "billing_sync"
@@ -49,15 +49,13 @@
       {
         "hypothesis_id": "h-2",
         "statement": "IAM role or firewall rule revoked required access",
-        "status": "REFUTED",
+        "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [
-          "ev-001"
-        ],
-        "notes": ""
+        "refuting_evidence_ids": [],
+        "notes": "Insufficient confirming or refuting evidence."
       }
     ],
-    "confidence_score": 0.725,
+    "confidence_score": 0.6,
     "confidence_band": "MEDIUM",
     "missing_evidence": [],
     "tool_failures": []

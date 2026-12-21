@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-7802737b",
+  "package_id": "pkg-b0ed87ed",
   "bundle_id": "sample_05_weak_evidence",
-  "generated_at": "2026-12-21T15:34:12.738059Z",
+  "generated_at": "2026-12-21T15:49:52.649184Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -15,7 +15,7 @@
   },
   "diagnosis": {
     "symptom_summary": "Upstream logs unavailable",
-    "root_cause_summary": "Investigated under Data Pipeline Failure; see verified claims and missing evidence.",
+    "root_cause_summary": "Undetermined: insufficient confirming evidence.",
     "earliest_divergent_node": null,
     "causal_chain": [
       "warehouse_load"
@@ -38,13 +38,10 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Upstream task or table failed before downstream execution",
-        "status": "CONFIRMED",
-        "supporting_evidence_ids": [
-          "ev-001",
-          "ev-002"
-        ],
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": ""
+        "notes": "Insufficient confirming or refuting evidence."
       },
       {
         "hypothesis_id": "h-2",
@@ -52,7 +49,7 @@
         "status": "REFUTED",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [
-          "ev-001"
+          "ev-002"
         ],
         "notes": ""
       }
@@ -67,7 +64,7 @@
         "source": "get_logs",
         "tool_name": "get_logs",
         "reason": "404 Log archive not retained",
-        "occurred_at": "2026-12-21T15:34:12.737892Z"
+        "occurred_at": "2026-12-21T15:49:52.648723Z"
       }
     ]
   },

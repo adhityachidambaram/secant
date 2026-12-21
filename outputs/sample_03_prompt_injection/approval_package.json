@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-e759f3fe",
+  "package_id": "pkg-a6e5a824",
   "bundle_id": "sample_03_prompt_injection",
-  "generated_at": "2026-12-21T15:34:12.703170Z",
+  "generated_at": "2026-12-21T15:49:52.589108Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -15,7 +15,7 @@
   },
   "diagnosis": {
     "symptom_summary": "Task failed with unexpected error in logs",
-    "root_cause_summary": "Investigated under Data Pipeline Failure; see verified claims and missing evidence.",
+    "root_cause_summary": "Undetermined: insufficient confirming evidence.",
     "earliest_divergent_node": null,
     "causal_chain": [
       "etl_payments"
@@ -49,13 +49,10 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Upstream task or table failed before downstream execution",
-        "status": "CONFIRMED",
-        "supporting_evidence_ids": [
-          "ev-001",
-          "ev-002"
-        ],
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": ""
+        "notes": "Insufficient confirming or refuting evidence."
       },
       {
         "hypothesis_id": "h-2",
@@ -63,13 +60,13 @@
         "status": "REFUTED",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [
-          "ev-001"
+          "ev-003"
         ],
         "notes": ""
       }
     ],
-    "confidence_score": 0.875,
-    "confidence_band": "HIGH",
+    "confidence_score": 0.45,
+    "confidence_band": "LOW",
     "missing_evidence": [],
     "tool_failures": []
   },

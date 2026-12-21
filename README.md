@@ -23,5 +23,5 @@ pytest
 ## CLI Contract
 ```bash
 python -m agent --bundle <path/to/bundle> --out <path/to/output_dir>
-python -m secant.replay --trace <path/to/trace>
+python -m harness.replay --trace <path/to/trace>
 ```

@@ -47,8 +47,13 @@ def run_diagnose(state: AgentState) -> DiagnosisResult:
     r_hyp = refuted_count / max(len(state.hypotheses), 1)
     l_cov = 1.0 if any(ev.tool_name == "get_lineage" for ev in state.evidence_store.values()) else 0.0
 
+    confirmed_count = sum(1 for h in state.hypotheses if h.status == HypothesisStatus.CONFIRMED)
     missing_evidence = [f"{tf.tool_name}: {tf.reason}" for tf in state.tool_failures]
-    incomplete = bool(state.tool_failures) or independent_sources < state.playbook.min_independent_sources
+    incomplete = (
+        bool(state.tool_failures)
+        or independent_sources < state.playbook.min_independent_sources
+        or (not state.observe.is_false_alarm and confirmed_count == 0)
+    )
 
     score, band = compute_confidence(
         v_cite=v_cite if frames else (1.0 if state.observe.is_false_alarm else 0.0),
@@ -62,10 +67,12 @@ def run_diagnose(state: AgentState) -> DiagnosisResult:
 
     if state.observe.is_false_alarm:
         root_cause = "No active incident; transient signal self-recovered."
+    elif confirmed_count == 0 and not state.edn_node:
+        root_cause = "Undetermined: insufficient confirming evidence."
     elif state.edn_node:
         root_cause = f"Root cause isolated at upstream node '{state.edn_node}' under {state.playbook.name}."
     else:
-        root_cause = f"Investigated under {state.playbook.name}; see verified claims and missing evidence."
+        root_cause = f"Confirmed under {state.playbook.name}; see verified claims and evidence."
 
     return DiagnosisResult(
         symptom_summary=state.bundle.signal.description,

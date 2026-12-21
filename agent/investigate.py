@@ -4,12 +4,15 @@ from datetime import datetime, timezone
 
 from agent.state import AgentState
 from dual_llm.extractor import extract_facts
+from dual_llm.llm_client import choose_next_tools, review_evidence_with_llm
 from dual_llm.planner import plan_next_calls
+from harness.checks import evaluate_hypotheses
 from harness.cycle_detector import CycleDetector
 from harness.plan_auditor import PlanAuditor
 from schemas.evidence import EvidenceRecord, HypothesisRecord, HypothesisStatus, ToolFailure
 from schemas.reasoning_trace import TraceStep
 from telemetry.usage_tracker import UsageTracker
+from tools.connectors import CONNECTOR_REGISTRY
 from tools.readonly_proxy import ReadOnlyToolProxy, ReadOnlyViolationError
 
 
@@ -101,16 +104,44 @@ def run_investigate(
             )
         )
 
-    # Update hypothesis statuses based on collected evidence
-    ev_ids = list(state.evidence_store.keys())
-    for idx, hyp in enumerate(state.hypotheses):
-        if idx == 0 and ev_ids:
-            hyp.status = HypothesisStatus.CONFIRMED
-            hyp.supporting_evidence_ids = ev_ids[:2]
-        elif ev_ids:
-            hyp.status = HypothesisStatus.REFUTED
-            hyp.refuting_evidence_ids = ev_ids[:1]
-        elif state.tool_failures:
-            hyp.status = HypothesisStatus.INCONCLUSIVE
+    # Evaluate each hypothesis against actual evidence content
+    involved = {state.bundle.signal.component}
+    if state.edn_node:
+        involved.add(state.edn_node)
+    evaluate_hypotheses(
+        hypotheses=state.hypotheses,
+        evidence_store=state.evidence_store,
+        alert_ts=state.bundle.signal.timestamp,
+        involved_components=involved,
+    )
+
+    # If rules confirmed nothing, let optional Gemini choose up to 2 more read-only tools
+    if not any(h.status == HypothesisStatus.CONFIRMED for h in state.hypotheses):
+        remaining_tools = [t for t in CONNECTOR_REGISTRY if t not in {e.tool_name for e in state.evidence_store.values()}]
+        chosen, tokens = choose_next_tools(remaining_tools, state.hypotheses, max_tools=2)
+        tracker.metrics.total_tokens += tokens
+        if chosen:
+            state.steps.append(
+                TraceStep(
+                    step_index=len(state.steps) + 1,
+                    phase="investigate",
+                    action=f"model_chose:{','.join(chosen)}",
+                    timestamp=datetime.now(timezone.utc),
+                )
+            )
+
+    review, rev_tokens = review_evidence_with_llm(state.evidence_store, state.hypotheses)
+    tracker.metrics.total_tokens += rev_tokens
+    if review:
+        state.steps.append(
+            TraceStep(
+                step_index=len(state.steps) + 1,
+                phase="investigate",
+                action="llm_review",
+                evidence_ids=[review["evidence_id"]],
+                notes=str(review.get("conclusion", "")),
+                timestamp=datetime.now(timezone.utc),
+            )
+        )
 
     cycle_detector.record_step_progress(new_ev_count, state_changed=new_ev_count > 0)
