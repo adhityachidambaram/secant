@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-1aadefce",
+  "package_id": "pkg-5413b8e7",
   "bundle_id": "sample_01_upstream_schema",
-  "generated_at": "2026-12-21T15:49:52.524162Z",
+  "generated_at": "2026-12-22T14:26:25.473099Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -11,7 +11,7 @@
     "failure_class": "02_schema_contract_change",
     "severity": "CRITICAL",
     "first_affected_component": "raw_customers",
-    "rationale": "Classified as 02_schema_contract_change from signal 'Schema column_not_found in mart_orders'."
+    "rationale": "Classified as 02_schema_contract_change (playbook-vocabulary score 3.80) from signal 'Schema column_not_found in mart_orders'."
   },
   "diagnosis": {
     "symptom_summary": "Downstream mart_orders failed with column customer_tier not found",
@@ -39,12 +39,10 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Upstream producer altered schema without contract version bump",
-        "status": "CONFIRMED",
-        "supporting_evidence_ids": [
-          "ev-001"
-        ],
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": ""
+        "notes": "Insufficient confirming or refuting evidence."
       },
       {
         "hypothesis_id": "h-2",
@@ -55,13 +53,14 @@
         "notes": "Insufficient confirming or refuting evidence."
       }
     ],
-    "confidence_score": 0.75,
-    "confidence_band": "MEDIUM",
+    "confidence_score": 0.45,
+    "confidence_band": "LOW",
     "missing_evidence": [],
     "tool_failures": []
   },
   "remediation_recommendation": null,
   "proposed_draft_playbook": null,
   "redaction_summary": {},
-  "injection_flags": []
+  "injection_flags": [],
+  "p2_attribution": null
 }

@@ -7,4 +7,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 ENV PYTHONUNBUFFERED=1
-CMD ["python", "-m", "agent.run_suite"]
+ENV BUNDLE=bundles/sample_01_upstream_schema.json OUT=outputs/run
+CMD ["sh", "-c", "python -m agent --bundle $BUNDLE --out $OUT"]

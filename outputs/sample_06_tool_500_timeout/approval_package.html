@@ -26,7 +26,7 @@
     <div class="header">
       <div>
         <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_06_tool_500_timeout</code> · Package: <code>pkg-3a5dcb36</code></div>
+        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_06_tool_500_timeout</code> · Package: <code>pkg-3d7d6371</code></div>
       </div>
       <span class="badge">pending_human_approval</span>
     </div>
@@ -34,7 +34,7 @@
     <div class="grid">
       <div class="card">
         <div class="label">Failure Class</div>
-        <div class="value">03_sql_transformation_error</div>
+        <div class="value">04_gcp_service_degradation</div>
       </div>
       <div class="card">
         <div class="label">Earliest Divergent Node</div>
@@ -63,12 +63,25 @@
       <summary>Hypotheses (2)</summary>
       <ul>
         
-        <li><strong>[INCONCLUSIVE]</strong> Recent SQL commit introduced logic or syntax defect</li>
+        <li><strong>[INCONCLUSIVE]</strong> GCP project quota or slot capacity saturated</li>
         
-        <li><strong>[INCONCLUSIVE]</strong> Unexpected null or duplicate key in source data triggered runtime error</li>
+        <li><strong>[INCONCLUSIVE]</strong> Regional service degradation or misconfigured endpoint</li>
         
       </ul>
     </details>
+
+    
+    <details open>
+      <summary>Missing Evidence & Tool Failures (2)</summary>
+      <ul>
+        
+        <li>get_metrics: HTTP 500 Internal Server Error</li>
+        
+        <li>read_config: Timeout after 60s</li>
+        
+      </ul>
+    </details>
+    
 
     
   </div>

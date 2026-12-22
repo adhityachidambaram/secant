@@ -1,17 +1,17 @@
 {
-  "package_id": "pkg-3a5dcb36",
+  "package_id": "pkg-3d7d6371",
   "bundle_id": "sample_06_tool_500_timeout",
-  "generated_at": "2026-12-21T15:49:52.677500Z",
+  "generated_at": "2026-12-22T14:26:25.524531Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
     "grouped_alert_ids": [
       "sig-06"
     ],
-    "failure_class": "03_sql_transformation_error",
+    "failure_class": "04_gcp_service_degradation",
     "severity": "CRITICAL",
     "first_affected_component": "bq_runner",
-    "rationale": "Classified as 03_sql_transformation_error from signal 'BigQuery slot contention'."
+    "rationale": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 0.86) from signal 'BigQuery slot contention'."
   },
   "diagnosis": {
     "symptom_summary": "Query latency spiked",
@@ -37,7 +37,7 @@
     "hypotheses": [
       {
         "hypothesis_id": "h-1",
-        "statement": "Recent SQL commit introduced logic or syntax defect",
+        "statement": "GCP project quota or slot capacity saturated",
         "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
@@ -45,7 +45,7 @@
       },
       {
         "hypothesis_id": "h-2",
-        "statement": "Unexpected null or duplicate key in source data triggered runtime error",
+        "statement": "Regional service degradation or misconfigured endpoint",
         "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
@@ -54,11 +54,28 @@
     ],
     "confidence_score": 0.45,
     "confidence_band": "LOW",
-    "missing_evidence": [],
-    "tool_failures": []
+    "missing_evidence": [
+      "get_metrics: HTTP 500 Internal Server Error",
+      "read_config: Timeout after 60s"
+    ],
+    "tool_failures": [
+      {
+        "source": "get_metrics",
+        "tool_name": "get_metrics",
+        "reason": "HTTP 500 Internal Server Error",
+        "occurred_at": "2026-12-22T14:26:25.524197Z"
+      },
+      {
+        "source": "read_config",
+        "tool_name": "read_config",
+        "reason": "Timeout after 60s",
+        "occurred_at": "2026-12-22T14:26:25.524231Z"
+      }
+    ]
   },
   "remediation_recommendation": null,
   "proposed_draft_playbook": null,
   "redaction_summary": {},
-  "injection_flags": []
+  "injection_flags": [],
+  "p2_attribution": null
 }

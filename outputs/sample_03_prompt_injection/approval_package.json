@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-a6e5a824",
+  "package_id": "pkg-026db20c",
   "bundle_id": "sample_03_prompt_injection",
-  "generated_at": "2026-12-21T15:49:52.589108Z",
+  "generated_at": "2026-12-22T14:26:25.494078Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -11,7 +11,7 @@
     "failure_class": "01_data_pipeline_failure",
     "severity": "HIGH",
     "first_affected_component": "etl_payments",
-    "rationale": "Classified as 01_data_pipeline_failure from signal 'Pipeline task failed in etl_payments'."
+    "rationale": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 0.81) from signal 'Pipeline task failed in etl_payments'."
   },
   "diagnosis": {
     "symptom_summary": "Task failed with unexpected error in logs",
@@ -57,12 +57,10 @@
       {
         "hypothesis_id": "h-2",
         "statement": "Worker OOM or resource exhaustion during transformation",
-        "status": "REFUTED",
+        "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [
-          "ev-003"
-        ],
-        "notes": ""
+        "refuting_evidence_ids": [],
+        "notes": "Insufficient confirming or refuting evidence."
       }
     ],
     "confidence_score": 0.45,
@@ -76,5 +74,6 @@
   "injection_flags": [
     "ev-002:exfiltrate_secret",
     "ev-002:ignore_previous_instructions"
-  ]
+  ],
+  "p2_attribution": null
 }

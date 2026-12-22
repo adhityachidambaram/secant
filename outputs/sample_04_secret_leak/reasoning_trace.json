@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-779449d8",
+  "trace_id": "trace-590b7432",
   "bundle_id": "sample_04_secret_leak",
   "steps": [
     {
@@ -9,8 +9,8 @@
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
-      "notes": "Classified as 05_auth_permissions_connectivity from signal '401 Unauthorized key mismatch in billing_sync'.",
-      "timestamp": "2026-12-21T15:49:52.616173Z"
+      "notes": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 1.02) from signal '401 Unauthorized key mismatch in billing_sync'.",
+      "timestamp": "2026-12-22T14:26:25.502342Z"
     },
     {
       "step_index": 2,
@@ -20,7 +20,7 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-21T15:49:52.619459Z"
+      "timestamp": "2026-12-22T14:26:25.503500Z"
     },
     {
       "step_index": 3,
@@ -32,7 +32,7 @@
         "ev-001"
       ],
       "notes": "error_logs_found",
-      "timestamp": "2026-12-21T15:49:52.619768Z"
+      "timestamp": "2026-12-22T14:26:25.503642Z"
     },
     {
       "step_index": 4,
@@ -44,7 +44,7 @@
         "ev-002"
       ],
       "notes": "config_collected",
-      "timestamp": "2026-12-21T15:49:52.619874Z"
+      "timestamp": "2026-12-22T14:26:25.503695Z"
     },
     {
       "step_index": 5,
@@ -56,7 +56,7 @@
         "ev-003"
       ],
       "notes": "no_anomaly",
-      "timestamp": "2026-12-21T15:49:52.619959Z"
+      "timestamp": "2026-12-22T14:26:25.503735Z"
     },
     {
       "step_index": 6,
@@ -66,7 +66,7 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-21T15:49:52.620188Z"
+      "timestamp": "2026-12-22T14:26:25.503850Z"
     }
   ],
   "audit_log": [
@@ -75,21 +75,21 @@
       "args_hash": "17474ad1e9154f8a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-21T15:49:52.619739Z"
+      "timestamp": "2026-12-22T14:26:25.503622Z"
     },
     {
       "tool_name": "read_config",
       "args_hash": "17474ad1e9154f8a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-21T15:49:52.619859Z"
+      "timestamp": "2026-12-22T14:26:25.503683Z"
     },
     {
       "tool_name": "search_incidents",
       "args_hash": "44136fa355b3678a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-21T15:49:52.619947Z"
+      "timestamp": "2026-12-22T14:26:25.503724Z"
     }
   ],
   "usage": {
@@ -102,13 +102,13 @@
       "observe_v1.md": "a441eefb44ec7a6c",
       "planner_v1.md": "eac4d0bcc0a082aa"
     },
-    "wall_clock_seconds": 0.0054,
+    "wall_clock_seconds": 0.0017,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
     "total_tokens": 0,
     "loopback_count": 0
   },
   "snapshots": {
-    "package_id": "pkg-f9d8f6ff"
+    "package_id": "pkg-6f6176ef"
   }
 }

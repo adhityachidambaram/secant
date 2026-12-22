@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-b0ed87ed",
+  "package_id": "pkg-17d456ae",
   "bundle_id": "sample_05_weak_evidence",
-  "generated_at": "2026-12-21T15:49:52.649184Z",
+  "generated_at": "2026-12-22T14:26:25.514593Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -11,7 +11,7 @@
     "failure_class": "01_data_pipeline_failure",
     "severity": "HIGH",
     "first_affected_component": "warehouse_load",
-    "rationale": "Classified as 01_data_pipeline_failure from signal 'Pipeline row count drop in warehouse_load'."
+    "rationale": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 1.14) from signal 'Pipeline row count drop in warehouse_load'."
   },
   "diagnosis": {
     "symptom_summary": "Upstream logs unavailable",
@@ -46,12 +46,10 @@
       {
         "hypothesis_id": "h-2",
         "statement": "Worker OOM or resource exhaustion during transformation",
-        "status": "REFUTED",
+        "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [
-          "ev-002"
-        ],
-        "notes": ""
+        "refuting_evidence_ids": [],
+        "notes": "Insufficient confirming or refuting evidence."
       }
     ],
     "confidence_score": 0.45,
@@ -64,12 +62,13 @@
         "source": "get_logs",
         "tool_name": "get_logs",
         "reason": "404 Log archive not retained",
-        "occurred_at": "2026-12-21T15:49:52.648723Z"
+        "occurred_at": "2026-12-22T14:26:25.514435Z"
       }
     ]
   },
   "remediation_recommendation": null,
   "proposed_draft_playbook": null,
   "redaction_summary": {},
-  "injection_flags": []
+  "injection_flags": [],
+  "p2_attribution": null
 }

@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-f9d8f6ff",
+  "package_id": "pkg-6f6176ef",
   "bundle_id": "sample_04_secret_leak",
-  "generated_at": "2026-12-21T15:49:52.620170Z",
+  "generated_at": "2026-12-22T14:26:25.503840Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -11,7 +11,7 @@
     "failure_class": "05_auth_permissions_connectivity",
     "severity": "CRITICAL",
     "first_affected_component": "billing_sync",
-    "rationale": "Classified as 05_auth_permissions_connectivity from signal '401 Unauthorized key mismatch in billing_sync'."
+    "rationale": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 1.02) from signal '401 Unauthorized key mismatch in billing_sync'."
   },
   "diagnosis": {
     "symptom_summary": "Authentication failed due to rotated API key",
@@ -66,5 +66,6 @@
     "REDACTED_KEY": 2,
     "REDACTED_EMAIL": 1
   },
-  "injection_flags": []
+  "injection_flags": [],
+  "p2_attribution": null
 }

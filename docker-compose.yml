@@ -2,7 +2,16 @@ services:
   secant:
     build: .
     container_name: secant-rca
+    environment:
+      - BUNDLE=${BUNDLE:-bundles/sample_01_upstream_schema.json}
+      - OUT=${OUT:-outputs/run}
+      - SECANT_LLM_PROVIDER
+      - SECANT_API_KEY
     volumes:
       - ./outputs:/app/outputs
       - ./bundles:/app/bundles:ro
+  suite:
+    build: .
     command: python -m agent.run_suite
+    volumes:
+      - ./outputs:/app/outputs

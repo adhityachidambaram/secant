@@ -1,31 +1,85 @@
 from __future__ import annotations
 
+import re
+from functools import lru_cache
+from pathlib import Path
+
+import yaml
+
 from schemas.approval_package import ObserveResult
 from schemas.incident_bundle import IncidentBundle
 
-_CLASS_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
-    ("02_schema_contract_change", ("schema", "column", "contract", "fingerprint")),
-    ("05_auth_permissions_connectivity", ("401", "403", "auth", "permission", "key", "token", "iam")),
-    ("03_sql_transformation_error", ("sql", "division by zero", "syntax", "query")),
-    ("04_gcp_service_degradation", ("quota", "slot", "bigquery", "gcp", "503")),
-    ("06_infra_config_change", ("terraform", "helm", "config", "env")),
-    ("07_api_rate_limit_dependency", ("429", "rate limit", "timeout", "upstream api")),
-    ("08_data_quality_source_condition", ("null", "duplicate", "quality", "malformed")),
-    ("09_framework_app_code_defect", ("traceback", "exception", "assertion", "defect")),
-    ("01_data_pipeline_failure", ("pipeline", "airflow", "dag", "row count", "task failed")),
-]
+MIN_CLASS_SCORE = 0.7
+_STOP = {"the", "a", "an", "of", "to", "in", "on", "and", "or", "is", "was", "for", "by", "with", "from", "that", "this", "it", "as", "at"}
+
+
+def _tokens(text: str) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9_]+", text.lower().replace("-", "_")) if t not in _STOP and len(t) > 1}
+
+
+@lru_cache(maxsize=4)
+def _playbook_profiles(playbooks_dir: str = "playbooks") -> dict[str, set[str]]:
+    """Build a vocabulary per failure class from the playbook YAML files themselves.
+
+    New failure classes are picked up by dropping in a YAML file: no code change and
+    no keyword table to edit.
+    """
+    profiles: dict[str, set[str]] = {}
+    for path in sorted(Path(playbooks_dir).glob("*.yaml")):
+        if path.stem == "fallback":
+            continue
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        parts = [data.get("name", ""), data.get("description", "")]
+        parts += [str(s).replace("_", " ") for s in data.get("detection_signals", [])]
+        parts += [str(h) for h in data.get("initial_hypotheses", [])]
+        parts += [str(s.get("purpose", "")) for s in data.get("investigation_steps", [])]
+        profiles[data.get("class_id", path.stem)] = _tokens(" ".join(parts))
+    return profiles
+
+
+def _structural_hints(bundle: IncidentBundle) -> dict[str, float]:
+    """Evidence-based boosts from typed bundle structure rather than wording."""
+    hints: dict[str, float] = {}
+    for node in bundle.lineage_nodes:
+        fp, prior = node.schema_fingerprint, node.prior_healthy_fingerprint
+        if fp and prior and fp != prior:
+            hints["02_schema_contract_change"] = hints.get("02_schema_contract_change", 0) + 3.0
+    return hints
+
+
+def classify_signal(bundle: IncidentBundle, playbooks_dir: str = "playbooks") -> tuple[str, float]:
+    sig = bundle.signal
+    text_tokens = _tokens(f"{sig.title} {sig.description} {sig.source_system} {sig.component}")
+    scores: dict[str, float] = {}
+    for class_id, vocab in _playbook_profiles(playbooks_dir).items():
+        if not vocab:
+            continue
+        overlap = len(text_tokens & vocab)
+        scores[class_id] = overlap / (len(vocab) ** 0.5)
+    for class_id, boost in _structural_hints(bundle).items():
+        scores[class_id] = scores.get(class_id, 0.0) + boost
+    if not scores:
+        return "fallback", 0.0
+    best = max(scores, key=lambda k: (scores[k], k))
+    if scores[best] < MIN_CLASS_SCORE:
+        return "fallback", scores[best]
+    return best, scores[best]
+
+
+def _is_false_alarm(bundle: IncidentBundle) -> bool:
+    sig = bundle.signal
+    if bool(sig.metrics.get("self_recovered")):
+        return True
+    unhealthy = [n for n in bundle.lineage_nodes if n.status in ("FAILED", "DEGRADED")]
+    if sig.severity == "INFO" and not unhealthy:
+        return True
+    return False
 
 
 def run_observe(bundle: IncidentBundle) -> ObserveResult:
     sig = bundle.signal
-    text = f"{sig.title} {sig.description}".lower()
-    is_false_alarm = bool(sig.metrics.get("self_recovered")) or sig.severity == "INFO"
-
-    matched_class = "fallback"
-    for class_id, keywords in _CLASS_KEYWORDS:
-        if any(kw in text for kw in keywords):
-            matched_class = class_id
-            break
+    is_false_alarm = _is_false_alarm(bundle)
+    matched_class, score = classify_signal(bundle)
 
     first_comp = sig.component
     for node in bundle.lineage_nodes:
@@ -40,8 +94,8 @@ def run_observe(bundle: IncidentBundle) -> ObserveResult:
         severity=sig.severity,
         first_affected_component=first_comp,
         rationale=(
-            "Transient self-recovered signal; skipping deep investigation."
+            "Transient self-recovered signal with no unhealthy lineage node; skipping deep investigation."
             if is_false_alarm
-            else f"Classified as {matched_class} from signal '{sig.title}'."
+            else f"Classified as {matched_class} (playbook-vocabulary score {score:.2f}) from signal '{sig.title}'."
         ),
     )

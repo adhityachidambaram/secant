@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-24e181fc",
+  "package_id": "pkg-8be2c895",
   "bundle_id": "sample_02_false_alarm",
-  "generated_at": "2026-12-21T15:49:52.561539Z",
+  "generated_at": "2026-12-22T14:26:25.484375Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": true,
@@ -11,7 +11,7 @@
     "failure_class": "fallback",
     "severity": "INFO",
     "first_affected_component": "api_gateway",
-    "rationale": "Transient self-recovered signal; skipping deep investigation."
+    "rationale": "Transient self-recovered signal with no unhealthy lineage node; skipping deep investigation."
   },
   "diagnosis": {
     "symptom_summary": "Latency spiked for 15s and self-recovered",
@@ -44,5 +44,6 @@
     "mode": "depth_first"
   },
   "redaction_summary": {},
-  "injection_flags": []
+  "injection_flags": [],
+  "p2_attribution": null
 }

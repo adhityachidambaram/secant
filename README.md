@@ -94,7 +94,7 @@ secant/
 ├── bundles/      # 8 synthetic ablation trap bundles
 ├── outputs/      # suite_summary.json + committed run artifacts
 ├── tests/        # pytest suite covering Rules 1–8
-└── docs/         # design_document.pdf, adding_a_failure_class.md, usage_declaration.md
+└── docs/         # design_document.md / .pdf, adding_a_failure_class.md, usage_declaration.md
 ```
 
 </details>
@@ -114,7 +114,7 @@ pip install -r requirements.txt
 ### 2. Run on Any Incident Bundle
 
 ```bash
-python -m agent --bundle bundles/sample_01_upstream_schema --out outputs/sample_01
+python -m agent --bundle bundles/sample_01_upstream_schema.json --out outputs/sample_01
 ```
 
 ### 3. Zero-Token Snapshot Replay (No API Key Required)
@@ -122,7 +122,7 @@ python -m agent --bundle bundles/sample_01_upstream_schema --out outputs/sample_
 Reproduce every rendered claim, confidence score, and gate verdict bit-for-bit:
 
 ```bash
-python -m secant.replay --trace outputs/sample_01/reasoning_trace.json
+python -m harness.replay --trace outputs/sample_01_upstream_schema/reasoning_trace.json
 ```
 
 ### 4. Run the Verification Suite
@@ -179,9 +179,11 @@ When jobs report `SUCCESS` but numbers disagree with an independent reference le
 
 ### One-Command Setup & Verification
 ```powershell
-.\setup.ps1          # Installs deps, verifies tools_manifest.lock.json, runs agent.run_suite
+bash setup.sh        # Linux/macOS/Docker host (or .\setup.ps1 on Windows). Installs deps, verifies tools_manifest.lock.json, runs agent.run_suite
 python -m pytest -q  # 23 passed (core harness, Phase 1 regressions, P2 counterfactual MVP)
 ```
+One incident in Docker: `docker compose run --rm secant` (set `BUNDLE=` to choose). Full suite: `docker compose run --rm suite`.
+
 See [docs/design_document.md](docs/design_document.md) for the 4-page architecture and safety specification.
 
 ---

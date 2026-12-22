@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-dcbd39ec",
+  "trace_id": "trace-7460d6e5",
   "bundle_id": "sample_05_weak_evidence",
   "steps": [
     {
@@ -9,8 +9,8 @@
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
-      "notes": "Classified as 01_data_pipeline_failure from signal 'Pipeline row count drop in warehouse_load'.",
-      "timestamp": "2026-12-21T15:49:52.645248Z"
+      "notes": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 1.14) from signal 'Pipeline row count drop in warehouse_load'.",
+      "timestamp": "2026-12-22T14:26:25.513290Z"
     },
     {
       "step_index": 2,
@@ -20,7 +20,7 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-21T15:49:52.648464Z"
+      "timestamp": "2026-12-22T14:26:25.514312Z"
     },
     {
       "step_index": 3,
@@ -32,7 +32,7 @@
         "ev-001"
       ],
       "notes": "no_anomaly",
-      "timestamp": "2026-12-21T15:49:52.648701Z"
+      "timestamp": "2026-12-22T14:26:25.514426Z"
     },
     {
       "step_index": 4,
@@ -42,7 +42,7 @@
       "args_hash": "3c0ffe723c5c742e",
       "evidence_ids": [],
       "notes": "404 Log archive not retained",
-      "timestamp": "2026-12-21T15:49:52.648744Z"
+      "timestamp": "2026-12-22T14:26:25.514447Z"
     },
     {
       "step_index": 5,
@@ -54,7 +54,7 @@
         "ev-002"
       ],
       "notes": "metrics_collected",
-      "timestamp": "2026-12-21T15:49:52.648831Z"
+      "timestamp": "2026-12-22T14:26:25.514489Z"
     },
     {
       "step_index": 6,
@@ -64,7 +64,7 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-21T15:49:52.649204Z"
+      "timestamp": "2026-12-22T14:26:25.514601Z"
     }
   ],
   "audit_log": [
@@ -73,21 +73,21 @@
       "args_hash": "89c25549062fb257",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-21T15:49:52.648676Z"
+      "timestamp": "2026-12-22T14:26:25.514411Z"
     },
     {
       "tool_name": "get_logs",
       "args_hash": "3c0ffe723c5c742e",
       "status": "failed",
       "reason": "404 Log archive not retained",
-      "timestamp": "2026-12-21T15:49:52.648735Z"
+      "timestamp": "2026-12-22T14:26:25.514442Z"
     },
     {
       "tool_name": "get_metrics",
       "args_hash": "3c0ffe723c5c742e",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-21T15:49:52.648816Z"
+      "timestamp": "2026-12-22T14:26:25.514478Z"
     }
   ],
   "usage": {
@@ -100,13 +100,13 @@
       "observe_v1.md": "a441eefb44ec7a6c",
       "planner_v1.md": "eac4d0bcc0a082aa"
     },
-    "wall_clock_seconds": 0.0054,
+    "wall_clock_seconds": 0.0015,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
     "total_tokens": 0,
     "loopback_count": 0
   },
   "snapshots": {
-    "package_id": "pkg-b0ed87ed"
+    "package_id": "pkg-17d456ae"
   }
 }
