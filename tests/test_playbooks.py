@@ -7,7 +7,7 @@ from schemas.playbook_schema import Playbook
 def test_all_playbooks_validate_against_schema():
     pb_dir = Path("playbooks")
     files = sorted(pb_dir.glob("*.yaml"))
-    assert len(files) == 10  # 01..09 + fallback.yaml
+    assert len(files) == 11  # 01..10 + fallback.yaml
     for f in files:
         data = yaml.safe_load(f.read_text(encoding="utf-8"))
         pb = Playbook.model_validate(data)

@@ -1,0 +1,24 @@
+class_id: silent_data_corruption
+name: Silent Data Corruption Investigation
+description: >
+  Investigates silent data errors in pipelines where jobs report SUCCESS
+  but reconciliation against an independent reference ledger shows a gap.
+detection_signals:
+  - revenue mismatch
+  - silent data corruption
+  - reconciliation gap
+  - ledger mismatch
+min_independent_sources: 2
+investigation_steps:
+  - step_id: step-1
+    tool_name: get_reconciliation
+    purpose: Compare dashboard revenue against independent payment settlement ledger
+  - step_id: step-2
+    tool_name: get_counterfactual_result
+    purpose: Replay frozen DuckDB snapshot under fixed-catalogue interventions
+  - step_id: step-3
+    tool_name: get_lineage
+    purpose: Identify earliest divergent stage in the pipeline DAG
+  - step_id: step-4
+    tool_name: fetch_git_diffs
+    purpose: Inspect recent deployments for logic changes

@@ -7,6 +7,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from schemas.evidence import HypothesisRecord, ToolFailure
+from schemas.p2 import AttributionReport
 
 
 class GateStatus(StrEnum):
@@ -71,3 +72,4 @@ class ApprovalPackage(BaseModel):
     proposed_draft_playbook: dict[str, Any] | None = None
     redaction_summary: dict[str, int] = Field(default_factory=dict)
     injection_flags: list[str] = Field(default_factory=list)
+    p2_attribution: AttributionReport | None = None

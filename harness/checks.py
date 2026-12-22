@@ -66,7 +66,16 @@ def evaluate_hypotheses(
 
         if "upstream" in stmt or "schema" in stmt:
             edn = next((e.payload.get("earliest_divergent_node") for e in lineage_evs if e.payload.get("earliest_divergent_node")), None)
-            if edn:
+            on_path = bool(edn) and (not involved_components or edn in involved_components)
+            schema_match = True
+            if "schema" in stmt:
+                has_schema_node = any(
+                    isinstance(n, dict) and n.get("schema_changed")
+                    for e in lineage_evs
+                    for n in e.payload.get("nodes", [])
+                )
+                schema_match = has_schema_node or ("schema" in log_text)
+            if on_path and schema_match:
                 h.status = HypothesisStatus.CONFIRMED
                 h.supporting_evidence_ids = [e.evidence_id for e in lineage_evs if e.payload.get("earliest_divergent_node")]
                 continue
@@ -90,11 +99,20 @@ def evaluate_hypotheses(
 
         if "quota" in stmt or "slot" in stmt or "oom" in stmt or "resource" in stmt:
             saturated = False
+            relevant_present = False
             sat_ids: list[str] = []
+            relevant_keys: tuple[str, ...] = (
+                ("memory_utilization", "oom_killed", "memory_mb")
+                if "oom" in stmt
+                else ("slot_utilization", "quota_utilization")
+            )
             for e in metric_evs:
                 m = e.payload.get("metrics", {})
                 if isinstance(m, dict):
-                    util = m.get("slot_utilization") or m.get("quota_utilization") or 0
+                    present = [k for k in relevant_keys if k in m and m[k] is not None]
+                    if present:
+                        relevant_present = True
+                    util = m.get("slot_utilization") or m.get("quota_utilization") or m.get("memory_utilization") or 0
                     if isinstance(util, (int, float)) and util >= 0.90:
                         saturated = True
                         sat_ids.append(e.evidence_id)
@@ -102,7 +120,7 @@ def evaluate_hypotheses(
                 h.status = HypothesisStatus.CONFIRMED
                 h.supporting_evidence_ids = sat_ids
                 continue
-            elif metric_evs:
+            elif metric_evs and relevant_present:
                 h.status = HypothesisStatus.REFUTED
                 h.refuting_evidence_ids = [e.evidence_id for e in metric_evs]
                 continue

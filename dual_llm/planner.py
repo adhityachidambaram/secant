@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import json
+
 from pydantic import BaseModel, ConfigDict, Field
 
+from dual_llm.llm_client import _call_llm
 from schemas.playbook_schema import Playbook
 
 
@@ -43,4 +46,20 @@ def plan_next_calls(
                 purpose=step.purpose,
             )
         )
+
+    if len(calls) > 1:
+        prompt = (
+            f"Target component: {target_component}, EDN: {edn_node}. "
+            f"Available planned calls: {[c.tool_name for c in calls]}. "
+            "Return ONLY a JSON array of tool names ordered by priority."
+        )
+        text, _ = _call_llm(prompt)
+        if text:
+            try:
+                order = json.loads(text.strip().strip("`").removeprefix("json").strip())
+                if isinstance(order, list):
+                    rank = {name: i for i, name in enumerate(order) if isinstance(name, str)}
+                    calls.sort(key=lambda c: rank.get(c.tool_name, len(calls)))
+            except Exception:
+                pass
     return calls

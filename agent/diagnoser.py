@@ -25,7 +25,7 @@ def run_diagnose(state: AgentState) -> DiagnosisResult:
                     summary_template="Earliest divergent node {relation}: {subject}",
                 )
             )
-        elif ev.tool_name == "get_logs":
+        elif ev.tool_name == "get_logs" and ev.payload.get("entries"):
             frames.append(
                 ClaimFrame(
                     claim_id=f"c-{idx}",

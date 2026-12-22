@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from dual_llm.llm_client import _call_llm
 from schemas.evidence import EvidenceRecord
 
 
@@ -75,6 +77,23 @@ def extract_facts(evidence: EvidenceRecord) -> ExtractedFacts:
             severity = "MEDIUM"
             keys.append("rows")
             code = "source_rows_sampled"
+
+    if not evidence.injection_flagged and evidence.raw_snippet:
+        prompt = (
+            f"Extract facts from redacted evidence {evidence.evidence_id} ({evidence.tool_name}). "
+            'Return ONLY JSON matching {"evidence_id": str, "anomaly_detected": bool, '
+            '"severity_signal": "CRITICAL"|"HIGH"|"MEDIUM"|"LOW"|"NONE", '
+            '"finding_keys": [str], "summary_code": str}.\n'
+            f"Snippet:\n{evidence.raw_snippet}"
+        )
+        text, _ = _call_llm(prompt)
+        if text:
+            try:
+                parsed = json.loads(text.strip().strip("`").removeprefix("json").strip())
+                parsed["evidence_id"] = evidence.evidence_id
+                return ExtractedFacts.model_validate(parsed)
+            except Exception:
+                pass
 
     return ExtractedFacts(
         evidence_id=evidence.evidence_id,

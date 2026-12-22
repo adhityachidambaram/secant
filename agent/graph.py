@@ -11,7 +11,7 @@ from agent.router import load_playbook
 from agent.state import AgentState
 from guardrails.redactor import SemanticRedactor
 from harness.closure_gate import check_evidence_closure
-from harness.cycle_detector import CycleDetector
+from harness.cycle_detector import CycleDetector, StagnationError
 from harness.manifest_lock import verify_manifest_lock
 from harness.plan_auditor import PlanAuditor
 from schemas.approval_package import ApprovalPackage
@@ -26,6 +26,13 @@ def run_secant(bundle: IncidentBundle) -> tuple[ApprovalPackage, ReasoningTrace,
     verify_manifest_lock(CONNECTOR_REGISTRY, overrides=bundle.manifest_overrides)
 
     redactor = SemanticRedactor()
+    redacted_signal = bundle.signal.model_copy(
+        update={
+            "title": redactor.redact_text(bundle.signal.title),
+            "description": redactor.redact_text(bundle.signal.description),
+        }
+    )
+    bundle = bundle.model_copy(update={"signal": redacted_signal})
     proxy = ReadOnlyToolProxy(bundle=bundle, redactor=redactor)
     cycle_detector = CycleDetector()
     auditor = PlanAuditor()
@@ -54,20 +61,33 @@ def run_secant(bundle: IncidentBundle) -> tuple[ApprovalPackage, ReasoningTrace,
     )
 
     if not state.observe.is_false_alarm:
-        for _ in range(3):
-            run_investigate(state, proxy, cycle_detector, auditor, tracker)
-            diagnosis = run_diagnose(state)
-            closure = check_evidence_closure(
-                hypotheses=state.hypotheses,
-                unverified_claim_count=len(state.unverified_claims),
-                uninspected_upstream_nodes=[],
-                tool_failures=state.tool_failures,
-                loopback_count=state.loopback_count,
+        try:
+            for _ in range(3):
+                run_investigate(state, proxy, cycle_detector, auditor, tracker)
+                diagnosis = run_diagnose(state)
+                closure = check_evidence_closure(
+                    hypotheses=state.hypotheses,
+                    unverified_claim_count=len(state.unverified_claims),
+                    uninspected_upstream_nodes=[],
+                    tool_failures=state.tool_failures,
+                    loopback_count=state.loopback_count,
+                )
+                if closure.passed or not closure.needs_loopback:
+                    break
+                state.loopback_count += 1
+                tracker.record_loopback()
+        except StagnationError as exc:
+            state.steps.append(
+                TraceStep(
+                    step_index=len(state.steps) + 1,
+                    phase="investigate",
+                    action="stagnation_inconclusive",
+                    notes=str(exc),
+                    timestamp=datetime.now(timezone.utc),
+                )
             )
-            if closure.passed or not closure.needs_loopback:
-                break
-            state.loopback_count += 1
-            tracker.record_loopback()
+            diagnosis = run_diagnose(state)
+            diagnosis.root_cause_summary = f"INCONCLUSIVE: {exc}"
     else:
         diagnosis = run_diagnose(state)
 

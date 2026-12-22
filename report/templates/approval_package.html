@@ -80,6 +80,36 @@
       </ul>
     </details>
     {% endif %}
+
+    {% if package.p2_attribution %}
+    <h2>P2 Counterfactual Attribution ({{ package.p2_attribution.outcome }})</h2>
+    <p>
+      <strong>Expected:</strong> {{ package.p2_attribution.reconciliation.expected_total }} |
+      <strong>Observed:</strong> {{ package.p2_attribution.reconciliation.observed_total }} |
+      <strong>Gap:</strong> {{ package.p2_attribution.reconciliation.gap }} |
+      <strong>Residual:</strong> {{ package.p2_attribution.residual }} |
+      <strong>Explained:</strong> {{ (package.p2_attribution.explained_fraction * 100) | round(1) }}%
+    </p>
+    <table>
+      <thead><tr><th>Interventions</th><th>Replayed Total</th><th>Recovered</th><th>Remaining Gap</th></tr></thead>
+      <tbody>
+      {% for r in package.p2_attribution.replays %}
+        <tr>
+          <td>{{ r.interventions | join(", ") if r.interventions else "baseline" }}</td>
+          <td>{{ r.replayed_total }}</td>
+          <td>{{ r.recovered_amount }}</td>
+          <td>{{ r.remaining_gap }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <h3>Shapley Shares</h3>
+    <ul>
+      {% for s in package.p2_attribution.shares %}
+      <li><strong>{{ s.intervention }}</strong>: {{ s.share_amount }} ({{ s.status }})</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 </body>
 </html>

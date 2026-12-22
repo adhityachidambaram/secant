@@ -25,7 +25,8 @@ def _call_ollama(prompt: str, model_id: str) -> tuple[str | None, int]:
         return None, 0
 
 
-def _call_llm(prompt: str, model_id: str = "gemini-2.5-flash") -> tuple[str | None, int]:
+def _call_llm(prompt: str, model_id: str | None = None) -> tuple[str | None, int]:
+    resolved_model = (model_id or os.environ.get("SECANT_MODEL_ID", "")).strip() or "gemini-3-flash-preview"
     provider = os.environ.get("SECANT_LLM_PROVIDER", "gemini").strip().lower()
     if provider == "ollama":
         ollama_model = os.environ.get("SECANT_MODEL_ID", "llama3.2")
@@ -35,7 +36,7 @@ def _call_llm(prompt: str, model_id: str = "gemini-2.5-flash") -> tuple[str | No
     if not api_key:
         return None, 0
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{resolved_model}:generateContent?key={api_key}"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.0},
