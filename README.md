@@ -166,6 +166,26 @@ Run `python -m agent.run_suite` to compare **Baseline Mode** (single-channel ReA
 
 ---
 
+## 🔍 P2: Silent Data Corruption & Counterfactual Attribution
+
+When jobs report `SUCCESS` but numbers disagree with an independent reference ledger, `playbooks/10_silent_data_corruption.yaml` and `p2/` run a deterministic, zero-API-key counterfactual pipeline:
+
+- **Locked Read-Only Snapshot (`p2/snapshot.py`)**: Opens frozen DuckDB snapshots with `read_only=True`, `enable_external_access=false`, `lock_configuration=true`, and SHA-256 hashing.
+- **Reconciliation (`p2/reconcile.py`)**: Compares dashboard revenue against the independent payment settlement ledger.
+- **Counterfactual Replay (`p2/counterfactual.py`)**: Replays fixed-catalogue interventions (`use_reference_fx`, `keep_unmatched_orders`, `previous_query_version`) with a baseline fidelity gate.
+- **Shapley Attribution & Verdicts (`p2/attribution.py`, `p2/verdicts.py`)**: Computes exact Shapley shares and unexplained residual, returning `VERIFIED`, `PARTIAL`, `INCONCLUSIVE`, or `NO_CORRUPTION_FOUND`.
+  - **Worked Example (`₹5,00,000` vs. `₹4,88,000`)**: Attributes `₹6,050` (FX), `₹3,950` (JOIN), `₹0` (deployment), and `₹2,000` residual → `PARTIAL`.
+  - **Healthy Sales Spike**: Reconciles within tolerance → `NO_CORRUPTION_FOUND`.
+
+### One-Command Setup & Verification
+```powershell
+.\setup.ps1          # Installs deps, verifies tools_manifest.lock.json, runs agent.run_suite
+python -m pytest -q  # 23 passed (core harness, Phase 1 regressions, P2 counterfactual MVP)
+```
+See [docs/design_document.md](docs/design_document.md) for the 4-page architecture and safety specification.
+
+---
+
 ## 📚 Research Foundations
 
 Secant synthesizes verified engineering ideas from recent 2025–2026 research:
