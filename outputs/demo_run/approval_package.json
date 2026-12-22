@@ -1,0 +1,67 @@
+{
+  "package_id": "pkg-07642955",
+  "bundle_id": "sample_01_upstream_schema",
+  "generated_at": "2026-12-21T16:00:14.711583Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "sig-01"
+    ],
+    "failure_class": "02_schema_contract_change",
+    "severity": "CRITICAL",
+    "first_affected_component": "raw_customers",
+    "rationale": "Classified as 02_schema_contract_change from signal 'Schema column_not_found in mart_orders'."
+  },
+  "diagnosis": {
+    "symptom_summary": "Downstream mart_orders failed with column customer_tier not found",
+    "root_cause_summary": "Root cause isolated at upstream node 'raw_customers' under Schema or Data-Contract Change.",
+    "earliest_divergent_node": "raw_customers",
+    "causal_chain": [
+      "raw_customers",
+      "mart_orders"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "Earliest divergent node isolated_as_edn: 'raw_customers'",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream producer altered schema without contract version bump",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": ""
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Downstream consumer query references deprecated column",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "Insufficient confirming or refuting evidence."
+      }
+    ],
+    "confidence_score": 0.75,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": []
+}

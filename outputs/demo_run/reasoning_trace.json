@@ -1,0 +1,114 @@
+{
+  "trace_id": "trace-df0c3fd7",
+  "bundle_id": "sample_01_upstream_schema",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:02_schema_contract_change",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Classified as 02_schema_contract_change from signal 'Schema column_not_found in mart_orders'.",
+      "timestamp": "2026-12-21T16:00:14.308801Z"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:02_schema_contract_change",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-21T16:00:14.311676Z"
+    },
+    {
+      "step_index": 3,
+      "phase": "investigate",
+      "action": "executed:get_lineage",
+      "tool_name": "get_lineage",
+      "args_hash": "30071d0cd62b2d88",
+      "evidence_ids": [
+        "ev-001"
+      ],
+      "notes": "edn_isolated",
+      "timestamp": "2026-12-21T16:00:14.311997Z"
+    },
+    {
+      "step_index": 4,
+      "phase": "investigate",
+      "action": "executed:get_metadata",
+      "tool_name": "get_metadata",
+      "args_hash": "119f92a920347bdc",
+      "evidence_ids": [
+        "ev-002"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-21T16:00:14.312087Z"
+    },
+    {
+      "step_index": 5,
+      "phase": "investigate",
+      "action": "executed:fetch_git_diffs",
+      "tool_name": "fetch_git_diffs",
+      "args_hash": "44136fa355b3678a",
+      "evidence_ids": [
+        "ev-003"
+      ],
+      "notes": "recent_diffs_found",
+      "timestamp": "2026-12-21T16:00:14.312175Z"
+    },
+    {
+      "step_index": 6,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-21T16:00:14.711617Z"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool_name": "get_lineage",
+      "args_hash": "30071d0cd62b2d88",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-21T16:00:14.311951Z"
+    },
+    {
+      "tool_name": "get_metadata",
+      "args_hash": "119f92a920347bdc",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-21T16:00:14.312065Z"
+    },
+    {
+      "tool_name": "fetch_git_diffs",
+      "args_hash": "44136fa355b3678a",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-21T16:00:14.312164Z"
+    }
+  ],
+  "usage": {
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "diagnose_v1.md": "926c86e8cad9d759",
+      "extractor_v1.md": "4ab7c540f70e32af",
+      "observe_v1.md": "a441eefb44ec7a6c",
+      "planner_v1.md": "eac4d0bcc0a082aa"
+    },
+    "wall_clock_seconds": 0.4046,
+    "total_tool_calls": 3,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-07642955"
+  }
+}

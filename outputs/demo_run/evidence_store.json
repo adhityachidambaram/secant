@@ -1,0 +1,66 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-21T16:00:14.311788Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "mart_orders",
+      "inspected_nodes": [
+        "mart_orders",
+        "stg_customers",
+        "raw_customers"
+      ],
+      "divergent_nodes": [
+        "mart_orders",
+        "stg_customers",
+        "raw_customers"
+      ],
+      "earliest_divergent_node": "raw_customers"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"mart_orders\", \"stg_customers\", \"raw_customers\"], \"earliest_divergent_node\": \"raw_customers\", \"inspected_nodes\": [\"mart_orders\", \"stg_customers\", \"raw_customers\"], \"target_node\": \"mart_orders\"}",
+    "sha256": "0b698d9c3a827da0596103f63d79eda4f0bd979ee57164489e32585d3da0d00c"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-21T16:00:14.312020Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "mart_orders",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"mart_orders\", \"metadata\": {}}",
+    "sha256": "9ffe7f862ef934d02c6972b26e40cf4a8a55b30a5d5e338b4fe9903a5f853681"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "fetch_git_diffs",
+    "tool_name": "fetch_git_diffs",
+    "collected_at": "2026-12-21T16:00:14.312102Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "repo": null,
+      "diffs": [
+        {
+          "repo": "data-models",
+          "commit": "abc1234",
+          "msg": "rename customer_tier to tier_v2"
+        }
+      ]
+    },
+    "raw_snippet": "{\"diffs\": [{\"commit\": \"abc1234\", \"msg\": \"rename customer_tier to tier_v2\", \"repo\": \"data-models\"}], \"repo\": null}",
+    "sha256": "8713890510023098fa8f769c2044634885df186da2710bd70df96b844afb189d"
+  }
+}
