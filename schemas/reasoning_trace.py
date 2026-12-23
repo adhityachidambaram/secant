@@ -17,6 +17,8 @@ class TraceStep(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
     notes: str = ""
     timestamp: datetime
+    prev_hash: str | None = None
+    step_hash: str | None = None
 
 
 class PlanAuditEntry(BaseModel):
@@ -32,6 +34,7 @@ class PlanAuditEntry(BaseModel):
 class UsageMetrics(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    provider: str = ""
     model_id: str
     temperature: float = 0.0
     seed: int = 42
@@ -41,6 +44,7 @@ class UsageMetrics(BaseModel):
     blocked_tool_calls: int = 0
     total_tokens: int = 0
     loopback_count: int = 0
+    llm_calls_answered: int = 0
 
 
 class ReasoningTrace(BaseModel):

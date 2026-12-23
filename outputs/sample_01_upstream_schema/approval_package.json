@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-e3ca074d",
+  "package_id": "pkg-c7b7565e944c",
   "bundle_id": "sample_01_upstream_schema",
-  "generated_at": "2026-12-22T14:39:56.991772Z",
+  "generated_at": "2026-12-23T05:08:36.003145Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -39,28 +39,139 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Upstream producer altered schema without contract version bump",
-        "status": "INCONCLUSIVE",
+        "check": "schema_fingerprint_changed",
+        "status": "REFUTED",
         "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [],
-        "notes": "Insufficient confirming or refuting evidence."
+        "refuting_evidence_ids": [
+          "ev-001"
+        ],
+        "notes": "check schema_fingerprint_changed"
       },
       {
         "hypothesis_id": "h-2",
         "statement": "Downstream consumer query references deprecated column",
+        "check": null,
         "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": "Insufficient confirming or refuting evidence."
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
       }
     ],
     "confidence_score": 0.45,
     "confidence_band": "LOW",
-    "missing_evidence": [],
+    "missing_evidence": [
+      "logs",
+      "independent reference for the expected value (ledger)"
+    ],
     "tool_failures": []
   },
-  "remediation_recommendation": null,
+  "remediation_recommendation": {
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Evidence does not settle the cause; send back for more investigation or escalate.",
+    "risks": [],
+    "blast_radius": "build_mart_orders, build_stg_customers",
+    "validation_plan": [
+      "re-run the Court once the missing evidence is added: logs, independent reference for the expected value (ledger)"
+    ],
+    "rollback_plan": "nothing applied; nothing to roll back"
+  },
   "proposed_draft_playbook": null,
   "redaction_summary": {},
   "injection_flags": [],
-  "p2_attribution": null
+  "p2_attribution": null,
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "root": "job:build_raw_customers",
+    "confidence": 0.45,
+    "band": "LOW",
+    "calibrated_p": 0.8707,
+    "outcome": "PARTIAL",
+    "missing_evidence": [
+      "logs",
+      "independent reference for the expected value (ledger)"
+    ],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "tables on the path without metrics: ['mart_orders', 'stg_customers']"
+      ]
+    },
+    "reference": {
+      "kind": "none (no ledger and no history)",
+      "value": 1.0
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL before and after a change",
+        "earlier table schema",
+        "source rows filtered back to the earlier day"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV2",
+      "reason": "no observed value or reference to size the gap; 3 failed or partial job(s)"
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "0.4.0",
+      "code_config_sha256": "9383c972484d26df",
+      "playbooks": 9,
+      "model": "none (deterministic rule floor); a model, if added, is declared in usage.json",
+      "prompts": [
+        "narrator.md",
+        "planner.md"
+      ],
+      "seed": "not used (no randomness)",
+      "python": "3.13.18",
+      "duckdb": "2.0.1",
+      "budget_seconds": 900
+    },
+    "suspects": {
+      "change:abc1234": {
+        "verdict": "NOT_TESTABLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE",
+          "LINK": "SUPPORTS"
+        }
+      },
+      "job:build_raw_customers": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS"
+        }
+      },
+      "job:build_stg_customers": {
+        "verdict": "NOT_TESTABLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        }
+      },
+      "job:build_mart_orders": {
+        "verdict": "NOT_TESTABLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        }
+      }
+    }
+  },
+  "plan_hash": "a79e469b07839455facc76b9c9d5af2d63cf43ff960bd93e886772296c83ee90"
 }

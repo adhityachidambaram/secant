@@ -51,3 +51,8 @@ class IncidentBundle(BaseModel):
     fixtures: dict[str, Any] = Field(default_factory=dict)
     simulated_failures: dict[str, str] = Field(default_factory=dict)
     manifest_overrides: dict[str, Any] = Field(default_factory=dict)
+    # Independent reference for the reported value (for example the settlement ledger): {"expected": float, "source": str}.
+    # Without it, false alarms cannot be closed with confidence and the Court never answers HIGH.
+    reference: dict[str, Any] | None = None
+    # Optional folder with the Court's full bundle (snapshot.duckdb, runs, changes, metrics, SQL) when the organisers give one.
+    court_folder: str | None = None

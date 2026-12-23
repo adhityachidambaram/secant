@@ -12,6 +12,8 @@ from schemas.reasoning_trace import UsageMetrics
 class UsageTracker:
     def __init__(self, model_config_path: str | Path = "config/model_config.yaml") -> None:
         cfg = yaml.safe_load(Path(model_config_path).read_text(encoding="utf-8"))
+        from dual_llm.llm_client import resolved_model
+        provider, model_id = resolved_model()  # one model setting: config, overridden only by SECANT_* env vars
         self._start = time.monotonic()
         prompt_hashes: dict[str, str] = {}
         prompts_dir = Path("prompts")
@@ -20,7 +22,8 @@ class UsageTracker:
                 prompt_hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
 
         self.metrics = UsageMetrics(
-            model_id=cfg.get("model_id", "gemini-2.5-flash"),
+            provider=provider,
+            model_id=model_id,
             temperature=float(cfg.get("temperature", 0.0)),
             seed=int(cfg.get("seed", 42)),
             prompt_hashes=prompt_hashes,

@@ -4,12 +4,37 @@ import json
 import os
 from typing import Any
 
-import httpx
-
 from schemas.evidence import EvidenceRecord, HypothesisRecord
 
 
+def _model_config() -> dict:
+    """One source for the model: config/model_config.yaml, overridden only by SECANT_MODEL_ID and SECANT_LLM_PROVIDER."""
+    try:
+        import yaml
+        from pathlib import Path
+        return yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "model_config.yaml").read_text()) or {}
+    except Exception:
+        return {}
+
+
+def resolved_model() -> tuple[str, str]:
+    """(provider, model_id) actually used, so the usage declaration names the model that ran."""
+    cfg = _model_config()
+    model = (os.environ.get("SECANT_MODEL_ID", "") or str(cfg.get("model_id", ""))).strip()
+    provider = (os.environ.get("SECANT_LLM_PROVIDER", "") or str(cfg.get("provider", "gemini"))).strip().lower()
+    return provider, model
+
+
+def _httpx():
+    import httpx  # imported only when a model is actually called, so tests and the Court run without it
+    return httpx
+
+
 def _call_ollama(prompt: str, model_id: str) -> tuple[str | None, int]:
+    try:
+        httpx = _httpx()
+    except ImportError:
+        return None, 0
     base_url = os.environ.get("SECANT_OLLAMA_URL", "http://localhost:11434").rstrip("/")
     try:
         resp = httpx.post(
@@ -26,23 +51,24 @@ def _call_ollama(prompt: str, model_id: str) -> tuple[str | None, int]:
 
 
 def _call_llm(prompt: str, model_id: str | None = None) -> tuple[str | None, int]:
-    resolved_model = (model_id or os.environ.get("SECANT_MODEL_ID", "")).strip() or "gemini-3-flash-preview"
-    provider = os.environ.get("SECANT_LLM_PROVIDER", "gemini").strip().lower()
+    provider, configured = resolved_model()
+    resolved_model_id = (model_id or configured).strip()
+    if not resolved_model_id:
+        return None, 0
     if provider == "ollama":
-        ollama_model = os.environ.get("SECANT_MODEL_ID", "llama3.2")
-        return _call_ollama(prompt, ollama_model)
+        return _call_ollama(prompt, resolved_model_id)
 
     api_key = os.environ.get("SECANT_API_KEY", "").strip()
     if not api_key:
         return None, 0
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{resolved_model}:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{resolved_model_id}:generateContent?key={api_key}"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.0},
     }
     try:
-        resp = httpx.post(url, json=body, timeout=20.0)
+        resp = _httpx().post(url, json=body, timeout=20.0)
         resp.raise_for_status()
         data = resp.json()
         text = data["candidates"][0]["content"]["parts"][0]["text"]

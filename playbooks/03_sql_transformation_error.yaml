@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - Recent SQL commit introduced logic or syntax defect
   - Unexpected null or duplicate key in source data triggered runtime error
+hypothesis_checks:
+  - "commit_touches_logged_file"
+  - ""
 investigation_steps:
   - step_id: step_logs
     tool_name: get_logs

@@ -73,3 +73,7 @@ class ApprovalPackage(BaseModel):
     redaction_summary: dict[str, int] = Field(default_factory=dict)
     injection_flags: list[str] = Field(default_factory=list)
     p2_attribution: AttributionReport | None = None
+    # The Court's verdict: the only part allowed to name a cause; every test result per suspect is kept.
+    court: dict[str, Any] | None = None
+    # Hash of what the engineer approves; a decision on an older hash is refused (agent/gate.py record_decision).
+    plan_hash: str | None = None

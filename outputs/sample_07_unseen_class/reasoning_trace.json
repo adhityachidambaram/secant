@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-1799856a",
+  "trace_id": "trace-19772808a302",
   "bundle_id": "sample_07_unseen_class",
   "steps": [
     {
@@ -10,7 +10,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "Classified as fallback (playbook-vocabulary score 0.53) from signal 'Clock skew and TLS handshake drift'.",
-      "timestamp": "2026-12-22T14:43:01.601988Z"
+      "timestamp": "2026-12-23T05:08:36.324724Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "10e18efa73a08b53cd81c9417d8e4ff8d48e9798faf8bcd5ef18ca7bd3a3cbdf"
     },
     {
       "step_index": 2,
@@ -20,7 +22,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-22T14:43:01.605887Z"
+      "timestamp": "2026-12-23T05:08:36.326762Z",
+      "prev_hash": "10e18efa73a08b53cd81c9417d8e4ff8d48e9798faf8bcd5ef18ca7bd3a3cbdf",
+      "step_hash": "70e19e692d5fc902f2a7f10e6dcc34a8890994127c704de8b60147002a905fef"
     },
     {
       "step_index": 3,
@@ -31,8 +35,10 @@
       "evidence_ids": [
         "ev-001"
       ],
-      "notes": "",
-      "timestamp": "2026-12-22T14:43:18.474049Z"
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-23T05:08:36.329556Z",
+      "prev_hash": "70e19e692d5fc902f2a7f10e6dcc34a8890994127c704de8b60147002a905fef",
+      "step_hash": "1eff1e326411709a3b51801f87c7a35dce7a0ee321953977e91e718b96815924"
     },
     {
       "step_index": 4,
@@ -43,8 +49,10 @@
       "evidence_ids": [
         "ev-002"
       ],
-      "notes": "TLS cert not yet valid: clock skew +14s",
-      "timestamp": "2026-12-22T14:43:25.110622Z"
+      "notes": "error_logs_found",
+      "timestamp": "2026-12-23T05:08:36.330535Z",
+      "prev_hash": "1eff1e326411709a3b51801f87c7a35dce7a0ee321953977e91e718b96815924",
+      "step_hash": "907ac91135fe4fb537f1ab2bd6e2779d148e8a5a03cae069e9dde95eafff7a1d"
     },
     {
       "step_index": 5,
@@ -56,7 +64,9 @@
         "ev-003"
       ],
       "notes": "metrics_collected",
-      "timestamp": "2026-12-22T14:43:32.998301Z"
+      "timestamp": "2026-12-23T05:08:36.332106Z",
+      "prev_hash": "907ac91135fe4fb537f1ab2bd6e2779d148e8a5a03cae069e9dde95eafff7a1d",
+      "step_hash": "8f1724594bcd4e91a3d8453fe82bfabfd0ca657849ec79f25cd872c3d3b355f0"
     },
     {
       "step_index": 6,
@@ -68,7 +78,9 @@
         "ev-004"
       ],
       "notes": "config_collected",
-      "timestamp": "2026-12-22T14:43:36.843378Z"
+      "timestamp": "2026-12-23T05:08:36.333090Z",
+      "prev_hash": "8f1724594bcd4e91a3d8453fe82bfabfd0ca657849ec79f25cd872c3d3b355f0",
+      "step_hash": "4c2f313f7f513a3560e3f9b087aebc1805cfb656f759960d91f08d5fcf91e594"
     },
     {
       "step_index": 7,
@@ -80,17 +92,33 @@
         "ev-005"
       ],
       "notes": "no_anomaly",
-      "timestamp": "2026-12-22T14:43:41.469400Z"
+      "timestamp": "2026-12-23T05:08:36.333984Z",
+      "prev_hash": "4c2f313f7f513a3560e3f9b087aebc1805cfb656f759960d91f08d5fcf91e594",
+      "step_hash": "52e7fa0560c22264f680a8900d82ba6a0a7bfd1b4694917b477a639b6b3a6683"
     },
     {
       "step_index": 8,
+      "phase": "diagnose",
+      "action": "court:LIKELY_CAUSE:job:build_auth_cluster",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-23T05:08:36.372259Z",
+      "prev_hash": "52e7fa0560c22264f680a8900d82ba6a0a7bfd1b4694917b477a639b6b3a6683",
+      "step_hash": "a76801af8af3c8ea9fdde6a7b88c77a4dd725673bb552b97709d7ca27e108ec0"
+    },
+    {
+      "step_index": 9,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-22T14:44:18.953441Z"
+      "timestamp": "2026-12-23T05:08:36.372819Z",
+      "prev_hash": "a76801af8af3c8ea9fdde6a7b88c77a4dd725673bb552b97709d7ca27e108ec0",
+      "step_hash": "1056cfc2104b6fbad016157849906d1581e06c45498c527e6f56c80de498d41a"
     }
   ],
   "audit_log": [
@@ -99,38 +127,39 @@
       "args_hash": "1e09696f449a404f",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:43:14.357008Z"
+      "timestamp": "2026-12-23T05:08:36.328634Z"
     },
     {
       "tool_name": "get_logs",
       "args_hash": "2a5ff122c67c17c4",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:43:18.474264Z"
+      "timestamp": "2026-12-23T05:08:36.329700Z"
     },
     {
       "tool_name": "get_metrics",
       "args_hash": "2a5ff122c67c17c4",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:43:25.110783Z"
+      "timestamp": "2026-12-23T05:08:36.330635Z"
     },
     {
       "tool_name": "read_config",
       "args_hash": "2a5ff122c67c17c4",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:43:32.998468Z"
+      "timestamp": "2026-12-23T05:08:36.332222Z"
     },
     {
       "tool_name": "fetch_git_diffs",
       "args_hash": "44136fa355b3678a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:43:36.843512Z"
+      "timestamp": "2026-12-23T05:08:36.333149Z"
     }
   ],
   "usage": {
+    "provider": "gemini",
     "model_id": "gemini-2.5-flash",
     "temperature": 0.0,
     "seed": 42,
@@ -140,13 +169,14 @@
       "observe_v1.md": "a441eefb44ec7a6c",
       "planner_v1.md": "eac4d0bcc0a082aa"
     },
-    "wall_clock_seconds": 77.3656,
+    "wall_clock_seconds": 0.0485,
     "total_tool_calls": 5,
     "blocked_tool_calls": 0,
-    "total_tokens": 176,
-    "loopback_count": 0
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
   },
   "snapshots": {
-    "package_id": "pkg-e50ddbd4"
+    "package_id": "pkg-c2013208f7ca"
   }
 }

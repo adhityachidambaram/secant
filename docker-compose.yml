@@ -2,6 +2,7 @@ services:
   secant:
     build: .
     container_name: secant-rca
+    command: ["sh", "-c", "python -m agent --bundle $$BUNDLE --out $$OUT"]
     environment:
       - BUNDLE=${BUNDLE:-bundles/sample_01_upstream_schema.json}
       - OUT=${OUT:-outputs/run}
@@ -12,6 +13,6 @@ services:
       - ./bundles:/app/bundles:ro
   suite:
     build: .
-    command: python -m agent.run_suite
+    command: ["sh", "scripts/run_all.sh"]
     volumes:
       - ./outputs:/app/outputs

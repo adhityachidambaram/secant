@@ -26,7 +26,7 @@
     <div class="header">
       <div>
         <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_01_upstream_schema</code> · Package: <code>pkg-07642955</code></div>
+        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_01_upstream_schema</code> · Package: <code>pkg-c7b7565e944c</code></div>
       </div>
       <span class="badge">pending_human_approval</span>
     </div>
@@ -42,13 +42,44 @@
       </div>
       <div class="card">
         <div class="label">Confidence</div>
-        <div class="value"><span class="badge conf-MEDIUM">MEDIUM (0.75)</span></div>
+        <div class="value"><span class="badge conf-LOW">LOW (0.45)</span></div>
       </div>
     </div>
 
     <p><strong>Symptom:</strong> Downstream mart_orders failed with column customer_tier not found</p>
     <p><strong>Root Cause:</strong> Root cause isolated at upstream node &#39;raw_customers&#39; under Schema or Data-Contract Change.</p>
-    <p><strong>Remediation (Level 1):</strong> <code>null (Level 1 read-only advisor)</code></p>
+    
+    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
+    
+    <p>Evidence does not settle the cause; send back for more investigation or escalate.</p>
+    
+    <p><strong>Validation:</strong> re-run the Court once the missing evidence is added: logs, independent reference for the expected value (ledger) &middot; <strong>Rollback:</strong> nothing applied; nothing to roll back &middot; <strong>Blast radius:</strong> build_mart_orders, build_stg_customers</p>
+    
+    <p><strong>Plan hash:</strong> <code>a79e469b07839455facc76b9c9d5af2d63cf43ff960bd93e886772296c83ee90</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
+
+    
+    
+    <h2>Court verdict: ROOT_CAUSE (LOW, calibrated p 0.87)</h2>
+    <p><strong>Root:</strong> job:build_raw_customers &middot; </p>
+    <p><strong>Missing evidence:</strong> logs, independent reference for the expected value (ledger)</p>
+    
+    <table>
+      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
+      <tbody>
+      
+        <tr><td>change:abc1234</td><td>NOT_TESTABLE</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=NOT_TESTABLE, LINK=SUPPORTS</td></tr>
+      
+        <tr><td>job:build_raw_customers</td><td>CONFIRMED</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=SUPPORTS</td></tr>
+      
+        <tr><td>job:build_stg_customers</td><td>NOT_TESTABLE</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=NOT_TESTABLE</td></tr>
+      
+        <tr><td>job:build_mart_orders</td><td>NOT_TESTABLE</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=NOT_TESTABLE</td></tr>
+      
+      </tbody>
+    </table>
+    
+    
+    
 
     <details open>
       <summary>Verified Claims (1)</summary>
@@ -63,12 +94,25 @@
       <summary>Hypotheses (2)</summary>
       <ul>
         
-        <li><strong>[CONFIRMED]</strong> Upstream producer altered schema without contract version bump</li>
+        <li><strong>[REFUTED]</strong> Upstream producer altered schema without contract version bump</li>
         
         <li><strong>[INCONCLUSIVE]</strong> Downstream consumer query references deprecated column</li>
         
       </ul>
     </details>
+
+    
+    <details open>
+      <summary>Missing Evidence & Tool Failures (2)</summary>
+      <ul>
+        
+        <li>logs</li>
+        
+        <li>independent reference for the expected value (ledger)</li>
+        
+      </ul>
+    </details>
+    
 
     
   </div>

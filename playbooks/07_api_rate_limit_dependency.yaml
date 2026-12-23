@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - External API rate limit exceeded due to burst or missing backoff
   - Third-party dependency experiencing outage or high latency
+hypothesis_checks:
+  - "rate_limit_logged"
+  - ""
 investigation_steps:
   - step_id: step_logs
     tool_name: get_logs

@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-cc1e4815",
+  "trace_id": "trace-cf3c83ed63ef",
   "bundle_id": "sample_06_tool_500_timeout",
   "steps": [
     {
@@ -10,7 +10,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 0.86) from signal 'BigQuery slot contention'.",
-      "timestamp": "2026-12-22T14:42:15.401304Z"
+      "timestamp": "2026-12-23T05:08:36.262522Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "07fe7bff0e740ae6de602579f203faa005527e29e7a8c67049b00ef2d396fd47"
     },
     {
       "step_index": 2,
@@ -20,7 +22,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-22T14:42:15.405062Z"
+      "timestamp": "2026-12-23T05:08:36.263877Z",
+      "prev_hash": "07fe7bff0e740ae6de602579f203faa005527e29e7a8c67049b00ef2d396fd47",
+      "step_hash": "7fe20a7be692fb67036dab3a68c7a8780152e1f03f99ab55bff4a1f9dbcdb30b"
     },
     {
       "step_index": 3,
@@ -30,7 +34,9 @@
       "args_hash": "71279cad94c4cd7d",
       "evidence_ids": [],
       "notes": "HTTP 500 Internal Server Error",
-      "timestamp": "2026-12-22T14:42:45.771443Z"
+      "timestamp": "2026-12-23T05:08:36.264633Z",
+      "prev_hash": "7fe20a7be692fb67036dab3a68c7a8780152e1f03f99ab55bff4a1f9dbcdb30b",
+      "step_hash": "9e1a02f35d0fca85772b91be1e2caad5663d4f6aa97cc64a27c99159ae6a656f"
     },
     {
       "step_index": 4,
@@ -40,7 +46,9 @@
       "args_hash": "71279cad94c4cd7d",
       "evidence_ids": [],
       "notes": "Timeout after 60s",
-      "timestamp": "2026-12-22T14:42:45.771524Z"
+      "timestamp": "2026-12-23T05:08:36.264651Z",
+      "prev_hash": "9e1a02f35d0fca85772b91be1e2caad5663d4f6aa97cc64a27c99159ae6a656f",
+      "step_hash": "42558986301320edc14410825d863fe2519f1aaa7a01f49dba19fe1868c74326"
     },
     {
       "step_index": 5,
@@ -52,17 +60,33 @@
         "ev-001"
       ],
       "notes": "error_logs_found",
-      "timestamp": "2026-12-22T14:42:52.315497Z"
+      "timestamp": "2026-12-23T05:08:36.265457Z",
+      "prev_hash": "42558986301320edc14410825d863fe2519f1aaa7a01f49dba19fe1868c74326",
+      "step_hash": "3ac229e5fcc8476f5eb2d8ed59df00aaf569ea4037ecd65a5c34e609ddcde81b"
     },
     {
       "step_index": 6,
+      "phase": "diagnose",
+      "action": "court:LIKELY_CAUSE:job:build_bq_runner",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-23T05:08:36.299042Z",
+      "prev_hash": "3ac229e5fcc8476f5eb2d8ed59df00aaf569ea4037ecd65a5c34e609ddcde81b",
+      "step_hash": "bafaa28aaa456dcdd61fa48f79e098403b85f40438d181668a225fa259e9f87d"
+    },
+    {
+      "step_index": 7,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-22T14:43:01.547905Z"
+      "timestamp": "2026-12-23T05:08:36.300597Z",
+      "prev_hash": "bafaa28aaa456dcdd61fa48f79e098403b85f40438d181668a225fa259e9f87d",
+      "step_hash": "fafbee9327bf96d8a14f91ca08e3732972b474825bb49069a0d3ad7368541b00"
     }
   ],
   "audit_log": [
@@ -71,24 +95,25 @@
       "args_hash": "71279cad94c4cd7d",
       "status": "failed",
       "reason": "HTTP 500 Internal Server Error",
-      "timestamp": "2026-12-22T14:42:45.771412Z"
+      "timestamp": "2026-12-23T05:08:36.264619Z"
     },
     {
       "tool_name": "read_config",
       "args_hash": "71279cad94c4cd7d",
       "status": "failed",
       "reason": "Timeout after 60s",
-      "timestamp": "2026-12-22T14:42:45.771514Z"
+      "timestamp": "2026-12-23T05:08:36.264648Z"
     },
     {
       "tool_name": "get_logs",
       "args_hash": "71279cad94c4cd7d",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:42:45.771711Z"
+      "timestamp": "2026-12-23T05:08:36.264764Z"
     }
   ],
   "usage": {
+    "provider": "gemini",
     "model_id": "gemini-2.5-flash",
     "temperature": 0.0,
     "seed": 42,
@@ -98,13 +123,14 @@
       "observe_v1.md": "a441eefb44ec7a6c",
       "planner_v1.md": "eac4d0bcc0a082aa"
     },
-    "wall_clock_seconds": 46.1556,
+    "wall_clock_seconds": 0.0384,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
-    "total_tokens": 336,
-    "loopback_count": 0
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
   },
   "snapshots": {
-    "package_id": "pkg-c9a1b347"
+    "package_id": "pkg-eb67ad6199a5"
   }
 }

@@ -27,11 +27,13 @@ def run_investigate(
     assert state.observe is not None
 
     if not state.hypotheses:
+        checks = state.playbook.hypothesis_checks
         for idx, stmt in enumerate(state.playbook.initial_hypotheses, start=1):
             state.hypotheses.append(
                 HypothesisRecord(
                     hypothesis_id=f"h-{idx}",
                     statement=stmt,
+                    check=(checks[idx - 1] or None) if idx <= len(checks) else None,
                     status=HypothesisStatus.OPEN,
                 )
             )
@@ -120,6 +122,7 @@ def run_investigate(
         remaining_tools = [t for t in CONNECTOR_REGISTRY if t not in {e.tool_name for e in state.evidence_store.values()}]
         chosen, tokens = choose_next_tools(remaining_tools, state.hypotheses, max_tools=2)
         tracker.metrics.total_tokens += tokens
+        tracker.metrics.llm_calls_answered += int(tokens > 0)
         if chosen:
             state.steps.append(
                 TraceStep(
@@ -132,6 +135,7 @@ def run_investigate(
 
     review, rev_tokens = review_evidence_with_llm(state.evidence_store, state.hypotheses)
     tracker.metrics.total_tokens += rev_tokens
+    tracker.metrics.llm_calls_answered += int(rev_tokens > 0)
     if review:
         state.steps.append(
             TraceStep(

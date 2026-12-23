@@ -41,9 +41,9 @@ SECANT routes incidents via declarative YAML playbooks validated by `schemas/pla
 - `05_auth_permissions_connectivity.yaml` — Auth, secret, and connectivity failures
 - `06_infra_config_change.yaml` — Infrastructure and config changes
 - `07_api_rate_limit_dependency.yaml` — Rate limits and downstream dependency errors
-- `08_data_quality_source_condition.yaml` — Malformed source data
+- `08_data_quality_source_condition.yaml` — Malformed source data, and silent data errors (jobs SUCCESS, numbers wrong)
 - `09_framework_app_code_defect.yaml` — Application/framework code defects
-- `10_silent_data_corruption.yaml` — Silent data errors (P2 counterfactual attribution)
+- (Removed Dec 23: `10_silent_data_corruption.yaml`. The Court tests silent errors in every class; P2 attribution runs from `p2/contracts/`. See `MERGE_MANIFEST.md` R4.)
 
 ### Unseen Classes (`fallback.yaml`)
 When no specialized playbook matches, `fallback.yaml` activates with `is_fallback: true`, requiring `min_independent_sources: 3` and capping confidence at `0.40` (`C_max = 0.40`).

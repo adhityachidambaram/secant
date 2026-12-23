@@ -53,7 +53,7 @@ def test_varied_wording_classifies_accurately():
             "Silent data corruption in revenue ledger",
             "Reconciliation gap found between orders and payments",
             "revenue_mart",
-            "silent_data_corruption",
+            "08_data_quality_source_condition",  # playbook 10 removed; silent errors route here and the Court decides
         ),
     ]
     for idx, (title, desc, comp, expected) in enumerate(cases):

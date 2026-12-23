@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-4e733c78",
+  "trace_id": "trace-6a01f9994068",
   "bundle_id": "sample_05_weak_evidence",
   "steps": [
     {
@@ -10,7 +10,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 1.14) from signal 'Pipeline row count drop in warehouse_load'.",
-      "timestamp": "2026-12-22T14:41:25.640126Z"
+      "timestamp": "2026-12-23T05:08:36.204279Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "0addb609892547b154cccaeee6303fd7ad2abfa7bfffec480abc9e8441ed6b83"
     },
     {
       "step_index": 2,
@@ -20,7 +22,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-22T14:41:25.643146Z"
+      "timestamp": "2026-12-23T05:08:36.205643Z",
+      "prev_hash": "0addb609892547b154cccaeee6303fd7ad2abfa7bfffec480abc9e8441ed6b83",
+      "step_hash": "7fce57ed7c52101dd31a1f0f3e2550e2b57e7360444fec3faf9514899ab7b519"
     },
     {
       "step_index": 3,
@@ -31,8 +35,10 @@
       "evidence_ids": [
         "ev-001"
       ],
-      "notes": "",
-      "timestamp": "2026-12-22T14:42:00.489275Z"
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-23T05:08:36.207158Z",
+      "prev_hash": "7fce57ed7c52101dd31a1f0f3e2550e2b57e7360444fec3faf9514899ab7b519",
+      "step_hash": "570119e638f6afb78ea9bbc7617b867ab873aa434ed7a7f7c7033a0daa0fdfe4"
     },
     {
       "step_index": 4,
@@ -42,7 +48,9 @@
       "args_hash": "3c0ffe723c5c742e",
       "evidence_ids": [],
       "notes": "404 Log archive not retained",
-      "timestamp": "2026-12-22T14:42:00.489451Z"
+      "timestamp": "2026-12-23T05:08:36.207191Z",
+      "prev_hash": "570119e638f6afb78ea9bbc7617b867ab873aa434ed7a7f7c7033a0daa0fdfe4",
+      "step_hash": "cb1798a72b70f0e1f6fcb442f5389232f30f932ccf5b1ba1f80646f38a516a82"
     },
     {
       "step_index": 5,
@@ -54,17 +62,33 @@
         "ev-002"
       ],
       "notes": "metrics_collected",
-      "timestamp": "2026-12-22T14:42:04.014835Z"
+      "timestamp": "2026-12-23T05:08:36.208000Z",
+      "prev_hash": "cb1798a72b70f0e1f6fcb442f5389232f30f932ccf5b1ba1f80646f38a516a82",
+      "step_hash": "5c88ca03cd3d2c8b44e4acbc56ad60647df2b9fe621faa6107bb18963032cdb0"
     },
     {
       "step_index": 6,
+      "phase": "diagnose",
+      "action": "court:LIKELY_CAUSE:job:build_warehouse_load",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-23T05:08:36.244300Z",
+      "prev_hash": "5c88ca03cd3d2c8b44e4acbc56ad60647df2b9fe621faa6107bb18963032cdb0",
+      "step_hash": "79fb214fc1b267b1598956b557dfc52eef382a4c93eb1607470359ab5a70a58a"
+    },
+    {
+      "step_index": 7,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-22T14:42:15.368960Z"
+      "timestamp": "2026-12-23T05:08:36.244877Z",
+      "prev_hash": "79fb214fc1b267b1598956b557dfc52eef382a4c93eb1607470359ab5a70a58a",
+      "step_hash": "fe675ebb2188cdad781d85159035d17d532f2b3ebd827bf2470d6c50d257d3b9"
     }
   ],
   "audit_log": [
@@ -73,24 +97,25 @@
       "args_hash": "89c25549062fb257",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:41:56.020269Z"
+      "timestamp": "2026-12-23T05:08:36.206500Z"
     },
     {
       "tool_name": "get_logs",
       "args_hash": "3c0ffe723c5c742e",
       "status": "failed",
       "reason": "404 Log archive not retained",
-      "timestamp": "2026-12-22T14:42:00.489413Z"
+      "timestamp": "2026-12-23T05:08:36.207183Z"
     },
     {
       "tool_name": "get_metrics",
       "args_hash": "3c0ffe723c5c742e",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-22T14:42:00.489988Z"
+      "timestamp": "2026-12-23T05:08:36.207328Z"
     }
   ],
   "usage": {
+    "provider": "gemini",
     "model_id": "gemini-2.5-flash",
     "temperature": 0.0,
     "seed": 42,
@@ -100,13 +125,14 @@
       "observe_v1.md": "a441eefb44ec7a6c",
       "planner_v1.md": "eac4d0bcc0a082aa"
     },
-    "wall_clock_seconds": 49.7385,
+    "wall_clock_seconds": 0.0409,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
-    "total_tokens": 382,
-    "loopback_count": 0
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
   },
   "snapshots": {
-    "package_id": "pkg-f3336b1a"
+    "package_id": "pkg-93bf2b5af3e6"
   }
 }

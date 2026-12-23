@@ -31,6 +31,8 @@ class Playbook(BaseModel):
     confidence_cap: float = Field(default=1.0, ge=0.0, le=1.0)
     detection_signals: list[str] = Field(default_factory=list)
     initial_hypotheses: list[str] = Field(default_factory=list)
+    # One evidence check per hypothesis, by name from harness.checks.CHECKS; empty means the Court decides.
+    hypothesis_checks: list[str] = Field(default_factory=list)
     investigation_steps: list[PlaybookStep] = Field(default_factory=list)
     falsification_checks: list[str] = Field(default_factory=list)
     is_fallback: bool = False

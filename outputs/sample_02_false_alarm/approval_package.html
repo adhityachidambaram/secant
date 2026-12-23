@@ -26,7 +26,7 @@
     <div class="header">
       <div>
         <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_02_false_alarm</code> · Package: <code>pkg-dc18f349</code></div>
+        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_02_false_alarm</code> · Package: <code>pkg-375d96d3e73b</code></div>
       </div>
       <span class="badge">pending_human_approval</span>
     </div>
@@ -48,7 +48,30 @@
 
     <p><strong>Symptom:</strong> Latency spiked for 15s and self-recovered</p>
     <p><strong>Root Cause:</strong> No active incident; transient signal self-recovered.</p>
-    <p><strong>Remediation (Level 1):</strong> <code>null (Level 1 read-only advisor)</code></p>
+    
+    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
+    
+    <p>No change proposed (false alarm, or no verdict to act on).</p>
+    
+    <p><strong>Plan hash:</strong> <code>b22c642bf4d7ade1720f10843c049825600f6534a57ed1914324cdd3bb9b18e1</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
+
+    
+    
+    <h2>Court verdict: LIKELY_CAUSE (LOW, calibrated p 0.87)</h2>
+    <p><strong>Root:</strong> job:build_api_gateway &middot; </p>
+    <p><strong>Missing evidence:</strong> data-quality metrics, change history, logs, independent reference for the expected value (ledger)</p>
+    
+    <table>
+      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
+      <tbody>
+      
+        <tr><td>job:build_api_gateway</td><td>PLAUSIBLE</td><td>T7c=SUPPORTS</td></tr>
+      
+      </tbody>
+    </table>
+    
+    
+    
 
     <details open>
       <summary>Verified Claims (0)</summary>

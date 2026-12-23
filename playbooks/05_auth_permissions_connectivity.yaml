@@ -13,6 +13,9 @@ detection_signals:
 initial_hypotheses:
   - Secret or API key rotated in one service but stale in another
   - IAM role or firewall rule revoked required access
+hypothesis_checks:
+  - "auth_error_logged"
+  - ""
 investigation_steps:
   - step_id: step_logs
     tool_name: get_logs

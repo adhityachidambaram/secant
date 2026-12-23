@@ -12,6 +12,36 @@
 
 </div>
 
+## 🧩 Merged build (Dec 23): team pipeline + the Court
+
+This branch keeps the team's pipeline and adds the **Court**: a deterministic, read-only engine that lists every suspect
+and tests each one with code (timing, lineage, healthy output, novelty, siblings, undo replay, precedent, input symptom).
+Only a passing test can name a cause. The team's confidence score still runs, but it can never be higher than the Court's band.
+Every blue (kept), green (added) and red (removed) item is mapped to files and tests in [MERGE_MANIFEST.md](MERGE_MANIFEST.md).
+
+**One command:** `sh scripts/run_all.sh` (or `docker build -t secant . && docker run --rm -v "$PWD/outputs:/app/outputs" secant`).
+It runs all tests, every bundle in `bundles/`, a Court demo incident, the usage declaration and a quick benchmark with baselines.
+
+| What changed | Where |
+| :--- | :--- |
+| Court engine, its playbooks, prompts and 47 tests | `secant_court/`, `tests/test_secant_court.py` |
+| Bundle → Court adapter (assumptions listed in each folder) | `tools/adapter.py`, `agent/court.py` |
+| Court verdict, plan hash and Level 2 proposed fix in every package | `agent/graph.py`, `agent/gate.py`, `schemas/approval_package.py` |
+| Human decision bound to the plan hash (approve / reject / send back) | `agent/decide.py`, `agent/gate.py` |
+| False alarm needs evidence (reference within 0.5%, or a recorded recovery and no failed node) | `agent/observe.py`, `schemas/incident_bundle.py` (`reference`) |
+| Hash-chained trace, repeatable ids | `agent/graph.py`, `schemas/reasoning_trace.py` |
+| Hidden-instruction decoding; more secret formats; email and IP masking in the Court | `guardrails/injection_guard.py`, `config/redaction_patterns.yaml`, `secant_court/court.py` |
+| Evidence-only hypothesis checks (keyword verdicts removed) | `harness/checks.py`, `playbooks/*.yaml` (`hypothesis_checks`) |
+| P2 table names and interventions moved into a metric contract | `p2/contracts/revenue.yaml`, `p2/contract.py` |
+| One model setting; usage declaration generated from the run | `config/model_config.yaml`, `dual_llm/llm_client.py`, `scripts/usage_declaration.py` |
+| Model baselines (spec S1): one call, tool agent, Court, Court off | `bench/baselines.py` |
+
+**Honest note on the sample bundles:** the 8 bundles carry no ledger and no snapshot, so the Court caps them at LOW and
+proposes "send back for more evidence". The Court's strength shows on full bundles: `outputs/court_demo/` and the benchmark
+(809/810 on the 10 main sets, 0/860 confidently wrong; see `python -m secant_court.bench --help`).
+
+---
+
 ## ⚡ Why Secant?
 
 Modern data platforms chain together pipelines, ingestion frameworks, cloud services, and transformation code. When something breaks, alerts fire on **downstream symptoms** several hops away from the real fault.
@@ -135,19 +165,19 @@ pytest -q
 
 ## ✅ Rules 1–11 Traceability
 
-| Rule | Hackathon Requirement | Primary Implementation | Verification |
+| Rule | Hackathon requirement | Implementation | Verification |
 | :---: | :--- | :--- | :--- |
-| **1** | Read-only investigation; writes blocked & logged | `tools/readonly_proxy.py`, `harness/manifest_lock.py` | `tests/test_readonly.py` |
-| **2** | Mandatory human approval gate | `agent/gate.py`, `schemas/approval_package.py` | `tests/test_gate.py` |
-| **3** | No hard-coding to IDs, error strings, or tables | `playbooks/*.yaml`, `agent/router.py` | `tests/test_no_hardcoding.py` |
-| **4** | Evidence grounding; zero fabricated claims | `claims/renderer.py`, `guardrails/citation_verifier.py` | `tests/test_citations.py` |
-| **5** | Framework-driven playbooks + fallback + guide | `playbooks/`, `fallback.yaml`, `docs/adding_a_failure_class.md` | `tests/test_playbooks.py` |
-| **6** | Untrusted data handling & injection flagging | `dual_llm/planner.py`, `extractor.py`, `injection_guard.py` | `tests/test_injection.py` |
-| **7** | Sensitive data & PII masking pre-LLM | `guardrails/redactor.py`, `config/redaction_patterns.yaml` | `tests/test_redaction.py` |
-| **8** | Honest uncertainty + missing-evidence list | `guardrails/uncertainty_checker.py`, `closure_gate.py` | `tests/test_uncertainty.py` |
-| **9** | Time & cost budget tracking (900s guideline) | `config/budgets.yaml`, `telemetry/usage_tracker.py` | `outputs/*/usage_report.json` |
-| **10** | Reproducibility (model, seed, hashes, Docker) | `config/model_config.yaml`, `harness/replay.py`, `Dockerfile` | Zero-token replay diff |
-| **11** | Original work, OSS licensing & attribution | `LICENSE`, `THIRD_PARTY.md` | Commit history |
+| **1** | Read-only investigation; writes blocked and logged | `tools/readonly_proxy.py`, `harness/manifest_lock.py`, `secant_court/court.py` (snapshot opened read-only) | `tests/test_readonly.py`, `tests/test_secant_court.py` |
+| **2** | Mandatory human approval gate | `agent/gate.py` (`record_decision`, plan hash), `agent/decide.py`; fix labelled `PROPOSED_NOT_APPLIED` | `tests/test_gate.py`, `tests/test_merge.py::test_gate_refuses_a_stale_plan_and_never_applies` |
+| **3** | No hard-coding to ids, error strings or tables | `playbooks/*.yaml`, `p2/contracts/revenue.yaml`, Court suspect census | `tests/test_no_hardcoding.py`, `tests/test_merge.py::test_engine_code_names_no_tables`, `tests/p2/` |
+| **4** | Evidence grounding; no fabricated claims | `claims/renderer.py`, `guardrails/citation_verifier.py`, Court tests per suspect | `tests/test_citations.py`, `tests/test_secant_court.py` |
+| **5** | Framework playbooks + fallback + guide | `playbooks/`, `fallback.yaml`, `secant_court/playbooks/`, `docs/adding_a_failure_class.md` | `tests/test_playbooks.py` |
+| **6** | Untrusted data and injection flagging | `dual_llm/`, `guardrails/injection_guard.py` (decoded views), Court `is_injection` | `tests/test_injection.py`, `tests/test_secant_court.py` |
+| **7** | Secrets and PII masked before any model | `guardrails/redactor.py`, `config/redaction_patterns.yaml`, Court `SECRET_PATTERNS` (email, IP) | `tests/test_redaction.py`, `tests/test_regressions.py` |
+| **8** | Honest uncertainty and missing evidence | `guardrails/uncertainty_checker.py`, `harness/closure_gate.py`, Court caps and calibration | `tests/test_uncertainty.py`, `tests/test_merge.py::test_court_caps_the_team_pipeline_band_when_no_test_supports_it` |
+| **9** | Time and cost budget tracking | `config/budgets.yaml`, `telemetry/usage_tracker.py`, Court `usage` block | `outputs/*/usage.json`, `docs/usage_declaration.md` |
+| **10** | Reproducibility (model, seed, hashes, Docker) | `config/model_config.yaml` (one setting), `harness/replay.py`, hash-chained trace, `Dockerfile` | `tests/test_merge.py::test_runs_are_repeatable_ids_do_not_change`, `::test_trace_is_hash_chained` |
+| **11** | Original work, licences and attribution | `LICENSE`, `THIRD_PARTY.md`, `MERGE_MANIFEST.md` | Commit history |
 
 ---
 
@@ -168,10 +198,10 @@ Run `python -m agent.run_suite` to compare **Baseline Mode** (single-channel ReA
 
 ## 🔍 P2: Silent Data Corruption & Counterfactual Attribution
 
-When jobs report `SUCCESS` but numbers disagree with an independent reference ledger, `playbooks/10_silent_data_corruption.yaml` and `p2/` run a deterministic, zero-API-key counterfactual pipeline:
+When jobs report `SUCCESS` but numbers disagree with an independent reference ledger, the Court (in every playbook class) and `p2/` run a deterministic, zero-API-key counterfactual pipeline:
 
 - **Locked Read-Only Snapshot (`p2/snapshot.py`)**: Opens frozen DuckDB snapshots with `read_only=True`, `enable_external_access=false`, `lock_configuration=true`, and SHA-256 hashing.
-- **Reconciliation (`p2/reconcile.py`)**: Compares dashboard revenue against the independent payment settlement ledger.
+- **Reconciliation (`p2/reconcile.py`)**: Compares the reported value against the independent reference; the SQL lives in `p2/contracts/revenue.yaml`, not in code.
 - **Counterfactual Replay (`p2/counterfactual.py`)**: Replays fixed-catalogue interventions (`use_reference_fx`, `keep_unmatched_orders`, `previous_query_version`) with a baseline fidelity gate.
 - **Shapley Attribution & Verdicts (`p2/attribution.py`, `p2/verdicts.py`)**: Computes exact Shapley shares and unexplained residual, returning `VERIFIED`, `PARTIAL`, `INCONCLUSIVE`, or `NO_CORRUPTION_FOUND`.
   - **Worked Example (`₹5,00,000` vs. `₹4,88,000`)**: Attributes `₹6,050` (FX), `₹3,950` (JOIN), `₹0` (deployment), and `₹2,000` residual → `PARTIAL`.
@@ -180,9 +210,9 @@ When jobs report `SUCCESS` but numbers disagree with an independent reference le
 ### One-Command Setup & Verification
 ```powershell
 bash setup.sh        # Linux/macOS/Docker host (or .\setup.ps1 on Windows). Installs deps, verifies tools_manifest.lock.json, runs agent.run_suite
-python -m pytest -q  # 23 passed (core harness, Phase 1 regressions, P2 counterfactual MVP)
+python -m pytest -q  # 83 passed (team suite, P2, merge tests, and the Court's 47)
 ```
-One incident in Docker: `docker compose run --rm secant` (set `BUNDLE=` to choose). Full suite: `docker compose run --rm suite`.
+One incident in Docker: `docker compose run --rm secant` (set `BUNDLE=` to choose). Full run (tests, all bundles, Court demo, usage declaration, baselines): `docker compose run --rm suite`.
 
 See [docs/design_document.md](docs/design_document.md) for the 4-page architecture and safety specification.
 

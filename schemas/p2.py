@@ -5,7 +5,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 
-InterventionType = Literal[
+InterventionType = str  # names come from the metric contract (p2/contracts/*.yaml)
+_OLD_INTERVENTIONS = Literal[
     "use_reference_fx",
     "keep_unmatched_orders",
     "previous_query_version",

@@ -26,7 +26,7 @@
     <div class="header">
       <div>
         <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_06_tool_500_timeout</code> · Package: <code>pkg-c9a1b347</code></div>
+        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_06_tool_500_timeout</code> · Package: <code>pkg-eb67ad6199a5</code></div>
       </div>
       <span class="badge">pending_human_approval</span>
     </div>
@@ -48,7 +48,32 @@
 
     <p><strong>Symptom:</strong> Query latency spiked</p>
     <p><strong>Root Cause:</strong> Undetermined: insufficient confirming evidence.</p>
-    <p><strong>Remediation (Level 1):</strong> <code>null (Level 1 read-only advisor)</code></p>
+    
+    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
+    
+    <p>Evidence does not settle the cause; send back for more investigation or escalate.</p>
+    
+    <p><strong>Validation:</strong> re-run the Court once the missing evidence is added: data-quality metrics, change history, independent reference for the expected value (ledger) &middot; <strong>Rollback:</strong> nothing applied; nothing to roll back &middot; <strong>Blast radius:</strong> unknown</p>
+    
+    <p><strong>Plan hash:</strong> <code>708328bfcaa6d24ff52c89c2c6e3b9b42bebcda1931db251477bb0e361e0ccbe</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
+
+    
+    
+    <h2>Court verdict: LIKELY_CAUSE (LOW, calibrated p 0.87)</h2>
+    <p><strong>Root:</strong> job:build_bq_runner &middot; </p>
+    <p><strong>Missing evidence:</strong> data-quality metrics, change history, independent reference for the expected value (ledger)</p>
+    
+    <table>
+      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
+      <tbody>
+      
+        <tr><td>job:build_bq_runner</td><td>PLAUSIBLE</td><td>T7c=SUPPORTS</td></tr>
+      
+      </tbody>
+    </table>
+    
+    
+    
 
     <details open>
       <summary>Verified Claims (1)</summary>
@@ -72,12 +97,18 @@
 
     
     <details open>
-      <summary>Missing Evidence & Tool Failures (2)</summary>
+      <summary>Missing Evidence & Tool Failures (5)</summary>
       <ul>
         
         <li>get_metrics: HTTP 500 Internal Server Error</li>
         
         <li>read_config: Timeout after 60s</li>
+        
+        <li>data-quality metrics</li>
+        
+        <li>change history</li>
+        
+        <li>independent reference for the expected value (ledger)</li>
         
       </ul>
     </details>

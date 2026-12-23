@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - Upstream producer altered schema without contract version bump
   - Downstream consumer query references deprecated column
+hypothesis_checks:
+  - "schema_fingerprint_changed"
+  - ""
 investigation_steps:
   - step_id: step_lineage
     tool_name: get_lineage

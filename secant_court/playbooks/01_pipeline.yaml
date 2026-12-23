@@ -1,0 +1,8 @@
+domain: "1 Data pipeline failure"
+family: resource
+patterns: ['exit code 137', 'out of memory', '\boom\b', 'worker lost']
+shared_by: ""
+suspect_kinds: []
+fixes: [config, infra, wait, escalate]
+validate: rerun the job on the same input; row counts back in the healthy range
+vocabulary: [memory, oom, killed, worker, container, disk, spill]

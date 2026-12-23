@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - Upstream task or table failed before downstream execution
   - Worker OOM or resource exhaustion during transformation
+hypothesis_checks:
+  - "lineage_edn_on_path"
+  - "memory_saturated"
 investigation_steps:
   - step_id: step_lineage
     tool_name: get_lineage

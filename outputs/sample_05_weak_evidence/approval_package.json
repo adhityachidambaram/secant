@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-f3336b1a",
+  "package_id": "pkg-93bf2b5af3e6",
   "bundle_id": "sample_05_weak_evidence",
-  "generated_at": "2026-12-22T14:42:15.368918Z",
+  "generated_at": "2026-12-23T05:08:36.244348Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -38,37 +38,122 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Upstream task or table failed before downstream execution",
+        "check": "lineage_edn_on_path",
         "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": "Insufficient confirming or refuting evidence."
+        "notes": "No check result; the Court's tests decide."
       },
       {
         "hypothesis_id": "h-2",
         "statement": "Worker OOM or resource exhaustion during transformation",
+        "check": "memory_saturated",
         "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": "Insufficient confirming or refuting evidence."
+        "notes": "No check result; the Court's tests decide."
       }
     ],
     "confidence_score": 0.45,
     "confidence_band": "LOW",
     "missing_evidence": [
-      "get_logs: 404 Log archive not retained"
+      "get_logs: 404 Log archive not retained",
+      "data-quality metrics",
+      "change history",
+      "logs",
+      "independent reference for the expected value (ledger)"
     ],
     "tool_failures": [
       {
         "source": "get_logs",
         "tool_name": "get_logs",
         "reason": "404 Log archive not retained",
-        "occurred_at": "2026-12-22T14:42:00.489347Z"
+        "occurred_at": "2026-12-23T05:08:36.207174Z"
       }
     ]
   },
-  "remediation_recommendation": null,
+  "remediation_recommendation": {
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Evidence does not settle the cause; send back for more investigation or escalate.",
+    "risks": [],
+    "blast_radius": "unknown",
+    "validation_plan": [
+      "re-run the Court once the missing evidence is added: data-quality metrics, change history, logs, independent reference for the expected value (ledger)"
+    ],
+    "rollback_plan": "nothing applied; nothing to roll back"
+  },
   "proposed_draft_playbook": null,
   "redaction_summary": {},
   "injection_flags": [],
-  "p2_attribution": null
+  "p2_attribution": null,
+  "court": {
+    "verdict": "LIKELY_CAUSE",
+    "root": "job:build_warehouse_load",
+    "confidence": 0.45,
+    "band": "LOW",
+    "calibrated_p": 0.8707,
+    "outcome": "INCONCLUSIVE",
+    "missing_evidence": [
+      "data-quality metrics",
+      "change history",
+      "logs",
+      "independent reference for the expected value (ledger)"
+    ],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "tables on the path without metrics: ['warehouse_load']"
+      ]
+    },
+    "reference": {
+      "kind": "none (no ledger and no history)",
+      "value": 1.0
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL before and after a change",
+        "earlier table schema",
+        "source rows filtered back to the earlier day"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV2",
+      "reason": "no observed value or reference to size the gap; 0 failed or partial job(s)"
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "0.4.0",
+      "code_config_sha256": "9383c972484d26df",
+      "playbooks": 9,
+      "model": "none (deterministic rule floor); a model, if added, is declared in usage.json",
+      "prompts": [
+        "narrator.md",
+        "planner.md"
+      ],
+      "seed": "not used (no randomness)",
+      "python": "3.13.18",
+      "duckdb": "2.0.1",
+      "budget_seconds": 900
+    },
+    "suspects": {
+      "job:build_warehouse_load": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T7c": "SUPPORTS"
+        }
+      }
+    }
+  },
+  "plan_hash": "71520ef72b1fc04275ea180c5df13815e9933cd3f486d206f4208f56fa24faaf"
 }

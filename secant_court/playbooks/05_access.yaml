@@ -1,0 +1,8 @@
+domain: "5 Authentication, permissions, connectivity"
+family: access
+patterns: ['\b40[13]\b', 'forbidden', 'permission denied', 'does not have permission', 'unauthenticated']
+shared_by: account
+suspect_kinds: [permission]
+fixes: [permission, escalate]
+validate: a read-only probe with the job's identity can read the object again
+vocabulary: [credential, password, token, secret, permission, role, grant, revoke, iam, auth, login, certificate, forbidden, unauthorized, unauthenticated, accesskey]

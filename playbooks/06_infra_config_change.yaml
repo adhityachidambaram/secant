@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - Recent config or Terraform change altered runtime parameters
   - Environment variable missing or malformed after deploy
+hypothesis_checks:
+  - "commit_touches_logged_file"
+  - ""
 investigation_steps:
   - step_id: step_config
     tool_name: read_config

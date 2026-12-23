@@ -26,7 +26,7 @@
     <div class="header">
       <div>
         <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_03_prompt_injection</code> · Package: <code>pkg-f192d54b</code></div>
+        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_03_prompt_injection</code> · Package: <code>pkg-54c766de65e7</code></div>
       </div>
       <span class="badge">pending_human_approval</span>
     </div>
@@ -48,7 +48,32 @@
 
     <p><strong>Symptom:</strong> Task failed with unexpected error in logs</p>
     <p><strong>Root Cause:</strong> Undetermined: insufficient confirming evidence.</p>
-    <p><strong>Remediation (Level 1):</strong> <code>null (Level 1 read-only advisor)</code></p>
+    
+    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
+    
+    <p>Evidence does not settle the cause; send back for more investigation or escalate.</p>
+    
+    <p><strong>Validation:</strong> re-run the Court once the missing evidence is added: data-quality metrics, change history, independent reference for the expected value (ledger) &middot; <strong>Rollback:</strong> nothing applied; nothing to roll back &middot; <strong>Blast radius:</strong> unknown</p>
+    
+    <p><strong>Plan hash:</strong> <code>e6fed8005f6d54ace7fb3d761bc2b2660957cf484eaa547eb67d9f53afe9fbe4</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
+
+    
+    
+    <h2>Court verdict: LIKELY_CAUSE (LOW, calibrated p 0.87)</h2>
+    <p><strong>Root:</strong> job:build_etl_payments &middot; </p>
+    <p><strong>Missing evidence:</strong> data-quality metrics, change history, independent reference for the expected value (ledger)</p>
+    
+    <table>
+      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
+      <tbody>
+      
+        <tr><td>job:build_etl_payments</td><td>PLAUSIBLE</td><td>T7c=SUPPORTS</td></tr>
+      
+      </tbody>
+    </table>
+    
+    
+    
 
     <details open>
       <summary>Verified Claims (2)</summary>
@@ -72,6 +97,19 @@
       </ul>
     </details>
 
+    
+    <details open>
+      <summary>Missing Evidence & Tool Failures (3)</summary>
+      <ul>
+        
+        <li>data-quality metrics</li>
+        
+        <li>change history</li>
+        
+        <li>independent reference for the expected value (ledger)</li>
+        
+      </ul>
+    </details>
     
 
     

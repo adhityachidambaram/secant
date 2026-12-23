@@ -10,6 +10,9 @@ detection_signals: []
 initial_hypotheses:
   - Unseen infrastructure, clock, or protocol anomaly
   - Upstream dependency or configuration regression
+hypothesis_checks:
+  - ""
+  - ""
 investigation_steps:
   - step_id: step_lineage
     tool_name: get_lineage

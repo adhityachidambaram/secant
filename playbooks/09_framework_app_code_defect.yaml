@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - Recent application commit introduced a bug
   - Library or framework upgrade caused breaking behavior
+hypothesis_checks:
+  - "commit_touches_logged_file"
+  - ""
 investigation_steps:
   - step_id: step_logs
     tool_name: get_logs

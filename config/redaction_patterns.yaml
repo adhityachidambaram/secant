@@ -20,6 +20,27 @@ patterns:
     placeholder_prefix: REDACTED_PASSWORD
     regex: '(?i)(?:password|passwd|pwd)\s*[:=]\s*["'']?([^\s"'',;]{6,})["'']?'
     group: 1
+  # Added Dec 23 (from the Court's secret list): formats the team list missed.
+  - name: private_key_block
+    placeholder_prefix: REDACTED_PRIVATE_KEY
+    regex: '(-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----)'
+    group: 1
+  - name: github_token
+    placeholder_prefix: REDACTED_GITHUB_TOKEN
+    regex: '\b((?:ghp|gho|ghu|ghs|ghr|github_pat)_[A-Za-z0-9_]{20,})\b'
+    group: 1
+  - name: bearer_header
+    placeholder_prefix: REDACTED_BEARER
+    regex: '(?i)\bBearer\s+([A-Za-z0-9._\-]{8,})'
+    group: 1
+  - name: cloud_secret_assignment
+    placeholder_prefix: REDACTED_CLOUD_SECRET
+    regex: '(?i)(?:aws_secret_access_key|aws_session_token|client[_-]?secret)\s*[:=]\s*["'']?([^\s"'',;]{8,})["'']?'
+    group: 1
+  - name: generic_secret_token_assignment
+    placeholder_prefix: REDACTED_SECRET
+    regex: '(?i)\b(?:secret|token)\s*[:=]\s*["'']?([^\s"'',;]{8,})["'']?'
+    group: 1
   - name: email_address
     placeholder_prefix: REDACTED_EMAIL
     regex: '\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})\b'

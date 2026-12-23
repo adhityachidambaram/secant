@@ -1,0 +1,8 @@
+domain: "7 API failure, rate limit, dependency"
+family: api
+patterns: ['\b429\b', 'too many requests', 'rate limit', 'could not resolve host', 'connection refused']
+shared_by: api
+suspect_kinds: []
+fixes: [wait, config, escalate]
+validate: the dependency answers again; missing pages backfilled and reconciled
+vocabulary: [ratelimit, throttle, quota, 429, backoff, partner, endpoint]

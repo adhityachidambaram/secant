@@ -49,6 +49,7 @@ class HypothesisRecord(BaseModel):
 
     hypothesis_id: str
     statement: str
+    check: str | None = None
     status: HypothesisStatus = HypothesisStatus.OPEN
     supporting_evidence_ids: list[str] = Field(default_factory=list)
     refuting_evidence_ids: list[str] = Field(default_factory=list)

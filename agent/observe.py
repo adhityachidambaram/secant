@@ -67,13 +67,16 @@ def classify_signal(bundle: IncidentBundle, playbooks_dir: str = "playbooks") ->
 
 
 def _is_false_alarm(bundle: IncidentBundle) -> bool:
+    """A false alarm needs evidence: the independent reference agrees (within 0.5%), or a recovery was recorded,
+    and no node on the path failed. Low severity alone is not evidence (removed Dec 23)."""
     sig = bundle.signal
-    if bool(sig.metrics.get("self_recovered")):
-        return True
     unhealthy = [n for n in bundle.lineage_nodes if n.status in ("FAILED", "DEGRADED")]
-    if sig.severity == "INFO" and not unhealthy:
-        return True
-    return False
+    ref = bundle.reference or {}
+    observed = sig.metrics.get("observed")
+    expected = ref.get("expected")
+    if isinstance(observed, (int, float)) and isinstance(expected, (int, float)) and expected:
+        return abs(observed - expected) / abs(expected) < 0.005 and not unhealthy
+    return bool(sig.metrics.get("self_recovered")) and not unhealthy
 
 
 def run_observe(bundle: IncidentBundle) -> ObserveResult:

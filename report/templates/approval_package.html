@@ -48,7 +48,34 @@
 
     <p><strong>Symptom:</strong> {{ package.diagnosis.symptom_summary }}</p>
     <p><strong>Root Cause:</strong> {{ package.diagnosis.root_cause_summary }}</p>
-    <p><strong>Remediation (Level 1):</strong> <code>{{ package.remediation_recommendation or "null (Level 1 read-only advisor)" }}</code></p>
+    {% set r = package.remediation_recommendation %}
+    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
+    {% if r %}
+    <p>{{ r.proposed_change.split("\n")[0] }}</p>
+    {% if "\n" in r.proposed_change %}<pre>{{ r.proposed_change.split("\n", 1)[1] }}</pre>{% endif %}
+    <p><strong>Validation:</strong> {{ r.validation_plan|join("; ") or "none" }} &middot; <strong>Rollback:</strong> {{ r.rollback_plan }} &middot; <strong>Blast radius:</strong> {{ r.blast_radius }}</p>
+    {% else %}
+    <p>No change proposed (false alarm, or no verdict to act on).</p>
+    {% endif %}
+    <p><strong>Plan hash:</strong> <code>{{ package.plan_hash }}</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
+
+    {% if package.court %}
+    {% set c = package.court %}
+    <h2>Court verdict: {{ c.verdict }} ({{ c.band }}{% if c.calibrated_p is not none %}, calibrated p {{ "%.2f"|format(c.calibrated_p) }}{% endif %})</h2>
+    <p><strong>Root:</strong> {{ c.root or "none named" }} &middot; {{ c.why }}</p>
+    {% if c.missing_evidence %}<p><strong>Missing evidence:</strong> {{ c.missing_evidence|join(", ") }}</p>{% endif %}
+    {% if c.suspects %}
+    <table>
+      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
+      <tbody>
+      {% for k, v in c.suspects.items() %}
+        <tr><td>{{ k }}</td><td>{{ v.verdict }}</td><td>{% for t, res in v.tests.items() %}{{ t }}={{ res }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% if c.error %}<p><strong>Court error:</strong> {{ c.error }}</p>{% endif %}
+    {% endif %}
 
     <details open>
       <summary>Verified Claims ({{ package.diagnosis.verified_claims|length }})</summary>

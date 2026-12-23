@@ -12,6 +12,9 @@ detection_signals:
 initial_hypotheses:
   - GCP project quota or slot capacity saturated
   - Regional service degradation or misconfigured endpoint
+hypothesis_checks:
+  - "slot_or_quota_saturated"
+  - ""
 investigation_steps:
   - step_id: step_metrics
     tool_name: get_metrics

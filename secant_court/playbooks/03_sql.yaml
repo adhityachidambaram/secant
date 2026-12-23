@@ -1,0 +1,7 @@
+domain: "3 SQL or transformation error"
+family: sql
+patterns: ['syntax error', 'division by zero', 'conversion error']
+shared_by: ""
+suspect_kinds: [sql]
+fixes: [code]
+validate: the old and new SQL replayed on a read-only copy; the gap to the ledger closes

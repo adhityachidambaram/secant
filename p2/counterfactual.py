@@ -2,22 +2,13 @@ from __future__ import annotations
 
 import duckdb
 
+from p2.contract import DEFAULT_CONTRACT, apply_interventions, load_contract
 from schemas.p2 import CounterfactualResult, InterventionType
 
 
-def _build_replay_sql(interventions: tuple[InterventionType, ...]) -> str:
-    fx_table = "fx_reference" if "use_reference_fx" in interventions else "fx_used"
-    join_type = "LEFT JOIN" if "keep_unmatched_orders" in interventions else "JOIN"
-    # previous_query_version only changed formatting in the worked example; SQL logic is identical
-    return f"""
-        SELECT COALESCE(SUM(
-            CASE WHEN o.currency = 'INR' THEN o.amount ELSE o.amount * f.rate END
-        ), 0)
-        FROM orders o
-        {join_type} customers c ON c.customer_id = o.customer_id
-        LEFT JOIN {fx_table} f ON f.ccy = o.currency AND f.day = o.order_day
-        WHERE o.order_day = ? AND o.status = 'PAID'
-    """
+def _build_replay_sql(interventions: tuple[InterventionType, ...], contract: dict) -> str:
+    """The metric SQL from the contract with the chosen interventions applied; no table names in this file."""
+    return apply_interventions(contract["observed_sql"], interventions, contract)
 
 
 def run_counterfactual_replay(
@@ -27,16 +18,18 @@ def run_counterfactual_replay(
     expected_total: int,
     observed_total: int,
     tolerance: int = 0,
+    contract_path=DEFAULT_CONTRACT,
 ) -> CounterfactualResult:
-    """Replay the metric SQL with a fixed-catalogue subset of interventions."""
-    baseline_row = conn.execute(_build_replay_sql(()), [day]).fetchone()
+    """Replay the metric SQL with a subset of the contract's interventions on the read-only snapshot."""
+    contract = load_contract(contract_path)
+    baseline_row = conn.execute(_build_replay_sql((), contract), [day]).fetchone()
     baseline_total = int(baseline_row[0]) if baseline_row else 0
     fidelity_passed = abs(baseline_total - observed_total) <= tolerance
 
     if not interventions:
         replayed_total = baseline_total
     else:
-        row = conn.execute(_build_replay_sql(interventions), [day]).fetchone()
+        row = conn.execute(_build_replay_sql(interventions, contract), [day]).fetchone()
         replayed_total = int(row[0]) if row else 0
 
     recovered = replayed_total - baseline_total

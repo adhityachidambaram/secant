@@ -9,9 +9,16 @@ detection_signals:
   - null_spike
   - duplicate_keys
   - data_quality_failed
+  # Silent errors (jobs SUCCESS, numbers wrong) route here since playbook 10 was removed; the Court tests them.
+  - silent data corruption
+  - reconciliation gap
+  - ledger mismatch
 initial_hypotheses:
   - Upstream source emitted malformed or null records
   - Late-arriving partition caused completeness check failure
+hypothesis_checks:
+  - ""
+  - ""
 investigation_steps:
   - step_id: step_source
     tool_name: read_source_data
