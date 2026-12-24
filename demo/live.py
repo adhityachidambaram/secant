@@ -12,13 +12,14 @@ import secrets
 import sys
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import uvicorn
 
 from demo.shop import CASES, Shop
 from service.app import create_app, new_project, new_user
+from service.database import Database
 from service.settings import Settings
 
 PEOPLE = ("investigator", "approver", "admin")
@@ -35,13 +36,15 @@ def main(argv: list[str] | None = None) -> int:
     shop = Shop(folder / "shop")
     print("Making the company and running its first quiet nights ...")
     shop.create(a.seed)
-    server, password = _serve(folder, shop, a.host, a.port)
+    server, password, db = _serve(folder, shop, a.host, a.port)
     print(f"\n  open      http://localhost:{a.port}\n  sign in   {', '.join(PEOPLE)}\n  password  {password}   (made for this run only)\n  company   {shop.folder}\n\n{HELP}")
     try:
         for line in sys.stdin:
             word, _, rest = line.strip().partition(" ")
             if word == "quit":
                 break
+            if word in ("night", "fix"):
+                _until_checked(db, shop)
             print(_obey(shop, word, rest.strip()), flush=True)
     except KeyboardInterrupt:
         pass
@@ -49,7 +52,7 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def _serve(folder: Path, shop: Shop, host: str, port: int) -> tuple[uvicorn.Server, str]:
+def _serve(folder: Path, shop: Shop, host: str, port: int) -> tuple[uvicorn.Server, str, Database]:
     settings, password = Settings(data=folder / "service", watch_seconds=2, level=2), secrets.token_urlsafe(9)
     app = create_app(settings)
     for role in PEOPLE:
@@ -62,7 +65,21 @@ def _serve(folder: Path, shop: Shop, host: str, port: int) -> tuple[uvicorn.Serv
         if not thread.is_alive():
             raise SystemExit(f"the service could not start; is port {port} taken?")
         time.sleep(0.05)
-    return server, password
+    return server, password, app.state.db
+
+
+def _until_checked(db: Database, shop: Shop, patience: float = 60) -> None:
+    """DuckDB can't open a file for reading while the pipeline writes to it, so a night starts after Secant has looked at the day before."""
+    day, end, told = str(shop.today - timedelta(days=1)), time.monotonic() + patience, False
+    while time.monotonic() < end:
+        with db.read() as con:
+            looked, busy = con.execute("SELECT COALESCE(SUM(day = ? AND state IN ('quiet', 'incident')), 0), COALESCE(SUM(state IN ('queued', 'running')), 0) FROM runs", [day]).fetchone()
+        if looked and not busy:
+            return
+        if not told:
+            print(f"one moment: Secant is still looking at {day}", flush=True)
+            told = True
+        time.sleep(0.2)
 
 
 def _obey(shop: Shop, word: str, rest: str) -> str:
