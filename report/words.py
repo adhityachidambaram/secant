@@ -54,6 +54,8 @@ def finding(verdict: str, band: str) -> str:
     """How sure the answer may sound. Below medium confidence a named cause is a lead, whatever a single test said about it."""
     if verdict in NAMED and band == "LOW":
         return "Not settled, a lead only"
+    if verdict == "FALSE_ALARM" and band == "LOW":
+        return "No fault found, not proven"
     return "Cause found" if verdict == "ROOT_CAUSE" and band != "HIGH" else VERDICT.get(verdict, verdict)
 
 

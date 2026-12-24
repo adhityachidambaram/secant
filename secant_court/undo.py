@@ -63,7 +63,7 @@ def queries_on(b: Bundle, day: str) -> dict[str, str]:
 def _rebuild_as_published(case: Case, edits: dict[str, list[dict]]) -> str | None:
     """With every change in place the replay must reproduce the published number, or no replay here proves anything.
     A build that fails on the copy the way it failed on the platform is reproduced too: there is no number, and case.now stays None."""
-    b, last, observed = case.b, replay.final_job(case.b), case.alert.get("observed")
+    b, last, observed = case.b, replay.final_job(case.b), case.shown
     if last is None:
         return "no SQL to replay"
     if why := no_proof(b, last, b.sql[last]) or next((w for job in edits if (w := no_proof(b, job, b.sql[job]))), None):

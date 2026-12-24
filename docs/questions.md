@@ -31,7 +31,7 @@ It shows that on this copy, for this number, the report without the change equal
 Then so are we. Its usual distance from the report is measured on healthy days, and a single bad day in its history is left out. Without a ledger nothing reaches HIGH.
 
 **What if there is no ledger?**
-Failed builds and damaged loads are still explained. A changed query stays a lead, because nobody can say which of the two numbers is right. The page then asks the metric's owner exactly that. In the benchmark it still names the cause in 495 of 591 incidents and settles 276 of them. Three answers are settled and wrong.
+Failed builds and damaged loads are still explained. A changed query stays a lead, because nobody can say which of the two numbers is right. The page then asks the metric's owner exactly that. In the benchmark it still names the cause in 595 of 663 incidents and settles 275 of them. One answer is settled and wrong.
 
 **What if the query can't be repeated?**
 `now()` is set to the time of the incident. A query with random or outside calls is reported as not tested, and such a case isn't settled.
@@ -48,16 +48,16 @@ We did, and the engine too. That is the largest weakness, and it is in the limit
 No. On the kinds of incident the first version was built with, both do equally well. The gain is in three kinds that were added after the audit: an honest change on the same day, a real project, damage to one kind of row. The table is in [benchmarks.md](benchmarks.md#where-the-difference-comes-from).
 
 **Did you tune on the test set?**
-The measuring plan is at the top of [benchmarks.md](benchmarks.md), with its time. Earlier seeds were used to find and fix errors, and are listed as such. When rules changed after a first measurement, everything was measured again on incidents nobody had seen. After the first look at the final set four technical faults were corrected (column types, time zones), and the run was repeated: no count changed.
+The measuring plan is at the top of [benchmarks.md](benchmarks.md), with its time. Earlier seeds were used to find and fix errors, and are listed as such. When rules changed after a measurement, everything was measured again on incidents nobody had seen. One group isn't a fair test any more, because we knew its texts when the rule for them was written; the page says which, and shows another group for it that we never read.
 
 **Which settled answer was wrong?**
-With a ledger none of 591, without one three: [benchmarks.md](benchmarks.md#every-wrong-settled-answer). An earlier run had one. A database had stopped taking writes, a table upstream was slightly unusual that day, and its writer got the blame. The rule behind it is unchanged, so this can happen again.
+One of 663, the same one with a ledger and without: [benchmarks.md](benchmarks.md#every-wrong-settled-answer). A database had stopped taking writes, a table upstream was slightly unusual that day, and its writer got the blame at MEDIUM. An earlier measurement had the same case once. We know the rule behind it and left it, because it was found by looking at the final incidents.
 
 **Where does it fail?**
 - A failure further down, on a day when something upstream is a little unusual too.
 - Two edits by one person to the same job on one day, both able to cause the fault.
 - A fault that lay dormant until something else set it off.
-- Change and error described in unrelated words, with nothing to replay.
+- Change and error described in unrelated words, with nothing to replay: 14 of 36 wordings that we never read.
 - Anything outside DuckDB's reach.
 - A file format nobody prepared for: at its first look at one, the reader got 5 of 148 incidents right. What came of it: [benchmarks.md](benchmarks.md#the-same-incidents-in-other-formats).
 

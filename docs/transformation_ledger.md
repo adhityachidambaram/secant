@@ -90,12 +90,16 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 64 | A change that only gives a right is not linked to a refusal. Quota and rate limits belong to class 7. A change that reaches several failed jobs explains all of them. Everyday words such as "table" are no link | `secant_court/words.py`, `explain.py`, `playbooks/` | development incidents: same results as before, Google Cloud cases right |
 | 65 | A readable name and one sentence for every suspect, on the page, in the console and in the JSON. The page says how a foreign file was read | `report/`, `agent/court.py`, `web/js/suspects.js` | `test_approval_page`, `test_web` |
 | 66 | Notes for the stage left the public documents; claims about proof and read-only access say what is really checked | `docs/`, `scripts/dossier_page.html` | read again |
-| 67 | Tried and left out: matching a change and an error by meaning with a list of 16 concepts. On 36 reworded development incidents it gained four and lost three | not in the code | measured on a development seed |
+| 67 | A first list of 16 concepts for matching a change and an error by meaning gained four and lost three of 36 development incidents. It was thrown away; row 71 is what replaced it | not in the code | measured on a development seed |
 | 68 | One unreadable value costs that value and not the investigation. What is left out is reported | `secant_court/clean.py`, `bundle.py` | 400 incidents with randomly damaged values: 92 stopped the engine before, none now; 31 are refused in one line because the alert itself can't be read |
 | 69 | Events that carry their content in an envelope (CloudEvents, message queues) are opened | `ingest/anything/sources.py` | `test_any_bundle` |
 | 70 | dbt files, GitHub's commit list, PagerDuty alerts and Elastic logs are read. `raw.orders` and `mart.orders` stay two tables, and BigQuery's backticks are understood | `ingest/anything/` | `test_names_and_queries`; the reader as it was got 5 of 148 such bundles right: [benchmarks.md](benchmarks.md#the-same-incidents-in-other-formats) |
 | 71 | When much of a foreign bundle can't be read, or a suspect's output was never measured, the answer stays a lead | `agent/court.py` | `test_an_answer_from_a_half_read_bundle_stays_a_lead`, `test_a_suspect_that_nobody_measured_keeps_the_answer_open` |
 | 72 | A note with a timeline and quoted logs, a queue whose reader is broken, row counts inside run records, and services that only an error names are understood | `ingest/anything/` | `test_handwritten_incidents` |
+| 73 | *What changed after the last healthy run?* When nothing settles a failure, the changes made since then come first, and those about the part that failed before the others. Such an answer always stays LOW | `secant_court/explain.py`, `concerns.py`, `config/concerns.yaml` | `test_since_healthy`; [benchmarks.md](benchmarks.md#when-change-and-error-share-no-word) |
+| 74 | Without a ledger, a change whose undo moves a number known to be wrong comes before its neighbours. Among several, the one that promised to change nothing comes first and the one that announced new numbers last | `secant_court/decide.py`, `config/notices.yaml` | `test_the_change_that_moved_a_number_known_to_be_wrong_...` |
+| 75 | Without a ledger an alert is dismissed only after every new change was tried on the copy. A quiet alert with nothing behind it is closed as "No fault found, not proven", and a new change that couldn't be tried is named | `secant_court/observe.py`, `report/`, `web/js/` | `test_no_ledger` |
+| 76 | 72 incidents in the words of a local language model; half of the texts were never read by us | `bench/reword.py`, `bench/scenarios/wordings_by_model.json` | group *reworded by model* in [benchmarks.md](benchmarks.md#by-group) |
 
 ## Removed or moved
 
@@ -136,6 +140,7 @@ D1 to D12 are described in the [audit](01_project_intelligence_report.md). Found
 | The page said "undoing commit X" when the copy had only removed duplicates | The sentence is built from what the copy did |
 | 35 of 166 named causes had no claim | Every named cause has one |
 | The rebuild list left out affected jobs, the blast radius covered one cause only | Both follow every cause |
+| **Without a ledger, a second run that still carried the fault was dismissed as "recovered by itself", at MEDIUM.** Found by a test written to break the new rule | Nothing is dismissed before every new change was tried on the copy, and the copy is held against the number shown now, not against the one in the old alert |
 | The first look "verified" empty answers | No finding, no claim |
 | The demo case "crash" did not crash | It does now; the old one is called "renamed" |
 | **My own new unit repair guessed kilometres for miles and cleared the guilty change** | Every quartile must move like the average; kinds stored as numbers are read as kinds |
@@ -167,21 +172,20 @@ D1 to D12 are described in the [audit](01_project_intelligence_report.md). Found
 
 ## Known weaknesses, left as measured
 
-The rules were fixed before the first look at the final incidents. These three were found by looking, so they are written down and not repaired. A repair needs a new seed.
+The rules were fixed before the first look at the final incidents. These were found by looking, so they are written down and not repaired. A repair needs a new seed.
 
-- **An unusual value upstream can take the blame for a failure further down.** One settled answer of 591 was wrong for that reason in the measurement with seed 20261224. The rule is unchanged.
-- **The order of an unsettled list doesn't use how strongly the replay believes in each repair.** Without a ledger, an innocent change comes first in 24 incidents, always at LOW.
-- **Two edits in opposite directions, without a ledger:** if undoing one lands on the usual level, the other is cleared. Five incidents.
+- **An unusual value upstream can take the blame for a failure further down.** That is the one settled answer of 663 that was wrong, with a ledger and without. The same thing had happened once in the measurement with seed 20261224. The rule is unchanged.
+- **Change and error in unrelated words, with nothing to replay.** Of 36 wordings that nobody had read, 14 led to the cause. The others end as a wrong or missing lead, always at LOW.
+- **Without a ledger a decision and a fault look alike.** An innocent change comes first in 10 of 663 incidents, always at LOW.
 
 ## Not verified
 
 | What | Why |
 |---|---|
 | RCAEval, or any other outside data | Needs a download. Reader and scorer exist |
-| Docker image and compose file | Docker Desktop is not running on this machine |
-| The GitHub pipeline | Nothing was pushed |
+| A whole investigation inside the container, and the compose file | GitHub's pipeline builds the image, starts it read-only as an ordinary user and gets an answer from it. More was not tried |
 | Fresh installation from the internet | The setup script was run with the packages already present, see [testing.md](testing.md) |
-| macOS and Linux | Built and tested on Windows 11 only |
+| macOS | Built and tested on Windows 11; GitHub's pipeline runs every test on Linux |
 | Larger language models | Only local ones with 3 and 7 billion parameters were tried |
 | Snowflake, BigQuery and other warehouses | Secant reads DuckDB |
 | Several people working in the console at the same time | Not tried |

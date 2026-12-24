@@ -269,6 +269,7 @@ dt { font-weight: 600; }
 <div class="wide"><table><thead><tr><th>Test</th><th>Question</th><th>Clears a suspect when</th><th>Weight</th></tr></thead><tbody>
 <tr><th>T1</th><td>Did it happen before the alert?</td><td>It came later. Within {{ trial.CLOCK_SKEW_S }} seconds: can't tell, clocks differ</td><td>support</td></tr>
 <tr><th>T2</th><td>Is it on the way to the report?</td><td>It isn't upstream. Not on the map at all is not enough to clear</td><td>support</td></tr>
+<tr><th>T1h</th><td>Did healthy runs follow the change?</td><td>Never clears. Several healthy runs speak against a change; none since then puts it first when nothing else decides</td><td>order of leads</td></tr>
 <tr><th>T3</th><td>Is its output unlike healthy days? Rows, average, duplicates, new values, empty values, copied days, broken join keys</td><td>Its output looks like every other day</td><td>strong</td></tr>
 <tr><th>T3n</th><td>Is this an error never seen before?</td><td></td><td>strong</td></tr>
 <tr><th>T4</th><td>Do all jobs that share this region, API or account fail alike?</td><td>Others that share it are healthy</td><td>strong</td></tr>
@@ -351,7 +352,7 @@ dt { font-weight: 600; }
 <li><b>One bad day.</b> Rows, average, duplicates and values of each table against its own earlier days.</li>
 <li><b>The report against the ledger.</b> How far off is wrong? Until {{ tolerance.ENOUGH_DAYS }} healthy days are known: {{ (tolerance.UNMEASURED * 100)|round(2) }}%. After that: {{ tolerance.USUAL_GAPS }} times the usual gap, at least {{ (tolerance.SMALLEST * 100)|round(2) }}%. The metric's owner can also state it.</li>
 <li><b>A slow drift.</b> No single day looks odd, but small daily excesses add up (CUSUM, Page 1954). It looks at the last {{ trend.RECENT }} days and needs {{ trend.FLAT_NEEDS }} earlier days for the ledger gap, {{ trend.GROWING_NEEDS }} for a table that may grow by itself.</li>
-<li><b>False alarms.</b> "Unusual" isn't "wrong". An alarm is dismissed only with evidence: the ledger agrees and no job failed, or the number recovered after a later run.</li>
+<li><b>False alarms.</b> "Unusual" isn't "wrong". An alarm is dismissed only with evidence: the ledger agrees and no job failed, or the number recovered after a later run. Without a ledger every new change is tried on the copy first, and the page says "no fault found, not proven".</li>
 <li><b>How bad is it?</b> Severity comes from the size of the gap, the missed deadline and the number of failed jobs, not from what the alert says about itself.</li>
 </ul>
 </section>
@@ -526,7 +527,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 
 <section id="method"><h2>How it was measured</h2>
 <ul>
-<li><b>The plan was written down first</b> (24 December, 19:20): which seed, what counts as right, which comparison. The engine had been frozen before.</li>
+<li><b>The plan was written down first</b> (24 December, 19:20): what counts as right, which comparison. This is the third seed measured by it. The engine was frozen before the first score was seen.</li>
 <li><b>{{ n }} new incidents,</b> seed {{ now.seed }}, never used before, {{ now.n }} per failure family. Both versions got the same folders, and what is scored is the package a person reads.</li>
 <li><b>Right:</b> the named cause is the planted one, or "false alarm" when nothing was planted.</li>
 <li><b>Settled:</b> the package says MEDIUM or HIGH. "Settled and wrong" matters most, because a person acts on it.</li>
@@ -543,7 +544,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <h3>Against fooling ourselves</h3>
 <ul>
 <li>Whole failure families are kept out of the learning, never single incidents.</li>
-<li>Rules and weights were fixed before the measured set was built. No rule was changed because of an incident in it. After the first look four faults with unfamiliar column types and time zones were corrected, and the run was repeated: every count stayed the same.</li>
+<li>Rules and weights were fixed before the measured set was built. No rule was changed because of an incident in it. When rules changed after a measurement, a new seed was used.</li>
 <li>Seeds used while building are listed in <code>docs/benchmarks.md</code> and aren't quoted as results.</li>
 </ul>
 </section>
@@ -556,12 +557,13 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <div class="wide">{{ tables.headline }}</div>
 <h3>Where the difference comes from</h3>
 <div class="wide">{{ tables.origin }}</div>
-<p><b>Read this table first.</b> On the kinds of incident the first version was built with, both do equally well. The gain is in three kinds we added ourselves, after our audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row.</p>
+<p><b>Read this table first.</b> On the kinds of incident the first version was built with, both do nearly equally well; what is gained there are reworded outages whose texts we knew. The real gain is in three kinds we added ourselves, after our audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row. On texts that nobody had read, 14 of 36 led to the cause.</p>
 <figure><div class="key"><span style="--fill:var(--rule)">First version</span><span style="--fill:var(--ink)">Now</span></div>{{ figures.groups }}<figcaption>Named the cause, by kind of incident.</figcaption></figure>
 <div class="wide"><table><thead><tr><th>Kind</th><th>What is in it</th></tr></thead><tbody>
 <tr><th>Classes, two faults</th><td>The nine failure classes of the brief, half of them hard; two causes on one day</td></tr>
 <tr><th>Outage shapes, outages</th><td>83 public outages, rebuilt as small pipelines</td></tr>
-<tr><th>Reworded</th><td>The same outages, but change and error share no words. This is where both versions are weakest</td></tr>
+<tr><th>Reworded</th><td>The same outages, but change and error share no words. We knew these texts when the rule for them was written</td></tr>
+<tr><th>Reworded by model</th><td>Six more descriptions of 12 outages, written by a local model. Half of them we never read</td></tr>
 <tr><th>Legitimate changes</th><td>An honest change moves the number on the same day</td></tr>
 <tr><th>Hostile</th><td>20 attacks: planted orders, damaged files, secrets, huge logs</td></tr>
 <tr><th>Unseen class, false alarms</th><td>A failure no playbook knows; days on which nothing is wrong</td></tr>
@@ -574,8 +576,8 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <h3>Every settled answer that is wrong</h3>
 <div class="wide">{{ tables.wrong }}</div>
 <ul>
-<li>With a ledger there is none on this seed. An earlier seed had one: a database refused to take writes, a table further up was slightly unusual that day, and its writer got the blame. The rule behind it is unchanged, so this can happen again.</li>
-<li>Without a ledger, one true cause was cleared in favour of a table further up, and two harmless incidents were given a cause at MEDIUM.</li>
+<li>It is one incident, with a ledger and without: a database had stopped taking writes, a table further up was slightly unusual that day, and its writer got the blame at MEDIUM. An earlier seed had the same case once. The rule behind it is unchanged, so this can happen again.</li>
+<li>No real incident was dismissed as a false alarm.</li>
 </ul>
 <h3>What each test carries</h3>
 <p class="note">This table, the stated chances and the odd days come from an earlier run. The line above each table names its seed.</p>

@@ -5,7 +5,7 @@ export const VERDICT = {
 };
 export const named = (verdict) => ["ROOT_CAUSE", "LIKELY_CAUSE"].includes(verdict);
 // How sure the answer may sound. Below medium confidence a named cause is a lead, whatever a single test said about it.
-export const finding = (verdict, band) => (named(verdict) && band === "LOW" ? "Not settled, a lead only" : verdict === "ROOT_CAUSE" && band !== "HIGH" ? "Cause found" : VERDICT[verdict]);
+export const finding = (verdict, band) => (named(verdict) && band === "LOW" ? "Not settled, a lead only" : verdict === "FALSE_ALARM" && band === "LOW" ? "No fault found, not proven" : verdict === "ROOT_CAUSE" && band !== "HIGH" ? "Cause found" : VERDICT[verdict]);
 export const STATUS = {
   waiting: "Waiting for a decision", approved: "Approved", rejected: "Rejected", sent_back: "Sent back", fixed: "Fixed and checked", not_fixed: "Not fixed yet",
 };

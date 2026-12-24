@@ -42,7 +42,8 @@ def _plan(groups: Iterable[str], n: int, rng: random.Random) -> list[dict]:
         false_alarms=[("forge", rng.choice(forge.CLASSES), dict(false_alarm=True)) for _ in range(4 * n)],
         weak_evidence=[("forge", k, dict(weak=True)) for k in forge.CLASSES[::2] for _ in range(n)],
         real_project=[("company", k, {}) for k in company.FAMILIES for _ in range(n)],
-        one_kind_of_row=[("movers", k, {}) for k in movers.LATER for _ in range(4 * n)])
+        one_kind_of_row=[("movers", k, {}) for k in movers.LATER for _ in range(4 * n)],
+        reworded_by_model=[("outages", k, dict(wording=w + 1, model=True)) for k, found in sorted(outages.by_model().items()) for w in range(len(found))])
     if unknown := set(groups) - set(plan):
         raise SystemExit(f"no group {', '.join(sorted(unknown))}; there are {', '.join(plan)}")
     return [dict(group=g, maker=maker, case=case, options=options, seed=rng.randint(1, 10**6)) for g in (groups or plan) for maker, case, options in plan[g]]
@@ -101,7 +102,7 @@ def _hear(job: tuple[Path, dict, dict]) -> dict:
         pkg = _final_answer(folder / c["id"]) if options["final"] else court.investigate(folder / c["id"], court=not options["court_off"], disable=frozenset(options["disable"]))
     except Exception as exc:  # a crash is a result and is counted
         crash = f"{type(exc).__name__}: {exc}"[:160]
-    return dict(id=c["id"], group=c["group"], family=c["family"], **judge(key, pkg), crash=crash, seconds=round(time.perf_counter() - started, 3), features=_features(pkg) if options["detail"] else None)
+    return dict(id=c["id"], group=c["group"], family=c["family"], wording=c.get("options", {}).get("wording"), **judge(key, pkg), crash=crash, seconds=round(time.perf_counter() - started, 3), features=_features(pkg) if options["detail"] else None)
 
 
 def judge(key: dict, pkg: dict) -> dict:

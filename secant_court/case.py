@@ -11,6 +11,7 @@ from .words import linked, only_gives, signature
 SUPPORTS, CLEARED, NOT_TESTABLE = "SUPPORTS", "CLEARED", "NOT_TESTABLE"
 STRONG = {"T3", "T3n", "T4", "T5", "T8", "T9"}
 MECHANISM = ("T4", "T5", "T9", "LINK")
+SHARED_BY = ("api", "region", "account")
 USUAL_SPREADS = 3
 
 
@@ -58,6 +59,7 @@ class Suspect:
     moves_total: bool = False
     opposed: bool = False  # taking it out moves the total away from the ledger, and most belief lies in explanations that leave it in
     wrote: list[str] = field(default_factory=list)  # tables its job's own log says it wrote
+    turn: int | None = None  # its place among the changes to look at first, when nothing but their time and what they touch tells them apart
 
     def says(self, test: str) -> str:
         return self.tests.get(test, ("",))[0]
@@ -151,6 +153,16 @@ class Case:
         return "ledger" if self.has_ledger else "usual level"
 
     @property
+    def shown(self) -> float | None:
+        """The number to explain: the one in the alert, or the one a later run put in its place."""
+        seen = self.alert.get("observed")
+        return self.current if seen is not None and self.current is not None and self.ran_again else seen
+
+    @property
+    def ran_again(self) -> list[str]:
+        return sorted({r["job"] for r in self.day_runs if r["status"] == "SUCCESS" and r["start"] > self.alert["fired_at"]})
+
+    @property
     def matches_reference(self) -> bool:
         return self.current is not None and bool(self.expected) and abs(self.current - self.expected) / abs(self.expected) < self.allowed
 
@@ -187,6 +199,8 @@ class Case:
         writers = self.b.producers(s.target)
         if writers or s.kind != "change" or "PLAT" in self.disable:
             return writers
+        if users := [j for j, m in jobs.items() if s.target in [m.get(attr) for attr in SHARED_BY]]:
+            return users
         # a platform-level change (a policy, a shared service) reaches the failing jobs whose errors name what it names
         return sorted({r["job"] for r in self.bad_runs if self.tied(s, r["error"])})
 

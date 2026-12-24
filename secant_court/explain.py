@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .case import CLEARED, NOT_TESTABLE, SUPPORTS, Case, Suspect
+from . import concerns
+from .case import CLEARED, NOT_TESTABLE, SHARED_BY, SUPPORTS, Case, Suspect
 from .repair import CONVICT, acts_on, belief_in, judge_place
 from .replay import final_job
 from .say import listed, num
+from .words import only_gives, shares_a_word
 
 _UNPROVEN = ("NOT_TESTABLE", "OPEN", "PLAUSIBLE")
 RIGHT_SINCE, LOOK_BACK = 3, 10
@@ -38,6 +40,7 @@ def explain(case: Case) -> dict[str, Reach]:
         _unrecorded_fault(case)
         _writer_of_bad_input(case)
         _first_bad_step(case)
+        _new_since_healthy(case, reach)
     return reach
 
 
@@ -171,6 +174,53 @@ def _healthy_since(case: Case) -> None:
             if since:
                 s.verdict = "NOT_TESTABLE"
                 s.tests["T1h"] = (NOT_TESTABLE, f"its job ran normally {since} time(s) between this change and the fault")
+
+
+def _new_since_healthy(case: Case, reach: dict[str, Reach]) -> None:
+    """What changed after the last healthy run? The first question an engineer asks. It is asked when a change is about the part that failed, or when changes
+    are left that nothing could weigh.
+    A change the failing jobs already ran normally with steps back behind one that came since and that every one of them can have felt, whatever words
+    they use. When the error says which part of the platform failed, only changes to that part count, and an old one too if such a fault can wait.
+    All this says when and where, not why, so it makes a lead and never a cause."""
+    failed = {r["job"]: r["start"] for r in sorted(case.bad_runs, key=lambda r: r["start"] or "", reverse=True) if r["start"]}
+    healthy = {j: times for j in failed if (times := [r["start"] for r in case.b.runs if r["job"] == j and r["status"] == "SUCCESS" and r["day"] < case.day and r["start"]])}
+    changes = [s for s in case.suspects.values() if s.kind == "change" and s.verdict != "CLEARED" and s.says("T1") == SUPPORTS]
+    if not healthy or any(s.says(t) == SUPPORTS for s in case.suspects.values() for t in ("T5", "T9")):
+        return
+    since = {s.id: max(sum(at > s.at for at in times) for times in healthy.values()) for s in changes}
+    errors = [r["error"] for r in case.bad_runs]
+    about = concerns.of_errors(errors)
+    shared = {s.id: sorted(about.keys() & concerns.of_change(f"{s.summary} {s.target}")) for s in changes}
+    # one playbook covers a password and a certificate: where the error says which of them failed, that alone ties a change to nothing
+    tied = [s for s in changes if s.says("LINK") == SUPPORTS and (s.model_link or shared[s.id] or not about or any(shares_a_word(s.summary, e) for e in errors))]
+    if any(s.kind == "shared" and reach[s.id].named for s in case.by_verdict("CONFIRMED")) or any(not since[s.id] for s in tied):
+        return
+    can_wait = lambda s: any(about[name].late for name in shared[s.id])
+    unweighed, uses = bool(case.by_verdict("UNPLACED")), [{case.b.jobs[j].get(attr) for attr in SHARED_BY} - {None} for j in failed]
+    about_it = lambda s: bool(shared[s.id]) or all(s.target in used for used in uses)
+    # a text that quotes the error before it happened, or that hands out what the error says is missing, speaks of the part that failed and did not break it
+    beside = lambda s: s.says("LINK") == NOT_TESTABLE or any(only_gives(s.summary, e) for e in errors)
+    leads = [s for s in changes if s.at <= min(failed.values()) and _all_can_feel(case, s, set(failed)) and (not since[s.id] or can_wait(s))
+             and (about_it(s) or (unweighed and not about)) and not beside(s)]
+    if not leads:
+        return
+    for s in changes:
+        if s not in leads and s.says("LINK") == SUPPORTS:
+            ran = f"that job ran normally {since[s.id]} time(s) with this change in place" if since[s.id] else f"the error is about {listed(sorted(about))}, which this change does not touch"
+            s.tests["LINK"] = (NOT_TESTABLE, f"its words are close to the error on {s.linked_job}, but {ran}")
+    for s in case.by_verdict("CONFIRMED"):
+        s.verdict = "PLAUSIBLE"
+    for turn, s in enumerate(sorted(sorted(leads, key=lambda s: s.at, reverse=True), key=lambda s: (bool(since[s.id]), s.target not in failed))):
+        s.verdict, s.unplaced, s.turn = "PLAUSIBLE", False, turn
+        same = f"; it touches {listed(shared[s.id])}, which the error is about" if shared[s.id] else ""
+        s.tests["T1h"] = ((NOT_TESTABLE, f"the failing jobs ran normally {since[s.id]} time(s) with it in place, but such a fault can wait{same}") if since[s.id] else
+                          (SUPPORTS, f"no: every job that failed last ran normally before it, and {'its' if len(failed) == 1 else 'their'} next run failed{same}"))
+
+
+def _all_can_feel(case: Case, s: Suspect, failed: set[str]) -> bool:
+    """What a change outside the lineage map reaches is not known, so it may reach them all."""
+    jobs = set(case.target_jobs(s))
+    return s.verdict == "UNPLACED" or all(j in jobs or jobs & case.b.ancestors(j) for j in failed)
 
 
 def _days_it_was_right(case: Case) -> list[str]:

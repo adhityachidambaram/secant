@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File setup.ps1      # Windows
 
 `-ExecutionPolicy Bypass` counts for this one call only. Without it, a new Windows refuses to run any script.
 
-It makes `.venv`, installs the packages from PyPI and runs `scripts/check_setup.py`, which uses every part once and says what to do if one doesn't work.
+It makes `.venv`, installs the packages Secant runs on from PyPI and runs `scripts/check_setup.py`, which uses every part once and says what to do if one doesn't work. The tests and the benchmark need a few more: `python -m pip install -r requirements-dev.txt`. If PyPI doesn't answer in time, run the script again; what it already has isn't fetched twice.
 
 **Then use the Python in `.venv`.** Your usual one doesn't have the packages. Wherever a document says `python`, write one of these, or activate the environment once per terminal:
 
@@ -143,7 +143,7 @@ Copy `.env.example`. Nothing in it is required. Docker compose reads `.env` by i
 | `SECANT_WORKERS` | 2 | Investigations at the same time |
 | `SECANT_NEW_PASSWORD` | not set | For scripted setups, instead of the question from `add-user` |
 
-Budgets and confidence limits are in `config/budgets.yaml`, model settings in `config/model_config.yaml`.
+Budgets and confidence limits are in `config/budgets.yaml`, model settings in `config/model_config.yaml`. The words by which Secant sorts leads are in `config/concerns.yaml` (parts of a platform and how they fail) and `config/notices.yaml` (what a change says it does to the numbers). Add your platform's own names there.
 
 ## Behind a reverse proxy
 

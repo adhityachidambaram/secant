@@ -2,7 +2,7 @@
 
 ## What was fixed before the first look
 
-- **Seed 20261230**, never used before, built on 24 December 2026 at 19:20, after the rules were fixed. Three incidents per failure family, all groups of `bench/suite.py`.
+- **Seed 20270101**, never used before, built on 24 December 2026 at 22:32. Three incidents per failure family, all groups of `bench/suite.py`.
 - **Both versions read the same folders.** The first version is the untouched code from `archive/original_2026-12-24.zip`. What is scored is the approval package a person reads, not an inner result.
 - **Twice:** with the independent ledger, and with every trace of it removed.
 - **Right** means: the named cause is the one that was planted, or the package says false alarm when nothing was planted.
@@ -11,15 +11,20 @@
 - **Comparison:** exact McNemar test on the same incidents, and an interval that resamples whole failure families, because incidents of one family are alike.
 - **No tuning after the first look.** No rule, weight or threshold may change because of an incident here. If something is wrong, it is reported as wrong.
 
-**What happened after the first look.** It gave 555 right, 417 settled and right, 0 settled and wrong. Without a ledger: 495, 276 and 3. Then the same incidents were written in a format the reader didn't know, and that uncovered four faults no incident of this benchmark shows: an overflow in reports with very many rows, a day held against one row instead of the day's total, times with a zone counted on the local day, and one unreadable value that stopped everything. They were corrected and both runs were made again with the engine below. All counts stayed the same. The scoring got one stricter rule for both versions, the last sentence under *Settled* above; it added 9 to the first version and 2 to the present one, all without a ledger.
+**Two earlier starts gave no number.** They were stopped after a few minutes, because our own tests had found three faults in the new rules: a change blamed only because it quoted the error, a dismissal that said more than was checked, and one that called a second faulty run "corrected". All were repaired, the rules were frozen, and only then were the first scores of this seed seen.
 
-An earlier run with seed 20261224 used the same plan. The rules changed after it: reading any format, Google Cloud, limits and quotas as class 7, and a role that was only given is no longer linked to a refusal. That is why everything was measured again on incidents nobody had seen.
+**Earlier measurements,** each on its own unused seed with the same plan:
+
+| Seed | Incidents | Right with a ledger | Right without | Settled and wrong, with and without | What changed afterwards |
+|---|---|---|---|---|---|
+| 20261224 | 591 | 555 (93.9%) | not kept | 1 and 1 | Any format is read, Google Cloud, limits and quotas as class 7 |
+| 20261230 | 591 | 555 (93.9%) | 495 (83.8%) | 0 and 3 | *What changed after the last healthy run?*, a vocabulary of platform parts, and what may be said without a ledger |
 
 The tables are written by `python -m bench.publish tables` from `docs/results/*.json`. No number in them is typed by hand.
 
 <!-- table engine -->
 
-Seed 20261230, 591 incidents. Engine `f6d3878a1e493de5`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
+Seed 20270101, 663 incidents. Engine `ec852b890fb8543f`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
 
 <!-- end -->
 
@@ -29,8 +34,8 @@ Seed 20261230, 591 incidents. Engine `f6d3878a1e493de5`, Python 3.13.5, DuckDB 1
 
 | Version | Incidents | Right (95% interval) | Settled and right | Settled and wrong | Innocent change blamed | True cause cleared | Both causes named | Crashes | Secrets shown |
 |---|---|---|---|---|---|---|---|---|---|
-| First version | 591 | 479 (81.0%, 78 to 84) | 315 | 35 | 47 | 32 | 26/45 | 0 | 0 |
-| Now | 591 | 555 (93.9%, 92 to 96) | 417 | 0 | 1 | 0 | 39/45 | 0 | 0 |
+| First version | 663 | 501 (75.6%, 72 to 79) | 311 | 36 | 44 | 28 | 28/45 | 0 | 0 |
+| Now | 663 | 615 (92.8%, 90 to 94) | 415 | 1 | 0 | 0 | 39/45 | 0 | 0 |
 
 <!-- end -->
 
@@ -40,13 +45,13 @@ Seed 20261230, 591 incidents. Engine `f6d3878a1e493de5`, Python 3.13.5, DuckDB 1
 
 | Kinds of incident | Incidents | First version right | Now right | First version settled and wrong | Now settled and wrong |
 |---|---|---|---|---|---|
-| Those the first version was built with | 450 | 414 | 414 | 0 | 0 |
-| Added after its audit: legitimate changes, real project, one kind of row | 141 | 65 | 141 | 35 | 0 |
+| Those the first version was built with | 450 | 413 | 435 | 1 | 1 |
+| Added after its audit: legitimate changes, real project, one kind of row, reworded by model | 213 | 88 | 180 | 35 | 0 |
 
 <!-- end -->
 
-- On the kinds of incident the first version was built with, both do equally well. Part of the total therefore depends on how many incidents of each kind are in the set.
-- The gain is in three kinds that were written after the audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row.
+- On the kinds of incident the first version was built with, both do nearly equally well. What is gained there is the group *reworded*, whose texts we knew. Part of the total therefore depends on how many incidents of each kind are in the set.
+- The real gain is in three kinds that were written after the audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row.
 
 ## Before and now, without a ledger
 
@@ -54,8 +59,8 @@ Seed 20261230, 591 incidents. Engine `f6d3878a1e493de5`, Python 3.13.5, DuckDB 1
 
 | Version | Incidents | Right (95% interval) | Settled and right | Settled and wrong | Innocent change blamed | True cause cleared | Both causes named | Crashes | Secrets shown |
 |---|---|---|---|---|---|---|---|---|---|
-| First version | 591 | 443 (75.0%, 71 to 78) | 315 | 44 | 48 | 32 | 26/45 | 0 | 0 |
-| Now | 591 | 495 (83.8%, 81 to 86) | 276 | 3 | 22 | 1 | 26/45 | 0 | 0 |
+| First version | 663 | 465 (70.1%, 66 to 74) | 311 | 45 | 44 | 28 | 28/45 | 0 | 0 |
+| Now | 663 | 595 (89.7%, 87 to 92) | 275 | 1 | 10 | 0 | 29/45 | 0 | 0 |
 
 <!-- end -->
 
@@ -74,16 +79,16 @@ Same incidents, both versions. *Only the first* counts incidents where the first
 
 | Ledger | Question | First version | Now | Only the first | Only now | Difference in points (95%, by family) | p (exact McNemar) |
 |---|---|---|---|---|---|---|---|
-| yes | Named the cause | 479 | 555 | 1 | 77 | +12.9 (+7.8 to +18.8) | below 0.000001 |
-| yes | Was not sure and wrong | 556 | 591 | 0 | 35 | +5.9 (+2.1 to +11.0) | below 0.000001 |
-| yes | Blamed no innocent change | 544 | 590 | 1 | 47 | +7.8 (+3.5 to +13.4) | below 0.000001 |
-| no | Named the cause | 443 | 495 | 6 | 58 | +8.8 (+4.3 to +14.2) | below 0.000001 |
-| no | Was not sure and wrong | 547 | 588 | 2 | 43 | +6.9 (+2.8 to +12.2) | below 0.000001 |
-| no | Blamed no innocent change | 543 | 569 | 6 | 32 | +4.4 (+0.5 to +9.6) | 0.000024 |
+| yes | Named the cause | 501 | 615 | 4 | 118 | +17.2 (+11.4 to +23.6) | below 0.000001 |
+| yes | Was not sure and wrong | 627 | 662 | 0 | 35 | +5.3 (+1.9 to +9.9) | below 0.000001 |
+| yes | Blamed no innocent change | 619 | 663 | 0 | 44 | +6.6 (+3.1 to +11.7) | below 0.000001 |
+| no | Named the cause | 465 | 595 | 10 | 140 | +19.6 (+13.7 to +26.0) | below 0.000001 |
+| no | Was not sure and wrong | 618 | 662 | 0 | 44 | +6.6 (+3.0 to +11.5) | below 0.000001 |
+| no | Blamed no innocent change | 619 | 653 | 6 | 40 | +5.1 (+1.5 to +10.1) | below 0.000001 |
 
 <!-- end -->
 
-All six differences hold when whole families are resampled. Without a ledger, blaming fewer innocent changes is the least certain: its interval starts at 0.5 points.
+All six differences hold when whole families are resampled. Without a ledger, blaming fewer innocent changes is the least certain: its interval starts at 1.5 points.
 
 ## Every wrong settled answer
 
@@ -91,15 +96,14 @@ All six differences hold when whole families are resampled. Without a ledger, bl
 
 | Ledger | Incident | Kind | Named | Right would be | Confidence |
 |---|---|---|---|---|---|
-| no | 0043 | data quality | job:atlas_ember_40 | change:c1-237 | MEDIUM |
-| no | 0446 | false alarm misleading | job:onyx_kite_71 |  | MEDIUM |
-| no | 0562 | reordered | job:daily_revenue |  | MEDIUM |
+| yes | 0170 | mandrill wrap | job:atlas_atlas_44 | job:falcon_cargo_86 | MEDIUM |
+| no | 0170 | mandrill wrap | job:atlas_atlas_44 | job:falcon_cargo_86 | MEDIUM |
 
 <!-- end -->
 
-With a ledger there is none on this seed. Without one, one true cause was cleared in favour of a table further up, and two harmless incidents were given a cause at MEDIUM: nobody outside confirmed that their number was right.
+It is one incident, with a ledger and without. A database had stopped taking writes, a table further up was slightly unusual that day, and its writer got the blame at MEDIUM. The measurement with seed 20261224 had the same case once. The rule behind it was left alone, because it was found by looking at the final incidents, so this can happen again.
 
-The run with seed 20261224 had one in 591, with a ledger and without: a database had stopped taking writes, a table further up was slightly unusual that day, and its writer got the blame at MEDIUM. The rule behind it is unchanged, so this can happen again.
+**No real incident was dismissed as a false alarm,** with a ledger or without.
 
 ## By group
 
@@ -107,18 +111,19 @@ The run with seed 20261224 had one in 591, with a ledger and without: a database
 
 | Group | Incidents | First version right | Now right | Now settled | Now settled and wrong | Now right without a ledger |
 |---|---|---|---|---|---|---|
-| classes | 54 | 54 | 54 | 47 | 0 | 52 |
+| classes | 54 | 54 | 54 | 48 | 0 | 52 |
 | two faults | 18 | 18 | 18 | 18 | 0 | 18 |
-| outage shapes | 195 | 195 | 194 | 146 | 0 | 194 |
+| outage shapes | 195 | 194 | 194 | 147 | 1 | 190 |
 | outages | 54 | 53 | 54 | 54 | 0 | 54 |
-| reworded | 36 | 10 | 10 | 0 | 0 | 10 |
-| legitimate changes | 54 | 20 | 54 | 39 | 0 | 36 |
-| hostile | 60 | 60 | 60 | 38 | 0 | 56 |
+| reworded | 36 | 10 | 31 | 0 | 0 | 31 |
+| legitimate changes | 54 | 23 | 54 | 39 | 0 | 46 |
+| hostile | 60 | 60 | 60 | 35 | 0 | 57 |
 | unseen class | 6 | 6 | 6 | 0 | 0 | 6 |
-| false alarms | 12 | 12 | 12 | 0 | 0 | 9 |
+| false alarms | 12 | 12 | 12 | 0 | 0 | 12 |
 | weak evidence | 15 | 6 | 6 | 0 | 0 | 6 |
-| real project | 63 | 33 | 63 | 51 | 0 | 30 |
+| real project | 63 | 33 | 63 | 51 | 0 | 60 |
 | one kind of row | 24 | 12 | 24 | 24 | 0 | 24 |
+| reworded by model | 72 | 20 | 39 | 0 | 0 | 39 |
 
 <!-- end -->
 
@@ -128,11 +133,12 @@ The run with seed 20261224 had one in 591, with a ledger and without: a database
 | two faults | Two causes on one day |
 | outage shapes | 65 shapes of real outages |
 | outages | 18 public outages, rebuilt |
-| reworded | The same outages; change and error share no words |
+| reworded | The same outages; change and error share no words. We knew these texts when the rule for them was written |
 | legitimate changes | An innocent change moves the number too |
 | hostile | 20 attacks: planted orders, damaged files, secrets, huge logs |
 | unseen class | A failure no playbook knows |
 | false alarms | Nothing is wrong |
+| reworded by model | Six more descriptions of 12 outages, written by a local model; see [below](#when-change-and-error-share-no-word) |
 | weak evidence | Whole sources are missing. The honest answer is "not settled" |
 | real project | A company with Git, warehouse, runs, logs and ledger, read by `ingest/` |
 | one kind of row | A load damages only one kind of row |
@@ -175,18 +181,18 @@ Each package says how likely its answer is. A score of 0 is perfect, and always 
 
 | Ledger | Version | Answers | n | Stated chance | Right | Brier score |
 |---|---|---|---|---|---|---|
-| yes | First version | all answers with a name | 558 | 94.2% | 79.9% | 0.171 |
-| yes | First version | settled | 350 | 96.5% | 90.0% | 0.091 |
-| yes | First version | not settled | 208 | 90.2% | 63.0% | 0.307 |
-| yes | Now | all answers with a name | 555 | 92.3% | 93.5% | 0.030 |
-| yes | Now | settled | 417 | 97.7% | 100.0% | 0.002 |
-| yes | Now | not settled | 138 | 75.7% | 73.9% | 0.114 |
-| no | First version | all answers with a name | 591 | 94.0% | 75.0% | 0.212 |
-| no | First version | settled | 359 | 96.5% | 87.7% | 0.110 |
-| no | First version | not settled | 232 | 90.1% | 55.2% | 0.370 |
-| no | Now | all answers with a name | 580 | 86.0% | 83.4% | 0.111 |
-| no | Now | settled | 279 | 98.3% | 98.9% | 0.010 |
-| no | Now | not settled | 301 | 74.6% | 69.1% | 0.204 |
+| yes | First version | all answers with a name | 630 | 93.7% | 74.3% | 0.216 |
+| yes | First version | settled | 347 | 96.5% | 89.6% | 0.094 |
+| yes | First version | not settled | 283 | 90.2% | 55.5% | 0.367 |
+| yes | Now | all answers with a name | 627 | 85.3% | 92.3% | 0.081 |
+| yes | Now | settled | 416 | 97.7% | 99.8% | 0.004 |
+| yes | Now | not settled | 211 | 60.8% | 77.7% | 0.233 |
+| no | First version | all answers with a name | 661 | 93.5% | 70.3% | 0.249 |
+| no | First version | settled | 356 | 96.5% | 87.4% | 0.113 |
+| no | First version | not settled | 305 | 90.1% | 50.5% | 0.407 |
+| no | Now | all answers with a name | 639 | 80.2% | 89.4% | 0.116 |
+| no | Now | settled | 276 | 98.0% | 99.6% | 0.005 |
+| no | Now | not settled | 363 | 66.6% | 81.5% | 0.200 |
 
 <!-- end -->
 
@@ -230,17 +236,17 @@ Judges and other teams won't use our evidence folder. So a quarter of the incide
 
 <!-- table formats -->
 
-Every 4th incident of seed 20261230. Engine `f6d3878a1e493de5`.
+Every 4th incident of seed 20270101. Engine `ec852b890fb8543f`.
 
 | The same incidents as | Read | Right | Settled, right | Settled, wrong |
 |---|---|---|---|---|
-| Our own evidence folder | 148 of 148 | 140 | 104 | 0 |
-| One JSON file from a ticket tool | 148 of 148 | 140 | 90 | 0 |
-| A tree by service, times as seconds since 1970 | 148 of 148 | 140 | 90 | 0 |
-| A folder of CSV files | 148 of 148 | 140 | 90 | 0 |
-| Notes, log files and the output of `git log` | 148 of 148 | 137 | 85 | 0 |
-| A stream of CloudEvents | 147 of 148 | 139 | 89 | 0 |
-| dbt files, GitHub's commit list, a PagerDuty alert, Elastic logs | 148 of 148 | 134 | 71 | 0 |
+| Our own evidence folder | 166 of 166 | 156 | 105 | 0 |
+| One JSON file from a ticket tool | 166 of 166 | 156 | 89 | 0 |
+| A tree by service, times as seconds since 1970 | 166 of 166 | 156 | 89 | 0 |
+| A folder of CSV files | 166 of 166 | 156 | 89 | 0 |
+| Notes, log files and the output of `git log` | 166 of 166 | 154 | 82 | 0 |
+| A stream of CloudEvents | 165 of 166 | 155 | 88 | 0 |
+| dbt files, GitHub's commit list, a PagerDuty alert, Elastic logs | 166 of 166 | 149 | 65 | 0 |
 
 <!-- end -->
 
@@ -257,7 +263,7 @@ Eight faults, written as Google Cloud exports them: Cloud Logging, audit logs, B
 
 <!-- table google -->
 
-Seed 20261230. Engine `f6d3878a1e493de5`.
+Seed 20270101. Engine `ec852b890fb8543f`.
 
 | Fault | Incidents | Right | Settled, wrong |
 |---|---|---|---|
@@ -276,9 +282,26 @@ Seed 20261230. Engine `f6d3878a1e493de5`.
 - **Every answer is LOW.** These exports hold no measurements and no ledger, so nothing can be replayed. The cause comes first, with its evidence, and the page says what would settle it.
 - **Eight faults are not many,** and we built them ourselves in Google's formats. No export of a real account was tried.
 
-## Tried and left out
+## When change and error share no word
 
-**Matching a change and an error by meaning.** In the group "reworded", change and error describe the same thing in different words, for example "smaller machine type" and "killed". A list of 16 concepts was meant to link them. On 36 such incidents of a development seed it gained four and lost three. That isn't worth a new source of wrong links, so it isn't in the code. These incidents remain a weak spot.
+"Smaller machine type" and "killed" describe one fault in different words. An engineer solves this by asking *what changed after the last healthy run?*, and since this version Secant asks it too (`secant_court/explain.py`). A vocabulary of 22 platform parts in `config/concerns.yaml` then puts a change to the part that failed before other new changes.
+
+- **It only orders leads.** Such an answer always stays LOW, so it can't make a wrong answer sound sure.
+- **Two groups, and only one is a fair test.** The texts of *reworded* were written by us, and we had seen them before the vocabulary was written. Read that row as "covered", not as a prediction.
+- **The fair test is *reworded by model*:** a local model (qwen2.5:7b) wrote six other descriptions for each of 12 outages. We read three of the six while building. The other three were scored and never read:
+
+<!-- table unread -->
+
+| Wordings | Incidents | First version right | Now right | Now right without a ledger | Settled and wrong |
+|---|---|---|---|---|---|
+| Read while building | 36 | 10 | 25 | 25 | 0 |
+| Never read | 36 | 10 | 14 | 14 | 0 |
+
+<!-- end -->
+
+- On texts nobody had read the gain is small, and 36 are too few to be sure of it. This stays the weakest spot.
+- Some of the model's texts no longer describe the same fault. None was taken out, so 100% isn't reachable.
+- An earlier attempt with 16 concepts and without the question about healthy runs gained four and lost three of 36. It was thrown away.
 
 ## Finding the odd day
 
@@ -369,15 +392,15 @@ Small models on this laptop, on an earlier unseen set (seed 20261225), against t
 - **New incidents, not new kinds of failure.** The seed was never used, but the same generators had made incidents with other seeds, and rules were fixed on those. Looked at one by one were `unity_baddata`, `github_zookeeper`, `timezone_shift`, the company's `day_shift`, and the five wrong answers of seed 108.
 - **Families, not incidents, are the real sample.** Three incidents of one family are alike. That is why the intervals resample families.
 - **The models are small.** Larger ones weren't tried.
-- **Seeds used while building:** 5, 41, 42, 107, 108, 500 to 502, 900, 1001 to 1003, 3001, 4101, 20261224, 20261225, and the frozen set of 326. Rules were changed after looking at them, so they aren't quoted as results here.
+- **Seeds used while building:** 5, 41, 42, 107, 108, 500 to 502, 611, 900, 1001 to 1003, 3001, 4101, 20261224, 20261225, 20261230, 20261231, and the frozen set of 326. Rules were changed after looking at them, so they aren't quoted as results here.
 
 ## Run it again
 
 ```bash
-python -m bench.publish run --seed 20261230 --n 3 --before path/to/first/version   # half an hour to an hour
+python -m bench.publish run --seed 20270101 --n 3 --before path/to/first/version   # half an hour to an hour
 python -m bench.foreign write --incidents runs/final/incidents --out runs/final/foreign --every 4
 python -m bench.foreign compare --incidents runs/final/incidents --foreign runs/final/foreign --every 4 --out docs/results/other_formats.json
-python -m bench.foreign google --seed 20261230 --n 5 --out docs/results/google_cloud.json
+python -m bench.foreign google --seed 20270101 --n 5 --out docs/results/google_cloud.json
 python -m bench.scale --work runs/scale --out docs/results/scale.json
 python -m bench.publish tables
 ```

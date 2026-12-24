@@ -280,6 +280,8 @@ def _verdict(case: Case, worlds: Worlds, key: str, direct: bool = False) -> tupl
         return SUPPORTS, _restores(case, worlds, key, worlds.best_with(key, direct))
     if belief <= CLEAR and best and worlds.lost_in_the_estimate(key):
         return NOT_TESTABLE, f"{shift}, less than the estimate for {_names(case, worlds, best)} may be off by ({percent(worlds.reach(best))}), so it cannot be ruled out"
+    if belief <= CLEAR and not best and case.known_wrong and not case.has_ledger:
+        return NOT_TESTABLE, f"{shift}, away from the {case.truth}; the alert says the number is wrong, so its usual level cannot rule this out"
     if belief <= CLEAR:
         if not best:
             return CLEARED, f"{shift}, but the number already agrees with the {case.truth} without that" if worlds.restores(best) else f"{shift}, away from the {case.truth}"

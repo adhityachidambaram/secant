@@ -113,8 +113,14 @@ def _profile(con, table: str, cols: list[str], day_col: str | None) -> dict:
     return out
 
 
-def build(out: Path, seed: int, case: str | None, false_alarm: bool = False, weak: bool = False, wording: int = 0) -> dict:
-    """wording 1 to 3 swaps in a version from WORDINGS and adds three unrelated platform changes."""
+def by_model() -> dict[str, list[tuple[str, str, str]]]:
+    """The same outages in the words of a local model (bench/reword.py), which has seen neither Secant nor its word lists."""
+    texts = json.loads(Path(__file__).with_name("wordings_by_model.json").read_text(encoding="utf-8"))["texts"]
+    return {case: [(v["component"], v["change"] if WORDINGS[case][0][1] else "", v["error"]) for v in found] for case, found in texts.items()}
+
+
+def build(out: Path, seed: int, case: str | None, false_alarm: bool = False, weak: bool = False, wording: int = 0, model: bool = False) -> dict:
+    """wording 1 and up swaps in a version from WORDINGS, or from by_model, and adds three unrelated platform changes."""
     rng = random.Random(f"{case}-{seed}")
     out = Path(out)
     if out.exists():
@@ -232,7 +238,7 @@ def build(out: Path, seed: int, case: str | None, false_alarm: bool = False, wea
             status[j] = ("FAILED", "404 not found: private cloud was deleted at the end of its term")
 
     if wording:
-        target, text, error = WORDINGS[case][wording - 1]
+        target, text, error = (by_model() if model else WORDINGS)[case][wording - 1]
         for c in changes if text else ():
             c["summary"], c["target"] = text, target or c["target"]
             c["file"] = f"{c['kind']}/{c['target']}.yaml"

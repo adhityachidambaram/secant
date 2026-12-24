@@ -7,6 +7,7 @@ Two questions, two tools:
 ## Run it
 
 ```bash
+python -m pip install -r requirements-dev.txt   # once; the setup installs only what Secant runs on
 python -m pytest -q                 # everything
 python -m pytest -q -k service      # one part
 ruff check .                        # style and unused code
@@ -55,12 +56,13 @@ A safety test that can't fail proves nothing. Each safety rule was switched off 
 What someone gets who clones the repository, tried on Windows 11:
 - The project was committed to an empty Git repository and cloned. All files were in the clone, byte for byte.
 - `setup.ps1` (PowerShell) and `setup.sh` (Git Bash) each ran in such a clone. Both ended with a finished investigation and a console that answered.
-- The packages were already in place, so the download from PyPI was not part of this trial.
+- `setup.ps1` also ran in a clone from GitHub with nothing installed, on 24 December 2026. The first try failed: PyPI didn't answer in time. The script now waits longer, tries again, and installs only what Secant runs on. With that change it took 51 seconds. pip may have reused packages from the failed try.
+- The demo then ran from that installation. Secant opened the incident about five seconds after the broken night.
 
-Not tried: macOS, Linux, the Docker image, and the workflow in `.github/`.
+On every push GitHub installs the packages on Linux, runs all tests and a small benchmark, builds the image, and starts it read-only as an ordinary user. Not tried: macOS, and a whole investigation inside the container.
 
 ## The last full run
 
 <!-- results -->
-24 December 2026, 21:06, Windows 11, Python 3.13: **585 passed, 0 failed**. Counted from the log of the run ([tests.json](results/tests.json)).
+24 December 2026, 23:13, Windows 11, Python 3.13: **610 passed, 0 failed**. Counted from the log of the run ([tests.json](results/tests.json)).
 <!-- end -->

@@ -6,7 +6,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .case import SUPPORTS, Case, Suspect
+from . import concerns
+from .case import NOT_TESTABLE, SUPPORTS, Case, Suspect
 from .explain import Reach
 from .repair import PARTIAL, RESTORED
 from .say import listed
@@ -70,8 +71,9 @@ def _pick(case: Case) -> Finding:
         earned = START + PER_STRONG * min(s.strong + (s.id in proven), 2) + PER_WEAK * min(s.support - s.strong, 2)
         rivals = [o for o in confirmed if o.id not in proven] if s.id in proven else confirmed[1:]
         return Finding("ROOT_CAUSE", s, earned - (SECOND_CAUSE if rivals else 0), [o.id for o in confirmed[1:]])
-    leads = sorted(case.by_verdict("PLAUSIBLE"), key=lambda s: (
-        SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, s.opposed, -s.moves_total, s.cid not in proposed, "T7u" not in s.tests, -s.strong, -s.support))
+    leads = sorted([*case.by_verdict("PLAUSIBLE"), *_measured(case)], key=lambda s: (
+        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, s.opposed, -s.moves_total, *_unannounced(case, s),
+        s.cid not in proposed, "T7u" not in s.tests, -s.strong, -s.support))
     if leads:
         s = leads[0]
         tied = len(leads) > 1 and (leads[1].strong, leads[1].support) == (s.strong, s.support)
@@ -79,8 +81,21 @@ def _pick(case: Case) -> Finding:
         if case.court and s.kind == "change" and not s.has_mechanism:
             finding.cap(BELOW_MEDIUM, f"{_why_only_a_lead(case, s)}: a lead, not a cause")
         return finding
-    alive = sorted(case.by_verdict("OPEN", "NOT_TESTABLE", "SYMPTOM"), key=lambda s: (-s.support, _closeness(case, s)))
+    # words that turned out to be no link, such as a quoted error, are the weakest reason of all to be named
+    alive = sorted(case.by_verdict("OPEN", "NOT_TESTABLE", "SYMPTOM"), key=lambda s: (s.says("LINK") == NOT_TESTABLE, -s.support, _closeness(case, s)))
     return Finding("INSUFFICIENT_EVIDENCE", alive[0] if alive else None, NO_LEAD)
+
+
+def _measured(case: Case) -> list[Suspect]:
+    """The alert says the number is wrong, no ledger says by how much, and undoing these changes on the copy moves it: they come before what merely sits nearby."""
+    return [s for s in case.by_verdict("NOT_TESTABLE") if s.kind == "change" and s.moves_total] if case.known_wrong and not case.has_ledger else []
+
+
+def _unannounced(case: Case, s: Suspect) -> tuple[int, bool]:
+    """Without a ledger nothing tells a fault from a decision. A change that promised to alter nothing and moves the total comes first, one that announced it last."""
+    if case.has_ledger or not s.moves_total or s.kind != "change":
+        return 0, False
+    return concerns.surprise(s.summary), case.repair is None or case.undo_of.get(s.id) not in case.repair.members
 
 
 def _why_only_a_lead(case: Case, s: Suspect) -> str:
@@ -103,6 +118,8 @@ def _cap(case: Case, finding: Finding) -> None:
     if root and unplaced and root.says("T5") != SUPPORTS and not settled:
         finding.cap(BELOW_MEDIUM, "another recorded change could still be the cause, and nothing here has weighed it")
         finding.missing.append(f"{REACH}{listed(unplaced[:5])} could reach: outside the lineage map and not ruled out")
+    if root and root.turn is not None and not case.target_jobs(root):
+        finding.missing.append(f"{REACH}{root.id} could reach: it is outside the lineage map, so only its time and its subject point to it")
     untested = [s.id for s in case.by_verdict("NOT_TESTABLE") if s.kind == "change" and s.sub == "sql" and s.says("T2") == SUPPORTS and "T1h" not in s.tests]
     if root and untested and not root.has_mechanism and SUPPORTS not in (root.says("T5"), root.says("T8")):
         finding.cap(BELOW_MEDIUM, "a recorded edit of a query could not be replayed, so it is still in the running")
@@ -124,9 +141,10 @@ def _cap(case: Case, finding: Finding) -> None:
 
 def _only_an_unusual_day(case: Case, root: Suspect) -> bool:
     """All that speaks against this job is that usual rows in its table bring the usual total back, and nobody outside confirms that the day was wrong."""
-    if case.has_ledger or root.kind != "job" or case.worlds is None or case.worlds.best_is_exact:
+    if case.has_ledger or root.kind != "job":
         return False
-    return {test for test, (outcome, _) in root.tests.items() if outcome == SUPPORTS} <= {"T1", "T2", "T8"}
+    speaks = {test for test, (outcome, _) in root.tests.items() if outcome == SUPPORTS}
+    return speaks <= {"T1", "T2", "T3", "T7c"} or (speaks <= {"T1", "T2", "T8"} and case.worlds is not None and not case.worlds.best_is_exact)
 
 
 def close(case: Case, finding: Finding, reach: dict[str, Reach], claims: list[dict]) -> None:

@@ -122,7 +122,7 @@ The engine's modules, in the order they work:
 | Is it real, how bad | `observe`, `health`, `trend`, `tolerance` |
 | Who could it be | `census`, `books`, `telemetry` |
 | Test and replay | `trial`, `undo`, `edits`, `replay`, `drift`, `mend`, `oddrows`, `contract` |
-| Decide | `repair`, `explain`, `decide`, `belief`, `next_step`, `where` |
+| Decide | `repair`, `explain`, `concerns`, `decide`, `belief`, `next_step`, `where` |
 | Say it | `claims`, `say`, `package`, `remedy`, `verify` |
 
 ## 4. Who may do what

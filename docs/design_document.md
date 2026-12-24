@@ -46,6 +46,8 @@ The first commit is the cause, HIGH. The price rise is cleared: it moves the num
 4. **Possible worlds.** Every combination that moves the number predicts a total. The ledger says how believable each prediction is, given the ledger's own noise on healthy days. Fewer faults are preferred.
 5. **Verdict.** A suspect that nearly all belief needs (0.9) is a cause. One that nearly none needs (0.05) is cleared. Otherwise: not settled, with the check that would settle it.
 
+**When nothing can be replayed,** the changes made since the last healthy run come first, and those about the part that failed before the others. That is a lead, always LOW.
+
 This is why a legitimate price rise on the same day isn't blamed: undoing it moves the number, but away from the ledger.
 
 **Guards against a false result**
@@ -109,14 +111,14 @@ New incidents, first version and present one on the same folders. All incidents 
 
 <!-- table headline -->
 
-| Of 591 incidents | First version | Now | First version, no ledger | Now, no ledger |
+| Of 663 incidents | First version | Now | First version, no ledger | Now, no ledger |
 |---|---|---|---|---|
-| Named the cause | 479 (81.0%) | 555 (93.9%) | 443 (75.0%) | 495 (83.8%) |
-| Settled, and right | 315 | 417 | 315 | 276 |
-| Settled, and wrong | 35 | 0 | 44 | 3 |
-| Innocent change blamed | 47 | 1 | 48 | 22 |
-| True cause cleared | 32 | 0 | 32 | 1 |
-| Both of two causes named | 26 of 45 | 39 of 45 | 26 of 45 | 26 of 45 |
+| Named the cause | 501 (75.6%) | 615 (92.8%) | 465 (70.1%) | 595 (89.7%) |
+| Settled, and right | 311 | 415 | 311 | 275 |
+| Settled, and wrong | 36 | 1 | 45 | 1 |
+| Innocent change blamed | 44 | 0 | 44 | 10 |
+| True cause cleared | 28 | 0 | 28 | 0 |
+| Both of two causes named | 28 of 45 | 39 of 45 | 28 of 45 | 29 of 45 |
 | Crashes | 0 | 0 | 0 | 0 |
 | Secrets shown | 0 | 0 | 0 | 0 |
 

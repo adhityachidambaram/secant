@@ -39,7 +39,7 @@ def _model(monkeypatch, favourite, position_only=False):
 def test_change_outside_the_job_map_is_unknown_not_innocent(reworded):
     folder, truth, _ = reworded
     package = court.investigate(folder)
-    assert package["suspects"][truth]["verdict"] == "UNPLACED"
+    assert package["suspects"][truth]["verdict"] in ("UNPLACED", "PLAUSIBLE")
     assert package["band"] == "LOW"
     assert any(truth.split(":")[1] in m for m in package["missing_evidence"])
 

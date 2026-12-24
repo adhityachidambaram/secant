@@ -142,7 +142,7 @@ export const part = (title, about, ...content) => {
 
 export function headline({ package: pack, picture, day: on, verdict }) {
   const { alert } = picture, court = pack.court ?? {}, what = metric(alert.metric ?? picture.report), date = day(on), known = court.reference?.kind?.startsWith("independent");
-  if (verdict === "FALSE_ALARM") return `${what} for ${date} is ${known === false ? "back at its usual level" : "right after all"}`;
+  if (verdict === "FALSE_ALARM") return court.band === "LOW" ? `${what} for ${date}: no fault found` : `${what} for ${date} is ${known === false ? "back at its usual level" : "right after all"}`;
   if (alert.observed === null || alert.observed === undefined) return `The report for ${date} was not built`;
   const truth = court.reference?.value ?? alert.expected, word = known ? "ledger" : "usual level", gap = alert.observed - truth;
   if (!truth || Math.abs(gap) <= 0.0005 * Math.abs(truth)) return pack.diagnosis.symptom_summary ? sentence(plain(pack.diagnosis.symptom_summary)) : `Something is off on ${date}`;

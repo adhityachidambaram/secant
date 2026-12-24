@@ -1,0 +1,72 @@
+# The parts of a platform: what they are called in change records, and what standard software says when one of them fails.
+# A match orders the changes that came after the last healthy run. It is never evidence that a change is the cause.
+# late: such a fault can wait for days or months, so healthy runs in between do not speak against the change.
+- name: name resolution
+  parts: [dns, resolver, resolvers, nameserver, nameservers, coredns, dnsmasq, unbound, route53, zone, hostname, hostnames, hosts]
+  errors: ['name resolution', 'getaddrinfo', 'eai_again', 'enotfound', 'no such host', 'nxdomain', 'servfail', '(could|can|did) ?no?t resolve', '(failed|unable) to resolve', 'unknown host', 'nodename nor servname', 'resolver', '\bdns\b', '\blookup\b']
+- name: certificates
+  late: true
+  parts: [certificate, certificates, cert, certs, tls, ssl, mtls, https, acme, letsencrypt, certbot, issuer, pki, keystore, truststore, x509]
+  errors: ['x509', 'certificate', '\bcerts?\b', '\bssl', '\btls\b', 'handshake', 'pkix', 'self.signed']
+- name: images and packages
+  parts: [image, images, registry, ami, amis, docker, container, containers, artifact, artifacts, artifactory, package, packages, ecr, gcr, harbor, tag, tags]
+  errors: ['errimage', 'imagepull', 'manifest (unknown|not found|for)', '\bimage\b.*(not (found|exist|available)|missing)', 'missing\b.*\bimage\b', 'invalidami', 'pull access denied', 'no such image', 'no module named', 'modulenotfound', 'cannot find (module|package)', 'no matching distribution']
+- name: network paths
+  parts: [network, networking, networkd, route, routes, routing, subnet, subnets, vpc, cidr, nat, gateway, firewall, mtu, cni, kernel, systemd, os, ami, peering, proxy, egress, iptables, nftables, vpn, tunnel, interface, node, nodes]
+  errors: ['no route', 'unreachable', 'i/o timeout', 'connection (was )?(reset|refused|timed out|aborted|lost|closed)', '(cannot|could not|failed to|unable to) (connect|reach)', '\be(conn|netunreach|hostunreach|timedout)', 'connectivity', 'broken pipe', 'packet loss', 'connect timeout']
+- name: cluster leadership
+  parts: [zookeeper, zk, etcd, consul, raft, quorum, coordination, coordinator, coordinators, ensemble, controller, controllers, election, broker, brokers, kafka, kraft, sentinel, consensus]
+  errors: ['split.?brain', 'quorum', '\bleaders?\b', 'cluster ?id', 'controllers? (active|epoch|elect)', '\belection\b', 'not enough replicas', '\bmajority\b', 'epoch', 'zookeeper', '\betcd\b', 'consensus']
+- name: query plans
+  parts: [warehouse, database, postgres, postgresql, pg, mysql, statistics, stats, analyze, vacuum, planner, optimizer, index, indexes, upgrade, upgraded, primary, promote, failover, cutover]
+  errors: ['statement timeout', 'seq(uential)? scan', 'full (table )?scan', 'nested loop', 'query (was )?cancell?ed', 'planner', '\bplan\b', 'slow query', 'row estimate']
+- name: locks
+  parts: [migration, migrations, ddl, alter, extension, extensions, hook, hooks, trigger, triggers, lock, locks, reindex, vacuum, database, postgres, postgresql, mysql, transaction, transactions, session, sessions]
+  errors: ['lock timeout', 'deadlock', '\block(ed|s)?\b', 'exclusivelock', 'lock wait']
+- name: permissions
+  parts: [permission, permissions, iam, role, roles, grant, grants, revoke, policy, policies, acl, acls, access, privilege, privileges, restrict, rbac, identity, tighten, scope, scopes]
+  errors: ['permission', 'privilege', 'not (allowed|authori[sz]ed|permitted)', 'forbidden', '(access|request) (is |was )?denied', 'unauthori[sz]ed', '\b403\b']
+- name: secrets
+  parts: [secret, secrets, token, tokens, password, passwords, credential, credentials, rotate, rotation, vault, kms, key, keys]
+  errors: ['invalid (api )?(key|token|credential|signature|password|grant)', '(token|key|password|credential)s? (has |have )?(expired|been revoked)', 'authentication failed', 'unauthenticated', 'bad credentials', 'signature (does not match|mismatch)', '\b401\b']
+- name: disk space
+  late: true
+  parts: [disk, disks, volume, volumes, storage, retention, cleanup, compaction, logrotate, tmp, partition, archive]
+  errors: ['no space left', 'disk (is )?(almost )?full', 'enospc', 'disk quota', 'inode', 'read-only file system']
+- name: memory and machines
+  parts: [memory, heap, worker, workers, executor, executors, machine, machines, cpu, resources, autoscaling, autoscaler, spot, preemptible]
+  errors: ['out of memory', '\boom', 'exit code 137', 'sigkill', 'evicted', 'heap space', 'insufficient (cpu|memory)', 'preempted', 'cannot allocate memory']
+- name: load limits
+  parts: [concurrency, parallelism, retry, retries, rate, throttle, throttling, limit, limits, quota, quotas, pool, burst, backoff, slots]
+  errors: ['\b429\b', 'too many (requests|connections|open files)', 'rate.?limit', 'throttl', 'exhausted', 'quota', 'pool (is )?(full|timeout)', 'backpressure']
+- name: lifetimes
+  late: true
+  parts: [term, expiry, expiration, expires, ttl, lease, trial, subscription, contract, licence, license, renewal, lifecycle, decommission, sunset, retention]
+  errors: ['expired', 'no longer (exists?|available|valid|active)', 'decommission', '(was|were|been) (removed|deleted|terminated|retired)', '\b410\b', '\bgone\b', 'end of (life|term)', 'licen[sc]e']
+- name: dates and clocks
+  parts: [timezone, timezones, tzdata, clock, clocks, ntp, chrony, calendar, dst, utc, locale]
+  errors: ['\b(day|date|month|year)\b.*(invalid|out of range|not exist|not valid)', 'invalid (date|day|timestamp|time ?zone)', 'negative (duration|interval|time)', '\bclock\b', 'time ?zone', 'leap (day|second|year)', 'in the (future|past)']
+- name: edge rules
+  parts: [waf, firewall, edge, cdn, rule, rules, ruleset, allowlist, denylist, blocklist, whitelist, blacklist, bot]
+  errors: ['\bwaf\b', '\bedge\b', 'blocked by', '(deny|block|black).?list', 'captcha', 'bot (detection|protection|management)', 'managed rule', 'security (policy|rule)', 'policy violation']
+- name: load balancing
+  parts: [balancer, lb, alb, nlb, healthcheck, health, haproxy, nginx, envoy, istio, sidecar, mesh, upstream, backend, backends]
+  errors: ['\b50[234]\b', 'bad gateway', 'service unavailable', 'gateway time-?out', 'no healthy (upstream|host|backend)', 'upstream (connect|request|prematurely)']
+- name: schemas
+  parts: [schema, schemas, column, columns, field, fields, rename, renamed, renames, avro, protobuf, contract, datatype]
+  errors: ['column\b.*(not found|not exist|unknown|missing)', '(no such|unknown|missing|unexpected) (column|field)', 'type mismatch', 'cannot cast', 'schema (mismatch|validation|registry)', 'deseriali[sz]']
+- name: files and paths
+  parts: [path, paths, bucket, buckets, folder, directory, prefix, mount, mounts, location, nfs, share]
+  errors: ['no such (file|key|bucket|object|directory)', '(file|path|key|bucket|object)\b.*not (found|exist)', 'filenotfound', 'enoent', 'nosuch(key|bucket)', '\b404\b', 'stale file handle']
+- name: file formats
+  parts: [encoding, charset, utf8, delimiter, csv, json, xml, parquet, format, compression, gzip, serializer, parser]
+  errors: ['codec', 'decod', 'encoding', 'invalid (byte|utf)', 'malformed', 'unexpected (token|end|character|eof)', 'pars(e|ing) error', '(could|can) ?not parse', 'corrupt']
+- name: schedules
+  parts: [schedule, schedules, cron, crontab, scheduler, timetable, maintenance, window]
+  errors: ['missed (its |the )?(schedule|deadline|window)', 'already running', 'did not start', 'overlap']
+- name: program logic
+  parts: [library, libraries, dependency, dependencies, runtime, sdk, jdk, jvm, interpreter, framework, compiler, driver, drivers, connector]
+  errors: ['\bpanic\b', 'assert', 'traceback', 'null ?pointer', 'nonetype', 'segmentation fault', 'core dumped', 'index out of (range|bounds)', 'unhandled exception', 'stack ?overflow', 'illegal(argument|state)', 'invalid argument', 'undefined (symbol|method|reference)', 'abstractmethod', 'classnotfound', 'nosuchmethod']
+- name: replication
+  parts: [replica, replicas, replication, primary, standby, failover, cluster, promote, cutover, binlog, wal]
+  errors: ['replicat', '\breplicas?\b', '\bstandby\b', 'read-only transaction', '(lost|no) connection to (the )?(master|primary)']

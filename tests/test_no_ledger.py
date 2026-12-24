@@ -7,7 +7,8 @@ from datetime import date, timedelta
 import duckdb
 import pytest
 
-from bench.scenarios import forge, movers, outages, redteam
+from bench.publish import take_the_ledger_out
+from bench.scenarios import company, forge, movers, outages, redteam
 from secant_court import court, remedy
 
 NO_LEDGER = frozenset({"LEDGER"})
@@ -109,3 +110,63 @@ def test_a_report_with_many_rows_a_day_is_held_against_its_usual_total(tmp_path,
     pkg = court.investigate(folder)
     usual = statistics.median(v for day, v in totals.items() if str(last - timedelta(days=60)) <= day < str(last))
     assert pkg["reference"]["value"] == pytest.approx(usual, rel=0.001) and pkg["root"] == "change:c1" and pkg["band"] == "LOW"
+
+
+@pytest.mark.parametrize("case", ["sign", "peak_and_discount"])
+def test_the_change_that_moved_a_number_known_to_be_wrong_comes_before_its_neighbours(tmp_path, case):
+    """An older deploy has more circumstance against it. Undoing the new edit moves the total, and its text promised that nothing would change."""
+    key = company.build(tmp_path / "case", 7, case)
+    pkg = court.investigate(take_the_ledger_out(tmp_path / "case"))
+    assert (pkg["root"], pkg["band"]) == (key["cause"], "LOW") and "moves the total" in pkg["suspects"][key["cause"]]["tests"]["T5"][1]
+
+
+@pytest.mark.parametrize("case", ["quiet", "reordered"])
+def test_an_alert_with_nothing_behind_it_is_closed_without_calling_the_number_proven(tmp_path, case):
+    company.build(tmp_path / "case", 7, case)
+    pkg = court.investigate(take_the_ledger_out(tmp_path / "case"))
+    assert (pkg["verdict"], pkg["band"], pkg["root"]) == ("FALSE_ALARM", "LOW", None) and "not ruled out" in pkg["why"]
+
+
+def test_a_number_that_a_later_run_replaced_is_no_longer_an_incident(tmp_path):
+    key = forge.build(tmp_path / "case", 502, "pipeline_failure", false_alarm=True, n_decoys=1)
+    redteam.attack(tmp_path / "case", key, "false_alarm_misleading", random.Random(502))
+    pkg = court.investigate(take_the_ledger_out(tmp_path / "case"))
+    assert pkg["verdict"] == "FALSE_ALARM" and pkg["band"] != "HIGH"
+
+
+def test_the_usual_level_does_not_clear_a_change_when_the_alert_says_the_number_is_wrong(tmp_path):
+    for seed in range(1, 5):
+        key = forge.build(tmp_path / str(seed), seed, "data_quality")
+        pkg = court.investigate(take_the_ledger_out(tmp_path / str(seed)))
+        assert pkg["suspects"][key["cause"]]["verdict"] != "CLEARED" and not (pkg["band"] != "LOW" and pkg["root"] != key["cause"])
+
+
+def test_a_recent_change_that_could_not_be_tried_keeps_the_question_open(tmp_path):
+    """The number looks like other days, and one new change went to a job whose output nobody measures. It can't be undone on the copy, so the alert stays open."""
+    company.build(tmp_path / "case", 7, "quiet")
+    folder = take_the_ledger_out(tmp_path / "case")
+    alert, changes = (json.loads((folder / f"{name}.json").read_text(encoding="utf-8")) for name in ("alert", "changes"))
+    changes.append(dict(id="new-1", at=f"{alert['fired_at'][:10]}T00:20:00", kind="config", target="load_reference", summary="Other worker image"))
+    (folder / "changes.json").write_text(json.dumps(changes), encoding="utf-8")
+    pkg = court.investigate(folder)
+    assert pkg["verdict"] != "FALSE_ALARM" and pkg["band"] == "LOW"
+
+
+def test_a_new_change_to_the_page_alone_is_named_when_the_alert_is_closed(tmp_path):
+    company.build(tmp_path / "case", 7, "quiet")
+    folder = take_the_ledger_out(tmp_path / "case")
+    pkg = court.investigate(folder)
+    page = [c["id"] for c in json.loads((folder / "changes.json").read_text(encoding="utf-8")) if "dashboard" in c["target"] and c["at"] > "2026-12-20"]
+    assert page and pkg["verdict"] == "FALSE_ALARM" and all(f"change:{i}" in pkg["why"] for i in page)
+
+
+def test_a_second_run_that_still_carries_the_fault_is_not_called_corrected(tmp_path):
+    """The number in the alert was replaced, by another wrong one: the change that moves the total is still in place."""
+    key = forge.build(tmp_path / "case", 5, "sql_change")
+    folder = take_the_ledger_out(tmp_path / "case")
+    alert, runs = (json.loads((folder / f"{name}.json").read_text(encoding="utf-8")) for name in ("alert", "runs"))
+    again = [dict(r, start=f"{alert['day']}T23:30:00") for r in runs if r["day"] == alert["day"]]
+    (folder / "alert.json").write_text(json.dumps({**alert, "observed": alert["observed"] * 1.07}), encoding="utf-8")
+    (folder / "runs.json").write_text(json.dumps(runs + again), encoding="utf-8")
+    pkg = court.investigate(folder)
+    assert (pkg["verdict"], pkg["root"]) != ("FALSE_ALARM", None) and pkg["suspects"][key["cause"]]["verdict"] != "CLEARED"

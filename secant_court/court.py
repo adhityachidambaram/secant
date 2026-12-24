@@ -117,6 +117,8 @@ def _hold_court(case: Case) -> dict:
     pkg = _assemble(case, finding, reach, attribution)
     if odd and not any(s.says("T5") == SUPPORTS for s in case.suspects.values()):
         _real_business(case, pkg, odd)
+    elif closing := observe.nothing_left(case):
+        _dismiss(case, pkg, closing)
     return pkg
 
 
@@ -161,9 +163,13 @@ def _real_business(case: Case, pkg: dict, odd: dict[str, tuple[str, str]]) -> No
     """The ledger agrees and nothing failed; one table looks unusual, but undoing no change moves the total."""
     e, (table, (job, why)) = observe.agreement(case), next(iter(odd.items()))
     case.b.cite("lineage", dict(job=job, writes=table, unlike_other_days=why))
+    _dismiss(case, pkg, dict(confidence=0.6, band="MEDIUM", why="The ledger agrees and no job failed; one table looks unusual, but undoing no change moves the total, "
+                                                                f"so this is most likely real business activity [{e}]"))
+
+
+def _dismiss(case: Case, pkg: dict, closing: dict) -> None:
     claims.taint(case.b.evidence)
-    pkg.update(_dismissed(case), confidence=0.6, band="MEDIUM",
-               why=f"The ledger agrees and no job failed; one table looks unusual, but undoing no change moves the total, so this is most likely real business activity [{e}]")
+    pkg.update(_dismissed(case), **closing)
     pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
 
 

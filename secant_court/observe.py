@@ -5,7 +5,7 @@ import statistics
 from datetime import date, datetime, timedelta
 
 from .bundle import Bundle, day_of, quoted
-from .case import Case
+from .case import CLEARED, Case, Suspect
 from .contract import SOURCE, independent_total
 from .health import speaks_of
 from .replay import FIDELITY, near
@@ -62,24 +62,64 @@ def false_alarm(case: Case) -> dict | None:
     a = case.alert
     if not case.matches_reference:
         return None
-    ran_again = [r["job"] for r in case.day_runs if r["status"] == "SUCCESS" and r["start"] > a["fired_at"]]
-    if not case.has_ledger:
-        return _corrected_itself(case, ran_again)
-    if ran_again:
+    if not case.has_ledger:  # nobody confirms the number, so it is not dismissed before every change was tried on the copy: nothing_left() does that
+        return None
+    if case.ran_again:
         return dict(confidence=0.85, band="HIGH", why=f"Recovered by itself [{agreement(case)}]")
     if any(r["status"] != "SUCCESS" for r in case.day_runs) or a.get("kind") == "value_mismatch" or odd_tables(case):
         return None
     return dict(confidence=0.8, band="HIGH", why=f"The number is unusual but the independent ledger agrees and no job failed [{agreement(case)}]")
 
 
-def _corrected_itself(case: Case, ran_again: list[str]) -> dict | None:
-    """Without a ledger one kind of false alarm can still be told: the number that raised the alert is gone, and after a later run the report is
-    back at its usual level."""
-    seen, ended = case.alert.get("observed"), _last_status(case)
-    if not ran_again or seen is None or near(case.current, seen, FIDELITY) or any(ended[j] != "SUCCESS" for j in case.path & set(ended)):
+def nothing_left(case: Case) -> dict | None:
+    """After every test, without a ledger: a later run replaced the number in the alert, or nothing at all is out of the ordinary.
+    A change that still moves the total keeps the question open, however usual the number looks."""
+    a, ended = case.alert, _last_status(case)
+    if case.has_ledger or case.current is None or any(ended[j] != "SUCCESS" for j in case.path & set(ended)) or any(s.moves_total for s in case.suspects.values()):
         return None
-    e = case.b.cite("metric", dict(day=case.day, at_the_alert=round(seen, 2), now=round(case.current, 2), usual_level=round(case.expected, 2), ran_again=listed(sorted(set(ran_again)))))
-    return dict(confidence=0.6, band="MEDIUM", why=f"Recovered by itself: the report changed after the alert and is back at its usual level. There is no ledger to confirm the number [{e}]")
+    normal, untried = case.matches_reference and not any(case.abnormal(t) for t in case.path_tables), _new_and_untried(case)
+    if case.ran_again and (seen := a.get("observed")) is not None and not near(case.current, seen, FIDELITY):
+        return _corrected_itself(case, seen, normal, bool(untried))
+    return _nothing_unusual(case, untried) if normal and not case.bad_runs and not _reports_a_fault(case) else None
+
+
+def _corrected_itself(case: Case, seen: float, normal: bool, untried: bool) -> dict | None:
+    e = case.b.cite("metric", dict(day=case.day, at_the_alert=round(seen, 2), now=round(case.current, 2), usual_level=round(case.expected, 2), ran_again=listed(case.ran_again)))
+    if normal:
+        rest = "A new change could not be tried on the copy, and there" if untried else "There"
+        return dict(**(dict(confidence=0.45, band="LOW") if untried else dict(confidence=0.6, band="MEDIUM")),
+                    why=f"Recovered by itself: the report changed after the alert and is back at its usual level. {rest} is no ledger to confirm the number [{e}]")
+    if case.now is None or not near(case.now, case.current, FIDELITY):
+        return None
+    return dict(confidence=0.45, band="LOW", why=f"Corrected since: a later run replaced the number in the alert, and the report now shows what the day's rows give on the copy. "
+                                                 f"There is no ledger to confirm it [{e}]")
+
+
+def _nothing_unusual(case: Case, untried: list[Suspect]) -> dict | None:
+    undone = [s for s in case.suspects.values() if s.kind == "change" and s.says("T5") == CLEARED]
+    on_the_page = [s for s in untried if case.target_jobs(s) == [case.node] and not case.b.jobs[case.node].get("outputs")]
+    if len(on_the_page) < len(untried):
+        return None
+    e = case.b.cite("metric", dict(day=case.day, now=round(case.current, 2), usual_level=round(case.expected, 2), tables_unlike_other_days=0, changes_undone_on_the_copy=len(undone)))
+    rests = [f"Undoing {len(undone)} change{'s' * (len(undone) != 1)} on the copy does not move it. " if undone else "",
+             f"{listed(s.id for s in on_the_page)} only touched the page that shows the number and could not be tried: if the page differs from its table, start there. " if on_the_page else ""]
+    return dict(confidence=0.45, band="LOW", why=f"No fault found: every job ran, and the number and every table on the way to it look like other days. {''.join(rests)}"
+                                                 f"There is no ledger, so a small fault inside the usual range is not ruled out [{e}]")
+
+
+def _reports_a_fault(case: Case) -> bool:
+    """The alert says that something is wrong or missing, by its kind or in words nobody here has checked."""
+    kind = case.alert.get("kind")
+    return case.known_wrong or kind in ("freshness", "failure") or (kind == "other" and bool(case.alert.get("summary") or case.alert.get("description")))
+
+
+def _new_and_untried(case: Case) -> list[Suspect]:
+    """Changes that nothing cleared, that could not be undone on the copy, and that no whole earlier day ran with."""
+    days: dict[str, list[str]] = {}
+    for r in case.b.runs:
+        if r["day"] < case.day and r["start"]:
+            days.setdefault(r["day"], []).append(str(r["start"]))
+    return [s for s in case.suspects.values() if s.kind == "change" and s.verdict != CLEARED and s.says("T5") != CLEARED and not any(min(starts) > s.at for starts in days.values())]
 
 
 def _last_status(case: Case) -> dict[str, str]:

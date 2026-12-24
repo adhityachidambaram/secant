@@ -10,7 +10,8 @@ What exists, where it lives and what checks it. Anything not listed here does no
 |---|---|---|---|
 | Looks at every table and run of a business day without an alert | new | `ingest/scan.py` | `test_ingest` |
 | Slow drift: small daily excesses add up (CUSUM) | new | `secant_court/trend.py` | `bench/detection.py` |
-| False alarm needs evidence: the ledger agrees, or a recorded recovery and no failed job | improved | `secant_court/observe.py` | `test_observe_generic` |
+| False alarm needs evidence: the ledger agrees, or a recorded recovery and no failed job. Without a ledger every new change is tried on the copy first | improved | `secant_court/observe.py` | `test_observe_generic`, `test_no_ledger` |
+| What changed after the last healthy run, when change and error share no word | new | `explain.py`, `concerns.py` | `test_since_healthy` |
 | How far off is wrong is learned from healthy days | new | `secant_court/tolerance.py` | `test_ingest` |
 | Severity from money gap, deadline and spread; alerts grouped by shared cause | improved | `secant_court/observe.py` | `test_secant_court` |
 

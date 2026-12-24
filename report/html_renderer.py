@@ -63,7 +63,7 @@ def _title(package: ApprovalPackage, court: dict, names: Names) -> str:
         return names.say(package.diagnosis.symptom_summary)
     what, day, reported = words.metric(about["metric"] or about["report"]), words.day(about["day"]), about["reported"]
     if court["verdict"] == "FALSE_ALARM":
-        return f"{what} for {day} is {'right after all' if _has_ledger(court) else 'back at its usual level'}"
+        return f"{what} for {day}: no fault found" if court["band"] == "LOW" else f"{what} for {day} is {'right after all' if _has_ledger(court) else 'back at its usual level'}"
     if reported is None:
         return f"The report for {day} was not built"
     if not truth or abs(reported - truth) <= 0.0005 * abs(truth):

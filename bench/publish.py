@@ -22,7 +22,8 @@ from bench.suite import build, compare, score
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS, PAGES = ROOT / "docs" / "results", (ROOT / "docs" / "benchmarks.md", ROOT / "docs" / "design_document.md", ROOT / "README.md")
 TRAINED_ON = {"train_a": (1001, 2), "train_b": (1002, 2), "train_shop": (1003, 1)}
-ADDED = ["legitimate_changes", "real_project", "one_kind_of_row"]  # written after the audit of the first version had found what it gets wrong
+ADDED = ["legitimate_changes", "real_project", "one_kind_of_row", "reworded_by_model"]  # written after the audit of the first version had found what it gets wrong
+READ_WHILE_BUILDING = 3  # of the six wordings a model wrote for each outage, the first three were read while the rule was built, the rest never
 OLD_GROUPS = ["classes", "two_faults", "outage_shapes", "outages", "reworded", "legitimate_changes", "hostile", "unseen_class", "false_alarms", "weak_evidence"]
 SWITCHES = {
     "T1": "Before the alert?", "T2": "On the path to the report?", "T3": "Is its output unusual?", "T4": "Do all users of a shared thing fail?", "T5": "Undo it on the copy",
@@ -45,11 +46,16 @@ def without_ledger(incidents: Path, out: Path) -> Path:
         shutil.rmtree(out)
     shutil.copytree(incidents, out)
     for folder in (f for f in out.iterdir() if f.is_dir()):
-        (folder / "ledger.json").write_text("{}", encoding="utf-8", newline="\n")
-        for name, gone in (("alert.json", ("expected", "expected_from")), ("contract.json", ("expected_sql",))):
-            if (file := folder / name).exists():
-                file.write_text(json.dumps({k: v for k, v in json.loads(file.read_text(encoding="utf-8")).items() if k not in gone}, indent=1), encoding="utf-8", newline="\n")
+        take_the_ledger_out(folder)
     return out
+
+
+def take_the_ledger_out(folder: Path) -> Path:
+    (folder / "ledger.json").write_text("{}", encoding="utf-8", newline="\n")
+    for name, gone in (("alert.json", ("expected", "expected_from")), ("contract.json", ("expected_sql",))):
+        if (file := folder / name).exists():
+            file.write_text(json.dumps({k: v for k, v in json.loads(file.read_text(encoding="utf-8")).items() if k not in gone}, indent=1), encoding="utf-8", newline="\n")
+    return folder
 
 
 def run(seed: int, n: int, work: Path, before: Path | None) -> None:
@@ -178,6 +184,15 @@ def _groups() -> str:
         [g.replace("_", " "), s["n"], old[g]["right"], s["right"], s["settled_right"] + s["settled_wrong"], s["settled_wrong"], bare[g]["right"]] for g, s in now.items() if g != "all"])
 
 
+def _unread() -> str:
+    """The model's wordings, apart by whether we had read them. Version 1 to 3 of each outage was read while the rule was built, 4 to 6 never."""
+    seen = lambda r: r["wording"] <= READ_WHILE_BUILDING
+    rows = {name: [r for r in _read(name)["rows"] if r["group"] == "reworded_by_model"] for name in ("before", "now", "now_without_ledger")}
+    return _rows(["Wordings", "Incidents", "First version right", "Now right", "Now right without a ledger", "Settled and wrong"], [
+        [text, sum(seen(r) == read for r in rows["now"]), *(sum(r["right"] and seen(r) == read for r in rows[n]) for n in rows), sum(r["settled"] and not r["right"] and seen(r) == read for r in rows["now"])]
+        for text, read in (("Read while building", True), ("Never read", False))])
+
+
 def _from(found: dict) -> str:
     """Which run a table comes from. The side measurements take longer and may be older than the main one."""
     mark = f" Engine `{found['engine']['code_config_sha256']}`." if found.get("engine") else ""
@@ -255,7 +270,7 @@ def _google() -> str:
 TABLES = dict(
     headline=_headline, origin=_origin, engine=_engine, wrong=_wrong, stated=_stated,
     with_ledger=lambda: _versions(("First version", "before"), ("Now", "now")), without_ledger=lambda: _versions(("First version", "before_without_ledger"), ("Now", "now_without_ledger")),
-    paired=_paired, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, timing=_timing)
+    paired=_paired, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, unread=_unread, timing=_timing)
 
 
 def filled(text: str) -> str:

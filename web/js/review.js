@@ -3,12 +3,12 @@ import { h, replace, wideTable } from "./dom.js";
 import { DECISION, STATUS, count, here, list, sentence } from "./words.js";
 
 const RESULT = { PASS: "Passes", FAIL: "Fails", CANNOT_TELL: "Could not be read" };
-const AGREE = { plan: "Approve this plan", conditional: "Approve this plan: the change was not meant to move the number", diagnosis: "Agree with this diagnosis", dismissal: "Close it as a false alarm" };
+const AGREE = { plan: "Approve this plan", conditional: "Approve this plan: the change was not meant to move the number", diagnosis: "Agree with this diagnosis", dismissal: "Close it as a false alarm", unproven: "Close it: no fault was found" };
 const AFTER = { FIXED: "Fixed: every planned check passes.", NOT_FIXED: "Not fixed yet.", CANNOT_TELL: "Some checks could not be read from the new data, so this is not settled." };
 
 // The sign-off at the end of the paper: who decided what, on exactly which version, and why.
 export function signOff(incident, me, evidence, reload) {
-  const { review, cite } = evidence, plan = incident.package.remediation_recommendation, thing = incident.verdict === "FALSE_ALARM" ? "dismissal" : plan?.only_if ? "conditional" : plan?.steps.length ? "plan" : "diagnosis";
+  const { review, cite } = evidence, plan = incident.package.remediation_recommendation, thing = incident.verdict === "FALSE_ALARM" ? (incident.band === "LOW" ? "unproven" : "dismissal") : plan?.only_if ? "conditional" : plan?.steps.length ? "plan" : "diagnosis";
   const box = h("div", { class: "sign-off" }), say = h("p", { class: "problem", role: "alert" });
   const past = incident.decisions.filter((d) => d.version === incident.shown_version);
   let chosen = null, until = null, form = null;

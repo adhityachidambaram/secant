@@ -40,13 +40,14 @@ def _without_secrets(text: str) -> str:
     return _NAMED_SECRET.sub(" ", text) if text and "<REDACTED_" in text else text or ""
 
 
+def shares_a_word(change_text: str, error_text: str) -> bool:
+    """Words match on their first five letters, so their form does not hide a link. A masked credential describes no change, so it is dropped first."""
+    return bool({_key(w) for w in tokens(_without_secrets(change_text))} & {_key(w) for w in tokens(_without_secrets(error_text))})
+
+
 def linked(change_text: str, error_text: str) -> bool:
-    """Does the change mention what the error mentions? Words match on their first five letters, so their form does not hide a link.
-    A masked credential describes no change, so it is dropped first."""
-    change_text, error_text = _without_secrets(change_text), _without_secrets(error_text)
-    if {_key(w) for w in tokens(change_text)} & {_key(w) for w in tokens(error_text)}:
-        return True
-    return bool(_concepts(change_text) & _concepts(error_text))
+    """Does the change mention what the error mentions, in the same words or in words of the same playbook?"""
+    return shares_a_word(change_text, error_text) or bool(_concepts(_without_secrets(change_text)) & _concepts(_without_secrets(error_text)))
 
 
 def only_gives(change_text: str, error_text: str) -> bool:

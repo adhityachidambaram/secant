@@ -84,14 +84,14 @@ New incidents, built from a seed after every rule was fixed. The first version o
 
 <!-- table headline -->
 
-| Of 591 incidents | First version | Now | First version, no ledger | Now, no ledger |
+| Of 663 incidents | First version | Now | First version, no ledger | Now, no ledger |
 |---|---|---|---|---|
-| Named the cause | 479 (81.0%) | 555 (93.9%) | 443 (75.0%) | 495 (83.8%) |
-| Settled, and right | 315 | 417 | 315 | 276 |
-| Settled, and wrong | 35 | 0 | 44 | 3 |
-| Innocent change blamed | 47 | 1 | 48 | 22 |
-| True cause cleared | 32 | 0 | 32 | 1 |
-| Both of two causes named | 26 of 45 | 39 of 45 | 26 of 45 | 26 of 45 |
+| Named the cause | 501 (75.6%) | 615 (92.8%) | 465 (70.1%) | 595 (89.7%) |
+| Settled, and right | 311 | 415 | 311 | 275 |
+| Settled, and wrong | 36 | 1 | 45 | 1 |
+| Innocent change blamed | 44 | 0 | 44 | 10 |
+| True cause cleared | 28 | 0 | 28 | 0 |
+| Both of two causes named | 28 of 45 | 39 of 45 | 28 of 45 | 29 of 45 |
 | Crashes | 0 | 0 | 0 | 0 |
 | Secrets shown | 0 | 0 | 0 | 0 |
 
@@ -103,12 +103,13 @@ Where the difference comes from:
 
 | Kinds of incident | Incidents | First version right | Now right | First version settled and wrong | Now settled and wrong |
 |---|---|---|---|---|---|
-| Those the first version was built with | 450 | 414 | 414 | 0 | 0 |
-| Added after its audit: legitimate changes, real project, one kind of row | 141 | 65 | 141 | 35 | 0 |
+| Those the first version was built with | 450 | 413 | 435 | 1 | 1 |
+| Added after its audit: legitimate changes, real project, one kind of row, reworded by model | 213 | 88 | 180 | 35 | 0 |
 
 <!-- end -->
 
-- On the kinds of incident it was built with, the first version does as well as this one. The gain is in what its audit found missing: an honest change on the same day, real projects, damage to one kind of row.
+- On the kinds of incident it was built with, the first version does nearly as well. What is gained there are reworded outages, and we knew their texts. The real gain is in what its audit found missing: an honest change on the same day, real projects, damage to one kind of row.
+- **Change and error in unrelated words are still the weak spot:** of 36 such texts that nobody had read, 14 led to the cause, always as a lead with low confidence.
 - *Settled* means stated with MEDIUM or HIGH confidence. *Innocent change blamed* counts a harmless change that is named at any confidence.
 - **All incidents are built by us.** They are new incidents, not new kinds of failure, and there is no outside data yet. Expect lower numbers on a real platform.
 - **Other formats and Google Cloud** are measured apart from this table, because the first version can't read them: [docs/benchmarks.md](docs/benchmarks.md#the-same-incidents-in-other-formats).
@@ -137,7 +138,7 @@ Where the difference comes from:
 - Replay needs tables DuckDB can read. Side effects, streams and other SQL dialects are reported as not tested.
 - Without a ledger nothing reaches HIGH, and a changed query stays a lead: nobody can say which of the two numbers is right.
 - Two suspicious edits to one job on one day, or a fault that slept until something else woke it, often stay unsettled.
-- Something slightly unusual upstream can take the blame for a failure further down. That was the one wrong settled answer in an earlier measurement: [every wrong answer](docs/benchmarks.md#every-wrong-settled-answer).
+- Something slightly unusual upstream can take the blame for a failure further down. That is the one settled answer of 663 that was wrong: [every wrong answer](docs/benchmarks.md#every-wrong-settled-answer).
 - One service process per data folder.
 
 ## Documents
