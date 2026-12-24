@@ -174,6 +174,25 @@ def _paired() -> str:
          f"{c[key]['gain_points']:+} ({c[key]['gain_95_by_family'][0]:+} to {c[key]['gain_95_by_family'][1]:+})", _p(c[key]["p_exact_mcnemar"])] for side, c in _read("comparison").items() for key, text in asked.items()])
 
 
+def _held() -> str:
+    """How many of the differences between the versions survive when whole failure families are drawn again."""
+    lows = [c[key]["gain_95_by_family"][0] for c in _read("comparison").values() for key in ("right", "not_misled", "no_innocent_blamed")]
+    held = sum(low > 0 for low in lows)
+    return f"{'All' if held == len(lows) else held} of the {len(lows)} differences hold when whole failure families are resampled."
+
+
+def _moves() -> str:
+    """What became of the first version's answers without a ledger, counted incident by incident."""
+    old, now = ({r["id"]: r for r in _read(name)["rows"]} for name in ("before_without_ledger", "now_without_ledger"))
+    wrong, low = lambda runs: [i for i, r in runs.items() if r["settled"] and not r["right"]], lambda ids: sum(now[i]["band"] == "LOW" for i in ids)
+    planted = [i for i in wrong(old) if not old[i]["false_alarm"]]
+    found, blamed, lost = [i for i in planted if now[i]["right"]], [i for i, r in now.items() if r["innocent_blamed"]], [i for i, r in old.items() if r["right"] and not now[i]["right"]]
+    return "\n".join([
+        f"- **Settled and wrong:** {len(wrong(old))} answers of the first version, {len(wrong(now))} now. In {len(planted)} of the {len(wrong(old))} something was planted, and the present version names it in {len(found)}, {low(found)} times at LOW.",
+        f"- **An innocent change comes first, or is called a cause,** in {len(blamed)} incidents, {low(blamed)} times at LOW.",
+        f"- **Named by the first version only:** {len(lost)} incidents, {low(lost)} of them now at LOW."])
+
+
 def _p(p: float) -> str:
     return "below 0.000001" if p < 1e-6 else f"{p:.6f}".rstrip("0").rstrip(".") if p < 0.01 else f"{p:.2f}"
 
@@ -288,6 +307,14 @@ def _outside_faults() -> str:
         [text, *(f"{100 * scores[f][m][k]:.0f}%" for k in ("ac1", "ac3") for m in ("baro", "secant"))] for f, text in _INJECTED.items()])
 
 
+def _outside_thresholds() -> str:
+    """The rule was developed on these failures, so this says what it does with thresholds that never saw the service being tested."""
+    found = _read("rcaeval_re1_ob")
+    held, tried = found["thresholds"]["chosen_without_the_service"], [t["named"] for t in found["thresholds"]["tried"]]
+    return (f"With both thresholds chosen on the other four services only, the faulty service is named first in {held['named']} of {found['cases']} failures on average ({100 * held['named'] / found['cases']:.1f}%). "
+            f"Over all {len(tried)} settings that were tried, the result lies between {min(tried)} and {max(tried)}.")
+
+
 def _glance() -> str:
     now, bare = (_read(name)["summary"]["all"] for name in ("now", "now_without_ledger"))
     cloud, outside, tests = _read("google_cloud"), _read("rcaeval_re1_ob"), _read("tests")
@@ -297,17 +324,17 @@ def _glance() -> str:
         ["Cause named", part(now["right"], now["n"]), "New incidents, built by us from a seed never used before"],
         ["Cause named without a ledger", part(bare["right"], bare["n"]), "The same incidents, with the ledger taken away"],
         ["Right when it was sure", part(now["settled_right"], sure), "The same incidents, with the ledger: answers at MEDIUM or HIGH confidence"],
-        ["Innocent changes blamed", f"**{now['innocent_blamed']}**", "The same incidents, with the ledger"],
+        ["Innocent changes blamed", f"**{now['innocent_blamed']} of {now['n']}**", "The same incidents, with the ledger"],
         ["Cause named from cloud logs", part(cloud["right"], cloud["incidents"]), f"Faults of {len(cloud['cases'])} kinds, written by us in Google Cloud's formats"],
-        ["Faulty service named first", part(sum(r["place"]["secant"] == 1 for r in outside["rows"]), outside["cases"]), "Public failures from RCAEval, from measurements alone"],
+        ["Faulty service named first", part(sum(r["place"]["secant"] == 1 for r in outside["rows"]), outside["cases"]), "Public failures from RCAEval, measurements only. The ranking rule was developed on them"],
         ["Automatic tests passed", f"**{tests['passed']} of {tests['passed'] + tests['failed']}**", "Run again by GitHub on every push"]])
 
 
 TABLES = dict(
-    glance=_glance, outside=_outside, outside_faults=_outside_faults,
+    glance=_glance, outside=_outside, outside_faults=_outside_faults, outside_thresholds=_outside_thresholds,
     headline=_headline, origin=_origin, engine=_engine, wrong=_wrong, stated=_stated,
     with_ledger=lambda: _versions(("First version", "before"), ("Now", "now")), without_ledger=lambda: _versions(("First version", "before_without_ledger"), ("Now", "now_without_ledger")),
-    paired=_paired, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, unread=_unread, timing=_timing)
+    paired=_paired, held=_held, moves=_moves, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, unread=_unread, timing=_timing)
 
 
 def filled(text: str) -> str:

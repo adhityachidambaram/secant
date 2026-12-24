@@ -107,18 +107,18 @@ This is why a legitimate price rise on the same day isn't blamed: undoing it mov
 
 ## 6. Results and limits
 
-New incidents, first version and present one on the same folders. All incidents are built by us; there is no outside result yet.
+New incidents, first version and present one on the same folders. All incidents are built by us.
 
 <!-- table headline -->
 
 | Of 663 incidents | First version | Now | First version, no ledger | Now, no ledger |
 |---|---|---|---|---|
-| Named the cause | 501 (75.6%) | 615 (92.8%) | 465 (70.1%) | 595 (89.7%) |
-| Settled, and right | 311 | 415 | 311 | 275 |
-| Settled, and wrong | 36 | 1 | 45 | 1 |
-| Innocent change blamed | 44 | 0 | 44 | 10 |
-| True cause cleared | 28 | 0 | 28 | 0 |
-| Both of two causes named | 28 of 45 | 39 of 45 | 28 of 45 | 29 of 45 |
+| Named the cause | 502 (75.7%) | 614 (92.6%) | 466 (70.3%) | 596 (89.9%) |
+| Settled, and right | 307 | 408 | 307 | 272 |
+| Settled, and wrong | 35 | 1 | 44 | 1 |
+| Innocent change blamed | 45 | 1 | 45 | 12 |
+| True cause cleared | 30 | 0 | 30 | 2 |
+| Both of two causes named | 26 of 45 | 39 of 45 | 26 of 45 | 28 of 45 |
 | Crashes | 0 | 0 | 0 | 0 |
 | Secrets shown | 0 | 0 | 0 | 0 |
 

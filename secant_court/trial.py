@@ -41,7 +41,7 @@ class Trial:
         if self.b.telemetry is None or failed is None:
             return {}
         found = rank(self.b.telemetry, seconds(failed) - LEAD_SECONDS)
-        return {r.node: f"its own {r.measure} moved {round(r.score)} usual spreads, {round((seconds(failed) - r.since) / 60)} min before the first failure"
+        return {r.node: f"its own {r.move.text}, {round((seconds(failed) - r.since) / 60)} min before the first failure"
                 for r in found if r.own and r.since is not None and r.since <= seconds(failed)}
 
     def run(self) -> None:

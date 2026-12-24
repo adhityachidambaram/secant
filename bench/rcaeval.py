@@ -4,9 +4,12 @@ Data: https://zenodo.org/records/14590730 (CC BY 4.0). It is not part of this re
 
   python -m bench.rcaeval --data path/to/RE1-OB --out docs/results/rcaeval_re1_ob.json
 
-Only secant_court/telemetry.py is tested here: these failures have no queries, no ledger and no change history, so nothing can be undone on a
-copy. No setting was chosen on this data. AC@k is the share of failures whose faulty service is among the first k names; Avg@5 is the mean
-of AC@1 to AC@5, as in the paper. BARO gets its data prepared as in its authors' own code (main.py and e2e/baro.py of RCAEval)."""
+Only secant_court/telemetry.py is used here: these failures have no queries, no ledger and no change history, so nothing can be undone on a
+copy. Its rule was developed on RE1-OB; the other archives of the record are unseen. So the result also says how many failures are named when
+its thresholds are chosen without the service that is being tested.
+
+AC@k is the share of failures whose faulty service is among the first k names; Avg@5 is the mean of AC@1 to AC@5, as in the paper. BARO gets
+its data prepared as in its authors' own code (main.py and e2e/baro.py of RCAEval)."""
 from __future__ import annotations
 
 import argparse
@@ -14,12 +17,15 @@ import json
 import re
 from bisect import bisect_left
 from concurrent.futures import ProcessPoolExecutor
+from itertools import product
+from math import log
 from pathlib import Path
 
 import duckdb
 
 from bench.stats import cluster_bootstrap, mcnemar, wilson
 from bench.suite import WORKERS
+from secant_court import telemetry
 from secant_court.court import run_info
 from secant_court.telemetry import Telemetry, baro, rank, seconds
 
@@ -28,6 +34,7 @@ _CASE = re.compile(r"(?:^|_)(?P<service>[a-z][a-z\-]*)_(?P<fault>cpu|mem|disk|so
 _TIME_AGAIN = re.compile(r"time_\d+")  # DuckDB's name for a second column called time
 METHODS = ("chance", "baro", "secant")
 WINDOW = 600  # readings before and after the injection that RCAEval keeps by default
+SETTINGS = list(product((1.2, 1.25, 1.3, 4 / 3, 1.4, 1.5, 1.75, 2.0), (0.05, 0.1, 0.125, 0.15, 0.2, 0.3)))  # of CLEAR_RISE, as a ratio, and WAITING_SHARE
 
 
 def cases(root: Path) -> list[tuple[Path, str, str]]:
@@ -77,10 +84,32 @@ def as_published(t: Telemetry, since: float) -> Telemetry:
 
 def _judge(case: tuple[Path, str, str]) -> dict:
     folder, service, fault = case
-    telemetry, since = load(folder)
-    ranked = dict(baro=baro(as_published(telemetry, since), since), secant=[r.node for r in rank(telemetry, since)])
+    readings, since = load(folder)
+    ranked = dict(baro=baro(as_published(readings, since), since), secant=[r.node for r in rank(readings, since)])
     return dict(case="/".join(folder.parts[-3:]), service=service, fault=fault, nodes=len(ranked["secant"]),
                 place={m: names.index(service) + 1 if service in names else None for m, names in ranked.items()})
+
+
+def _tried(case: tuple[Path, str, str]) -> list[bool]:
+    """Is the faulty service named first? One answer for every setting of the two thresholds."""
+    readings, since = load(case[0])
+    kept, hits = (telemetry.CLEAR_RISE, telemetry.WAITING_SHARE), []
+    for ratio, share in SETTINGS:
+        telemetry.CLEAR_RISE, telemetry.WAITING_SHARE = log(ratio), share
+        hits.append(rank(readings, since)[0].node == case[1])
+    telemetry.CLEAR_RISE, telemetry.WAITING_SHARE = kept
+    return hits
+
+
+def _held_out(found: list[tuple[Path, str, str]], hits: list[list[bool]]) -> dict:
+    """The thresholds that name most failures of the other services, tried on the service left out. Where several settings are equally good, their average."""
+    named = {}
+    for service in sorted({c[1] for c in found}):
+        count = lambda i, mine: sum(h[i] for c, h in zip(found, hits) if (c[1] == service) == mine)
+        others = [count(i, False) for i in range(len(SETTINGS))]
+        best = [i for i, n in enumerate(others) if n == max(others)]
+        named[service] = round(sum(count(i, True) for i in best) / len(best), 2)
+    return dict(named=round(sum(named.values()), 1), by_service=named)
 
 
 def _by_setting(rows: list[dict], method: str) -> tuple[float, float]:
@@ -102,11 +131,12 @@ def run(root: Path) -> dict:
     if not found:
         raise SystemExit(f"no failure case found under {root}: a case is a folder like <service>_<fault>/<run> with inject_time.txt and a metrics file")
     with ProcessPoolExecutor(WORKERS) as pool:
-        rows = list(pool.map(_judge, found, chunksize=2))
+        rows, hits = list(pool.map(_judge, found, chunksize=2)), list(pool.map(_tried, found, chunksize=2))
     first = {m: [r["place"][m] == 1 for r in rows] for m in ("baro", "secant")}
     only = [sum(a and not b for a, b in zip(first[x], first[y])) for x, y in (("baro", "secant"), ("secant", "baro"))]
     return dict(data=root.name, engine=run_info(False), cases=len(rows), scores={f: {m: _scores([r for r in rows if f in ("all", r["fault"])], m) for m in METHODS} for f in ["all", *sorted({r["fault"] for r in rows})]},
-                first_place=dict(only_baro=only[0], only_secant=only[1], p_exact_mcnemar=round(mcnemar(*only), 6)), rows=rows)
+                first_place=dict(only_baro=only[0], only_secant=only[1], p_exact_mcnemar=round(mcnemar(*only), 6)),
+                thresholds=dict(tried=[dict(clear_rise=round(ratio, 3), waiting_share=share, named=sum(h[i] for h in hits)) for i, (ratio, share) in enumerate(SETTINGS)], chosen_without_the_service=_held_out(found, hits)), rows=rows)
 
 
 def table(result: dict) -> str:
@@ -122,7 +152,7 @@ def main(argv: list[str] | None = None) -> None:
     result = run(a.data.resolve())
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
-    print(f"{result['cases']} failures from {result['data']}\n{table(result)}\n{json.dumps(result['first_place'])}")
+    print(f"{result['cases']} failures from {result['data']}\n{table(result)}\n{json.dumps(result['first_place'])}\nThresholds chosen without the tested service: {json.dumps(result['thresholds']['chosen_without_the_service'])}")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 """Failures in a made-up microservice system, written in the file layout of RCAEval. They check that the reader and the scorer work.
-They are not evidence of how well either does on real systems."""
+They are not evidence of how well either does on real systems. A caller's time includes the time of every service that it waits for."""
 from __future__ import annotations
 
 import csv
@@ -25,6 +25,9 @@ def build(out: Path, seed: int, fault: str, run: int = 1) -> tuple[Path, str]:
         columns |= {f"{name}_workload": load * share * (1 + 0.03 * rng.normal(size=steps)), f"{name}_cpu": 0.2 * share * load / 100 * (1 + 0.05 * rng.normal(size=steps)),
                     f"{name}_mem": 2e8 * share * (1 + 0.01 * rng.normal(size=steps)), f"{name}_disk": 1e4 * share * (1 + 0.1 * rng.normal(size=steps)),
                     f"{name}_latency": 0.05 * share * (1 + 0.1 * rng.normal(size=steps)), f"{name}_error": np.clip(0.02 * rng.normal(size=steps), 0, None)}
+    for i in range(n - 1, 0, -1):
+        for up in callers[i]:
+            columns[f"{_NAMES[up]}_latency"] = columns[f"{_NAMES[up]}_latency"] + columns[f"{_NAMES[i]}_latency"]
     ramp = np.clip((np.arange(steps) - t0) / rng.integers(2, 20), 0, 1)
     name = _NAMES[guilty]
     if fault in ("cpu", "mem", "disk"):

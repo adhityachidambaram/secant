@@ -19,11 +19,11 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     """The likeliest node and every node out of its usual range, first one first. MEDIUM needs a node whose own resources moved, ahead of all others."""
     b, fired = case.b, case.alert["fired_at"]
     started = seconds(str(case.alert.get("started_at") or fired)) - (0 if case.alert.get("started_at") else LEAD_SECONDS)
-    out = [r for r in rank(b.telemetry, started) if r.out]
+    out = [r for r in rank(b.telemetry, started) if r.out or r.rise]
     for r in out[:LISTED]:
         sid, at = f"service:{r.node}", _clock(r.since) if r.since is not None else fired
-        what = f"{', '.join(r.out[:3])} left the usual range; {r.measure} by {round(r.score)} usual spreads"
-        case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, moved_by=round(r.score, 1), since=at)), family="telemetry",
+        what = f"{', '.join(r.out[:3])} left the usual range; {r.move.text}" if r.out else r.move.text
+        case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, since=at)), family="telemetry",
                                      tests=dict(T1=(SUPPORTS, "happened before the alert"), T10=(SUPPORTS, what)), verdict="PLAUSIBLE" if r is out[0] else "SYMPTOM" if _behind(r, out[0]) else "OPEN",
                                      explained_by=f"service:{out[0].node}" if r is not out[0] and _behind(r, out[0]) else None, strong=0, support=2)
     order = sorted(out, key=lambda r: r.since if r.since is not None else float("inf"))

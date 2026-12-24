@@ -444,7 +444,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th><code>reasoning_trace.json</code></th><td>Every step, hash-chained</td></tr>
 <tr><th><code>usage.json</code></th><td>Time, tool calls, model calls, tokens</td></tr>
 </tbody></table></div>
-<p><b>Telemetry only.</b> With nothing but time series Secant can say where a failure started: the node whose own readings left their usual range first. Such an answer never passes MEDIUM.</p>
+<p><b>Telemetry only.</b> With nothing but time series Secant can say where a failure sits: it starts at the largest lasting rise and follows a slowdown down to what the others wait for. Such an answer never passes MEDIUM.</p>
 </section>
 
 <section id="service"><h2>Service, API and database</h2>
@@ -527,7 +527,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 
 <section id="method"><h2>How it was measured</h2>
 <ul>
-<li><b>The plan was written down first</b> (24 December, 19:20): what counts as right, which comparison. This is the third seed measured by it. The engine was frozen before the first score was seen.</li>
+<li><b>The plan was written down first</b> (24 December, 19:20): what counts as right, which comparison. This is the fourth seed measured by it. The engine was frozen before the first score was seen.</li>
 <li><b>{{ n }} new incidents,</b> seed {{ now.seed }}, never used before, {{ now.n }} per failure family. Both versions got the same folders, and what is scored is the package a person reads.</li>
 <li><b>Right:</b> the named cause is the planted one, or "false alarm" when nothing was planted.</li>
 <li><b>Settled:</b> the package says MEDIUM or HIGH. "Settled and wrong" matters most, because a person acts on it.</li>
@@ -539,7 +539,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th>Built incidents</th><td>Our generators, from a seed</td><td>Tests, learned chance, benchmark</td></tr>
 <tr><th>83 public outages, rebuilt as small pipelines</th><td>Public reports. Facts retold; no text or logs copied</td><td>Three benchmark groups</td></tr>
 <tr><th>A small company with Git, warehouse, runs, logs, ledger</th><td><code>demo/shop.py</code></td><td>Demo, group "real project"</td></tr>
-<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>One part, 125 failures, tests how Secant reads measurements: the faulty service came first in {{ outside_first }}. The replay isn't tested by it</td></tr>
+<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>One part, 125 failures. The rule that reads measurements was developed on it and names the faulty service first in {{ outside_first }}</td></tr>
 </tbody></table></div>
 <h3>Against fooling ourselves</h3>
 <ul>
@@ -550,14 +550,14 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 </section>
 
 <section id="results"><h2>Results</h2>
-<p class="note">All tables here are internal: our own incidents, seed {{ now.seed }}. External results: none yet. The tables are made from <code>docs/results/*.json</code>.</p>
+<p class="note">All tables here are internal: our own incidents, seed {{ now.seed }}. The tables are made from <code>docs/results/*.json</code>.</p>
 <h3>First version and now, with a ledger</h3>
 <figure><div class="key"><span style="--fill:var(--rule)">First version</span><span style="--fill:var(--ink)">Now</span></div>{{ figures.headline }}</figure>
 <figure><div class="key"><span style="--fill:var(--rule)">First version</span><span style="--fill:var(--red)">Now</span></div>{{ figures.mistakes }}</figure>
 <div class="wide">{{ tables.headline }}</div>
 <h3>Where the difference comes from</h3>
 <div class="wide">{{ tables.origin }}</div>
-<p><b>Read this table first.</b> On the kinds of incident the first version was built with, both do nearly equally well; what is gained there are reworded outages whose texts we knew. The real gain is in three kinds we added ourselves, after our audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row. On texts that nobody had read, 14 of 36 led to the cause.</p>
+<p><b>Read this table first.</b> On the kinds of incident the first version was built with, both do nearly equally well; what is gained there are reworded outages whose texts we knew. The real gain is in three kinds we added ourselves, after our audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row. On texts that nobody had read, 15 of 36 led to the cause.</p>
 <figure><div class="key"><span style="--fill:var(--rule)">First version</span><span style="--fill:var(--ink)">Now</span></div>{{ figures.groups }}<figcaption>Named the cause, by kind of incident.</figcaption></figure>
 <div class="wide"><table><thead><tr><th>Kind</th><th>What is in it</th></tr></thead><tbody>
 <tr><th>Classes, two faults</th><td>The nine failure classes of the brief, half of them hard; two causes on one day</td></tr>
@@ -572,11 +572,11 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 </tbody></table></div>
 <h3>Is the difference real?</h3>
 <div class="wide">{{ tables.paired }}</div>
-<p>All six differences hold when whole failure families are resampled.</p>
+{{ tables.held }}
 <h3>Every settled answer that is wrong</h3>
 <div class="wide">{{ tables.wrong }}</div>
 <ul>
-<li>It is one incident, with a ledger and without: a database had stopped taking writes, a table further up was slightly unusual that day, and its writer got the blame at MEDIUM. An earlier seed had the same case once. The rule behind it is unchanged, so this can happen again.</li>
+<li>It is one incident, with a ledger and without: a job had stopped on a negative duration, a table further up was slightly unusual that day, and its writer got the blame at MEDIUM. Two earlier seeds had one case of the same kind. The rule behind it is unchanged, so this can happen again.</li>
 <li>No real incident was dismissed as a false alarm.</li>
 </ul>
 <h3>What each test carries</h3>
@@ -693,7 +693,7 @@ python -m pytest -q                                    # the tests</pre>
 <h3>Where is the agent?</h3>
 <p>It plans the reading, chooses which suspects to test and which replays to run, goes back when a check fails, records every loop, and stops at its budget. A language model can suggest which change belongs to which error; the Court then tests that. The verdict itself is computed on purpose, because whoever approves a rollback needs a result they can check. <b>Every result in this dossier was reached without a language model, unless a table says otherwise.</b></p>
 <h3>Who wrote the incidents?</h3>
-<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. One outside set, RCAEval, tests the part that reads measurements. The replay hasn't been tried on outside incidents.</p>
+<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. The part that reads measurements was developed on 125 public failures from RCAEval. The replay hasn't been tried on outside incidents.</p>
 <h3>How is this different from data observability tools?</h3>
 <p>They show what is connected and what looks odd. Secant tests each suspect by taking it out. A change can sit in the right place at the right time and be innocent.</p>
 <h3>Why does it not repair by itself?</h3>

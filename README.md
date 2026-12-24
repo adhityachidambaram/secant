@@ -56,6 +56,7 @@ Secant answers that with an experiment. It collects the evidence and lists every
 |---|---|
 | **Watches by itself** | It learns from healthy days what is normal for each table, and finds the odd day without an alert |
 | **Reads any format** | JSON, YAML, CSV, plain logs, `git log`, SQL, notes, DuckDB, Parquet, Google Cloud's exports, and zips of these |
+| **Follows a slowdown to its source** | With nothing but measurements of services, it starts at the largest rise and goes down to the service the others wait for |
 | **Nine failure classes, and one for the unknown** | Pipeline, schema, SQL, cloud service, access, configuration, rate limits and dependencies, data quality, code. A new class is one YAML file |
 | **Knows what to ask next** | When two repairs fit, both names stay, and Secant names the check that would settle it |
 | **Checks the fix** | The checks are written before the repair, and run on fresh data after it |
@@ -123,13 +124,13 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 
 | Measured | Result | On |
 |---|---|---|
-| Cause named | **615 of 663** (92.8%) | New incidents, built by us from a seed never used before |
-| Cause named without a ledger | **595 of 663** (89.7%) | The same incidents, with the ledger taken away |
-| Right when it was sure | **415 of 416** (99.8%) | The same incidents, with the ledger: answers at MEDIUM or HIGH confidence |
-| Innocent changes blamed | **0** | The same incidents, with the ledger |
+| Cause named | **614 of 663** (92.6%) | New incidents, built by us from a seed never used before |
+| Cause named without a ledger | **596 of 663** (89.9%) | The same incidents, with the ledger taken away |
+| Right when it was sure | **408 of 409** (99.8%) | The same incidents, with the ledger: answers at MEDIUM or HIGH confidence |
+| Innocent changes blamed | **1 of 663** | The same incidents, with the ledger |
 | Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
-| Faulty service named first | **87 of 125** (69.6%) | Public failures from RCAEval, from measurements alone |
-| Automatic tests passed | **612 of 612** | Run again by GitHub on every push |
+| Faulty service named first | **122 of 125** (97.6%) | Public failures from RCAEval, measurements only. The ranking rule was developed on them |
+| Automatic tests passed | **626 of 626** | Run again by GitHub on every push |
 
 <!-- end -->
 
@@ -147,13 +148,13 @@ The table is filled from the files in [`docs/results`](docs/results), and a test
 | A list that holds the truth at a chosen rate | Angelopoulos and Bates, [2107.07511](https://arxiv.org/abs/2107.07511) | The names to look at when nothing is settled |
 | Compare what is stated with what is true | Guo et al., ICML 2017, [1706.04599](https://arxiv.org/abs/1706.04599) | Stated chances are checked on failure families never seen |
 | Keep the plan and untrusted data apart | Debenedetti et al., CaMeL, [2503.18813](https://arxiv.org/abs/2503.18813) | `dual_llm/` |
-| Rank services by how far they left their own past | Pham et al., BARO, [2405.09330](https://arxiv.org/abs/2405.09330) | `telemetry.py`, scored on 125 public failures |
+| Compare every service with its own past | Pham et al., BARO, [2405.09330](https://arxiv.org/abs/2405.09330) | `telemetry.py`, which then follows a slowdown down to what the others wait for |
 
 **What is ours is the combination:** the repair that restores an independent ledger decides, on a read-only copy, with checked confidence and a human gate.
 
 **How we measure**
 
-- **Frozen first, scored after.** Every result file carries the mark of the engine that made it.
+- **Frozen first, scored after,** for every result on incidents. Each file carries the mark of the engine that made it.
 - **Fresh incidents.** Results come from a seed that was never used while building.
 - **Paired.** Versions are compared on the same incidents, with an exact McNemar test and ranges that resample whole failure families.
 - **Repeatable.** Every number comes from a file in the repository, and [the commands](docs/benchmarks.md#run-it-again) measure it again.

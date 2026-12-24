@@ -9,7 +9,7 @@ from bench.scenarios import forge, movers, outages, redteam
 from secant_court import court, remedy, verify
 from secant_court.edits import chain_to, smallest_group, turning_points, undo_edit
 from secant_court.next_step import bits
-from secant_court.oddrows import _Shift
+from secant_court.oddrows import _Shift, unusual_rows
 from secant_court.sqlguard import same_meaning
 from secant_court.tolerance import tolerance, usual_gap
 
@@ -393,6 +393,36 @@ def test_borrowed_days_are_a_measurement_and_never_advice(tmp_path):
     answer = court.investigate(tmp_path / "inc")
     plan = remedy.recommend(tmp_path / "inc", answer)
     assert " as on " in str(answer["suspects"]) and not any(" as on " in s["action"] for s in plan["steps"])
+
+
+def _six_rows_written_twice(folder):
+    """324 rows, the total 2.3% too high, and nothing else about the table is unusual."""
+    return forge.build(folder, 434118, "code_defect", hard=True, n_decoys=2)
+
+
+def test_a_few_repeated_rows_lead_to_the_change_that_wrote_them(tmp_path):
+    key = _six_rows_written_twice(tmp_path / "i")
+    pkg = court.investigate(tmp_path / "i")
+    assert pkg["root"] == key["cause"] and pkg["suspects"][key["cause"]]["tests"]["T8"][0] == "SUPPORTS"
+
+
+def test_without_a_ledger_a_few_repeated_rows_lead_to_the_job_that_wrote_them_and_settle_nothing(tmp_path):
+    key = _six_rows_written_twice(tmp_path / "i")
+    changed = next(c["target"] for c in json.loads((tmp_path / "i" / "changes.json").read_text(encoding="utf-8")) if f"change:{c['id']}" == key["cause"])
+    pkg = court.investigate(tmp_path / "i", disable=frozenset({"LEDGER"}))
+    assert (pkg["root"], pkg["band"]) == (f"job:{changed}", "LOW")
+
+
+@pytest.mark.parametrize("usual, unusual", [(0.0, True), (0.005, False), (None, False)], ids=["never any", "always some", "not known"])
+def test_a_few_repeated_rows_are_a_sign_only_where_there_never_were_any(tmp_path, usual, unusual):
+    _six_rows_written_twice(tmp_path / "i")
+    with court.Bundle(tmp_path / "i") as b:
+        day = b.alert["day"]
+        table = next(t for t, days in b.metrics.items() if days.get(day, {}).get("dup_share"))
+        for d, measured in b.metrics[table].items():
+            if d < day:
+                measured["dup_share"] = usual
+        assert any("duplicate rows removed" in effect.how for effect in unusual_rows(b, table, day)) is unusual
 
 
 def _bundle_of_two_steps(tmp_path, source, built):

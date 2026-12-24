@@ -100,6 +100,8 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 74 | Without a ledger, a change whose undo moves a number known to be wrong comes before its neighbours. Among several, the one that promised to change nothing comes first and the one that announced new numbers last | `secant_court/decide.py`, `config/notices.yaml` | `test_the_change_that_moved_a_number_known_to_be_wrong_...` |
 | 75 | Without a ledger an alert is dismissed only after every new change was tried on the copy. A quiet alert with nothing behind it is closed as "No fault found, not proven", and a new change that couldn't be tried is named | `secant_court/observe.py`, `report/`, `web/js/` | `test_no_ledger` |
 | 76 | 72 incidents in the words of a local language model; half of the texts were never read by us | `bench/reword.py`, `bench/scenarios/wordings_by_model.json` | group *reworded by model* in [benchmarks.md](benchmarks.md#by-group) |
+| 77 | A service is found by its measurements in two steps: the largest lasting rise, then the node that explains it, either busy itself or normally faster and clearly slowed. Errors that come out of nothing no longer decide | `secant_court/telemetry.py`, `where.py`, `trial.py` | `test_telemetry`; 122 of 125 public failures, [benchmarks.md](benchmarks.md#data-we-didnt-make) |
+| 78 | A few repeated rows are a sign in a table that never had any | `secant_court/oddrows.py` | `test_a_few_repeated_rows_...`; measured again on a new seed, [benchmarks.md](benchmarks.md) |
 
 ## Removed or moved
 
@@ -174,15 +176,15 @@ D1 to D12 are described in the [audit](01_project_intelligence_report.md). Found
 
 The rules were fixed before the first look at the final incidents. These were found by looking, so they are written down and not repaired. A repair needs a new seed.
 
-- **An unusual value upstream can take the blame for a failure further down.** That is the one settled answer of 663 that was wrong, with a ledger and without. The same thing had happened once in the measurement with seed 20261224. The rule is unchanged.
-- **Change and error in unrelated words, with nothing to replay.** Of 36 wordings that nobody had read, 14 led to the cause. The others end as a wrong or missing lead, always at LOW.
-- **Without a ledger a decision and a fault look alike.** An innocent change comes first in 10 of 663 incidents, always at LOW.
+- **An unusual value upstream can take the blame for a failure further down.** That is the one settled answer of 663 that was wrong, with a ledger and without. The same thing had happened once each with seeds 20261224 and 20270101. The rule is unchanged.
+- **Change and error in unrelated words, with nothing to replay.** Of 36 wordings that nobody had read, 15 led to the cause. The others end as a wrong or missing lead, always at LOW.
+- **Without a ledger a decision and a fault look alike.** An innocent change comes first, or is called a cause, in 12 of 663 incidents, 11 times at LOW.
 
 ## Not verified
 
 | What | Why |
 |---|---|
-| The other parts of RCAEval, and any outside incident with queries to replay | Not downloaded. Reader and scorer exist for RCAEval |
+| The other parts of RCAEval, and any outside incident with queries to replay | Not downloaded. The reader and the scorer for RCAEval are ready |
 | A whole investigation inside the container, and the compose file | GitHub's pipeline builds the image, starts it read-only as an ordinary user and gets an answer from it. More was not tried |
 | Fresh installation from the internet | The setup script was run with the packages already present, see [testing.md](testing.md) |
 | macOS | Built and tested on Windows 11; GitHub's pipeline runs every test on Linux |

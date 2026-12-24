@@ -50,7 +50,7 @@ A run that was cut off by a restart is closed as failed. Runs that only waited a
 **Before a rule of the engine goes in,** score both versions on the training sets and on one new seed, with and without a ledger:
 
 ```bash
-python -m bench.suite build --out runs/new --seed 20270101 --n 2
+python -m bench.suite build --out runs/new --seed 20270102 --n 2
 python -m bench.suite score --incidents runs/new --out runs/after.json --final --strict
 python -m bench.suite score --incidents runs/new --out runs/before.json --final --code path/to/old/version
 python -m bench.suite compare --first runs/before.json --second runs/after.json --out runs/difference.json

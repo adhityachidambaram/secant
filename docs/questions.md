@@ -31,7 +31,7 @@ It shows that on this copy, for this number, the report without the change equal
 Then so are we. Its usual distance from the report is measured on healthy days, and a single bad day in its history is left out. Without a ledger nothing reaches HIGH.
 
 **What if there is no ledger?**
-Failed builds and damaged loads are still explained. A changed query stays a lead, because nobody can say which of the two numbers is right. The page then asks the metric's owner exactly that. In the benchmark it still names the cause in 595 of 663 incidents and settles 275 of them. One answer is settled and wrong.
+Failed builds and damaged loads are still explained. A changed query stays a lead, because nobody can say which of the two numbers is right. The page then asks the metric's owner exactly that. In the benchmark it still names the cause in 596 of 663 incidents and settles 272 of them. One answer is settled and wrong.
 
 **What if the query can't be repeated?**
 `now()` is set to the time of the incident. A query with random or outside calls is reported as not tested, and such a case isn't settled.
@@ -42,7 +42,7 @@ Demo case `peak_and_discount`. Both move the total, and only one repair meets th
 ## The numbers
 
 **Who wrote the incidents?**
-We did, and the engine too. That is the largest weakness, and it is in the limits. What we did about it: whole failure families are held out from training; the incidents of the final comparison were built after all rules were fixed; 83 shapes retell public outages; the first version is scored on the same folders. On an outside dataset, RCAEval, one part of Secant has been tested, the one that reads measurements: [benchmarks.md](benchmarks.md#data-we-didnt-make). The replay hasn't been tried on outside incidents.
+We did, and the engine too. That is the largest weakness, and it is in the limits. What we did about it: whole failure families are held out from training; the incidents of the final comparison were built after all rules were fixed; 83 shapes retell public outages; the first version is scored on the same folders. The part that reads measurements was developed on 125 public failures from RCAEval: [benchmarks.md](benchmarks.md#data-we-didnt-make). The replay hasn't been tried on outside incidents.
 
 **Is the new version better everywhere?**
 No. On the kinds of incident the first version was built with, both do equally well. The gain is in three kinds that were added after the audit: an honest change on the same day, a real project, damage to one kind of row. The table is in [benchmarks.md](benchmarks.md#where-the-difference-comes-from).
@@ -51,13 +51,13 @@ No. On the kinds of incident the first version was built with, both do equally w
 The measuring plan is at the top of [benchmarks.md](benchmarks.md), with its time. Earlier seeds were used to find and fix errors, and are listed as such. When rules changed after a measurement, everything was measured again on incidents nobody had seen. One group isn't a fair test any more, because we knew its texts when the rule for them was written; the page says which, and shows another group for it that we never read.
 
 **Which settled answer was wrong?**
-One of 663, the same one with a ledger and without: [benchmarks.md](benchmarks.md#every-wrong-settled-answer). A database had stopped taking writes, a table upstream was slightly unusual that day, and its writer got the blame at MEDIUM. An earlier measurement had the same case once. We know the rule behind it and left it, because it was found by looking at the final incidents.
+One of 663, the same one with a ledger and without: [benchmarks.md](benchmarks.md#every-wrong-settled-answer). A job had stopped on a negative duration, a table upstream was slightly unusual that day, and its writer got the blame at MEDIUM. Two earlier measurements had one case of the same kind. We know the rule behind it and left it, because it was found by looking at the final incidents.
 
 **Where does it fail?**
 - A failure further down, on a day when something upstream is a little unusual too.
 - Two edits by one person to the same job on one day, both able to cause the fault.
 - A fault that lay dormant until something else set it off.
-- Change and error described in unrelated words, with nothing to replay: 14 of 36 wordings that we never read.
+- Change and error described in unrelated words, with nothing to replay: 15 of 36 wordings that we never read.
 - Anything outside DuckDB's reach.
 - A file format nobody prepared for: at its first look at one, the reader got 5 of 148 incidents right. What came of it: [benchmarks.md](benchmarks.md#the-same-incidents-in-other-formats).
 

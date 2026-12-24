@@ -52,7 +52,7 @@ The work closest to ours, for comparison.
 | Built incidents | `bench/scenarios/`, from a seed | Tests, belief, benchmark | Ours, MIT |
 | 83 public outages, rebuilt as small pipelines | Public post-mortems, each named in `bench/scenarios/forge.py` (65) or `bench/scenarios/outages.py` (18) | Benchmark groups `outage_shapes`, `outages`, `reworded` | Facts retold; no text or logs copied |
 | A small company with Git, warehouse, runs, logs, ledger | `demo/shop.py` | Demo, group `real_project` | Ours, MIT |
-| RCAEval, part RE1-OB | [Zenodo 14590730](https://zenodo.org/records/14590730) | Outside test of the telemetry part. Not in this repository; only our scores are | CC BY 4.0 on Zenodo |
+| RCAEval, part RE1-OB | [Zenodo 14590730](https://zenodo.org/records/14590730) | The telemetry rule was developed and scored on it. Not in this repository; only our scores are | CC BY 4.0 on Zenodo |
 
 ### Where the outages come from
 

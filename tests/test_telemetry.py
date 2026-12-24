@@ -66,6 +66,13 @@ def test_the_baseline_gets_what_its_authors_feed_it():
     assert fed.series["c_mem"][:5] == [4.0, 3.0, 3.0, 4.0, 4.0]
 
 
+def test_thresholds_are_chosen_without_the_service_they_are_tried_on():
+    n = len(rcaeval.SETTINGS)
+    only_the_first, all_but_the_first = [i == 0 for i in range(n)], [i > 0 for i in range(n)]
+    held = rcaeval._held_out([(None, service, "loss") for service in "abc"], [only_the_first, all_but_the_first, all_but_the_first])
+    assert held["by_service"] == dict(a=0.0, b=round((n - 1) / n, 2), c=round((n - 1) / n, 2))
+
+
 def test_one_spike_is_no_fault_and_a_constant_reading_may_wobble():
     rng, times = random.Random(1), list(range(200))
     calm = [1 + rng.gauss(0, 0.01) for _ in times]
@@ -73,6 +80,44 @@ def test_one_spike_is_no_fault_and_a_constant_reading_may_wobble():
     spiky[150], steady[160:] = 90.0, [5.01] * 40
     found = telemetry.rank(telemetry.Telemetry(times, dict(a_cpu=spiky, b_mem=steady, c_cpu=[v * (3 if i >= 120 else 1) for i, v in enumerate(calm)])), 100)
     assert [(r.node, bool(r.out)) for r in found][0] == ("c", True) and not any(r.out for r in found[1:]) and found[0].since == 120
+
+
+def _system(**levels):
+    """Readings of a small system, one a second: 300 before the incident and 300 after it. A value is (usual level, times that level since then)."""
+    rng = random.Random(4)
+    return telemetry.Telemetry(list(range(600)), {name.replace("__", "_").replace("p90", "latency-90"): [usual * (times if i >= 300 else 1) * rng.gauss(1, 0.02) for i in range(600)]
+                                                  for name, (usual, times) in levels.items()})
+
+
+@pytest.mark.parametrize("fault, levels", [
+    ("lost packets slow the callers more than the node that loses them", dict(shop__p90=(80, 5), basket__p90=(8, 10), prices__p90=(3, 1.55), ads__p90=(3.4, 1.2), prices__cpu=(5, 0.8), shop__cpu=(9, 0.8))),
+    ("a busy node slows its callers more than itself", dict(shop__p90=(80, 30), prices__p90=(3, 12), prices__cpu=(5, 9), ads__p90=(2, 1.5), shop__cpu=(9, 0.9))),
+    ("a delay is largest where it happens", dict(shop__p90=(80, 5), basket__p90=(8, 12), prices__p90=(3, 60), ads__p90=(2, 1.6))),
+    ("a database has no waiting time of its own", dict(shop__p90=(80, 5), basket__p90=(8, 12), prices__connections=(20, 5), prices__cpu=(4, 1.1))),
+    ("nothing rose by a third", dict(shop__p90=(80, 1.02), prices__p90=(3, 1.3), basket__p90=(8, 1.01), shop__cpu=(9, 1.01))),
+])
+def test_the_search_goes_down_to_the_node_that_the_others_wait_for(fault, levels):
+    assert telemetry.rank(_system(**levels), 300)[0].node == "prices", fault
+
+
+def test_errors_out_of_nothing_are_passed_on_and_name_nobody():
+    t = _system(prices__p90=(3, 4), shop__p90=(80, 1.1))
+    t.series["gate_error"] = [0.0] * 300 + [2.0] * 300
+    found = telemetry.rank(t, 300)
+    assert [r.node for r in found] == ["prices", "gate", "shop"] and found[1].move.text == "error went from 0 to 2"
+
+
+def test_a_burst_at_the_end_does_not_outrank_a_lasting_rise():
+    t = _system(prices__cpu=(5, 2), ads__cpu=(5, 1))
+    t.series["ads_cpu"][580:] = [60.0] * 20
+    assert telemetry.rank(t, 300)[0].node == "prices"
+
+
+def test_a_queue_that_was_always_empty_leads_when_it_fills():
+    t = _system(shop__p90=(80, 3), shop__cpu=(9, 1))
+    t.series["worker_queue"] = [0.0] * 300 + [500.0] * 300
+    first = telemetry.rank(t, 300)[0]
+    assert first.node == "worker" and first.own and first.move.text == "queue went from 0 to 500"
 
 
 def test_an_incident_with_only_telemetry_names_a_place_and_stays_below_high(tmp_path):

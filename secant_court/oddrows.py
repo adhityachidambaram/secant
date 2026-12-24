@@ -58,7 +58,8 @@ def unusual_rows(b: Bundle, table: str, day: str) -> list[Effect]:
     if not today or not past or not day_col:
         return []
     odd = _new_values(b, table, day, day_col)
-    if today.get("dup_share", 0) - max(h.get("dup_share", 0) for h in past) > DUPLICATES:
+    usual = max((h["dup_share"] for h in past if h.get("dup_share") is not None), default=None)
+    if (today.get("dup_share") or 0) - (usual or 0) > (0 if usual == 0 else DUPLICATES):
         odd.append(_Oddity("copy_no > 1", "duplicate rows removed"))
     named = any(o.mark for o in odd)
     found = []
