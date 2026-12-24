@@ -34,3 +34,9 @@ jobs:
           for i in $(seq 20); do curl -fsS http://localhost:8460/api/health && break; sleep 1; done
           curl -fsS http://localhost:8460/api/health
           test "$(docker exec secant id -u)" = 10001
+      - name: What the container said, when it failed
+        if: failure()
+        run: |
+          docker ps -a
+          docker logs secant 2>&1 | tail -n 80 | tee log.txt
+          echo "::error title=container log::$(tail -n 25 log.txt | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
