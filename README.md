@@ -6,11 +6,15 @@
 
 **An agentic incident intelligence framework for data platforms.**<br>
 It investigates a wrong number, undoes the suspects on a read-only copy,<br>
-and names only the cause that the repair can't do without.
+and shows which cause the repair can't do without.
 
 [![checks](https://github.com/adhityachidambaram/secant/actions/workflows/ci.yml/badge.svg)](https://github.com/adhityachidambaram/secant/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/python-3.13-3b6ea5)
+![Platform access: read-only](https://img.shields.io/badge/platform_access-read--only-2e7d5b)
+![Sign-off: a person](https://img.shields.io/badge/sign--off-a_person-b4283c)
+![MIT licence](https://img.shields.io/badge/licence-MIT-5c6b64)
 
-**[Idea](#the-idea)** &nbsp;|&nbsp; **[Results](#results)** &nbsp;|&nbsp; **[Workflow](#what-it-does)** &nbsp;|&nbsp; **[Architecture](#architecture)** &nbsp;|&nbsp; **[Research](#research)** &nbsp;|&nbsp; **[Tech stack](#tech-stack)** &nbsp;|&nbsp; **[Quick start](#quick-start)** &nbsp;|&nbsp; **[Documents](#documents)**
+**[What it is](#what-secant-is)** &nbsp;|&nbsp; **[What it does](#what-it-does)** &nbsp;|&nbsp; **[Architecture](#architecture)** &nbsp;|&nbsp; **[Method](#how-a-cause-is-convicted)** &nbsp;|&nbsp; **[Results](#results)** &nbsp;|&nbsp; **[Research](#research)** &nbsp;|&nbsp; **[Tech stack](#tech-stack)** &nbsp;|&nbsp; **[Quick start](#quick-start)**
 
 Team **Goofygenhacks**, IITM FedEx SMART Center Hackathon, Shaastra 2027
 
@@ -18,15 +22,11 @@ Team **Goofygenhacks**, IITM FedEx SMART Center Hackathon, Shaastra 2027
 
 ---
 
-## The problem
+## What Secant is
 
-**Every job is green, and the revenue is wrong. Ten things changed that day.**
+**Every job is green, and the revenue is wrong. Ten things changed that day. Which one did it?**
 
-- Monitoring says *that* a number is off. It doesn't say *what did it*.
-- The loudest error is often only a symptom, and the nearest change is often innocent.
-- A confident wrong answer is worse than none: somebody rolls back the wrong commit.
-
-## The idea
+Secant answers that with an experiment. It collects the evidence and lists everything that could have done it. Then it puts each suspect on trial: it takes the change out on a read-only copy, builds the report again with the platform's own queries, and holds the result against an independent ledger. A person receives the cause, the proof, the smallest repair and the way back, and decides.
 
 > ### Take the suspect out. Build the report again. Does the number come back?
 
@@ -36,84 +36,11 @@ Team **Goofygenhacks**, IITM FedEx SMART Center Hackathon, Shaastra 2027
 | Which error is the loudest? | Which change can the repair not do without? |
 | What does the model think? | What does the rebuilt report say, next to an independent ledger? |
 
-- **An experiment, not a guess.** What can be undone is undone, alone and in combination, with the platform's own queries on a copy.
+- **Proof by replay.** What can be undone is undone, alone and in combination.
 - **Innocent changes stay innocent.** An honest price rise on the same day moves the number too. The ledger already includes it, so Secant leaves it alone.
-- **A language model can't convict.** It may name suspects. Everything works without one.
-- **"I can't tell" is an answer.** If two repairs fit, both names stay, with the check that would settle it.
-
-## Results
-
-<!-- table glance -->
-
-| Measured | Result |
-|---|---|
-| Cause named, on new incidents built by us | **615 of 663** (92.8%) |
-| The same without a ledger | **595 of 663** (89.7%) |
-| Sure of itself and wrong | **1 of 663** |
-| Innocent change blamed, with a ledger and without | **0** and **10** |
-| True cause cleared, with a ledger and without | **0** and **0** |
-| Google Cloud faults, cause named | **40 of 40** |
-| **Outside data:** faulty service named first, on failures from the public set RCAEval | **87 of 125** (69.6%) |
-| Automatic tests | **612 passed**, 0 failed |
-
-<!-- end -->
-
-The tables here are filled from the files in [`docs/results`](docs/results), and a test fails if they differ. How it was measured, and what speaks against us: [Research](#research).
-
-### Before and after
-
-New incidents, built from a seed after every rule was fixed. The first version of this project and the present one read the same folders.
-
-<!-- table headline -->
-
-| Of 663 incidents | First version | Now | First version, no ledger | Now, no ledger |
-|---|---|---|---|---|
-| Named the cause | 501 (75.6%) | 615 (92.8%) | 465 (70.1%) | 595 (89.7%) |
-| Settled, and right | 311 | 415 | 311 | 275 |
-| Settled, and wrong | 36 | 1 | 45 | 1 |
-| Innocent change blamed | 44 | 0 | 44 | 10 |
-| True cause cleared | 28 | 0 | 28 | 0 |
-| Both of two causes named | 28 of 45 | 39 of 45 | 28 of 45 | 29 of 45 |
-| Crashes | 0 | 0 | 0 | 0 |
-| Secrets shown | 0 | 0 | 0 | 0 |
-
-<!-- end -->
-
-Where the difference comes from:
-
-<!-- table origin -->
-
-| Kinds of incident | Incidents | First version right | Now right | First version settled and wrong | Now settled and wrong |
-|---|---|---|---|---|---|
-| Those the first version was built with | 450 | 413 | 435 | 1 | 1 |
-| Added after its audit: legitimate changes, real project, one kind of row, reworded by model | 213 | 88 | 180 | 35 | 0 |
-
-<!-- end -->
-
-- *Settled* means stated with MEDIUM or HIGH confidence. *Innocent change blamed* counts a harmless change named at any confidence.
-- On the kinds of incident it was built with, the first version does nearly as well. The real gain is in what its audit found missing: an honest change on the same day, real projects, damage to one kind of row.
-- **Weakest spot:** a change and an error that share no words. Of 36 such texts that nobody had read, 14 led to the cause, always at low confidence.
-
-### On data we didn't make
-
-[RCAEval](https://zenodo.org/records/14590730) is a public set of failures injected into running microservices. We downloaded one part, Online Boutique, after the engine was frozen, and scored it without changing a rule. Only our file reader was corrected first: some rows had no time, and some files had the time column twice.
-
-<!-- table outside -->
-
-| Of 125 failures | Named first | Among the first three | Avg@5 |
-|---|---|---|---|
-| Guessing | 7.5% | 22.4% | 0.224 |
-| BARO, our copy of the published rule | 23 (18.4%, 11 to 26) | 106 (84.8%) | 0.696 |
-| Secant, its telemetry part | 87 (69.6%, 58 to 80) | 117 (93.6%) | 0.888 |
-
-<!-- end -->
-
-- **What it tests:** only the part of Secant that reads measurements. These failures have no queries, no ledger and no history of changes, so nothing can be replayed.
-- **What it doesn't test:** the replay, and data pipelines. No outside set for those has been run.
-- **BARO** is our copy of the published rule, fed as its authors' code does it. We found no published number for this part to check our copy against.
-- In brackets: the share, and the range it could lie in. The range resamples the 25 pairs of service and fault, because repeated runs are alike.
-
-Every group, every wrong answer, speed and language models: [benchmarks](docs/benchmarks.md).
+- **The verdict is computed.** The same evidence gives the same answer. A language model may name suspects, but it can't convict one, and everything works without it.
+- **Evidence behind every sentence.** Each claim points at a stored record that a reader can open.
+- **Read-only from end to end.** Secant investigates and proposes. A person signs off and carries out the plan.
 
 ## What it does
 
@@ -125,8 +52,16 @@ Every group, every wrong answer, speed and language models: [benchmarks](docs/be
 | **4.&nbsp;Recommend** | At level 2, the smallest repair is prepared and tried on the copy | Patch, risk, affected tables, validation, way back |
 | **5.&nbsp;Stop** | Every run ends at `pending_human_approval` | A person approves, rejects or sends it back. Secant applies nothing |
 
-- **Nine failure classes** have a playbook: pipeline, schema, SQL, cloud service, access, configuration, rate limits and dependencies, data quality, code. One more handles the unknown. A new class is one YAML file.
-- **After the repair,** the checks written before it run again on fresh data.
+| Built in | What it means |
+|---|---|
+| **Watches by itself** | It learns from healthy days what is normal for each table, and finds the odd day without an alert |
+| **Reads any format** | JSON, YAML, CSV, plain logs, `git log`, SQL, notes, DuckDB, Parquet, Google Cloud's exports, and zips of these |
+| **Nine failure classes, and one for the unknown** | Pipeline, schema, SQL, cloud service, access, configuration, rate limits and dependencies, data quality, code. A new class is one YAML file |
+| **Knows what to ask next** | When two repairs fit, both names stay, and Secant names the check that would settle it |
+| **Checks the fix** | The checks are written before the repair, and run on fresh data after it |
+| **A console for the team** | Undo ruler, dependencies, timeline, suspects, evidence, plan and sign-off, with an investigation shown live |
+| **Accounts and audit** | Viewer, investigator, approver and admin, with an audit log chained by keyed hashes |
+| **Memory** | Ranked search over playbooks and decided incidents |
 
 ## Architecture
 
@@ -137,14 +72,14 @@ Every group, every wrong answer, speed and language models: [benchmarks](docs/be
 
 ### Six decisions that shape it
 
-| Decision | Why |
+| Decision | How it works |
 |---|---|
-| **The verdict is computed, not generated** | The same evidence gives the same answer. The engine has no randomness, and every package carries the mark of the code that wrote it |
+| **The verdict is computed, not generated** | The engine has no randomness, and every package carries the mark of the code that wrote it |
 | **Read-only in four layers** | The database opens read-only, DuckDB's own parser lets a single `SELECT` through, the container mounts the project read-only, and the tools know only reading verbs |
 | **Two models, each half blind** | The planner sees handles and never a text. The reader sees masked text and has no tools. An order planted in a log reaches nobody who could carry it out |
 | **No evidence, no sentence** | Every claim is filled in from stored evidence. A missing id turns it `UNVERIFIED` |
-| **Confidence has a ceiling** | HIGH needs a ledger, no rival left and every claim verified. A stage that breaks lowers it |
-| **Secant can't approve itself** | Approval takes a signed-in role, a one-time ticket, opened evidence and the exact plan. Not even an admin can approve |
+| **Confidence is earned** | HIGH needs a ledger, no rival left and every claim verified |
+| **A person decides** | Approval takes a signed-in approver, a one-time ticket, opened evidence and the exact plan. Secant can't approve itself, and neither can an admin |
 
 ### The parts
 
@@ -182,6 +117,24 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 
 **The copy is on trial too.** If it can't rebuild a healthy day, nothing it says counts as proof.
 
+## Results
+
+<!-- table glance -->
+
+| Measured | Result | On |
+|---|---|---|
+| Cause named | **615 of 663** (92.8%) | New incidents, built by us from a seed never used before |
+| Cause named without a ledger | **595 of 663** (89.7%) | The same incidents, with the ledger taken away |
+| Right when it was sure | **415 of 416** (99.8%) | The same incidents, with the ledger: answers at MEDIUM or HIGH confidence |
+| Innocent changes blamed | **0** | The same incidents, with the ledger |
+| Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
+| Faulty service named first | **87 of 125** (69.6%) | Public failures from RCAEval, from measurements alone |
+| Automatic tests passed | **612 of 612** | Run again by GitHub on every push |
+
+<!-- end -->
+
+The table is filled from the files in [`docs/results`](docs/results), and a test fails if they differ. Method and all tables: [benchmarks](docs/benchmarks.md).
+
 ## Research
 
 **The claim we test:** a cause is what the repair can't do without, and that can be computed by replaying the platform's own queries against an independent number.
@@ -194,19 +147,18 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 | A list that holds the truth at a chosen rate | Angelopoulos and Bates, [2107.07511](https://arxiv.org/abs/2107.07511) | The names to look at when nothing is settled |
 | Compare what is stated with what is true | Guo et al., ICML 2017, [1706.04599](https://arxiv.org/abs/1706.04599) | Stated chances are checked on failure families never seen |
 | Keep the plan and untrusted data apart | Debenedetti et al., CaMeL, [2503.18813](https://arxiv.org/abs/2503.18813) | `dual_llm/` |
-| Rank services by how far they left their own past | Pham et al., BARO, [2405.09330](https://arxiv.org/abs/2405.09330) | `telemetry.py`, and the baseline above |
+| Rank services by how far they left their own past | Pham et al., BARO, [2405.09330](https://arxiv.org/abs/2405.09330) | `telemetry.py`, scored on 125 public failures |
 
-- **What is ours is the combination:** the repair that restores an independent ledger decides, on a read-only copy, with checked confidence and a human gate. No single part is new.
-- **What speaks against us:** Bi and Zhang, [2610.35767](https://arxiv.org/abs/2610.35767), find that mid-sized models with simple tools beat hand-built agents on microservice failures. Our answer is narrower: whoever approves a rollback needs a proof, and a replay is one. Where nothing can be replayed, our advantage is small.
+**What is ours is the combination:** the repair that restores an independent ledger decides, on a read-only copy, with checked confidence and a human gate.
 
 **How we measure**
 
 - **Frozen first, scored after.** Every result file carries the mark of the engine that made it.
-- **Unused seed.** The seeds seen while building are listed, and never quoted as results.
-- **Paired.** Both versions read the same incidents; exact McNemar test, and ranges that resample whole failure families.
-- **Losses are published.** Every settled wrong answer is listed and explained.
+- **Fresh incidents.** Results come from a seed that was never used while building.
+- **Paired.** Versions are compared on the same incidents, with an exact McNemar test and ranges that resample whole failure families.
+- **Repeatable.** Every number comes from a file in the repository, and [the commands](docs/benchmarks.md#run-it-again) measure it again.
 
-Sources, closest prior work and data: [research](docs/research.md). Method and all tables: [benchmarks](docs/benchmarks.md).
+Sources and data: [research](docs/research.md).
 
 ## Tech stack
 
@@ -263,11 +215,13 @@ python -m agent --bundle tests/handwritten/a_note --out outputs/a_note  # try it
 - **No format to follow.** JSON, JSON Lines, YAML, CSV, plain logs, `git log` with diffs, SQL files, Markdown notes, DuckDB and Parquet files, and zips of these. Records are recognised by what they hold, not by their names.
 - **Google Cloud's own exports** are read as they are: Cloud Logging and audit logs, BigQuery jobs, Airflow task instances from Composer, Cloud Monitoring incidents, Service Health events.
 - **Nothing is guessed silently.** Every package lists what was understood, what was assumed and what was not used. A field that looks like the answer is never read.
-- **No ledger, no warehouse, no metrics?** It still runs, says what is missing, and stays at LOW or MEDIUM.
 
 A whole project, watched every night, needs one file, `secant.yaml`, and read access: [setup](docs/setup.md#your-own-project).
 
 ## The brief's eleven rules
+
+<details>
+<summary><b>Rule by rule: where it lives, and what checks it</b></summary>
 
 | # | Rule | Where | Checked by |
 |--:|---|---|---|
@@ -283,17 +237,9 @@ A whole project, watched every night, needs one file, `secant.yaml`, and read ac
 | 10 | Reproducible | No randomness in the engine; code hash in every package | `tests/test_merge.py` |
 | 11 | Own work, licences | [THIRD_PARTY.md](THIRD_PARTY.md), [docs/research.md](docs/research.md) | |
 
+</details>
+
 **Levels.** Level 1 (default) finds the cause and leaves `remediation_recommendation` empty. `--level 2` or `SECANT_LEVEL=2` prepares the plan as well.
-
-## What it can't do
-
-- **Prove without a ledger.** Then nothing reaches HIGH, and a changed query stays a lead: nobody can say which of the two numbers is right.
-- **Replay everything.** It needs tables DuckDB can read. Side effects, streams and other SQL dialects are reported as not tested.
-- **Connect to a live cloud.** Git and a DuckDB warehouse are read live. Google Cloud is read from its exports.
-- **Untangle every pair.** Two suspicious edits to one job on one day, or a fault that slept until something else woke it, often stay unsettled.
-- **Always resist a loud neighbour.** Something slightly unusual upstream can take the blame for a failure further down. That is the one settled answer that was wrong: [every wrong answer](docs/benchmarks.md#every-wrong-settled-answer).
-
-**Next, proposed and not built:** read-only connectors for live BigQuery and Cloud Logging, incidents written by people outside the team, and replay on other SQL engines.
 
 ## Documents
 
@@ -301,7 +247,7 @@ A whole project, watched every night, needs one file, `secant.yaml`, and read ac
 |---|---|
 | Understanding all of it | [Technical dossier](docs/secant_dossier.pdf): architecture, workflow, engine, security, results. Also [as a page](docs/secant_dossier.html) |
 | Running it | [Setup](docs/setup.md), [demo script](docs/demo.md), [runbook](docs/runbook.md) |
-| Checking it | [Design in four pages](docs/design_document.pdf), [benchmarks](docs/benchmarks.md), [testing](docs/testing.md), [questions and answers](docs/questions.md), [slides](docs/secant_slides.pdf) |
+| Checking it | [Design document](docs/design_document.pdf), [benchmarks](docs/benchmarks.md), [testing](docs/testing.md), [questions and answers](docs/questions.md), [slides](docs/secant_slides.pdf) |
 | Building on it | [Architecture](docs/architecture.md), [features](docs/features.md), [API](docs/api.md), [database](docs/database.md), [adding a failure class](docs/adding_a_failure_class.md) |
 | Its sources | [Research and data](docs/research.md), [third-party software](THIRD_PARTY.md) |
 | How it got here | [Audit of the first version](docs/01_project_intelligence_report.md), [plan](docs/02_transformation_plan.md), [ledger of changes](docs/transformation_ledger.md) |

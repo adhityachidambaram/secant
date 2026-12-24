@@ -65,7 +65,7 @@ python -m bench.suite compare --first runs/before.json --second runs/after.json 
 Read in this order, about an hour:
 
 1. [README](../README.md)
-2. [Design in four pages](design_document.md)
+2. [Design document](design_document.md)
 3. Run `python -m demo.live` and break the company twice
 4. [Architecture](architecture.md)
 5. `secant_court/court.py`, then `secant_court/repair.py`. Everything else hangs on these two

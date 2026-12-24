@@ -292,12 +292,15 @@ def _glance() -> str:
     now, bare = (_read(name)["summary"]["all"] for name in ("now", "now_without_ledger"))
     cloud, outside, tests = _read("google_cloud"), _read("rcaeval_re1_ob"), _read("tests")
     part = lambda hits, n: f"**{hits} of {n}** ({100 * hits / n:.1f}%)" if hits < n else f"**{hits} of {n}**"
-    return _rows(["Measured", "Result"], [
-        ["Cause named, on new incidents built by us", part(now["right"], now["n"])], ["The same without a ledger", part(bare["right"], bare["n"])],
-        ["Sure of itself and wrong", f"**{now['settled_wrong']} of {now['n']}**"], ["Innocent change blamed, with a ledger and without", f"**{now['innocent_blamed']}** and **{bare['innocent_blamed']}**"], ["True cause cleared, with a ledger and without", f"**{now['fault_cleared']}** and **{bare['fault_cleared']}**"],
-        ["Google Cloud faults, cause named", part(cloud["right"], cloud["incidents"])],
-        ["**Outside data:** faulty service named first, on failures from the public set RCAEval", part(sum(r["place"]["secant"] == 1 for r in outside["rows"]), outside["cases"])],
-        ["Automatic tests", f"**{tests['passed']} passed**, {tests['failed']} failed"]])
+    sure = now["settled_right"] + now["settled_wrong"]
+    return _rows(["Measured", "Result", "On"], [
+        ["Cause named", part(now["right"], now["n"]), "New incidents, built by us from a seed never used before"],
+        ["Cause named without a ledger", part(bare["right"], bare["n"]), "The same incidents, with the ledger taken away"],
+        ["Right when it was sure", part(now["settled_right"], sure), "The same incidents, with the ledger: answers at MEDIUM or HIGH confidence"],
+        ["Innocent changes blamed", f"**{now['innocent_blamed']}**", "The same incidents, with the ledger"],
+        ["Cause named from cloud logs", part(cloud["right"], cloud["incidents"]), f"Faults of {len(cloud['cases'])} kinds, written by us in Google Cloud's formats"],
+        ["Faulty service named first", part(sum(r["place"]["secant"] == 1 for r in outside["rows"]), outside["cases"]), "Public failures from RCAEval, from measurements alone"],
+        ["Automatic tests passed", f"**{tests['passed']} of {tests['passed'] + tests['failed']}**", "Run again by GitHub on every push"]])
 
 
 TABLES = dict(
