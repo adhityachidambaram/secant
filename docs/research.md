@@ -16,7 +16,7 @@ Title, authors and number of every source were checked on 24 December 2026 again
 | Solatorio, *Proof-Carrying Numbers*, [2509.06902](https://arxiv.org/abs/2509.06902) | A number is shown only if a check ties it to its source | `claims/renderer.py`, `secant_court/claims.py` | A claim without evidence turns `UNVERIFIED` |
 | Wang et al., *MCPTox*, [2508.14925](https://arxiv.org/abs/2508.14925) | Tool descriptions can be poisoned, so they are pinned by hash | `harness/manifest_lock.py` | A changed description stops the start |
 | Pei et al., *Flow-of-Action*, WWW 2025, [2502.08224](https://arxiv.org/abs/2502.08224) | Written procedures guide an investigation; new ones can be drafted | `playbooks/` | The draft for an unknown error is loaded and matches it |
-| Pham et al., *BARO*, FSE 2024, [2405.09330](https://arxiv.org/abs/2405.09330) | Rank services by how far they left their own past | `secant_court/telemetry.py` (own version); the original rule is the baseline in `bench/rcaeval.py` | Reader and scorer exist; **not yet run on real data** |
+| Pham et al., *BARO*, FSE 2024, [2405.09330](https://arxiv.org/abs/2405.09330) | Rank services by how far they left their own past | `secant_court/telemetry.py` (own version); the original rule is the baseline in `bench/rcaeval.py` | 125 outside failures: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
 | Robertson and Zaragoza, *BM25 and Beyond*, FnTIR 3(4), 2009, [doi](https://doi.org/10.1561/1500000019) | Ranked text search | `service/knowledge.py` (SQLite's own) | A decided incident is found again |
 | Wilson 1927 [doi](https://doi.org/10.1080/01621459.1927.10502953); McNemar 1947 [doi](https://doi.org/10.1007/BF02295996) | Honest intervals and paired comparison | `bench/stats.py` | Checked against known values |
 
@@ -26,7 +26,7 @@ Title, authors and number of every source were checked on 24 December 2026 again
 |---|---|---|
 | Kim et al., *Why Do AI Agents Systematically Fail at Cloud Root Cause Analysis?*, [2602.09937](https://arxiv.org/abs/2602.09937) | 1,675 runs, 12 kinds of failure. Misread data and unfinished investigations stay even with stronger models | Code reads the data. A closure gate stops HIGH while a rival is open |
 | Wang et al., *Cloud-OpsBench*, [2603.00468](https://arxiv.org/abs/2603.00468) | Right answers often hide investigations that never gathered the evidence | An answer without evidence can't be approved |
-| Pham et al., *RCAEval*, WWW 2025, [2412.17015](https://arxiv.org/abs/2412.17015) | 735 failures in three microservice systems | Reader and scorer in `bench/rcaeval.py` |
+| Pham et al., *RCAEval*, WWW 2025, [2412.17015](https://arxiv.org/abs/2412.17015) | 735 failures in three microservice systems | One part run, with `bench/rcaeval.py` |
 | *LLM-Redactor*, [2604.12064](https://arxiv.org/abs/2604.12064) | Masking names still leaks who is meant by role and context | We mask, and say that masking isn't anonymity. The planner sees no text at all |
 
 ## Closest prior work
@@ -52,7 +52,7 @@ The work closest to ours, for comparison.
 | Built incidents | `bench/scenarios/`, from a seed | Tests, belief, benchmark | Ours, MIT |
 | 83 public outages, rebuilt as small pipelines | Public post-mortems, each named in `bench/scenarios/forge.py` (65) or `bench/scenarios/outages.py` (18) | Benchmark groups `outage_shapes`, `outages`, `reworded` | Facts retold; no text or logs copied |
 | A small company with Git, warehouse, runs, logs, ledger | `demo/shop.py` | Demo, group `real_project` | Ours, MIT |
-| RCAEval RE1 | [Zenodo 14590730](https://zenodo.org/records/14590730) | **Not downloaded, not run** | CC BY 4.0 on Zenodo |
+| RCAEval, part RE1-OB | [Zenodo 14590730](https://zenodo.org/records/14590730) | Outside test of the telemetry part. Not in this repository; only our scores are | CC BY 4.0 on Zenodo |
 
 ### Where the outages come from
 

@@ -28,7 +28,8 @@ def _anchors(page: Path) -> set[str]:
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
 def test_every_link_leads_somewhere(page):
-    for target in re.findall(r"\]\(([^)\s]+)\)", _text(page)):
+    for target in re.findall(r"\]\(([^)\s]+)\)|(?:src|srcset)=\"([^\"\s]+)\"", _text(page)):
+        target = target[0] or target[1]
         if re.match(r"https?://|mailto:", target):
             continue
         name, _, anchor = target.partition("#")

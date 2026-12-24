@@ -539,7 +539,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th>Built incidents</th><td>Our generators, from a seed</td><td>Tests, learned chance, benchmark</td></tr>
 <tr><th>83 public outages, rebuilt as small pipelines</th><td>Public reports. Facts retold; no text or logs copied</td><td>Three benchmark groups</td></tr>
 <tr><th>A small company with Git, warehouse, runs, logs, ledger</th><td><code>demo/shop.py</code></td><td>Demo, group "real project"</td></tr>
-<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td><b>Not downloaded, not run.</b> A reader and a scorer exist</td></tr>
+<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>One part, 125 failures, tests how Secant reads measurements: the faulty service came first in {{ outside_first }}. The replay isn't tested by it</td></tr>
 </tbody></table></div>
 <h3>Against fooling ourselves</h3>
 <ul>
@@ -693,7 +693,7 @@ python -m pytest -q                                    # the tests</pre>
 <h3>Where is the agent?</h3>
 <p>It plans the reading, chooses which suspects to test and which replays to run, goes back when a check fails, records every loop, and stops at its budget. A language model can suggest which change belongs to which error; the Court then tests that. The verdict itself is computed on purpose, because whoever approves a rollback needs a result they can check. <b>Every result in this dossier was reached without a language model, unless a table says otherwise.</b></p>
 <h3>Who wrote the incidents?</h3>
-<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. An outside dataset is the next step.</p>
+<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. One outside set, RCAEval, tests the part that reads measurements. The replay hasn't been tried on outside incidents.</p>
 <h3>How is this different from data observability tools?</h3>
 <p>They show what is connected and what looks odd. Secant tests each suspect by taking it out. A change can sit in the right place at the right time and be innocent.</p>
 <h3>Why does it not repair by itself?</h3>
@@ -725,7 +725,7 @@ python -m pytest -q                                    # the tests</pre>
 
 <section id="next"><h2>What comes next</h2>
 <ol>
-<li><b>An outside test.</b> RCAEval, 735 failures. The reader and the scorer are written.</li>
+<li><b>A wider outside test.</b> The rest of RCAEval, and above all incidents by other people that have queries to replay.</li>
 <li><b>The two known weaknesses,</b> measured on a new seed.</li>
 <li><b>One real pipeline,</b> read for a few weeks without telling anybody what broke.</li>
 <li><b>A second warehouse,</b> through exports to Parquet.</li>

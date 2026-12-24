@@ -12,7 +12,7 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | D. Feature priorities | Done: [decisions](02_transformation_plan.md), [what exists](features.md) |
 | E. Plan | Done |
 | F. Core implementation | Done |
-| G. Advanced intelligence | Done, except the run on outside data: it needs a download |
+| G. Advanced intelligence | Done. One part of an outside set is scored; the others are not |
 | H. Console | Done: `web/`, and the same page as one file |
 | I. Security | Done: [architecture](architecture.md), [testing](testing.md) |
 | J. Testing and benchmarks | Done: [testing](testing.md), [benchmarks](benchmarks.md). What was not run is listed below |
@@ -47,7 +47,7 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 21 | **Real projects:** Git, DuckDB, run list, logs and ledger are read into an evidence folder; no alert is needed | `ingest/` | `test_ingest`, 20 company incidents |
 | 22 | A small company to watch and to break live | `demo/shop.py` | nine cases, eight edits never tuned on |
 | 23 | Telemetry as a second kind of evidence: supports a suspect, never convicts; alone it stays at MEDIUM | `secant_court/telemetry.py`, `where.py` | `test_telemetry` |
-| 24 | Reader and scorer for RCAEval, with the published BARO scorer beside ours | `bench/rcaeval.py` | runs on data made in the same layout; **not run on RCAEval itself** |
+| 24 | Reader and scorer for RCAEval, with the published BARO scorer beside ours | `bench/rcaeval.py` | run on 125 failures of RE1-OB: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
 | 25 | Language-model baselines: one call, an agent that reads step by step, and the model as a proposer | `bench/models.py` | local Qwen 2.5 3B and 7B |
 | 26 | The Court's answer has a typed contract, and the approval package refuses anything else | `schemas/court_package.py`, `approval_package.py` | every incident of a 348 set validated |
 | 27 | One list of causes: the named cause, then every other one the repair cannot do without. Plan, headline, pages and probability all read it | `secant_court/court.py`, `repair.py`, `remedy.py` | two-fault incidents, `test_agent_safety` |
@@ -182,7 +182,7 @@ The rules were fixed before the first look at the final incidents. These were fo
 
 | What | Why |
 |---|---|
-| RCAEval, or any other outside data | Needs a download. Reader and scorer exist |
+| The other parts of RCAEval, and any outside incident with queries to replay | Not downloaded. Reader and scorer exist for RCAEval |
 | A whole investigation inside the container, and the compose file | GitHub's pipeline builds the image, starts it read-only as an ordinary user and gets an answer from it. More was not tried |
 | Fresh installation from the internet | The setup script was run with the packages already present, see [testing.md](testing.md) |
 | macOS | Built and tested on Windows 11; GitHub's pipeline runs every test on Linux |

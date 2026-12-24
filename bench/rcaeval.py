@@ -6,24 +6,28 @@ Data: https://zenodo.org/records/14590730 (CC BY 4.0). It is not part of this re
 
 Only secant_court/telemetry.py is tested here: these failures have no queries, no ledger and no change history, so nothing can be undone on a
 copy. No setting was chosen on this data. AC@k is the share of failures whose faulty service is among the first k names; Avg@5 is the mean
-of AC@1 to AC@5, as in the paper."""
+of AC@1 to AC@5, as in the paper. BARO gets its data prepared as in its authors' own code (main.py and e2e/baro.py of RCAEval)."""
 from __future__ import annotations
 
 import argparse
 import json
 import re
+from bisect import bisect_left
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import duckdb
 
-from bench.stats import mcnemar, wilson
+from bench.stats import cluster_bootstrap, mcnemar, wilson
 from bench.suite import WORKERS
+from secant_court.court import run_info
 from secant_court.telemetry import Telemetry, baro, rank, seconds
 
 _FILES = ("simple_metrics.csv", "data.csv", "metrics.csv", "metrics.parquet", "metrics.json")
 _CASE = re.compile(r"(?:^|_)(?P<service>[a-z][a-z\-]*)_(?P<fault>cpu|mem|disk|socket|delay|loss|f\d)_(?P<run>\d+)$", re.I)
+_TIME_AGAIN = re.compile(r"time_\d+")  # DuckDB's name for a second column called time
 METHODS = ("chance", "baro", "secant")
+WINDOW = 600  # readings before and after the injection that RCAEval keeps by default
 
 
 def cases(root: Path) -> list[tuple[Path, str, str]]:
@@ -48,18 +52,40 @@ def load(folder: Path) -> tuple[Telemetry, float]:
         return Telemetry(times, series), since
     reader = dict(csv="read_csv", parquet="read_parquet", json="read_json")[file.suffix[1:]]
     with duckdb.connect() as con:
-        found = con.execute(f"SELECT * FROM {reader}(?) ORDER BY time", [str(file)])
+        found = con.execute(f"SELECT * FROM {reader}(?) WHERE time IS NOT NULL ORDER BY time", [str(file)])
         names, columns = [d[0] for d in found.description], list(zip(*found.fetchall()))
     clean = lambda values: [None if v is None or v != v else float(v) for v in values]
-    return Telemetry([float(t) for t in columns[names.index("time")]], {n: clean(c) for n, c in zip(names, columns) if "_" in n and all(isinstance(v, (int, float, type(None))) for v in c)}), since
+    return Telemetry([float(t) for t in columns[names.index("time")]], {n: clean(c) for n, c in zip(names, columns) if "_" in n and not _TIME_AGAIN.fullmatch(n) and all(isinstance(v, (int, float, type(None))) for v in c)}), since
+
+
+def as_published(t: Telemetry, since: float) -> Telemetry:
+    """What BARO's authors feed it: no median latencies, gaps filled with the last reading or 0, ten minutes on either side, and only columns
+    that vary both before and after."""
+    cut, series = bisect_left(t.times, since), {}
+    first, last = max(cut - WINDOW, 0), cut + WINDOW
+    for name, values in t.series.items():
+        if name.endswith("_latency-50"):
+            continue
+        filled, held = [], None
+        for v in values:
+            held = v if v is not None else held
+            filled.append(0.0 if held is None else held)
+        if len({*filled[first:cut]}) > 1 and len({*filled[cut:last]}) > 1:
+            series[name] = filled[first:last]
+    return Telemetry(t.times[first:last], series)
 
 
 def _judge(case: tuple[Path, str, str]) -> dict:
     folder, service, fault = case
     telemetry, since = load(folder)
-    ranked = dict(baro=baro(telemetry, since), secant=[r.node for r in rank(telemetry, since)])
+    ranked = dict(baro=baro(as_published(telemetry, since), since), secant=[r.node for r in rank(telemetry, since)])
     return dict(case="/".join(folder.parts[-3:]), service=service, fault=fault, nodes=len(ranked["secant"]),
                 place={m: names.index(service) + 1 if service in names else None for m, names in ranked.items()})
+
+
+def _by_setting(rows: list[dict], method: str) -> tuple[float, float]:
+    """The same fault in the same service was injected several times. Those runs are alike, so whole settings are resampled."""
+    return cluster_bootstrap(rows, lambda r: f"{r['service']}/{r['fault']}", lambda found: sum(r["place"][method] == 1 for r in found) / len(found))
 
 
 def _scores(rows: list[dict], method: str) -> dict:
@@ -68,7 +94,7 @@ def _scores(rows: list[dict], method: str) -> dict:
         at = [sum(min(k / r["nodes"], 1) for r in rows if r["nodes"]) / n for k in range(1, 6)]
         return dict(ac1=round(at[0], 3), ac3=round(at[2], 3), avg5=round(sum(at) / 5, 3))
     hits = [sum(1 for r in rows if (r["place"][method] or 99) <= k) for k in range(1, 6)]
-    return dict(ac1=round(hits[0] / n, 3), ac1_95=[round(x, 3) for x in wilson(hits[0], n)], ac3=round(hits[2] / n, 3), avg5=round(sum(hits) / 5 / n, 3))
+    return dict(ac1=round(hits[0] / n, 3), ac1_95=[round(x, 3) for x in wilson(hits[0], n)], ac1_95_by_setting=[round(x, 3) for x in _by_setting(rows, method)], ac3=round(hits[2] / n, 3), avg5=round(sum(hits) / 5 / n, 3))
 
 
 def run(root: Path) -> dict:
@@ -79,7 +105,7 @@ def run(root: Path) -> dict:
         rows = list(pool.map(_judge, found, chunksize=2))
     first = {m: [r["place"][m] == 1 for r in rows] for m in ("baro", "secant")}
     only = [sum(a and not b for a, b in zip(first[x], first[y])) for x, y in (("baro", "secant"), ("secant", "baro"))]
-    return dict(data=root.name, cases=len(rows), scores={f: {m: _scores([r for r in rows if f in ("all", r["fault"])], m) for m in METHODS} for f in ["all", *sorted({r["fault"] for r in rows})]},
+    return dict(data=root.name, engine=run_info(False), cases=len(rows), scores={f: {m: _scores([r for r in rows if f in ("all", r["fault"])], m) for m in METHODS} for f in ["all", *sorted({r["fault"] for r in rows})]},
                 first_place=dict(only_baro=only[0], only_secant=only[1], p_exact_mcnemar=round(mcnemar(*only), 6)), rows=rows)
 
 

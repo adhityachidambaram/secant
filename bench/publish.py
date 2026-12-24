@@ -267,7 +267,41 @@ def _google() -> str:
     return f"Seed {found['seed']}. Engine `{found['engine']['code_config_sha256']}`.\n\n" + _rows(["Fault", "Incidents", "Right", "Settled, wrong"], [*rows, ["Together", found["incidents"], found["right"], sum(r["settled_wrong"] for r in found["cases"].values())]])
 
 
+_METHOD = dict(chance="Guessing", baro="BARO, our copy of the published rule", secant="Secant, its telemetry part")
+_INJECTED = dict(cpu="Processor", mem="Memory", disk="Disk", delay="Network delay", loss="Packet loss")
+
+
+def _outside() -> str:
+    """Failures nobody here built: is the faulty service named first, or at least early?"""
+    found = _read("rcaeval_re1_ob")
+    n, scores = found["cases"], found["scores"]["all"]
+    count = lambda method, k: sum((r["place"][method] or 99) <= k for r in found["rows"])
+    reach = lambda s: f", {100 * s['ac1_95_by_setting'][0]:.0f} to {100 * s['ac1_95_by_setting'][1]:.0f}"
+    return _rows([f"Of {n} failures", "Named first", "Among the first three", "Avg@5"], [
+        [text, f"{100 * scores[m]['ac1']:.1f}%" if m == "chance" else f"{count(m, 1)} ({100 * scores[m]['ac1']:.1f}%{reach(scores[m])})",
+         f"{100 * scores[m]['ac3']:.1f}%" if m == "chance" else f"{count(m, 3)} ({100 * scores[m]['ac3']:.1f}%)", f"{scores[m]['avg5']:.3f}"] for m, text in _METHOD.items()])
+
+
+def _outside_faults() -> str:
+    scores = _read("rcaeval_re1_ob")["scores"]
+    return _rows(["What was injected", "BARO first", "Secant first", "BARO, first three", "Secant, first three"], [
+        [text, *(f"{100 * scores[f][m][k]:.0f}%" for k in ("ac1", "ac3") for m in ("baro", "secant"))] for f, text in _INJECTED.items()])
+
+
+def _glance() -> str:
+    now, bare = (_read(name)["summary"]["all"] for name in ("now", "now_without_ledger"))
+    cloud, outside, tests = _read("google_cloud"), _read("rcaeval_re1_ob"), _read("tests")
+    part = lambda hits, n: f"**{hits} of {n}** ({100 * hits / n:.1f}%)" if hits < n else f"**{hits} of {n}**"
+    return _rows(["Measured", "Result"], [
+        ["Cause named, on new incidents built by us", part(now["right"], now["n"])], ["The same without a ledger", part(bare["right"], bare["n"])],
+        ["Sure of itself and wrong", f"**{now['settled_wrong']} of {now['n']}**"], ["Innocent change blamed, with a ledger and without", f"**{now['innocent_blamed']}** and **{bare['innocent_blamed']}**"], ["True cause cleared, with a ledger and without", f"**{now['fault_cleared']}** and **{bare['fault_cleared']}**"],
+        ["Google Cloud faults, cause named", part(cloud["right"], cloud["incidents"])],
+        ["**Outside data:** faulty service named first, on failures from the public set RCAEval", part(sum(r["place"]["secant"] == 1 for r in outside["rows"]), outside["cases"])],
+        ["Automatic tests", f"**{tests['passed']} passed**, {tests['failed']} failed"]])
+
+
 TABLES = dict(
+    glance=_glance, outside=_outside, outside_faults=_outside_faults,
     headline=_headline, origin=_origin, engine=_engine, wrong=_wrong, stated=_stated,
     with_ledger=lambda: _versions(("First version", "before"), ("Now", "now")), without_ledger=lambda: _versions(("First version", "before_without_ledger"), ("Now", "now_without_ledger")),
     paired=_paired, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, unread=_unread, timing=_timing)

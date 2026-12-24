@@ -1,0 +1,1471 @@
+{
+ "data": "RE1-OB",
+ "engine": {
+  "version": "1.0.0",
+  "code_config_sha256": "ec852b890fb8543f",
+  "playbooks": 9,
+  "model": "none (deterministic); a model, if added, is declared in usage.json",
+  "seed": "not used (no randomness)",
+  "python": "3.13.5",
+  "duckdb": "1.5.6",
+  "budget_seconds": 900
+ },
+ "cases": 125,
+ "scores": {
+  "all": {
+   "chance": {
+    "ac1": 0.075,
+    "ac3": 0.224,
+    "avg5": 0.224
+   },
+   "baro": {
+    "ac1": 0.184,
+    "ac1_95": [
+     0.126,
+     0.261
+    ],
+    "ac1_95_by_setting": [
+     0.112,
+     0.256
+    ],
+    "ac3": 0.848,
+    "avg5": 0.696
+   },
+   "secant": {
+    "ac1": 0.696,
+    "ac1_95": [
+     0.611,
+     0.77
+    ],
+    "ac1_95_by_setting": [
+     0.576,
+     0.8
+    ],
+    "ac3": 0.936,
+    "avg5": 0.888
+   }
+  },
+  "cpu": {
+   "chance": {
+    "ac1": 0.072,
+    "ac3": 0.216,
+    "avg5": 0.216
+   },
+   "baro": {
+    "ac1": 0.12,
+    "ac1_95": [
+     0.042,
+     0.3
+    ],
+    "ac1_95_by_setting": [
+     0.0,
+     0.28
+    ],
+    "ac3": 1.0,
+    "avg5": 0.72
+   },
+   "secant": {
+    "ac1": 0.56,
+    "ac1_95": [
+     0.371,
+     0.733
+    ],
+    "ac1_95_by_setting": [
+     0.44,
+     0.68
+    ],
+    "ac3": 0.88,
+    "avg5": 0.84
+   }
+  },
+  "delay": {
+   "chance": {
+    "ac1": 0.077,
+    "ac3": 0.231,
+    "avg5": 0.231
+   },
+   "baro": {
+    "ac1": 0.24,
+    "ac1_95": [
+     0.115,
+     0.434
+    ],
+    "ac1_95_by_setting": [
+     0.04,
+     0.44
+    ],
+    "ac3": 0.76,
+    "avg5": 0.72
+   },
+   "secant": {
+    "ac1": 0.88,
+    "ac1_95": [
+     0.7,
+     0.958
+    ],
+    "ac1_95_by_setting": [
+     0.8,
+     0.96
+    ],
+    "ac3": 1.0,
+    "avg5": 0.968
+   }
+  },
+  "disk": {
+   "chance": {
+    "ac1": 0.077,
+    "ac3": 0.23,
+    "avg5": 0.23
+   },
+   "baro": {
+    "ac1": 0.32,
+    "ac1_95": [
+     0.172,
+     0.516
+    ],
+    "ac1_95_by_setting": [
+     0.16,
+     0.48
+    ],
+    "ac3": 0.96,
+    "avg5": 0.792
+   },
+   "secant": {
+    "ac1": 1.0,
+    "ac1_95": [
+     0.867,
+     1.0
+    ],
+    "ac1_95_by_setting": [
+     1.0,
+     1.0
+    ],
+    "ac3": 1.0,
+    "avg5": 1.0
+   }
+  },
+  "loss": {
+   "chance": {
+    "ac1": 0.077,
+    "ac3": 0.231,
+    "avg5": 0.231
+   },
+   "baro": {
+    "ac1": 0.08,
+    "ac1_95": [
+     0.022,
+     0.25
+    ],
+    "ac1_95_by_setting": [
+     0.0,
+     0.16
+    ],
+    "ac3": 0.52,
+    "avg5": 0.504
+   },
+   "secant": {
+    "ac1": 0.6,
+    "ac1_95": [
+     0.407,
+     0.766
+    ],
+    "ac1_95_by_setting": [
+     0.36,
+     0.84
+    ],
+    "ac3": 0.8,
+    "avg5": 0.768
+   }
+  },
+  "mem": {
+   "chance": {
+    "ac1": 0.071,
+    "ac3": 0.214,
+    "avg5": 0.214
+   },
+   "baro": {
+    "ac1": 0.16,
+    "ac1_95": [
+     0.064,
+     0.347
+    ],
+    "ac1_95_by_setting": [
+     0.04,
+     0.28
+    ],
+    "ac3": 1.0,
+    "avg5": 0.744
+   },
+   "secant": {
+    "ac1": 0.44,
+    "ac1_95": [
+     0.267,
+     0.629
+    ],
+    "ac1_95_by_setting": [
+     0.24,
+     0.72
+    ],
+    "ac3": 1.0,
+    "avg5": 0.864
+   }
+  }
+ },
+ "first_place": {
+  "only_baro": 3,
+  "only_secant": 67,
+  "p_exact_mcnemar": 0.0
+ },
+ "rows": [
+  {
+   "case": "RE1-OB/adservice_cpu/1",
+   "service": "adservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_cpu/2",
+   "service": "adservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_cpu/3",
+   "service": "adservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_cpu/4",
+   "service": "adservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_cpu/5",
+   "service": "adservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_delay/1",
+   "service": "adservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_delay/2",
+   "service": "adservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_delay/3",
+   "service": "adservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_delay/4",
+   "service": "adservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_delay/5",
+   "service": "adservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_disk/1",
+   "service": "adservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_disk/2",
+   "service": "adservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_disk/3",
+   "service": "adservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_disk/4",
+   "service": "adservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_disk/5",
+   "service": "adservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_loss/1",
+   "service": "adservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_loss/2",
+   "service": "adservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_loss/3",
+   "service": "adservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_loss/4",
+   "service": "adservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_loss/5",
+   "service": "adservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_mem/1",
+   "service": "adservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_mem/2",
+   "service": "adservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_mem/3",
+   "service": "adservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_mem/4",
+   "service": "adservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/adservice_mem/5",
+   "service": "adservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_cpu/1",
+   "service": "cartservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_cpu/2",
+   "service": "cartservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_cpu/3",
+   "service": "cartservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_cpu/4",
+   "service": "cartservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_cpu/5",
+   "service": "cartservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_delay/1",
+   "service": "cartservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_delay/2",
+   "service": "cartservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_delay/3",
+   "service": "cartservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_delay/4",
+   "service": "cartservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_delay/5",
+   "service": "cartservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_disk/1",
+   "service": "cartservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_disk/2",
+   "service": "cartservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_disk/3",
+   "service": "cartservice",
+   "fault": "disk",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_disk/4",
+   "service": "cartservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_disk/5",
+   "service": "cartservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_loss/1",
+   "service": "cartservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_loss/2",
+   "service": "cartservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_loss/3",
+   "service": "cartservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_loss/4",
+   "service": "cartservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_loss/5",
+   "service": "cartservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_mem/1",
+   "service": "cartservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_mem/2",
+   "service": "cartservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_mem/3",
+   "service": "cartservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_mem/4",
+   "service": "cartservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/cartservice_mem/5",
+   "service": "cartservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_cpu/1",
+   "service": "checkoutservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_cpu/2",
+   "service": "checkoutservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_cpu/3",
+   "service": "checkoutservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_cpu/4",
+   "service": "checkoutservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_cpu/5",
+   "service": "checkoutservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_delay/1",
+   "service": "checkoutservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_delay/2",
+   "service": "checkoutservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_delay/3",
+   "service": "checkoutservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_delay/4",
+   "service": "checkoutservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_delay/5",
+   "service": "checkoutservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_disk/1",
+   "service": "checkoutservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_disk/2",
+   "service": "checkoutservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_disk/3",
+   "service": "checkoutservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_disk/4",
+   "service": "checkoutservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_disk/5",
+   "service": "checkoutservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_loss/1",
+   "service": "checkoutservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 6,
+    "secant": 5
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_loss/2",
+   "service": "checkoutservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 5,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_loss/3",
+   "service": "checkoutservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_loss/4",
+   "service": "checkoutservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_loss/5",
+   "service": "checkoutservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_mem/1",
+   "service": "checkoutservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_mem/2",
+   "service": "checkoutservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_mem/3",
+   "service": "checkoutservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_mem/4",
+   "service": "checkoutservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/checkoutservice_mem/5",
+   "service": "checkoutservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_cpu/1",
+   "service": "currencyservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 9
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_cpu/2",
+   "service": "currencyservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_cpu/3",
+   "service": "currencyservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_cpu/4",
+   "service": "currencyservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 4
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_cpu/5",
+   "service": "currencyservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_delay/1",
+   "service": "currencyservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_delay/2",
+   "service": "currencyservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_delay/3",
+   "service": "currencyservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_delay/4",
+   "service": "currencyservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_delay/5",
+   "service": "currencyservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_disk/1",
+   "service": "currencyservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_disk/2",
+   "service": "currencyservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_disk/3",
+   "service": "currencyservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_disk/4",
+   "service": "currencyservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_disk/5",
+   "service": "currencyservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_loss/1",
+   "service": "currencyservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_loss/2",
+   "service": "currencyservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_loss/3",
+   "service": "currencyservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_loss/4",
+   "service": "currencyservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_loss/5",
+   "service": "currencyservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_mem/1",
+   "service": "currencyservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_mem/2",
+   "service": "currencyservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_mem/3",
+   "service": "currencyservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_mem/4",
+   "service": "currencyservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/currencyservice_mem/5",
+   "service": "currencyservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_cpu/1",
+   "service": "productcatalogservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_cpu/2",
+   "service": "productcatalogservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_cpu/3",
+   "service": "productcatalogservice",
+   "fault": "cpu",
+   "nodes": 12,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_cpu/4",
+   "service": "productcatalogservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 4
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_cpu/5",
+   "service": "productcatalogservice",
+   "fault": "cpu",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_delay/1",
+   "service": "productcatalogservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_delay/2",
+   "service": "productcatalogservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_delay/3",
+   "service": "productcatalogservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_delay/4",
+   "service": "productcatalogservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_delay/5",
+   "service": "productcatalogservice",
+   "fault": "delay",
+   "nodes": 13,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_disk/1",
+   "service": "productcatalogservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_disk/2",
+   "service": "productcatalogservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_disk/3",
+   "service": "productcatalogservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_disk/4",
+   "service": "productcatalogservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_disk/5",
+   "service": "productcatalogservice",
+   "fault": "disk",
+   "nodes": 13,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_loss/1",
+   "service": "productcatalogservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 5,
+    "secant": 5
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_loss/2",
+   "service": "productcatalogservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 5,
+    "secant": 6
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_loss/3",
+   "service": "productcatalogservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 5,
+    "secant": 5
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_loss/4",
+   "service": "productcatalogservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_loss/5",
+   "service": "productcatalogservice",
+   "fault": "loss",
+   "nodes": 13,
+   "place": {
+    "baro": 8,
+    "secant": 6
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_mem/1",
+   "service": "productcatalogservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_mem/2",
+   "service": "productcatalogservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_mem/3",
+   "service": "productcatalogservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_mem/4",
+   "service": "productcatalogservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-OB/productcatalogservice_mem/5",
+   "service": "productcatalogservice",
+   "fault": "mem",
+   "nodes": 14,
+   "place": {
+    "baro": 2,
+    "secant": 3
+   }
+  }
+ ]
+}

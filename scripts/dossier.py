@@ -274,6 +274,7 @@ def page() -> str:
     n, by_group = new["n"], groups()
     picture = base64.b64encode((DOCS / "assets" / "incident.png").read_bytes()).decode()
     return env.from_string((ROOT / "scripts" / "dossier_page.html").read_text(encoding="utf-8")).render(
+        outside_first=sum(r["place"]["secant"] == 1 for r in json.loads((DOCS / "results" / "rcaeval_re1_ob.json").read_text(encoding="utf-8"))["rows"]),
         **results, first=first, new=new, bare=results["now_without_ledger"]["summary"]["all"], bare_first=results["before_without_ledger"]["summary"]["all"], n=n,
         case=case, picture=picture, size=size(), version=results["now"]["engine"], budgets=load_budgets(), context=context, decide=decide, next_step=next_step, repair=repair, tolerance=tolerance,
         trend=trend, trial=trial, warehouse=warehouse, tables={name: table(name) for name in TABLES if name != "engine" and (name != "scale" or results["scale"])},

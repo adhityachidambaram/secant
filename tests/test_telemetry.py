@@ -47,6 +47,25 @@ def test_the_other_file_layouts_of_the_data_give_the_same_answer(tmp_path):
     assert [r.node for r in telemetry.rank(first, since)] == [r.node for r in telemetry.rank(second, since)] and second.series.keys() == first.series.keys()
 
 
+def test_rows_without_a_time_and_a_second_time_column_are_no_readings(tmp_path):
+    folder, _ = services.build(tmp_path / "SIM", 3, "cpu")
+    clean, since = rcaeval.load(folder)
+    with (folder / "data.csv").open(encoding="utf-8", newline="") as f:
+        head, *rows = csv.reader(f)
+    with (folder / "data.csv").open("w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows([[*head, "time"], *([*r, r[head.index("time")]] for r in rows), ["" if name == "time" else 1 for name in [*head, "time"]]])
+    untidy, _ = rcaeval.load(folder)
+    assert untidy.series.keys() == clean.series.keys() and untidy.times == clean.times
+    assert telemetry.rank(untidy, since) == telemetry.rank(clean, since)
+
+
+def test_the_baseline_gets_what_its_authors_feed_it():
+    readings = {"a_latency-50": [1.0, 2.0] * 1000, "a_latency-90": [1.0, 2.0] * 1000, "b_cpu": [5.0] * 1000 + [5.0, 9.0] * 500, "c_mem": [None, 3.0, None, 4.0] * 500}
+    fed = rcaeval.as_published(telemetry.Telemetry([float(i) for i in range(2000)], readings), 1000)
+    assert fed.times == [float(i) for i in range(400, 1600)] and fed.series.keys() == {"a_latency-90", "c_mem"}
+    assert fed.series["c_mem"][:5] == [4.0, 3.0, 3.0, 4.0, 4.0]
+
+
 def test_one_spike_is_no_fault_and_a_constant_reading_may_wobble():
     rng, times = random.Random(1), list(range(200))
     calm = [1 + rng.gauss(0, 0.01) for _ in times]

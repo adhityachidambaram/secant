@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" role="img" aria-labelledby="t" font-family="Bahnschrift, 'DIN Alternate', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif">
+<title id="t">Architecture of Secant</title>
+<defs><marker id="ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0b0f0d"/></marker><marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1c3faa"/></marker></defs>
+<rect width="1200" height="850" rx="18" fill="#dde8e0"/>
+<rect x="36" y="32" width="1128" height="134" rx="8" fill="#ffffff" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="58" y="66" font-size="23" fill="#0b0f0d" font-weight="700">Your platform</text>
+<text x="210" y="66" font-size="18" fill="#415047">only ever read</text>
+<rect x="58" y="88" width="142" height="54" rx="6" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="129.0" y="121" font-size="18" fill="#0b0f0d" text-anchor="middle">Git history</text>
+<rect x="214" y="88" width="178" height="54" rx="6" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="303.0" y="121" font-size="18" fill="#0b0f0d" text-anchor="middle">Data warehouse</text>
+<rect x="406" y="88" width="164" height="54" rx="6" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="488.0" y="121" font-size="18" fill="#0b0f0d" text-anchor="middle">Runs and logs</text>
+<rect x="584" y="88" width="166" height="54" rx="6" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="667.0" y="121" font-size="18" fill="#0b0f0d" text-anchor="middle">Finance ledger</text>
+<rect x="764" y="88" width="134" height="54" rx="6" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="831.0" y="121" font-size="18" fill="#0b0f0d" text-anchor="middle">Telemetry</text>
+<rect x="912" y="88" width="220" height="54" rx="6" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="1022.0" y="121" font-size="18" fill="#0b0f0d" text-anchor="middle">Google Cloud exports</text>
+<rect x="36" y="206" width="890" height="612" rx="12" fill="#ffffff" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="58" y="240" font-size="23" fill="#0b0f0d" font-weight="700">Secant</text>
+<path d="M 480 166 V 256" fill="none" stroke="#0b0f0d" stroke-width="2.5" marker-end="url(#ink)"/>
+<text x="494" y="194" font-size="17" fill="#415047">read</text>
+<rect x="58" y="262" width="846" height="84" rx="8" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="78" y="296" font-size="20" fill="#0b0f0d" font-weight="700">Read and freeze</text>
+<text x="884" y="296" font-size="16" fill="#415047" font-family="'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace" text-anchor="end">ingest/</text>
+<text x="78" y="325" font-size="18" fill="#415047">Understands any format. Compares each day with its own past. Freezes the evidence.</text>
+<path d="M 480 346 V 382" fill="none" stroke="#0b0f0d" stroke-width="2.5" marker-end="url(#ink)"/>
+<rect x="58" y="388" width="204" height="238" rx="8" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="76" y="422" font-size="20" fill="#0b0f0d" font-weight="700">Agent</text>
+<text x="76" y="446" font-size="15" fill="#415047" font-family="'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace">agent/ harness/</text>
+<text x="76" y="486" font-size="18" fill="#415047">Picks a playbook</text>
+<text x="76" y="520" font-size="18" fill="#415047">Collects evidence</text>
+<text x="76" y="554" font-size="18" fill="#415047">Keeps to a budget</text>
+<text x="76" y="588" font-size="18" fill="#415047">Stops loops</text>
+<rect x="282" y="388" width="398" height="238" rx="8" fill="#fbecee" stroke="#b3112b" stroke-width="2.5"/>
+<text x="302" y="422" font-size="21" fill="#b3112b" font-weight="700">The court</text>
+<text x="660" y="422" font-size="16" fill="#415047" font-family="'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace" text-anchor="end">secant_court/</text>
+<text x="302" y="466" font-size="21" fill="#b3112b" font-weight="700">1</text>
+<text x="328" y="466" font-size="19" fill="#0b0f0d">Lists every suspect</text>
+<text x="302" y="508" font-size="21" fill="#b3112b" font-weight="700">2</text>
+<text x="328" y="508" font-size="19" fill="#0b0f0d">Puts each through the same tests</text>
+<text x="302" y="550" font-size="21" fill="#b3112b" font-weight="700">3</text>
+<text x="328" y="550" font-size="19" fill="#0b0f0d">Undoes it on a read-only copy</text>
+<text x="302" y="592" font-size="21" fill="#b3112b" font-weight="700">4</text>
+<text x="328" y="592" font-size="19" fill="#0b0f0d">Holds the result against the ledger</text>
+<rect x="700" y="388" width="204" height="238" rx="8" fill="#ffffff" stroke="#9db5a5" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="718" y="422" font-size="20" fill="#0b0f0d" font-weight="700">Language model</text>
+<text x="718" y="446" font-size="15" fill="#415047" font-family="'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace">optional, dual_llm/</text>
+<text x="718" y="486" font-size="18" fill="#415047">May name suspects</text>
+<text x="718" y="520" font-size="18" fill="#415047">Can't convict one</text>
+<text x="718" y="554" font-size="18" fill="#415047">Sees masked text</text>
+<text x="718" y="588" font-size="18" fill="#415047">Not needed to work</text>
+<path d="M 262 507 H 274" fill="none" stroke="#0b0f0d" stroke-width="2.5" marker-end="url(#ink)"/>
+<path d="M 700 507 H 688" fill="none" stroke="#0b0f0d" stroke-width="2.5" marker-end="url(#ink)" stroke-dasharray="4 4"/>
+<path d="M 480 626 V 662" fill="none" stroke="#0b0f0d" stroke-width="2.5" marker-end="url(#ink)"/>
+<rect x="58" y="668" width="846" height="84" rx="8" fill="#eef5f0" stroke="#9db5a5" stroke-width="1.5"/>
+<text x="78" y="702" font-size="20" fill="#0b0f0d" font-weight="700">Approval package</text>
+<text x="884" y="702" font-size="16" fill="#415047" font-family="'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace" text-anchor="end">service/ web/ report/</text>
+<text x="78" y="731" font-size="18" fill="#415047">Cause, evidence for every claim, confidence, patch, risk, reach, checks, way back.</text>
+<text x="480" y="790" font-size="17" fill="#415047" text-anchor="middle">Around every step: read-only proxy, secrets masked, planted orders ignored, chained audit trail</text>
+<path d="M 944 640 V 780 M 951 640 V 780" stroke="#b3112b" stroke-width="3"/>
+<path d="M 904 710 H 974" fill="none" stroke="#0b0f0d" stroke-width="2.5" marker-end="url(#ink)"/>
+<text x="984" y="628" font-size="18" fill="#b3112b" font-weight="700">Secant stops here</text>
+<rect x="982" y="644" width="182" height="132" rx="8" fill="#ffffff" stroke="#1c3faa" stroke-width="2.5"/>
+<text x="1002" y="680" font-size="21" fill="#1c3faa" font-weight="700">A person</text>
+<text x="1002" y="712" font-size="18" fill="#0b0f0d">Approves, rejects</text>
+<text x="1002" y="740" font-size="18" fill="#0b0f0d">or sends it back</text>
+<path d="M 1144 644 V 174" fill="none" stroke="#1c3faa" stroke-width="2.5" marker-end="url(#blue)"/>
+<text x="1128" y="366" font-size="18" fill="#1c3faa" text-anchor="end">Carries out the</text>
+<text x="1128" y="393" font-size="18" fill="#1c3faa" text-anchor="end">plan by hand.</text>
+<text x="1128" y="420" font-size="18" fill="#1c3faa" text-anchor="end">Then Secant</text>
+<text x="1128" y="447" font-size="18" fill="#1c3faa" text-anchor="end">checks the fix.</text>
+</svg>

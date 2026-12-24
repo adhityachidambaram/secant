@@ -282,6 +282,39 @@ Seed 20270101. Engine `ec852b890fb8543f`.
 - **Every answer is LOW.** These exports hold no measurements and no ledger, so nothing can be replayed. The cause comes first, with its evidence, and the page says what would settle it.
 - **Eight faults are not many,** and we built them ourselves in Google's formats. No export of a real account was tried.
 
+## Data we didn't make
+
+RCAEval (Pham et al., WWW 2025) holds failures that others injected into running microservices: [Zenodo 14590730](https://zenodo.org/records/14590730), CC BY 4.0. We ran its part RE1-OB, Online Boutique: 125 failures, five services, five kinds of fault, five runs each. The file was downloaded and checked against its published checksum on 24 December 2026, after the engine had been frozen.
+
+<!-- table outside -->
+
+| Of 125 failures | Named first | Among the first three | Avg@5 |
+|---|---|---|---|
+| Guessing | 7.5% | 22.4% | 0.224 |
+| BARO, our copy of the published rule | 23 (18.4%, 11 to 26) | 106 (84.8%) | 0.696 |
+| Secant, its telemetry part | 87 (69.6%, 58 to 80) | 117 (93.6%) | 0.888 |
+
+<!-- end -->
+
+<!-- table outside_faults -->
+
+| What was injected | BARO first | Secant first | BARO, first three | Secant, first three |
+|---|---|---|---|---|
+| Processor | 12% | 56% | 100% | 88% |
+| Memory | 16% | 44% | 100% | 100% |
+| Disk | 32% | 100% | 96% | 100% |
+| Network delay | 24% | 88% | 76% | 100% |
+| Packet loss | 8% | 60% | 52% | 80% |
+
+<!-- end -->
+
+- **What is tested:** only `secant_court/telemetry.py`, which asks whose readings left their normal range. There are no queries, no ledger and no history of changes, so the replay has nothing to do. Every method is told when the failure began.
+- **What was corrected before any score was seen:** our reader. Three files have rows without a time, and fifty have the time column twice. No rule and no setting was changed, before or after.
+- **BARO is our copy of the published rule.** At first it saw all columns and the whole recording, and named the faulty service first in 26 of 125. Then we gave it its data as its authors' code does, and it named 23. The paper prints no result for this part, so we couldn't check our copy against theirs.
+- **Where BARO is better:** with a busy processor the service is among its first three every time, and among Secant's in 88%.
+- **The ranges in brackets** resample the 25 pairs of service and fault. Five runs of one pair are alike and don't count as five proofs.
+- **What Secant gets wrong:** 38 failures. In 30 of them the faulty service is second or third. Of the other eight, five are packet loss.
+
 ## When change and error share no word
 
 "Smaller machine type" and "killed" describe one fault in different words. An engineer solves this by asking *what changed after the last healthy run?*, and since this version Secant asks it too (`secant_court/explain.py`). A vocabulary of 22 platform parts in `config/concerns.yaml` then puts a change to the part that failed before other new changes.
@@ -388,7 +421,7 @@ Small models on this laptop, on an earlier unseen set (seed 20261225), against t
 ## What these numbers don't say
 
 - **All incidents are ours.** The people who wrote the engine wrote the incidents. Real platforms will be messier, and results lower.
-- **No outside data yet.** A reader and scorer for RCAEval exist (`bench/rcaeval.py`). They have run only on data we made in the same layout, which proves that the code works and nothing else.
+- **One outside test, of one part.** [RCAEval](#data-we-didnt-make) tests how Secant reads measurements. The replay has never been tried on an outside incident.
 - **New incidents, not new kinds of failure.** The seed was never used, but the same generators had made incidents with other seeds, and rules were fixed on those. Looked at one by one were `unity_baddata`, `github_zookeeper`, `timezone_shift`, the company's `day_shift`, and the five wrong answers of seed 108.
 - **Families, not incidents, are the real sample.** Three incidents of one family are alike. That is why the intervals resample families.
 - **The models are small.** Larger ones weren't tried.
@@ -402,6 +435,7 @@ python -m bench.foreign write --incidents runs/final/incidents --out runs/final/
 python -m bench.foreign compare --incidents runs/final/incidents --foreign runs/final/foreign --every 4 --out docs/results/other_formats.json
 python -m bench.foreign google --seed 20270101 --n 5 --out docs/results/google_cloud.json
 python -m bench.scale --work runs/scale --out docs/results/scale.json
+python -m bench.rcaeval --data path/to/RE1-OB --out docs/results/rcaeval_re1_ob.json   # RE1-OB.zip from Zenodo, 31 MB, unpacked
 python -m bench.publish tables
 ```
 
