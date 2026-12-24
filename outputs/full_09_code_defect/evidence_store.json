@@ -1,0 +1,121 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-24T14:45:59.758318Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "report_ember_delta_87",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"report_ember_delta_87\"}",
+    "sha256": "22fa56b93ebaac0ca63db1b886a02a7eae7dfe34be72c491a36d6c7c434d62a7"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:59.759840Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "report_ember_delta_87",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"report_ember_delta_87\", \"metrics\": {}}",
+    "sha256": "3560b50cc683d474d922a32adbfc523126f376cf40f6229f18513380e3f4d107"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-24T14:45:59.761255Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "report_ember_delta_87",
+      "inspected_nodes": [
+        "report_ember_delta_87",
+        "relay_ember_29_net",
+        "model_harbor_summit_38",
+        "falcon_aurora_26_clean",
+        "vector_orbit_62_fx",
+        "lotus_ember_18_shops",
+        "stage_falcon_delta_50",
+        "load_harbor_delta_89",
+        "sync_nimbus_onyx_41",
+        "relay_ember_84_raw",
+        "load_nimbus_kite_79"
+      ],
+      "nodes": [
+        {
+          "id": "report_ember_delta_87",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "relay_ember_29_net",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "model_harbor_summit_38",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_aurora_26_clean",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "vector_orbit_62_fx",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "lotus_ember_18_shops",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "stage_falcon_delta_50",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "load_harbor_delta_89",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "sync_nimbus_onyx_41",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "relay_ember_84_raw",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "load_nimbus_kite_79",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [],
+      "earliest_divergent_node": null
+    },
+    "raw_snippet": "{\"divergent_nodes\": [], \"earliest_divergent_node\": null, \"inspected_nodes\": [\"report_ember_delta_87\", \"relay_ember_29_net\", \"model_harbor_summit_38\", \"falcon_aurora_26_clean\", \"vector_orbit_62_fx\", \"lotus_ember_18_shops\", \"stage_falcon_delta_50\", \"load_harbor_delta_89\", \"sync_nimbus_onyx_41\", \"relay_ember_84_raw\", \"load_nimbus_kite_79\"], \"nodes\": [{\"id\": \"report_ember_delta_87\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"relay_ember_29_net\", \"schema_changed\": false, \"status\": \"UNKNOWN",
+    "sha256": "2535979402beceb131b8f76eb41dc259021b246cb34cf7fd5316ff695db4bd8c"
+  }
+}

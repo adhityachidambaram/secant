@@ -1,0 +1,445 @@
+{
+  "package_id": "pkg-72540bebe2d7",
+  "bundle_id": "full_08_data_quality",
+  "generated_at": "2026-12-24T14:45:59.663401Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-3827"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "load_lumen_zenith_28",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:harbor_harbor_46_net'. Measured: the number is 68.3% above the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:harbor_harbor_46_net for 2026-12-21: observed 33268.38, expected 19770.98",
+    "root_cause_summary": "Court: change chg-40800 in data_source/atlas_onyx_81_raw.yaml: Manual entry of the staff payout batch",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:chg-40800",
+      "report_delta_ember_24"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "report_delta_ember_24",
+      "metric": "dashboard:harbor_harbor_46_net",
+      "reported": 33268.38,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T05:10:00"
+    },
+    "root": "change:chg-40800",
+    "domain": "8 Data-quality or unexpected source data",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.998,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 19770.98,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 68.3% above the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T05:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 05:00; published 68.3% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "load_lumen_zenith_28",
+      "stage_aurora_kite_26",
+      "model_nimbus_zenith_92",
+      "report_delta_ember_24"
+    ],
+    "blast_radius": [
+      "model_nimbus_zenith_92",
+      "report_delta_ember_24",
+      "stage_aurora_kite_26",
+      "dashboard:harbor_harbor_46_net"
+    ],
+    "rebuild": [
+      "load_lumen_zenith_28",
+      "stage_aurora_kite_26",
+      "model_nimbus_zenith_92",
+      "report_delta_ember_24"
+    ],
+    "causes": [
+      "change:chg-40800"
+    ],
+    "first_affected": "load_lumen_zenith_28",
+    "attribution": {
+      "status": "OK",
+      "baseline": 33268.38,
+      "with_all_undone": 19770.98,
+      "gap": -13497.4,
+      "contributions": {
+        "change:chg-40800": {
+          "amount": -13497.4,
+          "share_of_gap": 100.0
+        }
+      },
+      "residual": 0.0,
+      "explained_pct": 100.0,
+      "estimated_within_pct": 0.2,
+      "within_tolerance": true,
+      "exact": true,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With rows with never-seen cur values (SHARES) removed in atlas_onyx_81_raw, the total moves from 33,268.38 to 19,770.98; the ledger says 19,770.98, which leaves 0.00 unexplained. [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change chg-40800 made at 2026-12-21T00:45:00 (Manual entry of the staff payout batch) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 42,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 20,
+      "tool_calls": 60,
+      "duplicate_queries_skipped": 6,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-3827"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "atlas_onyx_81_raw"
+      ],
+      "value": 19770.98,
+      "residual": 0.0,
+      "exact": true,
+      "support": {
+        "atlas_onyx_81_raw": 1.0
+      },
+      "legitimate": {},
+      "amounts": {
+        "atlas_onyx_81_raw": 13497.4
+      },
+      "undecided": [],
+      "worlds_compared": 4,
+      "alone": [
+        {
+          "undo": "atlas_onyx_81_raw",
+          "what": "rows with never-seen cur values (SHARES) removed",
+          "total": 19770.98,
+          "within_pct": 0.0,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "atlas_onyx_81_raw"
+          ],
+          "total": 19770.98,
+          "belief": 0.9865
+        },
+        {
+          "undone": [
+            "atlas_onyx_81_raw"
+          ],
+          "total": 17588.62,
+          "belief": 0.0115
+        },
+        {
+          "undone": [
+            "atlas_onyx_81_raw"
+          ],
+          "total": 21064.41,
+          "belief": 0.0019
+        }
+      ]
+    },
+    "uncertainty_bits": 0.11,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 19,770.98.",
+        "day": "2026-12-21",
+        "tables": [
+          "harbor_harbor_46_net"
+        ],
+        "value": 19770.98,
+        "within": 0.005
+      },
+      {
+        "id": "tables",
+        "what": "atlas_onyx_81_raw and zenith_harbor_65_clean look like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "atlas_onyx_81_raw",
+          "zenith_harbor_65_clean"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "harbor_harbor_46_net"
+        ],
+        "values": {
+          "2026-12-16": 18775.99,
+          "2026-12-17": 16786.19,
+          "2026-12-18": 16982.77,
+          "2026-12-19": 10350.73,
+          "2026-12-20": 10501.76
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "chg-40800",
+      "summary": "Manual entry of the staff payout batch",
+      "file": "data_source/atlas_onyx_81_raw.yaml",
+      "commit": "4c619f8"
+    },
+    "suspects": {
+      "change:chg-88213": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via sync_aurora_ember_95",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Add read access for the audit team",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E1",
+        "name": "Add read access for the audit team (commit 1a0b45e, sync_aurora_ember_95)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-35187": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T7": "SYMPTOM"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via model_nimbus_zenith_92",
+          "T3": "harbor_harbor_46_net: average 33,268.38 is 90.3% above the usual level for this weekday (normal spread 6%)",
+          "T7": "the input zenith_harbor_65_clean was already abnormal before this job ran: average 159.82 is 62.5% above the usual level for this weekday (normal spread 4.5%)"
+        },
+        "summary": "Raise worker memory from 4 to 6 GiB",
+        "explained_by": "input:zenith_harbor_65_clean (average 159.82 is 62.5% above the usual level for this weekday (normal spread 4.5%))",
+        "p": 0.02,
+        "evidence": "E2",
+        "name": "Raise worker memory from 4 to 6 GiB (commit c15c1a3, model_nimbus_zenith_92)",
+        "why": "A result of input:zenith_harbor_65_clean (average 159.82 is 62.5% above the usual level for this weekday (normal spread 4.5%)), not a cause of its own"
+      },
+      "change:chg-40800": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_lumen_zenith_28",
+          "T3": "atlas_onyx_81_raw: average 156.11 is 58.9% above the usual level for this weekday (normal spread 5.3%)",
+          "T5": "with rows with never-seen cur values (SHARES) removed, the total moves from 33,268.38 to 19,770.98, 100% of the gap to the ledger 19,770.98"
+        },
+        "summary": "Manual entry of the staff payout batch",
+        "explained_by": null,
+        "p": 0.998,
+        "evidence": "E3",
+        "name": "Manual entry of the staff payout batch (commit 4c619f8, atlas_onyx_81_raw)",
+        "why": "The cause: with rows with never-seen cur values (SHARES) removed, the total moves from 33,268.38 to 19,770.98, 100% of the gap to the ledger 19,770.98"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T12:54:00",
+        "kind": "change",
+        "suspect": "change:chg-88213",
+        "what": "change chg-88213: Add read access for the audit team"
+      },
+      {
+        "at": "2026-12-20T20:49:00",
+        "kind": "change",
+        "suspect": "change:chg-35187",
+        "what": "change chg-35187: Raise worker memory from 4 to 6 GiB"
+      },
+      {
+        "at": "2026-12-21T00:45:00",
+        "kind": "change",
+        "suspect": "change:chg-40800",
+        "what": "change chg-40800: Manual entry of the staff payout batch"
+      },
+      {
+        "at": "2026-12-21T05:10:00",
+        "kind": "alert",
+        "what": "alert ALR-3827 fired on report_delta_ember_24"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "chg-88213",
+          "at": "2026-12-20T12:54:00",
+          "kind": "permission",
+          "target": "sync_aurora_ember_95",
+          "summary": "Add read access for the audit team",
+          "file": "permission/sync_aurora_ember_95.yaml",
+          "commit": "1a0b45e"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "chg-35187",
+          "at": "2026-12-20T20:49:00",
+          "kind": "config",
+          "target": "model_nimbus_zenith_92",
+          "summary": "Raise worker memory from 4 to 6 GiB",
+          "file": "config/model_nimbus_zenith_92.yaml",
+          "commit": "c15c1a3"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "chg-40800",
+          "at": "2026-12-21T00:45:00",
+          "kind": "data_source",
+          "target": "atlas_onyx_81_raw",
+          "summary": "Manual entry of the staff payout batch",
+          "file": "data_source/atlas_onyx_81_raw.yaml",
+          "commit": "4c619f8"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With rows with never-seen cur values (SHARES) removed in atlas_onyx_81_raw",
+          "before": 33268.38,
+          "after": 19770.98,
+          "reference": 19770.98,
+          "unexplained": 0.0,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "a243df3e4690890488572ea5a2aeb3d17b4a1c980eff1b2f3b2363481f1654ae",
+  "plan_hash": "ff5d69d4db5c30d660417b4014f47a99faf1ee29d9ef8c6a62716eed950290ad"
+}

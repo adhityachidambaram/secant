@@ -1,0 +1,103 @@
+"""An outside check of the telemetry evidence: RCAEval (Pham et al., WWW 2025), failures injected into three microservice systems.
+
+Data: https://zenodo.org/records/14590730 (CC BY 4.0). It is not part of this repository. Unpack an archive, for example RE1-OB.zip (31 MB), then
+
+  python -m bench.rcaeval --data path/to/RE1-OB --out docs/results/rcaeval_re1_ob.json
+
+Only secant_court/telemetry.py is tested here: these failures have no queries, no ledger and no change history, so nothing can be undone on a
+copy. No setting was chosen on this data. AC@k is the share of failures whose faulty service is among the first k names; Avg@5 is the mean
+of AC@1 to AC@5, as in the paper."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import duckdb
+
+from bench.stats import mcnemar, wilson
+from bench.suite import WORKERS
+from secant_court.telemetry import Telemetry, baro, rank, seconds
+
+_FILES = ("simple_metrics.csv", "data.csv", "metrics.csv", "metrics.parquet", "metrics.json")
+_CASE = re.compile(r"(?:^|_)(?P<service>[a-z][a-z\-]*)_(?P<fault>cpu|mem|disk|socket|delay|loss|f\d)_(?P<run>\d+)$", re.I)
+METHODS = ("chance", "baro", "secant")
+
+
+def cases(root: Path) -> list[tuple[Path, str, str]]:
+    """(folder, faulty service, fault). The name is one folder or several: RE1/online-boutique/adservice_cpu/1 or re1ob_adservice_cpu_1."""
+    found = []
+    for file in sorted(root.rglob("inject_time.txt")):
+        if (m := _CASE.search("_".join(file.parent.relative_to(root.parent).parts))) and any((file.parent / f).exists() for f in _FILES):
+            found.append((file.parent, m["service"].lower(), m["fault"].lower()))
+    return found
+
+
+def load(folder: Path) -> tuple[Telemetry, float]:
+    file = next(folder / f for f in _FILES if (folder / f).exists())
+    since = seconds((folder / "inject_time.txt").read_text(encoding="utf-8").split()[0])
+    if file.suffix == ".json" and isinstance(raw := json.loads(file.read_text(encoding="utf-8")), dict):
+        times = sorted({float(t) for points in raw.values() for t, _ in points})
+        at = {t: i for i, t in enumerate(times)}
+        series: dict[str, list[float | None]] = {name: [None] * len(times) for name in raw}
+        for name, points in raw.items():
+            for t, v in points:
+                series[name][at[float(t)]] = None if v is None else float(v)
+        return Telemetry(times, series), since
+    reader = dict(csv="read_csv", parquet="read_parquet", json="read_json")[file.suffix[1:]]
+    with duckdb.connect() as con:
+        found = con.execute(f"SELECT * FROM {reader}(?) ORDER BY time", [str(file)])
+        names, columns = [d[0] for d in found.description], list(zip(*found.fetchall()))
+    clean = lambda values: [None if v is None or v != v else float(v) for v in values]
+    return Telemetry([float(t) for t in columns[names.index("time")]], {n: clean(c) for n, c in zip(names, columns) if "_" in n and all(isinstance(v, (int, float, type(None))) for v in c)}), since
+
+
+def _judge(case: tuple[Path, str, str]) -> dict:
+    folder, service, fault = case
+    telemetry, since = load(folder)
+    ranked = dict(baro=baro(telemetry, since), secant=[r.node for r in rank(telemetry, since)])
+    return dict(case="/".join(folder.parts[-3:]), service=service, fault=fault, nodes=len(ranked["secant"]),
+                place={m: names.index(service) + 1 if service in names else None for m, names in ranked.items()})
+
+
+def _scores(rows: list[dict], method: str) -> dict:
+    n = len(rows)
+    if method == "chance":
+        at = [sum(min(k / r["nodes"], 1) for r in rows if r["nodes"]) / n for k in range(1, 6)]
+        return dict(ac1=round(at[0], 3), ac3=round(at[2], 3), avg5=round(sum(at) / 5, 3))
+    hits = [sum(1 for r in rows if (r["place"][method] or 99) <= k) for k in range(1, 6)]
+    return dict(ac1=round(hits[0] / n, 3), ac1_95=[round(x, 3) for x in wilson(hits[0], n)], ac3=round(hits[2] / n, 3), avg5=round(sum(hits) / 5 / n, 3))
+
+
+def run(root: Path) -> dict:
+    found = cases(root)
+    if not found:
+        raise SystemExit(f"no failure case found under {root}: a case is a folder like <service>_<fault>/<run> with inject_time.txt and a metrics file")
+    with ProcessPoolExecutor(WORKERS) as pool:
+        rows = list(pool.map(_judge, found, chunksize=2))
+    first = {m: [r["place"][m] == 1 for r in rows] for m in ("baro", "secant")}
+    only = [sum(a and not b for a, b in zip(first[x], first[y])) for x, y in (("baro", "secant"), ("secant", "baro"))]
+    return dict(data=root.name, cases=len(rows), scores={f: {m: _scores([r for r in rows if f in ("all", r["fault"])], m) for m in METHODS} for f in ["all", *sorted({r["fault"] for r in rows})]},
+                first_place=dict(only_baro=only[0], only_secant=only[1], p_exact_mcnemar=round(mcnemar(*only), 6)), rows=rows)
+
+
+def table(result: dict) -> str:
+    lines = ["| Fault | Method | AC@1 | AC@3 | Avg@5 |", "|---|---|---|---|---|"]
+    return "\n".join(lines + [f"| {fault} | {m} | {s['ac1']} | {s['ac3']} | {s['avg5']} |" for fault, by in result["scores"].items() for m, s in by.items()])
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args(argv)
+    result = run(a.data.resolve())
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
+    print(f"{result['cases']} failures from {result['data']}\n{table(result)}\n{json.dumps(result['first_place'])}")
+
+
+if __name__ == "__main__":
+    main()

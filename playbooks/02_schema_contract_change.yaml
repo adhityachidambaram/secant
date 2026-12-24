@@ -9,6 +9,7 @@ detection_signals:
   - schema_mismatch
   - column_not_found
   - contract_violation
+vocabulary: [schema, column, field, contract, type, rename, datatype, incompatible, avro, protobuf]
 initial_hypotheses:
   - Upstream producer altered schema without contract version bump
   - Downstream consumer query references deprecated column
@@ -30,3 +31,13 @@ investigation_steps:
     required: true
 falsification_checks:
   - Confirm prior healthy schema fingerprint differs from current fingerprint
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "2 Schema or data-contract change"
+  family: schema
+  patterns: ['binder error', 'column .* not found', 'no such column', 'template expects', 'fields?, template']
+  shared_by: ""
+  suspect_kinds: [schema]
+  fixes: [code, data correction, escalate]
+  validate: rebuild with the earlier schema on a read-only copy (T5) matches the ledger
+  link_words: [column, rename, schema, field, contract, type, nullable, binder]

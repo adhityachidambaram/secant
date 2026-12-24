@@ -10,12 +10,13 @@ detection_signals:
   - unauthorized
   - key_mismatch
   - connection_refused
+vocabulary: [permission, denied, unauthorized, unauthenticated, forbidden, credential, password, token, iam, role, auth, login, vpc, firewall, refused, "401", "403"]
 initial_hypotheses:
   - Secret or API key rotated in one service but stale in another
   - IAM role or firewall rule revoked required access
 hypothesis_checks:
-  - "auth_error_logged"
-  - ""
+  - "credential_error_logged"
+  - "permission_error_logged"
 investigation_steps:
   - step_id: step_logs
     tool_name: get_logs
@@ -31,3 +32,15 @@ investigation_steps:
     required: false
 falsification_checks:
   - Verify whether key placeholders match or diverge (<REDACTED_KEY_1> vs _2)
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "5 Authentication, permissions, connectivity"
+  family: access
+  patterns: ['\b40[13]\b', 'forbidden', 'permission[ _]denied', 'access ?denied', 'does not have ([\w.]+ )?(permission|access)', 'unauthenticated', 'invalid_grant']
+  shared_by: account
+  suspect_kinds: [permission]
+  fixes: [permission, escalate]
+  validate: a read-only probe with the job's identity can read the object again
+  link_words: [credential, password, token, secret, permission, role, grant, revoke, iam, auth, login, certificate, forbidden, unauthorized, unauthenticated, accesskey]
+  gives: [added, granted, grant, allowed, allow, extended, enabled, widened]
+  takes: [removed, remove, revoked, revoke, dropped, deleted, denied, deny, disabled, disable, restricted, restrict, tightened, narrowed, narrow, limited, expired, expire, rotated, rotate, replaced, replace, moved]

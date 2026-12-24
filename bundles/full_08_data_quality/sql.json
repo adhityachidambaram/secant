@@ -1,0 +1,4 @@
+{
+ "stage_aurora_kite_26": "SELECT id, shop, cur, amount, tax, day\nFROM atlas_onyx_81_raw\nWHERE state = 'settled'",
+ "model_nimbus_zenith_92": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM zenith_harbor_65_clean c\nJOIN kite_lumen_56_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN orbit_atlas_57_shops s ON s.shop = c.shop\nGROUP BY 1"
+}

@@ -1,0 +1,85 @@
+# Feature inventory
+
+What exists, where it lives and what checks it. Anything not listed here does not exist.
+
+**Origin:** *kept* from the first version, *improved*, *rebuilt*, *replaced*, *new*. The reasons are in [02_transformation_plan.md](02_transformation_plan.md).
+
+## Find
+
+| Feature | Origin | Code | Checked by |
+|---|---|---|---|
+| Looks at every table and run of a business day without an alert | new | `ingest/scan.py` | `test_ingest` |
+| Slow drift: small daily excesses add up (CUSUM) | new | `secant_court/trend.py` | `bench/detection.py` |
+| False alarm needs evidence: the ledger agrees, or a recorded recovery and no failed job | improved | `secant_court/observe.py` | `test_observe_generic` |
+| How far off is wrong is learned from healthy days | new | `secant_court/tolerance.py` | `test_ingest` |
+| Severity from money gap, deadline and spread; alerts grouped by shared cause | improved | `secant_court/observe.py` | `test_secant_court` |
+
+## Investigate
+
+| Feature | Origin | Code | Checked by |
+|---|---|---|---|
+| Reads a real project: Git, DuckDB, run list, logs, ledger, telemetry | new | `ingest/` | `test_ingest` |
+| Reads an incident in any format: JSON, CSV, YAML, logs, `git log`, notes, database files, zips. Says what it assumed and what it left out | new | `ingest/anything/` | `test_any_bundle`, `bench/foreign.py` |
+| Reads Google Cloud's own exports: Cloud Logging, audit logs, BigQuery jobs, Composer tasks, Cloud Monitoring, Service Health | new | `ingest/anything/cloud.py` | `test_any_bundle`, `bench/scenarios/cloud.py` |
+| A change that only gave a right is never linked to a refusal | new | `secant_court/words.py`, `playbooks/05*` | `test_any_bundle` |
+| Every suspect has a readable name and one sentence for its status | new | `report/words.py`, `agent/court.py` | `test_approval_page` |
+| Lists every change, failed job and shared dependency as a suspect | kept | `secant_court/census.py` | `test_secant_court` |
+| Playbook per failure class, plus one for the unknown | improved | `playbooks/` | `test_playbooks` |
+| Read-only proxy, tool lock, loop breaker, budgets | kept | `tools/`, `harness/` | `test_readonly`, `test_harness` |
+| Telemetry as a second kind of evidence | new | `secant_court/telemetry.py`, `where.py` | `test_telemetry` |
+
+## Diagnose
+
+| Feature | Origin | Code | Checked by |
+|---|---|---|---|
+| Undo and replay on a read-only copy | rebuilt | `undo.py`, `replay.py`, `sqlguard.py` | `test_repair_engine` |
+| Possible worlds: guilty only when the repair needs it | new | `repair.py` | `test_repair_engine` |
+| One edit taken out of a stack of edits | new | `edits.py` | up to 64 edits |
+| Exact row repairs: duplicates, values never seen, slipped units | new | `mend.py`, `oddrows.py` | `test_repair_engine` |
+| The copy must rebuild a healthy day first | improved | `drift.py` | tampered copy |
+| Owner's metric contract | improved | `contract.py` | the team's worked example |
+| Works without a ledger, and says how much less that proves | improved | `decide.py` | `test_no_ledger` |
+| Chance that the answer is right; list of names when unsettled | replaced | `belief.py` | families it never saw |
+| What to check next, most useful question first | new | `next_step.py` | `test_repair_engine` |
+| Every sentence points at stored evidence | improved | `claims.py`, `claims/` | `test_citations` |
+
+## Recommend and approve
+
+| Feature | Origin | Code | Checked by |
+|---|---|---|---|
+| Remedy per cause: smallest patch, risk with reasons, way back. Level 2 only | rebuilt | `remedy.py` | replayed on the copy |
+| Plan under a condition only the owner can confirm | new | `remedy.py` | `test_no_ledger` |
+| Checks after the fix, written before it | new | `verify.py` | fixed, unfixed and over-fixed exports |
+| Roles, one-time ticket, evidence opened first, exact plan | replaced | `service/review.py` | `test_service` |
+| Audit log as a chain of keyed hashes | new | `service/security.py` | an edited line is found |
+
+## Use
+
+| Feature | Origin | Code | Checked by |
+|---|---|---|---|
+| Typed API with OpenAPI description | new | `service/app.py` | `test_service` |
+| Console: undo ruler, dependencies, timeline, table history, suspects, evidence, plan, sign-off, live run | new | `web/` | `test_web`, and by eye |
+| The same page as one file, without a server | rebuilt | `report/` | `test_approval_page` |
+| Search over playbooks and decided incidents (BM25) | new | `service/knowledge.py` | `test_service` |
+| Live demo: a company you can break | new | `demo/` | `test_ingest`; the live part by hand |
+| Command line for one bundle or a folder of them | kept | `agent/` | `test_full_evidence` |
+
+## Protect
+
+| Feature | Origin | Code | Checked by |
+|---|---|---|---|
+| Secrets and personal data masked before any model or export | improved | `guardrails/redactor.py` | `test_redaction` |
+| Planted instructions found in any disguise and withheld | improved | `guardrails/injection_guard.py` | `test_injection`, red team |
+| Planner sees handles only; reader has no tools | rebuilt | `dual_llm/` | `test_agent_safety` |
+| A stage that fails lowers confidence | rebuilt | `agent/court.py` | `test_agent_safety` |
+
+## Removed
+
+- `p2/`, two spare sets of playbooks and prompts, four benchmark scripts, the old report template. Where each went: [ledger](transformation_ledger.md#removed-or-moved).
+
+## Left out on purpose
+
+- **A button that applies the fix.** The brief and the project's own rules forbid it.
+- **A chat box.** Every answer already has its evidence beside it.
+- **A vector database.** Two sentence models were tried for matching changes to errors: 59% and 67% right, where a guess gives 25%. Not good enough to act on.
+- **A message queue and many cooperating agents.** Neither makes a diagnosis more correct.

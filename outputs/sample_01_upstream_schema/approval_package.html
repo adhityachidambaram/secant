@@ -1,120 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Secant Approval Package — sample_01_upstream_schema</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
-    .container { max-width: 960px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #fef3c7; color: #92400e; }
-    .conf-HIGH { background: #dcfce7; color: #166534; }
-    .conf-MEDIUM { background: #fef9c3; color: #854d0e; }
-    .conf-LOW { background: #fee2e2; color: #991b1b; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
-    .label { font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
-    .value { font-size: 15px; font-weight: 600; }
-    details { margin-top: 12px; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; background: #ffffff; }
-    summary { cursor: pointer; font-weight: 600; color: #1e293b; }
-    ul { margin: 8px 0 0 18px; }
-    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-WTC1CywMI39vim/YEuuSt4H0p7z8q/ohKr1LcM0JAjg='; script-src 'sha256-Ix9OywGhGsygGIghMkidc7gcL9YCIjSo9k1SkcYK3d8='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The report for 21 December 2026 was not built | Secant</title>
+  <style>/* The same working paper as the console in web/. Black ink is the ledger, red ink is what is wrong, blue ink is what a person does. */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#dde8e0, #0f1914); --sheet: light-dark(#ffffff, #16241d); --band: light-dark(#eef5f0, #1d2e25); --rule: light-dark(#b9ccbf, #3a5145);
+  --ink: light-dark(#000000, #f4f8f5); --soft: light-dark(#415047, #a9bbb0); --red: light-dark(#b3112b, #ff8a8f); --blue: light-dark(#1c3faa, #a3b8ff); --on-blue: light-dark(#ffffff, #0f1914);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 24px; background: var(--desk); color: var(--ink); font: 400 16px/1.5 Bahnschrift, "DIN Alternate", "DIN 2014", Barlow, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+code, pre { font: 13px/1.55 "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+pre { margin: 8px 0; padding: 12px; max-height: 360px; overflow: auto; background: var(--band); white-space: pre-wrap; }
+summary { cursor: pointer; }
+.paper { max-width: 1180px; margin: 0 auto; padding: 36px 40px 48px; background: var(--sheet); }
+.note { color: var(--soft); font-size: 14px; font-weight: 400; }
+.where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--soft); }
+.state { padding: 5px 14px; border: 1px solid var(--blue); border-radius: 4px; color: var(--blue); }
+h1 { max-width: 24ch; margin: 8px 0 12px; font-size: clamp(27px, 4.4vw, 42px); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-size: 20px; line-height: 1.25; }
+h3 { margin: 20px 0 6px; font-size: 16px; }
+.cause-line, .causes { max-width: 68ch; font-size: 18px; list-style: none; overflow-wrap: anywhere; }
+.many { padding-left: 1.1em; list-style: disc; }
+.many li + li { margin-top: 6px; }
+.narrow { display: none; }
+.standing { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; color: var(--soft); font-size: 15px; list-style: none; }
+.standing b { color: var(--ink); }
+.part { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin-top: 36px; }
+.margin { padding-right: 24px; }
+.margin p { margin-top: 6px; color: var(--soft); font-size: 14px; }
+.work { min-width: 0; padding-left: 28px; border-left: 1px solid var(--rule); }
+.work > * + * { margin-top: 12px; }
+.work p, .work li { max-width: 78ch; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+thead th { color: var(--soft); font-size: 14px; }
+tbody tr:nth-child(odd) { background: var(--band); }
+.suspect td:nth-child(2) { white-space: nowrap; }
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ruler td, .ruler th { vertical-align: middle; }
+.ruler th[scope="row"] { width: 36%; }
+.ruler th .note { display: block; }
+.ruler .plot { width: 36%; padding: 0; text-align: center; }
+.ruler svg { display: block; width: 100%; height: 48px; }
+.ruler .first .number { color: var(--red); font-weight: 700; }
+.ruler .cause th { font-weight: 700; }
+.truth { stroke: var(--ink); stroke-width: 1.5; }
+.way { stroke: var(--soft); stroke-width: 2; }
+.about { stroke: var(--rule); stroke-width: 9; stroke-linecap: round; }
+.lands { fill: var(--sheet); stroke: var(--soft); stroke-width: 2.5; }
+.cause .way { stroke: var(--red); stroke-width: 4; }
+.cause .lands, .first .lands { fill: var(--red); stroke: var(--sheet); }
+.closed { padding-bottom: 1px; border-bottom: 4px double currentColor; font-weight: 700; }
+.events { list-style: none; }
+.events li { display: grid; grid-template-columns: 170px 12px minmax(0, 1fr); gap: 14px; max-width: none; padding: 7px 0; }
+.events .note { display: block; }
+.dot { width: 11px; height: 11px; margin-top: 6px; border: 2px solid var(--soft); border-radius: 50%; }
+.failure .dot, .events .cause .dot { border-color: var(--red); background: var(--red); }
+.alert .dot { border-color: var(--ink); border-radius: 0; background: var(--ink); transform: rotate(45deg); }
+.tag, .flag { color: var(--red); }
+.rest > summary { padding: 9px 0; color: var(--blue); }
+.suspect, .evidence { border-bottom: 1px solid var(--rule); padding: 9px 0; }
+.work > .suspect + .suspect, .work > .evidence + .evidence { margin-top: 0; }
+.suspect summary .note, .evidence summary .note, .flag { margin-left: 12px; }
+.suspect p { margin: 8px 0; }
+.ruled-out { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.evidence.shown { box-shadow: -4px 0 0 var(--blue); padding-left: 12px; }
+.cite { padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; font-size: 13px; text-decoration: none; }
+.plain { padding-left: 1.15em; }
+.only-if { padding-left: 14px; border-left: 4px solid var(--blue); font-weight: 600; }
+.steps { padding-left: 1.4em; }
+.steps li + li { margin-top: 14px; }
+dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 9px 20px; }
+dt { color: var(--soft); }
+dd { overflow-wrap: anywhere; }
+form { display: grid; gap: 8px; max-width: 520px; }
+label { margin-top: 8px; font-weight: 600; }
+input, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--soft); border-radius: 4px; background: var(--sheet); color: inherit; font: inherit; }
+textarea { min-height: 90px; resize: vertical; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+button { padding: 9px 20px; border: 1px solid var(--blue); border-radius: 4px; background: var(--sheet); color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
+button.first { background: var(--blue); color: var(--on-blue); }
+button:disabled { opacity: .55; cursor: default; }
+#message.bad { color: var(--red); }
+@media (max-width: 860px) { body { padding: 0; } .paper { padding: 24px 18px 40px; } .part { grid-template-columns: minmax(0, 1fr); gap: 10px; } .work { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) {
+  .events li { grid-template-columns: 12px minmax(0, 1fr); } .events li > :first-child { grid-column: 2; grid-row: 1; } .events .dot { grid-column: 1; grid-row: 1; } .events li > :last-child { grid-column: 2; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } dd { margin-bottom: 8px; } th, td { padding: 8px 6px; }
+  .narrow { display: block; } .ruler .plot, .ruler .off, .ruler th.number + th.number { display: none; } .ruler th[scope="row"] { width: auto; }
+  .suspect thead { display: none; } .suspect tr, .suspect td { display: block; } .suspect td { padding: 2px 8px; } .suspect tr { padding: 6px 0; } .suspect td:first-child { font-weight: 600; } .suspect td:nth-child(3) { color: var(--soft); }
+}
+@media print { body { padding: 0; background: #fff; } .part { break-inside: auto; } form { display: none; } }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div>
-        <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>sample_01_upstream_schema</code> · Package: <code>pkg-c7b7565e944c</code></div>
-      </div>
-      <span class="badge">pending_human_approval</span>
-    </div>
+<article class="paper">
+  <header>
+    <p class="where">sample_01_upstream_schema<b class="state">Waiting for a decision</b></p>
+    <h1>The report for 21 December 2026 was not built</h1>
+<p class="cause-line">No cause is settled yet. The best lead: job build_raw_customers: failed: raw_customers is failed.</p>
+    <ul class="standing"><li><b>Not settled, a lead only</b></li><li>Of the test incidents with an answer like this, 52% had it right</li><li>Critical</li><li>Data pipeline failure</li><li>First affected: build_raw_customers</li></ul>
+  </header>
 
-    <div class="grid">
-      <div class="card">
-        <div class="label">Failure Class</div>
-        <div class="value">02_schema_contract_change</div>
-      </div>
-      <div class="card">
-        <div class="label">Earliest Divergent Node</div>
-        <div class="value">raw_customers</div>
-      </div>
-      <div class="card">
-        <div class="label">Confidence</div>
-        <div class="value"><span class="badge conf-LOW">LOW (0.45)</span></div>
-      </div>
-    </div>
 
-    <p><strong>Symptom:</strong> Downstream mart_orders failed with column customer_tier not found</p>
-    <p><strong>Root Cause:</strong> Root cause isolated at upstream node &#39;raw_customers&#39; under Schema or Data-Contract Change.</p>
-    
-    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
-    
-    <p>Evidence does not settle the cause; send back for more investigation or escalate.</p>
-    
-    <p><strong>Validation:</strong> re-run the Court once the missing evidence is added: logs, independent reference for the expected value (ledger) &middot; <strong>Rollback:</strong> nothing applied; nothing to roll back &middot; <strong>Blast radius:</strong> build_mart_orders, build_stg_customers</p>
-    
-    <p><strong>Plan hash:</strong> <code>a79e469b07839455facc76b9c9d5af2d63cf43ff960bd93e886772296c83ee90</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
+<section class="part" aria-labelledby="timeline">
+  <div class="margin"><h2 id="timeline">When it happened</h2><p>Changes, failures and the alert, oldest first.</p></div>
+  <div class="work">  <ol class="events">    <li class="change">
+      <span><time datetime="2026-12-21T00:00:00">21 Dec, 00:00</time><span class="note">10 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="">Commit abc1234: rename customer_tier to tier_v2</span></span>
+    </li>
+    <li class="cause">
+      <span><time datetime="2026-12-21T10:00:00">21 Dec, 10:00</time><span class="note"></span></span><span class="dot"></span>
+      <span><b class="tag">Best lead</b> <span class="">build_raw_customers failed: raw_customers is failed</span> <a class="cite" href="#evidence-E3">E3</a></span>
+    </li>
+    <li class="failure">
+      <span><time datetime="2026-12-21T10:00:00">21 Dec, 10:00</time><span class="note"></span></span><span class="dot"></span>
+      <span><span class="">build_stg_customers failed: stg_customers is degraded</span></span>
+    </li>
+    <li class="failure">
+      <span><time datetime="2026-12-21T10:00:00">21 Dec, 10:00</time><span class="note"></span></span><span class="dot"></span>
+      <span><span class="">build_mart_orders failed: Downstream mart_orders failed with column customer_tier not found</span></span>
+    </li>
+    <li class="alert">
+      <span><time datetime="2026-12-21T10:00:00">21 Dec, 10:00</time><span class="note"></span></span><span class="dot"></span>
+      <span><span class="">Alert sig-01 fired on build_mart_orders</span></span>
+    </li>
+</ol>
 
-    
-    
-    <h2>Court verdict: ROOT_CAUSE (LOW, calibrated p 0.87)</h2>
-    <p><strong>Root:</strong> job:build_raw_customers &middot; </p>
-    <p><strong>Missing evidence:</strong> logs, independent reference for the expected value (ledger)</p>
-    
-    <table>
-      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
-      <tbody>
-      
-        <tr><td>change:abc1234</td><td>NOT_TESTABLE</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=NOT_TESTABLE, LINK=SUPPORTS</td></tr>
-      
-        <tr><td>job:build_raw_customers</td><td>CONFIRMED</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=SUPPORTS</td></tr>
-      
-        <tr><td>job:build_stg_customers</td><td>NOT_TESTABLE</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=NOT_TESTABLE</td></tr>
-      
-        <tr><td>job:build_mart_orders</td><td>NOT_TESTABLE</td><td>T1=SUPPORTS, T2=SUPPORTS, T3=NOT_TESTABLE</td></tr>
-      
-      </tbody>
+  <dl>
+<dt>How bad it is</dt><dd>SEV2: No observed value or reference to size the gap; 3 failed or partial jobs</dd>    <dt>Alerts grouped</dt><dd>sig-01</dd>
+<dt>Built from it</dt><dd>build_mart_orders and build_stg_customers</dd>  </dl>
+</div>
+</section>
+
+<section class="part" aria-labelledby="suspects">
+  <div class="margin"><h2 id="suspects">Who could have done it</h2><p>4 suspects, all put through the same tests. One failed test is enough to rule somebody out.</p></div>
+  <div class="work">    <details class="suspect" open>
+    <summary><span class="">Job build_raw_customers</span><span class="note">Best lead, 52%</span></summary>
+    <p>failed: raw_customers is failed <a class="cite" href="#evidence-E3">E3</a></p>
+    <p><b>The cause: raw_customers: schema differs from earlier days.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via build_raw_customers</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>raw_customers: schema differs from earlier days</td></tr></tbody>
     </table>
-    
-    
-    
+  </details>
+  <details class="suspect">
+    <summary><span class="">Commit abc1234</span><span class="note">Could not be settled, 4%</span></summary>
+    <p>Rename customer_tier to tier_v2 <a class="cite" href="#evidence-E2">E2</a></p>
+    <p><b>Could not be settled: no metrics for its outputs.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via build_mart_orders</td></tr><tr><td>Does what it writes look unusual that day?</td><td>could not tell</td><td>No metrics for its outputs</td></tr><tr><td>Does the change name what the error names?</td><td>speaks against it</td><td>The change names what the error on build_mart_orders names</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="">Job build_stg_customers</span><span class="note">Could not be settled, 2%</span></summary>
+    <p>failed: stg_customers is degraded <a class="cite" href="#evidence-E4">E4</a></p>
+    <p><b>Could not be settled: no metrics for its outputs.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via build_stg_customers</td></tr><tr><td>Does what it writes look unusual that day?</td><td>could not tell</td><td>No metrics for its outputs</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="">Job build_mart_orders</span><span class="note">Could not be settled, 2%</span></summary>
+    <p>failed: Downstream mart_orders failed with column customer_tier not found <a class="cite" href="#evidence-E5">E5</a></p>
+    <p><b>Could not be settled: no metrics for its outputs.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via build_mart_orders</td></tr><tr><td>Does what it writes look unusual that day?</td><td>could not tell</td><td>No metrics for its outputs</td></tr></tbody>
+    </table>
+  </details>
 
-    <details open>
-      <summary>Verified Claims (1)</summary>
-      <ul>
-        
-        <li>Earliest divergent node isolated_as_edn: &#39;raw_customers&#39; <small>(evidence: ev-001)</small></li>
-        
-      </ul>
-    </details>
 
-    <details>
-      <summary>Hypotheses (2)</summary>
-      <ul>
-        
-        <li><strong>[REFUTED]</strong> Upstream producer altered schema without contract version bump</li>
-        
-        <li><strong>[INCONCLUSIVE]</strong> Downstream consumer query references deprecated column</li>
-        
-      </ul>
-    </details>
+</div>
+</section>
 
-    
-    <details open>
-      <summary>Missing Evidence & Tool Failures (2)</summary>
-      <ul>
-        
-        <li>logs</li>
-        
-        <li>independent reference for the expected value (ledger)</li>
-        
-      </ul>
-    </details>
-    
 
-    
-  </div>
+<section class="part" aria-labelledby="claims">
+  <div class="margin"><h2 id="claims">What is claimed</h2><p>Every sentence names its evidence.</p></div>
+  <div class="work">  <ul class="plain">
+<li>The job build_stg_customers stopped on 2026-12-21 with: stg_customers is degraded <a class="cite" href="#evidence-E4">E4</a> </li>
+<li>The job build_mart_orders stopped on 2026-12-21 with: Downstream mart_orders failed with column customer_tier not found <a class="cite" href="#evidence-E5">E5</a> </li>
+<li>The job build_raw_customers failed at 2026-12-21T10:00:00 with: raw_customers is failed. It is the leading suspect; it is not proven. <a class="cite" href="#evidence-E3">E3</a> </li>
+<li>The first node on the path that went wrong is &#39;raw_customers&#39;. <a class="cite" href="#evidence-ev-001">ev-001</a> </li>
+  </ul>
+  <details>
+    <summary>What the playbook suggested checking (2)</summary>
+    <ul class="plain"><li>Upstream producer altered schema without contract version bump: confirmed <a class="cite" href="#evidence-ev-001">ev-001</a> </li><li>Downstream consumer query references deprecated column: inconclusive </li></ul>
+  </details>
+</div>
+</section>
+
+<section class="part" aria-labelledby="gaps">
+  <div class="margin"><h2 id="gaps">What is not known</h2><p>What keeps this answer from being surer, and what would settle it.</p></div>
+  <div class="work"><ul class="plain"><li>No measurements of mart_orders and stg_customers, on the way to the report</li><li>A whole evidence source is missing</li><li>missing: independent reference for the expected value (ledger)</li><li>Not available here: logs</li></ul><p>One name is left on the list: job build_raw_customers. Such lists held the cause in 92% of 177 unsettled built incidents, each judged by a model that never saw its failure family.</p></div>
+</section>
+
+
+<section class="part" aria-labelledby="fix">
+  <div class="margin"><h2 id="fix">The plan</h2></div>
+  <div class="work"><p>This run was made at level 1: it finds the cause and leaves the repair to people.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="evidence">
+  <div class="margin"><h2 id="evidence">Evidence</h2><p>Secrets are masked. What other people or systems wrote is marked, and nothing in it was followed.</p></div>
+  <div class="work">    <details class="evidence" id="evidence-E1">
+    <summary><b>E1</b> A measurement</summary>
+    <pre tabindex="0">{
+  &#34;reference&#34;: &#34;none (no ledger and no history)&#34;,
+  &#34;value&#34;: 1.0
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E2">
+    <summary><b>E2</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;abc1234&#34;,
+  &#34;at&#34;: &#34;2026-12-21T00:00:00&#34;,
+  &#34;kind&#34;: &#34;code&#34;,
+  &#34;target&#34;: &#34;build_mart_orders&#34;,
+  &#34;summary&#34;: &#34;rename customer_tier to tier_v2&#34;,
+  &#34;file&#34;: null,
+  &#34;commit&#34;: &#34;abc1234&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E3">
+    <summary><b>E3</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;build_raw_customers&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;start&#34;: &#34;2026-12-21T10:00:00&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;error&#34;: &#34;raw_customers is failed&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E4">
+    <summary><b>E4</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;build_stg_customers&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;start&#34;: &#34;2026-12-21T10:00:00&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;error&#34;: &#34;stg_customers is degraded&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E5">
+    <summary><b>E5</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;build_mart_orders&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;start&#34;: &#34;2026-12-21T10:00:00&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;error&#34;: &#34;Downstream mart_orders failed with column customer_tier not found&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-ev-001">
+    <summary><b>ev-001</b> What get_lineage returned</summary>
+    <pre tabindex="0">{
+  &#34;target_node&#34;: &#34;mart_orders&#34;,
+  &#34;inspected_nodes&#34;: [
+    &#34;mart_orders&#34;,
+    &#34;stg_customers&#34;,
+    &#34;raw_customers&#34;
+  ],
+  &#34;nodes&#34;: [
+    {
+      &#34;id&#34;: &#34;mart_orders&#34;,
+      &#34;status&#34;: &#34;FAILED&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;stg_customers&#34;,
+      &#34;status&#34;: &#34;DEGRADED&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;raw_customers&#34;,
+      &#34;status&#34;: &#34;FAILED&#34;,
+      &#34;schema_changed&#34;: true
+    }
+  ],
+  &#34;divergent_nodes&#34;: [
+    &#34;mart_orders&#34;,
+    &#34;stg_customers&#34;,
+    &#34;raw_customers&#34;
+  ],
+  &#34;earliest_divergent_node&#34;: &#34;raw_customers&#34;
+}</pre>
+<p class="note">SHA-256 <code>29d55c3cdc2fe5d2826712e3e6c3356d7caff137c0e5ec4c5a1cb46c1ea83ab2</code></p>  </details>
+  <details class="evidence" id="evidence-ev-002">
+    <summary><b>ev-002</b> What get_metadata returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;entity_id&#34;: &#34;mart_orders&#34;,
+  &#34;metadata&#34;: {}
+}</pre>
+<p class="note">SHA-256 <code>9ffe7f862ef934d02c6972b26e40cf4a8a55b30a5d5e338b4fe9903a5f853681</code></p>  </details>
+  <details class="evidence" id="evidence-ev-003">
+    <summary><b>ev-003</b> What fetch_git_diffs returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;repo&#34;: null,
+  &#34;diffs&#34;: [
+    {
+      &#34;repo&#34;: &#34;data-models&#34;,
+      &#34;commit&#34;: &#34;abc1234&#34;,
+      &#34;msg&#34;: &#34;rename customer_tier to tier_v2&#34;
+    }
+  ]
+}</pre>
+<p class="note">SHA-256 <code>8713890510023098fa8f769c2044634885df186da2710bd70df96b844afb189d</code></p>  </details>
+  <details class="evidence" id="evidence-ev-004">
+    <summary><b>ev-004</b> What get_metadata returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;entity_id&#34;: &#34;raw_customers&#34;,
+  &#34;metadata&#34;: {
+    &#34;columns&#34;: [
+      &#34;id&#34;,
+      &#34;tier_v2&#34;
+    ]
+  }
+}</pre>
+<p class="note">SHA-256 <code>97b4f40f90dbcb30581a87927d2207c125afcd858e092878aed6e53fce8412b1</code></p>  </details>
+
+
+</div>
+</section>
+
+<section class="part" aria-labelledby="decision">
+  <div class="margin"><h2 id="decision">Decision</h2><p>Secant stops here. It can&#39;t change the platform. You carry out an approved plan yourself.</p></div>
+  <div class="work">  <form id="decide" data-hash="655be73ef196429485760d81e6197a98ec1c55ce028120cf9b9112da8b58370c" data-token="" novalidate>
+    <p>The cause is not proven, so sending it back is the safer choice.</p>
+    <label for="reviewer">Your name</label>
+    <input id="reviewer" name="reviewer" autocomplete="name" maxlength="120">
+    <label for="reason">Reason</label>
+    <textarea id="reason" name="reason" maxlength="2000"></textarea>
+    <div class="buttons">
+<button class="first" value="send_back">Send back</button><button value="approve">Approve</button>
+      <button value="reject">Reject</button>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="command" hidden><pre tabindex="0"></pre><button type="button" id="copy">Copy command</button></div>
+    <p class="note">Bundle <code>sample_01_upstream_schema</code>, plan <code>655be73ef196429485760d81e6197a98ec1c55ce028120cf9b9112da8b58370c</code></p>
+  </form>
+</div>
+</section>
+</article>
+<script>(() => {
+  const showTarget = () => {
+    document.querySelectorAll(".evidence.shown").forEach((e) => e.classList.remove("shown"));
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target || !target.classList.contains("evidence")) return;
+    for (let fold = target; fold; fold = fold.parentElement.closest("details")) fold.open = true;
+    target.classList.add("shown");
+    target.scrollIntoView({ block: "start" });
+    target.querySelector("summary").focus({ preventScroll: true });
+  };
+  addEventListener("hashchange", showTarget);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) showTarget();
+  });
+  showTarget();
+
+  const form = document.getElementById("decide");
+  const message = document.getElementById("message");
+  const command = document.getElementById("command");
+  const token = form.dataset.token;
+  const say = (text, kind) => { message.textContent = text; message.className = kind || ""; };
+  const quote = (text) => "'" + text.replace(/\s+/g, " ").replace(/[\u2018\u2019\u201a\u201b]/g, "'").replace(/["\u201c\u201d\u201e]/g, "").replace(/'/g, "''") + "'";
+
+  const packagePath = () => {
+    if (location.protocol !== "file:") return "approval_package.json";
+    return decodeURIComponent(location.pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/[^/]*$/, "approval_package.json");
+  };
+
+  const record = async (body) => {
+    const buttons = form.querySelectorAll("button");
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      const reply = await fetch("/decision", { method: "POST", headers: { "Content-Type": "application/json", "X-Secant-Token": token }, body: JSON.stringify(body) });
+      const result = await reply.json();
+      if (!reply.ok) return say(`Not recorded: ${result.error}.`, "bad");
+      say(`Recorded: ${{ approve: "approved", reject: "rejected", send_back: "sent back" }[result.decision]} by ${result.reviewer}. Secant has applied nothing.`, "good");
+    } catch {
+      say("Not recorded: the review server is not answering. Start it again and reload this page.", "bad");
+    } finally {
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const body = { decision: event.submitter.value, reviewer: form.reviewer.value.trim(), reason: form.reason.value.trim(), plan_hash: form.dataset.hash };
+    const empty = !body.reviewer ? form.reviewer : !body.reason ? form.reason : null;
+    if (empty) {
+      say(empty === form.reviewer ? "Enter your name first." : "Enter a reason first.", "bad");
+      return empty.focus();
+    }
+    if (token) return record(body);
+    command.querySelector("pre").textContent = `python -m agent.decide --package ${quote(packagePath())} --decision ${body.decision} --reviewer ${quote(body.reviewer)} --reason ${quote(body.reason)} --plan-hash ${body.plan_hash}`;
+    command.hidden = false;
+    say("Not recorded yet. Run this command in the project folder to record it.");
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const pre = command.querySelector("pre");
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      say("Command copied. It is recorded once you run it.");
+    } catch {
+      getSelection().selectAllChildren(pre);
+      say("Command selected. Press Ctrl+C to copy it.");
+    }
+  });
+})();
+</script>
 </body>
 </html>

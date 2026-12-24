@@ -1,0 +1,85 @@
+{
+ "load_lumen_zenith_28": {
+  "inputs": [],
+  "outputs": [
+   "atlas_onyx_81_raw"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "feed.lumen-atlas-32.example"
+ },
+ "stage_aurora_kite_26": {
+  "inputs": [
+   "atlas_onyx_81_raw"
+  ],
+  "outputs": [
+   "zenith_harbor_65_clean"
+  ],
+  "region": "europe-west1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "load_falcon_harbor_28": {
+  "inputs": [],
+  "outputs": [
+   "kite_lumen_56_fx"
+  ],
+  "region": "us-central1",
+  "account": "svc-ingest",
+  "api": "rates.example"
+ },
+ "sync_aurora_ember_95": {
+  "inputs": [],
+  "outputs": [
+   "orbit_atlas_57_shops"
+  ],
+  "region": "us-central1",
+  "account": "svc-crm",
+  "api": null
+ },
+ "model_nimbus_zenith_92": {
+  "inputs": [
+   "zenith_harbor_65_clean",
+   "kite_lumen_56_fx",
+   "orbit_atlas_57_shops"
+  ],
+  "outputs": [
+   "harbor_harbor_46_net"
+  ],
+  "region": "europe-west1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "report_delta_ember_24": {
+  "inputs": [
+   "harbor_harbor_46_net"
+  ],
+  "outputs": [
+   "dashboard:harbor_harbor_46_net"
+  ],
+  "region": "europe-west1",
+  "account": "svc-bi",
+  "api": null,
+  "deadline": "05:00"
+ },
+ "load_harbor_aurora_47": {
+  "inputs": [],
+  "outputs": [
+   "nimbus_harbor_21_refunds"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "feed.lumen-atlas-32.example"
+ },
+ "stage_lumen_summit_26": {
+  "inputs": [
+   "orbit_atlas_57_shops"
+  ],
+  "outputs": [
+   "falcon_lotus_41_ranking"
+  ],
+  "region": "us-central1",
+  "account": "svc-crm",
+  "api": null
+ }
+}

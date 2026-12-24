@@ -57,11 +57,13 @@ def lineage_edn_on_path(store, alert_ts, involved) -> Result:
 
 def schema_fingerprint_changed(store, alert_ts, involved) -> Result:
     lin = _by_tool(store, "get_lineage")
-    changed = [e.evidence_id for e in lin if any(isinstance(n, dict) and n.get("schema_changed") for n in e.payload.get("nodes", []))]
+    flags = {e.evidence_id: [n.get("schema_changed") for n in e.payload.get("nodes", []) if isinstance(n, dict)] for e in lin}
+    changed = [eid for eid, seen in flags.items() if any(seen)]
+    compared = [eid for eid, seen in flags.items() if any(s is not None for s in seen)]
     if changed and lineage_edn_on_path(store, alert_ts, involved):
         return HypothesisStatus.CONFIRMED, changed, []
-    if lin and not changed:
-        return HypothesisStatus.REFUTED, [], [e.evidence_id for e in lin]
+    if compared and not changed:
+        return HypothesisStatus.REFUTED, [], compared
     return None
 
 
@@ -109,7 +111,8 @@ CHECKS: dict[str, Callable[..., Result]] = {
     "commit_touches_logged_file": commit_touches_logged_file,
     "memory_saturated": _saturated(("memory_utilization",)),
     "slot_or_quota_saturated": _saturated(("slot_utilization", "quota_utilization")),
-    "auth_error_logged": _logged(r"\b(401|403)\b|unauthori[sz]ed|permission denied|invalid (api )?key|access denied"),
+    "credential_error_logged": _logged(r"\b401\b|unauthori[sz]ed|unauthenticated|(invalid|expired|mismatched) (api )?(key|token|credential)|(key|token|credential)s? (mismatch|expired|invalid)"),
+    "permission_error_logged": _logged(r"\b403\b|permission denied|forbidden|access denied"),
     "rate_limit_logged": _logged(r"\b429\b|rate.?limit|too many requests|quota exceeded"),
 }
 

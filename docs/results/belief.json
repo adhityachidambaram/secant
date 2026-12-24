@@ -1,0 +1,204 @@
+{
+ "trained_on": {
+  "incidents": 563,
+  "suspects": 2813,
+  "families": 116
+ },
+ "wanted_coverage": 0.9,
+ "threshold": 0.0187,
+ "weights": {
+  "bias": -5.106,
+  "verdict CONFIRMED": -0.446,
+  "verdict PLAUSIBLE": 0.212,
+  "verdict OPEN": 0.0,
+  "verdict NOT_TESTABLE": 0.78,
+  "verdict UNPLACED": 2.444,
+  "verdict SYMPTOM": -1.129,
+  "verdict CLEARED": -1.862,
+  "T3 supports": 2.301,
+  "T3n supports": 0.288,
+  "T4 supports": -2.084,
+  "T5 supports": 1.482,
+  "T6 supports": 0.047,
+  "T7c supports": 0.0,
+  "T7u supports": 0.12,
+  "T8 supports": -0.186,
+  "T9 supports": 0.171,
+  "LINK supports": 0.451,
+  "T3 cannot tell": 0.453,
+  "T5 cannot tell": 1.587,
+  "job": -0.139,
+  "shared dependency": 2.129,
+  "named": 5.283,
+  "named at MEDIUM": 3.232,
+  "named at HIGH": 2.657,
+  "named, others alive": -1.667,
+  "another is confirmed": -0.319,
+  "others alive": 0.521,
+  "sources missing": -0.222,
+  "a settled repair needs it too": 0.498
+ },
+ "out_of_family": {
+  "all": {
+   "n": 563,
+   "right": 0.925,
+   "stated": 0.919,
+   "brier": 0.0461,
+   "calibration_error": 0.0668
+  },
+  "settled": {
+   "n": 386,
+   "right": 1.0,
+   "stated": 0.984,
+   "brier": 0.0009,
+   "calibration_error": 0.0157
+  },
+  "low": {
+   "n": 177,
+   "right": 0.763,
+   "stated": 0.775,
+   "brier": 0.1446,
+   "calibration_error": 0.1992
+  },
+  "suspect_list_for_unsettled_answers": {
+   "n": 177,
+   "holds_a_true_cause": 0.921,
+   "holds_95": [
+    0.872,
+    0.952
+   ],
+   "holds_95_by_family": [
+    0.844,
+    0.982
+   ],
+   "cause_was_recorded_at_all": 0.921,
+   "mean_length": 2.82,
+   "first_name_right": 0.763
+  }
+ },
+ "engine: families_never_trained_on": {
+  "all": {
+   "n": 99,
+   "right": 0.889,
+   "stated": 0.909,
+   "brier": 0.0428,
+   "calibration_error": 0.0745
+  },
+  "settled": {
+   "n": 80,
+   "right": 1.0,
+   "stated": 0.976,
+   "brier": 0.0016,
+   "calibration_error": 0.0236
+  },
+  "low": {
+   "n": 19,
+   "right": 0.421,
+   "stated": 0.627,
+   "brier": 0.2163,
+   "calibration_error": 0.2889
+  },
+  "suspect_list_for_unsettled_answers": {
+   "n": 19,
+   "holds_a_true_cause": 1.0,
+   "holds_95": [
+    0.832,
+    1.0
+   ],
+   "holds_95_by_family": [
+    1.0,
+    1.0
+   ],
+   "cause_was_recorded_at_all": 1.0,
+   "mean_length": 6.42,
+   "first_name_right": 0.421
+  }
+ },
+ "engine: known_families_new_seed": {
+  "all": {
+   "n": 456,
+   "right": 0.945,
+   "stated": 0.922,
+   "brier": 0.0279,
+   "calibration_error": 0.0518
+  },
+  "settled": {
+   "n": 331,
+   "right": 0.997,
+   "stated": 0.976,
+   "brier": 0.0046,
+   "calibration_error": 0.0205
+  },
+  "low": {
+   "n": 125,
+   "right": 0.808,
+   "stated": 0.778,
+   "brier": 0.0898,
+   "calibration_error": 0.1347
+  },
+  "suspect_list_for_unsettled_answers": {
+   "n": 125,
+   "holds_a_true_cause": 0.928,
+   "holds_95": [
+    0.869,
+    0.962
+   ],
+   "holds_95_by_family": [
+    0.851,
+    1.0
+   ],
+   "cause_was_recorded_at_all": 0.928,
+   "mean_length": 2.52,
+   "first_name_right": 0.808
+  }
+ },
+ "in_the_packages": {
+  "all": {
+   "n": 555,
+   "right": 0.935,
+   "stated": 0.92,
+   "brier": 0.0306,
+   "calibration_error": 0.0559
+  },
+  "settled": {
+   "n": 411,
+   "right": 0.998,
+   "stated": 0.976,
+   "brier": 0.004,
+   "calibration_error": 0.0211
+  },
+  "low": {
+   "n": 144,
+   "right": 0.757,
+   "stated": 0.758,
+   "brier": 0.1065,
+   "calibration_error": 0.1551
+  },
+  "suspect_list_for_unsettled_answers": {
+   "n": 144,
+   "holds_a_true_cause": 0.938,
+   "holds_95": [
+    0.885,
+    0.967
+   ],
+   "holds_95_by_family": [
+    0.871,
+    1.0
+   ],
+   "cause_was_recorded_at_all": 0.938,
+   "mean_length": 2.47,
+   "first_name_right": 0.757
+  }
+ },
+ "against_the_weights_in_use": {
+  "moved_by_more_than_a_hundredth": [
+   "verdict UNPLACED",
+   "named",
+   "named, others alive",
+   "others alive",
+   "sources missing"
+  ],
+  "largest_move": 0.0157,
+  "threshold_in_use": 0.0757
+ }
+}

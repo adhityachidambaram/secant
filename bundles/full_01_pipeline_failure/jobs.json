@@ -1,0 +1,85 @@
+{
+ "load_harbor_onyx_16": {
+  "inputs": [],
+  "outputs": [
+   "cargo_zenith_15_raw"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "feed.cargo-pioneer-28.example"
+ },
+ "stage_zenith_nimbus_89": {
+  "inputs": [
+   "cargo_zenith_15_raw"
+  ],
+  "outputs": [
+   "cobalt_kite_21_clean"
+  ],
+  "region": "europe-west1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "load_kite_ember_35": {
+  "inputs": [],
+  "outputs": [
+   "ember_orbit_26_fx"
+  ],
+  "region": "asia-south1",
+  "account": "svc-ingest",
+  "api": "rates.example"
+ },
+ "sync_nimbus_falcon_23": {
+  "inputs": [],
+  "outputs": [
+   "aurora_kite_29_shops"
+  ],
+  "region": "asia-south1",
+  "account": "svc-crm",
+  "api": null
+ },
+ "model_relay_kite_25": {
+  "inputs": [
+   "cobalt_kite_21_clean",
+   "ember_orbit_26_fx",
+   "aurora_kite_29_shops"
+  ],
+  "outputs": [
+   "atlas_relay_23_net"
+  ],
+  "region": "europe-west1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "report_quartz_quartz_98": {
+  "inputs": [
+   "atlas_relay_23_net"
+  ],
+  "outputs": [
+   "dashboard:atlas_relay_23_net"
+  ],
+  "region": "europe-west1",
+  "account": "svc-bi",
+  "api": null,
+  "deadline": "05:00"
+ },
+ "load_falcon_pioneer_85": {
+  "inputs": [],
+  "outputs": [
+   "harbor_falcon_89_refunds"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "feed.cargo-pioneer-28.example"
+ },
+ "stage_harbor_falcon_60": {
+  "inputs": [
+   "aurora_kite_29_shops"
+  ],
+  "outputs": [
+   "quartz_cobalt_37_ranking"
+  ],
+  "region": "asia-south1",
+  "account": "svc-crm",
+  "api": null
+ }
+}

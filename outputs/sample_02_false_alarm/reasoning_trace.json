@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-cc25e46eb668",
+  "trace_id": "trace-e1c8be34b7d5",
   "bundle_id": "sample_02_false_alarm",
   "steps": [
     {
@@ -10,7 +10,7 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "Transient self-recovered signal with no unhealthy lineage node; skipping deep investigation.",
-      "timestamp": "2026-12-23T05:08:36.025964Z",
+      "timestamp": "2026-12-24T14:45:50.326412Z",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
       "step_hash": "0315770c70ba4bc5a75420a3ae179edec1cada4e855b2af6c12f72f19bf7d54a"
     },
@@ -22,33 +22,95 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.027721Z",
+      "timestamp": "2026-12-24T14:45:50.330189Z",
       "prev_hash": "0315770c70ba4bc5a75420a3ae179edec1cada4e855b2af6c12f72f19bf7d54a",
       "step_hash": "4ae6ba1a6e2a5034911655847d373827797a227050a9afd034fda702ab5790a9"
     },
     {
       "step_index": 3,
       "phase": "diagnose",
-      "action": "court:LIKELY_CAUSE:job:build_api_gateway",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert sig-02 on build_api_gateway (failure); ledger 1.0, observed None",
+      "timestamp": "2026-12-24T14:45:50.330189Z",
+      "prev_hash": "4ae6ba1a6e2a5034911655847d373827797a227050a9afd034fda702ab5790a9",
+      "step_hash": "6566f6050bd44ff004c221775689ae2a864b7ed1684c3ce68362a15fdd7876ad"
+    },
+    {
+      "step_index": 4,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:build_api_gateway",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E2"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.330189Z",
+      "prev_hash": "6566f6050bd44ff004c221775689ae2a864b7ed1684c3ce68362a15fdd7876ad",
+      "step_hash": "41a7b76c087c4f211cd3b540a5ddac68aee010d9e2736971acc9eb4972a3ddf6"
+    },
+    {
+      "step_index": 5,
+      "phase": "diagnose",
+      "action": "test:job:build_api_gateway:T7c:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "most upstream job whose output api_gateway is abnormal from normal inputs; an unrecorded change likely sits here",
+      "timestamp": "2026-12-24T14:45:50.330189Z",
+      "prev_hash": "41a7b76c087c4f211cd3b540a5ddac68aee010d9e2736971acc9eb4972a3ddf6",
+      "step_hash": "a6ca84b376a7c6865daf2861eeacf35aeab0ef9cb36c5b535292c66d6d3a9fbb"
+    },
+    {
+      "step_index": 6,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:build_api_gateway:PLAUSIBLE",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.061342Z",
-      "prev_hash": "4ae6ba1a6e2a5034911655847d373827797a227050a9afd034fda702ab5790a9",
-      "step_hash": "1c156cd836a0d71475006c7dbeb8fe1a62c094eaa58bcf59f3be128a2f1dfa6e"
+      "timestamp": "2026-12-24T14:45:50.330189Z",
+      "prev_hash": "a6ca84b376a7c6865daf2861eeacf35aeab0ef9cb36c5b535292c66d6d3a9fbb",
+      "step_hash": "a56fb10e0e0042bf0f31112c9062f5e3e26cbc01f625edfce46797cd6d43b7c0"
     },
     {
-      "step_index": 4,
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "loop_back",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.330189Z",
+      "prev_hash": "a56fb10e0e0042bf0f31112c9062f5e3e26cbc01f625edfce46797cd6d43b7c0",
+      "step_hash": "347ba775613a2c00f5dbca058efdfd696bd2c9d574609d09f8e94c6cdfa47262"
+    },
+    {
+      "step_index": 8,
+      "phase": "diagnose",
+      "action": "court:INSUFFICIENT_EVIDENCE:None",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "The alert recovered by itself, no job on the path failed and no test found a fault.",
+      "timestamp": "2026-12-24T14:45:50.344432Z",
+      "prev_hash": "347ba775613a2c00f5dbca058efdfd696bd2c9d574609d09f8e94c6cdfa47262",
+      "step_hash": "fed00f546c7544c76f84f2c1cb13c52a48d3dd257359b8e2aaee6585abbba9be"
+    },
+    {
+      "step_index": 9,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.061520Z",
-      "prev_hash": "1c156cd836a0d71475006c7dbeb8fe1a62c094eaa58bcf59f3be128a2f1dfa6e",
-      "step_hash": "6f14dfca14f981f02c9bc9b94e05af64cebb7fec8cbb32f7e6a6ce122400e148"
+      "timestamp": "2026-12-24T14:45:50.344897Z",
+      "prev_hash": "fed00f546c7544c76f84f2c1cb13c52a48d3dd257359b8e2aaee6585abbba9be",
+      "step_hash": "e0c7115a9009874366da7659a4ad0d9ba19cc6a94b38abb803e788d545c51318"
     }
   ],
   "audit_log": [],
@@ -58,12 +120,12 @@
     "temperature": 0.0,
     "seed": 42,
     "prompt_hashes": {
-      "diagnose_v1.md": "926c86e8cad9d759",
-      "extractor_v1.md": "4ab7c540f70e32af",
-      "observe_v1.md": "a441eefb44ec7a6c",
-      "planner_v1.md": "eac4d0bcc0a082aa"
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
     },
-    "wall_clock_seconds": 0.0358,
+    "wall_clock_seconds": 0.0193,
     "total_tool_calls": 0,
     "blocked_tool_calls": 0,
     "total_tokens": 0,

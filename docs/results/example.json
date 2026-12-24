@@ -1,0 +1,308 @@
+{
+ "made_with": "demo company, seed 7, case peak_and_discount",
+ "engine": "f6d3878a1e493de5",
+ "verdict": "ROOT_CAUSE",
+ "root": "change:f8f716e396",
+ "band": "HIGH",
+ "confidence": 0.85,
+ "chance": 0.987,
+ "ledger": 17253.13,
+ "reported": 11435.72,
+ "repair": {
+  "status": "restored",
+  "members": [
+   "change:f8f716e396"
+  ],
+  "value": 17253.44,
+  "residual": -0.31,
+  "exact": true,
+  "support": {
+   "change:8cdb47f10b": 0.0,
+   "change:f8f716e396": 0.999,
+   "stg_shipments": 0.001
+  },
+  "legitimate": {
+   "change:8cdb47f10b": 333.11,
+   "stg_shipments": -4459.33
+  },
+  "amounts": {
+   "change:8cdb47f10b": 333.11,
+   "change:f8f716e396": -5817.72,
+   "stg_shipments": -4459.33
+  },
+  "undecided": [],
+  "worlds_compared": 8,
+  "alone": [
+   {
+    "undo": "change:8cdb47f10b",
+    "what": "undoing change:8cdb47f10b",
+    "total": 11102.61,
+    "within_pct": 0.0,
+    "suspects": [
+     "change:8cdb47f10b"
+    ]
+   },
+   {
+    "undo": "change:f8f716e396",
+    "what": "undoing change:f8f716e396",
+    "total": 17253.44,
+    "within_pct": 0.0,
+    "suspects": [
+     "change:f8f716e396"
+    ]
+   },
+   {
+    "undo": "stg_shipments",
+    "what": "stg_shipments as on 2026-12-17 to 2026-12-20",
+    "total": 15895.05,
+    "within_pct": 57.24,
+    "suspects": []
+   }
+  ],
+  "explanations": [
+   {
+    "undone": [
+     "change:f8f716e396"
+    ],
+    "total": 17253.44,
+    "belief": 0.9992
+   }
+  ]
+ },
+ "usage": {
+  "model_calls": 0,
+  "tokens": 0,
+  "read_queries": 117,
+  "scan_queries": 12,
+  "bundle_files_read": 9,
+  "replays": 50,
+  "tool_calls": 138,
+  "duplicate_queries_skipped": 4,
+  "replays_stopped": 0
+ },
+ "claims": [
+  "With change f8f716e396 taken out, the total moves from 11,435.72 to 17,253.44; the ledger says 17,253.13, which leaves -0.31 unexplained. [E12]",
+  "The change f8f716e396 made at 2026-12-21T15:20:00 (Simplify discount handling in staging) is the root cause. [E11]"
+ ],
+ "suspects": {
+  "change:a97e7bf630-1": {
+   "verdict": "NOT_TESTABLE",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "NOT_TESTABLE"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via revenue_dashboard",
+    "T3": "no metrics for its outputs"
+   },
+   "summary": "Nightly revenue pipeline",
+   "explained_by": null,
+   "p": 0.035,
+   "evidence": "E1",
+   "name": "Nightly revenue pipeline (commit a97e7bf630 in config/dashboard.yaml, config/dashboard.yaml)",
+   "why": "Could not be settled: no metrics for its outputs"
+  },
+  "change:a97e7bf630-2": {
+   "verdict": "NOT_TESTABLE",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "NOT_TESTABLE"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via load_shipments",
+    "T3": "no metrics for its outputs"
+   },
+   "summary": "Nightly revenue pipeline",
+   "explained_by": null,
+   "p": 0.035,
+   "evidence": "E2",
+   "name": "Nightly revenue pipeline (commit a97e7bf630 in config/pipeline.yaml, config/pipeline.yaml)",
+   "why": "Could not be settled: no metrics for its outputs"
+  },
+  "change:a97e7bf630-3": {
+   "verdict": "SYMPTOM",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "SUPPORTS",
+    "T7": "SYMPTOM"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via daily_revenue",
+    "T3": "daily_revenue: feeds the mismatched metric",
+    "T7": "the input shipment_charges was already abnormal before this job ran: 30% of net_price values are empty on the day (at most 0% before)"
+   },
+   "summary": "Nightly revenue pipeline",
+   "explained_by": "input:shipment_charges (30% of net_price values are empty on the day (at most 0% before))",
+   "p": 0.035,
+   "evidence": "E3",
+   "name": "Nightly revenue pipeline (commit a97e7bf630 in models/daily_revenue.sql, daily_revenue)",
+   "why": "A result of input:shipment_charges (30% of net_price values are empty on the day (at most 0% before)), not a cause of its own"
+  },
+  "change:a97e7bf630-4": {
+   "verdict": "CLEARED",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "CLEARED",
+    "T3": "NOT_TESTABLE"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "not upstream of the alerted output",
+    "T3": "no metrics for its outputs"
+   },
+   "summary": "Nightly revenue pipeline",
+   "explained_by": null,
+   "p": 0.003,
+   "evidence": "E4",
+   "name": "Nightly revenue pipeline (commit a97e7bf630 in models/lane_revenue.sql, lane_revenue)",
+   "why": "Ruled out: not upstream of the alerted output"
+  },
+  "change:a97e7bf630-5": {
+   "verdict": "SYMPTOM",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "SUPPORTS",
+    "T7": "SYMPTOM"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via shipment_charges",
+    "T3": "shipment_charges: 30% of net_price values are empty on the day (at most 0% before)",
+    "T7": "the input stg_shipments was already abnormal before this job ran: 30% of discount values are empty on the day (at most 0% before)"
+   },
+   "summary": "Nightly revenue pipeline",
+   "explained_by": "input:stg_shipments (30% of discount values are empty on the day (at most 0% before))",
+   "p": 0.035,
+   "evidence": "E5",
+   "name": "Nightly revenue pipeline (commit a97e7bf630 in models/shipment_charges.sql, shipment_charges)",
+   "why": "A result of input:stg_shipments (30% of discount values are empty on the day (at most 0% before)), not a cause of its own"
+  },
+  "change:a97e7bf630-6": {
+   "verdict": "CLEARED",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "SUPPORTS",
+    "T8": "CLEARED"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via stg_shipments",
+    "T3": "stg_shipments: 30% of discount values are empty on the day (at most 0% before)",
+    "T8": "with stg_shipments as on 2026-12-17 to 2026-12-20, the total moves by 4,459.33 (25.8% of the ledger), but undoing change:f8f716e396 alone brings it to 17,253.44 (ledger 17,253.13): the ledger already includes this"
+   },
+   "summary": "Nightly revenue pipeline",
+   "explained_by": null,
+   "p": 0.017,
+   "evidence": "E6",
+   "name": "Nightly revenue pipeline (commit a97e7bf630 in models/stg_shipments.sql, stg_shipments)",
+   "why": "Ruled out: with stg_shipments as on 2026-12-17 to 2026-12-20, the total moves by 4,459.33 (25.8% of the ledger), but undoing commit f8f716e396 alone brings it to 17,253.44 (ledger 17,253.13): the ledger already includes this"
+  },
+  "change:86ff21603e": {
+   "verdict": "NOT_TESTABLE",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "NOT_TESTABLE"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via load_shipments",
+    "T3": "no metrics for its outputs"
+   },
+   "summary": "Pipeline logs one line per step",
+   "explained_by": null,
+   "p": 0.035,
+   "evidence": "E7",
+   "name": "Pipeline logs one line per step (commit 86ff21603e, config/pipeline.yaml)",
+   "why": "Could not be settled: no metrics for its outputs"
+  },
+  "change:ca40fe2edd": {
+   "verdict": "CLEARED",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "CLEARED",
+    "T3": "NOT_TESTABLE"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "not upstream of the alerted output",
+    "T3": "no metrics for its outputs"
+   },
+   "summary": "Explain the lane column",
+   "explained_by": null,
+   "p": 0.003,
+   "evidence": "E8",
+   "name": "Explain the lane column (commit ca40fe2edd, lane_revenue)",
+   "why": "Ruled out: not upstream of the alerted output"
+  },
+  "change:1466cc0c12": {
+   "verdict": "NOT_TESTABLE",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "NOT_TESTABLE"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via revenue_dashboard",
+    "T3": "no metrics for its outputs"
+   },
+   "summary": "Dashboard cache ttl 300 to 600",
+   "explained_by": null,
+   "p": 0.035,
+   "evidence": "E9",
+   "name": "Dashboard cache ttl 300 to 600 (commit 1466cc0c12, config/dashboard.yaml)",
+   "why": "Could not be settled: no metrics for its outputs"
+  },
+  "change:8cdb47f10b": {
+   "verdict": "CLEARED",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "SUPPORTS",
+    "T5": "CLEARED"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via shipment_charges",
+    "T3": "shipment_charges: 30% of net_price values are empty on the day (at most 0% before)",
+    "T5": "undoing it moves the total by -333.11 (-1.9% of the ledger), but undoing change:f8f716e396 alone brings it to 17,253.44 (ledger 17,253.13): the ledger already includes this"
+   },
+   "summary": "Peak season surcharge of 3 percent from today, agreed with finance",
+   "explained_by": null,
+   "p": 0.017,
+   "evidence": "E10",
+   "name": "Peak season surcharge of 3 percent from today, agreed with finance (commit 8cdb47f10b, shipment_charges)",
+   "why": "Ruled out: undoing it moves the total by -333.11 (-1.9% of the ledger), but undoing commit f8f716e396 alone brings it to 17,253.44 (ledger 17,253.13): the ledger already includes this"
+  },
+  "change:f8f716e396": {
+   "verdict": "CONFIRMED",
+   "tests": {
+    "T1": "SUPPORTS",
+    "T2": "SUPPORTS",
+    "T3": "SUPPORTS",
+    "T5": "SUPPORTS"
+   },
+   "reasons": {
+    "T1": "happened before the alert",
+    "T2": "on the path via stg_shipments",
+    "T3": "stg_shipments: 30% of discount values are empty on the day (at most 0% before)",
+    "T5": "undoing it moves the total from 11,435.72 to 17,253.44, 100% of the gap to the ledger 17,253.13"
+   },
+   "summary": "Simplify discount handling in staging",
+   "explained_by": null,
+   "p": 0.987,
+   "evidence": "E11",
+   "name": "Simplify discount handling in staging (commit f8f716e396, stg_shipments)",
+   "why": "The cause: undoing it moves the total from 11,435.72 to 17,253.44, 100% of the gap to the ledger 17,253.13"
+  }
+ }
+}

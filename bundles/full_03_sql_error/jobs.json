@@ -1,0 +1,85 @@
+{
+ "load_aurora_delta_76": {
+  "inputs": [],
+  "outputs": [
+   "nimbus_pioneer_77_raw"
+  ],
+  "region": "asia-south1",
+  "account": "svc-ingest",
+  "api": "feed.falcon-onyx-75.example"
+ },
+ "stage_orbit_onyx_92": {
+  "inputs": [
+   "nimbus_pioneer_77_raw"
+  ],
+  "outputs": [
+   "orbit_kite_11_clean"
+  ],
+  "region": "asia-south1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "load_summit_pioneer_13": {
+  "inputs": [],
+  "outputs": [
+   "pioneer_nimbus_86_fx"
+  ],
+  "region": "us-central1",
+  "account": "svc-ingest",
+  "api": "rates.example"
+ },
+ "sync_vector_relay_91": {
+  "inputs": [],
+  "outputs": [
+   "quartz_onyx_36_shops"
+  ],
+  "region": "us-central1",
+  "account": "svc-crm",
+  "api": null
+ },
+ "model_lotus_nimbus_28": {
+  "inputs": [
+   "orbit_kite_11_clean",
+   "pioneer_nimbus_86_fx",
+   "quartz_onyx_36_shops"
+  ],
+  "outputs": [
+   "lumen_relay_71_net"
+  ],
+  "region": "asia-south1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "report_lotus_kite_61": {
+  "inputs": [
+   "lumen_relay_71_net"
+  ],
+  "outputs": [
+   "dashboard:lumen_relay_71_net"
+  ],
+  "region": "asia-south1",
+  "account": "svc-bi",
+  "api": null,
+  "deadline": "05:00"
+ },
+ "load_pioneer_orbit_11": {
+  "inputs": [],
+  "outputs": [
+   "summit_nimbus_33_refunds"
+  ],
+  "region": "asia-south1",
+  "account": "svc-ingest",
+  "api": "feed.falcon-onyx-75.example"
+ },
+ "stage_vector_vector_50": {
+  "inputs": [
+   "quartz_onyx_36_shops"
+  ],
+  "outputs": [
+   "delta_nimbus_73_ranking"
+  ],
+  "region": "us-central1",
+  "account": "svc-crm",
+  "api": null
+ }
+}

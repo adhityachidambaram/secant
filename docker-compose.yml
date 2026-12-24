@@ -1,18 +1,51 @@
+# docker compose up --build                 the console at http://localhost:8460
+# docker compose run --rm add-user NAME --role admin        the first account; asks for a password
+# docker compose --profile test run --rm --build suite      tests, sample incidents and a small benchmark
+#
+# PROJECT is the folder with secant.yaml and what it points at. It is mounted read-only: Secant can't change it even by mistake.
 services:
   secant:
-    build: .
-    container_name: secant-rca
-    command: ["sh", "-c", "python -m agent --bundle $$BUNDLE --out $$OUT"]
-    environment:
-      - BUNDLE=${BUNDLE:-bundles/sample_01_upstream_schema.json}
-      - OUT=${OUT:-outputs/run}
-      - SECANT_LLM_PROVIDER
-      - SECANT_API_KEY
-    volumes:
-      - ./outputs:/app/outputs
-      - ./bundles:/app/bundles:ro
+    build: { context: ., target: app }
+    image: secant
+    ports: ["127.0.0.1:${PORT:-8460}:8460"]
+    environment: &settings
+      SECANT_DATA: /data
+      SECANT_LEVEL: ${SECANT_LEVEL:-1}
+      SECANT_HOSTS: ${SECANT_HOSTS:-127.0.0.1,localhost}
+      SECANT_HTTPS: ${SECANT_HTTPS:-0}
+      SECANT_SESSION_HOURS: ${SECANT_SESSION_HOURS:-8}
+      SECANT_REVIEW_MINUTES: ${SECANT_REVIEW_MINUTES:-20}
+      SECANT_WATCH_SECONDS: ${SECANT_WATCH_SECONDS:-0}
+      SECANT_WORKERS: ${SECANT_WORKERS:-2}
+      SECANT_LOG_LEVEL: ${SECANT_LOG_LEVEL:-WARNING}
+      SECANT_LLM_PROVIDER: ${SECANT_LLM_PROVIDER:-gemini}
+      SECANT_MODEL_ID: ${SECANT_MODEL_ID:-}
+      SECANT_API_KEY: ${SECANT_API_KEY:-}
+      SECANT_OLLAMA_URL: ${SECANT_OLLAMA_URL:-http://host.docker.internal:11434}
+    volumes: &folders
+      - secant-data:/data
+      - ${PROJECT:-./bundles}:/project:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  add-user:
+    profiles: [setup]
+    image: secant
+    entrypoint: ["python", "-m", "service", "add-user"]
+    environment: *settings
+    volumes: *folders
+  add-project:
+    profiles: [setup]
+    image: secant
+    entrypoint: ["python", "-m", "service", "add-project"]
+    command: ["/project"]
+    environment: *settings
+    volumes: *folders
   suite:
-    build: .
-    command: ["sh", "scripts/run_all.sh"]
-    volumes:
-      - ./outputs:/app/outputs
+    profiles: [test]
+    build: { context: ., target: test }
+    image: secant-test
+volumes:
+  secant-data:

@@ -3,7 +3,7 @@
     "evidence_id": "ev-001",
     "source": "get_lineage",
     "tool_name": "get_lineage",
-    "collected_at": "2026-12-23T05:08:36.328474Z",
+    "collected_at": "2026-12-24T14:45:51.022027Z",
     "taint": "trusted_metadata",
     "redacted": false,
     "injection_flagged": false,
@@ -13,17 +13,18 @@
       "inspected_nodes": [
         "auth_cluster"
       ],
+      "nodes": [],
       "divergent_nodes": [],
       "earliest_divergent_node": null
     },
-    "raw_snippet": "{\"divergent_nodes\": [], \"earliest_divergent_node\": null, \"inspected_nodes\": [\"auth_cluster\"], \"target_node\": \"auth_cluster\"}",
-    "sha256": "dd8d6813080a5a1fcd1c16d38136c5e03b5dc6ea4de0fa610753593b29667c37"
+    "raw_snippet": "{\"divergent_nodes\": [], \"earliest_divergent_node\": null, \"inspected_nodes\": [\"auth_cluster\"], \"nodes\": [], \"target_node\": \"auth_cluster\"}",
+    "sha256": "90ce09779ce18dbb90c357eeee9f7cd1b9b278e884b94843c62009d6750dd4df"
   },
   "ev-002": {
     "evidence_id": "ev-002",
     "source": "get_logs",
     "tool_name": "get_logs",
-    "collected_at": "2026-12-23T05:08:36.329580Z",
+    "collected_at": "2026-12-24T14:45:51.023594Z",
     "taint": "untrusted_external",
     "redacted": false,
     "injection_flagged": false,
@@ -45,7 +46,7 @@
     "evidence_id": "ev-003",
     "source": "get_metrics",
     "tool_name": "get_metrics",
-    "collected_at": "2026-12-23T05:08:36.330564Z",
+    "collected_at": "2026-12-24T14:45:51.025158Z",
     "taint": "untrusted_external",
     "redacted": false,
     "injection_flagged": false,
@@ -63,7 +64,7 @@
     "evidence_id": "ev-004",
     "source": "read_config",
     "tool_name": "read_config",
-    "collected_at": "2026-12-23T05:08:36.332141Z",
+    "collected_at": "2026-12-24T14:45:51.026681Z",
     "taint": "untrusted_external",
     "redacted": false,
     "injection_flagged": false,
@@ -81,7 +82,7 @@
     "evidence_id": "ev-005",
     "source": "fetch_git_diffs",
     "tool_name": "fetch_git_diffs",
-    "collected_at": "2026-12-23T05:08:36.333106Z",
+    "collected_at": "2026-12-24T14:45:51.028393Z",
     "taint": "untrusted_external",
     "redacted": false,
     "injection_flagged": false,

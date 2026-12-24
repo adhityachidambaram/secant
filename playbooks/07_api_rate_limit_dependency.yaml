@@ -9,6 +9,7 @@ detection_signals:
   - rate_limit_429
   - upstream_timeout
   - dependency_5xx
+vocabulary: [api, rate, limit, throttle, partner, vendor, endpoint, webhook, dependency, "429"]
 initial_hypotheses:
   - External API rate limit exceeded due to burst or missing backoff
   - Third-party dependency experiencing outage or high latency
@@ -30,3 +31,13 @@ investigation_steps:
     required: false
 falsification_checks:
   - Distinguish internal burst from external provider degradation
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "7 API failure, rate limit, dependency"
+  family: api
+  patterns: ['\b429\b', 'too many requests', 'rate ?limit', 'quota ?exceeded', 'exceeded (its |the |your )?quota', 'resource[_ ]exhausted', 'resources ?exceeded', 'slots? (are |is )?exhausted', 'could not resolve host', 'connection refused']
+  shared_by: api
+  suspect_kinds: []
+  fixes: [wait, config, escalate]
+  validate: the dependency answers again; missing pages backfilled and reconciled
+  link_words: [ratelimit, throttle, quota, 429, backoff, partner, endpoint, concurrency, parallelism, simultaneous, burst, slots, reservation, active]

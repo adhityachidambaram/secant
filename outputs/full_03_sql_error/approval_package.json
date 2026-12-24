@@ -1,0 +1,469 @@
+{
+  "package_id": "pkg-60f31ade2d31",
+  "bundle_id": "full_03_sql_error",
+  "generated_at": "2026-12-24T14:45:55.429981Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-7509"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "model_lotus_nimbus_28",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:lumen_relay_71_net'. Measured: the number is 5.9% below the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:lumen_relay_71_net for 2026-12-21: observed 16852.64, expected 17903.17",
+    "root_cause_summary": "Court: change chg-52390 in sql/model_lotus_nimbus_28.sql: Commission now follows the new receipt template",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:chg-52390",
+      "report_lotus_kite_61"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "report_lotus_kite_61",
+      "metric": "dashboard:lumen_relay_71_net",
+      "reported": 16852.64,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T05:10:00"
+    },
+    "root": "change:chg-52390",
+    "domain": "3 SQL or transformation error",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.998,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 17903.17,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 5.9% below the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T05:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 05:00; published 5.9% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "model_lotus_nimbus_28",
+      "report_lotus_kite_61"
+    ],
+    "blast_radius": [
+      "report_lotus_kite_61",
+      "dashboard:lumen_relay_71_net"
+    ],
+    "rebuild": [
+      "model_lotus_nimbus_28",
+      "report_lotus_kite_61"
+    ],
+    "causes": [
+      "change:chg-52390"
+    ],
+    "first_affected": "model_lotus_nimbus_28",
+    "attribution": {
+      "status": "OK",
+      "baseline": 16852.64,
+      "with_all_undone": 17903.17,
+      "gap": 1050.53,
+      "contributions": {
+        "change:chg-52390": {
+          "amount": 1050.53,
+          "share_of_gap": 100.0
+        }
+      },
+      "residual": 0.0,
+      "explained_pct": 100.0,
+      "estimated_within_pct": 0.2,
+      "within_tolerance": true,
+      "exact": true,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With change chg-52390 taken out, the total moves from 16,852.64 to 17,903.17; the ledger says 17,903.17, which leaves 0.00 unexplained. [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change chg-52390 made at 2026-12-20T17:20:00 (Commission now follows the new receipt template) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 43,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 7,
+      "tool_calls": 61,
+      "duplicate_queries_skipped": 3,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-7509"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "change:chg-52390"
+      ],
+      "value": 17903.17,
+      "residual": 0.0,
+      "exact": true,
+      "support": {
+        "change:chg-52390": 0.999
+      },
+      "legitimate": {},
+      "amounts": {
+        "change:chg-52390": -1050.53
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "change:chg-52390",
+          "what": "undoing change:chg-52390",
+          "total": 17903.17,
+          "within_pct": 0.0,
+          "suspects": [
+            "change:chg-52390"
+          ]
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "change:chg-52390"
+          ],
+          "total": 17903.17,
+          "belief": 0.9988
+        },
+        {
+          "undone": [],
+          "total": 16852.64,
+          "belief": 0.0012
+        }
+      ]
+    },
+    "uncertainty_bits": 0.01,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 17,903.17.",
+        "day": "2026-12-21",
+        "tables": [
+          "lumen_relay_71_net"
+        ],
+        "value": 17903.17,
+        "within": 0.005
+      },
+      {
+        "id": "gone:change:chg-52390",
+        "what": "The query no longer holds change chg-52390.",
+        "job": "model_lotus_nimbus_28",
+        "before": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM orbit_kite_11_clean c\nJOIN pioneer_nimbus_86_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN quartz_onyx_36_shops s ON s.shop = c.shop\nGROUP BY 1",
+        "after": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax - c.amount * s.fee / 100.0 * 3) * f.rate), 2) AS net\nFROM orbit_kite_11_clean c\nJOIN pioneer_nimbus_86_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN quartz_onyx_36_shops s ON s.shop = c.shop\nGROUP BY 1"
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "lumen_relay_71_net"
+        ],
+        "values": {
+          "2026-12-16": 18392.77,
+          "2026-12-17": 18153.18,
+          "2026-12-18": 18272.25,
+          "2026-12-19": 10559.51,
+          "2026-12-20": 11558.39
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "chg-52390",
+      "summary": "Commission now follows the new receipt template",
+      "file": "sql/model_lotus_nimbus_28.sql",
+      "commit": "9ac9af5"
+    },
+    "suspects": {
+      "change:chg-57496": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_aurora_delta_76",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Bump the logging library",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E1",
+        "name": "Bump the logging library (commit 1e02f39, load_aurora_delta_76)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-69936": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via stage_orbit_onyx_92",
+          "T3": "its outputs match healthy days",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Reformat the staging query, no logic change",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Reformat the staging query, no logic change (commit ae49b2d, stage_orbit_onyx_92)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:chg-52390": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via model_lotus_nimbus_28",
+          "T3": "lumen_relay_71_net: feeds the mismatched metric",
+          "T5": "undoing it moves the total from 16,852.64 to 17,903.17, 100% of the gap to the ledger 17,903.17"
+        },
+        "summary": "Commission now follows the new receipt template",
+        "explained_by": null,
+        "p": 0.998,
+        "evidence": "E3",
+        "name": "Commission now follows the new receipt template (commit 9ac9af5, model_lotus_nimbus_28)",
+        "why": "The cause: undoing it moves the total from 16,852.64 to 17,903.17, 100% of the gap to the ledger 17,903.17"
+      },
+      "change:chg-90860": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "New ranking formula for the partner page",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E4",
+        "name": "New ranking formula for the partner page (commit 1a902ce, stage_vector_vector_50)",
+        "why": "Ruled out: its outputs match healthy days"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-19T18:29:00",
+        "kind": "change",
+        "suspect": "change:chg-57496",
+        "what": "change chg-57496: Bump the logging library"
+      },
+      {
+        "at": "2026-12-20T10:29:00",
+        "kind": "change",
+        "suspect": "change:chg-69936",
+        "what": "change chg-69936: Reformat the staging query, no logic change"
+      },
+      {
+        "at": "2026-12-20T17:20:00",
+        "kind": "change",
+        "suspect": "change:chg-52390",
+        "what": "change chg-52390: Commission now follows the new receipt template"
+      },
+      {
+        "at": "2026-12-20T19:53:00",
+        "kind": "change",
+        "suspect": "change:chg-90860",
+        "what": "change chg-90860: New ranking formula for the partner page"
+      },
+      {
+        "at": "2026-12-21T05:10:00",
+        "kind": "alert",
+        "what": "alert ALR-7509 fired on report_lotus_kite_61"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "chg-57496",
+          "at": "2026-12-19T18:29:00",
+          "kind": "deploy",
+          "target": "load_aurora_delta_76",
+          "summary": "Bump the logging library",
+          "file": "deploy/load_aurora_delta_76.yaml",
+          "commit": "1e02f39"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "chg-69936",
+          "at": "2026-12-20T10:29:00",
+          "kind": "sql",
+          "target": "stage_orbit_onyx_92",
+          "summary": "Reformat the staging query, no logic change",
+          "file": "sql/stage_orbit_onyx_92.sql",
+          "commit": "ae49b2d"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "chg-52390",
+          "at": "2026-12-20T17:20:00",
+          "kind": "sql",
+          "target": "model_lotus_nimbus_28",
+          "summary": "Commission now follows the new receipt template",
+          "file": "sql/model_lotus_nimbus_28.sql",
+          "commit": "9ac9af5"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "chg-90860",
+          "at": "2026-12-20T19:53:00",
+          "kind": "deploy",
+          "target": "stage_vector_vector_50",
+          "summary": "New ranking formula for the partner page",
+          "file": "deploy/stage_vector_vector_50.yaml",
+          "commit": "1a902ce"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With change chg-52390 taken out",
+          "before": 16852.64,
+          "after": 17903.17,
+          "reference": 17903.17,
+          "unexplained": 0.0,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "a0ba047387733880613020023077f70f3d70308bb0a7d1c1ced42291864f59d2",
+  "plan_hash": "2fa052e7768f319bc3ca8953a2555faff9c13bac0617b894aa68f852b5640e4e"
+}

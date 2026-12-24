@@ -9,6 +9,7 @@ detection_signals:
   - sql_error
   - query_failed
   - division_by_zero
+vocabulary: [sql, query, join, syntax, division, zero, cast, transformation, dbt, aggregate]
 initial_hypotheses:
   - Recent SQL commit introduced logic or syntax defect
   - Unexpected null or duplicate key in source data triggered runtime error
@@ -30,3 +31,12 @@ investigation_steps:
     required: false
 falsification_checks:
   - Check if SQL query changed recently; if not, test source data hypothesis
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "3 SQL or transformation error"
+  family: sql
+  patterns: ['syntax error', 'division by zero', 'conversion error']
+  shared_by: ""
+  suspect_kinds: [sql]
+  fixes: [code]
+  validate: the old and new SQL replayed on a read-only copy; the gap to the ledger closes

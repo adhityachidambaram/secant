@@ -8,13 +8,19 @@ from schemas.approval_package import DiagnosisResult
 from schemas.evidence import HypothesisStatus
 
 
+def _last_error(entries: list) -> int | None:
+    """Where the latest error stands in the log. A log without one supports no claim."""
+    failed = [i for i, e in enumerate(entries) if isinstance(e, dict) and str(e.get("level", "")).upper() in ("ERROR", "CRITICAL", "FATAL")]
+    return failed[-1] if failed else None
+
+
 def run_diagnose(state: AgentState) -> DiagnosisResult:
     assert state.observe is not None
     assert state.playbook is not None
 
     frames: list[ClaimFrame] = []
     for idx, (ev_id, ev) in enumerate(state.evidence_store.items(), start=1):
-        if ev.tool_name == "get_lineage":
+        if ev.tool_name == "get_lineage" and ev.payload.get("earliest_divergent_node"):
             frames.append(
                 ClaimFrame(
                     claim_id=f"c-{idx}",
@@ -22,18 +28,18 @@ def run_diagnose(state: AgentState) -> DiagnosisResult:
                     subject_evidence_id=ev_id,
                     subject_path="earliest_divergent_node",
                     relation="isolated_as_edn",
-                    summary_template="Earliest divergent node {relation}: {subject}",
+                    summary_template="The first node on the path that went wrong is {subject}.",
                 )
             )
-        elif ev.tool_name == "get_logs" and ev.payload.get("entries"):
+        elif ev.tool_name == "get_logs" and (line := _last_error(ev.payload.get("entries") or [])) is not None:
             frames.append(
                 ClaimFrame(
                     claim_id=f"c-{idx}",
                     claim_type="entity_state",
                     subject_evidence_id=ev_id,
-                    subject_path="entries.0.msg",
+                    subject_path=f"entries.{line}.msg",
                     relation="logged_error",
-                    summary_template="Log entry {relation}: {subject}",
+                    summary_template="The last error in the log reads {subject}.",
                 )
             )
 
@@ -70,15 +76,15 @@ def run_diagnose(state: AgentState) -> DiagnosisResult:
     elif confirmed_count == 0 and not state.edn_node:
         root_cause = "Undetermined: insufficient confirming evidence."
     elif state.edn_node:
-        root_cause = f"Root cause isolated at upstream node '{state.edn_node}' under {state.playbook.name}."
+        root_cause = f"Earliest divergent node is '{state.edn_node}' ({state.playbook.name}); this is where it started, not yet why."
     else:
-        root_cause = f"Confirmed under {state.playbook.name}; see verified claims and evidence."
+        root_cause = f"The evidence fits {state.playbook.name}, but does not name the change behind it."
 
     return DiagnosisResult(
         symptom_summary=state.bundle.signal.description,
         root_cause_summary=root_cause,
         earliest_divergent_node=state.edn_node,
-        causal_chain=[state.edn_node, state.bundle.signal.component] if state.edn_node else [state.bundle.signal.component],
+        causal_chain=list(dict.fromkeys(n for n in (state.edn_node, state.bundle.signal.component) if n)),
         verified_claims=[c.model_dump() for c in verified],
         unverified_claims=[c.model_dump() for c in unverified],
         hypotheses=state.hypotheses,

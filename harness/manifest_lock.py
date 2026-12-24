@@ -7,6 +7,9 @@ from pathlib import Path
 from typing import Any, Callable
 
 
+LOCK_FILE = Path(__file__).resolve().parent.parent / "tools" / "tools_manifest.lock.json"
+
+
 class ManifestDriftError(RuntimeError):
     """Raised when a tool descriptor differs from tools_manifest.lock.json."""
 
@@ -29,7 +32,7 @@ def compute_tool_manifest(registry: dict[str, Callable[..., Any]]) -> dict[str, 
 
 def verify_manifest_lock(
     registry: dict[str, Callable[..., Any]],
-    lock_path: str | Path = "tools/tools_manifest.lock.json",
+    lock_path: str | Path = LOCK_FILE,
     overrides: dict[str, Any] | None = None,
 ) -> None:
     locked = json.loads(Path(lock_path).read_text(encoding="utf-8"))

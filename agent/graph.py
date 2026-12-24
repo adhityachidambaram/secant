@@ -1,168 +1,178 @@
+"""One incident from alert to approval package: observe, route, investigate, diagnose, hold court, package, stop.
+
+The run always ends at the human gate. The Court is the only part allowed to name a cause; the rest gathers and checks evidence."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import json
 
-from agent.court import remediation, run_court
+from agent.court import NOT_RUN, Hearing, hold_court
 from agent.diagnoser import run_diagnose
-from agent.gate import build_approval_package, plan_hash_of
-from agent.investigate import run_investigate
+from agent.gate import build_approval_package, evidence_digest, plan_hash_of
+from agent.investigate import Toolbox, run_investigate, uninspected_upstream
 from agent.observe import run_observe
 from agent.router import load_playbook
-from agent.state import AgentState
+from agent.state import AgentState, Listener
+from guardrails.injection_guard import shown
 from guardrails.redactor import SemanticRedactor
+from harness.budgets import load_budgets, scope_level
 from harness.closure_gate import check_evidence_closure
 from harness.cycle_detector import CycleDetector, StagnationError
 from harness.manifest_lock import verify_manifest_lock
-from harness.plan_auditor import PlanAuditor
-from schemas.approval_package import ApprovalPackage, ConfidenceBand, RemediationRecommendation
+from harness.replay import step_digest
+from schemas.approval_package import ApprovalPackage, ConfidenceBand, DiagnosisResult, ObserveResult
 from schemas.incident_bundle import IncidentBundle
 from schemas.reasoning_trace import ReasoningTrace, TraceStep
+from secant_court.say import listed, name
 from telemetry.usage_tracker import UsageTracker
 from tools.connectors import CONNECTOR_REGISTRY
 from tools.readonly_proxy import ReadOnlyToolProxy
 
+_ORDER = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
+_SEVERITY = {"SEV1": "CRITICAL", "SEV2": "HIGH"}
+_SEVERITY_ORDER = ("INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL")
+_NOTE_LIMIT = 300
 
-def run_secant(bundle: IncidentBundle) -> tuple[ApprovalPackage, ReasoningTrace, AgentState]:
+
+def run_secant(bundle: IncidentBundle, listen: Listener | None = None, level: int | None = None) -> tuple[ApprovalPackage, ReasoningTrace, AgentState]:
+    """level: 1 diagnoses and stops, 2 also prepares a remedy for a person to approve. listen hears each step as it happens."""
     verify_manifest_lock(CONNECTOR_REGISTRY, overrides=bundle.manifest_overrides)
+    budgets, redactor = load_budgets(), SemanticRedactor()
+    level = level or scope_level()
+    bundle = _redacted(bundle, redactor)
+    tracker = UsageTracker(budgets)
+    box = Toolbox(ReadOnlyToolProxy(bundle=bundle, redactor=redactor), CycleDetector(budgets["duplicate_tool_call_limit"], budgets["stagnation_step_limit"]), tracker)
+    state = AgentState(bundle=bundle, listen=listen)
 
-    redactor = SemanticRedactor()
-    redacted_signal = bundle.signal.model_copy(
-        update={
-            "title": redactor.redact_text(bundle.signal.title),
-            "description": redactor.redact_text(bundle.signal.description),
-        }
-    )
-    bundle = bundle.model_copy(update={"signal": redacted_signal})
-    proxy = ReadOnlyToolProxy(bundle=bundle, redactor=redactor)
-    cycle_detector = CycleDetector()
-    auditor = PlanAuditor()
-    tracker = UsageTracker()
-    state = AgentState(bundle=bundle)
+    unread = _observe(state, redactor)
+    diagnosis = run_diagnose(state) if state.observe.is_false_alarm else _investigate(state, box, budgets["max_loopbacks"])
+    hearing = hold_court(bundle, redactor, listen, level, quiet=state.observe.is_false_alarm)
+    _record_hearing(state, hearing)
+    diagnosis = merge_court(diagnosis, hearing.summary, state.observe.is_false_alarm)
+    state.observe = merge_observation(state.observe, hearing.summary)
+    if unread:
+        diagnosis = diagnosis.model_copy(update={"missing_evidence": [*diagnosis.missing_evidence, f"bundle fields not understood: {', '.join(unread)}"]})
 
-    state.observe = run_observe(bundle)
-    state.steps.append(
-        TraceStep(
-            step_index=1,
-            phase="observe",
-            action=f"classified:{state.observe.failure_class}",
-            notes=state.observe.rationale,
-            timestamp=datetime.now(timezone.utc),
-        )
-    )
-
-    state.playbook = load_playbook(state.observe.failure_class)
-    state.steps.append(
-        TraceStep(
-            step_index=2,
-            phase="route",
-            action=f"loaded_playbook:{state.playbook.class_id}",
-            timestamp=datetime.now(timezone.utc),
-        )
-    )
-
-    if not state.observe.is_false_alarm:
-        try:
-            for _ in range(3):
-                run_investigate(state, proxy, cycle_detector, auditor, tracker)
-                diagnosis = run_diagnose(state)
-                closure = check_evidence_closure(
-                    hypotheses=state.hypotheses,
-                    unverified_claim_count=len(state.unverified_claims),
-                    uninspected_upstream_nodes=[],
-                    tool_failures=state.tool_failures,
-                    loopback_count=state.loopback_count,
-                )
-                if closure.passed or not closure.needs_loopback:
-                    break
-                state.loopback_count += 1
-                tracker.record_loopback()
-        except StagnationError as exc:
-            state.steps.append(
-                TraceStep(
-                    step_index=len(state.steps) + 1,
-                    phase="investigate",
-                    action="stagnation_inconclusive",
-                    notes=str(exc),
-                    timestamp=datetime.now(timezone.utc),
-                )
-            )
-            diagnosis = run_diagnose(state)
-            diagnosis.root_cause_summary = f"INCONCLUSIVE: {exc}"
-    else:
-        diagnosis = run_diagnose(state)
-
-    # The Court decides: it is the only part allowed to name a cause, and the team pipeline's own score never outranks it.
-    court_summary, court_pkg, court_folder = {}, {}, None
-    try:
-        court_summary, court_pkg, court_folder = run_court(bundle)
-    except Exception as exc:  # the Court failing is evidence too; it never stops the package
-        court_summary = {"error": f"{type(exc).__name__}: {exc}"[:300]}
-    diagnosis = merge_court(diagnosis, court_summary, state.observe.is_false_alarm)
-    state.steps.append(TraceStep(step_index=len(state.steps) + 1, phase="diagnose",
-                                 action=f"court:{court_summary.get('verdict')}:{court_summary.get('root')}",
-                                 notes=str(court_summary.get("why", court_summary.get("error", "")))[:300],
-                                 timestamp=datetime.now(timezone.utc)))
-    package = build_approval_package(state, diagnosis, redactor)
-    rem = None
-    if court_pkg and court_folder is not None and not state.observe.is_false_alarm:
-        try:
-            r = remediation(court_folder, court_pkg)
-            rem = RemediationRecommendation(
-                target_file=r.get("file"), proposed_change=f"{r.get('summary', '')}\n{r.get('patch') or ''}".strip() or "escalate",
-                risks=[str(x) for x in r.get("risks") or []], blast_radius=", ".join(map(str, r.get("impacted") or [])) or "unknown",
-                validation_plan=[str(r.get("validation"))] if r.get("validation") else [], rollback_plan=str(r.get("rollback") or "nothing applied; nothing to roll back"))
-        except Exception as exc:
-            court_summary["remedy_error"] = f"{type(exc).__name__}: {exc}"[:200]
-    package = package.model_copy(update={"court": court_summary, "remediation_recommendation": rem})
+    package = build_approval_package(state, diagnosis, redactor).model_copy(update=dict(
+        court=hearing.summary, remediation_recommendation=hearing.remedy, scope_level=level, evidence_digest=evidence_digest(state.evidence_store)))
     package = package.model_copy(update={"plan_hash": plan_hash_of(package)})
-    state.steps.append(
-        TraceStep(
-            step_index=len(state.steps) + 1,
-            phase="gate",
-            action=f"halted:{package.gate_status.value}",
-            timestamp=datetime.now(timezone.utc),
-        )
-    )
-
+    state.note("gate", f"halted:{package.gate_status.value}")
     chain_steps(state.steps)
-    trace = ReasoningTrace(
-        trace_id=f"trace-{hashlib.sha256(json.dumps([bundle.bundle_id, package.plan_hash]).encode()).hexdigest()[:12]}",
-        bundle_id=bundle.bundle_id,
-        steps=state.steps,
-        audit_log=auditor.entries,
-        usage=tracker.finalize(),
-        snapshots={"package_id": package.package_id},
-    )
+    trace = ReasoningTrace(trace_id=f"trace-{hashlib.sha256(json.dumps([bundle.bundle_id, package.plan_hash]).encode()).hexdigest()[:12]}",
+                           bundle_id=bundle.bundle_id, steps=state.steps, audit_log=box.auditor.entries, usage=tracker.finalize(),
+                           snapshots={"package_id": package.package_id})
     return package, trace, state
 
 
-_ORDER = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
+def _redacted(bundle: IncidentBundle, redactor: SemanticRedactor) -> IncidentBundle:
+    signal = bundle.signal
+    clean = {"title": redactor.redact_text(signal.title), "description": redactor.redact_text(signal.description)}
+    return bundle.model_copy(update={"signal": signal.model_copy(update=clean)})
 
 
-def merge_court(diagnosis, court: dict, false_alarm: bool):
-    """The Court's verdict wins when it named a cause at MEDIUM or HIGH. Otherwise the team pipeline's answer stays,
-    but its band can never be above the Court's: no code test supports it."""
-    if false_alarm or not court or court.get("error"):
+def _observe(state: AgentState, redactor: SemanticRedactor) -> list[str]:
+    """Classify the alert and pick its playbook. Returns the bundle fields nobody could read."""
+    state.observe = run_observe(state.bundle)
+    unread = [redactor.redact_text(name) for name in state.bundle.unrecognised_fields()]
+    state.note("observe", f"classified:{state.observe.failure_class}",
+               state.observe.rationale + (f" Bundle fields not understood and not read: {', '.join(unread)}." if unread else ""))
+    state.playbook = load_playbook(state.observe.failure_class)
+    state.note("route", f"loaded_playbook:{state.playbook.class_id}")
+    return unread
+
+
+def _investigate(state: AgentState, box: Toolbox, max_loopbacks: int) -> DiagnosisResult:
+    """Investigate, diagnose, and go back for what is still open, a bounded number of times and only while new evidence turns up."""
+    try:
+        while True:
+            found = run_investigate(state, box)
+            diagnosis = run_diagnose(state)
+            skipped = uninspected_upstream(state)
+            closure = check_evidence_closure(hypotheses=state.hypotheses, unverified_claim_count=len(state.unverified_claims), uninspected_upstream_nodes=skipped,
+                                             tool_failures=state.tool_failures, loopback_count=state.loopback_count, max_loopbacks=max_loopbacks)
+            if not closure.needs_loopback or not found:
+                break
+            state.loopback_count += 1
+            box.tracker.record_loopback()
+            state.note("investigate", "loop_back", "; ".join(closure.reasons)[:_NOTE_LIMIT])
+    except StagnationError as exc:
+        state.note("investigate", "stagnation_inconclusive", str(exc))
+        diagnosis = run_diagnose(state).model_copy(update={"root_cause_summary": f"INCONCLUSIVE: {exc}"})
+        skipped = uninspected_upstream(state)
+    if skipped:
+        diagnosis.missing_evidence.append(f"{len(skipped)} step(s) above the alert were not inspected")
+    return diagnosis
+
+
+def _record_hearing(state: AgentState, hearing: Hearing) -> None:
+    """Put every step the Court took into the one hash-chained trace. Text that reads like an instruction is not repeated."""
+    for step in hearing.steps:
+        action = ":".join(str(step[k]) for k in ("step", "suspect", "test", "result", "verdict") if step.get(k))
+        text = str(step.get("why") or step.get("detail") or step.get("explained_by") or "; ".join(map(str, step.get("found") or [])))
+        state.steps.append(_court_step(state, action, shown(text)[:_NOTE_LIMIT], step.get("evidence")))
+    s = hearing.summary
+    state.note("diagnose", f"court:{s.get('verdict')}:{s.get('root')}", str(s.get("why") or s.get("error") or "")[:_NOTE_LIMIT])
+
+
+def _court_step(state: AgentState, action: str, notes: str, evidence: str | None) -> TraceStep:
+    return TraceStep(step_index=len(state.steps) + 1, phase="diagnose", action=action, notes=notes, evidence_ids=[evidence] if evidence else [],
+                     timestamp=state.steps[-1].timestamp)
+
+
+def describe_lead(lead: dict) -> str:
+    where = f" in {lead['file']}" if lead.get("file") else ""
+    return f"{name(f"{lead['kind']}:{lead['id']}")}{where}: {lead['summary']}"
+
+
+def _needed_as_well(court: dict) -> str:
+    """The other causes without which the total does not come back."""
+    needed = [name(s) for s in court.get("causes") or [] if s != court.get("root")]
+    return f". The full repair also needs {listed(needed)}" if needed else ""
+
+
+def merge_court(diagnosis: DiagnosisResult, court: dict, false_alarm: bool) -> DiagnosisResult:
+    """The Court's verdict wins when it named a cause at MEDIUM or HIGH. Below that, a change or dependency it named is shown as an
+    unproven lead beside the lineage result, and the band can never be above the Court's. A Court that did not run counts as LOW."""
+    band, confidence = court.get("band") or "LOW", float(court.get("confidence") or 0)
+    missing = [*diagnosis.missing_evidence, *(m for m in court.get("missing_evidence") or [] if m not in diagnosis.missing_evidence)]
+    if court.get("verdict") == NOT_RUN:
+        return diagnosis.model_copy(update=dict(root_cause_summary=f"Not tested: the deciding checks did not run. {diagnosis.root_cause_summary}",
+                                                confidence_score=min(diagnosis.confidence_score, confidence), confidence_band=ConfidenceBand.LOW, missing_evidence=missing))
+    if court.get("verdict") == "FALSE_ALARM":
+        return diagnosis.model_copy(update=dict(root_cause_summary=f"No active incident. {court.get('why') or ''}".strip(), causal_chain=[],
+                                                confidence_score=confidence, confidence_band=ConfidenceBand(band)))
+    if false_alarm and band == "LOW" and not court.get("root"):
         return diagnosis
-    band = court.get("band") or "LOW"
-    upd = {}
+    changes, lead = dict(missing_evidence=missing), court.get("lead")
     if court.get("root") and band in ("MEDIUM", "HIGH") and court.get("verdict") in ("ROOT_CAUSE", "LIKELY_CAUSE"):
-        upd.update(root_cause_summary=f"Court: {court.get('why') or court.get('root')}", confidence_score=float(court.get("confidence") or 0),
-                   confidence_band=ConfidenceBand(band))
+        changes.update(root_cause_summary=f"Court: {court.get('entry_point') or (describe_lead(lead) if lead else court.get('why') or court.get('root'))}{_needed_as_well(court)}",
+                       confidence_score=confidence, confidence_band=ConfidenceBand(band))
     elif _ORDER[diagnosis.confidence_band.value] > _ORDER[band]:
-        upd.update(confidence_band=ConfidenceBand(band), confidence_score=min(diagnosis.confidence_score, float(court.get("confidence") or 0.45)))
-    miss = list(diagnosis.missing_evidence) + [m for m in court.get("missing_evidence") or [] if m not in diagnosis.missing_evidence]
-    upd["missing_evidence"] = miss
-    return diagnosis.model_copy(update=upd)
+        changes.update(confidence_band=ConfidenceBand(band), confidence_score=min(diagnosis.confidence_score, confidence))
+    if court.get("entry_point"):
+        changes.setdefault("root_cause_summary", f"Not settled. {court['entry_point']}.")
+    if lead:
+        changes.setdefault("root_cause_summary", f"Leading suspect (not proven): {describe_lead(lead)}. {diagnosis.root_cause_summary}")
+        changes["causal_chain"] = [f"{lead['kind']}:{lead['id']}", *diagnosis.causal_chain]
+    return diagnosis.model_copy(update=changes)
 
 
-def chain_steps(steps) -> None:
+def merge_observation(seen: ObserveResult, court: dict) -> ObserveResult:
+    """What the evidence says about size, group and first failure replaces what the alert claimed about itself."""
+    if court.get("verdict") == NOT_RUN:
+        return seen
+    if court.get("verdict") == "FALSE_ALARM" or (seen.is_false_alarm and not court.get("root")):
+        return seen.model_copy(update=dict(is_false_alarm=True, severity="INFO", rationale=str(court.get("why") or seen.rationale)))
+    measured = court.get("severity") or {}
+    level = max(seen.severity, _SEVERITY.get(measured.get("level"), "INFO"), key=_SEVERITY_ORDER.index)
+    group = next((g for g in court.get("alert_groups") or [] if seen.grouped_alert_ids[0] in g), seen.grouped_alert_ids)
+    return seen.model_copy(update=dict(is_false_alarm=False, severity=level, grouped_alert_ids=group, first_affected_component=court.get("first_affected") or seen.first_affected_component,
+                                       rationale=f"{seen.rationale} Measured: {measured.get('reason', 'not sized')}."))
+
+
+def chain_steps(steps: list[TraceStep]) -> None:
     """Hash-chain the trace: each step carries the hash of the one before, so an edited trace no longer verifies."""
     prev = "0" * 64
-    for st in steps:
-        st.prev_hash = prev
-        body = json.dumps([st.step_index, st.phase, st.action, st.tool_name, st.args_hash, st.evidence_ids, st.notes, prev], default=str)
-        st.step_hash = hashlib.sha256(body.encode("utf-8")).hexdigest()
-        prev = st.step_hash
+    for step in steps:
+        step.prev_hash = prev
+        step.step_hash = prev = step_digest(step, prev)

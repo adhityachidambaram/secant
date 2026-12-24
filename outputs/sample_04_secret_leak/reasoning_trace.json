@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-8a4844500778",
+  "trace_id": "trace-68ca263dfdec",
   "bundle_id": "sample_04_secret_leak",
   "steps": [
     {
@@ -9,10 +9,10 @@
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
-      "notes": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 1.02) from signal '401 Unauthorized key mismatch in billing_sync'.",
-      "timestamp": "2026-12-23T05:08:36.148881Z",
+      "notes": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 2.75) from signal '401 Unauthorized key mismatch in billing_sync'.",
+      "timestamp": "2026-12-24T14:45:50.562452Z",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "step_hash": "d2d7e154aa8ba75d9e24ad4cee50eb45b4a44abcbafb73c13f299040d6a5ea3d"
+      "step_hash": "91c2982b9f14edfacc42073c1136fc60ea30937ac7f3b117e0572999780cbcba"
     },
     {
       "step_index": 2,
@@ -22,9 +22,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.150237Z",
-      "prev_hash": "d2d7e154aa8ba75d9e24ad4cee50eb45b4a44abcbafb73c13f299040d6a5ea3d",
-      "step_hash": "16fda187d1925fdf170e4fe12a9f20e00cca3c95eed755d117e7c39374cabccf"
+      "timestamp": "2026-12-24T14:45:50.569570Z",
+      "prev_hash": "91c2982b9f14edfacc42073c1136fc60ea30937ac7f3b117e0572999780cbcba",
+      "step_hash": "114ba4b17a25da90754741debedd3504e5dafac70ce25af7e74578fc059cd2af"
     },
     {
       "step_index": 3,
@@ -36,9 +36,9 @@
         "ev-001"
       ],
       "notes": "error_logs_found",
-      "timestamp": "2026-12-23T05:08:36.151832Z",
-      "prev_hash": "16fda187d1925fdf170e4fe12a9f20e00cca3c95eed755d117e7c39374cabccf",
-      "step_hash": "08eb16575d9f2758c81552d65ed4f7c5fd588fb7b5f1dc9503eb9100fbd06295"
+      "timestamp": "2026-12-24T14:45:50.574735Z",
+      "prev_hash": "114ba4b17a25da90754741debedd3504e5dafac70ce25af7e74578fc059cd2af",
+      "step_hash": "3453de3acf8a76e0cf5e8f5647b0a24c7afa7c66417026e7fc6fa4fc4af6fb71"
     },
     {
       "step_index": 4,
@@ -50,9 +50,9 @@
         "ev-002"
       ],
       "notes": "config_collected",
-      "timestamp": "2026-12-23T05:08:36.152607Z",
-      "prev_hash": "08eb16575d9f2758c81552d65ed4f7c5fd588fb7b5f1dc9503eb9100fbd06295",
-      "step_hash": "b0c033ec744dfc58ff5b9d6416a7a28828675c22e7e8f70633b03808a120b49f"
+      "timestamp": "2026-12-24T14:45:50.576927Z",
+      "prev_hash": "3453de3acf8a76e0cf5e8f5647b0a24c7afa7c66417026e7fc6fa4fc4af6fb71",
+      "step_hash": "64b243c7e63f2c00d286bd4919c0a5ec7606613ff329adb200c07f17fe423c6d"
     },
     {
       "step_index": 5,
@@ -64,33 +64,95 @@
         "ev-003"
       ],
       "notes": "no_anomaly",
-      "timestamp": "2026-12-23T05:08:36.153299Z",
-      "prev_hash": "b0c033ec744dfc58ff5b9d6416a7a28828675c22e7e8f70633b03808a120b49f",
-      "step_hash": "bc72b2686ca828d8606fc475ff9bce5f9a9c7b68f943be0cc0081a07f8ebc9bc"
+      "timestamp": "2026-12-24T14:45:50.578990Z",
+      "prev_hash": "64b243c7e63f2c00d286bd4919c0a5ec7606613ff329adb200c07f17fe423c6d",
+      "step_hash": "5956bebbf67adf566d7873602478b1baa9ba0eae08319676c3517a4be44c499b"
     },
     {
       "step_index": 6,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert sig-04 on build_billing_sync (failure); ledger 1.0, observed None",
+      "timestamp": "2026-12-24T14:45:50.578990Z",
+      "prev_hash": "5956bebbf67adf566d7873602478b1baa9ba0eae08319676c3517a4be44c499b",
+      "step_hash": "2ed213aa079c9cbeab1c1a34399b06ab8540c532b127c4114aafed95481a5209"
+    },
+    {
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:build_billing_sync",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E2"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.578990Z",
+      "prev_hash": "2ed213aa079c9cbeab1c1a34399b06ab8540c532b127c4114aafed95481a5209",
+      "step_hash": "8e1618e4e2c01b2df517994551c87f76b5ae85aa3acc2ab8a3655f01f706d685"
+    },
+    {
+      "step_index": 8,
+      "phase": "diagnose",
+      "action": "test:job:build_billing_sync:T7c:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "most upstream job whose output billing_sync is abnormal from normal inputs; an unrecorded change likely sits here",
+      "timestamp": "2026-12-24T14:45:50.578990Z",
+      "prev_hash": "8e1618e4e2c01b2df517994551c87f76b5ae85aa3acc2ab8a3655f01f706d685",
+      "step_hash": "1c157b6acd69ab5688822773c459abfa0774133a8ac086584aa0096928e6b94f"
+    },
+    {
+      "step_index": 9,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:build_billing_sync:PLAUSIBLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.578990Z",
+      "prev_hash": "1c157b6acd69ab5688822773c459abfa0774133a8ac086584aa0096928e6b94f",
+      "step_hash": "4136a4bef0a271490baf8bdf32e71ecb6dabea902c348b3593735cdce2b4f585"
+    },
+    {
+      "step_index": 10,
+      "phase": "diagnose",
+      "action": "loop_back",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.578990Z",
+      "prev_hash": "4136a4bef0a271490baf8bdf32e71ecb6dabea902c348b3593735cdce2b4f585",
+      "step_hash": "e9810c9d72accfac19b3e5e91e552b1921e10f231b526ec389ead42ce153565e"
+    },
+    {
+      "step_index": 11,
       "phase": "diagnose",
       "action": "court:LIKELY_CAUSE:job:build_billing_sync",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.187170Z",
-      "prev_hash": "bc72b2686ca828d8606fc475ff9bce5f9a9c7b68f943be0cc0081a07f8ebc9bc",
-      "step_hash": "21c56a1660b878f6227ffdd63b3a4a964dd7d656ab6a19e3bdb2ecbedf7809c2"
+      "timestamp": "2026-12-24T14:45:50.597633Z",
+      "prev_hash": "e9810c9d72accfac19b3e5e91e552b1921e10f231b526ec389ead42ce153565e",
+      "step_hash": "70486a055765dda6153343a45d58ef9bb500177b00d81892bd57b357202e2c00"
     },
     {
-      "step_index": 7,
+      "step_index": 12,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.187748Z",
-      "prev_hash": "21c56a1660b878f6227ffdd63b3a4a964dd7d656ab6a19e3bdb2ecbedf7809c2",
-      "step_hash": "75a0a1360726ff61cccfddbaf0cdedaecab391e963ad8dc322d620ef673a918a"
+      "timestamp": "2026-12-24T14:45:50.598192Z",
+      "prev_hash": "70486a055765dda6153343a45d58ef9bb500177b00d81892bd57b357202e2c00",
+      "step_hash": "e5b7193bdfe7e135a4555ff9eb01a5bed336c45e926a19b5aa54add56385fe00"
     }
   ],
   "audit_log": [
@@ -99,21 +161,21 @@
       "args_hash": "17474ad1e9154f8a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.151103Z"
+      "timestamp": "2026-12-24T14:45:50.572699Z"
     },
     {
       "tool_name": "read_config",
       "args_hash": "17474ad1e9154f8a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.151928Z"
+      "timestamp": "2026-12-24T14:45:50.575008Z"
     },
     {
       "tool_name": "search_incidents",
       "args_hash": "44136fa355b3678a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.152663Z"
+      "timestamp": "2026-12-24T14:45:50.577071Z"
     }
   ],
   "usage": {
@@ -122,12 +184,12 @@
     "temperature": 0.0,
     "seed": 42,
     "prompt_hashes": {
-      "diagnose_v1.md": "926c86e8cad9d759",
-      "extractor_v1.md": "4ab7c540f70e32af",
-      "observe_v1.md": "a441eefb44ec7a6c",
-      "planner_v1.md": "eac4d0bcc0a082aa"
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
     },
-    "wall_clock_seconds": 0.0391,
+    "wall_clock_seconds": 0.0367,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
     "total_tokens": 0,
@@ -135,6 +197,6 @@
     "llm_calls_answered": 0
   },
   "snapshots": {
-    "package_id": "pkg-b5badacf9702"
+    "package_id": "pkg-c0fc4974dbee"
   }
 }

@@ -66,17 +66,16 @@ def get_lineage(bundle: IncidentBundle, target_node: str | None = None) -> dict[
     queue: list[str] = [start]
     seen: set[str] = {start}
     divergent_nodes: list[str] = []
+    nodes: list[dict[str, Any]] = []
 
     while queue:
         curr = queue.pop(0)
         visited.append(curr)
         node = node_map.get(curr)
         if node is not None:
-            schema_drifted = (
-                node.schema_fingerprint is not None
-                and node.prior_healthy_fingerprint is not None
-                and node.schema_fingerprint != node.prior_healthy_fingerprint
-            )
+            comparable = node.schema_fingerprint is not None and node.prior_healthy_fingerprint is not None
+            schema_drifted = comparable and node.schema_fingerprint != node.prior_healthy_fingerprint
+            nodes.append({"id": curr, "status": node.status, "schema_changed": schema_drifted if comparable else None})
             if node.status in ("FAILED", "DEGRADED") or schema_drifted:
                 divergent_nodes.append(curr)
         for up in upstream_adj.get(curr, []):
@@ -88,6 +87,7 @@ def get_lineage(bundle: IncidentBundle, target_node: str | None = None) -> dict[
     return {
         "target_node": start,
         "inspected_nodes": visited,
+        "nodes": nodes,
         "divergent_nodes": divergent_nodes,
         "earliest_divergent_node": edn,
     }

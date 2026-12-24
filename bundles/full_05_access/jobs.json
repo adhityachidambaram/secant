@@ -1,0 +1,85 @@
+{
+ "load_lumen_nimbus_83": {
+  "inputs": [],
+  "outputs": [
+   "falcon_harbor_15_raw"
+  ],
+  "region": "asia-south1",
+  "account": "svc-ingest",
+  "api": "feed.relay-vector-65.example"
+ },
+ "stage_vector_orbit_14": {
+  "inputs": [
+   "falcon_harbor_15_raw"
+  ],
+  "outputs": [
+   "kite_zenith_15_clean"
+  ],
+  "region": "asia-south1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "load_atlas_atlas_40": {
+  "inputs": [],
+  "outputs": [
+   "lumen_kite_43_fx"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "rates.example"
+ },
+ "sync_falcon_onyx_35": {
+  "inputs": [],
+  "outputs": [
+   "ember_cobalt_11_shops"
+  ],
+  "region": "europe-west1",
+  "account": "svc-crm",
+  "api": null
+ },
+ "model_delta_orbit_47": {
+  "inputs": [
+   "kite_zenith_15_clean",
+   "lumen_kite_43_fx",
+   "ember_cobalt_11_shops"
+  ],
+  "outputs": [
+   "delta_aurora_95_net"
+  ],
+  "region": "asia-south1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "report_quartz_quartz_77": {
+  "inputs": [
+   "delta_aurora_95_net"
+  ],
+  "outputs": [
+   "dashboard:delta_aurora_95_net"
+  ],
+  "region": "asia-south1",
+  "account": "svc-bi",
+  "api": null,
+  "deadline": "05:00"
+ },
+ "load_zenith_atlas_53": {
+  "inputs": [],
+  "outputs": [
+   "relay_vector_91_refunds"
+  ],
+  "region": "asia-south1",
+  "account": "svc-ingest",
+  "api": "feed.relay-vector-65.example"
+ },
+ "stage_kite_quartz_70": {
+  "inputs": [
+   "ember_cobalt_11_shops"
+  ],
+  "outputs": [
+   "pioneer_relay_89_ranking"
+  ],
+  "region": "europe-west1",
+  "account": "svc-crm",
+  "api": null
+ }
+}

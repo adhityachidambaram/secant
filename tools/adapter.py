@@ -3,24 +3,18 @@ Read-only: it only writes a new folder in a temporary place. Every field it has 
 from __future__ import annotations
 
 import json
-import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
 from schemas.incident_bundle import IncidentBundle
-
-
-def _ts(v) -> str:
-    if isinstance(v, datetime):
-        return v.replace(tzinfo=None).isoformat(timespec="seconds")
-    return str(v).replace("Z", "")[:19]
+from secant_court.words import norm_ts
 
 
 def to_court_folder(bundle: IncidentBundle, out: str | Path) -> Path:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     sig = bundle.signal
-    fired = _ts(sig.timestamp)
+    fired = norm_ts(sig.timestamp)
     day = fired[:10]
     prev = (datetime.fromisoformat(day) - timedelta(days=1)).date().isoformat()
     assumptions: list[str] = []
@@ -47,7 +41,7 @@ def to_court_folder(bundle: IncidentBundle, out: str | Path) -> Path:
     for i, d in enumerate(bundle.fixtures.get("git_diffs", []) or []):
         text = str(d.get("msg", ""))
         target = next((job_of[t] for t in job_of if t.lower() in text.lower()), job_of[sig.component])
-        at = _ts(d["timestamp"]) if d.get("timestamp") else f"{day}T00:00:00"
+        at = norm_ts(d["timestamp"]) if d.get("timestamp") else f"{day}T00:00:00"
         if not d.get("timestamp"):
             assumptions.append(f"change {d.get('commit', i)} has no time; placed at the start of {day}")
         changes.append(dict(id=str(d.get("commit") or f"c{i}"), at=at, kind="code", target=target, summary=text,
@@ -56,7 +50,7 @@ def to_court_folder(bundle: IncidentBundle, out: str | Path) -> Path:
     logs = []
     for e in bundle.fixtures.get("logs", []) or []:
         if isinstance(e, dict):
-            logs.append(dict(ts=_ts(e.get("ts") or e.get("timestamp") or fired), node=e.get("component") or sig.component,
+            logs.append(dict(ts=norm_ts(e.get("ts") or e.get("timestamp") or fired), node=e.get("component") or sig.component,
                              level=e.get("level", "INFO"), msg=str(e.get("msg", ""))))
 
     metrics: dict = {}
@@ -66,7 +60,7 @@ def to_court_folder(bundle: IncidentBundle, out: str | Path) -> Path:
         elif n.metrics:
             metrics[n.node_id] = {day: {k: v for k, v in n.metrics.items() if isinstance(v, (int, float))}}
 
-    ref = bundle.reference if hasattr(bundle, "reference") else None
+    ref = bundle.reference
     alert = dict(id=sig.signal_id, day=day, node=job_of[sig.component], fired_at=fired,
                  kind="value_mismatch" if ref else "failure", observed=sig.metrics.get("observed"),
                  expected=(ref or {}).get("expected"), summary=sig.title, description=sig.description)
@@ -76,6 +70,6 @@ def to_court_folder(bundle: IncidentBundle, out: str | Path) -> Path:
 
     for name, obj in (("alert.json", alert), ("jobs.json", jobs), ("runs.json", runs), ("changes.json", changes),
                       ("metrics.json", metrics), ("ledger.json", ledger), ("assumptions.json", assumptions)):
-        (out / name).write_text(json.dumps(obj, indent=1, default=str))
-    (out / "logs.jsonl").write_text("\n".join(json.dumps(x) for x in logs))
+        (out / name).write_text(json.dumps(obj, indent=1, default=str), encoding="utf-8")
+    (out / "logs.jsonl").write_text("\n".join(json.dumps(x) for x in logs), encoding="utf-8")
     return out

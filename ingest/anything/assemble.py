@@ -1,0 +1,589 @@
+"""From records of any shape to the evidence folder that the engine reads. Everything assumed on the way is written down with it."""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from datetime import date, timedelta
+from functools import cached_property
+from pathlib import Path
+from typing import Any
+
+from guardrails.redactor import SemanticRedactor
+from secant_court.replay import near
+from secant_court.say import listed
+
+from ..project import ProjectError
+from . import lines, meaning
+from .columns import learn
+from .entities import Entities
+from .graph import Graph
+from .measurements import Measured, reference_totals
+from .recognise import Said, is_query, kind_of
+from .rows import column_with, copy_rows, tables_in
+from .sources import Record, open_all
+from .times import moment
+
+_ENDED_WELL = re.compile(r"\b(succeeded|success|successfully|completed|finished|done)\b", re.I)
+_STATED = re.compile(r"\b(expected|should be|ledger|reference|usually|normally|baseline|observed|actual|got|found|reported|shows?|received|is only|now)\b\D{0,24}?(?<![\d\-/:])(\d[\d,]*(?:\.\d+)?)(?![\d\-/:]|\.\d)", re.I)
+_SHOULD = {"expected", "should be", "ledger", "reference", "usually", "normally", "baseline"}
+_LINES_KEPT = 5_000
+
+
+def plain(text: str) -> list[str]:
+    """The lines of a note without the marks of its headings and lists."""
+    return [x for line in text.splitlines() if (x := re.sub(r"^[#>*\-\s]+|[*_`]{2,}", "", line).strip())] or [text.strip()]
+
+
+_LAYERS = {"raw", "stg", "staging", "int", "fct", "fact", "dim", "mart", "ingest", "load", "loader", "extract", "import", "sync", "fetch", "build", "etl", "elt", "job", "task", "dag", "daily", "hourly", "run", "table", "tbl", "data", "pipeline", "process"}
+_OTHER_SIDE = re.compile(r"(?:https?://|\b(?:from|to|by|at|on|reach|reaching|host|call(?:ing)?|contact(?:ing)?)\s+[\"'(]*(?=[\w-]*api[\w-]*\.|[\w.-]+\.(?:com|net|org|io|dev|cloud|app|partner|internal|co|ai|in|eu|local)\b))([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+)", re.I)
+_REFUSED = re.compile(r"\b(?:401|403|denied|forbidden|permissions?|unauthori[sz]ed)\b", re.I)
+_WAITING = re.compile(r"\b(?:unacked|unacknowledged|undelivered|backlog|queue (?:depth|length|size)|(?:consumer )?lag|(?:pending|waiting|oldest)[\w ]{0,20} messages?)\b", re.I)
+
+
+def _first_name(text: str) -> str:
+    """ingest_payments for "ingest_payments failed": a name with an underscore or a hyphen that begins a line speaks for itself."""
+    m = re.match(r"([a-z][a-z0-9]*(?:[_-][a-z0-9]+)+)(?=[\s:])", text)
+    return m.group(1) if m else ""
+
+
+def _telling(errors: list[dict], job: str) -> str:
+    """The first error that says more than that the job failed."""
+    says = lambda e: len(re.findall(r"\w+", e["msg"].lower().replace(job.lower(), ""))) > 3
+    return next((e["msg"] for e in errors if says(e)), errors[0]["msg"] if errors else "")
+
+
+def _numbered(text: str) -> str:
+    """PR-812 for "PR #812 merged"."""
+    m = re.search(r"\b(PR|MR|CHG|CL)[\s#-]*(\d+)\b", text)
+    return f"{m.group(1)}-{m.group(2)}" if m else ""
+
+
+class NotAnIncident(ValueError):
+    """Nothing in the bundle can be investigated, with the reason in plain words."""
+
+
+def read_any(path: str | Path, out: str | Path) -> Path:
+    """Write the evidence folder for whatever is at this path, and return it."""
+    return _Reading(Path(path)).write(Path(out))
+
+
+class _Reading:
+    def __init__(self, path: Path) -> None:
+        if not path.exists():
+            raise NotAnIncident(f"{path} does not exist")
+        self.path, self.found, self.entities, self.mask = path, open_all(path), Entities(), SemanticRedactor()
+        self.graph, self.assumed, self.missing = Graph(self.entities), [], []
+        self.of: dict[str, list[Said]] = {}
+        self.unused: Counter[str] = Counter()
+        self.wrote_rows: list[tuple[str, str, float]] = []
+        self._sort()
+        self.entities.rows_of([*tables_in(self.found.databases), *(name.rpartition("/")[2] for name in self.found.tables)])
+        self.log, self.commits, self.stories = self._read_texts()
+        self._read_graph()
+        self.alert = self._pick_alert()
+        self.fired = self._fired()
+        self.runs = self._runs()
+        self._connect()
+        self.day = self._day()
+
+    # sorting -------------------------------------------------------------------------------------------------------------------------------
+    def _sort(self) -> None:
+        names = self._names_used()
+        groups: dict[tuple[str, ...], list[Record]] = {}
+        for record in self.found.records:
+            groups.setdefault(record.where, []).append(record)
+        learned = {where: learn(records, names.__contains__) for where, records in groups.items()}
+        for where, fields in learned.items():
+            if fields:
+                self.assumed.append(f"in {'/'.join(where)}, by their values: {listed([f'{name} is the {role.replace('_', ' ')}' for name, role in fields.items()])}")
+        for record in self.found.records:
+            s = Said(record, learned[record.where])
+            kind = kind_of(s)
+            if kind == "config" or (kind is None and s.place == "config"):
+                self.found.settings["/".join(s.where)] = record.value
+            elif kind is None:
+                self.unused["/".join(s.where)] += 1
+            else:
+                self.of.setdefault(kind, []).append(s)
+        for name, rows in list(self.found.tables.items()):
+            if self.unused.get(name, 0) < len(rows) / 2:
+                self.found.tables.pop(name)
+            elif meaning.place(tuple(name.split("/"))) in (None, "data"):
+                self.unused.pop(name, None)
+        if answers := self.of.pop("answer", []):
+            self.assumed.append(f"{len(answers)} record(s) look like the answer to this incident ({listed(sorted({'/'.join(s.where) for s in answers}))}) and were not used")
+
+    def _names_used(self) -> set[str]:
+        """Names of jobs and tables that some field or key of the bundle states as such."""
+        names = {r.named for r in self.found.records if r.named} | set(self.found.queries)
+        for s in map(Said, self.found.records):
+            names |= {v for v in s.all("job", "table") if isinstance(v, str)} | set(s.many("upstream", "downstream", "outputs"))
+        return names
+
+    def _read_texts(self) -> tuple[list[lines.Line], list[lines.Commit], list[tuple[str, tuple[str, ...]]]]:
+        log, commits, stories = [], [], []
+        for text, where in self.found.texts:
+            place = meaning.place(where)
+            if place != "answer" and not lines.is_diff(text) and not is_query(text) and (rest := self.graph.read_text(text)) != text:
+                text = rest
+                if not any(meaning.is_sentence(x) for x in rest.splitlines()):
+                    continue
+            if place == "answer":
+                self.assumed.append(f"{'/'.join(where)} looks like the answer to this incident and was not used")
+            elif lines.is_git_log(text):
+                commits += lines.commits(text)
+            elif lines.is_diff(text):
+                commits.append(lines.Commit("", None, " ".join(where[-2:-1]).replace("_", " "), lines.files_in(text), text))
+            elif (place == "log" or place != "alert" and lines.is_log(text)) and (found := lines.log_lines(text, where)):
+                log += found
+            elif is_query(text):
+                self.found.queries[where[-1]] = text
+            elif place == "lineage" and "\n" not in text.strip() and len(where) > 1 or place == "lineage" and all(re.fullmatch(r"[\w.\-:/ ]+", x) for x in text.splitlines()):
+                self.graph.read_neighbours(where[-1], [x.strip() for x in re.split(r"[\n,]", text) if x.strip()], where)
+            else:
+                stories.append((text.strip(), where))
+        return log, commits, stories
+
+    def _read_graph(self) -> None:
+        for s in self.of.get("node", []):
+            self.graph.read_node(s)
+        self.found.queries = {**self.graph.queries, **self.found.queries}
+        for s in self.of.get("edge", []):
+            self.graph.read_edge(s)
+        for s in self.of.get("sql", []):
+            if query := s.sql:
+                name = s.text("job", "table", "name", "service") or s.named or s.where[-1]
+                self.found.queries[name] = query
+        for name, query in self.found.queries.items():
+            self.graph.read_query(name, query)
+        if self.found.queries and not self.graph.known:
+            self.missing.append("the tables that the queries read could not be told")
+
+    # the alert -----------------------------------------------------------------------------------------------------------------------------
+    def _pick_alert(self) -> Said | None:
+        """The one record the investigation starts from: marked as primary, else standing first in the bundle, else the most severe."""
+        found = self.of.get("alert", [])
+        rank = {name: i for i, name in enumerate(meaning.NAMES["severities"])}
+
+        def order(s: Said) -> tuple:
+            first = any(v is True for k, v in s.record.value.items() if k.rpartition(".")[2] in ("primary", "is_primary", "main"))
+            return not first, not s.when("fired", "start", "time"), s.place not in ("alert", None), len(s.where), rank.get(meaning.severity(s.get("level")) or "", 9)
+        best = min(found, key=order, default=None)
+        if best is None and (known := next((s for s in self.of.get("log", []) if s.place == "alert"), None)):
+            best = known
+        return best
+
+    def _fired(self) -> str:
+        if self.alert and (at := self.alert.when("fired", "start", "time", "day")):
+            return at
+        for text, where in self._notes():
+            if at := next((m for x in lines.STAMP.findall(text) if ":" in x and (m := moment(x))), None):
+                self.assumed.append(f"the time of the alert was read from {'/'.join(where)}")
+                return at
+        moments = [x.ts for x in self.log] + [at for kind in ("run", "log", "change", "metric") for s in self.of.get(kind, []) if (at := s.when("end", "time", "start", "day"))]
+        moments += [c.at for c in self.commits if c.at]
+        if not moments:
+            raise NotAnIncident(f"nothing in {self.path.name} says when something happened: no alert, run, log line or change with a time was found")
+        self.assumed.append("no alert with a time was found; the last recorded moment is taken as the time of the alert")
+        return max(moments)
+
+    def _day(self) -> str:
+        """The day the incident is about: stated by the alert, or the last day the jobs ran for."""
+        if self.alert and (at := self.alert.when("day")):
+            return at[:10]
+        if not self.alert and (stated := [d for text, _ in self._notes() for d in lines.STAMP.findall(text) if ":" not in d and d <= self.fired]):
+            day = stated[-1][:10]
+            if self.runs and all(r["guessed"] for r in self.runs) and day == str(date.fromisoformat(max(r["day"] for r in self.runs)) - timedelta(days=1)):
+                self._about_the_day_before()
+            return day
+        days = [r["day"] for r in self.runs if r["start"] <= self.fired]
+        day = max(days) if days and not any(r["guessed"] for r in self.runs) else self.fired[:10]
+        measured = {at[:10] for s in self.of.get("metric", []) for at in ([s.when("day") or s.when("time") or ""], s.days)[bool(s.days)] if at}
+        measured |= set(reference_totals(self.of.get("reference", [])))
+        before = str(date.fromisoformat(day) - timedelta(days=1))
+        if measured and max(measured) == before:
+            self.assumed.append(f"the measurements end on {before}, so the runs of {day} are taken to be about {before}")
+            self._about_the_day_before()
+            return before
+        return day
+
+    def _about_the_day_before(self) -> None:
+        for r in self.runs:
+            if r["guessed"]:
+                r["day"] = str(date.fromisoformat(r["day"]) - timedelta(days=1))
+
+    def _notes(self) -> list[tuple[str, tuple[str, ...]]]:
+        """Prose about the incident itself, the notes that say so first."""
+        return sorted(((t, w) for t, w in self.stories if meaning.place(w) in ("alert", None)), key=lambda x: meaning.place(x[1]) is None)
+
+    def _node(self) -> str:
+        """The report or job the alert is about, as the dependency map calls it."""
+        s, jobs = self.alert, self.graph.jobs()
+        told = [v for v in s.all("table", "job", "service", "name", "metric") if isinstance(v, str)] if s else []
+        told += [text for text, _ in self._notes()] if not s else []
+        words = " ".join(filter(None, [*(self._alert_text() if s else ()), *(told if not s else ())]))
+        named = [n for v in told if (n := self.entities.find(v))] + self.entities.named_in(words)
+        if named:
+            node = max(dict.fromkeys(named), key=lambda n: (n in named[:1], len(self._above(n, jobs)))) if s and self.entities.find(next(iter(told), "")) else max(dict.fromkeys(named), key=lambda n: len(self._above(n, jobs)))
+            return next((j for j, m in jobs.items() if node in m["outputs"]), node)
+        failed = [r["job"] for r in self.runs if r["status"] == "FAILED"]
+        stated = s.text("table", "job", "service") if s else ""
+        if stated:
+            return self.graph.add(stated)
+        ends = self.graph.sinks()
+        node = max(failed or ends or [""], key=lambda n: len(self._above(n, jobs)))
+        if not node:
+            node = self.graph.add("report")
+        self.assumed.append(f"the alert names no known job or table; {node} is taken as the place it was seen")
+        return node
+
+    @staticmethod
+    def _above(node: str, jobs: dict[str, dict]) -> set[str]:
+        writer = {t: j for j, m in jobs.items() for t in m["outputs"]}
+        seen, todo = set(), [writer.get(node, node)]
+        while todo:
+            for table in jobs.get(todo.pop(), {}).get("inputs", ()):
+                if (job := writer.get(table, table)) not in seen:
+                    seen.add(job)
+                    todo.append(job)
+        return seen
+
+    def _alert_text(self) -> list[str]:
+        """What the alert says. A field that gives the cause away is left out and mentioned."""
+        s = self.alert
+        said = [str(v) for v in s.all("title", "message", "error") if isinstance(v, str)] if s else []
+        return list(dict.fromkeys(said))
+
+    # runs and logs -------------------------------------------------------------------------------------------------------------------------
+    def _owner(self, s: Said, text: str = "") -> str | None:
+        """Which known job or table a record is about."""
+        for value in s.all("job", "table", "service", "name"):
+            if isinstance(value, str) and (known := self.entities.find(value)):
+                return known
+        if s.named and (known := self.entities.find(s.named)):
+            return known
+        return next(iter(self.entities.named_in(text)), None)
+
+    def _stated(self, s: Said) -> str:
+        return s.text("job", "table", "service", "name") or s.named or ""
+
+    def _runs(self) -> list[dict]:
+        out = []
+        for s in self.of.get("run", []):
+            job, state = self._owner(s) or self._stated(s), s.state
+            start, stated = s.when("start", "fired", "time", "end"), s.when("day")
+            if not (start or stated) and (in_id := lines.STAMP.search(s.text("id"))):  # scheduled__2026-12-20
+                stated = moment(in_id.group(0))
+            if not job or not (start or stated):
+                self.unused["/".join(s.where)] += 1
+                continue
+            error = ": ".join(dict.fromkeys(str(v).strip() for v in [*s.all("error"), *(v for k, v in s.record.value.items() if k.count(".") and "message" in meaning.roles(k) and "err" in k)] if isinstance(v, (str, int))))
+            if not error and state not in (None, "SUCCESS", "SKIPPED", "RUNNING"):
+                error = s.text("message", "title")
+            job = self.graph.add(job)
+            if (written := s.text("table")) and s.has("job"):
+                self.graph.writes(job, written)
+            for parent in s.many("upstream"):
+                self.graph.edge(parent, job)
+            self._describe(job, s)
+            if query := s.sql:
+                self.found.queries.setdefault(job, query)
+            if (rows := next((n for k, n in s.measured.items() if meaning.measure(k) == "rows"), None)) is not None:
+                self.wrote_rows.append((job, (stated or start)[:10], rows))
+            out.append(dict(job=job, day=(stated or start)[:10], status=state or "UNKNOWN", start=start or f"{stated[:10]}T00:00:00", end=s.when("end") or "", error=error, guessed=not stated))
+        for r in out:
+            if not r["error"] and r["status"] not in ("SUCCESS", "SKIPPED"):
+                r["error"] = _telling([e for e in self.entries if e["node"] == r["job"] and e["level"] == "ERROR" and r["start"] <= e["ts"] <= self.fired], r["job"])
+        return out + self._runs_in_the_logs(out)
+
+    @cached_property
+    def entries(self) -> list[dict]:
+        """Every log line and log record, with the job or service that wrote it."""
+        out = []
+        for x in self.log:
+            node = self.entities.find(x.node) if x.node else None
+            files = [w for w in reversed(x.where) if meaning.place((w,)) is None and w not in self.found.notes]
+            node = node or next((n for w in files if (n := self.entities.find(w))), None) or next(iter(self.entities.named_in(x.msg)), None)
+            out.append(dict(ts=x.ts, node=node or x.node or next(iter(files), "") or _first_name(x.msg), level=x.level, msg=x.msg))
+        for s in self.of.get("log", []):
+            if s is self.alert:
+                continue
+            text = ": ".join(dict.fromkeys(str(v).strip() for v in s.all("title", "message", "error") if isinstance(v, (str, int)) and not isinstance(v, bool)))
+            level = meaning.level(s.get("level")) or ("ERROR" if s.has("error") or s.place == "timeline" and meaning.tells_a_failure(text) else "INFO")
+            node = self._owner(s, text) or self._stated(s) or _first_name(text)
+            if node in self.graph.parents:
+                self._describe(node, s)
+            out.append(dict(ts=s.when("time", "start", "fired") or "", node=node, level=level, msg=text))
+        for s in self.of.get("health", []):
+            out.append(dict(ts=s.when("start", "time") or self.fired, node=s.text("region") or s.text("service"), level="ERROR", msg=f"status page of the provider: {s.text('message', 'title')}"))
+        return sorted((e for e in out if e["ts"] and e["msg"]), key=lambda e: e["ts"])
+
+    def _describe(self, job: str, s: Said) -> None:
+        """Where a job runs and as whom, from any record about it."""
+        for role in ("region", "account", "api", "environment"):
+            if value := s.text(role):
+                self.graph.about.setdefault(job, {}).setdefault(role, value)
+
+    def _runs_in_the_logs(self, listed_runs: list[dict]) -> list[dict]:
+        """A job that no run list mentions, and that wrote an error, failed; one that only wrote other lines ran."""
+        known = {(r["job"], r["day"]) for r in listed_runs}
+        by_run: dict[tuple[str, str, bool], list[dict]] = {}
+        for e in self.entries:
+            if e["node"] and (e["ts"] <= self.fired or e["node"] in self.entities.names):
+                by_run.setdefault((e["node"], e["ts"][:10], e["ts"] > self.fired), []).append(e)
+        out = []
+        for (node, day, _), wrote in by_run.items():
+            errors = [e for e in wrote if e["level"] == "ERROR"]
+            if (node, day) in known or (listed_runs and not errors) or not (errors or node in self.entities.names):
+                continue
+            recovered = errors and any(e["ts"] > errors[-1]["ts"] and e["level"] == "INFO" and _ENDED_WELL.search(e["msg"]) for e in wrote)
+            out.append(dict(job=self.graph.add(node), day=day, status="FAILED" if errors and not recovered else "SUCCESS", start=wrote[0]["ts"], end="", error=_telling(errors, node) if errors and not recovered else "", guessed=True))
+        if out:
+            self.assumed.append(f"{'some' if listed_runs else 'all'} runs were read from the logs: {listed(sorted({r['job'] for r in out})[:6])}")
+        return out
+
+    def _connect(self) -> None:
+        """Put the alerted report and the jobs that nobody drew into the map, as far as their names allow."""
+        started = {}
+        for r in self.runs:
+            started.setdefault(r["job"], r["start"])
+        self.graph.settle(self.entities.find(next((v for v in (self.alert.all("table", "job", "service", "name") if self.alert else []) if isinstance(v, str)), "")), started)
+        drawn = self.graph.known
+        for job in dict.fromkeys(r["job"] for r in self.runs):
+            if drawn and not self.graph.parents.get(job) and job not in self.graph.wrote and not any(job in p for p in self.graph.parents.values()):
+                inside = [t for t in self.graph.parents if t != job and len(t) > 3 and re.search(rf"(?<![a-z0-9]){re.escape(meaning.spelled(t).rpartition('.')[2])}(?![a-z0-9])", meaning.spelled(job))]
+                if best := max(inside, key=len, default=None):
+                    self.graph.writes(job, best)
+                    self.assumed.append(f"{job} is taken to write {best}, because of its name")
+        ran = {r["job"] for r in self.runs}
+        measured = {self._owner(s) for s in self.of.get("metric", [])} | {self.entities.find(t) for t in (*tables_in(self.found.databases), *self.found.tables)}
+        self.graph.stores |= {t for t in measured if t in self.graph.parents and t not in ran}
+        self.graph.stores |= {t for t, parents in self.graph.parents.items() if t not in ran and (ran - measured) & set(parents)}  # what never ran itself, directly below a job that ran, is what that job wrote
+        self._place_failed_jobs(drawn)
+        self.node = self._node()
+        self.drawn = drawn
+        jobs = self._turn_round_a_queue(self.graph.jobs())
+        if drawn and self.node in jobs and not jobs[self.node]["inputs"] and len(jobs) > 1 and not any(self.node in m["inputs"] for m in jobs.values()):
+            ends = [n for n in self.graph.sinks() if n != self.node]
+            for end in ends:
+                self.graph.edge(end, self.node)
+            if ends:
+                self.assumed.append(f"{self.node} is not in the dependency map; it is taken to read the last tables of the map: {listed(ends[:4])}")
+
+    def _place_failed_jobs(self, drawn: bool) -> None:
+        """A failed job that the map does not show writes the first table that is named after the same thing: ingest_payments and raw_payments."""
+        jobs = self.graph.jobs()
+        about = lambda name: set(re.split(r"[^a-z0-9]+", name.lower())) - _LAYERS - {""}
+        for job in dict.fromkeys(r["job"] for r in self.runs if r["status"] == "FAILED"):
+            if not drawn or not about(job) or self.graph.parents.get(job) or self.graph.wrote.get(job) or any(job in p for p in self.graph.parents.values()):
+                continue
+            alike = [t for t, m in jobs.items() if t != job and about(t) & about(job)]
+            if alike:
+                first = min(alike, key=lambda t: (-len(about(t) & about(job)), len(self._above(t, jobs))))
+                self.graph.edge(job, first)
+                self.assumed.append(f"{job} is not in the dependency map; it is taken to write {first}, because of its name")
+
+    def _turn_round_a_queue(self, jobs: dict[str, dict]) -> dict[str, dict]:
+        """Messages wait in a queue because of what reads them. So for an alert about waiting messages, the reader comes before the queue."""
+        readers = [j for j, m in jobs.items() if self.node in m["inputs"]]
+        if not readers or jobs.get(self.node, {}).get("inputs") or not _WAITING.search(" ".join(self._alert_text())):
+            return jobs
+        for j in readers:
+            self.graph.parents[j].pop(self.node, None)
+            self.graph.edge(j, self.node)
+        self.assumed.append(f"messages wait in {self.node} because of what reads them: {listed(readers)}")
+        return self.graph.jobs()
+
+    def _name_the_other_side(self) -> None:
+        """When no record says which service a job calls, its error may: "429 Too Many Requests from api.partner.com"."""
+        if any(about.get("api") for about in self.graph.about.values()):
+            return
+        for r in self.runs:
+            if r["error"] and not _REFUSED.search(r["error"]) and (m := _OTHER_SIDE.search(r["error"])):
+                self._note_host(r["job"], m.group(1).lower().rstrip("."))
+
+    def _note_host(self, job: str, host: str) -> None:
+        if job in self.graph.parents and not self.entities.find(host):
+            self.graph.about.setdefault(job, {}).setdefault("api", host)
+            self.assumed.append(f"{job} is taken to call {host}, because its error names it")
+
+    # changes -------------------------------------------------------------------------------------------------------------------------------
+    def _changes(self) -> list[dict]:
+        out: list[dict] = []
+        for s in self.of.get("change", []):
+            diff = "\n".join(v for v in s.all("diff") if isinstance(v, str))
+            before, after = (self._side(s, role) for role in ("before", "after"))
+            files = list(dict.fromkeys([*s.many("files"), *lines.files_in(diff)]))
+            for part in (x for v in s.all("files") if isinstance(v, list) for x in v if isinstance(x, dict)):
+                diff += "\n" + "\n".join(str(v) for k, v in part.items() if "diff" in meaning.roles(meaning.spelled(k)))
+            words = list(dict.fromkeys(str(v).strip() for v in s.all("title", "message") if isinstance(v, str)))
+            stated = [*(v for v in s.all("job", "table", "service", "name") if isinstance(v, str)), *s.many("reaches")]
+            out.append(self._change(id=s.text("change_id") or s.text("id") or _numbered(" ".join(words)), at=s.when("time", "start", "end", "fired", "day"), text=". ".join(words), files=files, diff=diff, said=s.text("kind"), stated=stated,
+                                    before=before, after=after, where="/".join(s.where), environment=s.text("environment")))
+        for c in self.commits:
+            out.append(self._change(id=c.id, at=c.at, text=c.summary, files=c.files, diff=c.diff, said="", stated=[], before="", after="", where="the Git log"))
+        seen: dict[str, int] = {}
+        self._whole_queries(out)
+        for c in out:
+            c |= {side: self.entities.query(c[side]) for side in ("before", "after") if c[side] and is_query(c[side])}
+            seen[c["id"]] = seen.get(c["id"], 0) + 1
+            if seen[c["id"]] > 1:
+                c["id"] = f"{c['id']}-{seen[c['id']]}"
+        return out
+
+    @staticmethod
+    def _side(s: Said, role: str) -> str:
+        parts = [(n, s.record.value[n]) for n in s.names(role)]
+        return "\n".join(str(v) if n.count(".") == 0 else f"{n.partition('.')[2]}: {v}" for n, v in parts)
+
+    def _change(self, id: str, at: str | None, text: str, files: list[str], diff: str, said: str, stated: list[str], before: str, after: str, where: str, environment: str = "") -> dict:
+        if not at:
+            at = f"{self.day}T00:00:00"
+            self.assumed.append(f"the change {id or text[:40] or where} has no time; it is placed at the start of {self.day}")
+        only_diff = bool(diff) and not (before or after)
+        if only_diff:
+            before, after = lines.sides(diff)
+        targets = [n for v in stated if (n := self.entities.find(v))] or [n for f in files if (n := self.entities.find(f))]
+        targets = targets or [j for j, about in self.graph.about.items() if environment and about.get("environment") == environment] or self._mentioning([*stated, *files])
+        targets = targets or self.entities.named_in(" ".join(files)) or self.entities.named_in(text) or self.entities.named_in(f"{before}\n{after}") or self._sharing_words(files)
+        targets = list(dict.fromkeys(targets))
+        jobs = [j for t in targets for j, m in self.graph.jobs().items() if t == j or t in m["outputs"]]
+        kind = meaning.change_kind(said or ("sql" if is_query(before) and is_query(after) else ""), files, f"{text} {before[:300]} {after[:300]}")
+        summary = text or (f"{(stated or files or ['a setting'])[0]}: {before[:80]} -> {after[:80]}" if before or after else f"change to {(files or stated or ['an unnamed file'])[0]}")
+        return dict(id=re.sub(r"[^\w.\-#]+", "-", id)[:40] or "change", at=at, kind=kind,
+                    target=targets[0] if targets else (stated or [Path(f).stem for f in files] or [""])[0], reaches=list(dict.fromkeys(jobs)) if len(set(jobs)) > 1 else [],
+                    summary=summary[:600], before=before[:4_000] or None, after=after[:4_000] or None, file=files[0] if files else None, commit=id if re.fullmatch(r"[0-9a-f]{7,40}", id) else None,
+                    diff=diff if only_diff else "")
+
+    def _sharing_words(self, files: list[str]) -> list[str]:
+        """dashboards/delivery.json belongs to refresh_delivery_dashboard: the one name that shares two words with the path."""
+        words = lambda name: {w.removesuffix("s") for w in re.split(r"[^a-z0-9]+", name.lower()) if len(w) > 2}
+        alike = [n for n in self.graph.parents if any(len(words(n) & words(str(Path(f).with_suffix("")))) >= 2 for f in files)]
+        return alike if len(alike) == 1 else []
+
+    def _mentioning(self, names: list[str]) -> list[str]:
+        """The jobs whose own log or account names a thing that is not in the dependency map, such as a bucket or a service account."""
+        for name in names:
+            name = Path(name).name.lower()
+            if len(name) > 5 and (jobs := [j for j, about in self.graph.about.items() if str(about.get("account", "")).lower() == name] or
+                                  [e["node"] for e in self.entries if e["level"] == "ERROR" and name in e["msg"].lower() and e["node"] in self.graph.parents]):
+                return jobs
+        return []
+
+    def _whole_queries(self, changes: list[dict]) -> None:
+        """A diff shows only some lines of a query. The query before and after each change follows from the file as it is now, taken back one change at a time."""
+        now = {name.lower(): q.strip("\n") for name, q in self.found.queries.items()}
+        for c in sorted(changes, key=lambda c: c["at"], reverse=True):
+            name = Path(c["file"] or "").stem.lower()
+            if (diff := c.pop("diff")) and name in now and (old := lines.undone(diff, now[name])) is not None:
+                c["before"], c["after"], now[name] = old, now[name], old
+
+    # writing -------------------------------------------------------------------------------------------------------------------------------
+    def write(self, out: Path) -> Path:
+        if any(out.glob("*")) and not (out / "source.json").exists():
+            raise NotAnIncident(f"{out} already holds other files; choose a new folder")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "snapshot.duckdb").unlink(missing_ok=True)
+        changes, measured = self._changes(), Measured(self.entities, self.node, self.day)
+        for s in self.of.get("metric", []):
+            measured.read(s)
+        self._name_the_other_side()
+        ledger, jobs = reference_totals(self.of.get("reference", [])), self.graph.jobs()
+        for job, day, rows in self.wrote_rows:
+            if len(tables := jobs.get(job, {}).get("outputs", [])) == 1:
+                measured.count(tables[0], day, rows)
+        readings = measured.finish()
+        jobs.setdefault(self.node, dict(inputs=[], outputs=[self.node], region=None, account=None, api=None))
+        if not self.drawn:
+            others = [j for j in jobs if j != self.node]
+            jobs[self.node]["inputs"] = [t for j in others for t in jobs[j]["outputs"]]
+            if others:
+                self.missing.append("a dependency map: every job in the records is treated as one that the report may depend on")
+        from_rows, problems = self._rows(out, jobs)
+        metrics = {t: {**from_rows.get(t, {}), **measured.tables.get(t, {})} for t in {**from_rows, **measured.tables}}
+        tables = [*jobs[self.node]["outputs"], *jobs[self.node]["inputs"]]
+        alert = self._alert_record(ledger, out / "snapshot.duckdb", tables)
+        if "observed" in alert and (shown := [t for t in jobs[self.node]["outputs"] if t in from_rows]):  # the number stands in a table of the bundle: the report reads that table, and the table is judged like every other
+            alert["node"] = self.node = f"report on {shown[0]}"
+            jobs[self.node] = dict(inputs=shown, outputs=[], region=None, account=None, api=None)
+        for name, value in dict(jobs=jobs, runs=[{k: v for k, v in r.items() if k != "guessed"} for r in self.runs], changes=changes, metrics=metrics, ledger=ledger,
+                                past_incidents=self._past(), sql=self._queries(jobs), config=self.found.settings, alert=alert, alerts=self._other_alerts()).items():
+            self._put(out / f"{name}.json", value)
+        entries = self.entries if len(self.entries) <= _LINES_KEPT else [e for e in self.entries if e["level"] in ("WARN", "ERROR") or e["ts"][:10] == self.day][-_LINES_KEPT:]
+        (out / "logs.jsonl").write_text("\n".join(json.dumps(self._masked(e)) for e in entries), encoding="utf-8")
+        if readings:
+            (out / "telemetry.csv").write_text(self._masked(readings), encoding="utf-8")
+        left = [f"{name}: {n} record(s) that fit no known kind" for name, n in self.unused.most_common(8) if n]
+        self._put(out / "source.json", dict(read=self.path.name, understood={k: len(v) for k, v in sorted(self.of.items())} | {"log lines": len(self.log), "commits": len(self.commits), "queries": len(self.found.queries)},
+                                            assumed=list(dict.fromkeys([*self.assumed, *measured.assumed])), not_used=[*self.found.not_read, *left], left_over=sum(self.unused.values()), not_available=[*self.missing, *problems]))
+        return out
+
+    def _masked(self, value: Any) -> Any:
+        return self.mask.redact_text(value) if isinstance(value, str) else self.mask.redact_payload(value)
+
+    def _put(self, file: Path, value: Any) -> None:
+        file.write_text(json.dumps(self._masked(value), indent=1, default=str), encoding="utf-8", newline="\n")
+
+    def _queries(self, jobs: dict[str, dict]) -> dict[str, str]:
+        return {job: self.entities.query(q) for name, q in self.found.queries.items() if (job := self.entities.find(name) or name) in jobs}
+
+    def _rows(self, out: Path, jobs: dict[str, dict]) -> tuple[dict[str, dict], list[str]]:
+        """Rows in the bundle become the copy a replay runs on, and are measured by day."""
+        if not self.found.tables and not self.found.databases:
+            return {}, []
+        known = {t for m in jobs.values() for t in (*m["inputs"], *m["outputs"])}
+        try:
+            return copy_rows(self.found, lambda name: found if (found := self.entities.find(name)) in known else name.rpartition("/")[2], out / "snapshot.duckdb", self.day)
+        except ProjectError as exc:
+            return {}, [str(exc)]
+
+    def _past(self) -> list[dict]:
+        out = []
+        for i, s in enumerate(self.of.get("past", []), 1):
+            words = [str(v) for v in s.all("title", "message", "answer", "fix") if isinstance(v, str)]
+            out.append(dict(id=s.text("id", "change_id") or f"past-{i}", summary="; ".join(dict.fromkeys(words)), signature=s.text("signature", "error") or s.text("title", "message")))
+        for text, where in self.stories:
+            if meaning.place(where) == "past":
+                error = re.search(r"^\W*(?:error|signature|symptom)s?\W*:\s*(.+)$", text, re.I | re.M)
+                out.append(dict(id=where[-1], summary=" ".join(x for x in plain(text) if x != where[-1])[:600], signature=error.group(1).strip() if error else plain(text)[0]))
+        return out
+
+    def _other_alerts(self) -> list[dict]:
+        out = []
+        for i, s in enumerate(self.of.get("alert", []), 1):
+            at = s.when("fired", "start", "time")
+            node = self.node if s is self.alert else self._owner(s, s.text("title", "message"))
+            if at and node:
+                out.append(dict(id=self._alert_id(s, i), fired_at=at, node=node, day=self.day))
+        return out if len(out) > 1 else []
+
+    def _alert_id(self, s: Said | None, i: int = 1) -> str:
+        return (s.text("id") if s else "") or (self.path.stem if i == 1 else f"{self.path.stem}-{i}")
+
+    def _alert_record(self, ledger: dict, snapshot: Path, tables: list[str]) -> dict:
+        s, words = self.alert, self._alert_text()
+        if s is None:
+            words = [text for text, _ in self._notes()][:1] or [f"{r['job']}: {r['error']}" for r in self.runs if r["error"] and r["day"] == self.day][:1]
+        if s is not None and s.has("answer"):
+            self.assumed.append("the alert record has a field that looks like the answer to this incident; it was not used")
+        words = [x for w in words for x in plain(w)]
+        words.sort(key=lambda x: x.count(" ") < 3)  # a line that says something comes before a heading
+        text = " ".join(words)
+        numbers = {word.lower(): meaning.number(n) for word, n in _STATED.findall(text)}
+        observed = next((n for v in (s.all("observed", "value") if s else []) if (n := meaning.number(v)) is not None), None)
+        observed = observed if observed is not None else next((n for w, n in numbers.items() if w not in _SHOULD), None)
+        usual = next((n for v in (s.all("baseline", "expected") if s else []) if (n := meaning.number(v)) is not None), None)
+        usual = usual if usual is not None else next((n for w, n in numbers.items() if w in _SHOULD), None)
+        title = words[0].splitlines()[0][:200] if words else f"incident on {self.node}"
+        kind = meaning.alert_kind(text)
+        if kind == "other" and observed is not None and usual is not None:
+            kind = "unusual_level" if near(observed, usual, 1e-6) else "value_mismatch"
+        record = dict(id=self._alert_id(s), day=self.day, node=self.node, fired_at=self.fired, kind=kind, metric=s.text("metric") if s else "", severity=(meaning.severity(s.get("level")) if s else None) or "HIGH",
+                      summary=title, description="\n".join(words[1:])[:2_000] or title, observed=observed, usual=usual, source=s.text("service") if s else "", lineage="stated" if self.drawn else "assumed")
+        if ledger.get(self.day) is not None:
+            record["expected_from"] = "the reference totals in the bundle"
+        if observed and snapshot.exists():
+            record["value_column"] = column_with(snapshot, tables, self.day, observed)
+        return {k: v for k, v in record.items() if v not in (None, "")}
+

@@ -2,24 +2,23 @@ from __future__ import annotations
 
 import hashlib
 import time
-from pathlib import Path
 
-import yaml
-
+from dual_llm.llm_client import PROMPTS_DIR, PROMPTS_SENT, _model_config, reset_usage, resolved_model, usage
 from schemas.reasoning_trace import UsageMetrics
 
 
 class UsageTracker:
-    def __init__(self, model_config_path: str | Path = "config/model_config.yaml") -> None:
-        cfg = yaml.safe_load(Path(model_config_path).read_text(encoding="utf-8"))
-        from dual_llm.llm_client import resolved_model
+    """What this run used: tool calls, tokens, time, and the exact model and prompts it was allowed to call."""
+
+    def __init__(self, limits: dict) -> None:
+        cfg = _model_config()
+        self._limits = limits
+        reset_usage(self._limits["max_tokens_total"])
         provider, model_id = resolved_model()  # one model setting: config, overridden only by SECANT_* env vars
         self._start = time.monotonic()
         prompt_hashes: dict[str, str] = {}
-        prompts_dir = Path("prompts")
-        if prompts_dir.exists():
-            for p in sorted(prompts_dir.glob("*.md")):
-                prompt_hashes[p.name] = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+        for name in PROMPTS_SENT:
+            prompt_hashes[f"{name}.md"] = hashlib.sha256((PROMPTS_DIR / f"{name}.md").read_bytes()).hexdigest()[:16]
 
         self.metrics = UsageMetrics(
             provider=provider,
@@ -37,6 +36,15 @@ class UsageTracker:
     def record_loopback(self) -> None:
         self.metrics.loopback_count += 1
 
+    def budget_spent(self) -> str | None:
+        """None while calls may continue, otherwise which limit was reached."""
+        if self.metrics.total_tool_calls >= self._limits["max_tool_calls"]:
+            return "tool-call budget reached"
+        if time.monotonic() - self._start >= self._limits["wall_clock_seconds"]:
+            return "wall-clock budget reached"
+        return None
+
     def finalize(self) -> UsageMetrics:
+        self.metrics.total_tokens, self.metrics.llm_calls_answered = usage()
         self.metrics.wall_clock_seconds = round(time.monotonic() - self._start, 4)
         return self.metrics

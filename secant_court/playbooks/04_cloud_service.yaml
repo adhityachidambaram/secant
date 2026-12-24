@@ -1,8 +1,0 @@
-domain: "4 GCP service degradation or misconfiguration"
-family: service
-patterns: ['\b50[0234]\b', 'service unavailable', 'backend error in region', 'internal error']
-shared_by: region
-suspect_kinds: []
-fixes: [wait, config, escalate]
-validate: sibling jobs in the same region succeed again; provider status page checked by a person
-vocabulary: [quota, capacity, region, zone, outage, unavailable, degraded, throttle, backend]

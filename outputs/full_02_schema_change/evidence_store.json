@@ -1,0 +1,158 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-24T14:45:54.088278Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "cobalt_delta_73",
+      "inspected_nodes": [
+        "cobalt_delta_73",
+        "lumen_harbor_65",
+        "zenith_aurora_41",
+        "orbit_cargo_20",
+        "vector_onyx_14",
+        "nimbus_delta_87",
+        "quartz_harbor_95",
+        "kite_harbor_67",
+        "lumen_quartz_56",
+        "lotus_aurora_56",
+        "zenith_harbor_61"
+      ],
+      "nodes": [
+        {
+          "id": "cobalt_delta_73",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_harbor_65",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_aurora_41",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "orbit_cargo_20",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "vector_onyx_14",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "nimbus_delta_87",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_harbor_95",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "kite_harbor_67",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_quartz_56",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "lotus_aurora_56",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_harbor_61",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "kite_harbor_67"
+      ],
+      "earliest_divergent_node": "kite_harbor_67"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"kite_harbor_67\"], \"earliest_divergent_node\": \"kite_harbor_67\", \"inspected_nodes\": [\"cobalt_delta_73\", \"lumen_harbor_65\", \"zenith_aurora_41\", \"orbit_cargo_20\", \"vector_onyx_14\", \"nimbus_delta_87\", \"quartz_harbor_95\", \"kite_harbor_67\", \"lumen_quartz_56\", \"lotus_aurora_56\", \"zenith_harbor_61\"], \"nodes\": [{\"id\": \"cobalt_delta_73\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"lumen_harbor_65\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"zenith_aurora_41\", \"sch",
+    "sha256": "3b786ce27ad6576a100ffac52342df4081d1a6a4e4f37cac33d18ffa11ae864d"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-24T14:45:54.091883Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "cobalt_delta_73",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"cobalt_delta_73\", \"metadata\": {}}",
+    "sha256": "a6f5d5768a4756cba44118978c04b93c5fa748dc59594b85408c3b124f4e70e5"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "fetch_git_diffs",
+    "tool_name": "fetch_git_diffs",
+    "collected_at": "2026-12-24T14:45:54.094946Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "repo": null,
+      "diffs": [
+        {
+          "commit": "febe9857ea",
+          "component": "orbit_cargo_20",
+          "msg": "Producer changed type of ember_lotus_77 from integer to text",
+          "files": [
+            "contracts/orbit_cargo_20.yaml"
+          ],
+          "timestamp": "2026-12-21T00:05:00"
+        },
+        {
+          "commit": "6962e6288c",
+          "component": "cobalt_delta_73",
+          "msg": "Dashboard cache ttl 300 -> 600",
+          "files": [
+            "config/cobalt_delta_73.yaml"
+          ],
+          "timestamp": "2026-12-21T03:05:00"
+        }
+      ]
+    },
+    "raw_snippet": "{\"diffs\": [{\"commit\": \"febe9857ea\", \"component\": \"orbit_cargo_20\", \"files\": [\"contracts/orbit_cargo_20.yaml\"], \"msg\": \"Producer changed type of ember_lotus_77 from integer to text\", \"timestamp\": \"2026-12-21T00:05:00\"}, {\"commit\": \"6962e6288c\", \"component\": \"cobalt_delta_73\", \"files\": [\"config/cobalt_delta_73.yaml\"], \"msg\": \"Dashboard cache ttl 300 -> 600\", \"timestamp\": \"2026-12-21T03:05:00\"}], \"repo\": null}",
+    "sha256": "e1444b4f5fc7f0ab06d30cf2180be105e89b924913b5bc5b0434c8d25c611bd9"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-24T14:45:54.098192Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "kite_harbor_67",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"kite_harbor_67\", \"metadata\": {}}",
+    "sha256": "17a20adff8525dd92d62110f204fc46ff03c86889ec14023a4a2e9710f5ae978"
+  }
+}

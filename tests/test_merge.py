@@ -86,8 +86,8 @@ def test_adapter_writes_a_court_bundle_and_lists_its_assumptions(tmp_path):
 
 def test_engine_code_names_no_tables():
     names = ("orders", "customers", "fx_used", "fx_reference", "payments")
-    for f in list((ROOT / "p2").glob("*.py")) + list((ROOT / "agent").glob("*.py")) + list((ROOT / "harness").glob("*.py")):
-        text = f.read_text()
+    for f in [*(ROOT / "agent").glob("*.py"), *(ROOT / "harness").glob("*.py"), *(ROOT / "secant_court").glob("*.py")]:
+        text = f.read_text(encoding="utf-8")
         for n in names:
             assert not re.search(rf"\b(FROM|JOIN)\s+{n}\b", text, re.I), f"{f.name} names table {n}"
 

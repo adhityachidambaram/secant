@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chg-85102",
+  "at": "2026-12-19T16:29:00",
+  "kind": "deploy",
+  "target": "stage_cobalt_relay_81",
+  "summary": "New ranking formula for the partner page",
+  "before": null,
+  "after": null,
+  "commit": "479f879",
+  "file": "deploy/stage_cobalt_relay_81.yaml"
+ },
+ {
+  "id": "chg-18931",
+  "at": "2026-12-19T16:56:00",
+  "kind": "config",
+  "target": "model_harbor_summit_38",
+  "summary": "Raise worker memory from 4 to 6 GiB",
+  "before": "4",
+  "after": "6",
+  "commit": "92e6eb1",
+  "file": "config/model_harbor_summit_38.yaml"
+ },
+ {
+  "id": "chg-25940",
+  "at": "2026-12-20T19:45:00",
+  "kind": "sql",
+  "target": "model_harbor_summit_38",
+  "summary": "Online model server: read reference values once at start-up",
+  "before": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM falcon_aurora_26_clean c\nJOIN vector_orbit_62_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN lotus_ember_18_shops s ON s.shop = c.shop\nGROUP BY 1",
+  "after": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM falcon_aurora_26_clean c\nJOIN vector_orbit_62_fx f ON f.cur = c.cur AND f.day = '2026-12-01'\nJOIN lotus_ember_18_shops s ON s.shop = c.shop\nGROUP BY 1",
+  "commit": "731281b",
+  "file": "sql/model_harbor_summit_38.sql"
+ }
+]

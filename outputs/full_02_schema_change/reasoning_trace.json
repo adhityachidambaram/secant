@@ -1,0 +1,383 @@
+{
+  "trace_id": "trace-152685288cae",
+  "bundle_id": "full_02_schema_change",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:02_schema_contract_change",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Classified as 02_schema_contract_change (playbook-vocabulary score 1.00) from signal 'freshness on dashboard:billed_total'.",
+      "timestamp": "2026-12-24T14:45:54.077032Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "62d42305460d164ae45c1034e5c9df62cbc780e4f299724873c84f240a48872b"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:02_schema_contract_change",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.085037Z",
+      "prev_hash": "62d42305460d164ae45c1034e5c9df62cbc780e4f299724873c84f240a48872b",
+      "step_hash": "385f5c933c3b8f6d5e117110d1f4a5a5c8a3cb4da61912d50bf961c4ed4bdda7"
+    },
+    {
+      "step_index": 3,
+      "phase": "investigate",
+      "action": "executed:get_lineage",
+      "tool_name": "get_lineage",
+      "args_hash": "3254daaac88b1688",
+      "evidence_ids": [
+        "ev-001"
+      ],
+      "notes": "edn_isolated",
+      "timestamp": "2026-12-24T14:45:54.091799Z",
+      "prev_hash": "385f5c933c3b8f6d5e117110d1f4a5a5c8a3cb4da61912d50bf961c4ed4bdda7",
+      "step_hash": "ad60af17450f0eb0d86ec02c64a906d78df1525e272bc4a9fc54c3f9340b1ac4"
+    },
+    {
+      "step_index": 4,
+      "phase": "investigate",
+      "action": "executed:get_metadata",
+      "tool_name": "get_metadata",
+      "args_hash": "981a81ad53ff088e",
+      "evidence_ids": [
+        "ev-002"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:54.094844Z",
+      "prev_hash": "ad60af17450f0eb0d86ec02c64a906d78df1525e272bc4a9fc54c3f9340b1ac4",
+      "step_hash": "6fc43db66de444de80d70e5eb19020591b788b735c0b3e048698e60cc59ed17e"
+    },
+    {
+      "step_index": 5,
+      "phase": "investigate",
+      "action": "executed:fetch_git_diffs",
+      "tool_name": "fetch_git_diffs",
+      "args_hash": "44136fa355b3678a",
+      "evidence_ids": [
+        "ev-003"
+      ],
+      "notes": "recent_diffs_found",
+      "timestamp": "2026-12-24T14:45:54.098005Z",
+      "prev_hash": "6fc43db66de444de80d70e5eb19020591b788b735c0b3e048698e60cc59ed17e",
+      "step_hash": "190307ccae8ae40e4403f51425470c0945dcff4e295c696d172bec115626b9de"
+    },
+    {
+      "step_index": 6,
+      "phase": "investigate",
+      "action": "executed:get_metadata",
+      "tool_name": "get_metadata",
+      "args_hash": "856b53887cf84061",
+      "evidence_ids": [
+        "ev-004"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "190307ccae8ae40e4403f51425470c0945dcff4e295c696d172bec115626b9de",
+      "step_hash": "c5d8cbde4a62c0b4ce0bb70e05df22634100dcd8835082e610ff6d9f8bb9cfbf"
+    },
+    {
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert ALR-5969 on cobalt_delta_73 (freshness); ledger 322221.53, observed None",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "c5d8cbde4a62c0b4ce0bb70e05df22634100dcd8835082e610ff6d9f8bb9cfbf",
+      "step_hash": "08c3e724c2cf0ce459462b6bfe080ccc548a3db1f7ce605305a7021026a2f863"
+    },
+    {
+      "step_index": 8,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:change:c1-511",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E1"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "08c3e724c2cf0ce459462b6bfe080ccc548a3db1f7ce605305a7021026a2f863",
+      "step_hash": "d0752ee9bc9262676fc635683c7ca54350d801e53066ff046df806a6fde7a41e"
+    },
+    {
+      "step_index": 9,
+      "phase": "diagnose",
+      "action": "test:change:c1-511:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "d0752ee9bc9262676fc635683c7ca54350d801e53066ff046df806a6fde7a41e",
+      "step_hash": "9611edee6df802b82953d5c0f2532c0936e841665a656a141866d349357d0d24"
+    },
+    {
+      "step_index": 10,
+      "phase": "diagnose",
+      "action": "test:change:c1-511:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via kite_harbor_67",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "9611edee6df802b82953d5c0f2532c0936e841665a656a141866d349357d0d24",
+      "step_hash": "5128e01eec12035c8bbeaaf3178eb98e384500ed4e8350d9899b8266014e8e65"
+    },
+    {
+      "step_index": 11,
+      "phase": "diagnose",
+      "action": "test:change:c1-511:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "orbit_cargo_20: no rows for the day",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "5128e01eec12035c8bbeaaf3178eb98e384500ed4e8350d9899b8266014e8e65",
+      "step_hash": "aa5147dd6e1f4b269ed4c0b2f84f4a4c7fef6f706d036c52f2d0e2edf6491166"
+    },
+    {
+      "step_index": 12,
+      "phase": "diagnose",
+      "action": "test:change:c1-511:LINK:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "the change names what the error on kite_harbor_67 names",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "aa5147dd6e1f4b269ed4c0b2f84f4a4c7fef6f706d036c52f2d0e2edf6491166",
+      "step_hash": "6094c5ea91c99feb35a5a14c6a428e7463c2f57fd3b53bb4f0df72cba36bb737"
+    },
+    {
+      "step_index": 13,
+      "phase": "diagnose",
+      "action": "test:change:c1-511:T5:NOT_TESTABLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "current SQL does not run on the copy: it gives no total for the day",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "6094c5ea91c99feb35a5a14c6a428e7463c2f57fd3b53bb4f0df72cba36bb737",
+      "step_hash": "13675933a288349503c5a46b48b45d8824b632bb8f7a76a9b25adc74a6a6b151"
+    },
+    {
+      "step_index": 14,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:change:c1-511:CONFIRMED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "13675933a288349503c5a46b48b45d8824b632bb8f7a76a9b25adc74a6a6b151",
+      "step_hash": "1bc7e4079345a82d619d2709dfd938fcd7aff17c1e196cdee0e6f1fe5558f492"
+    },
+    {
+      "step_index": 15,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:change:c2-124",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E2"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "1bc7e4079345a82d619d2709dfd938fcd7aff17c1e196cdee0e6f1fe5558f492",
+      "step_hash": "90d8460405d4958e53bfa172a81e2f3c5fd6525d28ece30d53db8652e7a4db12"
+    },
+    {
+      "step_index": 16,
+      "phase": "diagnose",
+      "action": "test:change:c2-124:T1:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened after the alert",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "90d8460405d4958e53bfa172a81e2f3c5fd6525d28ece30d53db8652e7a4db12",
+      "step_hash": "1a56357c79837b5b7d9d74b2146afd8cb0cca416090fac69cd781693db1f2839"
+    },
+    {
+      "step_index": 17,
+      "phase": "diagnose",
+      "action": "test:change:c2-124:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via cobalt_delta_73",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "1a56357c79837b5b7d9d74b2146afd8cb0cca416090fac69cd781693db1f2839",
+      "step_hash": "9f843345bcba29923994fc126124a966b2ee8bddb6166cb93050d74a32379072"
+    },
+    {
+      "step_index": 18,
+      "phase": "diagnose",
+      "action": "test:change:c2-124:T3:NOT_TESTABLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "no metrics for its outputs",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "9f843345bcba29923994fc126124a966b2ee8bddb6166cb93050d74a32379072",
+      "step_hash": "734ca1f8d22ee978ce6c074936f7dee64f3492631bf42c13eedf4a5a9c8e1f9b"
+    },
+    {
+      "step_index": 19,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:change:c2-124:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "734ca1f8d22ee978ce6c074936f7dee64f3492631bf42c13eedf4a5a9c8e1f9b",
+      "step_hash": "55016335d908399d0153a5b565f83974599f04782b35c03049cdcc29d07edc8f"
+    },
+    {
+      "step_index": 20,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:kite_harbor_67",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E3"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "55016335d908399d0153a5b565f83974599f04782b35c03049cdcc29d07edc8f",
+      "step_hash": "f8f3cda6e084955093cb293fffe996e5ca04153589b82ec20c85a9cc041a343a"
+    },
+    {
+      "step_index": 21,
+      "phase": "diagnose",
+      "action": "test:job:kite_harbor_67:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "f8f3cda6e084955093cb293fffe996e5ca04153589b82ec20c85a9cc041a343a",
+      "step_hash": "0915a743a3aa38859a77dd6622f734d7f0b4306abd61e69042142fa9bc3e425c"
+    },
+    {
+      "step_index": 22,
+      "phase": "diagnose",
+      "action": "test:job:kite_harbor_67:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via kite_harbor_67",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "0915a743a3aa38859a77dd6622f734d7f0b4306abd61e69042142fa9bc3e425c",
+      "step_hash": "89fca022bd8aa33b35558505fd037c8973023ba717fa946ba368f9068429039a"
+    },
+    {
+      "step_index": 23,
+      "phase": "diagnose",
+      "action": "test:job:kite_harbor_67:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "orbit_cargo_20: no rows for the day",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "89fca022bd8aa33b35558505fd037c8973023ba717fa946ba368f9068429039a",
+      "step_hash": "9919d18964d2ea69d6c1140a8a06f67377df51163e38e82f97731c1277ae69a4"
+    },
+    {
+      "step_index": 24,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:kite_harbor_67:SYMPTOM",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "change:c1-511",
+      "timestamp": "2026-12-24T14:45:54.100958Z",
+      "prev_hash": "9919d18964d2ea69d6c1140a8a06f67377df51163e38e82f97731c1277ae69a4",
+      "step_hash": "f0d77796e4c68381b885b415efa286fff39646fa4030ca69c3ced5c6d1c86f30"
+    },
+    {
+      "step_index": 25,
+      "phase": "diagnose",
+      "action": "court:ROOT_CAUSE:change:c1-511",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.605577Z",
+      "prev_hash": "f0d77796e4c68381b885b415efa286fff39646fa4030ca69c3ced5c6d1c86f30",
+      "step_hash": "33707d1e28b3fc92900baa3d0b124f38ee4b2a7b73b25cfbb565b659487842db"
+    },
+    {
+      "step_index": 26,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:54.606423Z",
+      "prev_hash": "33707d1e28b3fc92900baa3d0b124f38ee4b2a7b73b25cfbb565b659487842db",
+      "step_hash": "cca66138348ae26d007dfbbc0a40ad16bf6dc617fd2abdb345dd3ccb0d2a7318"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool_name": "get_lineage",
+      "args_hash": "3254daaac88b1688",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:54.089473Z"
+    },
+    {
+      "tool_name": "get_metadata",
+      "args_hash": "981a81ad53ff088e",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:54.092053Z"
+    },
+    {
+      "tool_name": "fetch_git_diffs",
+      "args_hash": "44136fa355b3678a",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:54.095277Z"
+    },
+    {
+      "tool_name": "get_metadata",
+      "args_hash": "856b53887cf84061",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:54.098302Z"
+    }
+  ],
+  "usage": {
+    "provider": "gemini",
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
+    },
+    "wall_clock_seconds": 0.5309,
+    "total_tool_calls": 4,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-9d08ce51aa53"
+  }
+}

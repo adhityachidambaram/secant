@@ -1,0 +1,35 @@
+[
+ {
+  "id": "chg-57431",
+  "at": "2026-12-19T20:37:00",
+  "kind": "deploy",
+  "target": "stage_harbor_falcon_60",
+  "summary": "New ranking formula for the partner page",
+  "before": null,
+  "after": null,
+  "commit": "febddbe",
+  "file": "deploy/stage_harbor_falcon_60.yaml"
+ },
+ {
+  "id": "chg-75260",
+  "at": "2026-12-20T10:42:00",
+  "kind": "deploy",
+  "target": "load_harbor_onyx_16",
+  "summary": "Bump the logging library",
+  "before": null,
+  "after": null,
+  "commit": "c1ef2ee",
+  "file": "deploy/load_harbor_onyx_16.yaml"
+ },
+ {
+  "id": "chg-83553",
+  "at": "2026-12-21T01:30:00",
+  "kind": "script",
+  "target": "image-registry",
+  "summary": "Scheduled cleanup: remove machine images older than 90 days",
+  "before": null,
+  "after": null,
+  "commit": "996349c",
+  "file": "script/image-registry.yaml"
+ }
+]

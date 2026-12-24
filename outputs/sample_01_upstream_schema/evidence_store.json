@@ -3,7 +3,7 @@
     "evidence_id": "ev-001",
     "source": "get_lineage",
     "tool_name": "get_lineage",
-    "collected_at": "2026-12-23T05:08:35.884266Z",
+    "collected_at": "2026-12-24T14:45:49.840919Z",
     "taint": "trusted_metadata",
     "redacted": false,
     "injection_flagged": false,
@@ -15,6 +15,23 @@
         "stg_customers",
         "raw_customers"
       ],
+      "nodes": [
+        {
+          "id": "mart_orders",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "stg_customers",
+          "status": "DEGRADED",
+          "schema_changed": null
+        },
+        {
+          "id": "raw_customers",
+          "status": "FAILED",
+          "schema_changed": true
+        }
+      ],
       "divergent_nodes": [
         "mart_orders",
         "stg_customers",
@@ -22,14 +39,14 @@
       ],
       "earliest_divergent_node": "raw_customers"
     },
-    "raw_snippet": "{\"divergent_nodes\": [\"mart_orders\", \"stg_customers\", \"raw_customers\"], \"earliest_divergent_node\": \"raw_customers\", \"inspected_nodes\": [\"mart_orders\", \"stg_customers\", \"raw_customers\"], \"target_node\": \"mart_orders\"}",
-    "sha256": "0b698d9c3a827da0596103f63d79eda4f0bd979ee57164489e32585d3da0d00c"
+    "raw_snippet": "{\"divergent_nodes\": [\"mart_orders\", \"stg_customers\", \"raw_customers\"], \"earliest_divergent_node\": \"raw_customers\", \"inspected_nodes\": [\"mart_orders\", \"stg_customers\", \"raw_customers\"], \"nodes\": [{\"id\": \"mart_orders\", \"schema_changed\": null, \"status\": \"FAILED\"}, {\"id\": \"stg_customers\", \"schema_changed\": null, \"status\": \"DEGRADED\"}, {\"id\": \"raw_customers\", \"schema_changed\": true, \"status\": \"FAILED\"}], \"target_node\": \"mart_orders\"}",
+    "sha256": "29d55c3cdc2fe5d2826712e3e6c3356d7caff137c0e5ec4c5a1cb46c1ea83ab2"
   },
   "ev-002": {
     "evidence_id": "ev-002",
     "source": "get_metadata",
     "tool_name": "get_metadata",
-    "collected_at": "2026-12-23T05:08:35.934737Z",
+    "collected_at": "2026-12-24T14:45:49.843817Z",
     "taint": "untrusted_external",
     "redacted": false,
     "injection_flagged": false,
@@ -45,7 +62,7 @@
     "evidence_id": "ev-003",
     "source": "fetch_git_diffs",
     "tool_name": "fetch_git_diffs",
-    "collected_at": "2026-12-23T05:08:35.935588Z",
+    "collected_at": "2026-12-24T14:45:49.845741Z",
     "taint": "untrusted_external",
     "redacted": false,
     "injection_flagged": false,
@@ -62,5 +79,26 @@
     },
     "raw_snippet": "{\"diffs\": [{\"commit\": \"abc1234\", \"msg\": \"rename customer_tier to tier_v2\", \"repo\": \"data-models\"}], \"repo\": null}",
     "sha256": "8713890510023098fa8f769c2044634885df186da2710bd70df96b844afb189d"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-24T14:45:49.847547Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "raw_customers",
+      "metadata": {
+        "columns": [
+          "id",
+          "tier_v2"
+        ]
+      }
+    },
+    "raw_snippet": "{\"entity_id\": \"raw_customers\", \"metadata\": {\"columns\": [\"id\", \"tier_v2\"]}}",
+    "sha256": "97b4f40f90dbcb30581a87927d2207c125afcd858e092878aed6e53fce8412b1"
   }
 }

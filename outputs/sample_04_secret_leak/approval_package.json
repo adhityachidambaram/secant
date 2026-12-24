@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-b5badacf9702",
+  "package_id": "pkg-c0fc4974dbee",
   "bundle_id": "sample_04_secret_leak",
-  "generated_at": "2026-12-23T05:08:36.187297Z",
+  "generated_at": "2026-12-24T14:45:50.597730Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -10,12 +10,12 @@
     ],
     "failure_class": "05_auth_permissions_connectivity",
     "severity": "CRITICAL",
-    "first_affected_component": "billing_sync",
-    "rationale": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 1.02) from signal '401 Unauthorized key mismatch in billing_sync'."
+    "first_affected_component": "build_billing_sync",
+    "rationale": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 2.75) from signal '401 Unauthorized key mismatch in billing_sync'. Measured: no observed value or reference to size the gap; no failed or partial jobs."
   },
   "diagnosis": {
     "symptom_summary": "Authentication failed due to rotated API key",
-    "root_cause_summary": "Confirmed under Authentication, Permissions, or Connectivity; see verified claims and evidence.",
+    "root_cause_summary": "The evidence fits Authentication, Permissions, or Connectivity, but does not name the change behind it.",
     "earliest_divergent_node": null,
     "causal_chain": [
       "billing_sync"
@@ -26,7 +26,7 @@
         "claim_type": "entity_state",
         "verified": true,
         "status": "VERIFIED",
-        "rendered_text": "Log entry logged_error: '401 Unauthorized using api_key=<REDACTED_KEY_1> for <REDACTED_EMAIL_1>'",
+        "rendered_text": "The last error in the log reads '401 Unauthorized using api_key=<REDACTED_KEY_1> for <REDACTED_EMAIL_1>'.",
         "cited_evidence_ids": [
           "ev-001"
         ],
@@ -38,22 +38,22 @@
       {
         "hypothesis_id": "h-1",
         "statement": "Secret or API key rotated in one service but stale in another",
-        "check": "auth_error_logged",
+        "check": "credential_error_logged",
         "status": "CONFIRMED",
         "supporting_evidence_ids": [
           "ev-001"
         ],
         "refuting_evidence_ids": [],
-        "notes": "check auth_error_logged"
+        "notes": "check credential_error_logged"
       },
       {
         "hypothesis_id": "h-2",
         "statement": "IAM role or firewall rule revoked required access",
-        "check": null,
+        "check": "permission_error_logged",
         "status": "INCONCLUSIVE",
         "supporting_evidence_ids": [],
         "refuting_evidence_ids": [],
-        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+        "notes": "No check result; the Court's tests decide."
       }
     ],
     "confidence_score": 0.45,
@@ -65,30 +65,28 @@
     ],
     "tool_failures": []
   },
-  "remediation_recommendation": {
-    "target_repo": null,
-    "target_file": null,
-    "proposed_change": "Evidence does not settle the cause; send back for more investigation or escalate.",
-    "risks": [],
-    "blast_radius": "unknown",
-    "validation_plan": [
-      "re-run the Court once the missing evidence is added: data-quality metrics, change history, independent reference for the expected value (ledger)"
-    ],
-    "rollback_plan": "nothing applied; nothing to roll back"
-  },
+  "remediation_recommendation": null,
   "proposed_draft_playbook": null,
   "redaction_summary": {
     "REDACTED_KEY": 2,
     "REDACTED_EMAIL": 1
   },
   "injection_flags": [],
-  "p2_attribution": null,
   "court": {
     "verdict": "LIKELY_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "build_billing_sync",
+      "metric": null,
+      "reported": null,
+      "kind": "failure",
+      "alerted_at": "2026-12-21T10:15:00"
+    },
     "root": "job:build_billing_sync",
+    "domain": "8 Data-quality or unexpected source data",
     "confidence": 0.45,
     "band": "LOW",
-    "calibrated_p": 0.8707,
+    "calibrated_p": 0.484,
     "outcome": "INCONCLUSIVE",
     "missing_evidence": [
       "data-quality metrics",
@@ -98,18 +96,20 @@
     "closure": {
       "passed": false,
       "reasons": [
-        "tables on the path without metrics: ['billing_sync']"
+        "no measurements of billing_sync, on the way to the report"
       ]
     },
     "reference": {
       "kind": "none (no ledger and no history)",
-      "value": 1.0
+      "value": 1.0,
+      "within": 0.005
     },
     "replay_scope": {
       "replayed": [
-        "stored SQL before and after a change",
-        "earlier table schema",
-        "source rows filtered back to the earlier day"
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
       ],
       "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
       "never_replayed": [
@@ -123,32 +123,139 @@
     },
     "severity": {
       "level": "SEV2",
-      "reason": "no observed value or reference to size the gap; 0 failed or partial job(s)"
+      "reason": "no observed value or reference to size the gap; no failed or partial jobs"
     },
     "injection_flags": [],
-    "secrets_masked": 3,
+    "secrets_masked": 2,
     "run": {
-      "version": "0.4.0",
-      "code_config_sha256": "9383c972484d26df",
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
       "playbooks": 9,
-      "model": "none (deterministic rule floor); a model, if added, is declared in usage.json",
-      "prompts": [
-        "narrator.md",
-        "planner.md"
-      ],
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
       "seed": "not used (no randomness)",
-      "python": "3.13.18",
-      "duckdb": "2.0.1",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
       "budget_seconds": 900
     },
+    "confidence_caps": [
+      {
+        "limit": 0.45,
+        "why": "a whole evidence source is missing"
+      }
+    ],
+    "causal_chain": [
+      "build_billing_sync"
+    ],
+    "blast_radius": [],
+    "rebuild": [
+      "build_billing_sync"
+    ],
+    "causes": [
+      "job:build_billing_sync"
+    ],
+    "first_affected": "build_billing_sync",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job build_billing_sync wrote billing_sync: the report built from it is off. It is the leading suspect; it is not proven. [E2]",
+        "cited": [
+          "E2"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 0,
+      "scan_queries": 0,
+      "bundle_files_read": 9,
+      "replays": 0,
+      "tool_calls": 9,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "sig-04"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of its usual level 1.",
+        "day": "2026-12-21",
+        "tables": [],
+        "value": 1.0,
+        "within": 0.005
+      }
+    ],
+    "suspect_set": {
+      "names": [
+        "job:build_billing_sync"
+      ],
+      "holds_the_cause": 0.915,
+      "measured_on": "177 unsettled built incidents, each judged by a model that never saw its failure family"
+    },
+    "entry_point": null,
+    "lead": null,
     "suspects": {
       "job:build_billing_sync": {
         "verdict": "PLAUSIBLE",
         "tests": {
           "T7c": "SUPPORTS"
-        }
+        },
+        "reasons": {
+          "T7c": "most upstream job whose output billing_sync is abnormal from normal inputs; an unrecorded change likely sits here"
+        },
+        "summary": "output billing_sync abnormal while its inputs were normal; no recorded change explains it",
+        "explained_by": null,
+        "p": 0.484,
+        "evidence": "E2",
+        "name": "Job build_billing_sync",
+        "why": "Possible, not shown: most upstream job whose output billing_sync is abnormal from normal inputs; an unrecorded change likely sits here"
       }
-    }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-21T10:15:00",
+        "kind": "alert",
+        "what": "alert sig-04 fired on build_billing_sync"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "metric",
+        "detail": {
+          "reference": "none (no ledger and no history)",
+          "value": 1.0
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E2",
+        "kind": "lineage",
+        "detail": {
+          "job": "build_billing_sync",
+          "writes": "billing_sync",
+          "unlike_other_days": "the report built from it is off"
+        },
+        "taint": "untrusted"
+      }
+    ]
   },
-  "plan_hash": "55fa7d583ca1bb74b83285d80cdfae3d209e256ba838be8676ef012557338d9a"
+  "scope_level": 1,
+  "evidence_digest": "9621d55c88362c190212ac774b6e81a308f47b1e16638b11999d5a60a5431454",
+  "plan_hash": "39eb4fa14b01515830af81263cd8ad020b888ffb1c7e9c382fd6eb958d19b431"
 }

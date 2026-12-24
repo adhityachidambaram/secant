@@ -1,3 +1,4 @@
+"""The human gate. A package is only ever approved, rejected or sent back by a person; there is no applied state."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -7,10 +8,12 @@ import json
 from agent.state import AgentState
 from guardrails.redactor import SemanticRedactor
 from schemas.approval_package import ApprovalPackage, DiagnosisResult, GateStatus
+from schemas.evidence import EvidenceRecord
 from schemas.playbook_schema import Playbook, PlaybookStatus
 
 
 DECISIONS = ("approve", "reject", "send_back")
+_VOLATILE = {"plan_hash", "generated_at", "collected_at", "occurred_at", "seconds"}
 
 
 class StalePlan(Exception):
@@ -21,11 +24,20 @@ def _digest(*parts) -> str:
     return hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode("utf-8")).hexdigest()
 
 
+def _without_times(value):
+    """Everything except when it was written down: the same incident read twice gives the same hash."""
+    if isinstance(value, dict):
+        return {k: _without_times(v) for k, v in value.items() if k not in _VOLATILE}
+    return [_without_times(v) for v in value] if isinstance(value, list) else value
+
+
 def plan_hash_of(package: ApprovalPackage) -> str:
-    """What the engineer approves: root cause, Court verdict and proposed change. Ids and times are left out."""
-    rem = package.remediation_recommendation.model_dump() if package.remediation_recommendation else None
-    court = {k: (package.court or {}).get(k) for k in ("root", "verdict", "band")}
-    return _digest(package.bundle_id, package.diagnosis.root_cause_summary, court, rem)
+    """What the engineer approves: every field of the package, and through the evidence digest every piece of evidence."""
+    return _digest(_without_times(package.model_dump(mode="json")))
+
+
+def evidence_digest(store: dict[str, EvidenceRecord]) -> str:
+    return _digest(_without_times({k: v.model_dump(mode="json") for k, v in sorted(store.items())}))
 
 
 def record_decision(package: ApprovalPackage, decision: str, reviewer: str, reason: str, plan_hash: str) -> dict:
@@ -34,9 +46,12 @@ def record_decision(package: ApprovalPackage, decision: str, reviewer: str, reas
         raise ValueError(f"decision must be one of {DECISIONS}")
     if not reviewer.strip():
         raise ValueError("a decision needs the reviewer's name")
-    if plan_hash != package.plan_hash:
+    if not reason.strip():
+        raise ValueError("a decision needs a reason")
+    if not plan_hash == package.plan_hash == plan_hash_of(package):  # recomputed: an edited package keeps its old stored hash
         raise StalePlan("the package changed after it was read; read it again before deciding")
-    return dict(decision=decision, reviewer=reviewer, reason=reason, plan_hash=plan_hash, package_id=package.package_id,
+    return dict(decision=decision, reviewer=reviewer.strip(), reason=reason.strip(), plan_hash=plan_hash, package_id=package.package_id,
+                at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 note="Secant applies nothing. An approved plan is carried out by the engineer outside the agent.")
 
 

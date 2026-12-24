@@ -1,7 +1,7 @@
 {
   "package_id": "pkg-93bf2b5af3e6",
   "bundle_id": "sample_05_weak_evidence",
-  "generated_at": "2026-12-23T05:08:36.244348Z",
+  "generated_at": "2026-12-24T14:45:50.759692Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -10,8 +10,8 @@
     ],
     "failure_class": "01_data_pipeline_failure",
     "severity": "HIGH",
-    "first_affected_component": "warehouse_load",
-    "rationale": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 1.14) from signal 'Pipeline row count drop in warehouse_load'."
+    "first_affected_component": "build_warehouse_load",
+    "rationale": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 1.67) from signal 'Pipeline row count drop in warehouse_load'. Measured: no observed value or reference to size the gap; no failed or partial jobs."
   },
   "diagnosis": {
     "symptom_summary": "Upstream logs unavailable",
@@ -20,19 +20,7 @@
     "causal_chain": [
       "warehouse_load"
     ],
-    "verified_claims": [
-      {
-        "claim_id": "c-1",
-        "claim_type": "entity_state",
-        "verified": true,
-        "status": "VERIFIED",
-        "rendered_text": "Earliest divergent node isolated_as_edn: None",
-        "cited_evidence_ids": [
-          "ev-001"
-        ],
-        "failure_reason": null
-      }
-    ],
+    "verified_claims": [],
     "unverified_claims": [],
     "hypotheses": [
       {
@@ -54,7 +42,7 @@
         "notes": "No check result; the Court's tests decide."
       }
     ],
-    "confidence_score": 0.45,
+    "confidence_score": 0.4,
     "confidence_band": "LOW",
     "missing_evidence": [
       "get_logs: 404 Log archive not retained",
@@ -68,31 +56,29 @@
         "source": "get_logs",
         "tool_name": "get_logs",
         "reason": "404 Log archive not retained",
-        "occurred_at": "2026-12-23T05:08:36.207174Z"
+        "occurred_at": "2026-12-24T14:45:50.694105Z"
       }
     ]
   },
-  "remediation_recommendation": {
-    "target_repo": null,
-    "target_file": null,
-    "proposed_change": "Evidence does not settle the cause; send back for more investigation or escalate.",
-    "risks": [],
-    "blast_radius": "unknown",
-    "validation_plan": [
-      "re-run the Court once the missing evidence is added: data-quality metrics, change history, logs, independent reference for the expected value (ledger)"
-    ],
-    "rollback_plan": "nothing applied; nothing to roll back"
-  },
+  "remediation_recommendation": null,
   "proposed_draft_playbook": null,
   "redaction_summary": {},
   "injection_flags": [],
-  "p2_attribution": null,
   "court": {
     "verdict": "LIKELY_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "build_warehouse_load",
+      "metric": null,
+      "reported": null,
+      "kind": "failure",
+      "alerted_at": "2026-12-21T10:20:00"
+    },
     "root": "job:build_warehouse_load",
+    "domain": "8 Data-quality or unexpected source data",
     "confidence": 0.45,
     "band": "LOW",
-    "calibrated_p": 0.8707,
+    "calibrated_p": 0.471,
     "outcome": "INCONCLUSIVE",
     "missing_evidence": [
       "data-quality metrics",
@@ -103,18 +89,20 @@
     "closure": {
       "passed": false,
       "reasons": [
-        "tables on the path without metrics: ['warehouse_load']"
+        "no measurements of warehouse_load, on the way to the report"
       ]
     },
     "reference": {
       "kind": "none (no ledger and no history)",
-      "value": 1.0
+      "value": 1.0,
+      "within": 0.005
     },
     "replay_scope": {
       "replayed": [
-        "stored SQL before and after a change",
-        "earlier table schema",
-        "source rows filtered back to the earlier day"
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
       ],
       "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
       "never_replayed": [
@@ -128,32 +116,139 @@
     },
     "severity": {
       "level": "SEV2",
-      "reason": "no observed value or reference to size the gap; 0 failed or partial job(s)"
+      "reason": "no observed value or reference to size the gap; no failed or partial jobs"
     },
     "injection_flags": [],
     "secrets_masked": 0,
     "run": {
-      "version": "0.4.0",
-      "code_config_sha256": "9383c972484d26df",
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
       "playbooks": 9,
-      "model": "none (deterministic rule floor); a model, if added, is declared in usage.json",
-      "prompts": [
-        "narrator.md",
-        "planner.md"
-      ],
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
       "seed": "not used (no randomness)",
-      "python": "3.13.18",
-      "duckdb": "2.0.1",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
       "budget_seconds": 900
     },
+    "confidence_caps": [
+      {
+        "limit": 0.45,
+        "why": "a whole evidence source is missing"
+      }
+    ],
+    "causal_chain": [
+      "build_warehouse_load"
+    ],
+    "blast_radius": [],
+    "rebuild": [
+      "build_warehouse_load"
+    ],
+    "causes": [
+      "job:build_warehouse_load"
+    ],
+    "first_affected": "build_warehouse_load",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job build_warehouse_load wrote warehouse_load: the report built from it is off. It is the leading suspect; it is not proven. [E2]",
+        "cited": [
+          "E2"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 0,
+      "scan_queries": 0,
+      "bundle_files_read": 9,
+      "replays": 0,
+      "tool_calls": 9,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "sig-05"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of its usual level 1.",
+        "day": "2026-12-21",
+        "tables": [],
+        "value": 1.0,
+        "within": 0.005
+      }
+    ],
+    "suspect_set": {
+      "names": [
+        "job:build_warehouse_load"
+      ],
+      "holds_the_cause": 0.915,
+      "measured_on": "177 unsettled built incidents, each judged by a model that never saw its failure family"
+    },
+    "entry_point": null,
+    "lead": null,
     "suspects": {
       "job:build_warehouse_load": {
         "verdict": "PLAUSIBLE",
         "tests": {
           "T7c": "SUPPORTS"
-        }
+        },
+        "reasons": {
+          "T7c": "most upstream job whose output warehouse_load is abnormal from normal inputs; an unrecorded change likely sits here"
+        },
+        "summary": "output warehouse_load abnormal while its inputs were normal; no recorded change explains it",
+        "explained_by": null,
+        "p": 0.471,
+        "evidence": "E2",
+        "name": "Job build_warehouse_load",
+        "why": "Possible, not shown: most upstream job whose output warehouse_load is abnormal from normal inputs; an unrecorded change likely sits here"
       }
-    }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-21T10:20:00",
+        "kind": "alert",
+        "what": "alert sig-05 fired on build_warehouse_load"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "metric",
+        "detail": {
+          "reference": "none (no ledger and no history)",
+          "value": 1.0
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E2",
+        "kind": "lineage",
+        "detail": {
+          "job": "build_warehouse_load",
+          "writes": "warehouse_load",
+          "unlike_other_days": "the report built from it is off"
+        },
+        "taint": "untrusted"
+      }
+    ]
   },
-  "plan_hash": "71520ef72b1fc04275ea180c5df13815e9933cd3f486d206f4208f56fa24faaf"
+  "scope_level": 1,
+  "evidence_digest": "75bdc39590895b960fa018b3fbff2f76217e4e678e4a3592891c84467aadcf77",
+  "plan_hash": "bef185bac7100f0ced388c646ff016501ee7bff8b2bfd5ff83c51888414e6f52"
 }

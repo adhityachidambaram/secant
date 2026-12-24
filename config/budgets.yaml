@@ -1,3 +1,7 @@
+# Scope: 1 = diagnose and stop (remediation_recommendation stays null). 2 = also prepare a remedy for a person to approve.
+# SECANT_LEVEL=2 overrides it for one run. Neither level can change anything on the platform.
+level: 1
+
 # Time, Token, and Loop-Back Budgets
 wall_clock_seconds: 900
 max_tool_calls: 40

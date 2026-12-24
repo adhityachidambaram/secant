@@ -5,6 +5,10 @@ temperature: 0.0
 seed: 42
 max_output_tokens: 4096
 timeout_seconds: 60
+context_tokens: 12288
+# A model may tie a change to an error. false: that only moves a lead up, at LOW. Set true only for a model that scores
+# 0 confidently wrong as the links arm of `python -m bench.models` (qwen2.5:3b did not: 3 wrong of 10 settled).
+links_may_settle: false
 
 dual_llm:
   planner:

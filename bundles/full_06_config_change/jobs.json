@@ -1,0 +1,85 @@
+{
+ "load_onyx_aurora_10": {
+  "inputs": [],
+  "outputs": [
+   "vector_summit_97_raw"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "feed.zenith-delta-32.example"
+ },
+ "stage_orbit_relay_28": {
+  "inputs": [
+   "vector_summit_97_raw"
+  ],
+  "outputs": [
+   "cobalt_delta_40_clean"
+  ],
+  "region": "europe-west1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "load_cargo_kite_49": {
+  "inputs": [],
+  "outputs": [
+   "ember_cobalt_40_fx"
+  ],
+  "region": "asia-south1",
+  "account": "svc-ingest",
+  "api": "rates.example"
+ },
+ "sync_delta_lumen_17": {
+  "inputs": [],
+  "outputs": [
+   "falcon_cobalt_21_shops"
+  ],
+  "region": "asia-south1",
+  "account": "svc-crm",
+  "api": null
+ },
+ "model_atlas_pioneer_33": {
+  "inputs": [
+   "cobalt_delta_40_clean",
+   "ember_cobalt_40_fx",
+   "falcon_cobalt_21_shops"
+  ],
+  "outputs": [
+   "aurora_cobalt_61_net"
+  ],
+  "region": "europe-west1",
+  "account": "svc-warehouse",
+  "api": null
+ },
+ "report_zenith_summit_21": {
+  "inputs": [
+   "aurora_cobalt_61_net"
+  ],
+  "outputs": [
+   "dashboard:aurora_cobalt_61_net"
+  ],
+  "region": "europe-west1",
+  "account": "svc-bi",
+  "api": null,
+  "deadline": "05:00"
+ },
+ "load_vector_vector_90": {
+  "inputs": [],
+  "outputs": [
+   "cobalt_onyx_91_refunds"
+  ],
+  "region": "europe-west1",
+  "account": "svc-ingest",
+  "api": "feed.zenith-delta-32.example"
+ },
+ "stage_nimbus_pioneer_32": {
+  "inputs": [
+   "falcon_cobalt_21_shops"
+  ],
+  "outputs": [
+   "harbor_vector_25_ranking"
+  ],
+  "region": "asia-south1",
+  "account": "svc-crm",
+  "api": null
+ }
+}

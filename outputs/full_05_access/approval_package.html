@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-WTC1CywMI39vim/YEuuSt4H0p7z8q/ohKr1LcM0JAjg='; script-src 'sha256-Ix9OywGhGsygGIghMkidc7gcL9YCIjSo9k1SkcYK3d8='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The report for 21 December 2026 was not built | Secant</title>
+  <style>/* The same working paper as the console in web/. Black ink is the ledger, red ink is what is wrong, blue ink is what a person does. */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#dde8e0, #0f1914); --sheet: light-dark(#ffffff, #16241d); --band: light-dark(#eef5f0, #1d2e25); --rule: light-dark(#b9ccbf, #3a5145);
+  --ink: light-dark(#000000, #f4f8f5); --soft: light-dark(#415047, #a9bbb0); --red: light-dark(#b3112b, #ff8a8f); --blue: light-dark(#1c3faa, #a3b8ff); --on-blue: light-dark(#ffffff, #0f1914);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 24px; background: var(--desk); color: var(--ink); font: 400 16px/1.5 Bahnschrift, "DIN Alternate", "DIN 2014", Barlow, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+code, pre { font: 13px/1.55 "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+pre { margin: 8px 0; padding: 12px; max-height: 360px; overflow: auto; background: var(--band); white-space: pre-wrap; }
+summary { cursor: pointer; }
+.paper { max-width: 1180px; margin: 0 auto; padding: 36px 40px 48px; background: var(--sheet); }
+.note { color: var(--soft); font-size: 14px; font-weight: 400; }
+.where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--soft); }
+.state { padding: 5px 14px; border: 1px solid var(--blue); border-radius: 4px; color: var(--blue); }
+h1 { max-width: 24ch; margin: 8px 0 12px; font-size: clamp(27px, 4.4vw, 42px); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-size: 20px; line-height: 1.25; }
+h3 { margin: 20px 0 6px; font-size: 16px; }
+.cause-line, .causes { max-width: 68ch; font-size: 18px; list-style: none; overflow-wrap: anywhere; }
+.many { padding-left: 1.1em; list-style: disc; }
+.many li + li { margin-top: 6px; }
+.narrow { display: none; }
+.standing { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; color: var(--soft); font-size: 15px; list-style: none; }
+.standing b { color: var(--ink); }
+.part { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin-top: 36px; }
+.margin { padding-right: 24px; }
+.margin p { margin-top: 6px; color: var(--soft); font-size: 14px; }
+.work { min-width: 0; padding-left: 28px; border-left: 1px solid var(--rule); }
+.work > * + * { margin-top: 12px; }
+.work p, .work li { max-width: 78ch; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+thead th { color: var(--soft); font-size: 14px; }
+tbody tr:nth-child(odd) { background: var(--band); }
+.suspect td:nth-child(2) { white-space: nowrap; }
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ruler td, .ruler th { vertical-align: middle; }
+.ruler th[scope="row"] { width: 36%; }
+.ruler th .note { display: block; }
+.ruler .plot { width: 36%; padding: 0; text-align: center; }
+.ruler svg { display: block; width: 100%; height: 48px; }
+.ruler .first .number { color: var(--red); font-weight: 700; }
+.ruler .cause th { font-weight: 700; }
+.truth { stroke: var(--ink); stroke-width: 1.5; }
+.way { stroke: var(--soft); stroke-width: 2; }
+.about { stroke: var(--rule); stroke-width: 9; stroke-linecap: round; }
+.lands { fill: var(--sheet); stroke: var(--soft); stroke-width: 2.5; }
+.cause .way { stroke: var(--red); stroke-width: 4; }
+.cause .lands, .first .lands { fill: var(--red); stroke: var(--sheet); }
+.closed { padding-bottom: 1px; border-bottom: 4px double currentColor; font-weight: 700; }
+.events { list-style: none; }
+.events li { display: grid; grid-template-columns: 170px 12px minmax(0, 1fr); gap: 14px; max-width: none; padding: 7px 0; }
+.events .note { display: block; }
+.dot { width: 11px; height: 11px; margin-top: 6px; border: 2px solid var(--soft); border-radius: 50%; }
+.failure .dot, .events .cause .dot { border-color: var(--red); background: var(--red); }
+.alert .dot { border-color: var(--ink); border-radius: 0; background: var(--ink); transform: rotate(45deg); }
+.tag, .flag { color: var(--red); }
+.rest > summary { padding: 9px 0; color: var(--blue); }
+.suspect, .evidence { border-bottom: 1px solid var(--rule); padding: 9px 0; }
+.work > .suspect + .suspect, .work > .evidence + .evidence { margin-top: 0; }
+.suspect summary .note, .evidence summary .note, .flag { margin-left: 12px; }
+.suspect p { margin: 8px 0; }
+.ruled-out { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.evidence.shown { box-shadow: -4px 0 0 var(--blue); padding-left: 12px; }
+.cite { padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; font-size: 13px; text-decoration: none; }
+.plain { padding-left: 1.15em; }
+.only-if { padding-left: 14px; border-left: 4px solid var(--blue); font-weight: 600; }
+.steps { padding-left: 1.4em; }
+.steps li + li { margin-top: 14px; }
+dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 9px 20px; }
+dt { color: var(--soft); }
+dd { overflow-wrap: anywhere; }
+form { display: grid; gap: 8px; max-width: 520px; }
+label { margin-top: 8px; font-weight: 600; }
+input, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--soft); border-radius: 4px; background: var(--sheet); color: inherit; font: inherit; }
+textarea { min-height: 90px; resize: vertical; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+button { padding: 9px 20px; border: 1px solid var(--blue); border-radius: 4px; background: var(--sheet); color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
+button.first { background: var(--blue); color: var(--on-blue); }
+button:disabled { opacity: .55; cursor: default; }
+#message.bad { color: var(--red); }
+@media (max-width: 860px) { body { padding: 0; } .paper { padding: 24px 18px 40px; } .part { grid-template-columns: minmax(0, 1fr); gap: 10px; } .work { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) {
+  .events li { grid-template-columns: 12px minmax(0, 1fr); } .events li > :first-child { grid-column: 2; grid-row: 1; } .events .dot { grid-column: 1; grid-row: 1; } .events li > :last-child { grid-column: 2; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } dd { margin-bottom: 8px; } th, td { padding: 8px 6px; }
+  .narrow { display: block; } .ruler .plot, .ruler .off, .ruler th.number + th.number { display: none; } .ruler th[scope="row"] { width: auto; }
+  .suspect thead { display: none; } .suspect tr, .suspect td { display: block; } .suspect td { padding: 2px 8px; } .suspect tr { padding: 6px 0; } .suspect td:first-child { font-weight: 600; } .suspect td:nth-child(3) { color: var(--soft); }
+}
+@media print { body { padding: 0; background: #fff; } .part { break-inside: auto; } form { display: none; } }
+</style>
+</head>
+<body>
+<article class="paper">
+  <header>
+    <p class="where">full_05_access<b class="state">Waiting for a decision</b></p>
+    <h1>The report for 21 December 2026 was not built</h1>
+    <ul class="causes">
+<li>Commit be49223: “Restrict access to the regional metadata database in all regions”, in config/messaging-service.yaml</li>
+    </ul>
+    <ul class="standing"><li><b>Cause found, medium confidence</b></li><li>Of the test incidents with an answer like this, 99% had it right</li><li>Critical, deadline missed</li><li>Infrastructure or configuration change</li><li>First affected: load_lumen_nimbus_83</li></ul>
+  </header>
+
+
+<section class="part" aria-labelledby="timeline">
+  <div class="margin"><h2 id="timeline">When it happened</h2><p>Changes, failures and the alert, oldest first.</p></div>
+  <div class="work">  <ol class="events">    <li class="change">
+      <span><time datetime="2026-12-20T16:22:00">20 Dec, 16:22</time><span class="note">13 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="">Commit 9932667: Bump the logging library</span></span>
+    </li>
+    <li class="change">
+      <span><time datetime="2026-12-20T20:06:00">20 Dec, 20:06</time><span class="note">9 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="ruled-out">Commit f48d8bc: Add read access for the audit team</span></span>
+    </li>
+    <li class="change">
+      <span><time datetime="2026-12-20T21:00:00">20 Dec, 21:00</time><span class="note">8 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="ruled-out">Commit 5ffbe82: New ranking formula for the partner page</span></span>
+    </li>
+    <li class="cause">
+      <span><time datetime="2026-12-21T00:35:00">21 Dec, 00:35</time><span class="note">5 hours before the alert</span></span><span class="dot"></span>
+      <span><b class="tag">Cause</b> <span class="">Commit be49223: Restrict access to the regional metadata database in all regions</span> <a class="cite" href="#evidence-E4">E4</a></span>
+    </li>
+    <li class="failure">
+      <span><time datetime="2026-12-21T02:00:00">21 Dec, 02:00</time><span class="note">3 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="">load_lumen_nimbus_83 failed: publish failed: 403 permission denied while reading the regional metadata databa</span></span>
+    </li>
+    <li class="failure">
+      <span><time datetime="2026-12-21T02:04:00">21 Dec, 02:04</time><span class="note">3 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="">load_zenith_atlas_53 failed: publish failed: 403 permission denied while reading the regional metadata databa</span></span>
+    </li>
+    <li class="alert">
+      <span><time datetime="2026-12-21T05:10:00">21 Dec, 05:10</time><span class="note"></span></span><span class="dot"></span>
+      <span><span class="">Alert ALR-8234 fired on report_quartz_quartz_77</span></span>
+    </li>
+</ol>
+
+  <dl>
+<dt>How bad it is</dt><dd>SEV1: Report missing for 2026-12-21; 2 failed or partial jobs; SLA breached</dd><dt>Deadline</dt><dd>Missed: report for 2026-12-21 due 05:00; missing at alert time</dd>    <dt>Alerts grouped</dt><dd>ALR-8234</dd>
+<dt>Built from it</dt><dd>model_delta_orbit_47, report_quartz_quartz_77, stage_vector_orbit_14 and dashboard:delta_aurora_95_net</dd>  </dl>
+</div>
+</section>
+
+<section class="part" aria-labelledby="suspects">
+  <div class="margin"><h2 id="suspects">Who could have done it</h2><p>7 suspects, all put through the same tests. One failed test is enough to rule somebody out.</p></div>
+  <div class="work">    <details class="suspect" open>
+    <summary><span class="">Commit be49223</span><span class="note">Cause, 99%</span></summary>
+    <p>Restrict access to the regional metadata database in all regions <a class="cite" href="#evidence-E4">E4</a></p>
+    <p><b>The cause: the change names what the error on load_lumen_nimbus_83 names.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via load_lumen_nimbus_83</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>falcon_harbor_15_raw: no rows for the day</td></tr><tr><td>Does the change name what the error names?</td><td>speaks against it</td><td>The change names what the error on load_lumen_nimbus_83 names</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="">Commit 9932667</span><span class="note">Possible, 7%</span></summary>
+    <p>Bump the logging library <a class="cite" href="#evidence-E1">E1</a></p>
+    <p><b>Possible, not shown: falcon_harbor_15_raw: no rows for the day.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via load_lumen_nimbus_83</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>falcon_harbor_15_raw: no rows for the day</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="">The account svc-ingest</span><span class="note">Downstream, 3%</span></summary>
+    <p>Jobs that use it stopped with access errors <a class="cite" href="#evidence-E6">E6</a></p>
+    <p><b>A result of commit be49223, not a cause of its own.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via load_lumen_nimbus_83</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>falcon_harbor_15_raw: no rows for the day</td></tr><tr><td>Is the error new?</td><td>speaks against it</td><td>Error type never seen on healthy days</td></tr><tr><td>Do other jobs that share it fail the same way?</td><td>speaks against it</td><td>2 of 3 jobs sharing it fail the same way</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="">Job load_lumen_nimbus_83</span><span class="note">Downstream, 3%</span></summary>
+    <p>failed: publish failed: 403 permission denied while reading the regional metadata database <a class="cite" href="#evidence-E5">E5</a></p>
+    <p><b>A result of the account svc-ingest, not a cause of its own.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via load_lumen_nimbus_83</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>falcon_harbor_15_raw: no rows for the day</td></tr><tr><td>Is the error new?</td><td>speaks against it</td><td>Error type never seen on healthy days</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="ruled-out">Job load_zenith_atlas_53</span><span class="note">Ruled out, 1%</span></summary>
+    <p>failed: publish failed: 403 permission denied while reading the regional metadata database <a class="cite" href="#evidence-E7">E7</a></p>
+    <p><b>Ruled out: not upstream of the alerted output.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>rules it out</td><td>Not upstream of the alerted output</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>relay_vector_91_refunds: no rows for the day</td></tr><tr><td>Is the error new?</td><td>speaks against it</td><td>Error type never seen on healthy days</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="ruled-out">Commit f48d8bc</span><span class="note">Ruled out, under 1%</span></summary>
+    <p>Add read access for the audit team <a class="cite" href="#evidence-E2">E2</a></p>
+    <p><b>Ruled out: its outputs match healthy days.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via sync_falcon_onyx_35</td></tr><tr><td>Does what it writes look unusual that day?</td><td>rules it out</td><td>Its outputs match healthy days</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="ruled-out">Commit 5ffbe82</span><span class="note">Ruled out, under 1%</span></summary>
+    <p>New ranking formula for the partner page <a class="cite" href="#evidence-E3">E3</a></p>
+    <p><b>Ruled out: its outputs match healthy days.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>rules it out</td><td>Not upstream of the alerted output</td></tr><tr><td>Does what it writes look unusual that day?</td><td>rules it out</td><td>Its outputs match healthy days</td></tr></tbody>
+    </table>
+  </details>
+
+
+</div>
+</section>
+
+
+<section class="part" aria-labelledby="claims">
+  <div class="margin"><h2 id="claims">What is claimed</h2><p>Every sentence names its evidence.</p></div>
+  <div class="work">  <ul class="plain">
+<li>The job load_lumen_nimbus_83 stopped on 2026-12-21 with: publish failed: 403 permission denied while reading the regional metadata database <a class="cite" href="#evidence-E5">E5</a> </li>
+<li>The commit be49223 made at 2026-12-21T00:35:00 (Restrict access to the regional metadata database in all regions) is the root cause. <a class="cite" href="#evidence-E4">E4</a> </li>
+<li>The first node on the path that went wrong is &#39;load_lumen_nimbus_83&#39;. <a class="cite" href="#evidence-ev-004">ev-004</a> </li>
+<li>The last error in the log reads &#39;publish failed: 403 permission denied while reading the regional metadata database&#39;. <a class="cite" href="#evidence-ev-005">ev-005</a> </li>
+  </ul>
+  <details>
+    <summary>What the playbook suggested checking (2)</summary>
+    <ul class="plain"><li>Secret or API key rotated in one service but stale in another: inconclusive </li><li>IAM role or firewall rule revoked required access: confirmed <a class="cite" href="#evidence-ev-005">ev-005</a> </li></ul>
+  </details>
+</div>
+</section>
+
+<section class="part" aria-labelledby="gaps">
+  <div class="margin"><h2 id="gaps">What is not known</h2><p>What keeps this answer from being surer, and what would settle it.</p></div>
+  <div class="work"><ul class="plain"><li>Not ruled out: commit 9932667</li></ul></div>
+</section>
+
+
+<section class="part" aria-labelledby="fix">
+  <div class="margin"><h2 id="fix">The plan</h2></div>
+  <div class="work"><p>This run was made at level 1: it finds the cause and leaves the repair to people.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="evidence">
+  <div class="margin"><h2 id="evidence">Evidence</h2><p>Secrets are masked. What other people or systems wrote is marked, and nothing in it was followed.</p></div>
+  <div class="work">    <details class="evidence" id="evidence-E1">
+    <summary><b>E1</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;chg-40845&#34;,
+  &#34;at&#34;: &#34;2026-12-20T16:22:00&#34;,
+  &#34;kind&#34;: &#34;deploy&#34;,
+  &#34;target&#34;: &#34;load_lumen_nimbus_83&#34;,
+  &#34;summary&#34;: &#34;Bump the logging library&#34;,
+  &#34;file&#34;: &#34;deploy/load_lumen_nimbus_83.yaml&#34;,
+  &#34;commit&#34;: &#34;9932667&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E2">
+    <summary><b>E2</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;chg-20577&#34;,
+  &#34;at&#34;: &#34;2026-12-20T20:06:00&#34;,
+  &#34;kind&#34;: &#34;permission&#34;,
+  &#34;target&#34;: &#34;sync_falcon_onyx_35&#34;,
+  &#34;summary&#34;: &#34;Add read access for the audit team&#34;,
+  &#34;file&#34;: &#34;permission/sync_falcon_onyx_35.yaml&#34;,
+  &#34;commit&#34;: &#34;f48d8bc&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E3">
+    <summary><b>E3</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;chg-20893&#34;,
+  &#34;at&#34;: &#34;2026-12-20T21:00:00&#34;,
+  &#34;kind&#34;: &#34;deploy&#34;,
+  &#34;target&#34;: &#34;stage_kite_quartz_70&#34;,
+  &#34;summary&#34;: &#34;New ranking formula for the partner page&#34;,
+  &#34;file&#34;: &#34;deploy/stage_kite_quartz_70.yaml&#34;,
+  &#34;commit&#34;: &#34;5ffbe82&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E4">
+    <summary><b>E4</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;chg-91161&#34;,
+  &#34;at&#34;: &#34;2026-12-21T00:35:00&#34;,
+  &#34;kind&#34;: &#34;config&#34;,
+  &#34;target&#34;: &#34;messaging-service&#34;,
+  &#34;summary&#34;: &#34;Restrict access to the regional metadata database in all regions&#34;,
+  &#34;file&#34;: &#34;config/messaging-service.yaml&#34;,
+  &#34;commit&#34;: &#34;be49223&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E5">
+    <summary><b>E5</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;load_lumen_nimbus_83&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;start&#34;: &#34;2026-12-21T02:00:00&#34;,
+  &#34;error&#34;: &#34;publish failed: 403 permission denied while reading the regional metadata database&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E6">
+    <summary><b>E6</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;load_lumen_nimbus_83&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;start&#34;: &#34;2026-12-21T02:00:00&#34;,
+  &#34;error&#34;: &#34;publish failed: 403 permission denied while reading the regional metadata database&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E7">
+    <summary><b>E7</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;load_zenith_atlas_53&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;start&#34;: &#34;2026-12-21T02:04:00&#34;,
+  &#34;error&#34;: &#34;publish failed: 403 permission denied while reading the regional metadata database&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-ev-001">
+    <summary><b>ev-001</b> What get_logs returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+  &#34;entries&#34;: [
+    {
+      &#34;ts&#34;: &#34;2026-12-01T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-02T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-03T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-04T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-05T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-06T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-07T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-08T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-09T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-10T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-11T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-12T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-13T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-14T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-15T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-16T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-17T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-18T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-19T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-20T03:36:00&#34;,
+      &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    }
+  ]
+}</pre>
+<p class="note">SHA-256 <code>9e35cc33ee77f55ca13a2ba74818e040637608be919dd4c5b49ac72037ae70de</code></p>  </details>
+  <details class="evidence" id="evidence-ev-002">
+    <summary><b>ev-002</b> What read_config returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;component&#34;: &#34;report_quartz_quartz_77&#34;,
+  &#34;config&#34;: {}
+}</pre>
+<p class="note">SHA-256 <code>c0922f10bfee8e03e37db49205557db96a3a7b1f3abb8f2bcf5098bee6d020a5</code></p>  </details>
+  <details class="evidence" id="evidence-ev-003">
+    <summary><b>ev-003</b> What search_incidents returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;query&#34;: &#34;&#34;,
+  &#34;incidents&#34;: []
+}</pre>
+<p class="note">SHA-256 <code>4641713b4349fd51d855bf87b40113a1f5b189e074e9b303f1bb5f5dccb97034</code></p>  </details>
+  <details class="evidence" id="evidence-ev-004">
+    <summary><b>ev-004</b> What get_lineage returned</summary>
+    <pre tabindex="0">{
+  &#34;target_node&#34;: &#34;report_quartz_quartz_77&#34;,
+  &#34;inspected_nodes&#34;: [
+    &#34;report_quartz_quartz_77&#34;,
+    &#34;delta_aurora_95_net&#34;,
+    &#34;model_delta_orbit_47&#34;,
+    &#34;kite_zenith_15_clean&#34;,
+    &#34;lumen_kite_43_fx&#34;,
+    &#34;ember_cobalt_11_shops&#34;,
+    &#34;stage_vector_orbit_14&#34;,
+    &#34;load_atlas_atlas_40&#34;,
+    &#34;sync_falcon_onyx_35&#34;,
+    &#34;falcon_harbor_15_raw&#34;,
+    &#34;load_lumen_nimbus_83&#34;
+  ],
+  &#34;nodes&#34;: [
+    {
+      &#34;id&#34;: &#34;report_quartz_quartz_77&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;delta_aurora_95_net&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: false
+    },
+    {
+      &#34;id&#34;: &#34;model_delta_orbit_47&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;kite_zenith_15_clean&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: false
+    },
+    {
+      &#34;id&#34;: &#34;lumen_kite_43_fx&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: false
+    },
+    {
+      &#34;id&#34;: &#34;ember_cobalt_11_shops&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: false
+    },
+    {
+      &#34;id&#34;: &#34;stage_vector_orbit_14&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;load_atlas_atlas_40&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;sync_falcon_onyx_35&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;falcon_harbor_15_raw&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: false
+    },
+    {
+      &#34;id&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;status&#34;: &#34;FAILED&#34;,
+      &#34;schema_changed&#34;: null
+    }
+  ],
+  &#34;divergent_nodes&#34;: [
+    &#34;load_lumen_nimbus_83&#34;
+  ],
+  &#34;earliest_divergent_node&#34;: &#34;load_lumen_nimbus_83&#34;
+}</pre>
+<p class="note">SHA-256 <code>d1eec22478cd02eebadd028978c2f79b9db58ae2e3c99be8e5ce7f4940752f04</code></p>  </details>
+  <details class="evidence" id="evidence-ev-005">
+    <summary><b>ev-005</b> What get_logs returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+  &#34;entries&#34;: [
+    {
+      &#34;ts&#34;: &#34;2026-12-21T02:00:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;ERROR&#34;,
+      &#34;msg&#34;: &#34;publish failed: 403 permission denied while reading the regional metadata database&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-01T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-02T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-03T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-04T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-05T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-06T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-07T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-08T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-09T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-10T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-11T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-12T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-13T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-14T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-15T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-16T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-17T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-18T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-19T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-20T02:06:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;INFO&#34;,
+      &#34;msg&#34;: &#34;run finished&#34;
+    },
+    {
+      &#34;ts&#34;: &#34;2026-12-21T02:00:00&#34;,
+      &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+      &#34;level&#34;: &#34;ERROR&#34;,
+      &#34;msg&#34;: &#34;publish failed: 403 permission denied while reading the regional metadata database&#34;
+    }
+  ]
+}</pre>
+<p class="note">SHA-256 <code>d637b262f0bc53cced4313f95258cbbf12fff39684cce78bb6b564d3286c024b</code></p>  </details>
+  <details class="evidence" id="evidence-ev-006">
+    <summary><b>ev-006</b> What read_config returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;component&#34;: &#34;load_lumen_nimbus_83&#34;,
+  &#34;config&#34;: {}
+}</pre>
+<p class="note">SHA-256 <code>466be38bb13c2c110193493c378231150d0a1af73172fc3ab85c8289d2f4b9f9</code></p>  </details>
+
+
+</div>
+</section>
+
+<section class="part" aria-labelledby="decision">
+  <div class="margin"><h2 id="decision">Decision</h2><p>Secant stops here. It can&#39;t change the platform. You carry out an approved plan yourself.</p></div>
+  <div class="work">  <form id="decide" data-hash="51dccc7b58cf86a478f1c5fa120e314c8ab58cba4ed3d837ad52da7cc768a9a9" data-token="" novalidate>
+    <p>Approving records that you agree with the cause and the plan.</p>
+    <label for="reviewer">Your name</label>
+    <input id="reviewer" name="reviewer" autocomplete="name" maxlength="120">
+    <label for="reason">Reason</label>
+    <textarea id="reason" name="reason" maxlength="2000"></textarea>
+    <div class="buttons">
+<button class="first" value="approve">Approve</button><button value="send_back">Send back</button>      <button value="reject">Reject</button>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="command" hidden><pre tabindex="0"></pre><button type="button" id="copy">Copy command</button></div>
+    <p class="note">Bundle <code>full_05_access</code>, plan <code>51dccc7b58cf86a478f1c5fa120e314c8ab58cba4ed3d837ad52da7cc768a9a9</code></p>
+  </form>
+</div>
+</section>
+</article>
+<script>(() => {
+  const showTarget = () => {
+    document.querySelectorAll(".evidence.shown").forEach((e) => e.classList.remove("shown"));
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target || !target.classList.contains("evidence")) return;
+    for (let fold = target; fold; fold = fold.parentElement.closest("details")) fold.open = true;
+    target.classList.add("shown");
+    target.scrollIntoView({ block: "start" });
+    target.querySelector("summary").focus({ preventScroll: true });
+  };
+  addEventListener("hashchange", showTarget);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) showTarget();
+  });
+  showTarget();
+
+  const form = document.getElementById("decide");
+  const message = document.getElementById("message");
+  const command = document.getElementById("command");
+  const token = form.dataset.token;
+  const say = (text, kind) => { message.textContent = text; message.className = kind || ""; };
+  const quote = (text) => "'" + text.replace(/\s+/g, " ").replace(/[\u2018\u2019\u201a\u201b]/g, "'").replace(/["\u201c\u201d\u201e]/g, "").replace(/'/g, "''") + "'";
+
+  const packagePath = () => {
+    if (location.protocol !== "file:") return "approval_package.json";
+    return decodeURIComponent(location.pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/[^/]*$/, "approval_package.json");
+  };
+
+  const record = async (body) => {
+    const buttons = form.querySelectorAll("button");
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      const reply = await fetch("/decision", { method: "POST", headers: { "Content-Type": "application/json", "X-Secant-Token": token }, body: JSON.stringify(body) });
+      const result = await reply.json();
+      if (!reply.ok) return say(`Not recorded: ${result.error}.`, "bad");
+      say(`Recorded: ${{ approve: "approved", reject: "rejected", send_back: "sent back" }[result.decision]} by ${result.reviewer}. Secant has applied nothing.`, "good");
+    } catch {
+      say("Not recorded: the review server is not answering. Start it again and reload this page.", "bad");
+    } finally {
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const body = { decision: event.submitter.value, reviewer: form.reviewer.value.trim(), reason: form.reason.value.trim(), plan_hash: form.dataset.hash };
+    const empty = !body.reviewer ? form.reviewer : !body.reason ? form.reason : null;
+    if (empty) {
+      say(empty === form.reviewer ? "Enter your name first." : "Enter a reason first.", "bad");
+      return empty.focus();
+    }
+    if (token) return record(body);
+    command.querySelector("pre").textContent = `python -m agent.decide --package ${quote(packagePath())} --decision ${body.decision} --reviewer ${quote(body.reviewer)} --reason ${quote(body.reason)} --plan-hash ${body.plan_hash}`;
+    command.hidden = false;
+    say("Not recorded yet. Run this command in the project folder to record it.");
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const pre = command.querySelector("pre");
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      say("Command copied. It is recorded once you run it.");
+    } catch {
+      getSelection().selectAllChildren(pre);
+      say("Command selected. Press Ctrl+C to copy it.");
+    }
+  });
+})();
+</script>
+</body>
+</html>

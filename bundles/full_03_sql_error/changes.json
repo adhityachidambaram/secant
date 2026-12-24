@@ -1,0 +1,46 @@
+[
+ {
+  "id": "chg-57496",
+  "at": "2026-12-19T18:29:00",
+  "kind": "deploy",
+  "target": "load_aurora_delta_76",
+  "summary": "Bump the logging library",
+  "before": null,
+  "after": null,
+  "commit": "1e02f39",
+  "file": "deploy/load_aurora_delta_76.yaml"
+ },
+ {
+  "id": "chg-69936",
+  "at": "2026-12-20T10:29:00",
+  "kind": "sql",
+  "target": "stage_orbit_onyx_92",
+  "summary": "Reformat the staging query, no logic change",
+  "before": "SELECT id, shop, cur, amount, tax, day\nFROM nimbus_pioneer_77_raw\nWHERE state = 'settled'",
+  "after": "SELECT id, shop, cur, amount, tax, day FROM nimbus_pioneer_77_raw WHERE state = 'settled'",
+  "commit": "ae49b2d",
+  "file": "sql/stage_orbit_onyx_92.sql"
+ },
+ {
+  "id": "chg-52390",
+  "at": "2026-12-20T17:20:00",
+  "kind": "sql",
+  "target": "model_lotus_nimbus_28",
+  "summary": "Commission now follows the new receipt template",
+  "before": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM orbit_kite_11_clean c\nJOIN pioneer_nimbus_86_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN quartz_onyx_36_shops s ON s.shop = c.shop\nGROUP BY 1",
+  "after": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax - c.amount * s.fee / 100.0 * 3) * f.rate), 2) AS net\nFROM orbit_kite_11_clean c\nJOIN pioneer_nimbus_86_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN quartz_onyx_36_shops s ON s.shop = c.shop\nGROUP BY 1",
+  "commit": "9ac9af5",
+  "file": "sql/model_lotus_nimbus_28.sql"
+ },
+ {
+  "id": "chg-90860",
+  "at": "2026-12-20T19:53:00",
+  "kind": "deploy",
+  "target": "stage_vector_vector_50",
+  "summary": "New ranking formula for the partner page",
+  "before": null,
+  "after": null,
+  "commit": "1a902ce",
+  "file": "deploy/stage_vector_vector_50.yaml"
+ }
+]

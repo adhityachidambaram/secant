@@ -1,142 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Secant Approval Package — {{ package.bundle_id }}</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
-    .container { max-width: 960px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
-    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #fef3c7; color: #92400e; }
-    .conf-HIGH { background: #dcfce7; color: #166534; }
-    .conf-MEDIUM { background: #fef9c3; color: #854d0e; }
-    .conf-LOW { background: #fee2e2; color: #991b1b; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; }
-    .label { font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
-    .value { font-size: 15px; font-weight: 600; }
-    details { margin-top: 12px; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; background: #ffffff; }
-    summary { cursor: pointer; font-weight: 600; color: #1e293b; }
-    ul { margin: 8px 0 0 18px; }
-    code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 13px; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '{{ style_hash }}'; script-src '{{ script_hash }}'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>{{ title }} | Secant</title>
+  <style>{{ style }}</style>
 </head>
+{% set plan = package.remediation_recommendation %}
+{% set band = package.diagnosis.confidence_band.value %}
+{% set decided = (decisions|selectattr('plan_hash', 'equalto', package.plan_hash)|list or [none])|last %}
+{% macro cite(id) %}{% if id in evidence_ids %}<a class="cite" href="#evidence-{{ id }}">{{ id }}</a>{% else %}{{ id }}{% endif %}{% endmacro %}
+{% macro folded(rows, line, one, tag="") %}
+{% macro lines(some) %}{% if tag %}<{{ tag }}>{% endif %}{% for x in some %}{{ line(x) }}{% endfor %}{% if tag %}</{{ tag.split()[0] }}>{% endif %}{% endmacro %}
+{{ lines(rows.open) }}
+{% if rows.rest %}<details class="rest"><summary>Show {{ words.count(rows.rest|length, "more " ~ one) }}</summary>{{ lines(rows.rest) }}</details>{% endif %}
+{% endmacro %}
+{% macro event_line(e) %}
+    <li class="{{ 'cause' if e.cause else e.kind }}">
+      <span><time datetime="{{ e.at }}">{{ e.when }}</time><span class="note">{{ e.gap }}</span></span><span class="dot"></span>
+      <span>{% if e.cause %}<b class="tag">{{ "Best lead" if band == "LOW" else "Cause" if court.verdict == "ROOT_CAUSE" else "Most likely cause" }}</b> {% endif %}<span class="{{ 'ruled-out' if e.cleared }}">{{ e.what }}</span>{% if e.files > 1 %}<span class="note">{{ e.files }} files</span>{% endif %}{% if e.evidence %} {{ cite(e.evidence) }}{% endif %}</span>
+    </li>
+{% endmacro %}
+{% macro suspect_line(s) %}
+  <details class="suspect"{{ " open" if s.id == court.root }}>
+    <summary><span class="{{ 'ruled-out' if s.cleared }}">{{ s.called }}</span><span class="note">{{ s.word }}{% if s.chance %}, {{ s.chance }}{% endif %}</span></summary>
+    <p>{{ s.summary }}{% if s.evidence %} {{ cite(s.evidence) }}{% endif %}</p>
+    <p><b>{{ s.why }}.</b></p>
+    {% if s.tests %}
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody>{% for t in s.tests %}<tr><td>{{ t.asks }}</td><td>{{ t.says }}</td><td>{{ t.why }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+  </details>
+{% endmacro %}
+{% macro record_line(e) %}
+  <details class="evidence" id="evidence-{{ e.id }}">
+    <summary><b>{{ e.id }}</b> {{ e.title }}{% if e.untrusted %}<span class="note">copied from the platform</span>{% endif %}{% if e.flagged %}<span class="flag">instruction-like text</span>{% endif %}</summary>
+    <pre tabindex="0">{{ e.text }}</pre>
+    {% if e.cut %}<p class="note">{{ e.cut }} more characters are in evidence_store.json.</p>{% endif %}
+    {% if e.sha256 %}<p class="note">SHA-256 <code>{{ e.sha256 }}</code></p>{% endif %}
+  </details>
+{% endmacro %}
+{% macro part(id, name, about="") %}
+<section class="part" aria-labelledby="{{ id }}">
+  <div class="margin"><h2 id="{{ id }}">{{ name }}</h2>{% if about %}<p>{{ about }}</p>{% endif %}</div>
+  <div class="work">{{ caller() }}</div>
+</section>
+{% endmacro %}
 <body>
-  <div class="container">
-    <div class="header">
-      <div>
-        <h1 style="margin:0;font-size:20px;">Secant Incident Approval Package</h1>
-        <div style="color:#64748b;font-size:13px;">Bundle: <code>{{ package.bundle_id }}</code> · Package: <code>{{ package.package_id }}</code></div>
-      </div>
-      <span class="badge">{{ package.gate_status.value }}</span>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <div class="label">Failure Class</div>
-        <div class="value">{{ package.observe.failure_class }}</div>
-      </div>
-      <div class="card">
-        <div class="label">Earliest Divergent Node</div>
-        <div class="value">{{ package.diagnosis.earliest_divergent_node or "N/A" }}</div>
-      </div>
-      <div class="card">
-        <div class="label">Confidence</div>
-        <div class="value"><span class="badge conf-{{ package.diagnosis.confidence_band.value }}">{{ package.diagnosis.confidence_band.value }} ({{ "%.2f"|format(package.diagnosis.confidence_score) }})</span></div>
-      </div>
-    </div>
-
-    <p><strong>Symptom:</strong> {{ package.diagnosis.symptom_summary }}</p>
-    <p><strong>Root Cause:</strong> {{ package.diagnosis.root_cause_summary }}</p>
-    {% set r = package.remediation_recommendation %}
-    <h2>Proposed fix (Level 2, PROPOSED_NOT_APPLIED)</h2>
-    {% if r %}
-    <p>{{ r.proposed_change.split("\n")[0] }}</p>
-    {% if "\n" in r.proposed_change %}<pre>{{ r.proposed_change.split("\n", 1)[1] }}</pre>{% endif %}
-    <p><strong>Validation:</strong> {{ r.validation_plan|join("; ") or "none" }} &middot; <strong>Rollback:</strong> {{ r.rollback_plan }} &middot; <strong>Blast radius:</strong> {{ r.blast_radius }}</p>
-    {% else %}
-    <p>No change proposed (false alarm, or no verdict to act on).</p>
-    {% endif %}
-    <p><strong>Plan hash:</strong> <code>{{ package.plan_hash }}</code> &middot; a decision is recorded only against this hash: <code>python -m agent.decide --package approval_package.json --decision approve|reject|send_back --reviewer NAME --reason TEXT --plan-hash HASH</code>. Secant applies nothing.</p>
-
-    {% if package.court %}
-    {% set c = package.court %}
-    <h2>Court verdict: {{ c.verdict }} ({{ c.band }}{% if c.calibrated_p is not none %}, calibrated p {{ "%.2f"|format(c.calibrated_p) }}{% endif %})</h2>
-    <p><strong>Root:</strong> {{ c.root or "none named" }} &middot; {{ c.why }}</p>
-    {% if c.missing_evidence %}<p><strong>Missing evidence:</strong> {{ c.missing_evidence|join(", ") }}</p>{% endif %}
-    {% if c.suspects %}
-    <table>
-      <thead><tr><th>Suspect</th><th>Verdict</th><th>Tests</th></tr></thead>
-      <tbody>
-      {% for k, v in c.suspects.items() %}
-        <tr><td>{{ k }}</td><td>{{ v.verdict }}</td><td>{% for t, res in v.tests.items() %}{{ t }}={{ res }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    {% endif %}
-    {% if c.error %}<p><strong>Court error:</strong> {{ c.error }}</p>{% endif %}
-    {% endif %}
-
-    <details open>
-      <summary>Verified Claims ({{ package.diagnosis.verified_claims|length }})</summary>
-      <ul>
-        {% for c in package.diagnosis.verified_claims %}
-        <li>{{ c.rendered_text }} <small>(evidence: {{ c.cited_evidence_ids|join(", ") }})</small></li>
-        {% else %}
-        <li>No verified claims recorded.</li>
-        {% endfor %}
-      </ul>
-    </details>
-
-    <details>
-      <summary>Hypotheses ({{ package.diagnosis.hypotheses|length }})</summary>
-      <ul>
-        {% for h in package.diagnosis.hypotheses %}
-        <li><strong>[{{ h.status.value }}]</strong> {{ h.statement }}</li>
-        {% endfor %}
-      </ul>
-    </details>
-
-    {% if package.diagnosis.missing_evidence %}
-    <details open>
-      <summary>Missing Evidence & Tool Failures ({{ package.diagnosis.missing_evidence|length }})</summary>
-      <ul>
-        {% for m in package.diagnosis.missing_evidence %}
-        <li>{{ m }}</li>
-        {% endfor %}
-      </ul>
-    </details>
-    {% endif %}
-
-    {% if package.p2_attribution %}
-    <h2>P2 Counterfactual Attribution ({{ package.p2_attribution.outcome }})</h2>
-    <p>
-      <strong>Expected:</strong> {{ package.p2_attribution.reconciliation.expected_total }} |
-      <strong>Observed:</strong> {{ package.p2_attribution.reconciliation.observed_total }} |
-      <strong>Gap:</strong> {{ package.p2_attribution.reconciliation.gap }} |
-      <strong>Residual:</strong> {{ package.p2_attribution.residual }} |
-      <strong>Explained:</strong> {{ (package.p2_attribution.explained_fraction * 100) | round(1) }}%
-    </p>
-    <table>
-      <thead><tr><th>Interventions</th><th>Replayed Total</th><th>Recovered</th><th>Remaining Gap</th></tr></thead>
-      <tbody>
-      {% for r in package.p2_attribution.replays %}
-        <tr>
-          <td>{{ r.interventions | join(", ") if r.interventions else "baseline" }}</td>
-          <td>{{ r.replayed_total }}</td>
-          <td>{{ r.recovered_amount }}</td>
-          <td>{{ r.remaining_gap }}</td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-    <h3>Shapley Shares</h3>
-    <ul>
-      {% for s in package.p2_attribution.shares %}
-      <li><strong>{{ s.intervention }}</strong>: {{ s.share_amount }} ({{ s.status }})</li>
+<article class="paper">
+  <header>
+    <p class="where">{{ package.bundle_id }}{% if decided %}<b class="state">{{ words.DECISION[decided.decision] }} by {{ decided.reviewer }}</b>{% else %}<b class="state">Waiting for a decision</b>{% endif %}</p>
+    <h1>{{ title }}</h1>
+    {% if opening.causes %}
+    {% if opening.causes|length > 1 %}<p class="cause-line">{{ opening.causes|length }} causes. The number only comes back when all are repaired:</p>{% endif %}
+    <ul class="causes{{ ' many' if opening.causes|length > 1 }}">
+      {% for c in opening.causes %}<li>{{ c.text }}{% if c.moved %} <span class="note">{{ c.moved }}</span>{% endif %}</li>
       {% endfor %}
     </ul>
+    {% else %}<p class="cause-line">{{ opening.line }}</p>
     {% endif %}
-  </div>
+    <ul class="standing"><li><b>{{ opening.how_sure }}</b></li>{% for s in opening.standing %}<li>{{ s }}</li>{% endfor %}</ul>
+  </header>
+
+  {% if ruler %}
+  {% call part("undo", "Undo one thing at a time", "Secant rebuilt the report on a read-only copy, each time with one thing taken out. " ~ ("Nothing had to be taken out for the number to be right." if calm else "The cause is what brings the number back.")) %}
+  {% if ruler.truth is not none %}<p class="narrow">{{ "The ledger says" if ruler.word == "Ledger" else "Its usual level is" }} {{ words.amount(ruler.value) }}.</p>{% endif %}
+  <table class="ruler">
+    <thead><tr><th scope="col">Undone on the copy</th><th scope="col" class="plot">{% if ruler.truth is not none %}{{ ruler.word }} {{ words.amount(ruler.value) }}{% endif %}</th><th scope="col" class="number">The report says</th><th scope="col" class="number">{{ "Against the ledger" if ruler.word == "Ledger" else "Against usual" }}</th></tr></thead>
+    <tbody>
+    {% for r in ruler.rows %}
+    <tr class="{{ 'first' if r.first else 'cause' if r.cause }}">
+      <th scope="row">{{ r.what }}{% if r.about %}<span class="note">{{ r.about }}</span>{% endif %}</th>
+      <td class="plot"><svg aria-hidden="true">
+        {% if ruler.truth is not none %}<line class="truth" x1="{{ ruler.truth }}%" x2="{{ ruler.truth }}%" y1="0" y2="100%"/>{% endif %}
+        {% if r.at is not none %}
+        {% if ruler.start is not none and not r.first %}<line class="way" x1="{{ ruler.start }}%" x2="{{ r.at }}%" y1="50%" y2="50%"/>{% endif %}
+        {% if r.from is not none %}<line class="about" x1="{{ r.from }}%" x2="{{ r.to }}%" y1="50%" y2="50%"/>{% endif %}
+        <circle class="lands" cx="{{ r.at }}%" cy="50%" r="5"/>
+        {% endif %}
+      </svg></td>
+      <td class="number">{% if r.total is none %}<span class="note">{{ "no report" if r.first else "does not build" }}</span>{% elif r.agrees and ruler.word == "Ledger" %}<span class="closed">{{ words.amount(r.total) }}</span>{% else %}{{ words.amount(r.total) }}{% endif %}</td>
+      <td class="number off">{% if r.agrees %}<b>{{ r.off }}</b>{% else %}{{ r.off }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if court.entry_point %}<p>{{ say(court.entry_point) }}.</p>{% endif %}
+  {% endcall %}
+  {% endif %}
+
+  {% call part("timeline", "When it happened", "Changes, failures and the alert, oldest first.") %}
+  {% if events.open %}
+  {{ folded(events, event_line, "event", 'ol class="events"'|safe) }}
+  {% else %}<p>This bundle has no timed events.</p>
+  {% endif %}
+  <dl>
+    {% if court.severity and court.severity.reason %}<dt>How bad it is</dt><dd>{% if court.severity.level != "NONE" %}{{ court.severity.level }}: {% endif %}{{ say(court.severity.reason) }}</dd>{% endif %}
+    {% if court.severity and court.severity.sla %}<dt>Deadline</dt><dd>{{ "Missed" if court.severity.sla.breached else "Met" }}: {{ court.severity.sla.detail }}</dd>{% endif %}
+    <dt>Alerts grouped</dt><dd>{{ package.observe.grouped_alert_ids|join(", ") or "none" }}</dd>
+    {% if court.blast_radius %}<dt>Built from it</dt><dd>{{ words.some(court.blast_radius, names_shown) }}</dd>{% endif %}
+  </dl>
+  {% endcall %}
+
+  {% if suspects.open %}
+  {% call part("suspects", "What was looked at" if calm else "Who could have done it", words.count(suspects.open|length + suspects.rest|length, "suspect") ~ ", all put through the same tests. One failed test is enough to rule somebody out.") %}
+  {{ folded(suspects, suspect_line, "suspect") }}
+  {% endcall %}
+  {% endif %}
+
+  {% if court.error %}{% call part("unfinished", "The tests did not finish") %}<p>{{ court.error }}. Nothing was tested, so no cause is named.</p>{% endcall %}{% endif %}
+
+  {% call part("claims", "What is claimed", "Every sentence names its evidence.") %}
+  <ul class="plain">
+    {% for c in claims %}<li>{{ c.text }}{% if not c.verified %} <span class="note">not verified</span>{% endif %} {% for id in c.cited %}{{ cite(id) }} {% endfor %}</li>
+    {% else %}<li>Nothing is claimed.</li>
+    {% endfor %}
+  </ul>
+  {% if package.diagnosis.hypotheses %}
+  <details>
+    <summary>What the playbook suggested checking ({{ package.diagnosis.hypotheses|length }})</summary>
+    <ul class="plain">{% for h in package.diagnosis.hypotheses %}<li>{{ h.statement }}: {{ h.status.value|lower }} {% for id in h.supporting_evidence_ids + h.refuting_evidence_ids %}{{ cite(id) }} {% endfor %}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+  {% endcall %}
+
+  {% if gaps.reasons or gaps.brief or gaps.checks or gaps.held or gaps.flags %}
+  {% call part("gaps", "What is not known", "What keeps this answer from being surer, and what would settle it.") %}
+  {% if gaps.reasons or gaps.brief %}<ul class="plain">{% for r in gaps.reasons %}<li>{{ r }}</li>{% endfor %}{% if gaps.brief %}<li>Not available here: {{ gaps.brief }}</li>{% endif %}</ul>{% endif %}
+  {% if gaps.held %}<p>{{ "The cause should be one of these: " if gaps.held.several else "One name is left on the list: " }}{{ gaps.held.names }}. Such lists held the cause in {{ gaps.held.share }} of {{ gaps.held.on }}.</p>{% endif %}
+  {% if gaps.checks %}
+  <h3>What to look at next</h3>
+  <table class="lines">
+    <thead><tr><th scope="col">Check</th><th scope="col">If yes</th><th scope="col">If no</th>{% if gaps.checks[0].settles %}<th scope="col" class="number">Settles</th>{% endif %}</tr></thead>
+    <tbody>{% for c in gaps.checks %}<tr><th scope="row">{{ c.check }}</th><td>{{ c.yes }}</td><td>{{ c.no }}</td>{% if c.settles %}<td class="number">{{ c.settles }}</td>{% endif %}</tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% if gaps.flags %}<h3>Text that tried to give orders</h3><p>It was read as data. Secant follows nothing that is written in the platform.</p><ul class="plain">{% for f in gaps.flags %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+  {% endcall %}
+  {% endif %}
+
+  {% if court.reading %}
+  {% call part("reading", "How the evidence was read", "This incident came in a format of its own. Nothing was guessed silently.") %}
+  <dl>
+    <dt>Understood</dt><dd>{% for kind, n in court.reading.understood.items() if n %}{{ kind }}: {{ n }}{{ ", " if not loop.last }}{% endfor %}</dd>
+    {% if court.reading.assumed %}<dt>Assumed</dt><dd><ul class="plain">{% for a in court.reading.assumed %}<li>{{ a }}</li>{% endfor %}</ul></dd>{% endif %}
+    {% if court.reading.not_used %}<dt>Not used</dt><dd><ul class="plain">{% for a in court.reading.not_used %}<li>{{ a }}</li>{% endfor %}</ul></dd>{% endif %}
+  </dl>
+  {% endcall %}
+  {% endif %}
+
+  {% call part("fix", "The plan", "Prepared, not carried out." if plan and plan.steps else "") %}
+  {% if plan and plan.steps %}
+  {% if plan.only_if %}<p class="only-if">{{ say(plan.only_if) }}</p>{% endif %}
+  <ol class="steps">
+    {% for s in plan.steps %}<li><p>{{ say(s.action) }}</p>{% if s.patch %}<pre tabindex="0">{{ s.patch }}</pre>{% endif %}<p class="note">To take it back: {{ s.reverse }}</p></li>
+    {% endfor %}
+  </ol>
+  {% if plan.replay %}<p><b>{{ ("Tried on the copy, and the report builds again." if (court.incident or {}).reported is none else "Tried on the copy, and the number comes back.") if plan.replay.passes else "Tried on the copy, and it is not enough." }}</b>{% if plan.replay.result is not none %} The report then says {{ words.amount(plan.replay.result) }}; {{ "the ledger says" if ruler and ruler.word == "Ledger" else "its usual level is" }} {{ words.amount(plan.replay.reference) }}.{% endif %}{% if plan.replay.why %} {{ say(plan.replay.why) }}.{% endif %}</p>{% endif %}
+  <dl>
+    {% if plan.risk %}<dt>Risk</dt><dd><b>{{ plan.risk.level|capitalize }}</b>{% if plan.risk.reasons %}<ul class="plain">{% for r in plan.risk.reasons %}<li>{{ say(r) }}</li>{% endfor %}</ul>{% endif %}</dd>{% endif %}
+    {% if plan.keeps %}<dt>Leave these alone</dt><dd>{{ names.all(plan.keeps) }}</dd>{% endif %}
+    <dt>Rebuilt after it</dt><dd>{{ words.some(plan.blast_radius.split(", "), names_shown) }}</dd>
+    <dt>How to know it worked</dt><dd><ul class="plain">{% for v in plan.validation_plan %}<li>{{ say(v) }}</li>{% endfor %}</ul></dd>
+    <dt>If it goes wrong</dt><dd>{{ plan.rollback_plan }}</dd>
+  </dl>
+  {% elif plan %}<p>{{ say(plan.proposed_change) }}</p>
+  {% elif calm %}<p>No fault was found, so there is nothing to repair.</p>
+  {% elif package.scope_level == 1 %}<p>This run was made at level 1: it finds the cause and leaves the repair to people.</p>
+  {% else %}<p>No cause is settled well enough to act on, so there is no plan.</p>
+  {% endif %}
+  {% endcall %}
+
+  {% call part("evidence", "Evidence", "Secrets are masked. What other people or systems wrote is marked, and nothing in it was followed.") %}
+  {{ folded(evidence, record_line, "record") if evidence.open else "No evidence was saved with this page." }}
+  {% endcall %}
+
+  {% call part("decision", "Decision", "Secant stops here. It can't change the platform. You carry out an approved plan yourself.") %}
+  {% for x in decisions %}<p><b>{{ words.DECISION[x.decision] }}</b> by {{ x.reviewer }}{% if x.at %}, {{ x.at[:16]|replace("T", " ") }} UTC{% endif %}: {{ x.reason }}{% if x.plan_hash != package.plan_hash %} (an earlier version of this package){% endif %}</p>
+  {% endfor %}
+  <form id="decide" data-hash="{{ package.plan_hash }}" data-token="{{ token }}" novalidate>
+    <p>{{ "Approve to confirm the false alarm." if calm else "Approve only if you know that the change was not meant to move the number." if plan and plan.only_if else "The cause is not proven, so sending it back is the safer choice." if band == "LOW" else "Approving records that you agree with the cause and the plan." }}</p>
+    <label for="reviewer">Your name</label>
+    <input id="reviewer" name="reviewer" autocomplete="name" maxlength="120">
+    <label for="reason">Reason</label>
+    <textarea id="reason" name="reason" maxlength="2000"></textarea>
+    <div class="buttons">
+      {% if band == "LOW" and not calm %}<button class="first" value="send_back">Send back</button><button value="approve">Approve</button>
+      {% else %}<button class="first" value="approve">Approve</button><button value="send_back">Send back</button>{% endif %}
+      <button value="reject">Reject</button>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="command" hidden><pre tabindex="0"></pre><button type="button" id="copy">Copy command</button></div>
+    <p class="note">Bundle <code>{{ package.bundle_id }}</code>, plan <code>{{ package.plan_hash }}</code></p>
+  </form>
+  {% endcall %}
+</article>
+<script>{{ script }}</script>
 </body>
 </html>

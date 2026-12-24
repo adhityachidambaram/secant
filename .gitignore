@@ -5,8 +5,9 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.ruff_cache/
 
-# Environment & Secrets
+# Environment and secrets
 .env
 *.pem
 *.key
@@ -15,5 +16,23 @@ venv/
 .vscode/
 .idea/
 
-# Outputs (keep structure, ignore large local runs if needed)
+# What a run leaves behind. The sample packages in outputs/ are kept on purpose.
 *.log
+/data/
+/runs/
+/outputs/live-*/
+/outputs/court_demo/
+/outputs/bench*/
+/demo_shop*/
+
+# The team's own notes for the stage
+/private/
+
+# A preview of the console with recorded answers, for working on its design
+/frontend_preview/
+
+# The project as it was before the transformation, kept locally
+/archive/
+
+# Log files that belong to a test
+!/tests/handwritten/**/*.log

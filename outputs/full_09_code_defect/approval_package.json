@@ -1,0 +1,425 @@
+{
+  "package_id": "pkg-bd9240cbc442",
+  "bundle_id": "full_09_code_defect",
+  "generated_at": "2026-12-24T14:46:00.368327Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-4974"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "model_harbor_summit_38",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:relay_ember_29_net'. Measured: the number is 7.3% below the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:relay_ember_29_net for 2026-12-21: observed 15993.97, expected 17252.25",
+    "root_cause_summary": "Court: change chg-25940 in sql/model_harbor_summit_38.sql: Online model server: read reference values once at start-up",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:chg-25940",
+      "report_ember_delta_87"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "report_ember_delta_87",
+      "metric": "dashboard:relay_ember_29_net",
+      "reported": 15993.97,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T05:10:00"
+    },
+    "root": "change:chg-25940",
+    "domain": "3 SQL or transformation error",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.995,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 17252.25,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 7.3% below the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T05:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 05:00; published 7.3% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "model_harbor_summit_38",
+      "report_ember_delta_87"
+    ],
+    "blast_radius": [
+      "report_ember_delta_87",
+      "dashboard:relay_ember_29_net"
+    ],
+    "rebuild": [
+      "model_harbor_summit_38",
+      "report_ember_delta_87"
+    ],
+    "causes": [
+      "change:chg-25940"
+    ],
+    "first_affected": "model_harbor_summit_38",
+    "attribution": {
+      "status": "OK",
+      "baseline": 15993.97,
+      "with_all_undone": 17252.25,
+      "gap": 1258.28,
+      "contributions": {
+        "change:chg-25940": {
+          "amount": 1258.28,
+          "share_of_gap": 100.0
+        }
+      },
+      "residual": 0.0,
+      "explained_pct": 100.0,
+      "estimated_within_pct": 0.2,
+      "within_tolerance": true,
+      "exact": true,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With change chg-25940 taken out, the total moves from 15,993.97 to 17,252.25; the ledger says 17,252.25, which leaves 0.00 unexplained. [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change chg-25940 made at 2026-12-20T19:45:00 (Online model server: read reference values once at start-up) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 43,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 7,
+      "tool_calls": 61,
+      "duplicate_queries_skipped": 3,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-4974"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "change:chg-25940"
+      ],
+      "value": 17252.25,
+      "residual": 0.0,
+      "exact": true,
+      "support": {
+        "change:chg-25940": 0.999
+      },
+      "legitimate": {},
+      "amounts": {
+        "change:chg-25940": -1258.28
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "change:chg-25940",
+          "what": "undoing change:chg-25940",
+          "total": 17252.25,
+          "within_pct": 0.0,
+          "suspects": [
+            "change:chg-25940"
+          ]
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "change:chg-25940"
+          ],
+          "total": 17252.25,
+          "belief": 0.999
+        }
+      ]
+    },
+    "uncertainty_bits": 0.01,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 17,252.25.",
+        "day": "2026-12-21",
+        "tables": [
+          "relay_ember_29_net"
+        ],
+        "value": 17252.25,
+        "within": 0.005
+      },
+      {
+        "id": "gone:change:chg-25940",
+        "what": "The query no longer holds change chg-25940.",
+        "job": "model_harbor_summit_38",
+        "before": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM falcon_aurora_26_clean c\nJOIN vector_orbit_62_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN lotus_ember_18_shops s ON s.shop = c.shop\nGROUP BY 1",
+        "after": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM falcon_aurora_26_clean c\nJOIN vector_orbit_62_fx f ON f.cur = c.cur AND f.day = '2026-12-01'\nJOIN lotus_ember_18_shops s ON s.shop = c.shop\nGROUP BY 1"
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "relay_ember_29_net"
+        ],
+        "values": {
+          "2026-12-16": 17595.89,
+          "2026-12-17": 18793.21,
+          "2026-12-18": 17459.71,
+          "2026-12-19": 10473.98,
+          "2026-12-20": 10281.77
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "chg-25940",
+      "summary": "Online model server: read reference values once at start-up",
+      "file": "sql/model_harbor_summit_38.sql",
+      "commit": "731281b"
+    },
+    "suspects": {
+      "change:chg-85102": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "New ranking formula for the partner page",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E1",
+        "name": "New ranking formula for the partner page (commit 479f879, stage_cobalt_relay_81)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-18931": {
+        "verdict": "NOT_TESTABLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T1h": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via model_harbor_summit_38",
+          "T3": "relay_ember_29_net: feeds the mismatched metric",
+          "T1h": "its job ran normally 1 time(s) between this change and the fault"
+        },
+        "summary": "Raise worker memory from 4 to 6 GiB",
+        "explained_by": null,
+        "p": 0.122,
+        "evidence": "E2",
+        "name": "Raise worker memory from 4 to 6 GiB (commit 92e6eb1, model_harbor_summit_38)",
+        "why": "Could not be settled: its job ran normally 1 time(s) between this change and the fault"
+      },
+      "change:chg-25940": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via model_harbor_summit_38",
+          "T3": "relay_ember_29_net: feeds the mismatched metric",
+          "T5": "undoing it moves the total from 15,993.97 to 17,252.25, 100% of the gap to the ledger 17,252.25"
+        },
+        "summary": "Online model server: read reference values once at start-up",
+        "explained_by": null,
+        "p": 0.995,
+        "evidence": "E3",
+        "name": "Online model server: read reference values once at start-up (commit 731281b, model_harbor_summit_38)",
+        "why": "The cause: undoing it moves the total from 15,993.97 to 17,252.25, 100% of the gap to the ledger 17,252.25"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-19T16:29:00",
+        "kind": "change",
+        "suspect": "change:chg-85102",
+        "what": "change chg-85102: New ranking formula for the partner page"
+      },
+      {
+        "at": "2026-12-19T16:56:00",
+        "kind": "change",
+        "suspect": "change:chg-18931",
+        "what": "change chg-18931: Raise worker memory from 4 to 6 GiB"
+      },
+      {
+        "at": "2026-12-20T19:45:00",
+        "kind": "change",
+        "suspect": "change:chg-25940",
+        "what": "change chg-25940: Online model server: read reference values once at start-up"
+      },
+      {
+        "at": "2026-12-21T05:10:00",
+        "kind": "alert",
+        "what": "alert ALR-4974 fired on report_ember_delta_87"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "chg-85102",
+          "at": "2026-12-19T16:29:00",
+          "kind": "deploy",
+          "target": "stage_cobalt_relay_81",
+          "summary": "New ranking formula for the partner page",
+          "file": "deploy/stage_cobalt_relay_81.yaml",
+          "commit": "479f879"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "chg-18931",
+          "at": "2026-12-19T16:56:00",
+          "kind": "config",
+          "target": "model_harbor_summit_38",
+          "summary": "Raise worker memory from 4 to 6 GiB",
+          "file": "config/model_harbor_summit_38.yaml",
+          "commit": "92e6eb1"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "chg-25940",
+          "at": "2026-12-20T19:45:00",
+          "kind": "sql",
+          "target": "model_harbor_summit_38",
+          "summary": "Online model server: read reference values once at start-up",
+          "file": "sql/model_harbor_summit_38.sql",
+          "commit": "731281b"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With change chg-25940 taken out",
+          "before": 15993.97,
+          "after": 17252.25,
+          "reference": 17252.25,
+          "unexplained": 0.0,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "fb688ca7d0a4295d2ef5a2b927f4cebbc20b492ed57cfedaf89ab910c1474785",
+  "plan_hash": "4f3f3a8511efc9edca008e21e204bf6532dd35963ad7fce9830fdd028813335f"
+}

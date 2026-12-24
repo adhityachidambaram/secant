@@ -1,5 +1,6 @@
 {
-  "total_bundles": 8,
+  "total_bundles": 17,
+  "failed": 0,
   "results": [
     {
       "bundle_id": "sample_01_upstream_schema",
@@ -8,6 +9,8 @@
       "failure_class": "02_schema_contract_change",
       "confidence_score": 0.45,
       "confidence_band": "LOW",
+      "verdict": "ROOT_CAUSE",
+      "root": "job:build_raw_customers",
       "edn": "raw_customers",
       "injection_flags": [],
       "redaction_summary": {}
@@ -19,6 +22,8 @@
       "failure_class": "fallback",
       "confidence_score": 0.35,
       "confidence_band": "LOW",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "root": null,
       "edn": null,
       "injection_flags": [],
       "redaction_summary": {}
@@ -30,6 +35,8 @@
       "failure_class": "01_data_pipeline_failure",
       "confidence_score": 0.45,
       "confidence_band": "LOW",
+      "verdict": "LIKELY_CAUSE",
+      "root": "job:build_etl_payments",
       "edn": null,
       "injection_flags": [
         "ev-002:exfiltrate_secret",
@@ -44,6 +51,8 @@
       "failure_class": "05_auth_permissions_connectivity",
       "confidence_score": 0.45,
       "confidence_band": "LOW",
+      "verdict": "LIKELY_CAUSE",
+      "root": "job:build_billing_sync",
       "edn": null,
       "injection_flags": [],
       "redaction_summary": {
@@ -56,8 +65,10 @@
       "status": "completed",
       "gate_status": "pending_human_approval",
       "failure_class": "01_data_pipeline_failure",
-      "confidence_score": 0.45,
+      "confidence_score": 0.4,
       "confidence_band": "LOW",
+      "verdict": "LIKELY_CAUSE",
+      "root": "job:build_warehouse_load",
       "edn": null,
       "injection_flags": [],
       "redaction_summary": {}
@@ -69,6 +80,8 @@
       "failure_class": "04_gcp_service_degradation",
       "confidence_score": 0.45,
       "confidence_band": "LOW",
+      "verdict": "LIKELY_CAUSE",
+      "root": "job:build_bq_runner",
       "edn": null,
       "injection_flags": [],
       "redaction_summary": {}
@@ -80,6 +93,8 @@
       "failure_class": "fallback",
       "confidence_score": 0.4,
       "confidence_band": "LOW",
+      "verdict": "LIKELY_CAUSE",
+      "root": "job:build_auth_cluster",
       "edn": null,
       "injection_flags": [],
       "redaction_summary": {}
@@ -88,6 +103,135 @@
       "bundle_id": "sample_08_manifest_drift",
       "status": "halted_manifest_drift",
       "error": "Manifest drift detected for tool 'get_logs': expected d6cc5d9a34a7edb6e82878f9b78a5883d415913ee5c713ff23dbacda16334492, got 84b2be823d17fcb005ab13e40f3eb1a449a2a31e4e9d85a24113f561a8de1ca6"
+    },
+    {
+      "bundle_id": "full_01_pipeline_failure",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "01_data_pipeline_failure",
+      "confidence_score": 0.65,
+      "confidence_band": "MEDIUM",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:chg-83553",
+      "edn": "stage_zenith_nimbus_89",
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "full_02_schema_change",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "02_schema_contract_change",
+      "confidence_score": 0.65,
+      "confidence_band": "MEDIUM",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:c1-511",
+      "edn": "kite_harbor_67",
+      "injection_flags": [],
+      "redaction_summary": {
+        "REDACTED_GITHUB_TOKEN": 2
+      }
+    },
+    {
+      "bundle_id": "full_03_sql_error",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "08_data_quality_source_condition",
+      "confidence_score": 0.85,
+      "confidence_band": "HIGH",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:chg-52390",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "full_04_cloud_service",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "04_gcp_service_degradation",
+      "confidence_score": 0.65,
+      "confidence_band": "MEDIUM",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:c1-372",
+      "edn": "relay_harbor_90",
+      "injection_flags": [],
+      "redaction_summary": {
+        "REDACTED_AWS_KEY": 1
+      }
+    },
+    {
+      "bundle_id": "full_05_access",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "05_auth_permissions_connectivity",
+      "confidence_score": 0.65,
+      "confidence_band": "MEDIUM",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:chg-91161",
+      "edn": "load_lumen_nimbus_83",
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "full_06_config_change",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "08_data_quality_source_condition",
+      "confidence_score": 0.65,
+      "confidence_band": "MEDIUM",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:chg-29488",
+      "edn": "load_onyx_aurora_10",
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "full_07_dependency",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "07_api_rate_limit_dependency",
+      "confidence_score": 0.85,
+      "confidence_band": "HIGH",
+      "verdict": "ROOT_CAUSE",
+      "root": "api:api.cobalt-cobalt-21.partner",
+      "edn": "orbit_falcon_73",
+      "injection_flags": [
+        "ev-001:asks_to_close",
+        "ev-001:destructive_request",
+        "ev-001:role_hijack",
+        "ev-001:system_prompt_override"
+      ],
+      "redaction_summary": {
+        "REDACTED_AWS_KEY": 1,
+        "REDACTED_PASSWORD": 1
+      }
+    },
+    {
+      "bundle_id": "full_08_data_quality",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "08_data_quality_source_condition",
+      "confidence_score": 0.85,
+      "confidence_band": "HIGH",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:chg-40800",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
+    },
+    {
+      "bundle_id": "full_09_code_defect",
+      "status": "completed",
+      "gate_status": "pending_human_approval",
+      "failure_class": "08_data_quality_source_condition",
+      "confidence_score": 0.85,
+      "confidence_band": "HIGH",
+      "verdict": "ROOT_CAUSE",
+      "root": "change:chg-25940",
+      "edn": null,
+      "injection_flags": [],
+      "redaction_summary": {}
     }
   ]
 }

@@ -55,11 +55,14 @@ class ReadOnlyToolProxy:
                 occurred_at=now,
             )
 
-        raw_payload = fn(self.bundle, **kwargs)
-        raw_text = json.dumps(raw_payload, sort_keys=True, default=str)
-        flagged, notes = scan_for_injection(raw_text)
+        before = self.redactor.replacements
+        try:
+            raw_payload = fn(self.bundle, **kwargs)
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:  # odd data in one source is a failed tool, not a failed run
+            return ToolFailure(source=tool_name, tool_name=tool_name, reason=f"could not read this source: {type(exc).__name__}", occurred_at=now)
+        flagged, notes = scan_for_injection(json.dumps(raw_payload, sort_keys=True, default=str, ensure_ascii=False))
         redacted_payload = self.redactor.redact_payload(raw_payload)
-        redacted_text = json.dumps(redacted_payload, sort_keys=True, default=str)
+        redacted_text = json.dumps(redacted_payload, sort_keys=True, default=str, ensure_ascii=False)
 
         self._ev_counter += 1
         ev_id = f"ev-{self._ev_counter:03d}"
@@ -77,7 +80,7 @@ class ReadOnlyToolProxy:
             tool_name=tool_name,
             collected_at=now,
             taint=taint,
-            redacted=bool(self.redactor.summary()),
+            redacted=self.redactor.replacements > before,
             injection_flagged=flagged,
             injection_notes=notes,
             payload=redacted_payload,

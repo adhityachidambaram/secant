@@ -1,0 +1,90 @@
+# API
+
+The console uses this API and nothing else. The full machine-readable description is served at `/api/openapi.json`, without signing in.
+
+## In one minute
+
+```bash
+python -m service add-user mira --role admin          # asks for a password
+python -m service add-project path/to/project         # the folder that holds secant.yaml
+python -m service serve                               # http://127.0.0.1:8460
+```
+
+```bash
+B=http://127.0.0.1:8460
+curl -s -c jar -H 'Content-Type: application/json' -d '{"name":"mira","password":"..."}' $B/api/session
+#  {"name":"mira","role":"admin","may":["check","manage","read"],"csrf":"..."}
+curl -s -b jar -H "X-CSRF-Token: $CSRF" -H 'Content-Type: application/json' -d '{"day":"2026-12-21"}' $B/api/projects/1/check
+curl -N -b jar $B/api/runs/1/events                   # every step, live
+```
+
+## Roles
+
+| Role | Read | Start checks | Decide on a plan | People, projects, audit |
+|---|:--:|:--:|:--:|:--:|
+| viewer | yes | | | |
+| investigator | yes | yes | | |
+| approver | yes | yes | yes | |
+| admin | yes | yes | **no** | yes |
+
+An admin hands out rights and so can't use the strongest one.
+
+## Routes
+
+| Method | Path | Needs | What it does |
+|---|---|---|---|
+| POST | `/api/session` | nothing | Sign in. Five wrong tries in 15 minutes and the name is paused |
+| GET | `/api/session` | signed in | Who am I, what may I do, my CSRF token |
+| DELETE | `/api/session` | signed in | Sign out |
+| POST | `/api/session/password` | signed in | Change my password; my other sessions end |
+| GET | `/api/users` | admin | Everybody with an account |
+| POST | `/api/users` | admin | Give somebody an account |
+| PATCH | `/api/users/{user_id}` | admin | Change a role, close or reopen an account. Never one's own |
+| GET | `/api/projects` | read | Projects, each with its last run |
+| POST | `/api/projects` | admin | Let Secant read a project |
+| POST | `/api/projects/{project_id}/check` | check | Look at one business day. `day` left out means the newest. Answers 202 with a run |
+| GET | `/api/examples` | read | The practice incidents that come with Secant |
+| POST | `/api/examples/{name}` | check | Investigate one practice incident. Answers 202 with a run |
+| POST | `/api/uploads` | check | Investigate files handed in: `files`, each a `path` and its `content` in base64, 10 MB together at most. Answers 202 with a run |
+| GET | `/api/runs/{run_id}` | read | How a run stands |
+| GET | `/api/runs/{run_id}/events` | read | Every step as server-sent events. Takes `after` or `Last-Event-ID` to go on after a break |
+| GET | `/api/incidents` | read | Incidents, newest first. `status`, `limit` |
+| GET | `/api/incidents/{incident_id}` | read | One incident with package, drawing data, decisions, checks after the fix. `version` for an older one |
+| GET | `/api/incidents/{incident_id}/evidence/{evidence_id}` | read | One piece of evidence, word for word. With `X-Review-Ticket` it counts as opened for that review |
+| GET | `/api/incidents/{incident_id}/trace` | read | Every step of the investigation, hash-chained |
+| GET | `/api/incidents/{incident_id}/report.{form}` | read | The package as one file, `json` or `html` |
+| POST | `/api/incidents/{incident_id}/review` | decide | Start a review: a ticket that works once |
+| POST | `/api/incidents/{incident_id}/decision` | decide | `approve`, `reject` or `send_back`, with a reason |
+| POST | `/api/incidents/{incident_id}/verify` | check | After the fix: run the planned checks on the day again. Answers 202 with a run |
+| GET | `/api/knowledge` | read | Search playbooks and decided incidents. `q`, `limit` |
+| GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `before`, `limit` |
+| GET | `/api/health` | nothing | Is it up, database version, scope level, runs waiting |
+
+## Approving takes four steps
+
+1. `POST …/review` returns `ticket`, `plan_hash`, `must_open`, and `obstacle` if nobody can approve this package.
+2. `GET …/evidence/{id}` with `X-Review-Ticket` for every id in `must_open`.
+3. `POST …/decision` with the ticket, the same `plan_hash` and a reason.
+4. A person carries out the plan, outside Secant. Then `POST …/verify`.
+
+Refused with 409: a used or expired ticket, somebody else's ticket, evidence not opened, a package that changed since, a package whose evidence no longer matches, a cause that isn't settled.
+
+## Rules for every request
+
+- **Cookie** `secant` (`__Host-secant` behind HTTPS): HttpOnly, SameSite=Strict.
+- **`X-CSRF-Token`** on everything that isn't a GET.
+- **Body** at most 64 KB, or 14 MB for `/api/uploads`. Unknown fields are refused.
+- **Host** must be on `SECANT_HOSTS`. A reverse proxy has to pass the original `Host`.
+- **Errors** look like `{"error": "what to do", "reference": "a1b2c3d4e5f6"}`. The same reference is in the log and in the `X-Reference` header.
+
+| Status | Meaning |
+|---|---|
+| 401 | Not signed in, or wrong name or password |
+| 403 | No right to it, a missing CSRF token, or a request from another site |
+| 404 | No such thing |
+| 409 | It exists, but this doesn't fit its state |
+| 413 | Too large, or no length given |
+| 422 | A field is missing or wrong |
+| 429 | Too many failed sign-ins |
+
+There is no route that applies a fix. That isn't a missing feature.

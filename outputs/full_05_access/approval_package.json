@@ -1,0 +1,556 @@
+{
+  "package_id": "pkg-ebf520be3b0d",
+  "bundle_id": "full_05_access",
+  "generated_at": "2026-12-24T14:45:56.894975Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-8234"
+    ],
+    "failure_class": "05_auth_permissions_connectivity",
+    "severity": "CRITICAL",
+    "first_affected_component": "load_lumen_nimbus_83",
+    "rationale": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 3.00) from signal 'freshness on dashboard:delta_aurora_95_net'. Measured: report missing for 2026-12-21; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:delta_aurora_95_net for 2026-12-21: observed None, expected 17236.67; load_lumen_nimbus_83: publish failed: 403 permission denied while reading the regional metadata database; load_zenith_atlas_53: publish failed: 403 permission denied while reading the regional metadata database",
+    "root_cause_summary": "Court: change chg-91161 in config/messaging-service.yaml: Restrict access to the regional metadata database in all regions",
+    "earliest_divergent_node": "load_lumen_nimbus_83",
+    "causal_chain": [
+      "change:chg-91161",
+      "load_lumen_nimbus_83",
+      "report_quartz_quartz_77"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'load_lumen_nimbus_83'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-5",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads 'publish failed: 403 permission denied while reading the regional metadata database'.",
+        "cited_evidence_ids": [
+          "ev-005"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Secret or API key rotated in one service but stale in another",
+        "check": "credential_error_logged",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "IAM role or firewall rule revoked required access",
+        "check": "permission_error_logged",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-005"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check permission_error_logged"
+      }
+    ],
+    "confidence_score": 0.65,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "report_quartz_quartz_77",
+      "metric": "dashboard:delta_aurora_95_net",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T05:10:00"
+    },
+    "root": "change:chg-91161",
+    "domain": "6 Infrastructure or configuration change",
+    "confidence": 0.65,
+    "band": "MEDIUM",
+    "calibrated_p": 0.993,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:chg-40845"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 17236.67,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T05:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 05:00; missing at alert time"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "load_lumen_nimbus_83",
+      "stage_vector_orbit_14",
+      "model_delta_orbit_47",
+      "report_quartz_quartz_77"
+    ],
+    "blast_radius": [
+      "model_delta_orbit_47",
+      "report_quartz_quartz_77",
+      "stage_vector_orbit_14",
+      "dashboard:delta_aurora_95_net"
+    ],
+    "rebuild": [
+      "load_lumen_nimbus_83",
+      "load_zenith_atlas_53",
+      "stage_vector_orbit_14",
+      "model_delta_orbit_47",
+      "report_quartz_quartz_77"
+    ],
+    "causes": [
+      "change:chg-91161"
+    ],
+    "first_affected": "load_lumen_nimbus_83",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:chg-40845"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job load_lumen_nimbus_83 stopped on 2026-12-21 with: publish failed: 403 permission denied while reading the regional metadata database [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change chg-91161 made at 2026-12-21T00:35:00 (Restrict access to the regional metadata database in all regions) is the root cause. [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 8,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 26,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-8234"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 17,236.67.",
+        "day": "2026-12-21",
+        "tables": [
+          "delta_aurora_95_net"
+        ],
+        "value": 17236.67,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "load_lumen_nimbus_83 and load_zenith_atlas_53 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "load_lumen_nimbus_83",
+          "load_zenith_atlas_53"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "falcon_harbor_15_raw and kite_zenith_15_clean look like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "falcon_harbor_15_raw",
+          "kite_zenith_15_clean"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "delta_aurora_95_net"
+        ],
+        "values": {
+          "2026-12-16": 18439.08,
+          "2026-12-17": 18090.19,
+          "2026-12-18": 18716.56,
+          "2026-12-19": 9987.71,
+          "2026-12-20": 12192.67
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "chg-91161",
+      "summary": "Restrict access to the regional metadata database in all regions",
+      "file": "config/messaging-service.yaml",
+      "commit": "be49223"
+    },
+    "suspects": {
+      "change:chg-40845": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_lumen_nimbus_83",
+          "T3": "falcon_harbor_15_raw: no rows for the day"
+        },
+        "summary": "Bump the logging library",
+        "explained_by": null,
+        "p": 0.073,
+        "evidence": "E1",
+        "name": "Bump the logging library (commit 9932667, load_lumen_nimbus_83)",
+        "why": "Possible, not shown: falcon_harbor_15_raw: no rows for the day"
+      },
+      "change:chg-20577": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via sync_falcon_onyx_35",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Add read access for the audit team",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Add read access for the audit team (commit f48d8bc, sync_falcon_onyx_35)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-20893": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "New ranking formula for the partner page",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E3",
+        "name": "New ranking formula for the partner page (commit 5ffbe82, stage_kite_quartz_70)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-91161": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_lumen_nimbus_83",
+          "T3": "falcon_harbor_15_raw: no rows for the day",
+          "LINK": "the change names what the error on load_lumen_nimbus_83 names"
+        },
+        "summary": "Restrict access to the regional metadata database in all regions",
+        "explained_by": null,
+        "p": 0.993,
+        "evidence": "E4",
+        "name": "Restrict access to the regional metadata database in all regions (commit be49223, messaging-service)",
+        "why": "The cause: the change names what the error on load_lumen_nimbus_83 names"
+      },
+      "job:load_lumen_nimbus_83": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_lumen_nimbus_83",
+          "T3": "falcon_harbor_15_raw: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: publish failed: 403 permission denied while reading the regional metadata database",
+        "explained_by": "access:svc-ingest",
+        "p": 0.029,
+        "evidence": "E5",
+        "name": "Job load_lumen_nimbus_83",
+        "why": "A result of the account svc-ingest, not a cause of its own"
+      },
+      "access:svc-ingest": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_lumen_nimbus_83",
+          "T3": "falcon_harbor_15_raw: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 3 jobs sharing it fail the same way"
+        },
+        "summary": "jobs that use it stopped with access errors",
+        "explained_by": "change:chg-91161",
+        "p": 0.034,
+        "evidence": "E6",
+        "name": "The account svc-ingest",
+        "why": "A result of commit be49223, not a cause of its own"
+      },
+      "job:load_zenith_atlas_53": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "relay_vector_91_refunds: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: publish failed: 403 permission denied while reading the regional metadata database",
+        "explained_by": null,
+        "p": 0.014,
+        "evidence": "E7",
+        "name": "Job load_zenith_atlas_53",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T16:22:00",
+        "kind": "change",
+        "suspect": "change:chg-40845",
+        "what": "change chg-40845: Bump the logging library"
+      },
+      {
+        "at": "2026-12-20T20:06:00",
+        "kind": "change",
+        "suspect": "change:chg-20577",
+        "what": "change chg-20577: Add read access for the audit team"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:chg-20893",
+        "what": "change chg-20893: New ranking formula for the partner page"
+      },
+      {
+        "at": "2026-12-21T00:35:00",
+        "kind": "change",
+        "suspect": "change:chg-91161",
+        "what": "change chg-91161: Restrict access to the regional metadata database in all regions"
+      },
+      {
+        "at": "2026-12-21T02:00:00",
+        "kind": "failure",
+        "suspect": "job:load_lumen_nimbus_83",
+        "what": "load_lumen_nimbus_83 failed: publish failed: 403 permission denied while reading the regional metadata databa"
+      },
+      {
+        "at": "2026-12-21T02:04:00",
+        "kind": "failure",
+        "suspect": "job:load_zenith_atlas_53",
+        "what": "load_zenith_atlas_53 failed: publish failed: 403 permission denied while reading the regional metadata databa"
+      },
+      {
+        "at": "2026-12-21T05:10:00",
+        "kind": "alert",
+        "what": "alert ALR-8234 fired on report_quartz_quartz_77"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "chg-40845",
+          "at": "2026-12-20T16:22:00",
+          "kind": "deploy",
+          "target": "load_lumen_nimbus_83",
+          "summary": "Bump the logging library",
+          "file": "deploy/load_lumen_nimbus_83.yaml",
+          "commit": "9932667"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "chg-20577",
+          "at": "2026-12-20T20:06:00",
+          "kind": "permission",
+          "target": "sync_falcon_onyx_35",
+          "summary": "Add read access for the audit team",
+          "file": "permission/sync_falcon_onyx_35.yaml",
+          "commit": "f48d8bc"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "chg-20893",
+          "at": "2026-12-20T21:00:00",
+          "kind": "deploy",
+          "target": "stage_kite_quartz_70",
+          "summary": "New ranking formula for the partner page",
+          "file": "deploy/stage_kite_quartz_70.yaml",
+          "commit": "5ffbe82"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "chg-91161",
+          "at": "2026-12-21T00:35:00",
+          "kind": "config",
+          "target": "messaging-service",
+          "summary": "Restrict access to the regional metadata database in all regions",
+          "file": "config/messaging-service.yaml",
+          "commit": "be49223"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "load_lumen_nimbus_83",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T02:00:00",
+          "error": "publish failed: 403 permission denied while reading the regional metadata database"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "load_lumen_nimbus_83",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T02:00:00",
+          "error": "publish failed: 403 permission denied while reading the regional metadata database"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "run",
+        "detail": {
+          "job": "load_zenith_atlas_53",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T02:04:00",
+          "error": "publish failed: 403 permission denied while reading the regional metadata database"
+        },
+        "taint": "untrusted"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "1f90ceb7552c0690d72ffff7376a19ede2dd177e4eb4dfa05c79d3cb6ae91b05",
+  "plan_hash": "51dccc7b58cf86a478f1c5fa120e314c8ab58cba4ed3d837ad52da7cc768a9a9"
+}

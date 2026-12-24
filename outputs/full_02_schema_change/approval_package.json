@@ -1,0 +1,396 @@
+{
+  "package_id": "pkg-9d08ce51aa53",
+  "bundle_id": "full_02_schema_change",
+  "generated_at": "2026-12-24T14:45:54.605685Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-5969"
+    ],
+    "failure_class": "02_schema_contract_change",
+    "severity": "CRITICAL",
+    "first_affected_component": "kite_harbor_67",
+    "rationale": "Classified as 02_schema_contract_change (playbook-vocabulary score 1.00) from signal 'freshness on dashboard:billed_total'. Measured: report missing for 2026-12-21; 1 failed or partial job; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 322221.53; kite_harbor_67: Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows",
+    "root_cause_summary": "Court: change c1-511 in contracts/orbit_cargo_20.yaml: Producer changed type of ember_lotus_77 from integer to text",
+    "earliest_divergent_node": "kite_harbor_67",
+    "causal_chain": [
+      "change:c1-511",
+      "kite_harbor_67",
+      "cobalt_delta_73"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'kite_harbor_67'.",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream producer altered schema without contract version bump",
+        "check": "schema_fingerprint_changed",
+        "status": "REFUTED",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [
+          "ev-001"
+        ],
+        "notes": "check schema_fingerprint_changed"
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Downstream consumer query references deprecated column",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.65,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [
+      "results of tests that could not run"
+    ],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_GITHUB_TOKEN": 2
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "cobalt_delta_73",
+      "metric": "dashboard:billed_total",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-511",
+    "domain": "8 Data-quality or unexpected source data",
+    "confidence": 0.65,
+    "band": "MEDIUM",
+    "calibrated_p": 0.999,
+    "outcome": "VERIFIED",
+    "missing_evidence": [
+      "results of tests that could not run"
+    ],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 322221.53,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 1 failed or partial job; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      }
+    },
+    "injection_flags": [
+      "log 35 on lumen_quartz_56: instruction-like text ignored"
+    ],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "kite_harbor_67",
+      "zenith_aurora_41",
+      "cobalt_delta_73"
+    ],
+    "blast_radius": [
+      "cobalt_delta_73",
+      "zenith_aurora_41",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "kite_harbor_67",
+      "zenith_aurora_41",
+      "cobalt_delta_73"
+    ],
+    "causes": [
+      "change:c1-511"
+    ],
+    "first_affected": "kite_harbor_67",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [
+      "change:c1-511 T5: current SQL does not run on the copy: it gives no total for the day"
+    ],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job kite_harbor_67 stopped on 2026-12-21 with: Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-511 made at 2026-12-21T00:05:00 (Producer changed type of ember_lotus_77 from integer to text) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 6,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 24,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-5969"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": {
+      "status": "DRAFT: not loaded; an engineer reviews it and saves it to playbooks/ to activate",
+      "file": "10_got_text_on.yaml",
+      "dry_run": "its pattern matches 1 of 1 failed runs in this incident; no playbook file was written",
+      "yaml": "class_id: 10_got_text_on\nname: Got text on\ndescription: Drafted from an incident no playbook knew. Review every line.\nstatus: active\nmin_independent_sources: 2\nconfidence_cap: 1.0\ndetection_signals:\n- got_text_on\nvocabulary:\n- got\n- 'on'\n- text\ninitial_hypotheses: []\nhypothesis_checks: []\ninvestigation_steps: []\nfalsification_checks: []\nis_fallback: false\nmode: depth_first\ncourt:\n  domain: 10 Got text on\n  family: got_text_on\n  patterns:\n  - got\\s+text\\s+on\n  shared_by: ''\n  suspect_kinds: []\n  fixes:\n  - escalate\n  validate: the error no longer appears and the report agrees with the ledger\n  link_words:\n  - got\n  - 'on'\n  - text\n  gives: []\n  takes: []\n"
+    },
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 322,221.53.",
+        "day": "2026-12-21",
+        "tables": [
+          "lumen_harbor_65"
+        ],
+        "value": 322221.53,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "kite_harbor_67 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "kite_harbor_67"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "orbit_cargo_20 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "orbit_cargo_20"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "lumen_harbor_65"
+        ],
+        "values": {
+          "2026-12-18": 332172.58,
+          "2026-12-19": 318407.03,
+          "2026-12-20": 322818.09
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-511",
+      "summary": "Producer changed type of ember_lotus_77 from integer to text",
+      "file": "contracts/orbit_cargo_20.yaml",
+      "commit": "febe9857ea"
+    },
+    "suspects": {
+      "change:c1-511": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_harbor_67",
+          "T3": "orbit_cargo_20: no rows for the day",
+          "LINK": "the change names what the error on kite_harbor_67 names",
+          "T5": "current SQL does not run on the copy: it gives no total for the day"
+        },
+        "summary": "Producer changed type of ember_lotus_77 from integer to text",
+        "explained_by": null,
+        "p": 0.999,
+        "evidence": "E1",
+        "name": "Producer changed type of ember_lotus_77 from integer to text (commit febe9857ea, orbit_cargo_20)",
+        "why": "The cause: the change names what the error on kite_harbor_67 names"
+      },
+      "change:c2-124": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "CLEARED",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened after the alert",
+          "T2": "on the path via cobalt_delta_73",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Dashboard cache ttl 300 -> 600 (commit 6962e6288c, cobalt_delta_73)",
+        "why": "Ruled out: happened after the alert"
+      },
+      "job:kite_harbor_67": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_harbor_67",
+          "T3": "orbit_cargo_20: no rows for the day"
+        },
+        "summary": "failed: Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows",
+        "explained_by": "change:c1-511",
+        "p": 0.015,
+        "evidence": "E3",
+        "name": "Job kite_harbor_67",
+        "why": "A result of commit febe9857ea, not a cause of its own"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-21T00:05:00",
+        "kind": "change",
+        "suspect": "change:c1-511",
+        "what": "change c1-511: Producer changed type of ember_lotus_77 from integer to text"
+      },
+      {
+        "at": "2026-12-21T01:00:00",
+        "kind": "failure",
+        "suspect": "job:kite_harbor_67",
+        "what": "kite_harbor_67 failed: Validation failed: field ember_lotus_77 expected integer, got text on 61% of row"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-5969 fired on cobalt_delta_73"
+      },
+      {
+        "at": "2026-12-21T03:05:00",
+        "kind": "change",
+        "suspect": "change:c2-124",
+        "what": "change c2-124: Dashboard cache ttl 300 -> 600"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-511",
+          "at": "2026-12-21T00:05:00",
+          "kind": "data_source",
+          "target": "orbit_cargo_20",
+          "summary": "Producer changed type of ember_lotus_77 from integer to text",
+          "file": "contracts/orbit_cargo_20.yaml",
+          "commit": "febe9857ea"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-124",
+          "at": "2026-12-21T03:05:00",
+          "kind": "config",
+          "target": "cobalt_delta_73",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": "config/cobalt_delta_73.yaml",
+          "commit": "6962e6288c"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "run",
+        "detail": {
+          "job": "kite_harbor_67",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:00:00",
+          "error": "Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows"
+        },
+        "taint": "untrusted"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "86ca26b8a9715a455640036e24e17582551777e59777b028fe359b48af4be86a",
+  "plan_hash": "d240503fb646512d1c8d9a4e984327724ddf57928b35c37ddccb3bfe4425715c"
+}

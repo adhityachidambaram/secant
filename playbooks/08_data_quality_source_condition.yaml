@@ -13,6 +13,7 @@ detection_signals:
   - silent data corruption
   - reconciliation gap
   - ledger mismatch
+vocabulary: ["null", duplicate, missing, late, malformed, encoding, outlier, mismatch, reconciliation, corruption, quality, row, value, source]
 initial_hypotheses:
   - Upstream source emitted malformed or null records
   - Late-arriving partition caused completeness check failure
@@ -34,3 +35,12 @@ investigation_steps:
     required: false
 falsification_checks:
   - Verify transformation code is unchanged before blaming source data
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "8 Data-quality or unexpected source data"
+  family: data
+  patterns: []
+  shared_by: ""
+  suspect_kinds: [data_source]
+  fixes: [data correction, escalate]
+  validate: the corrected rows reconcile with the ledger; new values never seen before are explained

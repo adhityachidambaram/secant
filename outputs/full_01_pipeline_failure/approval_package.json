@@ -1,0 +1,455 @@
+{
+  "package_id": "pkg-89e735698912",
+  "bundle_id": "full_01_pipeline_failure",
+  "generated_at": "2026-12-24T14:45:53.896498Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-2527"
+    ],
+    "failure_class": "01_data_pipeline_failure",
+    "severity": "CRITICAL",
+    "first_affected_component": "stage_zenith_nimbus_89",
+    "rationale": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 1.00) from signal 'freshness on dashboard:atlas_relay_23_net'. Measured: report missing for 2026-12-21; 1 failed or partial job; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:atlas_relay_23_net for 2026-12-21: observed None, expected 18104.49; stage_zenith_nimbus_89: worker could not start: machine image stable-runner not found in the registry",
+    "root_cause_summary": "Court: change chg-83553 in script/image-registry.yaml: Scheduled cleanup: remove machine images older than 90 days",
+    "earliest_divergent_node": "stage_zenith_nimbus_89",
+    "causal_chain": [
+      "change:chg-83553",
+      "stage_zenith_nimbus_89",
+      "report_quartz_quartz_98"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'stage_zenith_nimbus_89'.",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads 'worker could not start: machine image stable-runner not found in the registry'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream task or table failed before downstream execution",
+        "check": "lineage_edn_on_path",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check lineage_edn_on_path"
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Worker OOM or resource exhaustion during transformation",
+        "check": "memory_saturated",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.65,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "report_quartz_quartz_98",
+      "metric": "dashboard:atlas_relay_23_net",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T05:10:00"
+    },
+    "root": "change:chg-83553",
+    "domain": "6 Infrastructure or configuration change",
+    "confidence": 0.65,
+    "band": "MEDIUM",
+    "calibrated_p": 0.997,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 18104.49,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 1 failed or partial job; SLA breached",
+      "sla": {
+        "due": "2026-12-21T05:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 05:00; missing at alert time"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "stage_zenith_nimbus_89",
+      "model_relay_kite_25",
+      "report_quartz_quartz_98"
+    ],
+    "blast_radius": [
+      "model_relay_kite_25",
+      "report_quartz_quartz_98",
+      "dashboard:atlas_relay_23_net"
+    ],
+    "rebuild": [
+      "stage_zenith_nimbus_89",
+      "model_relay_kite_25",
+      "report_quartz_quartz_98"
+    ],
+    "causes": [
+      "change:chg-83553"
+    ],
+    "first_affected": "stage_zenith_nimbus_89",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job stage_zenith_nimbus_89 stopped on 2026-12-21 with: worker could not start: machine image stable-runner not found in the registry [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change chg-83553 made at 2026-12-21T01:30:00 (Scheduled cleanup: remove machine images older than 90 days) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 19,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 37,
+      "duplicate_queries_skipped": 1,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-2527"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": {
+      "status": "DRAFT: not loaded; an engineer reviews it and saves it to playbooks/ to activate",
+      "file": "10_not_found_in.yaml",
+      "dry_run": "its pattern matches 1 of 1 failed runs in this incident; no playbook file was written",
+      "yaml": "class_id: 10_not_found_in\nname: Not found in\ndescription: Drafted from an incident no playbook knew. Review every line.\nstatus: active\nmin_independent_sources: 2\nconfidence_cap: 1.0\ndetection_signals:\n- not_found_in\nvocabulary:\n- found\n- in\n- not\n- registry\n- the\ninitial_hypotheses: []\nhypothesis_checks: []\ninvestigation_steps: []\nfalsification_checks: []\nis_fallback: false\nmode: depth_first\ncourt:\n  domain: 10 Not found in\n  family: not_found_in\n  patterns:\n  - not\\s+found\\s+in\\s+the\\s+registry\n  shared_by: ''\n  suspect_kinds: []\n  fixes:\n  - escalate\n  validate: the error no longer appears and the report agrees with the ledger\n  link_words:\n  - found\n  - in\n  - not\n  - registry\n  - the\n  gives: []\n  takes: []\n"
+    },
+    "repair": {
+      "status": "agrees already",
+      "members": [],
+      "value": 18104.49,
+      "residual": 0.0,
+      "exact": true,
+      "support": {},
+      "legitimate": {},
+      "amounts": {},
+      "undecided": [],
+      "worlds_compared": 1,
+      "alone": [],
+      "explanations": [
+        {
+          "undone": [],
+          "total": 18104.49,
+          "belief": 1.0
+        }
+      ]
+    },
+    "uncertainty_bits": -0.0,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 18,104.49.",
+        "day": "2026-12-21",
+        "tables": [
+          "atlas_relay_23_net"
+        ],
+        "value": 18104.49,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "stage_zenith_nimbus_89 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "stage_zenith_nimbus_89"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "cobalt_kite_21_clean looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "cobalt_kite_21_clean"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "atlas_relay_23_net"
+        ],
+        "values": {
+          "2026-12-16": 19985.72,
+          "2026-12-17": 18740.41,
+          "2026-12-18": 18525.76,
+          "2026-12-19": 11911.55,
+          "2026-12-20": 10184.86
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "chg-83553",
+      "summary": "Scheduled cleanup: remove machine images older than 90 days",
+      "file": "script/image-registry.yaml",
+      "commit": "996349c"
+    },
+    "suspects": {
+      "change:chg-57431": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "New ranking formula for the partner page",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E1",
+        "name": "New ranking formula for the partner page (commit febddbe, stage_harbor_falcon_60)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-75260": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_harbor_onyx_16",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Bump the logging library",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Bump the logging library (commit c1ef2ee, load_harbor_onyx_16)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-83553": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via stage_zenith_nimbus_89",
+          "T3": "cobalt_kite_21_clean: no rows for the day",
+          "LINK": "the change names what the error on stage_zenith_nimbus_89 names"
+        },
+        "summary": "Scheduled cleanup: remove machine images older than 90 days",
+        "explained_by": null,
+        "p": 0.997,
+        "evidence": "E3",
+        "name": "Scheduled cleanup: remove machine images older than 90 days (commit 996349c, image-registry)",
+        "why": "The cause: the change names what the error on stage_zenith_nimbus_89 names"
+      },
+      "job:stage_zenith_nimbus_89": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via stage_zenith_nimbus_89",
+          "T3": "cobalt_kite_21_clean: no rows for the day"
+        },
+        "summary": "failed: worker could not start: machine image stable-runner not found in the registry",
+        "explained_by": "change:chg-83553",
+        "p": 0.018,
+        "evidence": "E4",
+        "name": "Job stage_zenith_nimbus_89",
+        "why": "A result of commit 996349c, not a cause of its own"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-19T20:37:00",
+        "kind": "change",
+        "suspect": "change:chg-57431",
+        "what": "change chg-57431: New ranking formula for the partner page"
+      },
+      {
+        "at": "2026-12-20T10:42:00",
+        "kind": "change",
+        "suspect": "change:chg-75260",
+        "what": "change chg-75260: Bump the logging library"
+      },
+      {
+        "at": "2026-12-21T01:30:00",
+        "kind": "change",
+        "suspect": "change:chg-83553",
+        "what": "change chg-83553: Scheduled cleanup: remove machine images older than 90 days"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "failure",
+        "suspect": "job:stage_zenith_nimbus_89",
+        "what": "stage_zenith_nimbus_89 failed: worker could not start: machine image stable-runner not found in the registry"
+      },
+      {
+        "at": "2026-12-21T05:10:00",
+        "kind": "alert",
+        "what": "alert ALR-2527 fired on report_quartz_quartz_98"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "chg-57431",
+          "at": "2026-12-19T20:37:00",
+          "kind": "deploy",
+          "target": "stage_harbor_falcon_60",
+          "summary": "New ranking formula for the partner page",
+          "file": "deploy/stage_harbor_falcon_60.yaml",
+          "commit": "febddbe"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "chg-75260",
+          "at": "2026-12-20T10:42:00",
+          "kind": "deploy",
+          "target": "load_harbor_onyx_16",
+          "summary": "Bump the logging library",
+          "file": "deploy/load_harbor_onyx_16.yaml",
+          "commit": "c1ef2ee"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "chg-83553",
+          "at": "2026-12-21T01:30:00",
+          "kind": "script",
+          "target": "image-registry",
+          "summary": "Scheduled cleanup: remove machine images older than 90 days",
+          "file": "script/image-registry.yaml",
+          "commit": "996349c"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "run",
+        "detail": {
+          "job": "stage_zenith_nimbus_89",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T02:30:00",
+          "error": "worker could not start: machine image stable-runner not found in the registry"
+        },
+        "taint": "untrusted"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "e8291676e4819ec27d0f9f8266958ec0310c65dfd268f55f3728bc56dd7a4180",
+  "plan_hash": "4ca7d5383af9ba0382e75732f151cf49a0c3f727134b2bad53945fd3a7828146"
+}

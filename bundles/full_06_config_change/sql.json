@@ -1,0 +1,4 @@
+{
+ "stage_orbit_relay_28": "SELECT id, shop, cur, amount, tax, day\nFROM vector_summit_97_raw\nWHERE state = 'settled'",
+ "model_atlas_pioneer_33": "SELECT c.day AS day, ROUND(SUM((c.amount - c.tax) * f.rate * (1 - s.fee / 100.0)), 2) AS net\nFROM cobalt_delta_40_clean c\nJOIN ember_cobalt_40_fx f ON f.cur = c.cur AND f.day = c.day\nJOIN falcon_cobalt_21_shops s ON s.shop = c.shop\nGROUP BY 1"
+}

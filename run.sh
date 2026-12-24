@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
+# The same as scripts/run_all.sh, with the virtual environment that setup.sh made.
 set -euo pipefail
-
-python -m pytest -v
-python -m agent.run_suite
-python -m harness.replay --trace outputs/sample_01_upstream_schema/reasoning_trace.json
+cd "$(dirname "$0")"
+for py in .venv/bin/python .venv/Scripts/python.exe; do [ -x "$py" ] && export PYTHON="$PWD/$py" && break; done
+sh scripts/run_all.sh

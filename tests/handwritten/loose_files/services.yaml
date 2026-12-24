@@ -1,0 +1,4 @@
+services:
+  orders-ingest: {type: cloud_run, region: us-central1, service_account: orders-ingest@prod.iam.gserviceaccount.com, reads_from: [orders-ingest-sub], writes_to: [raw_orders]}
+  orders-enrich: {type: dataflow, region: us-central1, reads_from: [raw_orders], writes_to: [orders_enriched]}
+  billing-export: {type: cloud_run, region: us-central1, reads_from: [orders_enriched], writes_to: [billing_daily]}

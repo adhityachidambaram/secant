@@ -1,0 +1,56 @@
+{
+ "full_01_pipeline_failure": {
+  "source": "Travis CI 2016 (danluu list): an age-based cleanup job deleted stable base images",
+  "accept": [
+   "change:chg-83553"
+  ]
+ },
+ "full_02_schema_change": {
+  "source": "CircleCI Nov 2021 (danluu list): a field's type changed and strict validation failed on mixed rows",
+  "accept": [
+   "change:c1-511"
+  ]
+ },
+ "full_03_sql_error": {
+  "source": "Uber New York 2017: commission was taken from the fare before tax instead of after tax",
+  "accept": [
+   "change:chg-52390"
+  ]
+ },
+ "full_04_cloud_service": {
+  "source": "Google Cloud 12 Jun 2025: a quota policy with blank fields replicated globally and crashed Service Control (503s)",
+  "accept": [
+   "change:c1-372"
+  ]
+ },
+ "full_05_access": {
+  "source": "Google Cloud Pub/Sub 8 Jan 2025: a config change over-restricted permissions on the regional metadata database",
+  "accept": [
+   "change:chg-91161"
+  ]
+ },
+ "full_06_config_change": {
+  "source": "GitHub Oct 2020 (danluu list): coordination hosts replaced too fast elected two leaders; about 10% of writes failed",
+  "accept": [
+   "change:chg-29488"
+  ]
+ },
+ "full_07_dependency": {
+  "source": "AWS us-east-1 19-20 Oct 2025: a DNS automation race left an empty record for the DynamoDB endpoint",
+  "accept": [
+   "api:api.cobalt-cobalt-21.partner"
+  ]
+ },
+ "full_08_data_quality": {
+  "source": "Samsung Securities 6 Apr 2018: a manual entry used shares where the unit should have been won",
+  "accept": [
+   "change:chg-40800"
+  ]
+ },
+ "full_09_code_defect": {
+  "source": "Equifax 17 Mar 2022: a code change made date-based attributes use a fixed date instead of today's",
+  "accept": [
+   "change:chg-25940"
+  ]
+ }
+}

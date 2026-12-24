@@ -9,6 +9,7 @@ detection_signals:
   - config_drift
   - env_var_missing
   - deploy_regression
+vocabulary: [config, configuration, setting, terraform, helm, infra, infrastructure, environment, variable, parameter, flag, autoscaling]
 initial_hypotheses:
   - Recent config or Terraform change altered runtime parameters
   - Environment variable missing or malformed after deploy
@@ -30,3 +31,13 @@ investigation_steps:
     required: false
 falsification_checks:
   - Correlate commit timestamp with alert onset
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "6 Infrastructure or configuration change"
+  family: timeout
+  patterns: ['timeout', 'timed out']
+  shared_by: ""
+  suspect_kinds: [config, script]
+  fixes: [config, infra, escalate]
+  validate: the earlier value restores row counts in a dry run
+  link_words: [timeout, setting, flag, parameter, ttl, retries]

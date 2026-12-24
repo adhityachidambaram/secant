@@ -1,0 +1,415 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-24T14:45:51.155191Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "report_quartz_quartz_98",
+      "inspected_nodes": [
+        "report_quartz_quartz_98",
+        "atlas_relay_23_net",
+        "model_relay_kite_25",
+        "cobalt_kite_21_clean",
+        "ember_orbit_26_fx",
+        "aurora_kite_29_shops",
+        "stage_zenith_nimbus_89",
+        "load_kite_ember_35",
+        "sync_nimbus_falcon_23",
+        "cargo_zenith_15_raw",
+        "load_harbor_onyx_16"
+      ],
+      "nodes": [
+        {
+          "id": "report_quartz_quartz_98",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "atlas_relay_23_net",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "model_relay_kite_25",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_kite_21_clean",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "ember_orbit_26_fx",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "aurora_kite_29_shops",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "stage_zenith_nimbus_89",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "load_kite_ember_35",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "sync_nimbus_falcon_23",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cargo_zenith_15_raw",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "load_harbor_onyx_16",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "stage_zenith_nimbus_89"
+      ],
+      "earliest_divergent_node": "stage_zenith_nimbus_89"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"stage_zenith_nimbus_89\"], \"earliest_divergent_node\": \"stage_zenith_nimbus_89\", \"inspected_nodes\": [\"report_quartz_quartz_98\", \"atlas_relay_23_net\", \"model_relay_kite_25\", \"cobalt_kite_21_clean\", \"ember_orbit_26_fx\", \"aurora_kite_29_shops\", \"stage_zenith_nimbus_89\", \"load_kite_ember_35\", \"sync_nimbus_falcon_23\", \"cargo_zenith_15_raw\", \"load_harbor_onyx_16\"], \"nodes\": [{\"id\": \"report_quartz_quartz_98\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"atlas_relay_23_net\",",
+    "sha256": "7509407d214092c1825b7821c8cacac14f6c23ccf8dc6c96786975359ef96e22"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-24T14:45:51.158755Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "report_quartz_quartz_98",
+      "entries": [
+        {
+          "ts": "2026-12-01T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-02T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-03T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-04T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-05T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-06T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-07T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-08T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-09T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-10T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-11T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-12T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-13T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-14T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-15T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-16T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-17T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-18T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-19T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-20T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-21T03:36:00",
+          "component": "report_quartz_quartz_98",
+          "level": "INFO",
+          "msg": "run finished"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"report_quartz_quartz_98\", \"entries\": [{\"component\": \"report_quartz_quartz_98\", \"level\": \"INFO\", \"msg\": \"run finished\", \"ts\": \"2026-12-01T03:36:00\"}, {\"component\": \"report_quartz_quartz_98\", \"level\": \"INFO\", \"msg\": \"run finished\", \"ts\": \"2026-12-02T03:36:00\"}, {\"component\": \"report_quartz_quartz_98\", \"level\": \"INFO\", \"msg\": \"run finished\", \"ts\": \"2026-12-03T03:36:00\"}, {\"component\": \"report_quartz_quartz_98\", \"level\": \"INFO\", \"msg\": \"run finished\", \"ts\": \"2026-12-04T03:36:00\"}, {\"c",
+    "sha256": "1a46df3d365ef7dfd6ec1603a96ad92e9b1d6f07c9776f4670b7d91c66c40f08"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:51.162226Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "report_quartz_quartz_98",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"report_quartz_quartz_98\", \"metrics\": {}}",
+    "sha256": "057a6b7b1373cd825f3c105aca5e0128158cb7c7e17ec033d36ade1f219b80f3"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-24T14:45:51.165124Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "stage_zenith_nimbus_89",
+      "entries": [
+        {
+          "ts": "2026-12-21T02:30:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "ERROR",
+          "msg": "worker could not start: machine image stable-runner not found in the registry"
+        },
+        {
+          "ts": "2026-12-01T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-02T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-03T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-04T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-05T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-06T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-07T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-08T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-09T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-10T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-11T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-12T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-13T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-14T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-15T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-16T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-17T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-18T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-19T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-20T02:36:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "INFO",
+          "msg": "run finished"
+        },
+        {
+          "ts": "2026-12-21T02:30:00",
+          "component": "stage_zenith_nimbus_89",
+          "level": "ERROR",
+          "msg": "worker could not start: machine image stable-runner not found in the registry"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"stage_zenith_nimbus_89\", \"entries\": [{\"component\": \"stage_zenith_nimbus_89\", \"level\": \"ERROR\", \"msg\": \"worker could not start: machine image stable-runner not found in the registry\", \"ts\": \"2026-12-21T02:30:00\"}, {\"component\": \"stage_zenith_nimbus_89\", \"level\": \"INFO\", \"msg\": \"run finished\", \"ts\": \"2026-12-01T02:36:00\"}, {\"component\": \"stage_zenith_nimbus_89\", \"level\": \"INFO\", \"msg\": \"run finished\", \"ts\": \"2026-12-02T02:36:00\"}, {\"component\": \"stage_zenith_nimbus_89\", \"level\": \"IN",
+    "sha256": "e8945c632bc9258ba773f53665f8960fe4ff3c2068deba59b94c9d0dffb0d6b8"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:51.167862Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "stage_zenith_nimbus_89",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"stage_zenith_nimbus_89\", \"metrics\": {}}",
+    "sha256": "07ebdb627d5d6c5d75da8620ba9bd9797187a67ec8bc8b9eae404a5bc186e458"
+  }
+}

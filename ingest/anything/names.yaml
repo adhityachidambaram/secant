@@ -1,0 +1,111 @@
+# What other systems call the same thing. Field names are compared in lower case with underscores, so startTime, start-time and "Start Time" are one name.
+# A name that is missing here can be added without touching the code.
+
+fields:
+  fired: [fired_at, triggered_at, alerted_at, detected_at, raised_at, alert_time, alert_ts, alert_timestamp, opened_at, starts_at, reported_at, incident_time, detection_time, detected, triggered, fired, paged_at, raised, incident_start, incident_started_at, first_seen, first_observed]
+  start: [start, started, started_at, start_time, start_date, start_ts, start_timestamp, begin, began, began_at, begin_time, begun_at, run_start, executed_at, ran_at, launched_at, kicked_off_at, create_time, creation_time, scheduled_at, execution_time, run_at, run_time]
+  end: [end, ended, ended_at, end_time, end_date, end_ts, finish, finished, finished_at, finish_time, completed, completed_at, completion_time, stopped_at]
+  time: [time, ts, timestamp, datetime, date_time, at, when, event_time, occurred_at, logged_at, created_at, created, applied_at, deployed_at, merged_at, committed_at, commit_date, committed_date, commit_time, author_date, authored_date, authored_at, changed_at, modified_at, effective_at, effective_from, released_at, rolled_out_at, recorded_at, receive_timestamp, ingested_at, moment, asctime, last_modified, updated_at, updated, date, landed_at, pushed_at, measured_at, sampled_at, observed_at, window_start, bucket, logged, happened_at, clock]
+  day: [day, business_day, business_date, execution_date, logical_date, run_date, partition, partition_date, partition_day, partition_key, ds, data_date, report_date, reporting_date, as_of, as_of_date, for_day, for_date, data_interval_start, affected_date, affected_day, data_day, processing_date, load_date]
+  level: [level, severity, loglevel, log_level, lvl, levelname, severity_text, priority, urgency, criticality, sev]
+  message: [message, msg, text, text_payload, log, line, body, detail, details, content, output, entry, stderr, short_message, full_message, log_message, event_message, note, notes, comment, narrative, log_line, raw]
+  title: [title, event, summary, what_happened, subject, headline, alertname, alert_name, condition_name, policy_name, short_description, description, documentation, commit_message, change_description, alert_title, what, symptom, statement_of_problem, problem, change_summary, release_notes, pr_title]
+  status: [status, state, outcome, conclusion, run_state, final_state, task_state, job_status, run_status, job_state, result, success, succeeded, exit_status, ended_as, final_status, health, disposition]
+  exit_code: [exit_code, return_code, exitcode, rc, exit]
+  error: [error, error_message, err, exception, failure, failure_reason, failure_message, reason, traceback, stack_trace, stacktrace, error_msg, error_text, status_message, last_error, error_detail, error_details, exception_message, why_failed, cause_of_failure, error_result_message]
+  job: [job, job_name, jobname, task, task_id, task_name, dag, dag_id, dag_name, pipeline, pipeline_name, pipeline_id, workflow, workflow_name, process, process_name, step, step_name, stage, model, model_name, node, node_id, node_name, component, component_name, affected_component, unit, program, function, function_name, script, query_name, etl, etl_job, transform, transformation_name, flow, flow_name, activity, activity_name, dataform_action]
+  table: [table, table_name, table_id, dataset, dataset_name, dataset_id, data_set, relation, view, view_name, asset, asset_name, entity, topic, collection, destination_table, target_table, output_table, affected_table, affected_dataset, report, report_name, dashboard, dashboard_name, affected_report, data_product, feed]
+  service: [service, service_name, source, application, app, app_name, module, container, container_name, host, hostname, instance, resource, resource_name, logger, logger_name, emitter, origin, target, object, system, system_name, subsystem, worker, scope, area, where, location_of_change, affected_service, affected_resource, produced_by, source_component, reporter, from_component]
+  id: [id, uid, uuid, key, number, ref, incident_id, alert_id, ticket, ticket_id, case_id, event_id, insert_id, run_id, job_id, issue, issue_id, incident, incident_number]
+  change_id: [commit, commit_id, commit_hash, commit_sha, sha, short_sha, hash, revision, rev, change_id, change, changeset, change_number, change_ref, pr, pr_id, pr_number, pull_request, pull_request_id, deployment_id, deploy_id, deployment, release, release_id, migration, migration_id, version, build, build_id, rollout_id]
+  author: [author, committer, user, actor, by, deployed_by, changed_by, principal_email, principal, who, initiator, requested_by, approved_by, author_name, author_email, merged_by, engineer, operator, performed_by, modified_by, made_by]
+  files: [files, file, path, paths, file_path, filepath, files_changed, changed_files, modified_files, filename, config_file, artifact, touched, touches, files_touched]
+  diff: [diff, patch, delta, hunk, unified_diff, code_diff]
+  before: [before, old, old_value, previous, previous_value, from, prior, was, original, old_version, value_before, before_value]
+  after: [after, new, new_value, to, now, new_version, value_after, after_value, becomes]
+  kind: [kind, type, category, change_type, event_type, action, change_kind, change_category, class]
+  upstream: [upstream, upstreams, upstream_ids, upstream_task_ids, upstream_tables, upstream_nodes, upstream_jobs, parents, depends_on, dependencies, requires, needs, deps, inputs, input, input_tables, input_datasets, reads, reads_from, sources, source_tables, consumes, upstream_dependencies, predecessors, fed_by, built_from, parent_ids, referenced_tables]
+  downstream: [downstream, downstreams, downstream_ids, downstream_task_ids, downstream_tables, downstream_nodes, downstream_jobs, children, consumers, consumed_by, feeds, feeds_into, used_by, dependents, impacts, successors, downstream_dependencies, read_by]
+  outputs: [outputs, relation_name, output_tables, output_datasets, writes, writes_to, produces, destinations, sink, sinks, targets, output_dataset]
+  edge_from: [from, source, src, source_table, source_name, source_job, from_task, upstream, upstream_id, parent, parent_id, producer, tail, from_node, from_id, predecessor, provider, source_id, from_table, from_job, source_node, upstream_node, upstream_table, u]
+  edge_to: [to, target, dst, dest, target_table, target_name, target_job, to_task, destination_table, destination, downstream, downstream_id, child, child_id, consumer, head, to_node, to_id, successor, target_id, to_table, to_job, target_node, downstream_node, downstream_table, v]
+  reaches: [reaches, affects, affected_jobs, affected_components, affected_services, impacted, impacted_jobs, impacted_components, applies_to]
+  metric: [metric, metric_name, measure, measure_name, indicator, kpi, check, check_name, stat, statistic, metric_type, test, test_name, counter, gauge, signal_name]
+  name: [name, label, display_name, full_name, unique_id, node_label]
+  value: [value, val, measurement, reading, metric_value, datapoint, current, latest, y]
+  baseline: [baseline, normal, usual, typical, historical_avg, historical_average, historical_mean, seven_day_avg, avg_7d, mean_7d, average_7d, trailing_avg, rolling_avg, normal_value, usual_value, baseline_value, typical_value, median_7d, last_week, yesterday, previous_day]
+  expected: [expected, expected_value, reference_value, control_total, should_be, correct_value, settlement_total, source_of_truth_value, ledger_value, ledger_total, target_value, reference_total, expected_total]
+  observed: [observed, observed_value, actual, actual_value, current_value, reported, reported_value, measured, measured_value, found_value, actual_total, dashboard_value]
+  answer: [root_cause, rootcause, cause, rca, ground_truth, groundtruth, answer, expected_root_cause, true_cause, true_root_cause, solution, correct_diagnosis, expected_answer, expected_output, gold, label_root_cause, injected_fault, fault_injected, culprit]
+  fix: [resolution, fix, fixed_by, resolved_by, mitigation, action_taken, remediation, lesson, lessons, lessons_learned, corrective_action, workaround]
+  signature: [signature, error_pattern, error_signature, pattern, fingerprint, symptoms]
+  sql: [sql, query, query_text, statement, view_definition, compiled_code, compiled_sql, raw_code, raw_sql, sql_text, select, transformation, definition]
+  region: [region, location, zone, cloud_region, availability_zone, data_location, cluster_region]
+  account: [account, service_account, service_account_email, credential, credentials, run_as, identity, iam_user, db_user, connection, conn_id, connection_id, runs_as, role, user_email, principal_email]
+  api: [api, endpoint, external_api, upstream_api, vendor, provider, partner, api_host, url, base_url, source_system, calls, external_service, integration, external_dependency]
+  environment: [environment, environment_name, composer_environment, cluster, cluster_name]
+  deadline: [deadline, sla, due, due_at, sla_time, must_finish_by, sla_deadline, expected_by, sla_due, due_by, due_time, freshness_sla, ready_by]
+  columns: [columns, schema, fields, column_names, column_list]
+  method: [method_name, method, operation_name, api_method]
+
+# What a measurement of a table is called. "share" values may be written as 0.02, 2 or "2%".
+measures:
+  rows: [rows, row_count, rows_affected, affected_rows, rowcount, num_rows, n_rows, records, record_count, count, total_rows, rows_loaded, rows_written, volume, rows_inserted, output_rows, rows_out, rows_processed, records_written, records_loaded, number_of_rows, cardinality, loaded_rows]
+  mean: [mean, avg, average, avg_value, avg_amount, mean_value, mean_amount, average_value, average_amount]
+  dup_share: [dup_share, dup_pct, duplicate_rate, duplicate_share, dup_rate, duplicates_pct, duplicate_pct, pct_duplicates, duplicate_ratio]
+  null_share: [null_share, null_rate, null_pct, nulls_pct, pct_null, null_ratio, missing_rate, null_percentage, missing_pct]
+  rows_read: [rows_read, input_rows, rows_in, source_rows, source_row_count, source_count, records_read, rows_extracted, extracted_rows, rows_expected, records_received]
+
+# Words in a file name, or in the keys that lead to a record, that say what the records are. The word nearest to the record counts first.
+places:
+  past: [past, previous, prior, similar, historical, postmortem, postmortems, precedent, precedents, resolved, knowledge, kb, known]
+  alert: [alert, alerts, alarm, alarms, signal, trigger, page, pager, notification, symptom, incident, ticket]
+  log: [log, logs, stderr, stdout, console, journal, syslog, logging, loglines, messages, trace, events, stackdriver, entries]
+  run: [run, runs, execution, executions, attempts, invocations, instances, dagruns, history, scheduler, jobs_history, results]
+  change: [change, changes, commit, commits, git, deploy, deploys, deployment, deployments, release, releases, diff, diffs, prs, pulls, migrations, changelog, rollouts, changesets, modifications, patches, updates]
+  audit: [audit, audits, activity]
+  metric: [metric, metrics, stats, statistics, profile, profiles, quality, telemetry, monitoring, timeseries, kpi, kpis, measurements, observations, counts, checks, freshness, volumes, gauges, profiling]
+  lineage: [lineage, exposures, dependencies, dependency, dag, dags, graph, topology, pipeline, pipelines, jobs, nodes, edges, assets, catalog, map, tasks, models, inventory, manifest, components, services, flows, workflows, tables, datasets]
+  reference: [ledger, reference, control, reconciliation, settlement, truth, finance, totals, balances]
+  config: [config, configuration, configurations, settings, env, environment, parameters, variables, conf]
+  sql: [sql, queries, query, transformations, transforms, views]
+  data: [data, rows, sample, samples, source_data, warehouse, seeds]
+  health: [service_health, status_page, statuspage, provider_status, cloud_status, health_events, outages]
+  timeline: [timeline, chronology, sequence]
+  answer: [ground_truth, groundtruth, answer, answers, solution, solutions, answer_key, gold, expected_output, label, labels_for_scoring, rubric]
+
+# Fields that name the group a thing belongs to. The thing itself is preferred when a record gives both.
+coarse: [dag, dag_id, dag_name, pipeline, pipeline_name, pipeline_id, workflow, workflow_name, flow, flow_name, process, process_name, stage, dataset, dataset_id, dataset_name, data_set, system, system_name, host, hostname]
+
+# Parts of a record that are read with it and never on their own.
+parts: [files, diff, upstream, downstream, outputs, columns, labels, tags, reviewers, watchers, author, metadata, annotations, attributes]
+
+levels:
+  ERROR: [error, err, critical, crit, fatal, alert, emergency, emerg, severe, panic, e, f, high, p0, p1, sev0, sev1, "50"]
+  WARN: [warn, warning, w, degraded, p2, sev2, medium, "40"]
+  INFO: [info, information, notice, i, n, default, low, p3, p4, p5, sev3, sev4, trace, verbose, debug, d, "10", "20", "30"]
+
+severities:
+  CRITICAL: [critical, crit, fatal, emergency, p0, p1, sev0, sev1, s1, urgent, blocker, "1", page]
+  HIGH: [high, error, major, p2, sev2, s2, severe, "2"]
+  MEDIUM: [medium, moderate, warning, warn, p3, sev3, s3, average, "3"]
+  LOW: [low, minor, p4, sev4, s4, "4"]
+  INFO: [info, informational, notice, p5, sev5, none, "5"]
+
+# What an alert is about, by the words it uses. The first line that fits decides.
+alert_kinds:
+  value_mismatch: [mismatch, reconcil, "not match", "n't match", discrepan, disagree, "off by", "out of balance"]
+  freshness: [fresh, stale, late, delayed, delay, missing, "not arrived", "not updated", "not refreshed", "no data", overdue, "not landed", "not delivered", "has not run", "did not arrive", "empty dashboard", "sla miss"]
+  failure: [fail, error, crash, abort, exception, timeout, "timed out", denied, unavailable, exhausted, exceeded]
+  unusual_level: [unusual, anomal, outlier, unexpected, "out of range", deviat, spike, "sudden drop"]
+
+# Verbs in the name of an administrative call that mean something was changed.
+writing_calls: [set, update, create, delete, patch, replace, disable, enable, insert, deploy, modify, remove, add, put, revoke, grant, rotate, resize, scale, upgrade, migrate, attach, detach, change, alter, drop, undelete, restart, stop]
+
+# The kind of a recorded change, by the file it touches or the words it uses. The first line that fits decides.
+change_kinds:
+  permission: [iam, polic, permission, grant, revoke, role, rbac, acl, credential, secret, "service account", key rotation, certificate, access]
+  schema: [schema, "add column", "drop column", "rename column", "alter table", ddl, migration, contract, "data type", proto, avro]
+  config: [config, setting, parameter, env, terraform, quota, limit, flag, toggle, threshold, timeout, memory, scaling, autoscal, network, firewall, vpc, dns, region, endpoint, schedule, cron, infra, helm, kubernetes, k8s]
+  data_source: ["source refresh", "master data", backfill, "manual upload", "data load", "reference data", "refreshed from", "manual correction", "manual edit"]
+  deploy: [deploy, release, rollout, upgrade, version, image, package, dependency, library, bump, build]

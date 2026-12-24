@@ -1,0 +1,778 @@
+{
+  "trace_id": "trace-05806934d4d8",
+  "bundle_id": "full_04_cloud_service",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:04_gcp_service_degradation",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 4.14) from signal 'freshness on dashboard:billed_total'.",
+      "timestamp": "2026-12-24T14:45:55.559665Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "50a07aa2f41b34e9fad5ab802dd0e716c9d7bb99fbc96de01027801abf66c084"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:04_gcp_service_degradation",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.566241Z",
+      "prev_hash": "50a07aa2f41b34e9fad5ab802dd0e716c9d7bb99fbc96de01027801abf66c084",
+      "step_hash": "e38fe0809829ba1c9d1c0515d6faa5751c9517d05168a369115529582f93d6fe"
+    },
+    {
+      "step_index": 3,
+      "phase": "investigate",
+      "action": "executed:get_metrics",
+      "tool_name": "get_metrics",
+      "args_hash": "0136b5386fb94e34",
+      "evidence_ids": [
+        "ev-001"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:55.571384Z",
+      "prev_hash": "e38fe0809829ba1c9d1c0515d6faa5751c9517d05168a369115529582f93d6fe",
+      "step_hash": "b30d5b90dc6e94e8b57686945ccc5833e0405acde617db4a9f353643303bad7d"
+    },
+    {
+      "step_index": 4,
+      "phase": "investigate",
+      "action": "executed:read_config",
+      "tool_name": "read_config",
+      "args_hash": "0136b5386fb94e34",
+      "evidence_ids": [
+        "ev-002"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:55.574156Z",
+      "prev_hash": "b30d5b90dc6e94e8b57686945ccc5833e0405acde617db4a9f353643303bad7d",
+      "step_hash": "6d8eadd84c81a765ad496633af96c7e109eacc9628665a1726f0eb67c99a3187"
+    },
+    {
+      "step_index": 5,
+      "phase": "investigate",
+      "action": "executed:get_logs",
+      "tool_name": "get_logs",
+      "args_hash": "0136b5386fb94e34",
+      "evidence_ids": [
+        "ev-003"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:55.577402Z",
+      "prev_hash": "6d8eadd84c81a765ad496633af96c7e109eacc9628665a1726f0eb67c99a3187",
+      "step_hash": "caa106ca998aff3712d4a53e74722959afe26cfde2b2fc62df2c38fc2a78ed5f"
+    },
+    {
+      "step_index": 6,
+      "phase": "investigate",
+      "action": "executed:get_lineage",
+      "tool_name": "get_lineage",
+      "args_hash": "c560d9cf74c3797a",
+      "evidence_ids": [
+        "ev-004"
+      ],
+      "notes": "edn_isolated",
+      "timestamp": "2026-12-24T14:45:55.581136Z",
+      "prev_hash": "caa106ca998aff3712d4a53e74722959afe26cfde2b2fc62df2c38fc2a78ed5f",
+      "step_hash": "c09384381c33c37cc2b6b100b77ccc0603b74334429e5786960c9b7310f3dba8"
+    },
+    {
+      "step_index": 7,
+      "phase": "investigate",
+      "action": "executed:get_metrics",
+      "tool_name": "get_metrics",
+      "args_hash": "9107f3dfb73e4198",
+      "evidence_ids": [
+        "ev-005"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:55.586565Z",
+      "prev_hash": "c09384381c33c37cc2b6b100b77ccc0603b74334429e5786960c9b7310f3dba8",
+      "step_hash": "6ef01e3b3871ae915c75bf1639e82157556fe8c3f98603ec4a21185e965dcd4f"
+    },
+    {
+      "step_index": 8,
+      "phase": "investigate",
+      "action": "executed:read_config",
+      "tool_name": "read_config",
+      "args_hash": "9107f3dfb73e4198",
+      "evidence_ids": [
+        "ev-006"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-24T14:45:55.589356Z",
+      "prev_hash": "6ef01e3b3871ae915c75bf1639e82157556fe8c3f98603ec4a21185e965dcd4f",
+      "step_hash": "faedda186d7b0a82665fc56418da75dfdaf60fbc70639ac3e20b2f609873036c"
+    },
+    {
+      "step_index": 9,
+      "phase": "investigate",
+      "action": "executed:get_logs",
+      "tool_name": "get_logs",
+      "args_hash": "9107f3dfb73e4198",
+      "evidence_ids": [
+        "ev-007"
+      ],
+      "notes": "error_logs_found",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "faedda186d7b0a82665fc56418da75dfdaf60fbc70639ac3e20b2f609873036c",
+      "step_hash": "a0efb16f82a76d1ef07aea634d8814a74c7e81c8f4373c83c9b4996d02dcb2a2"
+    },
+    {
+      "step_index": 10,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert ALR-2922 on lumen_cobalt_74 (freshness); ledger 371654.25, observed None",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "a0efb16f82a76d1ef07aea634d8814a74c7e81c8f4373c83c9b4996d02dcb2a2",
+      "step_hash": "3bcd63273098f596139121c0bfb9f437323e23ca6409cd1c6085ca8f9b36f7af"
+    },
+    {
+      "step_index": 11,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:change:c1-372",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E1"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "3bcd63273098f596139121c0bfb9f437323e23ca6409cd1c6085ca8f9b36f7af",
+      "step_hash": "730f8cdf28eec599a92f0d8eebf708d0b2f13791871f4d841e66d27650baabaa"
+    },
+    {
+      "step_index": 12,
+      "phase": "diagnose",
+      "action": "test:change:c1-372:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "730f8cdf28eec599a92f0d8eebf708d0b2f13791871f4d841e66d27650baabaa",
+      "step_hash": "19454eb82c58add5d202816a16de78272fc3f87301c23b822861a360f205dd15"
+    },
+    {
+      "step_index": 13,
+      "phase": "diagnose",
+      "action": "test:change:c1-372:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via atlas_lotus_81",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "19454eb82c58add5d202816a16de78272fc3f87301c23b822861a360f205dd15",
+      "step_hash": "145649a293295a0e9f35d211cdfedf372ba5f1af7a5c0741bb75b1cd171ecd4c"
+    },
+    {
+      "step_index": 14,
+      "phase": "diagnose",
+      "action": "test:change:c1-372:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "falcon_lumen_18: no rows for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "145649a293295a0e9f35d211cdfedf372ba5f1af7a5c0741bb75b1cd171ecd4c",
+      "step_hash": "c13e1b1280cc184559746092dbf95b7a231d958c18dbeffbe706c67e2ced52a4"
+    },
+    {
+      "step_index": 15,
+      "phase": "diagnose",
+      "action": "test:change:c1-372:LINK:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "the change names what the error on atlas_lotus_81 names",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "c13e1b1280cc184559746092dbf95b7a231d958c18dbeffbe706c67e2ced52a4",
+      "step_hash": "cb74e5c11b9f5515b6f9a068cfa8437b69c2e1629dc518064f34271bfa057a7b"
+    },
+    {
+      "step_index": 16,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:change:c1-372:CONFIRMED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "cb74e5c11b9f5515b6f9a068cfa8437b69c2e1629dc518064f34271bfa057a7b",
+      "step_hash": "9c2ab2fea1a26fbd7867c372e91fb6262685676bc47e06f2a6da7a495f3e7eb1"
+    },
+    {
+      "step_index": 17,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:change:c2-371",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E2"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "9c2ab2fea1a26fbd7867c372e91fb6262685676bc47e06f2a6da7a495f3e7eb1",
+      "step_hash": "61c3674ff7ba9292c051444b4768c5233150d406cb87268f181cdc401f0f3767"
+    },
+    {
+      "step_index": 18,
+      "phase": "diagnose",
+      "action": "test:change:c2-371:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "61c3674ff7ba9292c051444b4768c5233150d406cb87268f181cdc401f0f3767",
+      "step_hash": "5dfe6e5fe4685ab6f697e7cb95cb728999d54d151b9260337f118a735e8ca240"
+    },
+    {
+      "step_index": 19,
+      "phase": "diagnose",
+      "action": "test:change:c2-371:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via nimbus_relay_52",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "5dfe6e5fe4685ab6f697e7cb95cb728999d54d151b9260337f118a735e8ca240",
+      "step_hash": "882d2903d57a4b426ec0be4e8e740333fc6401e79d3829114f66841e032f3522"
+    },
+    {
+      "step_index": 20,
+      "phase": "diagnose",
+      "action": "test:change:c2-371:T3:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "its outputs match healthy days",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "882d2903d57a4b426ec0be4e8e740333fc6401e79d3829114f66841e032f3522",
+      "step_hash": "ebc895b840e0e0264176e8293d602e425f0d39132f975c0268bc6de84717b99d"
+    },
+    {
+      "step_index": 21,
+      "phase": "diagnose",
+      "action": "test:change:c2-371:T5:NOT_TESTABLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "current SQL does not run on the copy: it gives no total for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "ebc895b840e0e0264176e8293d602e425f0d39132f975c0268bc6de84717b99d",
+      "step_hash": "34bff2633a79d3c5b747aef185678c4f07d901487636d911741546a6db766ed8"
+    },
+    {
+      "step_index": 22,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:change:c2-371:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "34bff2633a79d3c5b747aef185678c4f07d901487636d911741546a6db766ed8",
+      "step_hash": "ebcbb6e8d861a0dad905fd9a0586a037d5c126e299fa875790407949d3c59da1"
+    },
+    {
+      "step_index": 23,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:atlas_lotus_81",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E3"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "ebcbb6e8d861a0dad905fd9a0586a037d5c126e299fa875790407949d3c59da1",
+      "step_hash": "6fd3e4ea79515a2ea1d31ad12d6db00ab371219b3bfb7ecf23425146071b39fa"
+    },
+    {
+      "step_index": 24,
+      "phase": "diagnose",
+      "action": "test:job:atlas_lotus_81:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "6fd3e4ea79515a2ea1d31ad12d6db00ab371219b3bfb7ecf23425146071b39fa",
+      "step_hash": "d04876327861e2b746b96435e0b284256096d09b31d3fbaaefca416b4ce08f6d"
+    },
+    {
+      "step_index": 25,
+      "phase": "diagnose",
+      "action": "test:job:atlas_lotus_81:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via atlas_lotus_81",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "d04876327861e2b746b96435e0b284256096d09b31d3fbaaefca416b4ce08f6d",
+      "step_hash": "6ec93b4fa87b2548fbf64219874d8ec5c46fdb629f833c6250ead3bb4c65033f"
+    },
+    {
+      "step_index": 26,
+      "phase": "diagnose",
+      "action": "test:job:atlas_lotus_81:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "falcon_lumen_18: no rows for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "6ec93b4fa87b2548fbf64219874d8ec5c46fdb629f833c6250ead3bb4c65033f",
+      "step_hash": "44ab44490c552d40c7c0ec8c600f4e7ef4d25e0d137befcca2de0723c3399a89"
+    },
+    {
+      "step_index": 27,
+      "phase": "diagnose",
+      "action": "test:job:atlas_lotus_81:T3n:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "error type never seen on healthy days",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "44ab44490c552d40c7c0ec8c600f4e7ef4d25e0d137befcca2de0723c3399a89",
+      "step_hash": "c6b19c27b905ffb236de887150c254203e16496c5f8024daacb148af9247c3fa"
+    },
+    {
+      "step_index": 28,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:atlas_lotus_81:SYMPTOM",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "change:c1-372",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "c6b19c27b905ffb236de887150c254203e16496c5f8024daacb148af9247c3fa",
+      "step_hash": "6758836bdba385078fb706bf97142592c648c644eec6d0e57af7d9f5c1c5837f"
+    },
+    {
+      "step_index": 29,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:service:asia-south2",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E4"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "6758836bdba385078fb706bf97142592c648c644eec6d0e57af7d9f5c1c5837f",
+      "step_hash": "d87a2729c688328cba9f797786bf47aa8da96fec9e26e4e14b5579dbda3d14ea"
+    },
+    {
+      "step_index": 30,
+      "phase": "diagnose",
+      "action": "test:service:asia-south2:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "d87a2729c688328cba9f797786bf47aa8da96fec9e26e4e14b5579dbda3d14ea",
+      "step_hash": "af3949fccd33c4ba9204bf3b162d69eb0716a088e8e4f545edcf2c1b7569bc42"
+    },
+    {
+      "step_index": 31,
+      "phase": "diagnose",
+      "action": "test:service:asia-south2:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via atlas_lotus_81",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "af3949fccd33c4ba9204bf3b162d69eb0716a088e8e4f545edcf2c1b7569bc42",
+      "step_hash": "c0c06473dd17b205c5c9dd9cae37798bb94a4db1fac659e5a49ec6d7f58a85db"
+    },
+    {
+      "step_index": 32,
+      "phase": "diagnose",
+      "action": "test:service:asia-south2:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "falcon_lumen_18: no rows for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "c0c06473dd17b205c5c9dd9cae37798bb94a4db1fac659e5a49ec6d7f58a85db",
+      "step_hash": "21f1e3ae61da8416759c6de28c13e642519210cb14b8f6c0acc729c28a7f56e8"
+    },
+    {
+      "step_index": 33,
+      "phase": "diagnose",
+      "action": "test:service:asia-south2:T3n:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "error type never seen on healthy days",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "21f1e3ae61da8416759c6de28c13e642519210cb14b8f6c0acc729c28a7f56e8",
+      "step_hash": "14d72214b345fbb90d16bdfcec1a94e42a919615a2646e761de333d164c6ad98"
+    },
+    {
+      "step_index": 34,
+      "phase": "diagnose",
+      "action": "test:service:asia-south2:T4:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "other jobs sharing it are healthy",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "14d72214b345fbb90d16bdfcec1a94e42a919615a2646e761de333d164c6ad98",
+      "step_hash": "d2e9d5b0692dcce5f7b67237aaa525ce5b1a8b550bdda29827aa39e55edaa15f"
+    },
+    {
+      "step_index": 35,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:service:asia-south2:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "d2e9d5b0692dcce5f7b67237aaa525ce5b1a8b550bdda29827aa39e55edaa15f",
+      "step_hash": "9441fc07b0f286177340b061518b78b276a542ba7aa4d8687bf8672702f5af17"
+    },
+    {
+      "step_index": 36,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:relay_harbor_90",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E5"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "9441fc07b0f286177340b061518b78b276a542ba7aa4d8687bf8672702f5af17",
+      "step_hash": "37f94f7143e16d4e1446660fed3a032c9996f7b5ccd8084a02bbb40c88b3652f"
+    },
+    {
+      "step_index": 37,
+      "phase": "diagnose",
+      "action": "test:job:relay_harbor_90:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "37f94f7143e16d4e1446660fed3a032c9996f7b5ccd8084a02bbb40c88b3652f",
+      "step_hash": "d5644ddb3c9c6bdb78306afca4be129b13c90a1eab0c8bbaaacf936745e014a3"
+    },
+    {
+      "step_index": 38,
+      "phase": "diagnose",
+      "action": "test:job:relay_harbor_90:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via relay_harbor_90",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "d5644ddb3c9c6bdb78306afca4be129b13c90a1eab0c8bbaaacf936745e014a3",
+      "step_hash": "b974fa7c1c263701455452dfc736ca17f91ddcd578e0dc02f4fd13fbd809eaa5"
+    },
+    {
+      "step_index": 39,
+      "phase": "diagnose",
+      "action": "test:job:relay_harbor_90:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "zenith_cobalt_93: no rows for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "b974fa7c1c263701455452dfc736ca17f91ddcd578e0dc02f4fd13fbd809eaa5",
+      "step_hash": "eefa3500f8d8cb8c713c585ac5c0f72ad2b15a072943df8edef55d2ac0e3b4b9"
+    },
+    {
+      "step_index": 40,
+      "phase": "diagnose",
+      "action": "test:job:relay_harbor_90:T3n:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "error type never seen on healthy days",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "eefa3500f8d8cb8c713c585ac5c0f72ad2b15a072943df8edef55d2ac0e3b4b9",
+      "step_hash": "8ba37efde6c7c9c7f7ccef531f653094e825be8db7ce5b871d7f2d70d70a1dbc"
+    },
+    {
+      "step_index": 41,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:relay_harbor_90:SYMPTOM",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "service:europe-west4",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "8ba37efde6c7c9c7f7ccef531f653094e825be8db7ce5b871d7f2d70d70a1dbc",
+      "step_hash": "fc9fd3cba96be8243654ee2fd5b3b37c59afed60eb6354bd35f1774cbd9bfc87"
+    },
+    {
+      "step_index": 42,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:service:europe-west4",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E6"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "fc9fd3cba96be8243654ee2fd5b3b37c59afed60eb6354bd35f1774cbd9bfc87",
+      "step_hash": "158139a1b0b8b8835b592d1305d046e7c14de7596b9722236cb0f4512b40c2b4"
+    },
+    {
+      "step_index": 43,
+      "phase": "diagnose",
+      "action": "test:service:europe-west4:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "158139a1b0b8b8835b592d1305d046e7c14de7596b9722236cb0f4512b40c2b4",
+      "step_hash": "e226eb90b041589cbf18e432b65bf76813811b177c3bfae56b9c87d12d0a1265"
+    },
+    {
+      "step_index": 44,
+      "phase": "diagnose",
+      "action": "test:service:europe-west4:T2:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "on the path via relay_harbor_90",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "e226eb90b041589cbf18e432b65bf76813811b177c3bfae56b9c87d12d0a1265",
+      "step_hash": "4e819254487b87b7ab0f1b49749ee4a25697225a0b72cc139a5ede734a62df32"
+    },
+    {
+      "step_index": 45,
+      "phase": "diagnose",
+      "action": "test:service:europe-west4:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "zenith_cobalt_93: no rows for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "4e819254487b87b7ab0f1b49749ee4a25697225a0b72cc139a5ede734a62df32",
+      "step_hash": "5c3db5061c48bb8ef8ae11864892d777f967e867b0359276985a8fce233492d1"
+    },
+    {
+      "step_index": 46,
+      "phase": "diagnose",
+      "action": "test:service:europe-west4:T3n:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "error type never seen on healthy days",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "5c3db5061c48bb8ef8ae11864892d777f967e867b0359276985a8fce233492d1",
+      "step_hash": "7284fccbf1e7bc45213491abce6b05427e0022e386a2c3f80ac2008a5c16ec27"
+    },
+    {
+      "step_index": 47,
+      "phase": "diagnose",
+      "action": "test:service:europe-west4:T4:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "2 of 2 jobs sharing it fail the same way",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "7284fccbf1e7bc45213491abce6b05427e0022e386a2c3f80ac2008a5c16ec27",
+      "step_hash": "8a30c0c476d2ac412c3a33513de3effe82a80334ff83d540b052bcdf3ef301e4"
+    },
+    {
+      "step_index": 48,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:service:europe-west4:SYMPTOM",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "change:c1-372",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "8a30c0c476d2ac412c3a33513de3effe82a80334ff83d540b052bcdf3ef301e4",
+      "step_hash": "da2915af2499388f73c58e2c3c3ecb286e12f0147d081d048a8691502e0c9610"
+    },
+    {
+      "step_index": 49,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:ember_lumen_14",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E8"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "da2915af2499388f73c58e2c3c3ecb286e12f0147d081d048a8691502e0c9610",
+      "step_hash": "1472d46559e316bd07ff57eef2b911b7c087d079742854b903421c45cd7d19a8"
+    },
+    {
+      "step_index": 50,
+      "phase": "diagnose",
+      "action": "test:job:ember_lumen_14:T1:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "happened before the alert",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "1472d46559e316bd07ff57eef2b911b7c087d079742854b903421c45cd7d19a8",
+      "step_hash": "4ccdffe0523c093ab56fe96570ac7eff2c940abcc8b9e07bd354f5b009ae1715"
+    },
+    {
+      "step_index": 51,
+      "phase": "diagnose",
+      "action": "test:job:ember_lumen_14:T2:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "not upstream of the alerted output",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "4ccdffe0523c093ab56fe96570ac7eff2c940abcc8b9e07bd354f5b009ae1715",
+      "step_hash": "bd9e2a9a3354228919d295cee3e0ae03c3a8881b0481fa657df0122e94f3f06d"
+    },
+    {
+      "step_index": 52,
+      "phase": "diagnose",
+      "action": "test:job:ember_lumen_14:T3:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "aurora_ember_57_returns: no rows for the day",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "bd9e2a9a3354228919d295cee3e0ae03c3a8881b0481fa657df0122e94f3f06d",
+      "step_hash": "3ab7ac8efb59d6cc353359c50b99501499d56e59aaa0ed49d85804ff4b1cba83"
+    },
+    {
+      "step_index": 53,
+      "phase": "diagnose",
+      "action": "test:job:ember_lumen_14:T3n:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "error type never seen on healthy days",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "3ab7ac8efb59d6cc353359c50b99501499d56e59aaa0ed49d85804ff4b1cba83",
+      "step_hash": "6635f61f17282adeaf7f5082c8ce6197c18dfa0646e93c435955e73e0481240e"
+    },
+    {
+      "step_index": 54,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:ember_lumen_14:CLEARED",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:55.593184Z",
+      "prev_hash": "6635f61f17282adeaf7f5082c8ce6197c18dfa0646e93c435955e73e0481240e",
+      "step_hash": "2f02c0defd0fb5a641b1fcecc6dde4c674809487895f88ed90e91a1bb1b2f8f4"
+    },
+    {
+      "step_index": 55,
+      "phase": "diagnose",
+      "action": "court:ROOT_CAUSE:change:c1-372",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:56.155304Z",
+      "prev_hash": "2f02c0defd0fb5a641b1fcecc6dde4c674809487895f88ed90e91a1bb1b2f8f4",
+      "step_hash": "28bdae76961ed210a8c13726504664d3cb6f332f56f09167d8e4f64bdc316007"
+    },
+    {
+      "step_index": 56,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:56.156331Z",
+      "prev_hash": "28bdae76961ed210a8c13726504664d3cb6f332f56f09167d8e4f64bdc316007",
+      "step_hash": "af0e0119a726023d0284f7b3fa90589e92ae9e2877d850223a50e2c4e78fc0e1"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool_name": "get_metrics",
+      "args_hash": "0136b5386fb94e34",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.568789Z"
+    },
+    {
+      "tool_name": "read_config",
+      "args_hash": "0136b5386fb94e34",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.571609Z"
+    },
+    {
+      "tool_name": "get_logs",
+      "args_hash": "0136b5386fb94e34",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.574890Z"
+    },
+    {
+      "tool_name": "get_lineage",
+      "args_hash": "c560d9cf74c3797a",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.578688Z"
+    },
+    {
+      "tool_name": "get_metrics",
+      "args_hash": "9107f3dfb73e4198",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.583910Z"
+    },
+    {
+      "tool_name": "read_config",
+      "args_hash": "9107f3dfb73e4198",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.586798Z"
+    },
+    {
+      "tool_name": "get_logs",
+      "args_hash": "9107f3dfb73e4198",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-24T14:45:55.590376Z"
+    }
+  ],
+  "usage": {
+    "provider": "gemini",
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
+    },
+    "wall_clock_seconds": 0.5982,
+    "total_tool_calls": 7,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-accb6b2e554e"
+  }
+}

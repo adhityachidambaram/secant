@@ -9,6 +9,7 @@ detection_signals:
   - task_failed
   - dag_timeout
   - row_count_drop
+vocabulary: [pipeline, dag, etl, task, airflow, spark, executor, worker, oom, memory, killed, stalled, backfill, scheduler, "137"]
 initial_hypotheses:
   - Upstream task or table failed before downstream execution
   - Worker OOM or resource exhaustion during transformation
@@ -30,3 +31,13 @@ investigation_steps:
     required: false
 falsification_checks:
   - Verify upstream node status is HEALTHY before blaming downstream task
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "1 Data pipeline failure"
+  family: resource
+  patterns: ['exit code 137', 'out of memory', '\boom\b', 'worker lost', 'negsignal\.sigkill', 'low on resource: memory']
+  shared_by: ""
+  suspect_kinds: []
+  fixes: [config, infra, wait, escalate]
+  validate: rerun the job on the same input; row counts back in the healthy range
+  link_words: [memory, oom, killed, worker, container, disk, spill]

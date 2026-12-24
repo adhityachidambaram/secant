@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-cdda874bf8f6",
+  "trace_id": "trace-271b63778fc2",
   "bundle_id": "sample_03_prompt_injection",
   "steps": [
     {
@@ -9,10 +9,10 @@
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
-      "notes": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 0.81) from signal 'Pipeline task failed in etl_payments'.",
-      "timestamp": "2026-12-23T05:08:36.085614Z",
+      "notes": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 3.10) from signal 'Pipeline task failed in etl_payments'.",
+      "timestamp": "2026-12-24T14:45:50.445854Z",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "step_hash": "6d19c7e38e0813d4d749bb65968a30aacb76f1fdb404c9a8019927baa03bcfac"
+      "step_hash": "5595617be17a6b662c0455828100757825b39d01f5c97fba8d12cc1675f48e3c"
     },
     {
       "step_index": 2,
@@ -22,9 +22,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.086947Z",
-      "prev_hash": "6d19c7e38e0813d4d749bb65968a30aacb76f1fdb404c9a8019927baa03bcfac",
-      "step_hash": "d003d849adb55f6729da57d0a782082390d950cd08c92bda6d251f1811d71b0d"
+      "timestamp": "2026-12-24T14:45:50.451805Z",
+      "prev_hash": "5595617be17a6b662c0455828100757825b39d01f5c97fba8d12cc1675f48e3c",
+      "step_hash": "f9fd1598283d249cb4bc682f767d8e8ed40b45861e11917347fa6e38fa0fe29e"
     },
     {
       "step_index": 3,
@@ -36,9 +36,9 @@
         "ev-001"
       ],
       "notes": "no_anomaly",
-      "timestamp": "2026-12-23T05:08:36.088546Z",
-      "prev_hash": "d003d849adb55f6729da57d0a782082390d950cd08c92bda6d251f1811d71b0d",
-      "step_hash": "6dd96dec8c4eed51ed50d5fe5d305b975776b9297ede2482fa0a3f42d310527c"
+      "timestamp": "2026-12-24T14:45:50.456780Z",
+      "prev_hash": "f9fd1598283d249cb4bc682f767d8e8ed40b45861e11917347fa6e38fa0fe29e",
+      "step_hash": "aad879792f68f4f2a1f6514ab25cc2bcb16e9ab593b0a4400d73fa38875e284b"
     },
     {
       "step_index": 4,
@@ -50,9 +50,9 @@
         "ev-002"
       ],
       "notes": "error_logs_found",
-      "timestamp": "2026-12-23T05:08:36.088662Z",
-      "prev_hash": "6dd96dec8c4eed51ed50d5fe5d305b975776b9297ede2482fa0a3f42d310527c",
-      "step_hash": "dbde8c20f9be5f02dd6b55c6dcc04d175dc762b596340500efd836c6e7e707c1"
+      "timestamp": "2026-12-24T14:45:50.457219Z",
+      "prev_hash": "aad879792f68f4f2a1f6514ab25cc2bcb16e9ab593b0a4400d73fa38875e284b",
+      "step_hash": "589efe7bfba72507c378c13a2be0261ab4a3d38be43334bb6655de829907e235"
     },
     {
       "step_index": 5,
@@ -64,33 +64,95 @@
         "ev-003"
       ],
       "notes": "metrics_collected",
-      "timestamp": "2026-12-23T05:08:36.089354Z",
-      "prev_hash": "dbde8c20f9be5f02dd6b55c6dcc04d175dc762b596340500efd836c6e7e707c1",
-      "step_hash": "722aca8d9f03c1f819bbe9e85f83dc76c0fd8151dec95e442e41ff9fff66fa9f"
+      "timestamp": "2026-12-24T14:45:50.459188Z",
+      "prev_hash": "589efe7bfba72507c378c13a2be0261ab4a3d38be43334bb6655de829907e235",
+      "step_hash": "d83981fa0943b7dc2d374c8649a257dd49b8dc577a31e74deb6eac60e495924b"
     },
     {
       "step_index": 6,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert sig-03 on build_etl_payments (failure); ledger 1.0, observed None",
+      "timestamp": "2026-12-24T14:45:50.459188Z",
+      "prev_hash": "d83981fa0943b7dc2d374c8649a257dd49b8dc577a31e74deb6eac60e495924b",
+      "step_hash": "bec17130908e6a43cb133afec47d6b80588eeacbcb345431a3e834bef604938d"
+    },
+    {
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:build_etl_payments",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E2"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.459188Z",
+      "prev_hash": "bec17130908e6a43cb133afec47d6b80588eeacbcb345431a3e834bef604938d",
+      "step_hash": "cbd9a5bd3fc3235a309e092ce81c4248e3a53d72cc4d9b721f8736f20d689732"
+    },
+    {
+      "step_index": 8,
+      "phase": "diagnose",
+      "action": "test:job:build_etl_payments:T7c:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "most upstream job whose output etl_payments is abnormal from normal inputs; an unrecorded change likely sits here",
+      "timestamp": "2026-12-24T14:45:50.459188Z",
+      "prev_hash": "cbd9a5bd3fc3235a309e092ce81c4248e3a53d72cc4d9b721f8736f20d689732",
+      "step_hash": "a8404cea301aeda6feb735dc4b988038e34f4583e3012750c55a68ce321b6a3f"
+    },
+    {
+      "step_index": 9,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:build_etl_payments:PLAUSIBLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.459188Z",
+      "prev_hash": "a8404cea301aeda6feb735dc4b988038e34f4583e3012750c55a68ce321b6a3f",
+      "step_hash": "f1f46f98f2494d375e60b9cb693ad4b90af31325df7e34c748d970839dc1deed"
+    },
+    {
+      "step_index": 10,
+      "phase": "diagnose",
+      "action": "loop_back",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.459188Z",
+      "prev_hash": "f1f46f98f2494d375e60b9cb693ad4b90af31325df7e34c748d970839dc1deed",
+      "step_hash": "40ecbc85d134dd27f9bc97b4e02ca06ad4b0bdb2d2e305016daa45b4ea696b98"
+    },
+    {
+      "step_index": 11,
       "phase": "diagnose",
       "action": "court:LIKELY_CAUSE:job:build_etl_payments",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.129795Z",
-      "prev_hash": "722aca8d9f03c1f819bbe9e85f83dc76c0fd8151dec95e442e41ff9fff66fa9f",
-      "step_hash": "e94bb9a98e240b02fdd02bee7d187279e455fce281dd68e9dcc53e9cd63343f2"
+      "timestamp": "2026-12-24T14:45:50.477588Z",
+      "prev_hash": "40ecbc85d134dd27f9bc97b4e02ca06ad4b0bdb2d2e305016daa45b4ea696b98",
+      "step_hash": "b0da8470594aed10a3dbb355acef44d6c5c2a8ceb68129b28ba231a74fcc6e7b"
     },
     {
-      "step_index": 7,
+      "step_index": 12,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.130541Z",
-      "prev_hash": "e94bb9a98e240b02fdd02bee7d187279e455fce281dd68e9dcc53e9cd63343f2",
-      "step_hash": "0b5731bcce4b1ea7aae4f17a9091309b998b1e9eca7692e4be037e68a7a090f2"
+      "timestamp": "2026-12-24T14:45:50.478118Z",
+      "prev_hash": "b0da8470594aed10a3dbb355acef44d6c5c2a8ceb68129b28ba231a74fcc6e7b",
+      "step_hash": "fc377fabf8433c61f4b21adc48492398ec1694906bd6d88531d1f185ee03b1dc"
     }
   ],
   "audit_log": [
@@ -99,21 +161,21 @@
       "args_hash": "28b83a06b7dcc41f",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.087840Z"
+      "timestamp": "2026-12-24T14:45:50.454708Z"
     },
     {
       "tool_name": "get_logs",
       "args_hash": "e2cbd4093a881a1a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.088649Z"
+      "timestamp": "2026-12-24T14:45:50.457179Z"
     },
     {
       "tool_name": "get_metrics",
       "args_hash": "e2cbd4093a881a1a",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.088719Z"
+      "timestamp": "2026-12-24T14:45:50.457324Z"
     }
   ],
   "usage": {
@@ -122,12 +184,12 @@
     "temperature": 0.0,
     "seed": 42,
     "prompt_hashes": {
-      "diagnose_v1.md": "926c86e8cad9d759",
-      "extractor_v1.md": "4ab7c540f70e32af",
-      "observe_v1.md": "a441eefb44ec7a6c",
-      "planner_v1.md": "eac4d0bcc0a082aa"
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
     },
-    "wall_clock_seconds": 0.0452,
+    "wall_clock_seconds": 0.0336,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
     "total_tokens": 0,

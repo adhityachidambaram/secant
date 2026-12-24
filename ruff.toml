@@ -1,0 +1,8 @@
+# The rules this repository is checked with: errors, unused names, and common mistakes. Style is left to the reader.
+target-version = "py313"
+line-length = 200
+extend-exclude = ["archive", "outputs", "runs", "data"]
+
+[lint]
+select = ["F", "E9", "B"]
+ignore = ["B905", "B023", "B007", "B008"]

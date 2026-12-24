@@ -1,0 +1,250 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:55.568654Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "lumen_cobalt_74",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"lumen_cobalt_74\", \"metrics\": {}}",
+    "sha256": "b95aa4dbe6b65a8733a46a55c75182db9ffb118a20a5a3476f611aab82cd88e0"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-24T14:45:55.571499Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "lumen_cobalt_74",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"lumen_cobalt_74\", \"config\": {}}",
+    "sha256": "fe900e23e6fcf9c0ec35e01f70c59c8eb4edc9afd10065fc34a33e1f35b00b3b"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-24T14:45:55.574272Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "lumen_cobalt_74",
+      "entries": [
+        {
+          "ts": "2026-12-18T02:00:00",
+          "component": "lumen_cobalt_74",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T02:00:00",
+          "component": "lumen_cobalt_74",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T02:00:00",
+          "component": "lumen_cobalt_74",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T02:00:00",
+          "component": "lumen_cobalt_74",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"lumen_cobalt_74\", \"entries\": [{\"component\": \"lumen_cobalt_74\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T02:00:00\"}, {\"component\": \"lumen_cobalt_74\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T02:00:00\"}, {\"component\": \"lumen_cobalt_74\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-20\", \"ts\": \"2026-12-20T02:00:00\"}, {\"component\": \"lumen_cobalt_74\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-21\", \"ts\": \"2026-12-21",
+    "sha256": "7334a6b9ecfa8d41a62b069ee3ee0d9155058c562542835b5cf1baf141faf4e3"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-24T14:45:55.577477Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "lumen_cobalt_74",
+      "inspected_nodes": [
+        "lumen_cobalt_74",
+        "cobalt_atlas_59",
+        "vector_nimbus_46",
+        "falcon_lumen_18",
+        "ember_vector_22",
+        "zenith_cobalt_93",
+        "delta_relay_73",
+        "atlas_lotus_81",
+        "nimbus_relay_52",
+        "relay_harbor_90",
+        "aurora_lotus_74"
+      ],
+      "nodes": [
+        {
+          "id": "lumen_cobalt_74",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_atlas_59",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "vector_nimbus_46",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_lumen_18",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "ember_vector_22",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_cobalt_93",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_relay_73",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "atlas_lotus_81",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "nimbus_relay_52",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "relay_harbor_90",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "aurora_lotus_74",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "atlas_lotus_81",
+        "relay_harbor_90"
+      ],
+      "earliest_divergent_node": "relay_harbor_90"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"atlas_lotus_81\", \"relay_harbor_90\"], \"earliest_divergent_node\": \"relay_harbor_90\", \"inspected_nodes\": [\"lumen_cobalt_74\", \"cobalt_atlas_59\", \"vector_nimbus_46\", \"falcon_lumen_18\", \"ember_vector_22\", \"zenith_cobalt_93\", \"delta_relay_73\", \"atlas_lotus_81\", \"nimbus_relay_52\", \"relay_harbor_90\", \"aurora_lotus_74\"], \"nodes\": [{\"id\": \"lumen_cobalt_74\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"cobalt_atlas_59\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"vec",
+    "sha256": "fb549973d4629d894d3af622611af7f169b59e340880c9a28bcf690388641787"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:55.583780Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "relay_harbor_90",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"relay_harbor_90\", \"metrics\": {}}",
+    "sha256": "6ddd778e6feaad3404027f59c64f3ce794457517013d4b6a4063c60c070279fb"
+  },
+  "ev-006": {
+    "evidence_id": "ev-006",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-24T14:45:55.586680Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "relay_harbor_90",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"relay_harbor_90\", \"config\": {}}",
+    "sha256": "8c8012d14b3b7a86e3f93a3d15dd4bfa54db7227312b3b153ac494a9a44aca31"
+  },
+  "ev-007": {
+    "evidence_id": "ev-007",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-24T14:45:55.589456Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "relay_harbor_90",
+      "entries": [
+        {
+          "ts": "2026-12-21T01:02:00",
+          "component": "relay_harbor_90",
+          "level": "ERROR",
+          "msg": "503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29"
+        },
+        {
+          "ts": "2026-12-18T01:00:00",
+          "component": "relay_harbor_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T01:05:00",
+          "component": "relay_harbor_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T01:09:00",
+          "component": "relay_harbor_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T01:02:00",
+          "component": "relay_harbor_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        },
+        {
+          "ts": "2026-12-21T01:02:03",
+          "component": "relay_harbor_90",
+          "level": "ERROR",
+          "msg": "503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"relay_harbor_90\", \"entries\": [{\"component\": \"relay_harbor_90\", \"level\": \"ERROR\", \"msg\": \"503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29\", \"ts\": \"2026-12-21T01:02:00\"}, {\"component\": \"relay_harbor_90\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T01:00:00\"}, {\"component\": \"relay_harbor_90\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T01:05:00\"}, {\"component\": \"re",
+    "sha256": "ef190ee9ccd4ab8042f7c133f9840355f65ecd627b28271700fcec342aeae537"
+  }
+}

@@ -1,0 +1,650 @@
+{
+  "package_id": "pkg-b0938c07db2e",
+  "bundle_id": "full_06_config_change",
+  "generated_at": "2026-12-24T14:45:58.406215Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-5112"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "load_onyx_aurora_10",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:aurora_cobalt_61_net'. Measured: the number is 13.4% below the ledger; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:aurora_cobalt_61_net for 2026-12-21: observed 16007.33, expected 18492.33; load_onyx_aurora_10: some writes rejected: broker registered with a second coordination cluster, two leaders active; load_vector_vector_90: some writes rejected: broker registered with a second coordination cluster, two leaders active",
+    "root_cause_summary": "Court: change chg-29488 in script/coordination-cluster.yaml: Replace three coordination hosts in one maintenance window",
+    "earliest_divergent_node": "load_onyx_aurora_10",
+    "causal_chain": [
+      "change:chg-29488",
+      "load_onyx_aurora_10",
+      "report_zenith_summit_21"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-3",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'load_onyx_aurora_10'.",
+        "cited_evidence_ids": [
+          "ev-003"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.65,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "report_zenith_summit_21",
+      "metric": "dashboard:aurora_cobalt_61_net",
+      "reported": 16007.33,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T05:10:00"
+    },
+    "root": "change:chg-29488",
+    "domain": "6 Infrastructure or configuration change",
+    "confidence": 0.65,
+    "band": "MEDIUM",
+    "calibrated_p": 0.976,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 18492.33,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 13.4% below the ledger; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T05:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 05:00; published 13.4% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "load_onyx_aurora_10",
+      "stage_orbit_relay_28",
+      "model_atlas_pioneer_33",
+      "report_zenith_summit_21"
+    ],
+    "blast_radius": [
+      "model_atlas_pioneer_33",
+      "report_zenith_summit_21",
+      "stage_orbit_relay_28",
+      "dashboard:aurora_cobalt_61_net"
+    ],
+    "rebuild": [
+      "load_onyx_aurora_10",
+      "load_vector_vector_90",
+      "stage_orbit_relay_28",
+      "model_atlas_pioneer_33",
+      "report_zenith_summit_21"
+    ],
+    "causes": [
+      "change:chg-29488"
+    ],
+    "first_affected": "load_onyx_aurora_10",
+    "attribution": {
+      "status": "OK",
+      "baseline": 16007.33,
+      "with_all_undone": 19166.21,
+      "gap": 2485.0,
+      "contributions": {
+        "change:chg-29488": {
+          "amount": 3158.88,
+          "share_of_gap": 127.1
+        }
+      },
+      "residual": -673.88,
+      "explained_pct": 127.1,
+      "estimated_within_pct": 11.8,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job load_onyx_aurora_10 stopped on 2026-12-21 with: some writes rejected: broker registered with a second coordination cluster, two leaders active [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "With vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21; the ledger says 18,492.33, which leaves -673.88 unexplained. [E12]",
+        "cited": [
+          "E12"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change chg-29488 made at 2026-12-21T01:10:00 (Replace three coordination hosts in one maintenance window) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 54,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 18,
+      "tool_calls": 72,
+      "duplicate_queries_skipped": 6,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-5112"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": {
+      "status": "DRAFT: not loaded; an engineer reviews it and saves it to playbooks/ to activate",
+      "file": "10_broker_registered_with.yaml",
+      "dry_run": "its pattern matches 2 of 2 failed runs in this incident; no playbook file was written",
+      "yaml": "class_id: 10_broker_registered_with\nname: Broker registered with\ndescription: Drafted from an incident no playbook knew. Review every line.\nstatus: active\nmin_independent_sources: 2\nconfidence_cap: 1.0\ndetection_signals:\n- broker_registered_with\nvocabulary:\n- a\n- broker\n- coordination\n- registered\n- second\n- with\ninitial_hypotheses: []\nhypothesis_checks: []\ninvestigation_steps: []\nfalsification_checks: []\nis_fallback: false\nmode: depth_first\ncourt:\n  domain: 10 Broker registered with\n  family: broker_registered_with\n  patterns:\n  - broker\\s+registered\\s+with\\s+a\\s+second\\s+coordination\n  shared_by: ''\n  suspect_kinds: []\n  fixes:\n  - escalate\n  validate: the error no longer appears and the report agrees with the ledger\n  link_words:\n  - a\n  - broker\n  - coordination\n  - registered\n  - second\n  - with\n  gives: []\n  takes: []\n"
+    },
+    "repair": {
+      "status": "restored",
+      "members": [
+        "vector_summit_97_raw"
+      ],
+      "value": 19166.21,
+      "residual": -673.88,
+      "exact": false,
+      "support": {
+        "vector_summit_97_raw": 0.947
+      },
+      "legitimate": {},
+      "amounts": {
+        "vector_summit_97_raw": -3158.88
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "vector_summit_97_raw",
+          "what": "vector_summit_97_raw as on 2026-12-07 and 2026-12-14",
+          "total": 19166.21,
+          "within_pct": 11.83,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "vector_summit_97_raw"
+          ],
+          "total": 19166.21,
+          "belief": 0.9467
+        },
+        {
+          "undone": [],
+          "total": 16007.33,
+          "belief": 0.0533
+        }
+      ]
+    },
+    "uncertainty_bits": 0.3,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 18,492.33.",
+        "day": "2026-12-21",
+        "tables": [
+          "aurora_cobalt_61_net"
+        ],
+        "value": 18492.33,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "load_onyx_aurora_10 and load_vector_vector_90 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "load_onyx_aurora_10",
+          "load_vector_vector_90"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "aurora_cobalt_61_net"
+        ],
+        "values": {
+          "2026-12-16": 19743.35,
+          "2026-12-17": 19980.71,
+          "2026-12-18": 16116.18,
+          "2026-12-19": 10877.91,
+          "2026-12-20": 12018.01
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "chg-29488",
+      "summary": "Replace three coordination hosts in one maintenance window",
+      "file": "script/coordination-cluster.yaml",
+      "commit": "9439549"
+    },
+    "suspects": {
+      "change:chg-82922": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via sync_delta_lumen_17",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Add read access for the audit team",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E1",
+        "name": "Add read access for the audit team (commit ac4aeb1, sync_delta_lumen_17)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-55041": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "New ranking formula for the partner page",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "New ranking formula for the partner page (commit 902fe56, stage_nimbus_pioneer_32)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:chg-29488": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE",
+          "LINK": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_onyx_aurora_10",
+          "T3": "no metrics for its outputs",
+          "LINK": "the change names what the error on load_onyx_aurora_10 names",
+          "T8": "with vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21, give or take 11.8%, 100% of the gap to the ledger 18,492.33"
+        },
+        "summary": "Replace three coordination hosts in one maintenance window",
+        "explained_by": null,
+        "p": 0.976,
+        "evidence": "E3",
+        "name": "Replace three coordination hosts in one maintenance window (commit 9439549, coordination-cluster)",
+        "why": "The cause: with vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21, give or take 11.8%, 100% of the gap to the ledger 18,492.33"
+      },
+      "job:load_onyx_aurora_10": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_onyx_aurora_10",
+          "T3": "no metrics for its outputs",
+          "T8": "with vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21, give or take 11.8%, 100% of the gap to the ledger 18,492.33"
+        },
+        "summary": "partial: some writes rejected: broker registered with a second coordination cluster, two leaders active",
+        "explained_by": "api:feed.zenith-delta-32.example",
+        "p": 0.002,
+        "evidence": "E4",
+        "name": "Job load_onyx_aurora_10",
+        "why": "A result of the API feed.zenith-delta-32.example, not a cause of its own"
+      },
+      "api:feed.zenith-delta-32.example": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_onyx_aurora_10",
+          "T3": "no metrics for its outputs",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way",
+          "T8": "with vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21, give or take 11.8%, 100% of the gap to the ledger 18,492.33"
+        },
+        "summary": "jobs that use it all stopped with an error no playbook knows: some writes rejected: broker registered with a second coordination cluster, two leaders ac",
+        "explained_by": "change:chg-29488",
+        "p": 0.004,
+        "evidence": "E5",
+        "name": "The API feed.zenith-delta-32.example",
+        "why": "A result of commit 9439549, not a cause of its own"
+      },
+      "service:europe-west1": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "CLEARED",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_onyx_aurora_10",
+          "T3": "aurora_cobalt_61_net: feeds the mismatched metric",
+          "T3n": "error type never seen on healthy days",
+          "T4": "other jobs on europe-west1 are healthy; feed.zenith-delta-32.example fits the failures better",
+          "T8": "with vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21, give or take 11.8%, 100% of the gap to the ledger 18,492.33"
+        },
+        "summary": "jobs that use it all stopped with an error no playbook knows: some writes rejected: broker registered with a second coordination cluster, two leaders ac",
+        "explained_by": null,
+        "p": 0.083,
+        "evidence": "E6",
+        "name": "The region europe-west1",
+        "why": "Ruled out: other jobs on europe-west1 are healthy; feed.zenith-delta-32.example fits the failures better"
+      },
+      "access:svc-ingest": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE",
+          "T3n": "SUPPORTS",
+          "T4": "CLEARED",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via load_onyx_aurora_10",
+          "T3": "no metrics for its outputs",
+          "T3n": "error type never seen on healthy days",
+          "T4": "other jobs on svc-ingest are healthy; feed.zenith-delta-32.example fits the failures better",
+          "T8": "with vector_summit_97_raw as on 2026-12-07 and 2026-12-14, the total moves from 16,007.33 to 19,166.21, give or take 11.8%, 100% of the gap to the ledger 18,492.33"
+        },
+        "summary": "jobs that use it all stopped with an error no playbook knows: some writes rejected: broker registered with a second coordination cluster, two leaders ac",
+        "explained_by": null,
+        "p": 0.014,
+        "evidence": "E7",
+        "name": "The account svc-ingest",
+        "why": "Ruled out: other jobs on svc-ingest are healthy; feed.zenith-delta-32.example fits the failures better"
+      },
+      "job:load_vector_vector_90": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "partial: some writes rejected: broker registered with a second coordination cluster, two leaders active",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E8",
+        "name": "Job load_vector_vector_90",
+        "why": "Ruled out: its outputs match healthy days"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-19T14:46:00",
+        "kind": "change",
+        "suspect": "change:chg-82922",
+        "what": "change chg-82922: Add read access for the audit team"
+      },
+      {
+        "at": "2026-12-20T21:30:00",
+        "kind": "change",
+        "suspect": "change:chg-55041",
+        "what": "change chg-55041: New ranking formula for the partner page"
+      },
+      {
+        "at": "2026-12-21T01:10:00",
+        "kind": "change",
+        "suspect": "change:chg-29488",
+        "what": "change chg-29488: Replace three coordination hosts in one maintenance window"
+      },
+      {
+        "at": "2026-12-21T02:00:00",
+        "kind": "failure",
+        "suspect": "job:load_onyx_aurora_10",
+        "what": "load_onyx_aurora_10 partial: some writes rejected: broker registered with a second coordination cluster, two "
+      },
+      {
+        "at": "2026-12-21T02:04:00",
+        "kind": "failure",
+        "suspect": "job:load_vector_vector_90",
+        "what": "load_vector_vector_90 partial: some writes rejected: broker registered with a second coordination cluster, two "
+      },
+      {
+        "at": "2026-12-21T05:10:00",
+        "kind": "alert",
+        "what": "alert ALR-5112 fired on report_zenith_summit_21"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "chg-82922",
+          "at": "2026-12-19T14:46:00",
+          "kind": "permission",
+          "target": "sync_delta_lumen_17",
+          "summary": "Add read access for the audit team",
+          "file": "permission/sync_delta_lumen_17.yaml",
+          "commit": "ac4aeb1"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "chg-55041",
+          "at": "2026-12-20T21:30:00",
+          "kind": "deploy",
+          "target": "stage_nimbus_pioneer_32",
+          "summary": "New ranking formula for the partner page",
+          "file": "deploy/stage_nimbus_pioneer_32.yaml",
+          "commit": "902fe56"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "chg-29488",
+          "at": "2026-12-21T01:10:00",
+          "kind": "script",
+          "target": "coordination-cluster",
+          "summary": "Replace three coordination hosts in one maintenance window",
+          "file": "script/coordination-cluster.yaml",
+          "commit": "9439549"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "run",
+        "detail": {
+          "job": "load_onyx_aurora_10",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T02:00:00",
+          "error": "some writes rejected: broker registered with a second coordination cluster, two leaders active"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "load_onyx_aurora_10",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T02:00:00",
+          "error": "some writes rejected: broker registered with a second coordination cluster, two leaders active"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "load_onyx_aurora_10",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T02:00:00",
+          "error": "some writes rejected: broker registered with a second coordination cluster, two leaders active"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "run",
+        "detail": {
+          "job": "load_onyx_aurora_10",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T02:00:00",
+          "error": "some writes rejected: broker registered with a second coordination cluster, two leaders active"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E8",
+        "kind": "run",
+        "detail": {
+          "job": "load_vector_vector_90",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T02:04:00",
+          "error": "some writes rejected: broker registered with a second coordination cluster, two leaders active"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E12",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With vector_summit_97_raw as on 2026-12-07 and 2026-12-14",
+          "before": 16007.33,
+          "after": 19166.21,
+          "reference": 18492.33,
+          "unexplained": -673.88,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "0e86e455acf84e8cdf60d58447e7983f232074a8f4366a81d8804ba1807f2a8f",
+  "plan_hash": "09238c9e498f465a39c4cf9d6091f4d407afaec6b92017c2e703413fc57d3729"
+}

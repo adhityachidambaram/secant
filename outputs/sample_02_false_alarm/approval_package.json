@@ -1,7 +1,7 @@
 {
   "package_id": "pkg-375d96d3e73b",
   "bundle_id": "sample_02_false_alarm",
-  "generated_at": "2026-12-23T05:08:36.061467Z",
+  "generated_at": "2026-12-24T14:45:50.344559Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": true,
@@ -11,7 +11,7 @@
     "failure_class": "fallback",
     "severity": "INFO",
     "first_affected_component": "api_gateway",
-    "rationale": "Transient self-recovered signal with no unhealthy lineage node; skipping deep investigation."
+    "rationale": "The alert recovered by itself, no job on the path failed and no test found a fault."
   },
   "diagnosis": {
     "symptom_summary": "Latency spiked for 15s and self-recovered",
@@ -37,23 +37,34 @@
     "min_independent_sources": 3,
     "confidence_cap": 0.4,
     "detection_signals": [],
+    "vocabulary": [],
     "initial_hypotheses": [],
     "hypothesis_checks": [],
     "investigation_steps": [],
     "falsification_checks": [],
     "is_fallback": false,
-    "mode": "depth_first"
+    "mode": "depth_first",
+    "court": null
   },
   "redaction_summary": {},
   "injection_flags": [],
-  "p2_attribution": null,
   "court": {
-    "verdict": "LIKELY_CAUSE",
-    "root": "job:build_api_gateway",
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "build_api_gateway",
+      "metric": null,
+      "reported": null,
+      "kind": "failure",
+      "alerted_at": "2026-12-21T10:05:00"
+    },
+    "root": null,
+    "domain": "unclassified: generic fallback playbook",
     "confidence": 0.45,
     "band": "LOW",
-    "calibrated_p": 0.8707,
+    "calibrated_p": 0.471,
     "outcome": "INCONCLUSIVE",
+    "why": "The alert recovered by itself, no job on the path failed and no test found a fault.",
     "missing_evidence": [
       "data-quality metrics",
       "change history",
@@ -63,18 +74,20 @@
     "closure": {
       "passed": false,
       "reasons": [
-        "tables on the path without metrics: ['api_gateway']"
+        "no measurements of api_gateway, on the way to the report"
       ]
     },
     "reference": {
       "kind": "none (no ledger and no history)",
-      "value": 1.0
+      "value": 1.0,
+      "within": 0.005
     },
     "replay_scope": {
       "replayed": [
-        "stored SQL before and after a change",
-        "earlier table schema",
-        "source rows filtered back to the earlier day"
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
       ],
       "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
       "never_replayed": [
@@ -88,32 +101,115 @@
     },
     "severity": {
       "level": "SEV2",
-      "reason": "no observed value or reference to size the gap; 0 failed or partial job(s)"
+      "reason": "no observed value or reference to size the gap; no failed or partial jobs"
     },
     "injection_flags": [],
     "secrets_masked": 0,
     "run": {
-      "version": "0.4.0",
-      "code_config_sha256": "9383c972484d26df",
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
       "playbooks": 9,
-      "model": "none (deterministic rule floor); a model, if added, is declared in usage.json",
-      "prompts": [
-        "narrator.md",
-        "planner.md"
-      ],
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
       "seed": "not used (no randomness)",
-      "python": "3.13.18",
-      "duckdb": "2.0.1",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
       "budget_seconds": 900
     },
+    "confidence_caps": [
+      {
+        "limit": 0.45,
+        "why": "a whole evidence source is missing"
+      }
+    ],
+    "causal_chain": [],
+    "blast_radius": [],
+    "rebuild": [],
+    "causes": [],
+    "first_affected": null,
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 0,
+      "scan_queries": 0,
+      "bundle_files_read": 9,
+      "replays": 0,
+      "tool_calls": 9,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "sig-02"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [],
+    "suspect_set": {
+      "names": [
+        "job:build_api_gateway"
+      ],
+      "holds_the_cause": 0.915,
+      "measured_on": "177 unsettled built incidents, each judged by a model that never saw its failure family"
+    },
+    "entry_point": null,
+    "lead": null,
     "suspects": {
       "job:build_api_gateway": {
         "verdict": "PLAUSIBLE",
         "tests": {
           "T7c": "SUPPORTS"
-        }
+        },
+        "reasons": {
+          "T7c": "most upstream job whose output api_gateway is abnormal from normal inputs; an unrecorded change likely sits here"
+        },
+        "summary": "output api_gateway abnormal while its inputs were normal; no recorded change explains it",
+        "explained_by": null,
+        "p": 0.471,
+        "evidence": "E2",
+        "name": "Job build_api_gateway",
+        "why": "Possible, not shown: most upstream job whose output api_gateway is abnormal from normal inputs; an unrecorded change likely sits here"
       }
-    }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-21T10:05:00",
+        "kind": "alert",
+        "what": "alert sig-02 fired on build_api_gateway"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "metric",
+        "detail": {
+          "reference": "none (no ledger and no history)",
+          "value": 1.0
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E2",
+        "kind": "lineage",
+        "detail": {
+          "job": "build_api_gateway",
+          "writes": "api_gateway",
+          "unlike_other_days": "the report built from it is off"
+        },
+        "taint": "untrusted"
+      }
+    ]
   },
-  "plan_hash": "b22c642bf4d7ade1720f10843c049825600f6534a57ed1914324cdd3bb9b18e1"
+  "scope_level": 1,
+  "evidence_digest": "e10808d43975dc400731053386849f864f297e6c4f7519c380f3dbaf7067a840",
+  "plan_hash": "28e0480568bc8180aedfa07a5d9c652d4a4cd7ceab503114b87965ef6553d096"
 }

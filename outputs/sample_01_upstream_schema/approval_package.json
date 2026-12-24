@@ -1,7 +1,7 @@
 {
-  "package_id": "pkg-c7b7565e944c",
+  "package_id": "pkg-17e54987de6b",
   "bundle_id": "sample_01_upstream_schema",
-  "generated_at": "2026-12-23T05:08:36.003145Z",
+  "generated_at": "2026-12-24T14:45:50.233177Z",
   "gate_status": "pending_human_approval",
   "observe": {
     "is_false_alarm": false,
@@ -10,12 +10,12 @@
     ],
     "failure_class": "02_schema_contract_change",
     "severity": "CRITICAL",
-    "first_affected_component": "raw_customers",
-    "rationale": "Classified as 02_schema_contract_change (playbook-vocabulary score 3.80) from signal 'Schema column_not_found in mart_orders'."
+    "first_affected_component": "build_raw_customers",
+    "rationale": "Classified as 02_schema_contract_change (playbook-vocabulary score 5.54) from signal 'Schema column_not_found in mart_orders'. Measured: no observed value or reference to size the gap; 3 failed or partial jobs."
   },
   "diagnosis": {
     "symptom_summary": "Downstream mart_orders failed with column customer_tier not found",
-    "root_cause_summary": "Root cause isolated at upstream node 'raw_customers' under Schema or Data-Contract Change.",
+    "root_cause_summary": "Earliest divergent node is 'raw_customers' (Schema or Data-Contract Change); this is where it started, not yet why.",
     "earliest_divergent_node": "raw_customers",
     "causal_chain": [
       "raw_customers",
@@ -27,7 +27,7 @@
         "claim_type": "entity_state",
         "verified": true,
         "status": "VERIFIED",
-        "rendered_text": "Earliest divergent node isolated_as_edn: 'raw_customers'",
+        "rendered_text": "The first node on the path that went wrong is 'raw_customers'.",
         "cited_evidence_ids": [
           "ev-001"
         ],
@@ -40,11 +40,11 @@
         "hypothesis_id": "h-1",
         "statement": "Upstream producer altered schema without contract version bump",
         "check": "schema_fingerprint_changed",
-        "status": "REFUTED",
-        "supporting_evidence_ids": [],
-        "refuting_evidence_ids": [
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
           "ev-001"
         ],
+        "refuting_evidence_ids": [],
         "notes": "check schema_fingerprint_changed"
       },
       {
@@ -65,27 +65,25 @@
     ],
     "tool_failures": []
   },
-  "remediation_recommendation": {
-    "target_repo": null,
-    "target_file": null,
-    "proposed_change": "Evidence does not settle the cause; send back for more investigation or escalate.",
-    "risks": [],
-    "blast_radius": "build_mart_orders, build_stg_customers",
-    "validation_plan": [
-      "re-run the Court once the missing evidence is added: logs, independent reference for the expected value (ledger)"
-    ],
-    "rollback_plan": "nothing applied; nothing to roll back"
-  },
+  "remediation_recommendation": null,
   "proposed_draft_playbook": null,
   "redaction_summary": {},
   "injection_flags": [],
-  "p2_attribution": null,
   "court": {
     "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "build_mart_orders",
+      "metric": null,
+      "reported": null,
+      "kind": "failure",
+      "alerted_at": "2026-12-21T10:00:00"
+    },
     "root": "job:build_raw_customers",
+    "domain": "1 Data pipeline failure",
     "confidence": 0.45,
     "band": "LOW",
-    "calibrated_p": 0.8707,
+    "calibrated_p": 0.515,
     "outcome": "PARTIAL",
     "missing_evidence": [
       "logs",
@@ -94,18 +92,20 @@
     "closure": {
       "passed": false,
       "reasons": [
-        "tables on the path without metrics: ['mart_orders', 'stg_customers']"
+        "no measurements of mart_orders and stg_customers, on the way to the report"
       ]
     },
     "reference": {
       "kind": "none (no ledger and no history)",
-      "value": 1.0
+      "value": 1.0,
+      "within": 0.005
     },
     "replay_scope": {
       "replayed": [
-        "stored SQL before and after a change",
-        "earlier table schema",
-        "source rows filtered back to the earlier day"
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
       ],
       "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
       "never_replayed": [
@@ -119,24 +119,140 @@
     },
     "severity": {
       "level": "SEV2",
-      "reason": "no observed value or reference to size the gap; 3 failed or partial job(s)"
+      "reason": "no observed value or reference to size the gap; 3 failed or partial jobs"
     },
     "injection_flags": [],
     "secrets_masked": 0,
     "run": {
-      "version": "0.4.0",
-      "code_config_sha256": "9383c972484d26df",
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
       "playbooks": 9,
-      "model": "none (deterministic rule floor); a model, if added, is declared in usage.json",
-      "prompts": [
-        "narrator.md",
-        "planner.md"
-      ],
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
       "seed": "not used (no randomness)",
-      "python": "3.13.18",
-      "duckdb": "2.0.1",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
       "budget_seconds": 900
     },
+    "confidence_caps": [
+      {
+        "limit": 0.45,
+        "why": "a whole evidence source is missing"
+      }
+    ],
+    "causal_chain": [
+      "build_raw_customers",
+      "build_stg_customers",
+      "build_mart_orders"
+    ],
+    "blast_radius": [
+      "build_mart_orders",
+      "build_stg_customers"
+    ],
+    "rebuild": [
+      "build_raw_customers",
+      "build_stg_customers",
+      "build_mart_orders"
+    ],
+    "causes": [
+      "job:build_raw_customers"
+    ],
+    "first_affected": "build_raw_customers",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job build_stg_customers stopped on 2026-12-21 with: stg_customers is degraded [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The job build_mart_orders stopped on 2026-12-21 with: Downstream mart_orders failed with column customer_tier not found [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The job build_raw_customers failed at 2026-12-21T10:00:00 with: raw_customers is failed. It is the leading suspect; it is not proven. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 0,
+      "scan_queries": 0,
+      "bundle_files_read": 9,
+      "replays": 0,
+      "tool_calls": 9,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "sig-01"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": {
+      "status": "DRAFT: not loaded; an engineer reviews it and saves it to playbooks/ to activate",
+      "file": "10_is_failed.yaml",
+      "dry_run": "its pattern matches 1 of 3 failed runs in this incident; no playbook file was written",
+      "yaml": "class_id: 10_is_failed\nname: Is failed\ndescription: Drafted from an incident no playbook knew. Review every line.\nstatus: active\nmin_independent_sources: 2\nconfidence_cap: 1.0\ndetection_signals:\n- is_failed\nvocabulary:\n- failed\n- is\ninitial_hypotheses: []\nhypothesis_checks: []\ninvestigation_steps: []\nfalsification_checks: []\nis_fallback: false\nmode: depth_first\ncourt:\n  domain: 10 Is failed\n  family: is_failed\n  patterns:\n  - is\\s+failed\n  shared_by: ''\n  suspect_kinds: []\n  fixes:\n  - escalate\n  validate: the error no longer appears and the report agrees with the ledger\n  link_words:\n  - failed\n  - is\n  gives: []\n  takes: []\n"
+    },
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of its usual level 1.",
+        "day": "2026-12-21",
+        "tables": [
+          "stg_customers"
+        ],
+        "value": 1.0,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "build_mart_orders, build_raw_customers and build_stg_customers ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "build_mart_orders",
+          "build_raw_customers",
+          "build_stg_customers"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "raw_customers looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "raw_customers"
+        ]
+      }
+    ],
+    "suspect_set": {
+      "names": [
+        "job:build_raw_customers"
+      ],
+      "holds_the_cause": 0.915,
+      "measured_on": "177 unsettled built incidents, each judged by a model that never saw its failure family"
+    },
+    "entry_point": null,
+    "lead": null,
     "suspects": {
       "change:abc1234": {
         "verdict": "NOT_TESTABLE",
@@ -145,7 +261,19 @@
           "T2": "SUPPORTS",
           "T3": "NOT_TESTABLE",
           "LINK": "SUPPORTS"
-        }
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via build_mart_orders",
+          "T3": "no metrics for its outputs",
+          "LINK": "the change names what the error on build_mart_orders names"
+        },
+        "summary": "rename customer_tier to tier_v2",
+        "explained_by": null,
+        "p": 0.037,
+        "evidence": "E2",
+        "name": "Rename customer_tier to tier_v2 (commit abc1234, build_mart_orders)",
+        "why": "Could not be settled: no metrics for its outputs"
       },
       "job:build_raw_customers": {
         "verdict": "CONFIRMED",
@@ -153,7 +281,18 @@
           "T1": "SUPPORTS",
           "T2": "SUPPORTS",
           "T3": "SUPPORTS"
-        }
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via build_raw_customers",
+          "T3": "raw_customers: schema differs from earlier days"
+        },
+        "summary": "failed: raw_customers is failed",
+        "explained_by": null,
+        "p": 0.515,
+        "evidence": "E3",
+        "name": "Job build_raw_customers",
+        "why": "The cause: raw_customers: schema differs from earlier days"
       },
       "job:build_stg_customers": {
         "verdict": "NOT_TESTABLE",
@@ -161,7 +300,18 @@
           "T1": "SUPPORTS",
           "T2": "SUPPORTS",
           "T3": "NOT_TESTABLE"
-        }
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via build_stg_customers",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "failed: stg_customers is degraded",
+        "explained_by": null,
+        "p": 0.021,
+        "evidence": "E4",
+        "name": "Job build_stg_customers",
+        "why": "Could not be settled: no metrics for its outputs"
       },
       "job:build_mart_orders": {
         "verdict": "NOT_TESTABLE",
@@ -169,9 +319,114 @@
           "T1": "SUPPORTS",
           "T2": "SUPPORTS",
           "T3": "NOT_TESTABLE"
-        }
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via build_mart_orders",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "failed: Downstream mart_orders failed with column customer_tier not found",
+        "explained_by": null,
+        "p": 0.021,
+        "evidence": "E5",
+        "name": "Job build_mart_orders",
+        "why": "Could not be settled: no metrics for its outputs"
       }
-    }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-21T00:00:00",
+        "kind": "change",
+        "suspect": "change:abc1234",
+        "what": "change abc1234: rename customer_tier to tier_v2"
+      },
+      {
+        "at": "2026-12-21T10:00:00",
+        "kind": "failure",
+        "suspect": "job:build_raw_customers",
+        "what": "build_raw_customers failed: raw_customers is failed"
+      },
+      {
+        "at": "2026-12-21T10:00:00",
+        "kind": "failure",
+        "suspect": "job:build_stg_customers",
+        "what": "build_stg_customers failed: stg_customers is degraded"
+      },
+      {
+        "at": "2026-12-21T10:00:00",
+        "kind": "failure",
+        "suspect": "job:build_mart_orders",
+        "what": "build_mart_orders failed: Downstream mart_orders failed with column customer_tier not found"
+      },
+      {
+        "at": "2026-12-21T10:00:00",
+        "kind": "alert",
+        "what": "alert sig-01 fired on build_mart_orders"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "metric",
+        "detail": {
+          "reference": "none (no ledger and no history)",
+          "value": 1.0
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "abc1234",
+          "at": "2026-12-21T00:00:00",
+          "kind": "code",
+          "target": "build_mart_orders",
+          "summary": "rename customer_tier to tier_v2",
+          "file": null,
+          "commit": "abc1234"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "run",
+        "detail": {
+          "job": "build_raw_customers",
+          "day": "2026-12-21",
+          "start": "2026-12-21T10:00:00",
+          "status": "FAILED",
+          "error": "raw_customers is failed"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "run",
+        "detail": {
+          "job": "build_stg_customers",
+          "day": "2026-12-21",
+          "start": "2026-12-21T10:00:00",
+          "status": "FAILED",
+          "error": "stg_customers is degraded"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "build_mart_orders",
+          "day": "2026-12-21",
+          "start": "2026-12-21T10:00:00",
+          "status": "FAILED",
+          "error": "Downstream mart_orders failed with column customer_tier not found"
+        },
+        "taint": "untrusted"
+      }
+    ]
   },
-  "plan_hash": "a79e469b07839455facc76b9c9d5af2d63cf43ff960bd93e886772296c83ee90"
+  "scope_level": 1,
+  "evidence_digest": "ec2628ac7e100ac98f658e4819394a110484f40ce35ecac58dc7dcb13cb20d18",
+  "plan_hash": "655be73ef196429485760d81e6197a98ec1c55ce028120cf9b9112da8b58370c"
 }

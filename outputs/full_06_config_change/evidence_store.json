@@ -1,0 +1,155 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-24T14:45:57.111457Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "report_zenith_summit_21",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"report_zenith_summit_21\"}",
+    "sha256": "d266d0bff34df9b8973be7fb8081d94de2b7b44c93a06ffb4cc45d86a34a6fcb"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:57.114636Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "report_zenith_summit_21",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"report_zenith_summit_21\", \"metrics\": {}}",
+    "sha256": "bc9bc73c4d704b1ace18302457e6be1567a6f1ba2a6f1ed7bab197c73f3a5959"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-24T14:45:57.118686Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "report_zenith_summit_21",
+      "inspected_nodes": [
+        "report_zenith_summit_21",
+        "aurora_cobalt_61_net",
+        "model_atlas_pioneer_33",
+        "cobalt_delta_40_clean",
+        "ember_cobalt_40_fx",
+        "falcon_cobalt_21_shops",
+        "stage_orbit_relay_28",
+        "load_cargo_kite_49",
+        "sync_delta_lumen_17",
+        "vector_summit_97_raw",
+        "load_onyx_aurora_10"
+      ],
+      "nodes": [
+        {
+          "id": "report_zenith_summit_21",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "aurora_cobalt_61_net",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "model_atlas_pioneer_33",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_delta_40_clean",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "ember_cobalt_40_fx",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "falcon_cobalt_21_shops",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "stage_orbit_relay_28",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "load_cargo_kite_49",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "sync_delta_lumen_17",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "vector_summit_97_raw",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "load_onyx_aurora_10",
+          "status": "DEGRADED",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "load_onyx_aurora_10"
+      ],
+      "earliest_divergent_node": "load_onyx_aurora_10"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"load_onyx_aurora_10\"], \"earliest_divergent_node\": \"load_onyx_aurora_10\", \"inspected_nodes\": [\"report_zenith_summit_21\", \"aurora_cobalt_61_net\", \"model_atlas_pioneer_33\", \"cobalt_delta_40_clean\", \"ember_cobalt_40_fx\", \"falcon_cobalt_21_shops\", \"stage_orbit_relay_28\", \"load_cargo_kite_49\", \"sync_delta_lumen_17\", \"vector_summit_97_raw\", \"load_onyx_aurora_10\"], \"nodes\": [{\"id\": \"report_zenith_summit_21\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"aurora_cobalt_61_net",
+    "sha256": "af3cbd96004a815250979a76d90fbb7365a8cc1eb63af7843b3d481d85f5c4c4"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-24T14:45:57.128601Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "load_onyx_aurora_10",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"load_onyx_aurora_10\"}",
+    "sha256": "d54ddd4c55bc8b8f06443496e5514f411a34cba79513f8275ae0109d9d5fe6c2"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-24T14:45:57.132354Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "load_onyx_aurora_10",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"load_onyx_aurora_10\", \"metrics\": {}}",
+    "sha256": "6eb857133c5db69fb11c5f6ca2bb78fa0b137a327d3de1eafa529dab8924f6d8"
+  }
+}

@@ -1,0 +1,90 @@
+"""Readings of services over time: they point to a place, support a suspect, and never convict."""
+from __future__ import annotations
+
+import csv
+import json
+import random
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from agent.graph import run_secant
+from bench import rcaeval
+from bench.scenarios import forge, services
+from secant_court import court, telemetry
+from secant_court.case import STRONG
+from tools.evidence_folder import load_bundle
+
+
+def _alone(folder, data, since, **alert):
+    folder.mkdir()
+    (folder / "telemetry.csv").write_text((data / "data.csv").read_text(encoding="utf-8"), encoding="utf-8")
+    at = datetime.fromtimestamp(since, timezone.utc).replace(tzinfo=None)
+    (folder / "alert.json").write_text(json.dumps(dict(id="slow", node="shop", metric="latency", kind="other", day=str(at.date()), fired_at=(at + timedelta(minutes=5)).isoformat(),
+                                                       started_at=at.isoformat(), **alert)), encoding="utf-8")
+    return folder
+
+
+@pytest.mark.parametrize("fault", services.FAULTS)
+def test_every_fault_type_is_read_and_ranked(tmp_path, fault):
+    for seed in range(4):
+        services.build(tmp_path / "SIM", seed, fault, run=seed)
+    result = rcaeval.run(tmp_path / "SIM")
+    assert result["cases"] == 4 and result["scores"]["all"]["secant"]["ac3"] == 1.0 and result["scores"][fault]["chance"]["ac1"] == 0.1
+
+
+def test_the_other_file_layouts_of_the_data_give_the_same_answer(tmp_path):
+    folder, service = services.build(tmp_path / "SIM", 3, "cpu")
+    first, since = rcaeval.load(folder)
+    with (folder / "data.csv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    flat = tmp_path / "flat" / f"re1ob_{service}_cpu_1"
+    flat.mkdir(parents=True)
+    (flat / "inject_time.txt").write_text(f"{since}\n")
+    (flat / "metrics.json").write_text(json.dumps({k: [[float(r["time"]), float(r[k])] for r in rows] for k in rows[0] if k != "time"}))
+    assert rcaeval.cases(tmp_path / "flat") == [(flat, service, "cpu")]
+    second, _ = rcaeval.load(flat)
+    assert [r.node for r in telemetry.rank(first, since)] == [r.node for r in telemetry.rank(second, since)] and second.series.keys() == first.series.keys()
+
+
+def test_one_spike_is_no_fault_and_a_constant_reading_may_wobble():
+    rng, times = random.Random(1), list(range(200))
+    calm = [1 + rng.gauss(0, 0.01) for _ in times]
+    spiky, steady = calm.copy(), [5.0] * 200
+    spiky[150], steady[160:] = 90.0, [5.01] * 40
+    found = telemetry.rank(telemetry.Telemetry(times, dict(a_cpu=spiky, b_mem=steady, c_cpu=[v * (3 if i >= 120 else 1) for i, v in enumerate(calm)])), 100)
+    assert [(r.node, bool(r.out)) for r in found][0] == ("c", True) and not any(r.out for r in found[1:]) and found[0].since == 120
+
+
+def test_an_incident_with_only_telemetry_names_a_place_and_stays_below_high(tmp_path):
+    data, service = services.build(tmp_path / "SIM", 8, "mem")
+    folder = _alone(tmp_path / "e", data, 1_700_000_300)
+    answer = court.investigate(folder)
+    assert (answer["root"], answer["band"], answer["calibrated_p"]) == (f"service:{service}", "MEDIUM", None)
+    assert not answer["closure"]["passed"] and any("not why" in m for m in answer["missing_evidence"])
+    package, _, _ = run_secant(load_bundle(folder), level=2)
+    assert package.gate_status == "pending_human_approval" and package.diagnosis.confidence_band.value != "HIGH"
+
+
+def test_a_dependencys_own_readings_support_it_but_do_not_convict(tmp_path):
+    key = forge.build(tmp_path / "inc", 5, "gcp_degradation")
+    region = key["cause"].split(":")[1]
+    without = court.investigate(tmp_path / "inc")
+    runs = json.loads((tmp_path / "inc" / "runs.json").read_text())
+    first = min(r["start"] for r in runs if r["status"] != "SUCCESS" and r["day"] == json.loads((tmp_path / "inc" / "alert.json").read_text())["day"])
+    rng, start = random.Random(2), datetime.fromisoformat(first) - timedelta(hours=4)
+    with (tmp_path / "inc" / "telemetry.csv").open("w", newline="") as f:
+        out = csv.writer(f)
+        out.writerow(["time", f"{region}_net-errors", "other_cpu"])
+        out.writerows([(start + timedelta(minutes=i)).isoformat(), rng.gauss(5, 0.2) + (40 if i > 230 else 0), rng.gauss(0.5, 0.01)] for i in range(300))
+    answer = court.investigate(tmp_path / "inc")
+    assert answer["root"] == without["root"] == key["cause"]
+    outcome, why = answer["suspects"][key["cause"]]["tests"]["T10"]
+    assert outcome == "SUPPORTS" and "before the first failure" in why and "T10" not in STRONG
+
+
+def test_an_unreadable_file_is_reported_and_costs_nothing_else(tmp_path):
+    key = forge.build(tmp_path / "inc", 5, "sql_change")
+    (tmp_path / "inc" / "telemetry.csv").write_text("a,b\n1,2\n")
+    answer = court.investigate(tmp_path / "inc")
+    assert answer["root"] == key["cause"] and any("telemetry.csv could not be read" in f for f in answer["injection_flags"])

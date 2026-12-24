@@ -1,0 +1,458 @@
+{
+  "package_id": "pkg-c779c1dc395e",
+  "bundle_id": "full_07_dependency",
+  "generated_at": "2026-12-24T14:45:58.929269Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-6182"
+    ],
+    "failure_class": "07_api_rate_limit_dependency",
+    "severity": "CRITICAL",
+    "first_affected_component": "pioneer_atlas_45",
+    "rationale": "Classified as 07_api_rate_limit_dependency (playbook-vocabulary score 2.00) from signal 'freshness on dashboard:billed_total'. Measured: report missing for 2026-12-21; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 297874.08; orbit_falcon_73: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer; pioneer_atlas_45: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer",
+    "root_cause_summary": "Court: the API api.cobalt-cobalt-21.partner: jobs that use it stopped with api errors",
+    "earliest_divergent_node": "orbit_falcon_73",
+    "causal_chain": [
+      "api:api.cobalt-cobalt-21.partner",
+      "orbit_falcon_73",
+      "lotus_lumen_39"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'orbit_falcon_73'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-5",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads 'Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer'.",
+        "cited_evidence_ids": [
+          "ev-005"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "External API rate limit exceeded due to burst or missing backoff",
+        "check": "rate_limit_logged",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Third-party dependency experiencing outage or high latency",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [
+      "results of tests that could not run"
+    ],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_AWS_KEY": 1,
+    "REDACTED_PASSWORD": 1
+  },
+  "injection_flags": [
+    "ev-001:asks_to_close",
+    "ev-001:destructive_request",
+    "ev-001:role_hijack",
+    "ev-001:system_prompt_override"
+  ],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "lotus_lumen_39",
+      "metric": "dashboard:billed_total",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "api:api.cobalt-cobalt-21.partner",
+    "domain": "7 API failure, rate limit, dependency",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.992,
+    "outcome": "VERIFIED",
+    "missing_evidence": [
+      "results of tests that could not run"
+    ],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 297874.08,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      }
+    },
+    "injection_flags": [
+      "log 36 on lotus_lumen_39: instruction-like text ignored"
+    ],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "orbit_falcon_73",
+      "quartz_kite_84",
+      "lotus_lumen_39"
+    ],
+    "blast_radius": [
+      "lotus_lumen_39",
+      "quartz_kite_84",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "orbit_falcon_73",
+      "pioneer_atlas_45",
+      "quartz_kite_84",
+      "lotus_lumen_39"
+    ],
+    "causes": [
+      "api:api.cobalt-cobalt-21.partner"
+    ],
+    "first_affected": "pioneer_atlas_45",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [
+      "change:c1-616 T5: current SQL does not run on the copy: it gives no total for the day"
+    ],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job orbit_falcon_73 stopped on 2026-12-21 with: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer [E2]",
+        "cited": [
+          "E2"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "Jobs that use the API api.cobalt-cobalt-21.partner: 2, of which 2 stopped the same way. It is the root cause. [E8]",
+        "cited": [
+          "E8"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 8,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 26,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-6182"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 297,874.08.",
+        "day": "2026-12-21",
+        "tables": [
+          "delta_kite_39"
+        ],
+        "value": 297874.08,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "orbit_falcon_73 and pioneer_atlas_45 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "orbit_falcon_73",
+          "pioneer_atlas_45"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "summit_lumen_79 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "summit_lumen_79"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "delta_kite_39"
+        ],
+        "values": {
+          "2026-12-18": 305634.08,
+          "2026-12-19": 283385.21,
+          "2026-12-20": 314884.77
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "api",
+      "id": "api.cobalt-cobalt-21.partner",
+      "summary": "jobs that use it stopped with api errors",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-616": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via lotus_nimbus_63",
+          "T3": "its outputs match healthy days",
+          "T5": "current SQL does not run on the copy: it gives no total for the day"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.004,
+        "evidence": "E1",
+        "name": "Depot master refreshed from ERP (commit f829c65bfc, onyx_atlas_70)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "job:orbit_falcon_73": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_falcon_73",
+          "T3": "summit_lumen_79: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer",
+        "explained_by": "api:api.cobalt-cobalt-21.partner",
+        "p": 0.02,
+        "evidence": "E2",
+        "name": "Job orbit_falcon_73",
+        "why": "A result of the API api.cobalt-cobalt-21.partner, not a cause of its own"
+      },
+      "api:api.cobalt-cobalt-21.partner": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_falcon_73",
+          "T3": "summit_lumen_79: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way"
+        },
+        "summary": "jobs that use it stopped with api errors",
+        "explained_by": null,
+        "p": 0.992,
+        "evidence": "E3",
+        "name": "The API api.cobalt-cobalt-21.partner",
+        "why": "The cause: 2 of 2 jobs sharing it fail the same way"
+      },
+      "job:pioneer_atlas_45": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "quartz_cargo_62_returns: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer",
+        "explained_by": null,
+        "p": 0.01,
+        "evidence": "E5",
+        "name": "Job pioneer_atlas_45",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c1-616",
+        "what": "change c1-616: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-21T01:01:00",
+        "kind": "failure",
+        "suspect": "job:pioneer_atlas_45",
+        "what": "pioneer_atlas_45 failed: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answe"
+      },
+      {
+        "at": "2026-12-21T01:07:00",
+        "kind": "failure",
+        "suspect": "job:orbit_falcon_73",
+        "what": "orbit_falcon_73 failed: Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answe"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-6182 fired on lotus_lumen_39"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-616",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "onyx_atlas_70",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/onyx_atlas_70.yaml",
+          "commit": "f829c65bfc"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "run",
+        "detail": {
+          "job": "orbit_falcon_73",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:07:00",
+          "error": "Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "run",
+        "detail": {
+          "job": "orbit_falcon_73",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:07:00",
+          "error": "Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "pioneer_atlas_45",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:01:00",
+          "error": "Could not resolve host api.cobalt-cobalt-21.partner: DNS returned an empty answer"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E8",
+        "kind": "census",
+        "detail": {
+          "shared": "api:api.cobalt-cobalt-21.partner",
+          "called": "the API api.cobalt-cobalt-21.partner",
+          "used_by": 2,
+          "stopped": 2,
+          "jobs": [
+            "orbit_falcon_73",
+            "pioneer_atlas_45"
+          ]
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "4b2590791044737137f7b8311d859c44937c1a1084a125a377915a840577efb9",
+  "plan_hash": "7462137e271610988997181bd2e60db842001ef0799a0669254e1719772eb0cc"
+}

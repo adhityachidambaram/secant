@@ -1,0 +1,552 @@
+{
+  "package_id": "pkg-accb6b2e554e",
+  "bundle_id": "full_04_cloud_service",
+  "generated_at": "2026-12-24T14:45:56.155431Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-2922"
+    ],
+    "failure_class": "04_gcp_service_degradation",
+    "severity": "CRITICAL",
+    "first_affected_component": "relay_harbor_90",
+    "rationale": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 4.14) from signal 'freshness on dashboard:billed_total'. Measured: report missing for 2026-12-21; 3 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 371654.25; atlas_lotus_81: 503 Service Unavailable: quota check crashed in region asia-south2: nil value reading policy qp-relay-nimbus-29; relay_harbor_90: 503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29; ember_lumen_14: 503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29",
+    "root_cause_summary": "Court: change c1-372 in config/quota_service.yaml: Pushed quota policy qp-relay-nimbus-29 to all regions",
+    "earliest_divergent_node": "relay_harbor_90",
+    "causal_chain": [
+      "change:c1-372",
+      "relay_harbor_90",
+      "lumen_cobalt_74"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'relay_harbor_90'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-7",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads '503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29'.",
+        "cited_evidence_ids": [
+          "ev-007"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "GCP project quota or slot capacity saturated",
+        "check": "slot_or_quota_saturated",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Regional service degradation or misconfigured endpoint",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.65,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [
+      "results of tests that could not run"
+    ],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_AWS_KEY": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "lumen_cobalt_74",
+      "metric": "dashboard:billed_total",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-372",
+    "domain": "6 Infrastructure or configuration change",
+    "confidence": 0.65,
+    "band": "MEDIUM",
+    "calibrated_p": 0.996,
+    "outcome": "VERIFIED",
+    "missing_evidence": [
+      "results of tests that could not run"
+    ],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 371654.25,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 3 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "f6d3878a1e493de5",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "atlas_lotus_81",
+      "vector_nimbus_46",
+      "lumen_cobalt_74"
+    ],
+    "blast_radius": [
+      "lumen_cobalt_74",
+      "vector_nimbus_46",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "atlas_lotus_81",
+      "ember_lumen_14",
+      "relay_harbor_90",
+      "vector_nimbus_46",
+      "lumen_cobalt_74"
+    ],
+    "causes": [
+      "change:c1-372"
+    ],
+    "first_affected": "relay_harbor_90",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [
+      "change:c2-371 T5: current SQL does not run on the copy: it gives no total for the day"
+    ],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job atlas_lotus_81 stopped on 2026-12-21 with: 503 Service Unavailable: quota check crashed in region asia-south2: nil value reading policy qp-relay-nimbus-29 [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-372 made at 2026-12-21T00:40:00 (Pushed quota policy qp-relay-nimbus-29 to all regions) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 8,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 26,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-2922"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 371,654.25.",
+        "day": "2026-12-21",
+        "tables": [
+          "cobalt_atlas_59"
+        ],
+        "value": 371654.25,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "atlas_lotus_81, ember_lumen_14 and relay_harbor_90 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "atlas_lotus_81",
+          "ember_lumen_14",
+          "relay_harbor_90"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "falcon_lumen_18 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "falcon_lumen_18"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "cobalt_atlas_59"
+        ],
+        "values": {
+          "2026-12-18": 350483.77,
+          "2026-12-19": 376634.26,
+          "2026-12-20": 347610.93
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-372",
+      "summary": "Pushed quota policy qp-relay-nimbus-29 to all regions",
+      "file": "config/quota_service.yaml",
+      "commit": "0ebb47972f"
+    },
+    "suspects": {
+      "change:c1-372": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via atlas_lotus_81",
+          "T3": "falcon_lumen_18: no rows for the day",
+          "LINK": "the change names what the error on atlas_lotus_81 names"
+        },
+        "summary": "Pushed quota policy qp-relay-nimbus-29 to all regions",
+        "explained_by": null,
+        "p": 0.996,
+        "evidence": "E1",
+        "name": "Pushed quota policy qp-relay-nimbus-29 to all regions (commit 0ebb47972f, quota-service)",
+        "why": "The cause: the change names what the error on atlas_lotus_81 names"
+      },
+      "change:c2-371": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via nimbus_relay_52",
+          "T3": "its outputs match healthy days",
+          "T5": "current SQL does not run on the copy: it gives no total for the day"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.004,
+        "evidence": "E2",
+        "name": "Depot master refreshed from ERP (commit 42718f73d8, ember_vector_22)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "job:atlas_lotus_81": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via atlas_lotus_81",
+          "T3": "falcon_lumen_18: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 503 Service Unavailable: quota check crashed in region asia-south2: nil value reading policy qp-relay-nimbus-29",
+        "explained_by": "change:c1-372",
+        "p": 0.02,
+        "evidence": "E3",
+        "name": "Job atlas_lotus_81",
+        "why": "A result of commit 0ebb47972f, not a cause of its own"
+      },
+      "service:asia-south2": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via atlas_lotus_81",
+          "T3": "falcon_lumen_18: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "other jobs sharing it are healthy"
+        },
+        "summary": "jobs that use it stopped with service errors",
+        "explained_by": null,
+        "p": 0.086,
+        "evidence": "E4",
+        "name": "The region asia-south2",
+        "why": "Ruled out: other jobs sharing it are healthy"
+      },
+      "job:relay_harbor_90": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via relay_harbor_90",
+          "T3": "zenith_cobalt_93: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29",
+        "explained_by": "service:europe-west4",
+        "p": 0.02,
+        "evidence": "E5",
+        "name": "Job relay_harbor_90",
+        "why": "A result of the region europe-west4, not a cause of its own"
+      },
+      "service:europe-west4": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via relay_harbor_90",
+          "T3": "zenith_cobalt_93: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way"
+        },
+        "summary": "jobs that use it stopped with service errors",
+        "explained_by": "change:c1-372",
+        "p": 0.024,
+        "evidence": "E6",
+        "name": "The region europe-west4",
+        "why": "A result of commit 0ebb47972f, not a cause of its own"
+      },
+      "job:ember_lumen_14": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "aurora_ember_57_returns: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29",
+        "explained_by": null,
+        "p": 0.01,
+        "evidence": "E8",
+        "name": "Job ember_lumen_14",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c2-371",
+        "what": "change c2-371: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-21T00:40:00",
+        "kind": "change",
+        "suspect": "change:c1-372",
+        "what": "change c1-372: Pushed quota policy qp-relay-nimbus-29 to all regions"
+      },
+      {
+        "at": "2026-12-21T01:02:00",
+        "kind": "failure",
+        "suspect": "job:relay_harbor_90",
+        "what": "relay_harbor_90 failed: 503 Service Unavailable: quota check crashed in region europe-west4: nil value r"
+      },
+      {
+        "at": "2026-12-21T01:02:00",
+        "kind": "failure",
+        "suspect": "job:ember_lumen_14",
+        "what": "ember_lumen_14 failed: 503 Service Unavailable: quota check crashed in region europe-west4: nil value r"
+      },
+      {
+        "at": "2026-12-21T01:18:00",
+        "kind": "failure",
+        "suspect": "job:atlas_lotus_81",
+        "what": "atlas_lotus_81 failed: 503 Service Unavailable: quota check crashed in region asia-south2: nil value re"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-2922 fired on lumen_cobalt_74"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-372",
+          "at": "2026-12-21T00:40:00",
+          "kind": "config",
+          "target": "quota-service",
+          "summary": "Pushed quota policy qp-relay-nimbus-29 to all regions",
+          "file": "config/quota_service.yaml",
+          "commit": "0ebb47972f"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-371",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "ember_vector_22",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/ember_vector_22.yaml",
+          "commit": "42718f73d8"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "run",
+        "detail": {
+          "job": "atlas_lotus_81",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:18:00",
+          "error": "503 Service Unavailable: quota check crashed in region asia-south2: nil value reading policy qp-relay-nimbus-29"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "run",
+        "detail": {
+          "job": "atlas_lotus_81",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:18:00",
+          "error": "503 Service Unavailable: quota check crashed in region asia-south2: nil value reading policy qp-relay-nimbus-29"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "relay_harbor_90",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:02:00",
+          "error": "503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "relay_harbor_90",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:02:00",
+          "error": "503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E8",
+        "kind": "run",
+        "detail": {
+          "job": "ember_lumen_14",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:02:00",
+          "error": "503 Service Unavailable: quota check crashed in region europe-west4: nil value reading policy qp-relay-nimbus-29"
+        },
+        "taint": "untrusted"
+      }
+    ]
+  },
+  "scope_level": 1,
+  "evidence_digest": "e701b96e7dd1c409d3577d0b889a38077607982b22e17171ab54b471d41266d1",
+  "plan_hash": "e9b788e44039f3d2aeb1d96bdb4b5c38d414822a4fa5f66ae66188f37cf6a443"
+}

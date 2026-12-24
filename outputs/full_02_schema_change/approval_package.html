@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-WTC1CywMI39vim/YEuuSt4H0p7z8q/ohKr1LcM0JAjg='; script-src 'sha256-Ix9OywGhGsygGIghMkidc7gcL9YCIjSo9k1SkcYK3d8='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>The report for 21 December 2026 was not built | Secant</title>
+  <style>/* The same working paper as the console in web/. Black ink is the ledger, red ink is what is wrong, blue ink is what a person does. */
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#dde8e0, #0f1914); --sheet: light-dark(#ffffff, #16241d); --band: light-dark(#eef5f0, #1d2e25); --rule: light-dark(#b9ccbf, #3a5145);
+  --ink: light-dark(#000000, #f4f8f5); --soft: light-dark(#415047, #a9bbb0); --red: light-dark(#b3112b, #ff8a8f); --blue: light-dark(#1c3faa, #a3b8ff); --on-blue: light-dark(#ffffff, #0f1914);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 24px; background: var(--desk); color: var(--ink); font: 400 16px/1.5 Bahnschrift, "DIN Alternate", "DIN 2014", Barlow, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+code, pre { font: 13px/1.55 "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+pre { margin: 8px 0; padding: 12px; max-height: 360px; overflow: auto; background: var(--band); white-space: pre-wrap; }
+summary { cursor: pointer; }
+.paper { max-width: 1180px; margin: 0 auto; padding: 36px 40px 48px; background: var(--sheet); }
+.note { color: var(--soft); font-size: 14px; font-weight: 400; }
+.where { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--soft); }
+.state { padding: 5px 14px; border: 1px solid var(--blue); border-radius: 4px; color: var(--blue); }
+h1 { max-width: 24ch; margin: 8px 0 12px; font-size: clamp(27px, 4.4vw, 42px); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-size: 20px; line-height: 1.25; }
+h3 { margin: 20px 0 6px; font-size: 16px; }
+.cause-line, .causes { max-width: 68ch; font-size: 18px; list-style: none; overflow-wrap: anywhere; }
+.many { padding-left: 1.1em; list-style: disc; }
+.many li + li { margin-top: 6px; }
+.narrow { display: none; }
+.standing { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 14px; color: var(--soft); font-size: 15px; list-style: none; }
+.standing b { color: var(--ink); }
+.part { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin-top: 36px; }
+.margin { padding-right: 24px; }
+.margin p { margin-top: 6px; color: var(--soft); font-size: 14px; }
+.work { min-width: 0; padding-left: 28px; border-left: 1px solid var(--rule); }
+.work > * + * { margin-top: 12px; }
+.work p, .work li { max-width: 78ch; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: anywhere; }
+thead th { color: var(--soft); font-size: 14px; }
+tbody tr:nth-child(odd) { background: var(--band); }
+.suspect td:nth-child(2) { white-space: nowrap; }
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ruler td, .ruler th { vertical-align: middle; }
+.ruler th[scope="row"] { width: 36%; }
+.ruler th .note { display: block; }
+.ruler .plot { width: 36%; padding: 0; text-align: center; }
+.ruler svg { display: block; width: 100%; height: 48px; }
+.ruler .first .number { color: var(--red); font-weight: 700; }
+.ruler .cause th { font-weight: 700; }
+.truth { stroke: var(--ink); stroke-width: 1.5; }
+.way { stroke: var(--soft); stroke-width: 2; }
+.about { stroke: var(--rule); stroke-width: 9; stroke-linecap: round; }
+.lands { fill: var(--sheet); stroke: var(--soft); stroke-width: 2.5; }
+.cause .way { stroke: var(--red); stroke-width: 4; }
+.cause .lands, .first .lands { fill: var(--red); stroke: var(--sheet); }
+.closed { padding-bottom: 1px; border-bottom: 4px double currentColor; font-weight: 700; }
+.events { list-style: none; }
+.events li { display: grid; grid-template-columns: 170px 12px minmax(0, 1fr); gap: 14px; max-width: none; padding: 7px 0; }
+.events .note { display: block; }
+.dot { width: 11px; height: 11px; margin-top: 6px; border: 2px solid var(--soft); border-radius: 50%; }
+.failure .dot, .events .cause .dot { border-color: var(--red); background: var(--red); }
+.alert .dot { border-color: var(--ink); border-radius: 0; background: var(--ink); transform: rotate(45deg); }
+.tag, .flag { color: var(--red); }
+.rest > summary { padding: 9px 0; color: var(--blue); }
+.suspect, .evidence { border-bottom: 1px solid var(--rule); padding: 9px 0; }
+.work > .suspect + .suspect, .work > .evidence + .evidence { margin-top: 0; }
+.suspect summary .note, .evidence summary .note, .flag { margin-left: 12px; }
+.suspect p { margin: 8px 0; }
+.ruled-out { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.evidence.shown { box-shadow: -4px 0 0 var(--blue); padding-left: 12px; }
+.cite { padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; font-size: 13px; text-decoration: none; }
+.plain { padding-left: 1.15em; }
+.only-if { padding-left: 14px; border-left: 4px solid var(--blue); font-weight: 600; }
+.steps { padding-left: 1.4em; }
+.steps li + li { margin-top: 14px; }
+dl { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 9px 20px; }
+dt { color: var(--soft); }
+dd { overflow-wrap: anywhere; }
+form { display: grid; gap: 8px; max-width: 520px; }
+label { margin-top: 8px; font-weight: 600; }
+input, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--soft); border-radius: 4px; background: var(--sheet); color: inherit; font: inherit; }
+textarea { min-height: 90px; resize: vertical; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+button { padding: 9px 20px; border: 1px solid var(--blue); border-radius: 4px; background: var(--sheet); color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
+button.first { background: var(--blue); color: var(--on-blue); }
+button:disabled { opacity: .55; cursor: default; }
+#message.bad { color: var(--red); }
+@media (max-width: 860px) { body { padding: 0; } .paper { padding: 24px 18px 40px; } .part { grid-template-columns: minmax(0, 1fr); gap: 10px; } .work { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) {
+  .events li { grid-template-columns: 12px minmax(0, 1fr); } .events li > :first-child { grid-column: 2; grid-row: 1; } .events .dot { grid-column: 1; grid-row: 1; } .events li > :last-child { grid-column: 2; }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } dd { margin-bottom: 8px; } th, td { padding: 8px 6px; }
+  .narrow { display: block; } .ruler .plot, .ruler .off, .ruler th.number + th.number { display: none; } .ruler th[scope="row"] { width: auto; }
+  .suspect thead { display: none; } .suspect tr, .suspect td { display: block; } .suspect td { padding: 2px 8px; } .suspect tr { padding: 6px 0; } .suspect td:first-child { font-weight: 600; } .suspect td:nth-child(3) { color: var(--soft); }
+}
+@media print { body { padding: 0; background: #fff; } .part { break-inside: auto; } form { display: none; } }
+</style>
+</head>
+<body>
+<article class="paper">
+  <header>
+    <p class="where">full_02_schema_change<b class="state">Waiting for a decision</b></p>
+    <h1>The report for 21 December 2026 was not built</h1>
+    <ul class="causes">
+<li>Commit febe9857ea: “Producer changed type of ember_lotus_77 from integer to text”, in contracts/orbit_cargo_20.yaml</li>
+    </ul>
+    <ul class="standing"><li><b>Cause found, medium confidence</b></li><li>Of the test incidents with an answer like this, over 99% had it right</li><li>Critical, deadline missed</li><li>Data-quality or unexpected source data</li><li>First affected: kite_harbor_67</li></ul>
+  </header>
+
+
+<section class="part" aria-labelledby="timeline">
+  <div class="margin"><h2 id="timeline">When it happened</h2><p>Changes, failures and the alert, oldest first.</p></div>
+  <div class="work">  <ol class="events">    <li class="cause">
+      <span><time datetime="2026-12-21T00:05:00">21 Dec, 00:05</time><span class="note">2 hours before the alert</span></span><span class="dot"></span>
+      <span><b class="tag">Cause</b> <span class="">Commit febe9857ea: Producer changed type of ember_lotus_77 from integer to text</span> <a class="cite" href="#evidence-E1">E1</a></span>
+    </li>
+    <li class="failure">
+      <span><time datetime="2026-12-21T01:00:00">21 Dec, 01:00</time><span class="note">2 hours before the alert</span></span><span class="dot"></span>
+      <span><span class="">kite_harbor_67 failed: Validation failed: field ember_lotus_77 expected integer, got text on 61% of row</span></span>
+    </li>
+    <li class="alert">
+      <span><time datetime="2026-12-21T02:30:00">21 Dec, 02:30</time><span class="note"></span></span><span class="dot"></span>
+      <span><span class="">Alert ALR-5969 fired on cobalt_delta_73</span></span>
+    </li>
+    <li class="change">
+      <span><time datetime="2026-12-21T03:05:00">21 Dec, 03:05</time><span class="note">35 minutes after the alert</span></span><span class="dot"></span>
+      <span><span class="ruled-out">Commit 6962e6288c: Dashboard cache ttl 300 -&gt; 600</span></span>
+    </li>
+</ol>
+
+  <dl>
+<dt>How bad it is</dt><dd>SEV1: Report missing for 2026-12-21; 1 failed or partial job; SLA breached</dd><dt>Deadline</dt><dd>Missed: report for 2026-12-21 due 02:15; missing at alert time</dd>    <dt>Alerts grouped</dt><dd>ALR-5969</dd>
+<dt>Built from it</dt><dd>cobalt_delta_73, zenith_aurora_41 and dashboard:billed_total</dd>  </dl>
+</div>
+</section>
+
+<section class="part" aria-labelledby="suspects">
+  <div class="margin"><h2 id="suspects">Who could have done it</h2><p>3 suspects, all put through the same tests. One failed test is enough to rule somebody out.</p></div>
+  <div class="work">    <details class="suspect" open>
+    <summary><span class="">Commit febe9857ea</span><span class="note">Cause, over 99%</span></summary>
+    <p>Producer changed type of ember_lotus_77 from integer to text <a class="cite" href="#evidence-E1">E1</a></p>
+    <p><b>The cause: the change names what the error on kite_harbor_67 names.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via kite_harbor_67</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>orbit_cargo_20: no rows for the day</td></tr><tr><td>Does the change name what the error names?</td><td>speaks against it</td><td>The change names what the error on kite_harbor_67 names</td></tr><tr><td>Does the number come back when it is undone on the copy?</td><td>could not tell</td><td>Current SQL does not run on the copy: it gives no total for the day</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="">Job kite_harbor_67</span><span class="note">Downstream, 2%</span></summary>
+    <p>failed: Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows <a class="cite" href="#evidence-E3">E3</a></p>
+    <p><b>A result of commit febe9857ea, not a cause of its own.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>speaks against it</td><td>Happened before the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via kite_harbor_67</td></tr><tr><td>Does what it writes look unusual that day?</td><td>speaks against it</td><td>orbit_cargo_20: no rows for the day</td></tr></tbody>
+    </table>
+  </details>
+  <details class="suspect">
+    <summary><span class="ruled-out">Commit 6962e6288c</span><span class="note">Ruled out, under 1%</span></summary>
+    <p>Dashboard cache ttl 300 -&gt; 600 <a class="cite" href="#evidence-E2">E2</a></p>
+    <p><b>Ruled out: happened after the alert.</b></p>
+    <table class="lines">
+      <thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Why</th></tr></thead>
+      <tbody><tr><td>Did it happen before the alert?</td><td>rules it out</td><td>Happened after the alert</td></tr><tr><td>Does it feed the report?</td><td>speaks against it</td><td>On the path via cobalt_delta_73</td></tr><tr><td>Does what it writes look unusual that day?</td><td>could not tell</td><td>No metrics for its outputs</td></tr></tbody>
+    </table>
+  </details>
+
+
+</div>
+</section>
+
+
+<section class="part" aria-labelledby="claims">
+  <div class="margin"><h2 id="claims">What is claimed</h2><p>Every sentence names its evidence.</p></div>
+  <div class="work">  <ul class="plain">
+<li>The job kite_harbor_67 stopped on 2026-12-21 with: Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows <a class="cite" href="#evidence-E3">E3</a> </li>
+<li>The commit febe9857ea made at 2026-12-21T00:05:00 (Producer changed type of ember_lotus_77 from integer to text) is the root cause. <a class="cite" href="#evidence-E1">E1</a> </li>
+<li>The first node on the path that went wrong is &#39;kite_harbor_67&#39;. <a class="cite" href="#evidence-ev-001">ev-001</a> </li>
+  </ul>
+  <details>
+    <summary>What the playbook suggested checking (2)</summary>
+    <ul class="plain"><li>Upstream producer altered schema without contract version bump: refuted <a class="cite" href="#evidence-ev-001">ev-001</a> </li><li>Downstream consumer query references deprecated column: inconclusive </li></ul>
+  </details>
+</div>
+</section>
+
+<section class="part" aria-labelledby="gaps">
+  <div class="margin"><h2 id="gaps">What is not known</h2><p>What keeps this answer from being surer, and what would settle it.</p></div>
+  <div class="work"><ul class="plain"><li>Not available here: results of tests that could not run</li></ul></div>
+</section>
+
+
+<section class="part" aria-labelledby="fix">
+  <div class="margin"><h2 id="fix">The plan</h2></div>
+  <div class="work"><p>This run was made at level 1: it finds the cause and leaves the repair to people.</p>
+</div>
+</section>
+
+<section class="part" aria-labelledby="evidence">
+  <div class="margin"><h2 id="evidence">Evidence</h2><p>Secrets are masked. What other people or systems wrote is marked, and nothing in it was followed.</p></div>
+  <div class="work">    <details class="evidence" id="evidence-E1">
+    <summary><b>E1</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;c1-511&#34;,
+  &#34;at&#34;: &#34;2026-12-21T00:05:00&#34;,
+  &#34;kind&#34;: &#34;data_source&#34;,
+  &#34;target&#34;: &#34;orbit_cargo_20&#34;,
+  &#34;summary&#34;: &#34;Producer changed type of ember_lotus_77 from integer to text&#34;,
+  &#34;file&#34;: &#34;contracts/orbit_cargo_20.yaml&#34;,
+  &#34;commit&#34;: &#34;febe9857ea&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E2">
+    <summary><b>E2</b> A change<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;id&#34;: &#34;c2-124&#34;,
+  &#34;at&#34;: &#34;2026-12-21T03:05:00&#34;,
+  &#34;kind&#34;: &#34;config&#34;,
+  &#34;target&#34;: &#34;cobalt_delta_73&#34;,
+  &#34;summary&#34;: &#34;Dashboard cache ttl 300 -&gt; 600&#34;,
+  &#34;file&#34;: &#34;config/cobalt_delta_73.yaml&#34;,
+  &#34;commit&#34;: &#34;6962e6288c&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-E3">
+    <summary><b>E3</b> A run<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;job&#34;: &#34;kite_harbor_67&#34;,
+  &#34;day&#34;: &#34;2026-12-21&#34;,
+  &#34;status&#34;: &#34;FAILED&#34;,
+  &#34;start&#34;: &#34;2026-12-21T01:00:00&#34;,
+  &#34;error&#34;: &#34;Validation failed: field ember_lotus_77 expected integer, got text on 61% of rows&#34;
+}</pre>
+  </details>
+  <details class="evidence" id="evidence-ev-001">
+    <summary><b>ev-001</b> What get_lineage returned</summary>
+    <pre tabindex="0">{
+  &#34;target_node&#34;: &#34;cobalt_delta_73&#34;,
+  &#34;inspected_nodes&#34;: [
+    &#34;cobalt_delta_73&#34;,
+    &#34;lumen_harbor_65&#34;,
+    &#34;zenith_aurora_41&#34;,
+    &#34;orbit_cargo_20&#34;,
+    &#34;vector_onyx_14&#34;,
+    &#34;nimbus_delta_87&#34;,
+    &#34;quartz_harbor_95&#34;,
+    &#34;kite_harbor_67&#34;,
+    &#34;lumen_quartz_56&#34;,
+    &#34;lotus_aurora_56&#34;,
+    &#34;zenith_harbor_61&#34;
+  ],
+  &#34;nodes&#34;: [
+    {
+      &#34;id&#34;: &#34;cobalt_delta_73&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;lumen_harbor_65&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;zenith_aurora_41&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;orbit_cargo_20&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: false
+    },
+    {
+      &#34;id&#34;: &#34;vector_onyx_14&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;nimbus_delta_87&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;quartz_harbor_95&#34;,
+      &#34;status&#34;: &#34;UNKNOWN&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;kite_harbor_67&#34;,
+      &#34;status&#34;: &#34;FAILED&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;lumen_quartz_56&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;lotus_aurora_56&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    },
+    {
+      &#34;id&#34;: &#34;zenith_harbor_61&#34;,
+      &#34;status&#34;: &#34;HEALTHY&#34;,
+      &#34;schema_changed&#34;: null
+    }
+  ],
+  &#34;divergent_nodes&#34;: [
+    &#34;kite_harbor_67&#34;
+  ],
+  &#34;earliest_divergent_node&#34;: &#34;kite_harbor_67&#34;
+}</pre>
+<p class="note">SHA-256 <code>3b786ce27ad6576a100ffac52342df4081d1a6a4e4f37cac33d18ffa11ae864d</code></p>  </details>
+  <details class="evidence" id="evidence-ev-002">
+    <summary><b>ev-002</b> What get_metadata returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;entity_id&#34;: &#34;cobalt_delta_73&#34;,
+  &#34;metadata&#34;: {}
+}</pre>
+<p class="note">SHA-256 <code>a6f5d5768a4756cba44118978c04b93c5fa748dc59594b85408c3b124f4e70e5</code></p>  </details>
+  <details class="evidence" id="evidence-ev-003">
+    <summary><b>ev-003</b> What fetch_git_diffs returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;repo&#34;: null,
+  &#34;diffs&#34;: [
+    {
+      &#34;commit&#34;: &#34;febe9857ea&#34;,
+      &#34;component&#34;: &#34;orbit_cargo_20&#34;,
+      &#34;msg&#34;: &#34;Producer changed type of ember_lotus_77 from integer to text&#34;,
+      &#34;files&#34;: [
+        &#34;contracts/orbit_cargo_20.yaml&#34;
+      ],
+      &#34;timestamp&#34;: &#34;2026-12-21T00:05:00&#34;
+    },
+    {
+      &#34;commit&#34;: &#34;6962e6288c&#34;,
+      &#34;component&#34;: &#34;cobalt_delta_73&#34;,
+      &#34;msg&#34;: &#34;Dashboard cache ttl 300 -&gt; 600&#34;,
+      &#34;files&#34;: [
+        &#34;config/cobalt_delta_73.yaml&#34;
+      ],
+      &#34;timestamp&#34;: &#34;2026-12-21T03:05:00&#34;
+    }
+  ]
+}</pre>
+<p class="note">SHA-256 <code>e1444b4f5fc7f0ab06d30cf2180be105e89b924913b5bc5b0434c8d25c611bd9</code></p>  </details>
+  <details class="evidence" id="evidence-ev-004">
+    <summary><b>ev-004</b> What get_metadata returned<span class="note">copied from the platform</span></summary>
+    <pre tabindex="0">{
+  &#34;entity_id&#34;: &#34;kite_harbor_67&#34;,
+  &#34;metadata&#34;: {}
+}</pre>
+<p class="note">SHA-256 <code>17a20adff8525dd92d62110f204fc46ff03c86889ec14023a4a2e9710f5ae978</code></p>  </details>
+
+
+</div>
+</section>
+
+<section class="part" aria-labelledby="decision">
+  <div class="margin"><h2 id="decision">Decision</h2><p>Secant stops here. It can&#39;t change the platform. You carry out an approved plan yourself.</p></div>
+  <div class="work">  <form id="decide" data-hash="d240503fb646512d1c8d9a4e984327724ddf57928b35c37ddccb3bfe4425715c" data-token="" novalidate>
+    <p>Approving records that you agree with the cause and the plan.</p>
+    <label for="reviewer">Your name</label>
+    <input id="reviewer" name="reviewer" autocomplete="name" maxlength="120">
+    <label for="reason">Reason</label>
+    <textarea id="reason" name="reason" maxlength="2000"></textarea>
+    <div class="buttons">
+<button class="first" value="approve">Approve</button><button value="send_back">Send back</button>      <button value="reject">Reject</button>
+    </div>
+    <p id="message" role="status"></p>
+    <div id="command" hidden><pre tabindex="0"></pre><button type="button" id="copy">Copy command</button></div>
+    <p class="note">Bundle <code>full_02_schema_change</code>, plan <code>d240503fb646512d1c8d9a4e984327724ddf57928b35c37ddccb3bfe4425715c</code></p>
+  </form>
+</div>
+</section>
+</article>
+<script>(() => {
+  const showTarget = () => {
+    document.querySelectorAll(".evidence.shown").forEach((e) => e.classList.remove("shown"));
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target || !target.classList.contains("evidence")) return;
+    for (let fold = target; fold; fold = fold.parentElement.closest("details")) fold.open = true;
+    target.classList.add("shown");
+    target.scrollIntoView({ block: "start" });
+    target.querySelector("summary").focus({ preventScroll: true });
+  };
+  addEventListener("hashchange", showTarget);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash) showTarget();
+  });
+  showTarget();
+
+  const form = document.getElementById("decide");
+  const message = document.getElementById("message");
+  const command = document.getElementById("command");
+  const token = form.dataset.token;
+  const say = (text, kind) => { message.textContent = text; message.className = kind || ""; };
+  const quote = (text) => "'" + text.replace(/\s+/g, " ").replace(/[\u2018\u2019\u201a\u201b]/g, "'").replace(/["\u201c\u201d\u201e]/g, "").replace(/'/g, "''") + "'";
+
+  const packagePath = () => {
+    if (location.protocol !== "file:") return "approval_package.json";
+    return decodeURIComponent(location.pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/[^/]*$/, "approval_package.json");
+  };
+
+  const record = async (body) => {
+    const buttons = form.querySelectorAll("button");
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      const reply = await fetch("/decision", { method: "POST", headers: { "Content-Type": "application/json", "X-Secant-Token": token }, body: JSON.stringify(body) });
+      const result = await reply.json();
+      if (!reply.ok) return say(`Not recorded: ${result.error}.`, "bad");
+      say(`Recorded: ${{ approve: "approved", reject: "rejected", send_back: "sent back" }[result.decision]} by ${result.reviewer}. Secant has applied nothing.`, "good");
+    } catch {
+      say("Not recorded: the review server is not answering. Start it again and reload this page.", "bad");
+    } finally {
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const body = { decision: event.submitter.value, reviewer: form.reviewer.value.trim(), reason: form.reason.value.trim(), plan_hash: form.dataset.hash };
+    const empty = !body.reviewer ? form.reviewer : !body.reason ? form.reason : null;
+    if (empty) {
+      say(empty === form.reviewer ? "Enter your name first." : "Enter a reason first.", "bad");
+      return empty.focus();
+    }
+    if (token) return record(body);
+    command.querySelector("pre").textContent = `python -m agent.decide --package ${quote(packagePath())} --decision ${body.decision} --reviewer ${quote(body.reviewer)} --reason ${quote(body.reason)} --plan-hash ${body.plan_hash}`;
+    command.hidden = false;
+    say("Not recorded yet. Run this command in the project folder to record it.");
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const pre = command.querySelector("pre");
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      say("Command copied. It is recorded once you run it.");
+    } catch {
+      getSelection().selectAllChildren(pre);
+      say("Command selected. Press Ctrl+C to copy it.");
+    }
+  });
+})();
+</script>
+</body>
+</html>

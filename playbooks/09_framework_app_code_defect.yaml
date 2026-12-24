@@ -9,6 +9,7 @@ detection_signals:
   - unhandled_exception
   - traceback
   - assertion_error
+vocabulary: [exception, traceback, crash, bug, release, framework, library, assertion, nullpointerexception, stacktrace, regression, parser]
 initial_hypotheses:
   - Recent application commit introduced a bug
   - Library or framework upgrade caused breaking behavior
@@ -30,3 +31,12 @@ investigation_steps:
     required: false
 falsification_checks:
   - Confirm stack trace line maps to recent diff or dependency change
+# What the Court needs to know about this class: its error family, the dependency such errors point at, and the fixes a person may be offered.
+court:
+  domain: "9 Framework or application-code defect"
+  family: code
+  patterns: ['panic', 'nullpointer', 'null pointer', 'index out of range', 'traceback', 'segmentation fault']
+  shared_by: ""
+  suspect_kinds: [deploy]
+  fixes: [code, config, escalate]
+  validate: the earlier release replayed on a copy gives healthy output; canary before full rollout

@@ -1,5 +1,5 @@
 {
-  "trace_id": "trace-cf3c83ed63ef",
+  "trace_id": "trace-a1057762f57e",
   "bundle_id": "sample_06_tool_500_timeout",
   "steps": [
     {
@@ -9,10 +9,10 @@
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
-      "notes": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 0.86) from signal 'BigQuery slot contention'.",
-      "timestamp": "2026-12-23T05:08:36.262522Z",
+      "notes": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 2.41) from signal 'BigQuery slot contention'.",
+      "timestamp": "2026-12-24T14:45:50.854063Z",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "step_hash": "07fe7bff0e740ae6de602579f203faa005527e29e7a8c67049b00ef2d396fd47"
+      "step_hash": "39d77d764ae34f85e6630598232ed83c1bfff7f21b9bc091772679f984c76e0f"
     },
     {
       "step_index": 2,
@@ -22,9 +22,9 @@
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.263877Z",
-      "prev_hash": "07fe7bff0e740ae6de602579f203faa005527e29e7a8c67049b00ef2d396fd47",
-      "step_hash": "7fe20a7be692fb67036dab3a68c7a8780152e1f03f99ab55bff4a1f9dbcdb30b"
+      "timestamp": "2026-12-24T14:45:50.858076Z",
+      "prev_hash": "39d77d764ae34f85e6630598232ed83c1bfff7f21b9bc091772679f984c76e0f",
+      "step_hash": "e0fce50dac9ade6cc06f8051371d7a9a122ce45d409b38d002319cdf216adccd"
     },
     {
       "step_index": 3,
@@ -34,9 +34,9 @@
       "args_hash": "71279cad94c4cd7d",
       "evidence_ids": [],
       "notes": "HTTP 500 Internal Server Error",
-      "timestamp": "2026-12-23T05:08:36.264633Z",
-      "prev_hash": "7fe20a7be692fb67036dab3a68c7a8780152e1f03f99ab55bff4a1f9dbcdb30b",
-      "step_hash": "9e1a02f35d0fca85772b91be1e2caad5663d4f6aa97cc64a27c99159ae6a656f"
+      "timestamp": "2026-12-24T14:45:50.859948Z",
+      "prev_hash": "e0fce50dac9ade6cc06f8051371d7a9a122ce45d409b38d002319cdf216adccd",
+      "step_hash": "496b2ab396ab07df85cd54beb98bbdbc9f4e1d11f3f0cabcc42be49bcc3018a2"
     },
     {
       "step_index": 4,
@@ -46,9 +46,9 @@
       "args_hash": "71279cad94c4cd7d",
       "evidence_ids": [],
       "notes": "Timeout after 60s",
-      "timestamp": "2026-12-23T05:08:36.264651Z",
-      "prev_hash": "9e1a02f35d0fca85772b91be1e2caad5663d4f6aa97cc64a27c99159ae6a656f",
-      "step_hash": "42558986301320edc14410825d863fe2519f1aaa7a01f49dba19fe1868c74326"
+      "timestamp": "2026-12-24T14:45:50.859989Z",
+      "prev_hash": "496b2ab396ab07df85cd54beb98bbdbc9f4e1d11f3f0cabcc42be49bcc3018a2",
+      "step_hash": "c26d7747bd75d44d5d3565bb69beb7acc828fffb33766b9dde5a0fa28c6162a8"
     },
     {
       "step_index": 5,
@@ -60,33 +60,95 @@
         "ev-001"
       ],
       "notes": "error_logs_found",
-      "timestamp": "2026-12-23T05:08:36.265457Z",
-      "prev_hash": "42558986301320edc14410825d863fe2519f1aaa7a01f49dba19fe1868c74326",
-      "step_hash": "3ac229e5fcc8476f5eb2d8ed59df00aaf569ea4037ecd65a5c34e609ddcde81b"
+      "timestamp": "2026-12-24T14:45:50.862002Z",
+      "prev_hash": "c26d7747bd75d44d5d3565bb69beb7acc828fffb33766b9dde5a0fa28c6162a8",
+      "step_hash": "30a7dd516775282a82203765bb623ec05564ca0d81c03c490d09716a8ee8cfe6"
     },
     {
       "step_index": 6,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert sig-06 on build_bq_runner (failure); ledger 1.0, observed None",
+      "timestamp": "2026-12-24T14:45:50.862002Z",
+      "prev_hash": "30a7dd516775282a82203765bb623ec05564ca0d81c03c490d09716a8ee8cfe6",
+      "step_hash": "3d41328e2e86369ee4687769fe8c20e8794ee47273fe78afec0a2312acb93fa4"
+    },
+    {
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:build_bq_runner",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E2"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.862002Z",
+      "prev_hash": "3d41328e2e86369ee4687769fe8c20e8794ee47273fe78afec0a2312acb93fa4",
+      "step_hash": "a7397c1ad07e975d259bcacfb85c7a9e66cb489f2be828b7beb9572918e94d5f"
+    },
+    {
+      "step_index": 8,
+      "phase": "diagnose",
+      "action": "test:job:build_bq_runner:T7c:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "most upstream job whose output bq_runner is abnormal from normal inputs; an unrecorded change likely sits here",
+      "timestamp": "2026-12-24T14:45:50.862002Z",
+      "prev_hash": "a7397c1ad07e975d259bcacfb85c7a9e66cb489f2be828b7beb9572918e94d5f",
+      "step_hash": "af48d5bcd378b5af892953a5ea2f6931a298dff90b25c15fdcb5e3f26124131d"
+    },
+    {
+      "step_index": 9,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:build_bq_runner:PLAUSIBLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.862002Z",
+      "prev_hash": "af48d5bcd378b5af892953a5ea2f6931a298dff90b25c15fdcb5e3f26124131d",
+      "step_hash": "35b4d2e307ac795bc34e82b9288146cbac08c8dc9299fc254112f39e75a32a22"
+    },
+    {
+      "step_index": 10,
+      "phase": "diagnose",
+      "action": "loop_back",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-24T14:45:50.862002Z",
+      "prev_hash": "35b4d2e307ac795bc34e82b9288146cbac08c8dc9299fc254112f39e75a32a22",
+      "step_hash": "d6bcc9969d3820323add1bce701b1c47fb212f002c147f80dabe705586c06644"
+    },
+    {
+      "step_index": 11,
       "phase": "diagnose",
       "action": "court:LIKELY_CAUSE:job:build_bq_runner",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.299042Z",
-      "prev_hash": "3ac229e5fcc8476f5eb2d8ed59df00aaf569ea4037ecd65a5c34e609ddcde81b",
-      "step_hash": "bafaa28aaa456dcdd61fa48f79e098403b85f40438d181668a225fa259e9f87d"
+      "timestamp": "2026-12-24T14:45:50.917950Z",
+      "prev_hash": "d6bcc9969d3820323add1bce701b1c47fb212f002c147f80dabe705586c06644",
+      "step_hash": "82decf52c9652cc71f5ba9cfc090b833948554911e0e68342c586bdb2919fbe3"
     },
     {
-      "step_index": 7,
+      "step_index": 12,
       "phase": "gate",
       "action": "halted:pending_human_approval",
       "tool_name": null,
       "args_hash": null,
       "evidence_ids": [],
       "notes": "",
-      "timestamp": "2026-12-23T05:08:36.300597Z",
-      "prev_hash": "bafaa28aaa456dcdd61fa48f79e098403b85f40438d181668a225fa259e9f87d",
-      "step_hash": "fafbee9327bf96d8a14f91ca08e3732972b474825bb49069a0d3ad7368541b00"
+      "timestamp": "2026-12-24T14:45:50.918704Z",
+      "prev_hash": "82decf52c9652cc71f5ba9cfc090b833948554911e0e68342c586bdb2919fbe3",
+      "step_hash": "080b059236cd4b4301c7ee25dd666f05cb085331f3d4d30cac93fb140cfd4e94"
     }
   ],
   "audit_log": [
@@ -95,21 +157,21 @@
       "args_hash": "71279cad94c4cd7d",
       "status": "failed",
       "reason": "HTTP 500 Internal Server Error",
-      "timestamp": "2026-12-23T05:08:36.264619Z"
+      "timestamp": "2026-12-24T14:45:50.859937Z"
     },
     {
       "tool_name": "read_config",
       "args_hash": "71279cad94c4cd7d",
       "status": "failed",
       "reason": "Timeout after 60s",
-      "timestamp": "2026-12-23T05:08:36.264648Z"
+      "timestamp": "2026-12-24T14:45:50.859984Z"
     },
     {
       "tool_name": "get_logs",
       "args_hash": "71279cad94c4cd7d",
       "status": "executed",
       "reason": "",
-      "timestamp": "2026-12-23T05:08:36.264764Z"
+      "timestamp": "2026-12-24T14:45:50.860126Z"
     }
   ],
   "usage": {
@@ -118,12 +180,12 @@
     "temperature": 0.0,
     "seed": 42,
     "prompt_hashes": {
-      "diagnose_v1.md": "926c86e8cad9d759",
-      "extractor_v1.md": "4ab7c540f70e32af",
-      "observe_v1.md": "a441eefb44ec7a6c",
-      "planner_v1.md": "eac4d0bcc0a082aa"
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
     },
-    "wall_clock_seconds": 0.0384,
+    "wall_clock_seconds": 0.0656,
     "total_tool_calls": 3,
     "blocked_tool_calls": 0,
     "total_tokens": 0,
