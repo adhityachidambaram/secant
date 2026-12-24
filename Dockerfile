@@ -24,3 +24,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends nodejs && rm -r
     && pip install --no-cache-dir -r requirements-dev.txt && chown -R secant /app
 USER secant
 CMD ["sh", "scripts/run_all.sh"]
+
+# the last stage is what a plain `docker build` makes: the service, not the tests
+FROM app
