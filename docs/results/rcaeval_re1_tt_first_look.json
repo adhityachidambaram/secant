@@ -1,0 +1,1725 @@
+{
+ "data": "RE1-TT",
+ "engine": {
+  "version": "1.0.0",
+  "code_config_sha256": "173e549def5f92a8",
+  "playbooks": 9,
+  "model": "none (deterministic); a model, if added, is declared in usage.json",
+  "seed": "not used (no randomness)",
+  "python": "3.13.5",
+  "duckdb": "1.5.6",
+  "budget_seconds": 900
+ },
+ "cases": 125,
+ "scores": {
+  "all": {
+   "chance": {
+    "ac1": 0.016,
+    "ac3": 0.047,
+    "avg5": 0.047
+   },
+   "baro": {
+    "ac1": 0.144,
+    "ac1_95": [
+     0.093,
+     0.216
+    ],
+    "ac1_95_by_setting": [
+     0.072,
+     0.224
+    ],
+    "ac3": 0.416,
+    "avg5": 0.403
+   },
+   "secant": {
+    "ac1": 0.776,
+    "ac1_95": [
+     0.695,
+     0.84
+    ],
+    "ac1_95_by_setting": [
+     0.624,
+     0.912
+    ],
+    "ac3": 0.984,
+    "avg5": 0.939
+   }
+  },
+  "cpu": {
+   "chance": {
+    "ac1": 0.016,
+    "ac3": 0.047,
+    "avg5": 0.047
+   },
+   "baro": {
+    "ac1": 0.16,
+    "ac1_95": [
+     0.064,
+     0.347
+    ],
+    "ac1_95_by_setting": [
+     0.04,
+     0.28
+    ],
+    "ac3": 0.56,
+    "avg5": 0.488
+   },
+   "secant": {
+    "ac1": 1.0,
+    "ac1_95": [
+     0.867,
+     1.0
+    ],
+    "ac1_95_by_setting": [
+     1.0,
+     1.0
+    ],
+    "ac3": 1.0,
+    "avg5": 1.0
+   }
+  },
+  "delay": {
+   "chance": {
+    "ac1": 0.016,
+    "ac3": 0.047,
+    "avg5": 0.047
+   },
+   "baro": {
+    "ac1": 0.04,
+    "ac1_95": [
+     0.007,
+     0.195
+    ],
+    "ac1_95_by_setting": [
+     0.0,
+     0.12
+    ],
+    "ac3": 0.32,
+    "avg5": 0.328
+   },
+   "secant": {
+    "ac1": 0.52,
+    "ac1_95": [
+     0.335,
+     0.7
+    ],
+    "ac1_95_by_setting": [
+     0.16,
+     0.88
+    ],
+    "ac3": 0.96,
+    "avg5": 0.872
+   }
+  },
+  "disk": {
+   "chance": {
+    "ac1": 0.016,
+    "ac3": 0.047,
+    "avg5": 0.047
+   },
+   "baro": {
+    "ac1": 0.04,
+    "ac1_95": [
+     0.007,
+     0.195
+    ],
+    "ac1_95_by_setting": [
+     0.0,
+     0.12
+    ],
+    "ac3": 0.08,
+    "avg5": 0.112
+   },
+   "secant": {
+    "ac1": 0.8,
+    "ac1_95": [
+     0.609,
+     0.911
+    ],
+    "ac1_95_by_setting": [
+     0.4,
+     1.0
+    ],
+    "ac3": 1.0,
+    "avg5": 0.944
+   }
+  },
+  "loss": {
+   "chance": {
+    "ac1": 0.016,
+    "ac3": 0.047,
+    "avg5": 0.047
+   },
+   "baro": {
+    "ac1": 0.08,
+    "ac1_95": [
+     0.022,
+     0.25
+    ],
+    "ac1_95_by_setting": [
+     0.0,
+     0.16
+    ],
+    "ac3": 0.4,
+    "avg5": 0.392
+   },
+   "secant": {
+    "ac1": 0.56,
+    "ac1_95": [
+     0.371,
+     0.733
+    ],
+    "ac1_95_by_setting": [
+     0.24,
+     0.88
+    ],
+    "ac3": 0.96,
+    "avg5": 0.88
+   }
+  },
+  "mem": {
+   "chance": {
+    "ac1": 0.016,
+    "ac3": 0.047,
+    "avg5": 0.047
+   },
+   "baro": {
+    "ac1": 0.4,
+    "ac1_95": [
+     0.234,
+     0.593
+    ],
+    "ac1_95_by_setting": [
+     0.24,
+     0.56
+    ],
+    "ac3": 0.72,
+    "avg5": 0.696
+   },
+   "secant": {
+    "ac1": 1.0,
+    "ac1_95": [
+     0.867,
+     1.0
+    ],
+    "ac1_95_by_setting": [
+     1.0,
+     1.0
+    ],
+    "ac3": 1.0,
+    "avg5": 1.0
+   }
+  }
+ },
+ "first_place": {
+  "only_baro": 3,
+  "only_secant": 82,
+  "p_exact_mcnemar": 0.0
+ },
+ "thresholds": {
+  "tried": [
+   {
+    "clear_rise": 1.2,
+    "waiting_share": 0.05,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.2,
+    "waiting_share": 0.1,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.2,
+    "waiting_share": 0.125,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.2,
+    "waiting_share": 0.15,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.2,
+    "waiting_share": 0.2,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.2,
+    "waiting_share": 0.3,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.25,
+    "waiting_share": 0.05,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.25,
+    "waiting_share": 0.1,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.25,
+    "waiting_share": 0.125,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.25,
+    "waiting_share": 0.15,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.25,
+    "waiting_share": 0.2,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.25,
+    "waiting_share": 0.3,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.3,
+    "waiting_share": 0.05,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.3,
+    "waiting_share": 0.1,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.3,
+    "waiting_share": 0.125,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.3,
+    "waiting_share": 0.15,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.3,
+    "waiting_share": 0.2,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.3,
+    "waiting_share": 0.3,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.333,
+    "waiting_share": 0.05,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.333,
+    "waiting_share": 0.1,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.333,
+    "waiting_share": 0.125,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.333,
+    "waiting_share": 0.15,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.333,
+    "waiting_share": 0.2,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.333,
+    "waiting_share": 0.3,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.4,
+    "waiting_share": 0.05,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.4,
+    "waiting_share": 0.1,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.4,
+    "waiting_share": 0.125,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.4,
+    "waiting_share": 0.15,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.4,
+    "waiting_share": 0.2,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.4,
+    "waiting_share": 0.3,
+    "named": 97
+   },
+   {
+    "clear_rise": 1.5,
+    "waiting_share": 0.05,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.5,
+    "waiting_share": 0.1,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.5,
+    "waiting_share": 0.125,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.5,
+    "waiting_share": 0.15,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.5,
+    "waiting_share": 0.2,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.5,
+    "waiting_share": 0.3,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.75,
+    "waiting_share": 0.05,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.75,
+    "waiting_share": 0.1,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.75,
+    "waiting_share": 0.125,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.75,
+    "waiting_share": 0.15,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.75,
+    "waiting_share": 0.2,
+    "named": 98
+   },
+   {
+    "clear_rise": 1.75,
+    "waiting_share": 0.3,
+    "named": 98
+   },
+   {
+    "clear_rise": 2.0,
+    "waiting_share": 0.05,
+    "named": 97
+   },
+   {
+    "clear_rise": 2.0,
+    "waiting_share": 0.1,
+    "named": 97
+   },
+   {
+    "clear_rise": 2.0,
+    "waiting_share": 0.125,
+    "named": 97
+   },
+   {
+    "clear_rise": 2.0,
+    "waiting_share": 0.15,
+    "named": 97
+   },
+   {
+    "clear_rise": 2.0,
+    "waiting_share": 0.2,
+    "named": 97
+   },
+   {
+    "clear_rise": 2.0,
+    "waiting_share": 0.3,
+    "named": 97
+   }
+  ],
+  "chosen_without_the_service": {
+   "named": 97.2,
+   "by_service": {
+    "ts-auth-service": 13.25,
+    "ts-order-service": 19.0,
+    "ts-route-service": 25.0,
+    "ts-train-service": 25.0,
+    "ts-travel-service": 15.0
+   }
+  }
+ },
+ "rows": [
+  {
+   "case": "RE1-TT/ts-auth-service_cpu/1",
+   "service": "ts-auth-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_cpu/2",
+   "service": "ts-auth-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_cpu/3",
+   "service": "ts-auth-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 13,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_cpu/4",
+   "service": "ts-auth-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_cpu/5",
+   "service": "ts-auth-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_delay/1",
+   "service": "ts-auth-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 25,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_delay/2",
+   "service": "ts-auth-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 11,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_delay/3",
+   "service": "ts-auth-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 25,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_delay/4",
+   "service": "ts-auth-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_delay/5",
+   "service": "ts-auth-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 17,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_disk/1",
+   "service": "ts-auth-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_disk/2",
+   "service": "ts-auth-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 8,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_disk/3",
+   "service": "ts-auth-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_disk/4",
+   "service": "ts-auth-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 11,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_disk/5",
+   "service": "ts-auth-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 3
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_loss/1",
+   "service": "ts-auth-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 11,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_loss/2",
+   "service": "ts-auth-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_loss/3",
+   "service": "ts-auth-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_loss/4",
+   "service": "ts-auth-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 30,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_loss/5",
+   "service": "ts-auth-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 39,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_mem/1",
+   "service": "ts-auth-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_mem/2",
+   "service": "ts-auth-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 8,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_mem/3",
+   "service": "ts-auth-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_mem/4",
+   "service": "ts-auth-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-auth-service_mem/5",
+   "service": "ts-auth-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_cpu/1",
+   "service": "ts-order-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_cpu/2",
+   "service": "ts-order-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_cpu/3",
+   "service": "ts-order-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_cpu/4",
+   "service": "ts-order-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_cpu/5",
+   "service": "ts-order-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_delay/1",
+   "service": "ts-order-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_delay/2",
+   "service": "ts-order-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_delay/3",
+   "service": "ts-order-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_delay/4",
+   "service": "ts-order-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_delay/5",
+   "service": "ts-order-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_disk/1",
+   "service": "ts-order-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_disk/2",
+   "service": "ts-order-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 7,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_disk/3",
+   "service": "ts-order-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_disk/4",
+   "service": "ts-order-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_disk/5",
+   "service": "ts-order-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 8,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_loss/1",
+   "service": "ts-order-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_loss/2",
+   "service": "ts-order-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_loss/3",
+   "service": "ts-order-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_loss/4",
+   "service": "ts-order-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_loss/5",
+   "service": "ts-order-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_mem/1",
+   "service": "ts-order-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_mem/2",
+   "service": "ts-order-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_mem/3",
+   "service": "ts-order-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_mem/4",
+   "service": "ts-order-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-order-service_mem/5",
+   "service": "ts-order-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_cpu/1",
+   "service": "ts-route-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_cpu/2",
+   "service": "ts-route-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_cpu/3",
+   "service": "ts-route-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_cpu/4",
+   "service": "ts-route-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_cpu/5",
+   "service": "ts-route-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_delay/1",
+   "service": "ts-route-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_delay/2",
+   "service": "ts-route-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_delay/3",
+   "service": "ts-route-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 8,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_delay/4",
+   "service": "ts-route-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_delay/5",
+   "service": "ts-route-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_disk/1",
+   "service": "ts-route-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 7,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_disk/2",
+   "service": "ts-route-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 7,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_disk/3",
+   "service": "ts-route-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_disk/4",
+   "service": "ts-route-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_disk/5",
+   "service": "ts-route-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_loss/1",
+   "service": "ts-route-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_loss/2",
+   "service": "ts-route-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_loss/3",
+   "service": "ts-route-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_loss/4",
+   "service": "ts-route-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_loss/5",
+   "service": "ts-route-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_mem/1",
+   "service": "ts-route-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_mem/2",
+   "service": "ts-route-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_mem/3",
+   "service": "ts-route-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_mem/4",
+   "service": "ts-route-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-route-service_mem/5",
+   "service": "ts-route-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 8,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_cpu/1",
+   "service": "ts-train-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_cpu/2",
+   "service": "ts-train-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_cpu/3",
+   "service": "ts-train-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_cpu/4",
+   "service": "ts-train-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_cpu/5",
+   "service": "ts-train-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_delay/1",
+   "service": "ts-train-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_delay/2",
+   "service": "ts-train-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_delay/3",
+   "service": "ts-train-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_delay/4",
+   "service": "ts-train-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 4,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_delay/5",
+   "service": "ts-train-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_disk/1",
+   "service": "ts-train-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_disk/2",
+   "service": "ts-train-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_disk/3",
+   "service": "ts-train-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 7,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_disk/4",
+   "service": "ts-train-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_disk/5",
+   "service": "ts-train-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_loss/1",
+   "service": "ts-train-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 11,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_loss/2",
+   "service": "ts-train-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_loss/3",
+   "service": "ts-train-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_loss/4",
+   "service": "ts-train-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_loss/5",
+   "service": "ts-train-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_mem/1",
+   "service": "ts-train-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_mem/2",
+   "service": "ts-train-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_mem/3",
+   "service": "ts-train-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_mem/4",
+   "service": "ts-train-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-train-service_mem/5",
+   "service": "ts-train-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_cpu/1",
+   "service": "ts-travel-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 10,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_cpu/2",
+   "service": "ts-travel-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_cpu/3",
+   "service": "ts-travel-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_cpu/4",
+   "service": "ts-travel-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 10,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_cpu/5",
+   "service": "ts-travel-service",
+   "fault": "cpu",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_delay/1",
+   "service": "ts-travel-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 5,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_delay/2",
+   "service": "ts-travel-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 13,
+    "secant": 13
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_delay/3",
+   "service": "ts-travel-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_delay/4",
+   "service": "ts-travel-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_delay/5",
+   "service": "ts-travel-service",
+   "fault": "delay",
+   "nodes": 64,
+   "place": {
+    "baro": 7,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_disk/1",
+   "service": "ts-travel-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_disk/2",
+   "service": "ts-travel-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 13,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_disk/3",
+   "service": "ts-travel-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 9,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_disk/4",
+   "service": "ts-travel-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 10,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_disk/5",
+   "service": "ts-travel-service",
+   "fault": "disk",
+   "nodes": 64,
+   "place": {
+    "baro": 8,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_loss/1",
+   "service": "ts-travel-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_loss/2",
+   "service": "ts-travel-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 46,
+    "secant": 45
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_loss/3",
+   "service": "ts-travel-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_loss/4",
+   "service": "ts-travel-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_loss/5",
+   "service": "ts-travel-service",
+   "fault": "loss",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 2
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_mem/1",
+   "service": "ts-travel-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_mem/2",
+   "service": "ts-travel-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 6,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_mem/3",
+   "service": "ts-travel-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 2,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_mem/4",
+   "service": "ts-travel-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 3,
+    "secant": 1
+   }
+  },
+  {
+   "case": "RE1-TT/ts-travel-service_mem/5",
+   "service": "ts-travel-service",
+   "fault": "mem",
+   "nodes": 64,
+   "place": {
+    "baro": 1,
+    "secant": 1
+   }
+  }
+ ]
+}

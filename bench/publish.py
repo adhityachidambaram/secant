@@ -17,6 +17,7 @@ import shutil
 from pathlib import Path
 
 from bench import detection, train_belief
+from bench.stats import cluster_bootstrap
 from bench.suite import build, compare, score
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -286,38 +287,63 @@ def _google() -> str:
     return f"Seed {found['seed']}. Engine `{found['engine']['code_config_sha256']}`.\n\n" + _rows(["Fault", "Incidents", "Right", "Settled, wrong"], [*rows, ["Together", found["incidents"], found["right"], sum(r["settled_wrong"] for r in found["cases"].values())]])
 
 
-_METHOD = dict(chance="Guessing", baro="BARO, our copy of the published rule", secant="Secant, its telemetry part")
+_SYSTEMS = dict(ob="Online Boutique", ss="Sock Shop", tt="Train Ticket")
+_COUNT = ("no", "one", "two", "three")
 _INJECTED = dict(cpu="Processor", mem="Memory", disk="Disk", delay="Network delay", loss="Packet loss")
+
+
+def public(ending: str = "") -> dict[str, dict]:
+    """The results on RCAEval's archives by system. The ending `_first_look` stands for the rule as it was when two of the systems were new to it."""
+    return {name: _read(f"rcaeval_re1_{key}{ending}") for key, name in _SYSTEMS.items() if (RESULTS / f"rcaeval_re1_{key}{ending}.json").exists()}
+
+
+def named(rows: list[dict], method: str, k: int = 1) -> int:
+    return sum((r["place"][method] or 99) <= k for r in rows)
+
+
+def _together(found: dict[str, dict]) -> list[dict]:
+    return [r for d in found.values() for r in d["rows"]]
 
 
 def _outside() -> str:
     """Failures nobody here built: is the faulty service named first, or at least early?"""
-    found = _read("rcaeval_re1_ob")
-    n, scores = found["cases"], found["scores"]["all"]
-    count = lambda method, k: sum((r["place"][method] or 99) <= k for r in found["rows"])
-    reach = lambda s: f", {100 * s['ac1_95_by_setting'][0]:.0f} to {100 * s['ac1_95_by_setting'][1]:.0f}"
-    return _rows([f"Of {n} failures", "Named first", "Among the first three", "Avg@5"], [
-        [text, f"{100 * scores[m]['ac1']:.1f}%" if m == "chance" else f"{count(m, 1)} ({100 * scores[m]['ac1']:.1f}%{reach(scores[m])})",
-         f"{100 * scores[m]['ac3']:.1f}%" if m == "chance" else f"{count(m, 3)} ({100 * scores[m]['ac3']:.1f}%)", f"{scores[m]['avg5']:.3f}"] for m, text in _METHOD.items()])
+    found, part = public(), lambda rows, method, k: f"{named(rows, method, k)} ({100 * named(rows, method, k) / len(rows):.1f}%)"
+    return _rows(["System", "Failures", "Guessing, first", "BARO, first", "Secant, first", "BARO, first three", "Secant, first three"], [
+        [name, len(rows), f"{100 * sum(1 / r['nodes'] for r in rows) / len(rows):.1f}%", *(part(rows, method, k) for k in (1, 3) for method in ("baro", "secant"))]
+        for name, rows in (*((name, d["rows"]) for name, d in found.items()), ("Together", _together(found)))])
 
 
 def _outside_faults() -> str:
-    scores = _read("rcaeval_re1_ob")["scores"]
-    return _rows(["What was injected", "BARO first", "Secant first", "BARO, first three", "Secant, first three"], [
-        [text, *(f"{100 * scores[f][m][k]:.0f}%" for k in ("ac1", "ac3") for m in ("baro", "secant"))] for f, text in _INJECTED.items()])
+    rows = _together(public())
+    share = lambda fault, method, k: f"{100 * named(of := [r for r in rows if r['fault'] == fault], method, k) / len(of):.0f}%"
+    return _rows(["What was injected", "BARO, first", "Secant, first", "BARO, first three", "Secant, first three"], [
+        [text, *(share(fault, method, k) for k in (1, 3) for method in ("baro", "secant"))] for fault, text in _INJECTED.items()])
 
 
-def _outside_thresholds() -> str:
-    """The rule was developed on these failures, so this says what it does with thresholds that never saw the service being tested."""
-    found = _read("rcaeval_re1_ob")
-    held, tried = found["thresholds"]["chosen_without_the_service"], [t["named"] for t in found["thresholds"]["tried"]]
-    return (f"With both thresholds chosen on the other four services only, the faulty service is named first in {held['named']} of {found['cases']} failures on average ({100 * held['named'] / found['cases']:.1f}%). "
-            f"Over all {len(tried)} settings that were tried, the result lies between {min(tried)} and {max(tried)}.")
+def _outside_first_look() -> str:
+    """The one blind test so far: two systems the rule had never seen, with the rule frozen before they were downloaded."""
+    found = public("_first_look")
+    rows = _together(found)
+    n, (low, high) = len(rows), cluster_bootstrap(rows, lambda r: f"{r['service']}/{r['fault']}", lambda some: named(some, "secant") / len(some))
+    return (" and ".join(f"{named(d['rows'], 'secant')} of {d['cases']} in {name}" for name, d in found.items())
+            + f". Together that is {named(rows, 'secant')} of {n} ({100 * named(rows, 'secant') / n:.1f}%, {100 * low:.0f} to {100 * high:.0f}), and {named(rows, 'secant', 3)} of {n} among the first three. BARO named {named(rows, 'baro')}.")
+
+
+def _outside_limits() -> str:
+    """How much the limits matter: chosen on the other systems only, and over every setting that was tried."""
+    tried = {name: [t["named"] for t in d["thresholds"]["tried"]] for name, d in public().items()}
+    total, n, fair = [sum(one) for one in zip(*tried.values())], len(_together(public())), 0.0
+    for name, mine in tried.items():
+        others = [all_of_them - own for all_of_them, own in zip(total, mine)]
+        best = [i for i, hits in enumerate(others) if hits == max(others)]
+        fair += sum(mine[i] for i in best) / len(best)
+    return (f"With the three limits chosen on the other two systems only, the faulty service is named first in {fair:.1f} of {n} failures on average ({100 * fair / n:.1f}%). "
+            f"Over all {len(total)} settings that were tried, the result lies between {min(total)} and {max(total)}.")
 
 
 def _glance() -> str:
     now, bare = (_read(name)["summary"]["all"] for name in ("now", "now_without_ledger"))
-    cloud, outside, tests = _read("google_cloud"), _read("rcaeval_re1_ob"), _read("tests")
+    cloud, tests, outside, blind = _read("google_cloud"), _read("tests"), _together(public()), _together(public("_first_look"))
     part = lambda hits, n: f"**{hits} of {n}** ({100 * hits / n:.1f}%)" if hits < n else f"**{hits} of {n}**"
     sure = now["settled_right"] + now["settled_wrong"]
     return _rows(["Measured", "Result", "On"], [
@@ -326,12 +352,13 @@ def _glance() -> str:
         ["Right when it was sure", part(now["settled_right"], sure), "The same incidents, with the ledger: answers at MEDIUM or HIGH confidence"],
         ["Innocent changes blamed", f"**{now['innocent_blamed']} of {now['n']}**", "The same incidents, with the ledger"],
         ["Cause named from cloud logs", part(cloud["right"], cloud["incidents"]), f"Faults of {len(cloud['cases'])} kinds, written by us in Google Cloud's formats"],
-        ["Faulty service named first", part(sum(r["place"]["secant"] == 1 for r in outside["rows"]), outside["cases"]), "Public failures from RCAEval, measurements only. The ranking rule was developed on them"],
+        ["Faulty service named first", part(named(outside, "secant"), len(outside)), f"Public failures in {_COUNT[len(public())]} systems, from RCAEval, measurements only. The ranking rule was developed on them"],
+        ["Faulty service named first, blind", part(named(blind, "secant"), len(blind)), f"{_COUNT[len(public('_first_look'))].capitalize()} of these systems, with the rule frozen before it had seen them"],
         ["Automatic tests passed", f"**{tests['passed']} of {tests['passed'] + tests['failed']}**", "Run again by GitHub on every push"]])
 
 
 TABLES = dict(
-    glance=_glance, outside=_outside, outside_faults=_outside_faults, outside_thresholds=_outside_thresholds,
+    glance=_glance, outside=_outside, outside_faults=_outside_faults, outside_first_look=_outside_first_look, outside_limits=_outside_limits,
     headline=_headline, origin=_origin, engine=_engine, wrong=_wrong, stated=_stated,
     with_ledger=lambda: _versions(("First version", "before"), ("Now", "now")), without_ledger=lambda: _versions(("First version", "before_without_ledger"), ("Now", "now_without_ledger")),
     paired=_paired, held=_held, moves=_moves, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, unread=_unread, timing=_timing)

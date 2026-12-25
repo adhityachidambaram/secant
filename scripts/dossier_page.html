@@ -444,7 +444,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th><code>reasoning_trace.json</code></th><td>Every step, hash-chained</td></tr>
 <tr><th><code>usage.json</code></th><td>Time, tool calls, model calls, tokens</td></tr>
 </tbody></table></div>
-<p><b>Telemetry only.</b> With nothing but time series Secant can say where a failure sits: it starts at the largest lasting rise and follows a slowdown down to what the others wait for. Such an answer never passes MEDIUM.</p>
+<p><b>Telemetry only.</b> With nothing but time series Secant can say where a failure sits: it starts at the largest lasting rise, as a ratio, and tells the service that holds the fault from those that only wait for it. Such an answer never passes MEDIUM.</p>
 </section>
 
 <section id="service"><h2>Service, API and database</h2>
@@ -539,7 +539,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th>Built incidents</th><td>Our generators, from a seed</td><td>Tests, learned chance, benchmark</td></tr>
 <tr><th>83 public outages, rebuilt as small pipelines</th><td>Public reports. Facts retold; no text or logs copied</td><td>Three benchmark groups</td></tr>
 <tr><th>A small company with Git, warehouse, runs, logs, ledger</th><td><code>demo/shop.py</code></td><td>Demo, group "real project"</td></tr>
-<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>One part, 125 failures. The rule that reads measurements was developed on it and names the faulty service first in {{ outside_first }}</td></tr>
+<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>Its first part, {{ outside.n }} failures in three systems. The rule that reads measurements was developed on it and names the faulty service first in {{ outside.first }}. Before that, frozen, it named {{ outside.blind }} of {{ outside.blind_n }} in two systems it had never seen</td></tr>
 </tbody></table></div>
 <h3>Against fooling ourselves</h3>
 <ul>
@@ -557,7 +557,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <div class="wide">{{ tables.headline }}</div>
 <h3>Where the difference comes from</h3>
 <div class="wide">{{ tables.origin }}</div>
-<p><b>Read this table first.</b> On the kinds of incident the first version was built with, both do nearly equally well; what is gained there are reworded outages whose texts we knew. The real gain is in three kinds we added ourselves, after our audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row. On texts that nobody had read, 15 of 36 led to the cause.</p>
+<p><b>Read this table first.</b> On the kinds of incident the first version was built with, both do nearly equally well; what is gained there are reworded outages whose texts we knew. The real gain is in three kinds we added ourselves, after our audit had found the flaw: an honest change on the same day, a real project, damage to one kind of row. On texts that nobody had read, 17 of 36 led to the cause.</p>
 <figure><div class="key"><span style="--fill:var(--rule)">First version</span><span style="--fill:var(--ink)">Now</span></div>{{ figures.groups }}<figcaption>Named the cause, by kind of incident.</figcaption></figure>
 <div class="wide"><table><thead><tr><th>Kind</th><th>What is in it</th></tr></thead><tbody>
 <tr><th>Classes, two faults</th><td>The nine failure classes of the brief, half of them hard; two causes on one day</td></tr>
@@ -576,7 +576,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <h3>Every settled answer that is wrong</h3>
 <div class="wide">{{ tables.wrong }}</div>
 <ul>
-<li>It is one incident, with a ledger and without: a job had stopped on a negative duration, a table further up was slightly unusual that day, and its writer got the blame at MEDIUM. Two earlier seeds had one case of the same kind. The rule behind it is unchanged, so this can happen again.</li>
+<li>It is one incident, and only with a ledger. A load had skipped records without an error. The drop stood out only one table further down, and the job that writes that table got the blame at MEDIUM. Three earlier seeds had one case each of another kind: a slightly unusual table upstream took the blame for a failure further down. The rules behind both are unchanged, so this can happen again.</li>
 <li>No real incident was dismissed as a false alarm.</li>
 </ul>
 <h3>What each test carries</h3>
@@ -693,7 +693,7 @@ python -m pytest -q                                    # the tests</pre>
 <h3>Where is the agent?</h3>
 <p>It plans the reading, chooses which suspects to test and which replays to run, goes back when a check fails, records every loop, and stops at its budget. A language model can suggest which change belongs to which error; the Court then tests that. The verdict itself is computed on purpose, because whoever approves a rollback needs a result they can check. <b>Every result in this dossier was reached without a language model, unless a table says otherwise.</b></p>
 <h3>Who wrote the incidents?</h3>
-<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. The part that reads measurements was developed on 125 public failures from RCAEval. The replay hasn't been tried on outside incidents.</p>
+<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. The part that reads measurements was tried blind on {{ outside.blind_n }} public failures from RCAEval and then improved on them. The replay hasn't been tried on outside incidents.</p>
 <h3>How is this different from data observability tools?</h3>
 <p>They show what is connected and what looks odd. Secant tests each suspect by taking it out. A change can sit in the right place at the right time and be innocent.</p>
 <h3>Why does it not repair by itself?</h3>

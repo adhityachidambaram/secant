@@ -1,11 +1,14 @@
 """Measurements of services and jobs over time: which node holds the fault, how far its readings rose, and since when.
 
 telemetry.csv has a column `time` (ISO text or seconds) and one column <node>_<measure> per reading. Every measure is compared with itself: the
-level it has held since it left its usual range, against its level before the incident.
+level it has held since the first node left its usual range, against its level before the incident.
 
-Whoever waits for a slow node gets slow too, and when packets are lost, the callers suffer more than the node that loses them. So the largest
-rise is only where the search begins. A node whose own resources rose about as much explains it. Otherwise the waiting time is followed down to
-a node that is normally faster, so it can be what the others wait for, and that has clearly slowed as well.
+Whoever waits for a slow node gets slow too, but the same delay is a smaller part of a longer wait. So the largest rise, as a ratio, is where the
+search begins, for typical and for the slowest requests alike. A node whose own resources rose about as much explains it, unless that rise is
+next to nothing beside what another node gained: an idle node that wakes up slows nobody.
+
+A node whose answers get lost on the way has sent them already and hardly looks slower, while its callers wait. It is found one step further on:
+all its requests, typical and slowest, take clearly longer, and still less than the leading node needs on a good day.
 
 Telemetry shows where a fault sits, never why, and nothing here can be undone on a copy. So it supports a suspect and never convicts one,
 and an incident with nothing but telemetry stays at MEDIUM at best."""
@@ -15,7 +18,7 @@ import csv
 import re
 import statistics
 from bisect import bisect_left
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from math import exp, inf, isfinite, log
 from pathlib import Path
@@ -26,7 +29,8 @@ WAITING = ("latency", "duration", "response", "-time", "wait", "delay", "lag")  
 BEFORE, AFTER, IN_A_ROW = 10, 3, 3
 OUT_OF_RANGE = 6.0
 CLEAR_RISE = log(4 / 3)  # a third above the usual level
-OWN_SHARE, WAITING_SHARE = 1 / 2, 1 / 8  # of the largest rise, in logarithms: what a node has to show on its own resources, or in waiting time, to explain it
+OWN_SHARE = 1 / 2  # of the largest rise, in logarithms: what a node's own resources have to show to explain it
+SMALL = 1 / 20  # of what the node with the most gained in the same measure: less is next to nothing, however large the ratio
 LEAD_SECONDS = 1800  # readings are compared with the time before the half hour that led up to the first failure
 
 
@@ -38,7 +42,7 @@ class Telemetry:
 
 @dataclass(frozen=True)
 class Move:
-    """One measure: its usual level, how far it rose (logarithm of the ratio, 0 unless clear) and by how many usual spreads it moved."""
+    """One measure: its usual level, how far it rose (logarithm of the ratio, 0 where before and after overlap) and by how many usual spreads it moved."""
 
     measure: str
     usual: float
@@ -65,11 +69,11 @@ class Reading:
     own: bool
     out: list[str] = field(default_factory=list)
     own_rise: float = 0.0
-    waiting: Move | None = None
+    waits: list[Move] = field(default_factory=list)  # time spent, from the typical request to the slowest
 
     @property
     def slowed(self) -> float:
-        return self.waiting.rise if self.waiting else 0.0
+        return max((m.rise for m in self.waits), default=0.0)
 
     @property
     def rise(self) -> float:
@@ -133,12 +137,12 @@ def _start(far: list[bool]) -> int | None:
 
 
 def _move(measure: str, values: list[float | None], cut: int, usual: tuple[float, float, float], began: int, start: float | None, out: bool) -> Move:
-    """A rise is clear when it is a third or more and three in four readings lie above three in four of those from before."""
+    """It rose when three in four readings lie above three in four of those from before."""
     held = _held(values[began:]) or _held(values[cut:])
     low, level, _ = statistics.quantiles(held, n=4, method="inclusive") if len(held) > 1 else held * 3
     scale = usual[1] or max(_held(values[:cut]))
     rise = 0.0 if low <= usual[2] or scale < 0 else log(level / scale) if scale else inf
-    return Move(measure, usual[1], level, rise if rise >= CLEAR_RISE else 0.0, abs(level - usual[1]) / _spread(usual), start, out)
+    return Move(measure, usual[1], level, max(rise, 0.0), abs(level - usual[1]) / _spread(usual), start, out)
 
 
 def _of(words: tuple[str, ...], move: Move) -> bool:
@@ -146,23 +150,20 @@ def _of(words: tuple[str, ...], move: Move) -> bool:
 
 
 def _percentile(move: Move) -> float:
-    """A fault that hits some of the requests shows in the slowest ones first, so of several percentiles the highest is read."""
     found = re.search(r"(\d+(?:\.\d+)?)$", move.measure)
     return float(found[1]) if found else 0.0
 
 
 def _reading(node: str, moves: list[Move]) -> Reading:
     own = [m for m in moves if _of(OWN, m)]
-    waiting = max((m for m in moves if _of(WAITING, m) and m not in own and m.usual > 0), key=_percentile, default=None)
-    telling = own + [waiting] * (waiting is not None)
-    strongest = [m for m in telling if m.rise or m.out] or [m for m in moves if m.out] or telling or moves
+    waits = sorted((m for m in moves if _of(WAITING, m) and m not in own and m.usual > 0), key=_percentile)
+    strongest = [m for m in own + waits if m.rise or m.out] or [m for m in moves if m.out] or own + waits or moves
     since = min((m.since for m in moves if m.since is not None), default=None)
-    return Reading(node, max(strongest, key=lambda m: (m.rise, m.spreads)), since, any(m.out for m in own), [m.measure for m in moves if m.out], max((m.rise for m in own), default=0.0), waiting)
+    return Reading(node, max(strongest, key=lambda m: (m.rise, m.spreads)), since, any(m.out for m in own), [m.measure for m in moves if m.out], max((m.rise for m in own), default=0.0), waits)
 
 
-def rank(t: Telemetry, since: float) -> list[Reading]:
-    """Nodes from most to least likely to hold the fault. All levels are taken from the moment the first node left its usual range. Where nothing
-    rose clearly, the node that moved by the most usual spreads leads."""
+def levels(t: Telemetry, since: float) -> dict[str, list[Move]]:
+    """Every measure of every node against its usual level. All levels are taken from the moment the first node left its usual range."""
     cut, moves = bisect_left(t.times, since), {}
     usual = {name: found for name, values in t.series.items() if (found := _usual(values, cut))}
     far = {name: _far(t.series[name], cut, found) for name, found in usual.items()}
@@ -172,21 +173,33 @@ def rank(t: Telemetry, since: float) -> list[Reading]:
         node, measure = split_name(name)
         start = t.times[starts[name]] if name in starts else None
         moves.setdefault(node, []).append(_move(measure, t.series[name], cut, found, began, start, sum(far[name]) >= IN_A_ROW))
-    nodes = [_reading(node, found) for node, found in moves.items()]
-    order = sorted(nodes, key=lambda r: (-r.rise, not r.move.out, not _of(OWN + WAITING, r.move), -r.move.spreads))
-    lead = _followed_down(order)
-    return lead + [r for r in order if r not in lead]
+    return moves
 
 
-def _followed_down(order: list[Reading]) -> list[Reading]:
-    if not order or not order[0].rise:
-        return []
-    lead = order[0]
-    if busy := [r for r in order if r.own_rise >= max(CLEAR_RISE, OWN_SHARE * lead.rise)]:
-        return [max(busy, key=lambda r: r.own_rise)]
-    while not lead.own_rise and (below := [r for r in order if r.slowed and r.slowed >= WAITING_SHARE * lead.slowed and r.waiting.usual < lead.waiting.usual]):
-        lead = max(below, key=lambda r: r.slowed)
-    return [lead]
+def rank(t: Telemetry, since: float) -> list[Reading]:
+    return order(levels(t, since))
+
+
+def order(moves: dict[str, list[Move]]) -> list[Reading]:
+    """Nodes from most to least likely to hold the fault. Where nothing rose clearly, the node that moved by the most usual spreads leads."""
+    most: dict[str, float] = {}
+    for m in (m for found in moves.values() for m in found if m.rise >= CLEAR_RISE):
+        most[m.measure] = max(most.get(m.measure, 0.0), m.level - m.usual)
+    counts = lambda m: m.rise >= CLEAR_RISE and not (_of(OWN, m) and m.level - m.usual < SMALL * most[m.measure])
+    nodes = [_reading(node, [m if counts(m) else replace(m, rise=0.0) for m in found]) for node, found in moves.items()]
+    nodes.sort(key=lambda r: (-r.rise, not r.move.out, not _of(OWN + WAITING, r.move), -r.move.spreads))
+    if not nodes or not nodes[0].rise:
+        return nodes
+    first = _at_fault(nodes)
+    return [first] + [r for r in nodes if r is not first]
+
+
+def _at_fault(nodes: list[Reading]) -> Reading:
+    lead = nodes[0]
+    if busy := [r for r in nodes if r.own_rise >= max(CLEAR_RISE, OWN_SHARE * lead.rise)]:
+        return max(busy, key=lambda r: r.own_rise)
+    quicker = [r for r in nodes if r.waits and r.waits[0].rise and r.waits[-1].rise and r.waits[-1].level < lead.waits[-1].usual]
+    return max(quicker, key=lambda r: r.slowed, default=lead)
 
 
 def baro(t: Telemetry, since: float) -> list[str]:

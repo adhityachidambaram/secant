@@ -47,6 +47,14 @@ def test_the_other_file_layouts_of_the_data_give_the_same_answer(tmp_path):
     assert [r.node for r in telemetry.rank(first, since)] == [r.node for r in telemetry.rank(second, since)] and second.series.keys() == first.series.keys()
 
 
+def test_the_simple_readings_are_taken_where_an_archive_has_both(tmp_path):
+    folder, _ = services.build(tmp_path / "SIM", 3, "cpu")
+    expected, _ = rcaeval.load(folder)
+    (folder / "data.csv").rename(folder / "simple_data.csv")
+    (folder / "data.csv").write_text("time,shop_container-cpu-user-seconds-total\n1,2\n")
+    assert rcaeval.load(folder)[0].series.keys() == expected.series.keys()
+
+
 def test_rows_without_a_time_and_a_second_time_column_are_no_readings(tmp_path):
     folder, _ = services.build(tmp_path / "SIM", 3, "cpu")
     clean, since = rcaeval.load(folder)
@@ -66,7 +74,14 @@ def test_the_baseline_gets_what_its_authors_feed_it():
     assert fed.series["c_mem"][:5] == [4.0, 3.0, 3.0, 4.0, 4.0]
 
 
-def test_thresholds_are_chosen_without_the_service_they_are_tried_on():
+def test_every_setting_of_the_limits_is_tried_and_the_engine_keeps_its_own(tmp_path):
+    folder, service = services.build(tmp_path / "SIM", 3, "cpu")
+    before = [getattr(telemetry, name) for name in rcaeval.LIMITS]
+    assert rcaeval._tried((folder, service, "cpu")) == [True] * len(rcaeval.SETTINGS)
+    assert [getattr(telemetry, name) for name in rcaeval.LIMITS] == before and tuple(before) in rcaeval.SETTINGS
+
+
+def test_limits_are_chosen_without_the_service_they_are_tried_on():
     n = len(rcaeval.SETTINGS)
     only_the_first, all_but_the_first = [i == 0 for i in range(n)], [i > 0 for i in range(n)]
     held = rcaeval._held_out([(None, service, "loss") for service in "abc"], [only_the_first, all_but_the_first, all_but_the_first])
@@ -85,7 +100,7 @@ def test_one_spike_is_no_fault_and_a_constant_reading_may_wobble():
 def _system(**levels):
     """Readings of a small system, one a second: 300 before the incident and 300 after it. A value is (usual level, times that level since then)."""
     rng = random.Random(4)
-    return telemetry.Telemetry(list(range(600)), {name.replace("__", "_").replace("p90", "latency-90"): [usual * (times if i >= 300 else 1) * rng.gauss(1, 0.02) for i in range(600)]
+    return telemetry.Telemetry(list(range(600)), {name.replace("__", "_").replace("p50", "latency-50").replace("p90", "latency-90"): [usual * (times if i >= 300 else 1) * rng.gauss(1, 0.02) for i in range(600)]
                                                   for name, (usual, times) in levels.items()})
 
 
@@ -95,8 +110,12 @@ def _system(**levels):
     ("a delay is largest where it happens", dict(shop__p90=(80, 5), basket__p90=(8, 12), prices__p90=(3, 60), ads__p90=(2, 1.6))),
     ("a database has no waiting time of its own", dict(shop__p90=(80, 5), basket__p90=(8, 12), prices__connections=(20, 5), prices__cpu=(4, 1.1))),
     ("nothing rose by a third", dict(shop__p90=(80, 1.02), prices__p90=(3, 1.3), basket__p90=(8, 1.01), shop__cpu=(9, 1.01))),
+    ("the services it calls get slower with it, and are normally faster", dict(shop__p90=(80, 3), prices__p90=(20, 48), stock__p90=(4, 22), routes__p90=(9, 11))),
+    ("its typical requests rise more than the slowest ones of the shop", dict(shop__p50=(80, 1.05), shop__p90=(300, 3.5), prices__p50=(190, 4), prices__p90=(440, 2.2))),
+    ("an idle node wakes up beside it", dict(prices__cpu=(47, 1.42), idle__cpu=(0.1, 1.6), shop__cpu=(30, 1.1), prices__p90=(900, 1.5))),
+    ("only the slowest requests of a quicker node rise", dict(shop__p90=(80, 4), prices__p50=(10, 5), prices__p90=(25, 12), ads__p50=(1, 1.02), ads__p90=(3, 1.8))),
 ])
-def test_the_search_goes_down_to_the_node_that_the_others_wait_for(fault, levels):
+def test_the_node_that_holds_the_fault_is_told_from_those_that_suffer(fault, levels):
     assert telemetry.rank(_system(**levels), 300)[0].node == "prices", fault
 
 
