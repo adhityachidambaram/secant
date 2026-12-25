@@ -5,12 +5,13 @@ Data: https://zenodo.org/records/14590730 (CC BY 4.0). It is not part of this re
   python -m bench.rcaeval --data path/to/RE1-OB --out docs/results/rcaeval_re1_ob.json
 
 Only secant_court/telemetry.py is used here: these failures have no queries, no ledger and no change history, so nothing can be undone on a
-copy. Its rule was developed on RE1-OB, RE1-SS and RE1-TT; the other archives of the record are unseen. So the result also says how many failures
+copy. Its rule was developed on RE1-OB, RE1-SS and RE1-TT, and on no other archive of the record. So the result also says how many failures
 are named with every other setting of its limits, and with the limits chosen without the service that is being tested. The files whose names end
-in first_look hold what the rule before it, developed on RE1-OB alone, named in the two archives it had never seen.
+in first_look hold what a frozen rule named in an archive it had never seen: the rule before this one, developed on RE1-OB alone, in RE1-SS and
+RE1-TT, and this one in RE2-SS.
 
 AC@k is the share of failures whose faulty service is among the first k names; Avg@5 is the mean of AC@1 to AC@5, as in the paper. BARO gets
-its data prepared as in its authors' own code (main.py and e2e/baro.py of RCAEval)."""
+its data prepared as in its authors' own code (main.py and e2e/baro.py of RCAEval), and with it the Avg@5 they list for RE1-SS and RE1-TT."""
 from __future__ import annotations
 
 import argparse
@@ -68,8 +69,9 @@ def load(folder: Path) -> tuple[Telemetry, float]:
 
 
 def as_published(t: Telemetry, since: float) -> Telemetry:
-    """What BARO's authors feed it: no median latencies, gaps filled with the last reading or 0, ten minutes on either side, and only columns
-    that vary both before and after."""
+    """What BARO's authors feed it: no median latencies, gaps filled with the last reading or 0, memory in megabytes, ten minutes on either side,
+    and only columns that vary both before and after. The unit counts, because a reading whose quartiles are equal is scored by its bare rise.
+    Twelve decimals are kept: like scikit-learn, which they use, this takes no rounding error for a spread."""
     cut, series = bisect_left(t.times, since), {}
     first, last = max(cut - WINDOW, 0), cut + WINDOW
     for name, values in t.series.items():
@@ -80,7 +82,8 @@ def as_published(t: Telemetry, since: float) -> Telemetry:
             held = v if v is not None else held
             filled.append(0.0 if held is None else held)
         if len({*filled[first:cut]}) > 1 and len({*filled[cut:last]}) > 1:
-            series[name] = filled[first:last]
+            unit = 1e6 if name.endswith("_mem") else 1.0
+            series[name] = [round(v / unit, 12) for v in filled[first:last]]
     return Telemetry(t.times[first:last], series)
 
 

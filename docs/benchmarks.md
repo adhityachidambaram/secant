@@ -293,16 +293,16 @@ Seed 20270103. Engine `afaf21314e8f3030`.
 
 ## Data we didn't make
 
-RCAEval (Pham et al., WWW 2025) holds failures that others injected into running microservices: [Zenodo 14590730](https://zenodo.org/records/14590730), CC BY 4.0. We use its first part, RE1: three systems with 125 failures each. In every system five services got five kinds of fault, five times each.
+RCAEval (Pham et al., WWW 2025) holds failures that others injected into running microservices: [Zenodo 14590730](https://zenodo.org/records/14590730), CC BY 4.0. We use its first part, RE1: three systems with 125 failures each. In every system five services got five kinds of fault, five times each. From the second part, RE2, we use the 90 failures in Sock Shop, for a blind test.
 
 <!-- table outside -->
 
 | System | Failures | Guessing, first | BARO, first | Secant, first | BARO, first three | Secant, first three |
 |---|---|---|---|---|---|---|
-| Online Boutique | 125 | 7.5% | 23 (18.4%) | 121 (96.8%) | 106 (84.8%) | 125 (100.0%) |
-| Sock Shop | 125 | 6.7% | 56 (44.8%) | 121 (96.8%) | 119 (95.2%) | 124 (99.2%) |
-| Train Ticket | 125 | 1.6% | 18 (14.4%) | 120 (96.0%) | 52 (41.6%) | 123 (98.4%) |
-| Together | 375 | 5.2% | 97 (25.9%) | 362 (96.5%) | 277 (73.9%) | 372 (99.2%) |
+| Online Boutique | 125 | 7.5% | 92 (73.6%) | 121 (96.8%) | 116 (92.8%) | 125 (100.0%) |
+| Sock Shop | 125 | 6.7% | 106 (84.8%) | 121 (96.8%) | 124 (99.2%) | 124 (99.2%) |
+| Train Ticket | 125 | 1.6% | 70 (56.0%) | 120 (96.0%) | 101 (80.8%) | 123 (98.4%) |
+| Together | 375 | 5.2% | 268 (71.5%) | 362 (96.5%) | 341 (90.9%) | 372 (99.2%) |
 
 <!-- end -->
 
@@ -310,19 +310,19 @@ RCAEval (Pham et al., WWW 2025) holds failures that others injected into running
 
 | What was injected | BARO, first | Secant, first | BARO, first three | Secant, first three |
 |---|---|---|---|---|
-| Processor | 23% | 100% | 85% | 100% |
-| Memory | 36% | 100% | 89% | 100% |
-| Disk | 27% | 100% | 68% | 100% |
-| Network delay | 31% | 96% | 68% | 99% |
-| Packet loss | 13% | 87% | 59% | 97% |
+| Processor | 83% | 100% | 97% | 100% |
+| Memory | 91% | 100% | 97% | 100% |
+| Disk | 75% | 100% | 97% | 100% |
+| Network delay | 61% | 96% | 88% | 99% |
+| Packet loss | 48% | 87% | 75% | 97% |
 
 <!-- end -->
 
 - **What is measured:** `secant_court/telemetry.py`, which says where a fault sits. These failures have no queries, no ledger and no history of changes, so nothing is replayed. Every method is told when the failure began.
 - **How the place is found:** every reading is compared with its own usual level. The same delay is a smaller part of a longer wait, so whoever only waits rises by less, and the search begins at the largest lasting rise as a ratio. A service whose own processor, memory or disk rose at least half as much, counted in logarithms, explains it, unless that rise is next to nothing beside what another service gained.
 - **One step further on** stands a service whose answers get lost on the way. It has sent them already, so it hardly looks slower: its typical and its slowest requests both take clearly longer, and still less than the leading service needs on a good day.
-- **The rule was developed on these 375 failures,** so the two tables above are no blind test. That one comes next.
-- **BARO is our copy of the published rule,** and gets its data as its authors' code prepares it: ten minutes on either side, no median latencies. The paper prints no result for RE1.
+- **The rule was developed on these 375 failures,** so the two tables above are no blind test. Two of those come next.
+- **BARO is our copy of the published rule,** and gets its data as its authors' code prepares it: ten minutes on either side, no median latencies, memory in megabytes. With that it reaches the Avg@5 its authors list for every fault in Sock Shop and Train Ticket ([their change log](https://github.com/phamquiluan/RCAEval/blob/main/CHANGELOG.md), version 1.12.2).
 - **A hit is the exact service.** A service's database doesn't count as the service.
 
 ### The blind test
@@ -331,11 +331,33 @@ On 25 December 2026 the rule, developed on Online Boutique alone, was frozen as 
 
 <!-- table outside_first_look -->
 
-118 of 125 in Sock Shop and 97 of 125 in Train Ticket. Together that is 215 of 250 (86.0%, 77 to 94), and 247 of 250 among the first three. BARO named 74.
+118 of 125 in Sock Shop and 97 of 125 in Train Ticket. Together that is 215 of 250 (86.0%, 77 to 94), and 247 of 250 among the first three. BARO named 176, and 225 among the first three.
 
 <!-- end -->
 
 The range in brackets resamples the 50 pairs of service and fault, because five runs of one pair are alike. Before the first score our reader learned the file name these two archives use; the rule wasn't touched. Afterwards it was improved on what it had missed, and that is the rule in the tables above.
+
+### The second blind test
+
+The improved rule was frozen as engine `afaf21314e8f3030`, which was public on GitHub before the next file was downloaded: RE2-SS, 90 more failures in Sock Shop. Five services got six kinds of fault, three times each. One kind, sockets, was new to the rule. Neither the rule nor the reader was changed for it. The faulty service came first in
+
+<!-- table outside_second_look -->
+
+86 of 90 (95.6%, 88 to 100), and 88 of 90 among the first three. BARO named 6, and 86 among the first three.
+
+| What was injected | BARO, first | Secant, first | BARO, first three | Secant, first three |
+|---|---|---|---|---|
+| Processor | 0% | 100% | 100% | 100% |
+| Memory | 20% | 100% | 100% | 100% |
+| Disk | 0% | 93% | 93% | 93% |
+| Sockets | 0% | 100% | 93% | 100% |
+| Network delay | 0% | 80% | 87% | 93% |
+| Packet loss | 20% | 100% | 100% | 100% |
+
+<!-- end -->
+
+- **The failures are new, the system isn't:** Sock Shop is one of the three systems the rule was developed on. For systems it had never seen, the first blind test is the one to read.
+- **BARO mostly puts another service first here, because of one reading:** a disk counter of `session-db`, silent most of the time, jumps now and then and leads its list in 81 of the 90 failures. The right service usually comes second.
 
 ### How much the limits matter
 
@@ -470,6 +492,7 @@ python -m bench.scale --work runs/scale --out docs/results/scale.json
 python -m bench.rcaeval --data path/to/RE1-OB --out docs/results/rcaeval_re1_ob.json   # from Zenodo, unpacked: RE1-OB.zip, 31 MB
 python -m bench.rcaeval --data path/to/RE1-SS --out docs/results/rcaeval_re1_ss.json   # RE1-SS.zip, 79 MB
 python -m bench.rcaeval --data path/to/RE1-TT --out docs/results/rcaeval_re1_tt.json   # RE1-TT.zip, 280 MB
+python -m bench.rcaeval --data path/to/RE2-SS --out rcaeval_re2_ss.json                # RE2-SS.zip, 246 MB
 python -m bench.publish tables
 ```
 

@@ -42,7 +42,7 @@ Demo case `peak_and_discount`. Both move the total, and only one repair meets th
 ## The numbers
 
 **Who wrote the incidents?**
-We did, and the engine too. That is the largest weakness, and it is in the limits. What we did about it: whole failure families are held out from training; the incidents of the final comparison were built after all rules were fixed; 83 shapes retell public outages; the first version is scored on the same folders. The part that reads measurements was tried blind on 250 public failures from RCAEval, in two systems it had never seen, and then improved on them: [benchmarks.md](benchmarks.md#data-we-didnt-make). The replay hasn't been tried on outside incidents.
+We did, and the engine too. That is the largest weakness, and it is in the limits. What we did about it: whole failure families are held out from training; the incidents of the final comparison were built after all rules were fixed; 83 shapes retell public outages; the first version is scored on the same folders. The part that reads measurements was tried blind on 250 public failures from RCAEval, in two systems it had never seen, then improved on them, and tried blind again on 90 more: [benchmarks.md](benchmarks.md#data-we-didnt-make). The replay hasn't been tried on outside incidents.
 
 **Is the new version better everywhere?**
 No. On the kinds of incident the first version was built with, both do equally well. The gain is in three kinds that were added after the audit: an honest change on the same day, a real project, damage to one kind of row. The table is in [benchmarks.md](benchmarks.md#where-the-difference-comes-from).

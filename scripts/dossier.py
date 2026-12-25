@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from jinja2 import Environment, StrictUndefined  # noqa: E402
 
-from bench.publish import ADDED, TABLES, named, public  # noqa: E402
+from bench.publish import ADDED, TABLES, named, public, second_look  # noqa: E402
 from harness.budgets import load_budgets  # noqa: E402
 from ingest import warehouse  # noqa: E402
 from scripts.design_pdf import BROWSERS  # noqa: E402
@@ -273,9 +273,10 @@ def page() -> str:
     first, new = results["before"]["summary"]["all"], results["now"]["summary"]["all"]
     n, by_group = new["n"], groups()
     outside, blind = ([r for d in public(ending).values() for r in d["rows"]] for ending in ("", "_first_look"))
+    again = second_look()
     picture = base64.b64encode((DOCS / "assets" / "incident.png").read_bytes()).decode()
     return env.from_string((ROOT / "scripts" / "dossier_page.html").read_text(encoding="utf-8")).render(
-        outside=dict(n=len(outside), first=named(outside, "secant"), blind_n=len(blind), blind=named(blind, "secant")),
+        outside=dict(n=len(outside), first=named(outside, "secant"), blind_n=len(blind), blind=named(blind, "secant"), again_n=len(again), again=named(again, "secant")),
         **results, first=first, new=new, bare=results["now_without_ledger"]["summary"]["all"], bare_first=results["before_without_ledger"]["summary"]["all"], n=n,
         case=case, picture=picture, size=size(), version=results["now"]["engine"], budgets=load_budgets(), context=context, decide=decide, next_step=next_step, repair=repair, tolerance=tolerance,
         trend=trend, trial=trial, warehouse=warehouse, tables={name: table(name) for name in TABLES if name != "engine" and (name != "scale" or results["scale"])},

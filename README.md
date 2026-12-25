@@ -130,7 +130,7 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 | Innocent changes blamed | **1 of 663** | The same incidents, with the ledger |
 | Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
 | Faulty service named first | **362 of 375** (96.5%) | Public failures in three systems, from RCAEval, measurements only. The ranking rule was developed on them |
-| Faulty service named first, blind | **215 of 250** (86.0%) | Two of these systems, with the rule frozen before it had seen them |
+| Faulty service named first, blind | **86 of 90** (95.6%) | More public failures in one of these systems, with the rule frozen before they were downloaded |
 | Automatic tests passed | **632 of 632** | Run again by GitHub on every push |
 
 <!-- end -->

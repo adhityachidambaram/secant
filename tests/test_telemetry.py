@@ -68,10 +68,12 @@ def test_rows_without_a_time_and_a_second_time_column_are_no_readings(tmp_path):
 
 
 def test_the_baseline_gets_what_its_authors_feed_it():
-    readings = {"a_latency-50": [1.0, 2.0] * 1000, "a_latency-90": [1.0, 2.0] * 1000, "b_cpu": [5.0] * 1000 + [5.0, 9.0] * 500, "c_mem": [None, 3.0, None, 4.0] * 500}
+    readings = {"a_latency-50": [1.0, 2.0] * 1000, "a_latency-90": [1.0, 2.0] * 1000, "b_cpu": [5.0] * 1000 + [5.0, 9.0] * 500, "c_mem": [None, 3e6, None, 4e6] * 500,
+                "d_load": [0.3, 0.1 + 0.2] * 500 + [0.3, 0.4] * 500}
     fed = rcaeval.as_published(telemetry.Telemetry([float(i) for i in range(2000)], readings), 1000)
-    assert fed.times == [float(i) for i in range(400, 1600)] and fed.series.keys() == {"a_latency-90", "c_mem"}
+    assert fed.times == [float(i) for i in range(400, 1600)] and fed.series.keys() == {"a_latency-90", "c_mem", "d_load"}
     assert fed.series["c_mem"][:5] == [4.0, 3.0, 3.0, 4.0, 4.0]
+    assert telemetry.baro(fed, 1000)[-1] == "d"
 
 
 def test_every_setting_of_the_limits_is_tried_and_the_engine_keeps_its_own(tmp_path):

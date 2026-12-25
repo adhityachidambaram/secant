@@ -47,7 +47,7 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 21 | **Real projects:** Git, DuckDB, run list, logs and ledger are read into an evidence folder; no alert is needed | `ingest/` | `test_ingest`, 20 company incidents |
 | 22 | A small company to watch and to break live | `demo/shop.py` | nine cases, eight edits never tuned on |
 | 23 | Telemetry as a second kind of evidence: supports a suspect, never convicts; alone it stays at MEDIUM | `secant_court/telemetry.py`, `where.py` | `test_telemetry` |
-| 24 | Reader and scorer for RCAEval, with the published BARO scorer beside ours | `bench/rcaeval.py` | run on the 375 failures of RE1: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
+| 24 | Reader and scorer for RCAEval, with the published BARO scorer beside ours | `bench/rcaeval.py` | run on the 375 failures of RE1 and on 90 of RE2: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
 | 25 | Language-model baselines: one call, an agent that reads step by step, and the model as a proposer | `bench/models.py` | local Qwen 2.5 3B and 7B |
 | 26 | The Court's answer has a typed contract, and the approval package refuses anything else | `schemas/court_package.py`, `approval_package.py` | every incident of a 348 set validated |
 | 27 | One list of causes: the named cause, then every other one the repair cannot do without. Plan, headline, pages and probability all read it | `secant_court/court.py`, `repair.py`, `remedy.py` | two-fault incidents, `test_agent_safety` |
@@ -102,7 +102,8 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 76 | 72 incidents in the words of a local language model; half of the texts were never read by us | `bench/reword.py`, `bench/scenarios/wordings_by_model.json` | group *reworded by model* in [benchmarks.md](benchmarks.md#by-group) |
 | 77 | A service is found by its measurements in two steps: the largest lasting rise, then the node that explains it, either busy itself or normally faster and clearly slowed. Errors that come out of nothing no longer decide | `secant_court/telemetry.py`, `where.py`, `trial.py` | `test_telemetry`; 122 of the 125 public failures it was developed on, 215 of 250 blind: [benchmarks.md](benchmarks.md#the-blind-test) |
 | 78 | A few repeated rows are a sign in a table that never had any | `secant_court/oddrows.py` | `test_a_few_repeated_rows_...`; measured again on a new seed, [benchmarks.md](benchmarks.md) |
-| 79 | The faulty service is told from those that wait for it by the largest rise as a ratio, for typical and for the slowest requests. An idle service that wakes up no longer counts, and the last step is taken only to a service whose answers get lost on the way | `secant_court/telemetry.py` | `test_the_node_that_holds_the_fault_is_told_from_those_that_suffer`; 362 of 375 public failures: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
+| 79 | The faulty service is told from those that wait for it by the largest rise as a ratio, for typical and for the slowest requests. An idle service that wakes up no longer counts, and the last step is taken only to a service whose answers get lost on the way | `secant_court/telemetry.py` | `test_the_node_that_holds_the_fault_is_told_from_those_that_suffer`; 362 of 375 public failures, and 86 of 90 blind: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
+| 80 | BARO, the scorer we compare with, gets memory in megabytes, as in its authors' code. In bytes it had come out too low | `bench/rcaeval.py` | its Avg@5 equals the ten values its authors list; `test_the_baseline_gets_what_its_authors_feed_it` |
 
 ## Removed or moved
 
@@ -186,7 +187,7 @@ The rules were fixed before the first look at the final incidents. These were fo
 
 | What | Why |
 |---|---|
-| Parts RE2 and RE3 of RCAEval, and any outside incident with queries to replay | Not downloaded. The reader and the scorer for RCAEval are ready |
+| The rest of RCAEval (Online Boutique and Train Ticket in RE2, and all of RE3), and any outside incident with queries to replay | Not downloaded. The reader and the scorer for RCAEval are ready |
 | A whole investigation inside the container, and the compose file | GitHub's pipeline builds the image, starts it read-only as an ordinary user and gets an answer from it. More was not tried |
 | Fresh installation from the internet | The setup script was run with the packages already present, see [testing.md](testing.md) |
 | macOS | Built and tested on Windows 11; GitHub's pipeline runs every test on Linux |

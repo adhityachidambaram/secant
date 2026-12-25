@@ -289,7 +289,7 @@ def _google() -> str:
 
 _SYSTEMS = dict(ob="Online Boutique", ss="Sock Shop", tt="Train Ticket")
 _COUNT = ("no", "one", "two", "three")
-_INJECTED = dict(cpu="Processor", mem="Memory", disk="Disk", delay="Network delay", loss="Packet loss")
+_INJECTED = dict(cpu="Processor", mem="Memory", disk="Disk", socket="Sockets", delay="Network delay", loss="Packet loss")
 
 
 def public(ending: str = "") -> dict[str, dict]:
@@ -313,20 +313,27 @@ def _outside() -> str:
         for name, rows in (*((name, d["rows"]) for name, d in found.items()), ("Together", _together(found)))])
 
 
-def _outside_faults() -> str:
-    rows = _together(public())
+def _by_fault(rows: list[dict]) -> str:
     share = lambda fault, method, k: f"{100 * named(of := [r for r in rows if r['fault'] == fault], method, k) / len(of):.0f}%"
     return _rows(["What was injected", "BARO, first", "Secant, first", "BARO, first three", "Secant, first three"], [
-        [text, *(share(fault, method, k) for k in (1, 3) for method in ("baro", "secant"))] for fault, text in _INJECTED.items()])
+        [text, *(share(fault, method, k) for k in (1, 3) for method in ("baro", "secant"))] for fault, text in _INJECTED.items() if any(r["fault"] == fault for r in rows)])
+
+
+def _by_pair(rows: list[dict]) -> str:
+    """How many the frozen rule named first, with a range that resamples the pairs of service and fault."""
+    n, (low, high) = len(rows), cluster_bootstrap(rows, lambda r: f"{r['service']}/{r['fault']}", lambda some: named(some, "secant") / len(some))
+    return f"{named(rows, 'secant')} of {n} ({100 * named(rows, 'secant') / n:.1f}%, {100 * low:.0f} to {100 * high:.0f}), and {named(rows, 'secant', 3)} of {n} among the first three. BARO named {named(rows, 'baro')}, and {named(rows, 'baro', 3)} among the first three."
 
 
 def _outside_first_look() -> str:
-    """The one blind test so far: two systems the rule had never seen, with the rule frozen before they were downloaded."""
+    """The first blind test: two systems the rule had never seen, with the rule frozen before they were downloaded."""
     found = public("_first_look")
-    rows = _together(found)
-    n, (low, high) = len(rows), cluster_bootstrap(rows, lambda r: f"{r['service']}/{r['fault']}", lambda some: named(some, "secant") / len(some))
-    return (" and ".join(f"{named(d['rows'], 'secant')} of {d['cases']} in {name}" for name, d in found.items())
-            + f". Together that is {named(rows, 'secant')} of {n} ({100 * named(rows, 'secant') / n:.1f}%, {100 * low:.0f} to {100 * high:.0f}), and {named(rows, 'secant', 3)} of {n} among the first three. BARO named {named(rows, 'baro')}.")
+    return " and ".join(f"{named(d['rows'], 'secant')} of {d['cases']} in {name}" for name, d in found.items()) + f". Together that is {_by_pair(_together(found))}"
+
+
+def second_look() -> list[dict]:
+    """The second blind test: more failures in Sock Shop, with the improved rule frozen before they were downloaded."""
+    return _read("rcaeval_re2_ss_first_look")["rows"]
 
 
 def _outside_limits() -> str:
@@ -343,7 +350,7 @@ def _outside_limits() -> str:
 
 def _glance() -> str:
     now, bare = (_read(name)["summary"]["all"] for name in ("now", "now_without_ledger"))
-    cloud, tests, outside, blind = _read("google_cloud"), _read("tests"), _together(public()), _together(public("_first_look"))
+    cloud, tests, outside, blind = _read("google_cloud"), _read("tests"), _together(public()), second_look()
     part = lambda hits, n: f"**{hits} of {n}** ({100 * hits / n:.1f}%)" if hits < n else f"**{hits} of {n}**"
     sure = now["settled_right"] + now["settled_wrong"]
     return _rows(["Measured", "Result", "On"], [
@@ -353,12 +360,13 @@ def _glance() -> str:
         ["Innocent changes blamed", f"**{now['innocent_blamed']} of {now['n']}**", "The same incidents, with the ledger"],
         ["Cause named from cloud logs", part(cloud["right"], cloud["incidents"]), f"Faults of {len(cloud['cases'])} kinds, written by us in Google Cloud's formats"],
         ["Faulty service named first", part(named(outside, "secant"), len(outside)), f"Public failures in {_COUNT[len(public())]} systems, from RCAEval, measurements only. The ranking rule was developed on them"],
-        ["Faulty service named first, blind", part(named(blind, "secant"), len(blind)), f"{_COUNT[len(public('_first_look'))].capitalize()} of these systems, with the rule frozen before it had seen them"],
+        ["Faulty service named first, blind", part(named(blind, "secant"), len(blind)), "More public failures in one of these systems, with the rule frozen before they were downloaded"],
         ["Automatic tests passed", f"**{tests['passed']} of {tests['passed'] + tests['failed']}**", "Run again by GitHub on every push"]])
 
 
 TABLES = dict(
-    glance=_glance, outside=_outside, outside_faults=_outside_faults, outside_first_look=_outside_first_look, outside_limits=_outside_limits,
+    glance=_glance, outside=_outside, outside_faults=lambda: _by_fault(_together(public())), outside_first_look=_outside_first_look,
+    outside_second_look=lambda: f"{_by_pair(second_look())}\n\n{_by_fault(second_look())}", outside_limits=_outside_limits,
     headline=_headline, origin=_origin, engine=_engine, wrong=_wrong, stated=_stated,
     with_ledger=lambda: _versions(("First version", "before"), ("Now", "now")), without_ledger=lambda: _versions(("First version", "before_without_ledger"), ("Now", "now_without_ledger")),
     paired=_paired, held=_held, moves=_moves, groups=_groups, switched_off=_switches, chances=_chances, lists=_lists, detection=lambda: _from(_read("detection")) + detection.table(_read("detection")["rows"]), scale=_scale, models=_models, formats=_formats, google=_google, unread=_unread, timing=_timing)

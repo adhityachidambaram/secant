@@ -146,7 +146,7 @@ dt { font-weight: 600; }
 <li><b>What Secant does:</b> it takes every suspect out again on a read-only copy, builds the report anew, and looks at which repair brings the number back to the ledger.</li>
 <li><b>What comes out:</b> an approval package. One page for people, one JSON file for machines: the cause, the evidence behind every sentence, what isn't known, the proposed repair.</li>
 <li><b>What it never does:</b> change the platform. Every run ends at <code>pending_human_approval</code>.</li>
-<li><b>How well it works:</b> on {{ n }} newly built incidents it named the cause in {{ new.right }} (our first version: {{ first.right }}). It was sure and wrong {{ "once" if new.settled_wrong == 1 else new.settled_wrong ~ " times" }} (first version: {{ first.settled_wrong }}), and blamed {{ "no" if not new.innocent_blamed else new.innocent_blamed }} innocent change (first version: {{ first.innocent_blamed }}). All of these incidents are our own; there is no outside result yet.</li>
+<li><b>How well it works:</b> on {{ n }} newly built incidents it named the cause in {{ new.right }} (our first version: {{ first.right }}). It was sure and wrong {{ "once" if new.settled_wrong == 1 else new.settled_wrong ~ " times" }} (first version: {{ first.settled_wrong }}), and blamed {{ "no" if not new.innocent_blamed else new.innocent_blamed }} innocent change (first version: {{ first.innocent_blamed }}). All of these incidents are our own. On {{ outside.again_n }} public failures that others made, and that Secant had never seen, it named the faulty service first in {{ outside.again }}.</li>
 </ul>
 <p class="rule-line">The idea in one line: take the suspect out on a copy, and check whether the money comes back.</p>
 </section>
@@ -539,7 +539,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th>Built incidents</th><td>Our generators, from a seed</td><td>Tests, learned chance, benchmark</td></tr>
 <tr><th>83 public outages, rebuilt as small pipelines</th><td>Public reports. Facts retold; no text or logs copied</td><td>Three benchmark groups</td></tr>
 <tr><th>A small company with Git, warehouse, runs, logs, ledger</th><td><code>demo/shop.py</code></td><td>Demo, group "real project"</td></tr>
-<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>Its first part, {{ outside.n }} failures in three systems. The rule that reads measurements was developed on it and names the faulty service first in {{ outside.first }}. Before that, frozen, it named {{ outside.blind }} of {{ outside.blind_n }} in two systems it had never seen</td></tr>
+<tr><th>RCAEval (735 failures in microservices)</th><td>Zenodo, CC BY 4.0</td><td>Its first part, {{ outside.n }} failures in three systems. The rule that reads measurements was developed on it and names the faulty service first in {{ outside.first }}. Before that, frozen, it named {{ outside.blind }} of {{ outside.blind_n }} in two systems it had never seen. Frozen again after that, it named {{ outside.again }} of {{ outside.again_n }} new failures from the second part, in one of the three systems</td></tr>
 </tbody></table></div>
 <h3>Against fooling ourselves</h3>
 <ul>
@@ -693,7 +693,7 @@ python -m pytest -q                                    # the tests</pre>
 <h3>Where is the agent?</h3>
 <p>It plans the reading, chooses which suspects to test and which replays to run, goes back when a check fails, records every loop, and stops at its budget. A language model can suggest which change belongs to which error; the Court then tests that. The verdict itself is computed on purpose, because whoever approves a rollback needs a result they can check. <b>Every result in this dossier was reached without a language model, unless a table says otherwise.</b></p>
 <h3>Who wrote the incidents?</h3>
-<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. The part that reads measurements was tried blind on {{ outside.blind_n }} public failures from RCAEval and then improved on them. The replay hasn't been tried on outside incidents.</p>
+<p>We did, and the engine too. That is the largest weakness, and we say so. Whole failure families were held out, the measured set was built after the rules were fixed, and the first version was scored on the same folders. The part that reads measurements was tried blind on {{ outside.blind_n }} public failures from RCAEval, then improved on them, and tried blind again on {{ outside.again_n }} more. The replay hasn't been tried on outside incidents.</p>
 <h3>How is this different from data observability tools?</h3>
 <p>They show what is connected and what looks odd. Secant tests each suspect by taking it out. A change can sit in the right place at the right time and be innocent.</p>
 <h3>Why does it not repair by itself?</h3>
