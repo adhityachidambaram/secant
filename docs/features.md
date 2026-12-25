@@ -59,7 +59,7 @@ What exists, where it lives and what checks it. Anything not listed here does no
 | Feature | Origin | Code | Checked by |
 |---|---|---|---|
 | Typed API with OpenAPI description | new | `service/app.py` | `test_service` |
-| Console: undo ruler, dependencies, timeline, table history, suspects, evidence, plan, sign-off, live run | new | `web/` | `test_web`, and by eye |
+| Console: Command Center, War Room, causal graph, evidence explorer, replay lab, remediation, approval console, benchmark lab, live run | new | `frontend/`, `web/` | `test_web`, `frontend/e2e/walk.ts` |
 | The same page as one file, without a server | rebuilt | `report/` | `test_approval_page` |
 | Search over playbooks and decided incidents (BM25) | new | `service/knowledge.py` | `test_service` |
 | Live demo: a company you can break | new | `demo/` | `test_ingest`; the live part by hand |

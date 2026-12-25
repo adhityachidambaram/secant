@@ -28,7 +28,7 @@ from scripts.design_pdf import BROWSERS  # noqa: E402
 from secant_court import context, decide, next_step, repair, tolerance, trend, trial  # noqa: E402
 
 RESULTS, DOCS = ROOT / "docs" / "results", ROOT / "docs"
-FOLDERS = ("secant_court", "agent", "ingest", "service", "web", "tools", "harness", "claims", "guardrails", "dual_llm", "schemas", "report", "telemetry", "demo", "bench", "tests", "scripts")
+FOLDERS = ("secant_court", "agent", "ingest", "service", "frontend", "tools", "harness", "claims", "guardrails", "dual_llm", "schemas", "report", "telemetry", "demo", "bench", "tests", "scripts")
 
 
 class Sketch:
@@ -261,7 +261,7 @@ def groups() -> list[dict]:
 def size() -> list[dict]:
     out = []
     for folder in FOLDERS:
-        files = [p for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".js", ".css", ".html", ".sql") and "__pycache__" not in p.parts]
+        files = [p for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".ts", ".tsx", ".css", ".html", ".sql") and not {"__pycache__", "node_modules", "dist"} & set(p.parts)]
         out.append(dict(folder=folder, files=len(files), lines=sum(len(p.read_text(encoding="utf-8").splitlines()) for p in files)))
     return out
 

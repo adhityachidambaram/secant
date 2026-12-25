@@ -1,0 +1,75 @@
+@import "tailwindcss" source("..");
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./motion.css";
+@import "@xyflow/react/dist/base.css";
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-faint: var(--faint);
+  --color-cyan: var(--cyan);
+  --color-violet: var(--violet);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-on-cyan: var(--on-cyan);
+  --font-sans: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 2.5rem;
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 110rem;
+}
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-variant-numeric: lining-nums; scrollbar-color: var(--edge) transparent; }
+  body { font-size: var(--text-base); line-height: var(--text-base--line-height); min-height: 100dvh; }
+  h1, h2, h3 { font-stretch: 108%; font-weight: 620; letter-spacing: -0.005em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 3px; }
+  h1:focus, main:focus { outline: none; }
+  button, summary, select, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input, select, textarea { color: inherit; }
+  ::selection { background: color-mix(in oklab, var(--cyan) 35%, transparent); }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(3 5 8 / 0.66); }
+}
+
+@utility num { font-variant-numeric: tabular-nums lining-nums; }
+@utility wide { font-stretch: 112%; }
+@utility hatch { background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 7px); }
+@utility panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+@utility scroll-thin { scrollbar-width: thin; }
+
+.react-flow { --xy-background-color: transparent; }
+.react-flow__attribution { background: transparent; color: var(--faint); }
+.react-flow__attribution a { color: inherit; }
+.react-flow__controls-button { background: var(--raised); border: 1px solid var(--edge); color: var(--soft); width: 28px; height: 28px; display: grid; place-items: center; }
+.react-flow__controls-button svg { fill: currentColor; width: 12px; }
+.react-flow__controls-button:hover { color: var(--ink); }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.react-flow__node:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }

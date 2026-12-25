@@ -1,6 +1,7 @@
 """The console and the offline page: every request exists in the API, both use the same words, and nothing from the platform can become markup."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -9,21 +10,25 @@ from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import BaseModel
 
 from report import words
+from schemas import approval_package, court_package, evidence, reasoning_trace
 from schemas.court_package import SuspectRecord
+from service import shapes
 from service.app import create_app
 from service.settings import Settings
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB, ENGINE = ROOT / "web", ROOT / "secant_court"
-MODULES = sorted((WEB / "js").glob("*.js"))
+WEB, SRC, ENGINE = ROOT / "web", ROOT / "frontend" / "src", ROOT / "secant_court"
+SOURCES = sorted([*SRC.rglob("*.ts"), *SRC.rglob("*.tsx")])
 NODE = shutil.which("node")
-needs_node = pytest.mark.skipif(NODE is None, reason="node is not installed")
+READS_TYPES = NODE is not None and subprocess.run([NODE, "-p", "process.features.typescript"], capture_output=True, text=True).stdout.strip() in ("strip", "transform")
+needs_node = pytest.mark.skipif(not READS_TYPES, reason="needs node 22.18 or newer, which reads TypeScript")
 
 CALLS = """
 const seen = [];
-globalThis.fetch = async (url, o) => { seen.push({ method: o.method, url, body: o.body ? JSON.parse(o.body) : null, headers: Object.keys(o.headers) }); return { status: 200, ok: true, json: async () => ({ csrf: "x" }) }; };
+globalThis.fetch = async (url, o) => { seen.push({ method: o.method, url, body: o.body ? JSON.parse(o.body) : null, headers: Object.keys(o.headers) }); return { status: 200, ok: true, headers: {}, json: async () => ({ csrf: "x" }) }; };
 globalThis.EventSource = class { constructor(url) { seen.push({ method: "GET", url, body: null, headers: [] }); } addEventListener() {} close() {} };
 const { api, reportFile, follow } = await import(FILE);
 for (const [name, args] of Object.entries(ARGS)) await api[name](...args);
@@ -31,7 +36,7 @@ follow(7, () => {}, () => {}, () => {})();
 for (const form of ["html", "json"]) seen.push({ method: "GET", url: reportFile("shop-1", 2, form), body: null, headers: [] });
 console.log(JSON.stringify({ seen, names: Object.keys(api) }));
 """
-ARGS = dict(me=[], signIn=["ann", "secret"], signOut=[], changePassword=["old", "new"], users=[], addUser=[dict(name="ann", role="viewer", password="x")], changeUser=[3, dict(active=False)], projects=[],
+ARGS = dict(me=[], signIn=["ann", "secret"], signOut=[], changePassword=["old", "new"], users=[], addUser=[dict(name="ann", role="viewer", password="x")], changeUser=[3, dict(active=False)], projects=[], runs=["incident", 20], benchmarks=[],
             addProject=["shop/secant.yaml"], check=[1, "2026-12-21"], run=[1], incidents=["waiting"], incident=["shop-1", 2], evidence=["shop-1", "E1", 2, "ticket"], trace=["shop-1", 2],
             startReview=["shop-1"], decide=["shop-1", dict(ticket="t", decision="approve", reason="fits", plan_hash="h")], verify=["shop-1"], search=["late file"], audit=[5], health=[],
             examples=[], runExample=["full_03_sql_error"], upload=[[dict(path="alert.json", content="e30=")]])
@@ -44,7 +49,7 @@ def _node(script: str) -> dict:
 
 
 def _uri(name: str) -> str:
-    return json.dumps((WEB / "js" / name).as_uri())
+    return json.dumps((SRC / name).as_uri())
 
 
 @pytest.fixture(scope="module")
@@ -55,7 +60,7 @@ def app(tmp_path_factory):
 @needs_node
 def test_every_request_of_the_console_is_one_the_api_answers(app):
     schema = app.openapi()
-    said = _node(CALLS.replace("FILE", _uri("api.js")).replace("ARGS", json.dumps(ARGS)))
+    said = _node(CALLS.replace("FILE", _uri("services/api.ts")).replace("ARGS", json.dumps(ARGS)))
     assert set(said["names"]) == set(ARGS), "a new request needs its example here"
     used = set()
     for call in said["seen"]:
@@ -84,7 +89,7 @@ def test_the_console_and_the_offline_page_use_the_same_words():
     verdicts, times = [(v, b) for v in words.VERDICT for b in words.BAND], ["2026-12-21T01:30:00", "2026-12-08"]
     cases = [(dict(root="a", causes=["a", "b"], verdict=v, band=b), i, s) for v in ("ROOT_CAUSE", "LIKELY_CAUSE") for b in words.BAND for i in "abc" for s in words.SUSPECT]
     domains, said = ["5 Authentication, permissions", "unclassified: generic fallback playbook", None], "Court: undoing change c1 and change:c2 moves it. [E3, E4]"
-    script = f"""const w = await import({_uri("words.js")});
+    script = f"""const w = await import({_uri("lib/words.ts")});
     const changes = {json.dumps([dict(c, id=k) for k, c in changes.items()])}, ids = {json.dumps(ids)};
     console.log(JSON.stringify({{
       maps: Object.fromEntries({json.dumps(names)}.map((n) => [n, w[n]])), tests: Object.fromEntries(Object.entries(w.TESTS).map(([k, v]) => [k, v[1]])), rank: w.RANK,
@@ -110,39 +115,47 @@ def test_every_code_the_engine_uses_has_words():
     assert set(verdicts.get("enum", words.SUSPECT)) <= set(words.SUSPECT)
 
 
-def test_pages_are_built_from_nodes_and_never_from_text():
-    for module in MODULES:
+def test_nothing_from_the_platform_can_become_markup():
+    for module in SOURCES:
         text = module.read_text(encoding="utf-8")
-        assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|javascript:|\bstyle:|https?://(?!www\.w3\.org)", text), module.name
+        assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|javascript:|https?://(?!www\.w3\.org)", text), module.name
     page = (WEB / "index.html").read_text(encoding="utf-8")
     assert not re.search(r"<style|style=|\son\w+=|<script(?![^>]*\ssrc=)|https?://", page)
-    assert not re.search(r"@import|url\((?!['\"]?data:)|https?://", (WEB / "style.css").read_text(encoding="utf-8"))
+    for sheet in WEB.glob("assets/*.css"):
+        assert not re.search(r"@import|url\((?!['\"]?(?:data:|\./|[\w-]+\.woff2))", sheet.read_text(encoding="utf-8")), sheet.name
 
 
-def test_every_import_exists_and_is_used():
-    offers = {m.name: set(re.findall(r"export (?:const|let|function|async function|class) (\w+)", m.read_text(encoding="utf-8"))) for m in MODULES}
-    for module in MODULES:
-        text = module.read_text(encoding="utf-8")
-        for names, source in re.findall(r'import \{([^}]+)\} from "\./([\w.]+)"', text):
-            for name in filter(None, (n.strip() for n in names.split(","))):
-                assert name in offers[source], f"{module.name} imports {name}, which {source} does not have"
-                assert len(re.findall(rf"\b{name}\b", text)) > 1, f"{module.name} imports {name} and never uses it"
-    everything = "\n".join(m.read_text(encoding="utf-8") for m in MODULES)
-    idle = {f"{module}: {name}" for module, names in offers.items() for name in names if len(re.findall(rf"\b{name}\b", everything)) < 2}
-    assert not idle, "exported and never used"
+def _models() -> dict[str, type[BaseModel]]:
+    found = {}
+    for module in (court_package, approval_package, reasoning_trace, evidence, shapes):
+        found |= {name: kind for name, kind in vars(module).items() if isinstance(kind, type) and issubclass(kind, BaseModel)}
+    return found
 
 
-@needs_node
-@pytest.mark.parametrize("module", MODULES, ids=lambda m: m.name)
-def test_modules_parse(module):
-    done = subprocess.run([NODE, "--check", str(module)], capture_output=True, text=True)
-    assert done.returncode == 0, done.stderr
+def test_the_console_knows_only_fields_that_the_service_sends():
+    models, text = _models(), (SRC / "types" / "api.ts").read_text(encoding="utf-8")
+    compared = set()
+    for name, body in re.findall(r"^export interface (\w+)[^{]*\{\n(.*?)^\}", text, re.S | re.M):
+        if name in models:
+            fields = set(re.findall(r"^  (\w+)\??:", body, re.M))
+            assert fields <= set(models[name].model_fields), f"{name}: {sorted(fields - set(models[name].model_fields))}"
+            compared.add(name)
+    assert {"Incident", "IncidentLine", "Run", "CourtPackage", "Repair", "SuspectRecord", "RemediationRecommendation", "Benchmarks"} <= compared and len(compared) >= 38
+
+
+def test_the_served_console_was_built_from_these_sources():
+    folder, sums = SRC.parent, hashlib.sha256()
+    names = [p.relative_to(folder).as_posix() for part in ("src", "public") for p in (folder / part).rglob("*") if p.is_file() and not p.name.endswith(".test.ts")]
+    for name in sorted([*names, "index.html", "package-lock.json", "vite.config.ts"]):
+        sums.update(name.encode() + b"\0" + (folder / name).read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    assert json.loads((WEB / "build.json").read_text(encoding="utf-8"))["sources"] == sums.hexdigest(), "run `npm run build` in frontend/"
 
 
 def test_the_pages_are_served_with_the_right_type_and_a_strict_policy(app):
+    kinds = {".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".txt": "text/plain"}
     with TestClient(app, base_url="http://localhost") as browser:
-        for path, kind in {"/": "text/html", "/style.css": "text/css", "/favicon.svg": "image/svg+xml", **{f"/js/{m.name}": "text/javascript" for m in MODULES}}.items():
-            answer = browser.get(path)
-            assert answer.status_code == 200 and answer.headers["content-type"].startswith(kind), path
+        for file in [None, *(p for p in WEB.rglob("*") if p.is_file())]:
+            answer = browser.get("/" if file is None else f"/{file.relative_to(WEB).as_posix()}")
+            assert answer.status_code == 200 and answer.headers["content-type"].startswith(kinds[file.suffix if file else ".html"]), file
             policy = answer.headers["content-security-policy"]
             assert "default-src 'none'" in policy and "unsafe" not in policy and answer.headers["x-content-type-options"] == "nosniff"

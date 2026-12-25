@@ -1,0 +1,18 @@
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes land { from { opacity: 0; } to { opacity: 1; } }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes breathe { 50% { opacity: 0.35; } }
+@keyframes arrive { from { opacity: 0; translate: 0 6px; } }
+@keyframes drawer-in { from { translate: 100% 0; } }
+
+.draws { stroke-dasharray: 1; animation: draw 700ms cubic-bezier(0.3, 0, 0.1, 1) both; }
+.lands { animation: land 180ms ease-out both; }
+.turns { animation: turn 1.1s linear infinite; }
+.breathes { animation: breathe 1.8s ease-in-out infinite; }
+.arrives { animation: arrive 220ms ease-out both; }
+.drawer-in { animation: drawer-in 200ms cubic-bezier(0.2, 0, 0, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .draws, .lands, .arrives, .drawer-in, .breathes { animation: none; }
+  .turns { animation-duration: 4s; }
+}

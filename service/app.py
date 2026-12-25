@@ -34,7 +34,8 @@ from .settings import Settings
 
 log = logging.getLogger("secant.service")
 WEB = Path(__file__).resolve().parent.parent / "web"
-for _suffix, _kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg", "image/svg+xml")):
+MEASURED = Path(__file__).resolve().parent.parent / "docs" / "results" / "summary.json"
+for _suffix, _kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg", "image/svg+xml"), (".woff2", "font/woff2")):
     mimetypes.add_type(_kind, _suffix)  # Windows takes these from the registry, where any program can change them, and a browser refuses a script of another type
 LARGEST_BODY = 64 * 1024
 LARGEST_UPLOAD = 14 * 1024 * 1024  # only for handing in files: their 10 MB in base64, and the names
@@ -249,6 +250,11 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
         folder = handed_in.save(settings.data, [(f.path, f.content) for f in body.files])
         return one_run(runner.check(handed_in.project_for(db, audit, f"upload-{folder.name}", folder, who.name), None, who))
 
+    @app.get("/api/runs", response_model=list[shapes.Run], tags=["runs"], summary="Runs, the newest first")
+    def list_runs(_: Reader, state: shapes.RunState | None = None, limit: Annotated[int, Query(ge=1, le=500)] = 100) -> list[dict]:
+        with db.read() as con:
+            return [dict(r) for r in con.execute(f"{_RUN} WHERE ? IS NULL OR r.state = ? ORDER BY r.id DESC LIMIT ?", [state, state, limit])]
+
     @app.get("/api/runs/{run_id}", response_model=shapes.Run, tags=["runs"], summary="How a run stands")
     def read_run(run_id: int, _: Reader) -> dict:
         return one_run(run_id)
@@ -354,6 +360,12 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
     def find(_: Reader, q: Annotated[str, Query(min_length=2, max_length=300)], limit: Annotated[int, Query(ge=1, le=20)] = 8) -> list[dict]:
         with db.read() as con:
             return knowledge.search(con, q, limit)
+
+    @app.get("/api/benchmarks", response_model=shapes.Benchmarks, tags=["knowledge"], summary="What was measured on built and on public failures")
+    def read_benchmarks(_: Reader) -> dict:
+        if not MEASURED.is_file():
+            raise review.Refused(404, "this copy of Secant comes without its measured results")
+        return json.loads(MEASURED.read_text(encoding="utf-8"))
 
     @app.get("/api/audit", response_model=shapes.AuditPage, tags=["audit"], summary="Who did what, and whether the log is whole")
     def read_audit(_: Manager, before: Annotated[int | None, Query(ge=1)] = None, limit: Annotated[int, Query(ge=1, le=500)] = 100) -> dict:

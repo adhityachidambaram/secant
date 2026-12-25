@@ -14,7 +14,12 @@ ruff check .                        # style and unused code
 sh scripts/run_all.sh               # tests, sample incidents, usage declaration, small benchmark
 ```
 
-Tests of the console's own code need Node and are skipped without it.
+Tests of the console's own code need Node 22.18 or newer and are skipped without it. The console has two sets of its own, run in `frontend/` after `npm ci`:
+
+```bash
+npm test                            # the functions that decide what a page says
+npm run e2e                         # a browser walks through every page against a real service on a fresh sample company
+```
 
 ## What the brief asked to verify
 
@@ -29,7 +34,7 @@ Tests of the console's own code need Node and are skipped without it.
 | Agents keep to their permissions | `test_readonly.py`, `test_agent_safety.py` |
 | Approval is enforced | `test_service.py`: roles, one-time ticket, evidence opened first, exact plan |
 | Errors are survived | `test_agent_safety.py` (a Court that breaks, damaged files), `test_service.py` (a run that breaks), `test_commands.py` (wrong files and settings) |
-| The page shows real results | `test_web.py`: every request of the console is one the API answers, and no text is ever put in as markup. `test_service.py` reads the same answers. The console itself was walked through by hand |
+| The page shows real results | `test_web.py`: every request of the console is one the API answers, and no text is ever put in as markup. `test_service.py` reads the same answers. `frontend/e2e/walk.ts` breaks the sample company, follows the run, approves, repairs, checks again, and opens every page of every incident at four screen sizes |
 | It recovers from failed parts | `test_service.py`: a restart closes what was cut off and takes up what waited |
 
 ## By kind
@@ -64,5 +69,5 @@ On every push GitHub installs the packages on Linux, runs all tests and a small 
 ## The last full run
 
 <!-- results -->
-25 December 2026, 13:24, Windows 11, Python 3.13: **632 passed, 0 failed**. Counted from the log of the run ([tests.json](results/tests.json)).
+25 December 2026, 14:57, Windows 11, Python 3.13: **621 passed, 0 failed**. Counted from the log of the run ([tests.json](results/tests.json)).
 <!-- end -->

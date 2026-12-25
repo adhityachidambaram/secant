@@ -4,7 +4,7 @@ Secant is original work by Team Goofygenhacks under the MIT licence. An AI codin
 
 ## Software
 
-No third-party code is copied into this repository. These packages are installed from PyPI:
+These packages are installed from PyPI:
 
 | Package | Licence | Used for |
 |---|---|---|
@@ -21,7 +21,23 @@ No third-party code is copied into this repository. These packages are installed
 | NumPy | BSD-3-Clause | Benchmark and training only |
 | scikit-learn | BSD-3-Clause | Isolation forest as a baseline, in the benchmark only |
 
-SQLite and Git are used as installed on the machine. The console loads no library, font or script from outside.
+The console in `web/` is built from `frontend/` with these packages from npm. Their code is part of the built files, and every licence text is in [web/licences.txt](web/licences.txt):
+
+| Package | Licence | Used for |
+|---|---|---|
+| React, React DOM | MIT | Pages |
+| React Router | MIT | Addresses |
+| TanStack Query | MIT | Asking the API |
+| Zustand | MIT | What the console remembers |
+| React Flow (`@xyflow/react`) | MIT | Causal graph |
+| Recharts | MIT | Charts |
+| Radix UI, class-variance-authority, clsx, tailwind-merge | MIT, Apache-2.0 | Base of the controls, as in shadcn/ui |
+| Lucide | ISC | Icons |
+| Archivo, JetBrains Mono (Fontsource) | OFL-1.1 | Fonts |
+
+Only for building and testing it: TypeScript (Apache-2.0), Vite, Tailwind CSS and Vitest (MIT), Playwright (Apache-2.0).
+
+SQLite and Git are used as installed on the machine. The console loads nothing from outside while it runs.
 
 **Models.** None is shipped. Secant can call Gemini (Google's terms apply) or a local model through Ollama. The comparison in [docs/benchmarks.md](docs/benchmarks.md#language-models) used `qwen2.5:7b` (Apache-2.0) and `qwen2.5:3b` (Qwen Research Licence, no commercial use).
 

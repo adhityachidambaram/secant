@@ -13,7 +13,7 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | E. Plan | Done |
 | F. Core implementation | Done |
 | G. Advanced intelligence | Done. One part of an outside set is scored; the others are not |
-| H. Console | Done: `web/`, and the same page as one file |
+| H. Console | Done: `frontend/`, built into `web/`, and the same page as one file |
 | I. Security | Done: [architecture](architecture.md), [testing](testing.md) |
 | J. Testing and benchmarks | Done: [testing](testing.md), [benchmarks](benchmarks.md). What was not run is listed below |
 | K. Documents | Done |
@@ -104,6 +104,7 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 78 | A few repeated rows are a sign in a table that never had any | `secant_court/oddrows.py` | `test_a_few_repeated_rows_...`; measured again on a new seed, [benchmarks.md](benchmarks.md) |
 | 79 | The faulty service is told from those that wait for it by the largest rise as a ratio, for typical and for the slowest requests. An idle service that wakes up no longer counts, and the last step is taken only to a service whose answers get lost on the way | `secant_court/telemetry.py` | `test_the_node_that_holds_the_fault_is_told_from_those_that_suffer`; 362 of 375 public failures, and 86 of 90 blind: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
 | 80 | BARO, the scorer we compare with, gets memory in megabytes, as in its authors' code. In bytes it had come out too low | `bench/rcaeval.py` | its Avg@5 equals the ten values its authors list; `test_the_baseline_gets_what_its_authors_feed_it` |
+| 81 | **Command center**: a new console in React and TypeScript with a War Room, causal graph, evidence explorer, replay lab, remediation, approvals and benchmark lab. The API gained a list of runs and the measured results | `frontend/`, `web/`, `service/app.py`, `bench/publish.py` | `test_web`, `test_service`, `frontend/e2e/walk.ts` |
 
 ## Removed or moved
 
@@ -171,7 +172,7 @@ D1 to D12 are described in the [audit](01_project_intelligence_report.md). Found
 | No outside dataset is downloaded without approval | File, source and size are listed for a yes or no. |
 | One test expectation was changed | The engine now repairs a two-fault case completely that the old test expected to stay partly unexplained; the new test is stricter |
 | No sentence-embedding model for linking changes to errors | Tried two: 59% and 67% of pairs right where chance gives 25%. A wrong link costs more than a missing one |
-| The console has no build step and loads nothing from outside | A strict content policy is possible, and it works in a closed network |
+| The console is built once and its files are kept in `web/`; it loads nothing from outside | Running Secant needs only Python, a strict content policy is possible, and it works in a closed network |
 | An older release that ran fine since stays "could not be settled" beside the change that triggered it | The records cannot show a dormant fault; the page says so |
 
 ## Known weaknesses, left as measured

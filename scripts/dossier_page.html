@@ -225,7 +225,7 @@ dt { font-weight: 600; }
 <tr><th><code>claims/</code>, <code>guardrails/</code></th><td>Sentences from evidence; masking of secrets; finding planted instructions</td><td>Nothing</td></tr>
 <tr><th><code>dual_llm/</code></th><td>Optional model: a planner without text, a reader without tools</td><td>The model provider, with masked text</td></tr>
 <tr><th><code>service/</code></th><td>API, accounts, runs, reviews, audit, search</td><td>Its own data folder: write</td></tr>
-<tr><th><code>web/</code>, <code>report/</code></th><td>The console, and the same page as one file</td><td>The API; nothing</td></tr>
+<tr><th><code>frontend/</code>, <code>web/</code>, <code>report/</code></th><td>The console as source and as built, and the same page as one file</td><td>The API; nothing</td></tr>
 <tr><th><code>demo/</code>, <code>bench/</code></th><td>A small company that can be broken; incidents with known answers and the scoring</td><td>Their own folders</td></tr>
 </tbody></table></div>
 <h3>Why the large changes were needed</h3>
@@ -478,23 +478,25 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 </section>
 
 <section id="console"><h2>Console and report page</h2>
+<p>A command center: every incident has a War Room, a causal graph, an evidence explorer and a replay lab. Repairs, approvals and the benchmark have pages of their own.</p>
 <figure><img class="shot" alt="The incident page: the cause, the ruler with one thing undone at a time, and the way of the damage through the pipeline" src="data:image/png;base64,{{ picture }}">
 <figcaption>The incident from the start of this dossier, in the console.</figcaption></figure>
 <div class="wide"><table><thead><tr><th>Part of the page</th><th>Shows</th><th>Comes from</th></tr></thead><tbody>
+<tr><th>Command Center</th><td>What is critical, what waits, what runs, how investigations ended</td><td>Incidents and runs</td></tr>
 <tr><th>Undo one thing at a time</th><td>What the report says without each suspect, against the ledger</td><td>The replays on the copy</td></tr>
-<tr><th>Where it went</th><td>Jobs and tables, where the fault entered, what was built from it</td><td>The queries, the table measurements, the verdict</td></tr>
+<tr><th>Causal graph</th><td>Jobs and tables, where the fault entered, what was built from it</td><td>The queries, the table measurements, the verdict</td></tr>
 <tr><th>What happened when</th><td>Changes, failures, alert on one time line</td><td>Git, run list</td></tr>
-<tr><th>The table over time</th><td>The measure that left its range</td><td>Measurements per day</td></tr>
+<tr><th>Replay lab</th><td>The query and the report before and after each undo</td><td>The replays, the plan</td></tr>
 <tr><th>Suspects</th><td>Everybody who was suspected, crossed out with the reason</td><td>The tests</td></tr>
 <tr><th>Evidence</th><td>Each record word for word, with its origin</td><td>The evidence store</td></tr>
 <tr><th>Plan and sign-off</th><td>Repair, risk, way back; ticket, reason, decision</td><td>The package, the review</td></tr>
 <tr><th>Check after the repair</th><td>Each planned check, passed or not</td><td>A new export of the day</td></tr>
 </tbody></table></div>
 <ul>
-<li>Plain JavaScript modules, no build step, nothing loaded from outside. Light and dark.</li>
+<li>React and TypeScript, built once into plain files; nothing is loaded from outside. Dark and light.</li>
 <li>Text from the platform is always put in as text, never as markup.</li>
 <li>With 80 or more models the page folds what isn't affected: the way to the report first, the rest behind a button.</li>
-<li>Black ink is the ledger, red is what is wrong, blue is what a person does.</li>
+<li>Cyan is what the platform reported, violet what Secant worked out on its copy, green agrees with the ledger, amber waits for a person, red is where the fault entered.</li>
 </ul>
 </section>
 
@@ -640,7 +642,7 @@ ledger: ledger.csv            # day,value from an independent source</pre>
 <tr><th>SQLite</th><td>Accounts, runs, packages, decisions, audit, search</td><td>One file, transactions, triggers, full-text search</td></tr>
 <tr><th>FastAPI, uvicorn</th><td>API</td><td>Typed routes, description made by itself</td></tr>
 <tr><th>Jinja2, PyYAML, httpx</th><td>The page as one file; playbooks and settings; calls to a model</td><td>Small and well known</td></tr>
-<tr><th>Plain JavaScript and CSS</th><td>Console</td><td>No build step, nothing from outside</td></tr>
+<tr><th>React, TypeScript, Tailwind CSS, React Flow, Recharts</th><td>Console</td><td>Typed against the API; built once, nothing from outside</td></tr>
 <tr><th>pytest, ruff, NumPy, scikit-learn</th><td>Tests, style, fitting the weights, one baseline</td><td>Development only</td></tr>
 </tbody></table></div>
 <h3>Size</h3>

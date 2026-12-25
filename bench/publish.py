@@ -5,7 +5,8 @@ python -m bench.publish tables
 
 run     builds the incidents, lets both versions write their approval packages for the same folders, with and without a ledger, switches the
         Court's tests off one by one, checks the stated chances, and writes docs/results/
-tables  turns docs/results/ into the tables between the markers in docs/benchmarks.md, docs/design_document.md and README.md
+tables  turns docs/results/ into the tables between the markers in docs/benchmarks.md, docs/design_document.md and README.md, and into
+        docs/results/summary.json, which the console shows
 
 docs/results/models.json comes from bench.models, which needs a language model, and scale.json from bench.scale."""
 from __future__ import annotations
@@ -319,10 +320,19 @@ def _by_fault(rows: list[dict]) -> str:
         [text, *(share(fault, method, k) for k in (1, 3) for method in ("baro", "secant"))] for fault, text in _INJECTED.items() if any(r["fault"] == fault for r in rows)])
 
 
+def _ranked(name: str, rows: list[dict]) -> dict:
+    return dict(name=name, n=len(rows), secant=named(rows, "secant"), secant_three=named(rows, "secant", 3), baro=named(rows, "baro"), baro_three=named(rows, "baro", 3))
+
+
+def _blind(name: str, rows: list[dict]) -> dict:
+    low, high = cluster_bootstrap(rows, lambda r: f"{r['service']}/{r['fault']}", lambda some: named(some, "secant") / len(some))
+    return dict(_ranked(name, rows), right_95=[round(low, 3), round(high, 3)])
+
+
 def _by_pair(rows: list[dict]) -> str:
     """How many the frozen rule named first, with a range that resamples the pairs of service and fault."""
-    n, (low, high) = len(rows), cluster_bootstrap(rows, lambda r: f"{r['service']}/{r['fault']}", lambda some: named(some, "secant") / len(some))
-    return f"{named(rows, 'secant')} of {n} ({100 * named(rows, 'secant') / n:.1f}%, {100 * low:.0f} to {100 * high:.0f}), and {named(rows, 'secant', 3)} of {n} among the first three. BARO named {named(rows, 'baro')}, and {named(rows, 'baro', 3)} among the first three."
+    s = _blind("", rows)
+    return f"{s['secant']} of {s['n']} ({100 * s['secant'] / s['n']:.1f}%, {100 * s['right_95'][0]:.0f} to {100 * s['right_95'][1]:.0f}), and {s['secant_three']} of {s['n']} among the first three. BARO named {s['baro']}, and {s['baro_three']} among the first three."
 
 
 def _outside_first_look() -> str:
@@ -364,6 +374,30 @@ def _glance() -> str:
         ["Automatic tests passed", f"**{tests['passed']} of {tests['passed'] + tests['failed']}**", "Run again by GitHub on every push"]])
 
 
+def _score(s: dict) -> dict:
+    named_both, had_two = map(int, s["both_faults_named"].split("/"))
+    return dict({k: s[k] for k in ("n", "right", "right_95", "settled_right", "settled_wrong", "innocent_blamed", "fault_cleared")}, both_named=named_both, both_n=had_two)
+
+
+def summary() -> dict:
+    """The numbers of the tables as data, for the console's Benchmark Lab."""
+    now, bare, cloud, formats, off, tests = map(_read, ("now", "now_without_ledger", "google_cloud", "other_formats", "switched_off", "tests"))
+    of_band = lambda run, band, good: sum(good(r) for r in run["rows"] if r["band"] == band)
+    first, together = public("_first_look"), _together(public())
+    return dict(
+        seed=now["seed"], engine=now["engine"]["code_config_sha256"], with_ledger=_score(now["summary"]["all"]), without_ledger=_score(bare["summary"]["all"]),
+        bands=[dict(band=b, n=of_band(now, b, lambda r: True), right=of_band(now, b, lambda r: r["right"]), n_without_ledger=of_band(bare, b, lambda r: True), right_without_ledger=of_band(bare, b, lambda r: r["right"]))
+               for b in ("HIGH", "MEDIUM", "LOW")],
+        groups=[dict({k: s[k] for k in ("n", "right", "settled_right", "settled_wrong")}, name=g.replace("_", " "), right_without_ledger=bare["summary"][g]["right"]) for g, s in now["summary"].items() if g != "all"],
+        switched_off_seed=off["seed"], switched_off=[dict(test=None if key == "nothing" else key, n=s["n"], right=s["right"], settled_wrong=s["settled_wrong"]) for key, s in off["switched_off"].items()],
+        cloud=[dict(name=_CLOUD[case], n=r["incidents"], right=r["right"]) for case, r in cloud["cases"].items()],
+        formats=[dict(name=_FORMATS[name], n=r["incidents"], right=r["right"]) for name, r in formats["shapes"].items()],
+        public=dict(source="RCAEval", systems=[_ranked(name, d["rows"]) for name, d in public().items()],
+                    faults=[_ranked(text, [r for r in together if r["fault"] == fault]) for fault, text in _INJECTED.items() if any(r["fault"] == fault for r in together)],
+                    blind=[_blind(" and ".join(first), _together(first)), _blind("Sock Shop, second archive", second_look())]),
+        tests_at=tests["at"], tests_passed=tests["passed"], tests_failed=tests["failed"])
+
+
 TABLES = dict(
     glance=_glance, outside=_outside, outside_faults=lambda: _by_fault(_together(public())), outside_first_look=_outside_first_look,
     outside_second_look=lambda: f"{_by_pair(second_look())}\n\n{_by_fault(second_look())}", outside_limits=_outside_limits,
@@ -399,6 +433,7 @@ def main(argv: list[str] | None = None) -> None:
     else:
         for page in PAGES:
             page.write_text(filled(page.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        (RESULTS / "summary.json").write_text(json.dumps(summary(), indent=1), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

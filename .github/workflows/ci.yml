@@ -22,6 +22,18 @@ jobs:
         run: |
           python -m bench.suite build --out runs/ci --seed ${{ github.run_number }} --n 1 --groups classes,two_faults,legitimate_changes,hostile,false_alarms
           python -m bench.suite score --incidents runs/ci --out runs/ci.json --final --strict
+  console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build --outDir dist
   image:
     runs-on: ubuntu-latest
     timeout-minutes: 15

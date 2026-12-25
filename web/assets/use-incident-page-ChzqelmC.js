@@ -1,0 +1,1 @@
+import{Sn as e,Xt as t,Yt as n,k as r,yn as i}from"./index-Cm32CXW6.js";var a=e(i(),1);function o(e){let{id:i=``}=t(),[o,s]=n(),c=Number(o.get(`version`))||null,l=r(i,c);return a.useEffect(()=>{document.title=`${e}, ${i} | Secant`},[e,i]),{id:i,query:l,setVersion:e=>s(e===l.data?.version?{}:{version:String(e)})}}export{o as t};

@@ -60,7 +60,7 @@ Secant answers that with an experiment. It collects the evidence and lists every
 | **Nine failure classes, and one for the unknown** | Pipeline, schema, SQL, cloud service, access, configuration, rate limits and dependencies, data quality, code. A new class is one YAML file |
 | **Knows what to ask next** | When two repairs fit, both names stay, and Secant names the check that would settle it |
 | **Checks the fix** | The checks are written before the repair, and run on fresh data after it |
-| **A console for the team** | Undo ruler, dependencies, timeline, suspects, evidence, plan and sign-off, with an investigation shown live |
+| **A command center for the team** | War Room for each incident, causal graph, evidence explorer, replay lab, repair plan, approval console and benchmark lab, with every investigation shown live |
 | **Accounts and audit** | Viewer, investigator, approver and admin, with an audit log chained by keyed hashes |
 | **Memory** | Ranked search over playbooks and decided incidents |
 
@@ -91,7 +91,7 @@ Secant answers that with an experiment. It collects the evidence and lists every
 | `secant_court/` | Suspects, tests, replay, verdict, remedy, checks after the fix | Evidence: read |
 | `dual_llm/` | Optional model: a planner without text, a reader without tools | Model provider, masked text only |
 | `claims/`, `guardrails/` | Sentences from evidence, masking of secrets, detection of planted orders | Nothing |
-| `service/`, `web/`, `report/` | API, accounts, reviews, audit log, console, and the approval page as one file | Their own data folder |
+| `service/`, `frontend/`, `report/` | API, accounts, reviews, audit log, console, and the approval page as one file | Their own data folder |
 
 In depth: [architecture](docs/architecture.md), [API](docs/api.md), [database](docs/database.md).
 
@@ -131,7 +131,7 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 | Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
 | Faulty service named first | **362 of 375** (96.5%) | Public failures in three systems, from RCAEval, measurements only. The ranking rule was developed on them |
 | Faulty service named first, blind | **86 of 90** (95.6%) | More public failures in one of these systems, with the rule frozen before they were downloaded |
-| Automatic tests passed | **632 of 632** | Run again by GitHub on every push |
+| Automatic tests passed | **621 of 621** | Run again by GitHub on every push |
 
 <!-- end -->
 
@@ -170,13 +170,13 @@ Sources and data: [research](docs/research.md).
 | Replay engine | DuckDB | Runs the real queries on a copy, and its parser guards them |
 | Service | FastAPI, Uvicorn | Typed API with a machine-readable description |
 | Storage | SQLite with WAL and FTS5 | One file, and ranked search over past incidents |
-| Console | HTML, CSS, plain ES modules | No build step, nothing loaded from other sites |
+| Console | React, TypeScript, Tailwind CSS, React Flow, Recharts | Typed against the API; built once, nothing loaded from other sites |
 | Approval page | Jinja2 | One file that opens without a server |
 | Playbooks and settings | YAML | A new failure class needs no code |
 | Language model, optional | Gemini, or a local model through Ollama | Never needed for a verdict |
 | Benchmark | NumPy, scikit-learn, our own statistics | Not part of a running Secant |
 | Delivery | Docker, GitHub Actions | Read-only container; every push runs all tests on Linux |
-| Quality | pytest, Ruff | Tests also compare the documents with the code |
+| Quality | pytest, Ruff, Vitest, Playwright | Tests also compare the documents with the code |
 
 ## Quick start
 
@@ -185,22 +185,22 @@ Needs Python 3.13 and Git.
 ```powershell
 # Windows
 powershell -ExecutionPolicy Bypass -File setup.ps1
-.venv\Scripts\python -m demo.live
+.venv\Scripts\python -m demo.web
 ```
 
 ```bash
 # Linux, macOS
 ./setup.sh
-.venv/bin/python -m demo.live
+.venv/bin/python -m demo.web
 ```
 
 The first line makes `.venv` and checks every part once. The second starts the demo. Wherever a document says `python`, it means the one in `.venv`.
 
-1. A small parcel company starts, with twelve quiet nights behind it. The console opens at `http://localhost:8460`.
-2. Type `break discount`, then `night`. Secant isn't told anything; it finds the day by itself.
-3. Open the incident, read the evidence, approve or reject. Type `fix`, and let Secant check the repair.
+1. A small parcel company starts, with twelve quiet nights behind it. The console opens at `http://localhost:8470`, without a sign-in.
+2. Click a fault, for example "A price rise hides a bug". Secant isn't told anything; you watch it find the cause.
+3. Open the War Room, read the evidence, approve or reject. Play the engineer, and let Secant check the repair.
 
-Or break it your own way: edit a file in the company's `models/`, commit, type `night`. One incident without a browser:
+Or break it your own way with `python -m demo.live`: edit a file in the company's `models/`, commit, type `night`. One incident without a browser:
 
 ```bash
 python -m agent --bundle bundles/full_03_sql_error --out outputs/try --level 2
@@ -264,7 +264,8 @@ agent/         order of work, evidence collection, approval package
 tools/         eight read-only connectors behind one proxy
 harness/       budgets, loop breaker, tool lock, closure gate
 claims/  guardrails/  dual_llm/     sentences from evidence, masking, optional model
-service/  web/  report/             API and database, console, the page as one file
+service/  report/                  API and database, the page as one file
+frontend/  web/                    the console: its source, and the built pages that are served
 playbooks/     one YAML file per failure class
 demo/  bench/  bundles/  tests/     a company to break, incidents with answers, samples, tests
 ```

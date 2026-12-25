@@ -1,6 +1,7 @@
 """The documents say what the code does: routes, settings, files, links and published numbers are compared with their source."""
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -72,3 +73,4 @@ def test_filling_an_empty_table_leaves_the_text_after_it_alone():
 def test_no_published_number_was_typed_by_hand():
     for page in publish.PAGES:
         assert publish.filled(_text(page)) == _text(page), f"run: python -m bench.publish tables  ({page.name})"
+    assert json.loads(_text(publish.RESULTS / "summary.json")) == publish.summary(), "run: python -m bench.publish tables  (summary.json, which the console shows)"

@@ -2,7 +2,7 @@
 
 ## One command
 
-Needs Python 3.13. Git is needed to read a project's history. Node only for the tests of the console's own code.
+Needs Python 3.13. Git is needed to read a project's history. Node 22.18 or newer only for changing the console (`frontend/`): `npm ci`, `npm run dev`, and `npm run build`, which writes `web/`.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup.ps1      # Windows
@@ -24,6 +24,14 @@ It makes `.venv`, installs the packages Secant runs on from PyPI and runs `scrip
 | Linux, macOS | `.venv/bin/python` | `source .venv/bin/activate` |
 
 ## Try it: a company you can break
+
+```bash
+python -m demo.web
+```
+
+- Opens a small parcel company at `http://localhost:8470`, without a sign-in. Click a fault, watch the investigation, decide, repair, check.
+
+The same from the keyboard, with accounts for every role:
 
 ```bash
 python -m demo.live

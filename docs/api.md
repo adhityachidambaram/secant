@@ -46,6 +46,7 @@ An admin hands out rights and so can't use the strongest one.
 | GET | `/api/examples` | read | The practice incidents that come with Secant |
 | POST | `/api/examples/{name}` | check | Investigate one practice incident. Answers 202 with a run |
 | POST | `/api/uploads` | check | Investigate files handed in: `files`, each a `path` and its `content` in base64, 10 MB together at most. Answers 202 with a run |
+| GET | `/api/runs` | read | Runs, newest first. `state`, `limit` |
 | GET | `/api/runs/{run_id}` | read | How a run stands |
 | GET | `/api/runs/{run_id}/events` | read | Every step as server-sent events. Takes `after` or `Last-Event-ID` to go on after a break |
 | GET | `/api/incidents` | read | Incidents, newest first. `status`, `limit` |
@@ -57,6 +58,7 @@ An admin hands out rights and so can't use the strongest one.
 | POST | `/api/incidents/{incident_id}/decision` | decide | `approve`, `reject` or `send_back`, with a reason |
 | POST | `/api/incidents/{incident_id}/verify` | check | After the fix: run the planned checks on the day again. Answers 202 with a run |
 | GET | `/api/knowledge` | read | Search playbooks and decided incidents. `q`, `limit` |
+| GET | `/api/benchmarks` | read | What was measured, from `docs/results/summary.json` |
 | GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `before`, `limit` |
 | GET | `/api/health` | nothing | Is it up, database version, scope level, runs waiting |
 

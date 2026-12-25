@@ -1,4 +1,4 @@
-"""The words for what a package holds as codes, numbers and times. They are the console's words (web/js/words.js); tests/test_web.py compares the two."""
+"""The words for what a package holds as codes, numbers and times. They are the console's words (frontend/src/lib/words.ts); tests/test_web.py compares the two."""
 from __future__ import annotations
 
 import re

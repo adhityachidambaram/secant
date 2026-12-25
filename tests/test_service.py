@@ -11,6 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from demo.shop import Shop
+from service import app as app_module
 from service import runs, security
 from service.app import create_app, new_project, new_user
 from service.database import Database
@@ -236,6 +237,25 @@ def test_an_unsettled_answer_cannot_be_approved(waiting):
     ticket = approver.post(f"/api/incidents/{incident}/review").json()
     assert "does not settle a cause" in ticket["obstacle"]
     assert _decide(approver, incident, ticket, "approve").status_code == 409
+
+
+def test_runs_are_listed_newest_first_and_by_state(waiting):
+    office, incident = waiting
+    viewer = office.browser("viewer")
+    first = viewer.get("/api/runs").json()
+    assert [(r["state"], r["incident_id"]) for r in first] == [("incident", incident)]
+    again = office.ended(office.browser("investigator").post(f"/api/projects/{viewer.get('/api/projects').json()[0]['id']}/check", json={}).json()["id"])
+    both = viewer.get("/api/runs").json()
+    assert [r["id"] for r in both] == [again["id"], first[0]["id"]] and viewer.get(f"/api/runs/{again['id']}").json() == both[0]
+    assert viewer.get("/api/runs", params=dict(limit=1)).json() == both[:1] and viewer.get("/api/runs", params=dict(state="failed")).json() == []
+    assert viewer.get("/api/runs", params=dict(state="lost")).status_code == 422
+
+
+def test_the_measured_results_come_from_the_results_folder(office, monkeypatch, tmp_path):
+    viewer = office.browser("viewer")
+    assert viewer.get("/api/benchmarks").json() == json.loads(app_module.MEASURED.read_text(encoding="utf-8"))
+    monkeypatch.setattr(app_module, "MEASURED", tmp_path / "summary.json")
+    assert viewer.get("/api/benchmarks").status_code == 404
 
 
 # people -------------------------------------------------------------------------------------------------------------------------------------

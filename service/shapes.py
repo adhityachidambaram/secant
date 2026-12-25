@@ -201,6 +201,88 @@ class Health(BaseModel):
     runs_waiting: int
 
 
+class Score(BaseModel):
+    """How one version did on one set of incidents that were built with a known cause."""
+    n: int
+    right: int
+    right_95: tuple[float, float] = Field(description="95% interval of the share that is right")
+    settled_right: int = Field(description="right, at MEDIUM or HIGH confidence")
+    settled_wrong: int
+    innocent_blamed: int
+    fault_cleared: int
+    both_named: int = Field(description="of the incidents with two causes, those where both were named")
+    both_n: int
+
+
+class BandScore(BaseModel):
+    band: Literal["HIGH", "MEDIUM", "LOW"]
+    n: int
+    right: int
+    n_without_ledger: int
+    right_without_ledger: int
+
+
+class GroupScore(BaseModel):
+    name: str
+    n: int
+    right: int
+    settled_right: int
+    settled_wrong: int
+    right_without_ledger: int
+
+
+class WithoutTest(BaseModel):
+    test: str | None = Field(description="the test that was switched off; null for the whole engine, `every test` for none left")
+    n: int
+    right: int
+    settled_wrong: int
+
+
+class PartScore(BaseModel):
+    name: str
+    n: int
+    right: int
+
+
+class Ranked(BaseModel):
+    """How often each method put the service that was really broken first, or among its first three."""
+    name: str
+    n: int
+    secant: int
+    secant_three: int
+    baro: int
+    baro_three: int
+
+
+class BlindTest(Ranked):
+    right_95: tuple[float, float]
+
+
+class PublicFailures(BaseModel):
+    source: str
+    systems: list[Ranked]
+    faults: list[Ranked]
+    blind: list[BlindTest] = Field(description="failures the ranking rule had never seen when it was frozen")
+
+
+class Benchmarks(BaseModel):
+    """docs/results/summary.json, written by `python -m bench.publish tables` from the other files beside it."""
+    seed: int
+    engine: str
+    with_ledger: Score
+    without_ledger: Score
+    bands: list[BandScore]
+    groups: list[GroupScore]
+    switched_off_seed: int
+    switched_off: list[WithoutTest]
+    cloud: list[PartScore]
+    formats: list[PartScore]
+    public: PublicFailures
+    tests_at: str
+    tests_passed: int
+    tests_failed: int
+
+
 class Problem(BaseModel):
     error: str
     reference: str = Field(description="the same number is in the service's log")

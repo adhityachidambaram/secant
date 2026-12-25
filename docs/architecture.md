@@ -108,7 +108,8 @@ sequenceDiagram
 | `claims/`, `guardrails/` | Sentences from evidence; masking of secrets; detection of planted instructions | Nothing |
 | `dual_llm/` | Optional model: planner without raw text, reader without tools | The model provider, with masked text |
 | `service/` | API, accounts, runs, reviews, audit, search | Its own data folder: write |
-| `web/` | Console. Plain ES modules, no build step, nothing loaded from outside | The API |
+| `frontend/` | Source of the console: React and TypeScript. `src/services` holds every request, `src/lib` what a page says, `src/components` and `src/pages` how it looks | The API |
+| `web/` | The console as built from `frontend/`. Served as files, nothing loaded from outside | The API |
 | `report/` | The approval page as one file | Nothing |
 | `playbooks/` | One YAML file per failure class, shared by agent and Court | Nothing |
 | `demo/` | The small company that is watched and broken. Not part of Secant | Its own folder |
