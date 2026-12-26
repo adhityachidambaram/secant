@@ -1,0 +1,1511 @@
+{
+ "result": {
+  "A known kinds": {
+   "cases": 56,
+   "right": 54,
+   "named_and_wrong": 2,
+   "nothing_named": 0,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "kinds of the second test": {
+   "cases": 28,
+   "right": 16,
+   "named_and_wrong": 9,
+   "nothing_named": 3,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "C brand-new kinds": {
+   "cases": 28,
+   "right": 24,
+   "named_and_wrong": 4,
+   "nothing_named": 0,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "healthy": {
+   "cases": 14,
+   "right": 0,
+   "named_and_wrong": 0,
+   "nothing_named": 14,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "by kind": {
+   "big_reply": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "bug": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "crashes": {
+    "cases": 7,
+    "right": 6,
+    "named_and_wrong": 1
+   },
+   "disk_full": {
+    "cases": 7,
+    "right": 4,
+    "named_and_wrong": 0
+   },
+   "flapping": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "hangs_some": {
+    "cases": 7,
+    "right": 3,
+    "named_and_wrong": 4
+   },
+   "lock": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "memory_leak": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "nothing": {
+    "cases": 14,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "one_at_a_time": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "refuses": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "slow": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "slow_writes": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "stopped": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "storm": {
+    "cases": 7,
+    "right": 2,
+    "named_and_wrong": 5
+   },
+   "wrong_key": {
+    "cases": 7,
+    "right": 6,
+    "named_and_wrong": 1
+   },
+   "wrong_reply": {
+    "cases": 7,
+    "right": 3,
+    "named_and_wrong": 4
+   }
+  }
+ },
+ "cases": [
+  {
+   "case": "s3000_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3001_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "index",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3002_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "wishlist",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3003_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "billing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3004_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3005_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3006_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": true,
+   "root": "inventory",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3007_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3008_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3009_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "archive",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3010_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "settlement",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3011_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "checkin",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3012_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "calendar",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3013_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "session",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3014_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3015_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3016_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "policies",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3017_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "currency",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3018_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "currency",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3019_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3020_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "calendar",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3021_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "coupons",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3022_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3023_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3024_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": true,
+   "root": "meters",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3025_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "meters",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3026_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "shipping",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3027_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "partner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3028_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "checkin",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3029_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3030_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "fares",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3031_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "tariffs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3032_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "policies",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3033_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "invoice",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3034_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "settlement",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3035_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "invoice",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3036_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "archive",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3037_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "billing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3038_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tariffs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3039_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tax",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3040_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3041_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3042_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": true,
+   "root": "fraud",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3043_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3044_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "fares",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3045_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "checkin",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3046_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3047_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "audit",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3048_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3049_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3050_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tax",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3051_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "basket",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3052_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tariffs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3053_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3054_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3055_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "inventory",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3056_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "reports",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3057_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "seats",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3058_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3059_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3060_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3061_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "policies",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3062_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3063_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "documents",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3064_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s3065_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "luggage",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3066_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "readings",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3067_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "meters",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3068_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3069_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3070_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "ledger",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3071_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "customs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3072_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "pricing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3073_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "inventory",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3074_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3075_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3076_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3077_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s3078_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3079_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "reports",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3080_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "checkin",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3081_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "geo",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3082_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3083_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "policies",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3084_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "luggage",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3085_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3086_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "session",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3087_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3088_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "index",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3089_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "wishlist",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3090_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "ledger",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3091_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "reports",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3092_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "pricing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3093_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "customs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3094_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3095_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3096_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "reports",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3097_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3098_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "luggage",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3099_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "tax",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3100_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3101_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3102_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3103_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3104_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "returns",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3105_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tariffs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3106_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "suggestions",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3107_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "mailer",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3108_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "reviews",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3109_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "notify",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3110_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "returns",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3111_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "courier",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3112_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3113_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3114_hangs_some",
+   "kind": "hangs_some",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "session",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3115_big_reply",
+   "kind": "big_reply",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "customs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3116_slow_writes",
+   "kind": "slow_writes",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "coupons",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3117_flapping",
+   "kind": "flapping",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "tokens",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3118_disk_full",
+   "kind": "disk_full",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "audit",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3119_one_at_a_time",
+   "kind": "one_at_a_time",
+   "group": "kinds of the second test",
+   "right": true,
+   "named": true,
+   "root": "tariffs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3120_storm",
+   "kind": "storm",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "meters",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3121_wrong_reply",
+   "kind": "wrong_reply",
+   "group": "kinds of the second test",
+   "right": false,
+   "named": true,
+   "root": "rates",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3122_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "calendar",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3123_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tickets",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s3124_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "partner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s3125_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "documents",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  }
+ ]
+}

@@ -17,7 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 SYSTEMS = HERE / "reconstructed_incidents/systems"
 THIRD = ("hangs_some", "big_reply", "slow_writes", "flapping")
-LEARNED = Path.home() / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
+LEARNED = HERE.parent.parent / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
 
 
