@@ -167,3 +167,52 @@ def test_ini_settings_that_start_with_a_bracket_stay_settings(tmp_path):
     (tmp_path / "logs.log").write_text("2026-12-26T18:43:26Z ERROR pay timeout\n", encoding="utf-8")
     found = open_all(tmp_path)
     assert found.settings["app.conf"].startswith("[database]") and _status(found, "app.conf") == PROCESSED
+
+
+@pytest.fixture
+def small_limits(monkeypatch):
+    """The limits of a large bundle, at a size a test can make: files over 200 kB are streamed and 20 kB of lines are kept."""
+    from ingest.anything import sources, stream
+    monkeypatch.setattr(sources, "LARGEST", 200_000)
+    monkeypatch.setattr(stream, "KEPT_BYTES", 20_000)
+    monkeypatch.setattr(stream, "IMPORTANT_BYTES", 8_000)
+    monkeypatch.setattr(stream, "INDEX_EVERY", 10_000)
+
+
+def test_a_file_too_large_to_hold_is_streamed_whole_requests_are_kept_and_the_manifest_says_so(small_limits, tmp_path):
+    formats.large("requests", tmp_path / "spans.jsonl", 600_000, SYSTEMS)
+    found = open_all(tmp_path)
+    entry = found.files["spans.jsonl"]
+    every = [json.loads(x) for x in (tmp_path / "spans.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert entry["status"] == "partially processed" and entry["lines_read"] == len(every) and entry["kept_one_in"] > 1
+    per_trace = Counter(s["trace"] for s in every)
+    kept = Counter(s["trace"] for s in found.spans)
+    assert kept and all(kept[t] == per_trace[t] for t in kept)  # a request is kept with all its spans or not at all
+    assert len(entry["index"]) > 10 and all(e["time"] for e in entry["index"])
+
+
+def test_warnings_and_errors_are_kept_before_ordinary_lines(small_limits, tmp_path):
+    lines = [f"2026-12-26T18:{i // 60 % 60:02d}:{i % 60:02d}Z INFO  shop served /items/{i}" for i in range(6000)]
+    lines[4321] = "2026-12-26T19:12:01Z ERROR pay connection refused by ledger"
+    (tmp_path / "app.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    found = open_all(tmp_path)
+    assert found.files["app.log"]["status"] == "partially processed"
+    assert any("connection refused by ledger" in text for text, _ in found.texts)
+
+
+def test_a_time_range_is_read_again_in_full_from_the_index(small_limits, tmp_path):
+    from ingest.anything.stream import read_large, read_range
+    lines = [f"2026-12-26T{10 + i // 3600:02d}:{i // 60 % 60:02d}:{i % 60:02d}Z INFO  shop served /items/{i}" for i in range(20000)]
+    (tmp_path / "app.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    _, what = read_large(tmp_path / "app.log")
+    window = read_range(tmp_path / "app.log", what["index"], "2026-12-26T12:00:00", "2026-12-26T12:09:59").decode().splitlines()
+    assert window == [x for x in lines if "T12:0" in x]
+
+
+def test_a_small_archive_that_unpacks_past_the_limit_is_streamed_when_it_is_one_packed_file(small_limits, tmp_path):
+    import gzip
+    text = "".join(f"2026-12-26T18:00:{i % 60:02d}Z WARN shop slow /items/{i}\n" for i in range(30000))
+    (tmp_path / "app.log.gz").write_bytes(gzip.compress(text.encode()))
+    assert (tmp_path / "app.log.gz").stat().st_size < 200_000
+    found = open_all(tmp_path)
+    assert found.files["app.log.gz"]["status"] == "partially processed" and found.files["app.log.gz"]["lines_read"] == 30000

@@ -150,3 +150,31 @@ def messy(folder: Path, out: Path) -> Path:
         z.writestr("zeros.log", b"\0" * 210_000_000)  # 210 MB of nothing in a few hundred kB
     (out / "small.zip").write_bytes(bomb.getvalue())
     return out
+
+
+def large(shape: str, out: Path, size: int, systems: Path) -> Path:
+    """A file of `size` bytes or a little more, made of the recordings over and over, each copy later in time and with its own request ids.
+    shape: requests (one span a line, JSON) or lines (a text log, one line a record, about 1 in 50 a warning or error)."""
+    folders = sorted(f for f in systems.iterdir() if (f / "traces.jsonl").exists())
+    written, copy = 0, 0
+    with out.open("w", encoding="utf-8") as f:
+        while written < size:
+            for folder in folders:
+                shift = copy * 86_400.0
+                if shape == "requests":
+                    for x in (folder / "traces.jsonl").read_text(encoding="utf-8").splitlines():
+                        s = json.loads(x)
+                        line = json.dumps(dict(s, trace=f"{folder.name}-{copy}-{s['trace']}", start=round(s["start"] + shift, 3))) + "\n"
+                        written += f.write(line)
+                else:
+                    for x in (folder / "logs.jsonl").read_text(encoding="utf-8").splitlines():
+                        r = json.loads(x)
+                        at = datetime.fromtimestamp(r["time"] + shift, timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+                        for n in range(int(r.get("count") or 1)):
+                            written += f.write(f"{at} {r['level']:5} {r['service']} {r['message']}\n")
+                    for i in range(60):
+                        written += f.write(f"{datetime.fromtimestamp(1798300000 + shift + i, timezone.utc).isoformat()} INFO  {folder.name} request served in {i % 17} ms path=/api/v1/items/{i}\n")
+                if written >= size:
+                    break
+            copy += 1
+    return out

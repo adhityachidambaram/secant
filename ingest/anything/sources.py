@@ -17,7 +17,7 @@ from typing import Any
 
 import yaml
 
-from . import cloud, meaning, spans
+from . import cloud, meaning, spans, stream
 from .times import STAMP, moment
 
 LARGEST, MOST_FILES, DEEPEST = 50_000_000, 2_000, 12
@@ -56,6 +56,7 @@ class Found:
     files: dict[str, dict] = field(default_factory=dict)  # the ingestion manifest: one entry per file, with what became of it
     seen: dict[str, str] = field(default_factory=dict)  # checksum of content: the first file that held it
     repeated_spans: int = 0  # requests found more than once and kept once
+    streamed: dict[str, dict] = field(default_factory=dict)  # files too large to hold: what was read, what was kept, and an index for ranges
 
     def mark(self, name: str, status: str, kind: str = "", note: str = "", **more: Any) -> None:
         entry = self.files.setdefault(name, dict(file=name))
@@ -110,8 +111,15 @@ def _one(name: str, file: Path, found: Found) -> Iterator[tuple[str, bytes, Path
     if file.suffix.lower() in (".duckdb", ".parquet"):
         found.databases.append(file)
         found.mark(name, PROCESSED, "database", bytes=size)
-    elif size > (most := 4 * LARGEST if kind_of(name, _head(file)) in ("zip", "tar", "tar.gz") else LARGEST):  # an archive may be as large as what it may unpack to
-        found.mark(name, MANUAL, "", f"larger than {most // 1_000_000} MB", bytes=size)
+    elif size > 4 * LARGEST and (kind := kind_of(name, _head(file))) in ("zip", "tar", "tar.gz"):  # an archive may be as large as what it may unpack to
+        found.mark(name, MANUAL, kind, f"an archive larger than {4 * LARGEST // 1_000_000} MB", bytes=size)
+    elif size > LARGEST and not kind_of(name, _head(file)) in ("zip", "tar", "tar.gz"):
+        if b"\0" in _head(file)[:4096] and not _head(file).startswith(b"\x1f\x8b"):
+            found.mark(name, UNSUPPORTED, "binary", "not text", bytes=size)
+            return
+        body, what = stream.read_large(file)
+        found.streamed[name] = what
+        yield name, body, file
     else:
         yield from _unpacked_archive(name, file.read_bytes(), found, 0, file)
 
@@ -225,7 +233,9 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
         except (OSError, EOFError) as exc:
             found.mark(name, CORRUPTED, "gz", f"damaged: {exc}"[:160])
             return
-        if len(content) > LARGEST:
+        if len(content) > LARGEST and real is not None:  # small when packed, too large to hold once unpacked: read it as a stream
+            content, found.streamed[name] = stream.read_large(real)
+        elif len(content) > LARGEST:
             content = content[:LARGEST]
             found.mark(name, PARTIAL, "gz", f"only the first {LARGEST // 1_000_000} MB once unpacked were read")
         place = place.with_suffix("") if place.suffix.lower() in (".gz", ".gzip") else place
@@ -251,6 +261,11 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
     if (len(found.records), len(found.texts), len(found.spans), len(found.samples), len(found.queries), len(found.settings)) == (*before[:4], len(found.queries), len(found.settings)) and kind not in ("query", "settings", "note"):
         if status == PROCESSED:
             found.mark(name, IRRELEVANT, kind, "nothing in it bears on an incident")
+        return
+    if name in found.streamed:
+        what = found.streamed[name]
+        errors = f", 1 in {what['warnings_and_errors_kept_one_in']} of the warnings and errors" if what.get("warnings_and_errors_kept_one_in", 1) > 1 else ""
+        found.mark(name, PARTIAL, kind, f"too large to hold: {what['lines_read']:,} lines read, {what['lines_kept']:,} kept (1 in {what['kept_one_in']} of the ordinary lines{errors}); the index can read any time range again", **what)
         return
     broken = len(found.not_read) > before[4] and status == PROCESSED
     if damaged or broken:

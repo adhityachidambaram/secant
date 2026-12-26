@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -523,6 +523,7 @@ class _Reading:
         (out / "logs.jsonl").write_text("\n".join(json.dumps(self._masked(e)) for e in entries), encoding="utf-8")
         if readings:
             (out / "telemetry.csv").write_text(self._masked(readings), encoding="utf-8")
+        self._whole_window(alert)
         if self.found.spans:  # names, times and status numbers only: nothing a request said is kept
             (out / "traces.jsonl").write_text("\n".join(json.dumps(s) for s in sorted(self.found.spans, key=lambda s: (s["start"], s["trace"]))) + "\n", encoding="utf-8")
         self._put(out / "manifest.json", manifest(self.found))
@@ -530,6 +531,32 @@ class _Reading:
         self._put(out / "source.json", dict(read=self.path.name, understood={k: len(v) for k, v in sorted(self.of.items())} | {"log lines": len(self.log), "commits": len(self.commits), "queries": len(self.found.queries), "spans": len(self.found.spans), "readings": len(self.found.samples)},
                                             assumed=list(dict.fromkeys([*self.assumed, *measured.assumed])), not_used=[*self.found.not_read, *left], left_over=sum(self.unused.values()), not_available=[*self.missing, *problems]))
         return out
+
+    def _whole_window(self, alert: dict) -> None:
+        """A file too large to hold was thinned; around the alert nothing is thinned: that part is read again in full with the file's index."""
+        from .stream import KEPT_BYTES, read_range
+        began = alert.get("started_at") or alert["fired_at"]
+        clock = lambda text: datetime.fromisoformat(text).replace(tzinfo=timezone.utc).timestamp()
+        start, end = moment(clock(began) - 1800), moment(clock(alert["fired_at"]) + 900)
+        for name, what in self.found.streamed.items():
+            if what["shape"] not in ("requests", "readings") or not (file := self._real(name)):
+                continue
+            window = read_range(file, what["index"], start, end)
+            if len(window) > 4 * KEPT_BYTES:
+                self.assumed.append(f"{name}: the half hour before the alert is itself too large to hold; it stays thinned")
+                continue
+            text = window.decode("utf-8", "replace")
+            if what["shape"] == "readings":
+                self.found.samples += spans.prometheus_text(text)
+            elif got := spans.spans_in([json.loads(x) for x in text.splitlines() if x.strip()]):
+                self.found.spans += got[1]
+            kept = {(s["trace"], s["service"], round(s["start"], 4), round(s["seconds"], 4)): s for s in self.found.spans}
+            self.found.spans = list(kept.values())
+            what["window_read_in_full"] = self.found.files[name]["window_read_in_full"] = [start, end]
+
+    def _real(self, name: str) -> Path | None:
+        file = self.path / name if self.path.is_dir() else self.path
+        return file if file.is_file() else None
 
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
         return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)

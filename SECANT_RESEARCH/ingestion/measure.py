@@ -4,6 +4,7 @@
                                                                           ingest/anything, and scored with train_ranker's own steps: the rows must match
   python SECANT_RESEARCH/ingestion/measure.py whole --shape otlp          each recording as a raw bundle, through read_any and investigate: is the
                                                                           service it names the faulty one? (no step of it learns from these)
+  python SECANT_RESEARCH/ingestion/measure.py large --bytes 1100000000   a 1.1 GB span file, too large to hold, read under a fixed memory ceiling
   python SECANT_RESEARCH/ingestion/measure.py speed --copies N            one bundle of N recordings in all formats, inside a tar.gz: seconds, records a
                                                                           second, and the largest memory the reading took
 Results go to SECANT_RESEARCH/reports/ingestion.json."""
@@ -86,6 +87,34 @@ def whole(low: int, high: int, shape: str) -> dict:
     return {g: dict(c) for g, c in sorted(count.items())}
 
 
+def large(size: int, folder_name: str) -> dict:
+    """A bundle with one span file of `size` bytes, too large to hold, and one recording's alert, scrape and logs; the recording's own requests are one
+    copy among many in the large file. Read through read_any and investigate in a process of its own: seconds, peak memory, and whether the
+    recording's requests around the alert were all kept and the faulty service named."""
+    folder = SYSTEMS / folder_name
+    with tempfile.TemporaryDirectory(dir=Path.home()) as tmp:
+        bundle = Path(tmp) / "bundle"
+        bundle.mkdir()
+        formats.large("requests", bundle / "spans.jsonl", size, SYSTEMS)
+        (bundle / "metrics.prom").write_text(formats.prometheus(folder), encoding="utf-8")
+        (bundle / "alertmanager.json").write_text(json.dumps(formats.alertmanager(folder)), encoding="utf-8")
+        shutil.copy(folder / "logs.jsonl", bundle / "logs.jsonl")
+        code = ("import json, sys, time; from pathlib import Path; from ingest.anything.assemble import read_any; from secant_court import court; "
+                "s = time.perf_counter(); out = read_any(Path(sys.argv[1]), Path(sys.argv[2])); a = court.investigate(out); took = time.perf_counter() - s; "
+                "m = json.loads((out / 'manifest.json').read_text()); e = next(f for f in m['files'] if f['file'] == 'spans.jsonl'); "
+                "got = [json.loads(x) for x in (out / 'traces.jsonl').read_text().splitlines()]; "
+                "print(json.dumps(dict(seconds=round(took, 1), note=e['note'], window_read_in_full=e.get('window_read_in_full'), spans_written=len(got), root=a.get('root'), "
+                "traces=sorted({s['trace'] for s in got if s['trace'].startswith(sys.argv[3] + '-0-')}), "
+                "peak_rss_mb=round(int(next(x for x in open('/proc/self/status') if x.startswith('VmHWM')).split()[1]) / 1024))))")
+        import subprocess
+        done = subprocess.run([sys.executable, "-c", code, str(bundle), str(Path(tmp) / "evidence"), folder.name], capture_output=True, text=True, cwd=ROOT.parent, check=True)
+        got = json.loads(done.stdout.strip().splitlines()[-1])
+        mine = {json.loads(x)["trace"] for x in (folder / "traces.jsonl").read_text(encoding="utf-8").splitlines()}
+        kept = {t.split("-", 2)[2] for t in got.pop("traces")}
+        truth = json.loads((folder / "truth.json").read_text(encoding="utf-8"))
+        return got | dict(file_mb=round(size / 1e6), requests_of_the_recording_kept=f"{len(kept & mine)} of {len(mine)}", faulty=truth["node"])
+
+
 def _read_alone(bundle: Path) -> dict:
     """Read the bundle in a process of its own, so the memory counted is the reading's alone."""
     code = ("import json, sys, time; from pathlib import Path; from ingest.anything.sources import manifest, open_all; "
@@ -125,7 +154,9 @@ def speed(copies: int, shape: str) -> dict:
 
 def main() -> None:
     ask = argparse.ArgumentParser()
-    ask.add_argument("step", choices=("same", "speed", "whole"))
+    ask.add_argument("step", choices=("same", "speed", "whole", "large"))
+    ask.add_argument("--bytes", type=int, default=1_100_000_000)
+    ask.add_argument("--system", default="s2012_crashes")
     ask.add_argument("--seeds", default="2000-2137")
     ask.add_argument("--copies", type=int, default=50)
     ask.add_argument("--shape", choices=("tgz", "otlp", "prom", "jaeger", "zipkin"), default="tgz")
@@ -134,6 +165,8 @@ def main() -> None:
     if a.step == "same":
         low, high = map(int, a.seeds.split("-"))
         report[f"same rows, seeds {a.seeds}"] = result = same(low, high)
+    elif a.step == "large":
+        report[f"large file, {a.bytes} bytes"] = result = large(a.bytes, a.system)
     elif a.step == "whole":
         low, high = map(int, a.seeds.split("-"))
         report[f"whole path, {a.shape}, seeds {a.seeds}"] = result = whole(low, high, a.shape)
