@@ -1,0 +1,220 @@
+{
+ "run": "s0187_slow_wire",
+ "kind": "slow_wire",
+ "seed": 187,
+ "part": "learn",
+ "node": "identity",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.2008730134617746,
+  "lost": 0.18866538967576885
+ },
+ "system": {
+  "names": [
+   "planner",
+   "policies",
+   "identity",
+   "coupons",
+   "tax",
+   "seats",
+   "audit",
+   "shipping",
+   "settlement",
+   "geo"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "shipping": [],
+   "settlement": [],
+   "geo": []
+  },
+  "roles": {
+   "planner": "front",
+   "policies": "middle",
+   "identity": "middle",
+   "coupons": "middle",
+   "tax": "middle",
+   "seats": "middle",
+   "audit": "middle",
+   "shipping": "store",
+   "settlement": "partner",
+   "geo": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.27,
+ "fault_on": 1798301472.922,
+ "fault_off": 1798301488.922,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

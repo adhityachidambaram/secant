@@ -1,0 +1,247 @@
+{
+ "run": "s2061_number_limit",
+ "kind": "number_limit",
+ "seed": 2061,
+ "part": "test",
+ "node": "pricing",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "archive",
+   "ledger",
+   "identity",
+   "session",
+   "warehouse",
+   "planner",
+   "returns",
+   "notify",
+   "rates",
+   "pricing",
+   "inventory"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [],
+   "inventory": []
+  },
+  "roles": {
+   "archive": "front",
+   "ledger": "middle",
+   "identity": "middle",
+   "session": "middle",
+   "warehouse": "middle",
+   "planner": "middle",
+   "returns": "middle",
+   "notify": "middle",
+   "rates": "middle",
+   "pricing": "store",
+   "inventory": "store"
+  },
+  "says": {
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.31,
+ "fault_on": 1798310935.657,
+ "fault_off": 1798310951.657,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

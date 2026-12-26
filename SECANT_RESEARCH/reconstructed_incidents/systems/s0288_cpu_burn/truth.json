@@ -1,0 +1,150 @@
+{
+ "run": "s0288_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 288,
+ "part": "learn",
+ "node": "translate",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "tax",
+   "wishlist",
+   "notify",
+   "pricing",
+   "mailer",
+   "translate",
+   "coupons"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "mailer": [],
+   "translate": [],
+   "coupons": []
+  },
+  "roles": {
+   "tax": "front",
+   "wishlist": "middle",
+   "notify": "middle",
+   "pricing": "middle",
+   "mailer": "store",
+   "translate": "partner",
+   "coupons": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.81,
+ "fault_on": 1798303852.752,
+ "fault_off": 1798303868.751,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

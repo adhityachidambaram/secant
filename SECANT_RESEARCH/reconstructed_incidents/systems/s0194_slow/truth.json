@@ -1,0 +1,159 @@
+{
+ "run": "s0194_slow",
+ "kind": "slow",
+ "seed": 194,
+ "part": "learn",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.16436107163898284
+ },
+ "system": {
+  "names": [
+   "stream",
+   "pricing",
+   "customs",
+   "notify",
+   "policies",
+   "settlement",
+   "invoice",
+   "reports"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "invoice": [],
+   "reports": []
+  },
+  "roles": {
+   "stream": "front",
+   "pricing": "middle",
+   "customs": "middle",
+   "notify": "middle",
+   "policies": "middle",
+   "settlement": "store",
+   "invoice": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.33,
+ "fault_on": 1798301513.584,
+ "fault_off": 1798301529.583,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

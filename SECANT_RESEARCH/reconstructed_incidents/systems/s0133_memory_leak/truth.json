@@ -1,0 +1,190 @@
+{
+ "run": "s0133_memory_leak",
+ "kind": "memory_leak",
+ "seed": 133,
+ "part": "learn",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "media",
+   "notify",
+   "invoice",
+   "rates",
+   "session",
+   "wishlist",
+   "courier"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [],
+   "courier": []
+  },
+  "roles": {
+   "tokens": "front",
+   "media": "middle",
+   "notify": "middle",
+   "invoice": "middle",
+   "rates": "middle",
+   "session": "middle",
+   "wishlist": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.62,
+ "fault_on": 1798301071.536,
+ "fault_off": 1798301087.534,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

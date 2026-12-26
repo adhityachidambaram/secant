@@ -1,0 +1,217 @@
+{
+ "run": "s2042_nothing",
+ "kind": "nothing",
+ "seed": 2042,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "coupons",
+   "warehouse",
+   "tax",
+   "courier",
+   "claims",
+   "returns",
+   "geo",
+   "invoice",
+   "reports",
+   "search"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [],
+   "reports": [],
+   "search": []
+  },
+  "roles": {
+   "coupons": "front",
+   "warehouse": "middle",
+   "tax": "middle",
+   "courier": "middle",
+   "claims": "middle",
+   "returns": "middle",
+   "geo": "middle",
+   "invoice": "store",
+   "reports": "store",
+   "search": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.27,
+ "fault_on": 1798310811.801,
+ "fault_off": 1798310827.801,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

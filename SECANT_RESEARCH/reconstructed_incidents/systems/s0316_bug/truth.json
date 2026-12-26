@@ -1,0 +1,166 @@
+{
+ "run": "s0316_bug",
+ "kind": "bug",
+ "seed": 316,
+ "part": "learn",
+ "node": "tariffs",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.36028928909867663,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "invoice",
+   "rates",
+   "meters",
+   "mailer",
+   "tariffs",
+   "tokens"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "tokens": []
+  },
+  "roles": {
+   "ledger": "front",
+   "invoice": "middle",
+   "rates": "middle",
+   "meters": "middle",
+   "mailer": "middle",
+   "tariffs": "store",
+   "tokens": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.65,
+ "fault_on": 1798303981.608,
+ "fault_off": 1798303997.606,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

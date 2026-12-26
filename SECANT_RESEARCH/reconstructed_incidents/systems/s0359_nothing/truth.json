@@ -1,0 +1,242 @@
+{
+ "run": "s0359_nothing",
+ "kind": "nothing",
+ "seed": 359,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "checkin",
+   "settlement",
+   "mailer",
+   "fraud",
+   "readings",
+   "rates",
+   "index",
+   "warehouse",
+   "tickets",
+   "tax",
+   "audit"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tickets": [],
+   "tax": [],
+   "audit": []
+  },
+  "roles": {
+   "checkin": "front",
+   "settlement": "middle",
+   "mailer": "middle",
+   "fraud": "middle",
+   "readings": "middle",
+   "rates": "middle",
+   "index": "middle",
+   "warehouse": "middle",
+   "tickets": "store",
+   "tax": "partner",
+   "audit": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.63,
+ "fault_on": 1798304222.258,
+ "fault_off": 1798304238.259,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

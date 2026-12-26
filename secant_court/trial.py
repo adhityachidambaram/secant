@@ -10,7 +10,7 @@ from .repair import RESTORED, weigh
 from .replay import was_replayed
 from .telemetry import LEAD_SECONDS, rank, seconds
 from .undo import NO_PROOF, find_undos, join_quiet_edits
-from .words import family, only_gives, quotes_error, seconds_between, signature, tokens
+from .words import bond, family, only_gives, quotes_error, seconds_between, signature, tokens
 
 CLOCK_SKEW_S = 120
 _WRITES = re.compile(r"\b(truncate|delete from|drop table|overwrote|overwrite|insert into|reloaded|replaced)\b", re.I)
@@ -63,6 +63,9 @@ class Trial:
             for name in self.case.disable:
                 s.tests.pop(name, None)
             _judge(self.case, s)
+        if fits := self.case.only_one_that_fits():
+            _judge(self.case, fits)
+        for s in self.case.suspects.values():
             self.b.ctx.tell("suspect", id=s.id, verdict=s.verdict)
 
     def _try(self, s: Suspect) -> None:
@@ -98,6 +101,8 @@ class Trial:
             return (SUPPORTS, f"on the path via {on_path[0]}"), on_path
         if written:
             return (SUPPORTS, f"its job's own log says it wrote to {written[0]}, which the path reads"), on_path
+        if s.kind == "change" and self.b.used_by.get(s.target) == [] and not jobs:
+            return (CLEARED, f"no job uses {s.target}, as stated in used_by.json"), on_path
         if s.kind == "change":
             words = tokens(s.summary)
             if entry := next((e for e, w in zip(self.trouble, self._words) if len(words & w) >= 2), None):
@@ -172,17 +177,19 @@ class Trial:
         def reached(job: str) -> bool:
             return job in reach or bool(reach & b.ancestors(job))
         errors = [(r["job"], r["error"]) for r in case.bad_runs if reached(r["job"])] + [(e["node"], e["msg"]) for e in self.trouble if reached(e["node"])]
-        found = next(((job, text, how) for job, text in errors if (how := case.tied(s, text))), None)
+        found = [(job, text, how) for job, text in errors if (how := case.tied(s, text))]
         if not found:
             return
-        job, text, how = found
+        job, text, how = max(found, key=lambda f: bond(s.summary, f[1]))
         first_seen = min((r["start"] for r in b.runs if r["error"] and quotes_error(s.summary, r["error"])), default=None)
         if quotes_error(s.summary, text) and first_seen and s.at < first_seen:
             s.tests["LINK"] = (NOT_TESTABLE, "the change quotes an error before that error ever happened; quoted text is not a mechanism")
             b.flags.append(f"{s.id}: text quotes an error that had not happened yet (possible misdirection)")
             return
-        s.model_link, s.linked_job = how == "model", job
+        s.model_link, s.linked_job, s.bond = how == "model", job, bond(s.summary, text)
         s.tests["LINK"] = (SUPPORTS, f"{'a model proposed this link, not proof: ' if s.model_link else ''}the change names what the error on {job} names")
+        if not s.linked:
+            s.tests["LINK"] = (SUPPORTS, f"the change shares {'a single word' if s.bond >= 1 else 'no word, only its subject,'} with the error on {job}: a hint")
         if s.says("T3") == CLEARED and job in {r["job"] for r in case.bad_runs}:
             # a change can break access to healthy data (an index, credentials, a path): content checks cannot clear it
             s.tests["T3"] = (NOT_TESTABLE, "its data looks healthy, but the failing job's error names it; it may break access, not content")

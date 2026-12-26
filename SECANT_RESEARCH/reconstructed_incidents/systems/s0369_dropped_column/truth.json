@@ -1,0 +1,172 @@
+{
+ "run": "s0369_dropped_column",
+ "kind": "dropped_column",
+ "seed": 369,
+ "part": "learn",
+ "node": "claims",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "profile",
+   "stream",
+   "fares",
+   "meters",
+   "documents",
+   "tokens",
+   "claims",
+   "invoice"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "documents",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [],
+   "invoice": []
+  },
+  "roles": {
+   "profile": "front",
+   "stream": "middle",
+   "fares": "middle",
+   "meters": "middle",
+   "documents": "middle",
+   "tokens": "middle",
+   "claims": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.31,
+ "fault_on": 1798304265.14,
+ "fault_off": 1798304281.14,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

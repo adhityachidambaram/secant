@@ -1,0 +1,160 @@
+{
+ "run": "s0264_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 264,
+ "part": "learn",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "documents",
+   "feed",
+   "meters",
+   "shipping",
+   "translate",
+   "reviews",
+   "tax"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "feed",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [],
+   "reviews": [],
+   "tax": []
+  },
+  "roles": {
+   "documents": "front",
+   "feed": "middle",
+   "meters": "middle",
+   "shipping": "middle",
+   "translate": "store",
+   "reviews": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.36,
+ "fault_on": 1798303728.582,
+ "fault_off": 1798303744.582,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

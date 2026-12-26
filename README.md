@@ -124,14 +124,14 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 
 | Measured | Result | On |
 |---|---|---|
-| Cause named | **617 of 663** (93.1%) | New incidents, built by us from a seed never used before |
-| Cause named without a ledger | **597 of 663** (90.0%) | The same incidents, with the ledger taken away |
-| Right when it was sure | **415 of 416** (99.8%) | The same incidents, with the ledger: answers at MEDIUM or HIGH confidence |
+| Cause named | **618 of 663** (93.2%) | New incidents, built by us from a seed never used before |
+| Cause named without a ledger | **600 of 663** (90.5%) | The same incidents, with the ledger taken away |
+| Right when it was sure | **416 of 417** (99.8%) | The same incidents, with the ledger: answers at MEDIUM or HIGH confidence |
 | Innocent changes blamed | **1 of 663** | The same incidents, with the ledger |
 | Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
 | Faulty service named first | **362 of 375** (96.5%) | Public failures in three systems, from RCAEval, measurements only. The ranking rule was developed on them |
 | Faulty service named first, blind | **86 of 90** (95.6%) | More public failures in one of these systems, with the rule frozen before they were downloaded |
-| Automatic tests passed | **621 of 621** | Run again by GitHub on every push |
+| Automatic tests passed | **738 of 738** | Run again by GitHub on every push |
 
 <!-- end -->
 
@@ -251,7 +251,7 @@ A whole project, watched every night, needs one file, `secant.yaml`, and read ac
 | Running it | [Setup](docs/setup.md), [demo script](docs/demo.md), [runbook](docs/runbook.md) |
 | Checking it | [Design document](docs/design_document.pdf), [benchmarks](docs/benchmarks.md), [testing](docs/testing.md), [questions and answers](docs/questions.md), [slides](docs/secant_slides.pdf) |
 | Building on it | [Architecture](docs/architecture.md), [features](docs/features.md), [API](docs/api.md), [database](docs/database.md), [adding a failure class](docs/adding_a_failure_class.md) |
-| Its sources | [Research and data](docs/research.md), [third-party software](THIRD_PARTY.md) |
+| Its sources | [Research and data](docs/research.md), [incident research](SECANT_RESEARCH/README.md), [third-party software](THIRD_PARTY.md) |
 | How it got here | [Audit of the first version](docs/01_project_intelligence_report.md), [plan](docs/02_transformation_plan.md), [ledger of changes](docs/transformation_ledger.md) |
 
 <details>
@@ -268,6 +268,7 @@ service/  report/                  API and database, the page as one file
 frontend/  web/                    the console: its source, and the built pages that are served
 playbooks/     one YAML file per failure class
 demo/  bench/  bundles/  tests/     a company to break, incidents with answers, samples, tests
+SECANT_RESEARCH/                   published incidents, rebuilt failures, outside data, scores
 ```
 
 </details>

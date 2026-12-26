@@ -1,0 +1,31 @@
+{
+ "run": "permission_revoked_1",
+ "kind": "permission_revoked",
+ "seed": 1,
+ "node": "stock",
+ "also": [],
+ "origin": "10",
+ "failure_class": 5,
+ "shows_in": "error",
+ "seen_at": "stock",
+ "causal_chain": [
+  "stock gets a wrong key",
+  "database refuses it",
+  "orders fail"
+ ],
+ "fault": {
+  "key": "rotated"
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 19.31,
+ "fault_on": 1798295751.041,
+ "fault_off": 1798295771.041,
+ "first_sample": 1798295728.041,
+ "last_sample": 1798295778.041,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

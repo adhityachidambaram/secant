@@ -1,0 +1,216 @@
+{
+ "run": "s1040_number_limit",
+ "kind": "number_limit",
+ "seed": 1040,
+ "part": "test",
+ "node": "notify",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "currency",
+   "mailer",
+   "seats",
+   "returns",
+   "archive",
+   "coupons",
+   "feed",
+   "notify",
+   "geo",
+   "ranking"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "geo": [],
+   "ranking": []
+  },
+  "roles": {
+   "currency": "front",
+   "mailer": "middle",
+   "seats": "middle",
+   "returns": "middle",
+   "archive": "middle",
+   "coupons": "middle",
+   "feed": "middle",
+   "notify": "store",
+   "geo": "partner",
+   "ranking": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.34,
+ "fault_on": 1798306131.64,
+ "fault_off": 1798306147.641,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

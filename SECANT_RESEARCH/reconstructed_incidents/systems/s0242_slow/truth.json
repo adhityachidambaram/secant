@@ -1,0 +1,184 @@
+{
+ "run": "s0242_slow",
+ "kind": "slow",
+ "seed": 242,
+ "part": "learn",
+ "node": "courier",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.31301662090083143
+ },
+ "system": {
+  "names": [
+   "planner",
+   "checkin",
+   "courier",
+   "readings",
+   "documents",
+   "stream",
+   "fares",
+   "mailer",
+   "seats"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "fares": [],
+   "mailer": [],
+   "seats": []
+  },
+  "roles": {
+   "planner": "front",
+   "checkin": "middle",
+   "courier": "middle",
+   "readings": "middle",
+   "documents": "middle",
+   "stream": "middle",
+   "fares": "store",
+   "mailer": "partner",
+   "seats": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.48,
+ "fault_on": 1798303606.604,
+ "fault_off": 1798303622.604,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

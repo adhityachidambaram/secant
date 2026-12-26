@@ -1,0 +1,250 @@
+{
+ "run": "s1136_slots_held",
+ "kind": "slots_held",
+ "seed": 1136,
+ "part": "test",
+ "node": "returns",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.0488819109556533
+ },
+ "system": {
+  "names": [
+   "notify",
+   "tax",
+   "invoice",
+   "readings",
+   "identity",
+   "documents",
+   "index",
+   "profile",
+   "suggestions",
+   "returns",
+   "claims"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "claims",
+     0.6,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "returns",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "returns": [],
+   "claims": []
+  },
+  "roles": {
+   "notify": "front",
+   "tax": "middle",
+   "invoice": "middle",
+   "readings": "middle",
+   "identity": "middle",
+   "documents": "middle",
+   "index": "middle",
+   "profile": "middle",
+   "suggestions": "middle",
+   "returns": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.33,
+ "fault_on": 1798306798.14,
+ "fault_off": 1798306814.14,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

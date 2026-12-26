@@ -1,0 +1,156 @@
+{
+ "run": "s0127_slow_wire",
+ "kind": "slow_wire",
+ "seed": 127,
+ "part": "learn",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.12672517746021886,
+  "lost": 0.1837794724724859
+ },
+ "system": {
+  "names": [
+   "geo",
+   "audit",
+   "meters",
+   "tickets",
+   "documents",
+   "fraud",
+   "checkin"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "fraud": [],
+   "checkin": []
+  },
+  "roles": {
+   "geo": "front",
+   "audit": "middle",
+   "meters": "middle",
+   "tickets": "middle",
+   "documents": "middle",
+   "fraud": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.72,
+ "fault_on": 1798301037.249,
+ "fault_off": 1798301053.25,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

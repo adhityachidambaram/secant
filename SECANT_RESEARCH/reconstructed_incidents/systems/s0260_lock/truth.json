@@ -1,0 +1,195 @@
+{
+ "run": "s0260_lock",
+ "kind": "lock",
+ "seed": 260,
+ "part": "learn",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6521721602791927
+ },
+ "system": {
+  "names": [
+   "seats",
+   "warehouse",
+   "courier",
+   "planner",
+   "archive",
+   "wishlist",
+   "claims",
+   "loyalty",
+   "identity"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [],
+   "identity": []
+  },
+  "roles": {
+   "seats": "front",
+   "warehouse": "middle",
+   "courier": "middle",
+   "planner": "middle",
+   "archive": "middle",
+   "wishlist": "middle",
+   "claims": "middle",
+   "loyalty": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.3,
+ "fault_on": 1798303689.219,
+ "fault_off": 1798303705.219,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

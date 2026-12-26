@@ -10,6 +10,9 @@ next to nothing beside what another node gained: an idle node that wakes up slow
 A node whose answers get lost on the way has sent them already and hardly looks slower, while its callers wait. It is found one step further on:
 all its requests, typical and slowest, take clearly longer, and still less than the leading node needs on a good day.
 
+Where services report failures, stop sending readings, write new errors or lose time in recorded requests, the signs are weighed by what was
+learned from failures with a known culprit, see signs.py.
+
 Telemetry shows where a fault sits, never why, and nothing here can be undone on a copy. So it supports a suspect and never convicts one,
 and an incident with nothing but telemetry stays at MEDIUM at best."""
 from __future__ import annotations
@@ -19,18 +22,24 @@ import re
 import statistics
 from bisect import bisect_left
 from dataclasses import dataclass, field, replace
-from datetime import datetime, timezone
 from math import exp, inf, isfinite, log
 from pathlib import Path
 
+from .paths import Path as Way
+from .paths import moment as seconds
+from .paths import tells
+from .said import Said
+from .signs import CLEAR, OWN, SILENT, WAITING, beliefs, certain, failing, jumped_alone, rose_clearly, signs
+
 FILE = "telemetry.csv"
-OWN = ("cpu", "mem", "disk", "socket", "net", "pool", "connection", "queue")  # a node's own resources
-WAITING = ("latency", "duration", "response", "-time", "wait", "delay", "lag")  # time spent, which rises in the callers as well
 BEFORE, AFTER, IN_A_ROW = 10, 3, 3
 OUT_OF_RANGE = 6.0
-CLEAR_RISE = log(4 / 3)  # a third above the usual level
+SWINGS = 2.0
+BEYOND = 1.25  # times the largest swing it held in healthy times
+CLEAR_RISE = CLEAR
 OWN_SHARE = 1 / 2  # of the largest rise, in logarithms: what a node's own resources have to show to explain it
 SMALL = 1 / 20  # of what the node with the most gained in the same measure: less is next to nothing, however large the ratio
+ALWAYS = 0.9  # of the readings before the incident: a node that skips more than the rest is not missed when it is silent
 LEAD_SECONDS = 1800  # readings are compared with the time before the half hour that led up to the first failure
 
 
@@ -51,9 +60,12 @@ class Move:
     spreads: float
     since: float | None
     out: bool
+    jump: float = 0.0  # logarithm of its highest reading since then against the highest one ever before, however short
 
     @property
     def text(self) -> str:
+        if self.measure == SILENT:
+            return f"{self.level:.0%} of its readings are missing"
         if not self.usual:
             return f"{self.measure} went from 0 to {self.level:.3g}"
         return f"{self.measure} rose to {exp(self.rise):.1f} times its usual level" if self.rise else f"{self.measure} moved {self.spreads:.0f} usual spreads"
@@ -70,6 +82,8 @@ class Reading:
     out: list[str] = field(default_factory=list)
     own_rise: float = 0.0
     waits: list[Move] = field(default_factory=list)  # time spent, from the typical request to the slowest
+    belief: float | None = None  # its share, where the learned signs decide
+    sure: bool = False  # and enough of it, with a plain sign, to be named alone
 
     @property
     def slowed(self) -> float:
@@ -78,14 +92,6 @@ class Reading:
     @property
     def rise(self) -> float:
         return max(self.own_rise, self.slowed)
-
-
-def seconds(text: str) -> float:
-    try:
-        return float(text)
-    except ValueError:
-        at = datetime.fromisoformat(text)
-        return (at if at.tzinfo else at.replace(tzinfo=timezone.utc)).timestamp()
 
 
 def _number(text: str | None) -> float | None:
@@ -123,7 +129,11 @@ def _usual(values: list[float | None], cut: int) -> tuple[float, float, float] |
 
 
 def _far(values: list[float | None], cut: int, usual: tuple[float, float, float]) -> list[bool]:
-    return [v is not None and abs(v - usual[1]) / _spread(usual) > OUT_OF_RANGE for v in values[cut:]]
+    """Out of range is what lies further from the usual level than the fixed limit and than this service has ever stayed in healthy times."""
+    away = [abs(v - usual[1]) / _spread(usual) if v is not None else 0.0 for v in values]
+    held = max((min(away[i:i + IN_A_ROW]) for i in range(cut - IN_A_ROW + 1)), default=0.0)
+    limit = max(OUT_OF_RANGE, BEYOND * held)
+    return [a > limit for a in away[cut:]]
 
 
 def _spread(usual: tuple[float, float, float]) -> float:
@@ -137,12 +147,19 @@ def _start(far: list[bool]) -> int | None:
 
 
 def _move(measure: str, values: list[float | None], cut: int, usual: tuple[float, float, float], began: int, start: float | None, out: bool) -> Move:
-    """It rose when three in four readings lie above three in four of those from before."""
+    """It rose when three in four readings lie above three in four of those from before, and twice as far up as it went by itself in healthy times."""
     held = _held(values[began:]) or _held(values[cut:])
     low, level, _ = statistics.quantiles(held, n=4, method="inclusive") if len(held) > 1 else held * 3
     scale = usual[1] or max(_held(values[:cut]))
-    rise = 0.0 if low <= usual[2] or scale < 0 else log(level / scale) if scale else inf
-    return Move(measure, usual[1], level, max(rise, 0.0), abs(level - usual[1]) / _spread(usual), start, out)
+    rise = 0.0 if low <= usual[2] or scale < 0 or level <= _swing(_held(values[:cut]), len(held), usual[1]) else log(level / scale) if scale else inf
+    top, before = max(_held(values[cut:])), max(_held(values[:cut]))
+    return Move(measure, usual[1], level, max(rise, 0.0), abs(level - usual[1]) / _spread(usual), start, out, max(log(top / before), 0.0) if top > 0 and before > 0 else 0.0)
+
+
+def _swing(before: list[float], length: int, usual: float) -> float:
+    """The level a rise has to pass: the highest one that a stretch of healthy readings of the same length had, taken twice as far from the usual."""
+    n = max(IN_A_ROW, min(length, len(before) // 4))
+    return usual + SWINGS * (max(statistics.median(before[i:i + n]) for i in range(0, max(len(before) - n, 0) + 1, max(n // 4, 1))) - usual)
 
 
 def _of(words: tuple[str, ...], move: Move) -> bool:
@@ -173,14 +190,61 @@ def levels(t: Telemetry, since: float) -> dict[str, list[Move]]:
         node, measure = split_name(name)
         start = t.times[starts[name]] if name in starts else None
         moves.setdefault(node, []).append(_move(measure, t.series[name], cut, found, began, start, sum(far[name]) >= IN_A_ROW))
+    for node, gone in _silences(t, cut).items():
+        moves.setdefault(node, []).append(gone)
     return moves
 
 
-def rank(t: Telemetry, since: float) -> list[Reading]:
-    return order(levels(t, since))
+def _silences(t: Telemetry, cut: int) -> dict[str, Move]:
+    """Nodes that always sent something before and then nothing at all, several times in a row, while others still did."""
+    sent: dict[str, list[bool]] = {}
+    for name, values in t.series.items():
+        node = split_name(name)[0]
+        sent[node] = [a or v is not None for a, v in zip(sent.get(node) or [False] * len(values), values)]
+    anyone = [any(row) for row in zip(*sent.values())]
+    found = {}
+    for node, there in sent.items():
+        before, after = there[:cut], [(i, s) for i, s in enumerate(there[cut:], cut) if anyone[i]]
+        start = _start([not s for _, s in after])
+        if len(before) >= BEFORE and sum(before) >= ALWAYS * len(before) and start is not None:
+            missing = sum(not s for _, s in after) / len(after)
+            found[node] = Move(SILENT, 0.0, missing, 0.0, 0.0, t.times[after[start][0]], True)
+    return found
 
 
-def order(moves: dict[str, list[Move]]) -> list[Reading]:
+def rank(t: Telemetry | None, since: float, said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> list[Reading]:
+    return order(levels(t, since) if t else {}, said, ways)
+
+
+def speaks(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> bool:
+    """Is there more to go by than waiting and resources? Failures, silence, requests that lose time or fail, and a service that was stopped or
+    started always are. New errors in the logs and a short jump are where the readings leave it open: a clear rise is not overruled by lines that many services write."""
+    if failing(moves) or any(m.measure == SILENT for found in moves.values() for m in found) or tells(ways) or any(s.down or s.up for s in (said or {}).values()):
+        return True
+    first = next(iter(order_by_rule(moves)), None)
+    return not (first and rose_clearly(moves[first.node])) and bool(any(s.trouble for s in (said or {}).values()) or jumped_alone(moves))
+
+
+def order(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> list[Reading]:
+    """Nodes from most to least likely to hold the fault. Where failures, silence, new errors or requests speak, the learned worth of the signs
+    decides, and the rule is one of them. A service that is only known from log lines or requests is weighed as well."""
+    nodes = order_by_rule(moves)
+    if not speaks(moves, said, ways):
+        return nodes
+    heard = [Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False) for n in also_known(said, ways) if n not in moves]
+    rows, fails = signs(moves | {r.node: [] for r in heard}, nodes[0].node if nodes else None, said, ways), failing(moves)
+    share = beliefs(rows)
+    told = [replace(r, belief=share[r.node], sure=certain(rows[r.node], share[r.node]), **(dict(move=fails[r.node], own=False) if r.node in fails and not r.rise else {})) for r in nodes + heard]
+    return sorted(told, key=lambda r: -r.belief)
+
+
+def also_known(said: dict[str, Said] | None, ways: dict[str, Way] | None) -> list[str]:
+    """Services with trouble in their log lines, those that went down or came up, those they blame, and those that requests pass through."""
+    troubled = {n: s for n, s in (said or {}).items() if s.trouble}
+    return sorted({*troubled, *(n for n, s in (said or {}).items() if s.down or s.up), *(other for s in troubled.values() for other in s.blames), *(ways or {})})
+
+
+def order_by_rule(moves: dict[str, list[Move]]) -> list[Reading]:
     """Nodes from most to least likely to hold the fault. Where nothing rose clearly, the node that moved by the most usual spreads leads."""
     most: dict[str, float] = {}
     for m in (m for found in moves.values() for m in found if m.rise >= CLEAR_RISE):

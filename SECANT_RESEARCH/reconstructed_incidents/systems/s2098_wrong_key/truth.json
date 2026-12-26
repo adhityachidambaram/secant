@@ -1,0 +1,240 @@
+{
+ "run": "s2098_wrong_key",
+ "kind": "wrong_key",
+ "seed": 2098,
+ "part": "test",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "policies",
+   "calendar",
+   "planner",
+   "tariffs",
+   "luggage",
+   "profile",
+   "checkin",
+   "session",
+   "basket",
+   "settlement"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "settlement": []
+  },
+  "roles": {
+   "policies": "front",
+   "calendar": "middle",
+   "planner": "middle",
+   "tariffs": "middle",
+   "luggage": "middle",
+   "profile": "middle",
+   "checkin": "middle",
+   "session": "middle",
+   "basket": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.73,
+ "fault_on": 1798311184.361,
+ "fault_off": 1798311200.361,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

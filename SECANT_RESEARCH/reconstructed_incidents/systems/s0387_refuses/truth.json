@@ -1,0 +1,220 @@
+{
+ "run": "s0387_refuses",
+ "kind": "refuses",
+ "seed": 387,
+ "part": "learn",
+ "node": "checkin",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6328788709556271
+ },
+ "system": {
+  "names": [
+   "rates",
+   "planner",
+   "inventory",
+   "stream",
+   "invoice",
+   "session",
+   "archive",
+   "luggage",
+   "checkin",
+   "tariffs"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [],
+   "tariffs": []
+  },
+  "roles": {
+   "rates": "front",
+   "planner": "middle",
+   "inventory": "middle",
+   "stream": "middle",
+   "invoice": "middle",
+   "session": "middle",
+   "archive": "middle",
+   "luggage": "middle",
+   "checkin": "store",
+   "tariffs": "store"
+  },
+  "says": {
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.77,
+ "fault_on": 1798304353.448,
+ "fault_off": 1798304369.448,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

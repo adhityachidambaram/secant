@@ -1,0 +1,150 @@
+{
+ "run": "s0254_slow",
+ "kind": "slow",
+ "seed": 254,
+ "part": "learn",
+ "node": "luggage",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5307665281676285
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "fraud",
+   "tariffs",
+   "fares",
+   "luggage",
+   "inventory",
+   "mailer"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "inventory": [],
+   "mailer": []
+  },
+  "roles": {
+   "checkin": "front",
+   "fraud": "middle",
+   "tariffs": "middle",
+   "fares": "middle",
+   "luggage": "middle",
+   "inventory": "store",
+   "mailer": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.86,
+ "fault_on": 1798303687.425,
+ "fault_off": 1798303703.425,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,182 @@
+{
+ "run": "s0250_busy",
+ "kind": "busy",
+ "seed": 250,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "archive",
+   "reports",
+   "seats",
+   "currency",
+   "tickets",
+   "geo",
+   "courier",
+   "warehouse"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [],
+   "courier": [],
+   "warehouse": []
+  },
+  "roles": {
+   "archive": "front",
+   "reports": "middle",
+   "seats": "middle",
+   "currency": "middle",
+   "tickets": "middle",
+   "geo": "store",
+   "courier": "store",
+   "warehouse": "store"
+  },
+  "says": {
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.92,
+ "fault_on": 1798303647.753,
+ "fault_off": 1798303663.753,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

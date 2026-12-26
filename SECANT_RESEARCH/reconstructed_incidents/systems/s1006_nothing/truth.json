@@ -1,0 +1,242 @@
+{
+ "run": "s1006_nothing",
+ "kind": "nothing",
+ "seed": 1006,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "ledger",
+   "coupons",
+   "luggage",
+   "suggestions",
+   "audit",
+   "partner",
+   "invoice",
+   "shipping",
+   "media",
+   "profile",
+   "archive"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "media": [],
+   "profile": [],
+   "archive": []
+  },
+  "roles": {
+   "ledger": "front",
+   "coupons": "middle",
+   "luggage": "middle",
+   "suggestions": "middle",
+   "audit": "middle",
+   "partner": "middle",
+   "invoice": "middle",
+   "shipping": "middle",
+   "media": "store",
+   "profile": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.74,
+ "fault_on": 1798305923.02,
+ "fault_off": 1798305939.02,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

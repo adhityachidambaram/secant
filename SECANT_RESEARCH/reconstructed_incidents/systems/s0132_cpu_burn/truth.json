@@ -1,0 +1,196 @@
+{
+ "run": "s0132_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 132,
+ "part": "learn",
+ "node": "mailer",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "tokens",
+   "ranking",
+   "stream",
+   "search",
+   "pricing",
+   "partner",
+   "customs",
+   "mailer"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "customs": [],
+   "mailer": []
+  },
+  "roles": {
+   "ledger": "front",
+   "tokens": "middle",
+   "ranking": "middle",
+   "stream": "middle",
+   "search": "middle",
+   "pricing": "middle",
+   "partner": "middle",
+   "customs": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.67,
+ "fault_on": 1798301046.178,
+ "fault_off": 1798301062.177,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

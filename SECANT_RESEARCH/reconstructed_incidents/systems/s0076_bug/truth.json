@@ -1,0 +1,261 @@
+{
+ "run": "s0076_bug",
+ "kind": "bug",
+ "seed": 76,
+ "part": "learn",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7699834519843723,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "identity",
+   "ranking",
+   "calendar",
+   "loyalty",
+   "readings",
+   "basket",
+   "notify",
+   "documents",
+   "checkin",
+   "media",
+   "planner"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "media": [],
+   "planner": []
+  },
+  "roles": {
+   "identity": "front",
+   "ranking": "middle",
+   "calendar": "middle",
+   "loyalty": "middle",
+   "readings": "middle",
+   "basket": "middle",
+   "notify": "middle",
+   "documents": "middle",
+   "checkin": "middle",
+   "media": "store",
+   "planner": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.0,
+ "fault_on": 1798300758.288,
+ "fault_off": 1798300774.288,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

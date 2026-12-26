@@ -1,0 +1,170 @@
+{
+ "run": "s0295_slow_wire",
+ "kind": "slow_wire",
+ "seed": 295,
+ "part": "learn",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.3005146285358362,
+  "lost": 0.18989258955903754
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "notify",
+   "billing",
+   "profile",
+   "audit",
+   "search",
+   "reports",
+   "tariffs"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     3
+    ]
+   ],
+   "search": [],
+   "reports": [],
+   "tariffs": []
+  },
+  "roles": {
+   "invoice": "front",
+   "notify": "middle",
+   "billing": "middle",
+   "profile": "middle",
+   "audit": "middle",
+   "search": "store",
+   "reports": "store",
+   "tariffs": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.1,
+ "fault_on": 1798303893.376,
+ "fault_off": 1798303909.376,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,257 @@
+{
+ "run": "s0214_busy",
+ "kind": "busy",
+ "seed": 214,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "warehouse",
+   "shipping",
+   "rates",
+   "suggestions",
+   "planner",
+   "calendar",
+   "index",
+   "fares",
+   "tariffs",
+   "readings",
+   "loyalty"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [],
+   "readings": [],
+   "loyalty": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "shipping": "middle",
+   "rates": "middle",
+   "suggestions": "middle",
+   "planner": "middle",
+   "calendar": "middle",
+   "index": "middle",
+   "fares": "middle",
+   "tariffs": "store",
+   "readings": "partner",
+   "loyalty": "store"
+  },
+  "says": {
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.68,
+ "fault_on": 1798301632.805,
+ "fault_off": 1798301648.805,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

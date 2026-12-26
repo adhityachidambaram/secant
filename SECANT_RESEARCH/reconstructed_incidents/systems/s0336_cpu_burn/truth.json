@@ -1,0 +1,165 @@
+{
+ "run": "s0336_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 336,
+ "part": "learn",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "profile",
+   "fraud",
+   "rates",
+   "shipping",
+   "tariffs",
+   "planner",
+   "mailer"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "planner": [],
+   "mailer": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "profile": "middle",
+   "fraud": "middle",
+   "rates": "middle",
+   "shipping": "middle",
+   "tariffs": "store",
+   "planner": "partner",
+   "mailer": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.87,
+ "fault_on": 1798304099.393,
+ "fault_off": 1798304115.393,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

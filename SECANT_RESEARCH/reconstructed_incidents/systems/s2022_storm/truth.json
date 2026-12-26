@@ -1,0 +1,185 @@
+{
+ "run": "s2022_storm",
+ "kind": "storm",
+ "seed": 2022,
+ "part": "test",
+ "node": "search",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "repeat": 8
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "seats",
+   "readings",
+   "search",
+   "identity",
+   "invoice",
+   "fares",
+   "coupons"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "coupons": []
+  },
+  "roles": {
+   "mailer": "front",
+   "seats": "middle",
+   "readings": "middle",
+   "search": "middle",
+   "identity": "middle",
+   "invoice": "middle",
+   "fares": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.89,
+ "fault_on": 1798310653.933,
+ "fault_off": 1798310669.932,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

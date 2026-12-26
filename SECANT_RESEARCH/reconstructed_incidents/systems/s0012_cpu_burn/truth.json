@@ -1,0 +1,225 @@
+{
+ "run": "s0012_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 12,
+ "part": "learn",
+ "node": "mailer",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "seats",
+   "luggage",
+   "courier",
+   "shipping",
+   "session",
+   "profile",
+   "warehouse",
+   "mailer",
+   "claims",
+   "policies",
+   "invoice"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "claims": [],
+   "policies": [],
+   "invoice": []
+  },
+  "roles": {
+   "seats": "front",
+   "luggage": "middle",
+   "courier": "middle",
+   "shipping": "middle",
+   "session": "middle",
+   "profile": "middle",
+   "warehouse": "middle",
+   "mailer": "middle",
+   "claims": "store",
+   "policies": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.06,
+ "fault_on": 1798300393.963,
+ "fault_off": 1798300409.963,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

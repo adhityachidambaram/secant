@@ -1,0 +1,176 @@
+{
+ "run": "s1083_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 1083,
+ "part": "test",
+ "node": "fraud",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "meters",
+   "courier",
+   "basket",
+   "documents",
+   "policies",
+   "search",
+   "fraud"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [],
+   "fraud": []
+  },
+  "roles": {
+   "ledger": "front",
+   "meters": "middle",
+   "courier": "middle",
+   "basket": "middle",
+   "documents": "middle",
+   "policies": "middle",
+   "search": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.65,
+ "fault_on": 1798306430.584,
+ "fault_off": 1798306446.584,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

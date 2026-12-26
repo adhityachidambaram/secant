@@ -1,0 +1,209 @@
+{
+ "run": "s2072_slow",
+ "kind": "slow",
+ "seed": 2072,
+ "part": "test",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5490823435159897
+ },
+ "system": {
+  "names": [
+   "planner",
+   "translate",
+   "calendar",
+   "settlement",
+   "tokens",
+   "billing",
+   "archive",
+   "tax",
+   "rates",
+   "notify"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "archive",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [],
+   "rates": [],
+   "notify": []
+  },
+  "roles": {
+   "planner": "front",
+   "translate": "middle",
+   "calendar": "middle",
+   "settlement": "middle",
+   "tokens": "middle",
+   "billing": "middle",
+   "archive": "middle",
+   "tax": "store",
+   "rates": "store",
+   "notify": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.39,
+ "fault_on": 1798311015.345,
+ "fault_off": 1798311031.345,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

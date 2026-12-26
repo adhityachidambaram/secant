@@ -1,0 +1,147 @@
+{
+ "run": "s2065_nothing",
+ "kind": "nothing",
+ "seed": 2065,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tax",
+   "claims",
+   "ledger",
+   "session",
+   "profile",
+   "meters",
+   "invoice"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "profile": [],
+   "meters": [],
+   "invoice": []
+  },
+  "roles": {
+   "tax": "front",
+   "claims": "middle",
+   "ledger": "middle",
+   "session": "middle",
+   "profile": "store",
+   "meters": "partner",
+   "invoice": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.23,
+ "fault_on": 1798310947.709,
+ "fault_off": 1798310963.71,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

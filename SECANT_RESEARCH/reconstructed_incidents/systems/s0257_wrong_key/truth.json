@@ -1,0 +1,174 @@
+{
+ "run": "s0257_wrong_key",
+ "kind": "wrong_key",
+ "seed": 257,
+ "part": "learn",
+ "node": "archive",
+ "role": "front",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "archive",
+   "identity",
+   "profile",
+   "stream",
+   "coupons",
+   "calendar",
+   "planner",
+   "translate"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "translate",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "calendar": [],
+   "planner": [],
+   "translate": []
+  },
+  "roles": {
+   "archive": "front",
+   "identity": "middle",
+   "profile": "middle",
+   "stream": "middle",
+   "coupons": "middle",
+   "calendar": "store",
+   "planner": "partner",
+   "translate": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.7,
+ "fault_on": 1798303688.176,
+ "fault_off": 1798303704.185,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

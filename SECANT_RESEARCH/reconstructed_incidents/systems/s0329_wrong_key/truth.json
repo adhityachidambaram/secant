@@ -1,0 +1,170 @@
+{
+ "run": "s0329_wrong_key",
+ "kind": "wrong_key",
+ "seed": 329,
+ "part": "learn",
+ "node": "meters",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "currency",
+   "stream",
+   "meters",
+   "planner",
+   "partner",
+   "fraud",
+   "geo"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [],
+   "geo": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "currency": "middle",
+   "stream": "middle",
+   "meters": "middle",
+   "planner": "middle",
+   "partner": "middle",
+   "fraud": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.79,
+ "fault_on": 1798304061.653,
+ "fault_off": 1798304077.654,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

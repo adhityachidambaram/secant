@@ -1,0 +1,230 @@
+{
+ "run": "s0145_memory_leak",
+ "kind": "memory_leak",
+ "seed": 145,
+ "part": "learn",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "claims",
+   "tickets",
+   "stream",
+   "notify",
+   "planner",
+   "ranking",
+   "documents",
+   "geo",
+   "luggage"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "geo": [],
+   "luggage": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "claims": "middle",
+   "tickets": "middle",
+   "stream": "middle",
+   "notify": "middle",
+   "planner": "middle",
+   "ranking": "middle",
+   "documents": "middle",
+   "geo": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.85,
+ "fault_on": 1798301121.279,
+ "fault_off": 1798301137.28,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

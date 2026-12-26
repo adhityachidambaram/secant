@@ -1,0 +1,168 @@
+{
+ "run": "s2019_nothing",
+ "kind": "nothing",
+ "seed": 2019,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "customs",
+   "meters",
+   "planner",
+   "documents",
+   "mailer",
+   "index",
+   "reports"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "index": [],
+   "reports": []
+  },
+  "roles": {
+   "customs": "front",
+   "meters": "middle",
+   "planner": "middle",
+   "documents": "middle",
+   "mailer": "middle",
+   "index": "store",
+   "reports": "store"
+  },
+  "says": {
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.16,
+ "fault_on": 1798310648.679,
+ "fault_off": 1798310664.679,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

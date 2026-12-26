@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-27",
+ "passed": true,
+ "problems": 0,
+ "checks": {
+  "required_files": {
+   "problems": []
+  },
+  "incidents": {
+   "checked": 303,
+   "problems": [],
+   "with_date": 299,
+   "levels": {
+    "1": 174,
+    "2": 128,
+    "3": 1
+   }
+  },
+  "files": {
+   "listed": 1269,
+   "present": 1269,
+   "problems": [],
+   "published_checksum_matched": 702
+  },
+  "scenarios": {
+   "reconstructed": 140,
+   "synthetic": 702,
+   "problems": [],
+   "parts": {
+    "validation": 110,
+    "train": 194,
+    "test": 514,
+    "set aside: its parents are in different parts": 24
+   }
+  },
+  "faults_visible": {
+   "visible": 51,
+   "unproven": [],
+   "problems": []
+  },
+  "secrets": {
+   "files": 4029,
+   "problems": []
+  }
+ },
+ "rows": {
+  "master_incident_catalog.csv": 303,
+  "github_repository_catalog.csv": 60,
+  "research_paper_catalog.csv": 62,
+  "dataset_inventory.csv": 17,
+  "normalised_incidents.jsonl": 303,
+  "reconstruction_manifest.jsonl": 140,
+  "synthetic_scenario_manifest.jsonl": 702,
+  "download_manifest.csv": 1299
+ },
+ "set_aside": {
+  "total": 110,
+  "by_reason": {
+   "duplicate": 1,
+   "corrupted": 2,
+   "unusable": 31,
+   "unclear": 46,
+   "not_acquired": 30
+  },
+  "list": "metadata/quarantine.json"
+ },
+ "not_checked": [
+  "whether a second reader would name the same cause",
+  "whether the abstracts of the papers agree with the full papers",
+  "dates where the page prints no year, noted in metadata/date_notes.json"
+ ]
+}

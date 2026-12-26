@@ -40,14 +40,20 @@ def _without_secrets(text: str) -> str:
     return _NAMED_SECRET.sub(" ", text) if text and "<REDACTED_" in text else text or ""
 
 
+def _shared(change_text: str, error_text: str) -> set[str]:
+    """Words match on their first five letters, so their form does not hide a link. A masked credential describes no change, so it is dropped first,
+    and a small number stands in too many texts to say anything."""
+    both = {_key(w) for w in tokens(_without_secrets(change_text))} & {_key(w) for w in tokens(_without_secrets(error_text))}
+    return {w for w in both if not (w.isdigit() and len(w) < 4)}
+
+
 def shares_a_word(change_text: str, error_text: str) -> bool:
-    """Words match on their first five letters, so their form does not hide a link. A masked credential describes no change, so it is dropped first."""
-    return bool({_key(w) for w in tokens(_without_secrets(change_text))} & {_key(w) for w in tokens(_without_secrets(error_text))})
+    return bool(_shared(change_text, error_text))
 
 
-def linked(change_text: str, error_text: str) -> bool:
-    """Does the change mention what the error mentions, in the same words or in words of the same playbook?"""
-    return shares_a_word(change_text, error_text) or bool(_concepts(_without_secrets(change_text)) & _concepts(_without_secrets(error_text)))
+def bond(change_text: str, error_text: str) -> float:
+    """How closely a change names what the error names: the number of shared words, and a half where both speak of the same playbook."""
+    return len(_shared(change_text, error_text)) + 0.5 * bool(_concepts(_without_secrets(change_text)) & _concepts(_without_secrets(error_text)))
 
 
 def only_gives(change_text: str, error_text: str) -> bool:

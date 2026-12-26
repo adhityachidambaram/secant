@@ -1,0 +1,210 @@
+{
+ "run": "s2021_one_at_a_time",
+ "kind": "one_at_a_time",
+ "seed": 2021,
+ "part": "test",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_at_a_time": 0.06680370717127808
+ },
+ "system": {
+  "names": [
+   "meters",
+   "returns",
+   "settlement",
+   "warehouse",
+   "seats",
+   "policies",
+   "media",
+   "planner",
+   "tax"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [],
+   "tax": []
+  },
+  "roles": {
+   "meters": "front",
+   "returns": "middle",
+   "settlement": "middle",
+   "warehouse": "middle",
+   "seats": "middle",
+   "policies": "middle",
+   "media": "middle",
+   "planner": "store",
+   "tax": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.77,
+ "fault_on": 1798310649.078,
+ "fault_off": 1798310665.078,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

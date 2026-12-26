@@ -1,0 +1,152 @@
+{
+ "run": "s0238_busy",
+ "kind": "busy",
+ "seed": 238,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "meters",
+   "tickets",
+   "profile",
+   "audit",
+   "session",
+   "loyalty",
+   "tax",
+   "tariffs"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [],
+   "tax": [],
+   "tariffs": []
+  },
+  "roles": {
+   "meters": "front",
+   "tickets": "middle",
+   "profile": "middle",
+   "audit": "middle",
+   "session": "middle",
+   "loyalty": "store",
+   "tax": "partner",
+   "tariffs": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.19,
+ "fault_on": 1798303606.632,
+ "fault_off": 1798303622.632,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,139 @@
+{
+ "run": "s1065_memory_leak",
+ "kind": "memory_leak",
+ "seed": 1065,
+ "part": "test",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "billing",
+   "settlement",
+   "session",
+   "feed",
+   "tokens",
+   "reviews"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [],
+   "tokens": [],
+   "reviews": []
+  },
+  "roles": {
+   "fraud": "front",
+   "billing": "middle",
+   "settlement": "middle",
+   "session": "middle",
+   "feed": "store",
+   "tokens": "store",
+   "reviews": "store"
+  },
+  "says": {
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.14,
+ "fault_on": 1798306308.416,
+ "fault_off": 1798306324.416,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

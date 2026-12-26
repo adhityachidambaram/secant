@@ -1,0 +1,162 @@
+{
+ "run": "s0107_nothing",
+ "kind": "nothing",
+ "seed": 107,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "seats",
+   "customs",
+   "courier",
+   "fraud",
+   "luggage",
+   "currency",
+   "readings",
+   "shipping"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "customs",
+     0.6,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [],
+   "readings": [],
+   "shipping": []
+  },
+  "roles": {
+   "seats": "front",
+   "customs": "middle",
+   "courier": "middle",
+   "fraud": "middle",
+   "luggage": "middle",
+   "currency": "store",
+   "readings": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.25,
+ "fault_on": 1798300917.853,
+ "fault_off": 1798300933.854,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

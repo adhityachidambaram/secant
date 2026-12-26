@@ -1,0 +1,169 @@
+{
+ "run": "s2023_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 2023,
+ "part": "test",
+ "node": "index",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "mailer",
+   "media",
+   "session",
+   "profile",
+   "wishlist",
+   "calendar",
+   "index"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "calendar": [],
+   "index": []
+  },
+  "roles": {
+   "luggage": "front",
+   "mailer": "middle",
+   "media": "middle",
+   "session": "middle",
+   "profile": "middle",
+   "wishlist": "store",
+   "calendar": "partner",
+   "index": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.62,
+ "fault_on": 1798310655.849,
+ "fault_off": 1798310671.85,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

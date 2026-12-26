@@ -1,0 +1,210 @@
+{
+ "run": "s2137_storm",
+ "kind": "storm",
+ "seed": 2137,
+ "part": "test",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "repeat": 11
+ },
+ "system": {
+  "names": [
+   "claims",
+   "fares",
+   "identity",
+   "pricing",
+   "profile",
+   "customs",
+   "feed",
+   "reports",
+   "coupons",
+   "rates"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [],
+   "rates": []
+  },
+  "roles": {
+   "claims": "front",
+   "fares": "middle",
+   "identity": "middle",
+   "pricing": "middle",
+   "profile": "middle",
+   "customs": "middle",
+   "feed": "middle",
+   "reports": "middle",
+   "coupons": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.65,
+ "fault_on": 1798311446.377,
+ "fault_off": 1798311462.377,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

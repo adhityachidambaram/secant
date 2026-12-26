@@ -1,0 +1,183 @@
+{
+ "run": "s0370_busy",
+ "kind": "busy",
+ "seed": 370,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "search",
+   "notify",
+   "mailer",
+   "wishlist",
+   "readings",
+   "audit",
+   "tickets",
+   "tokens"
+  ],
+  "calls": {
+   "search": [
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "tickets": [],
+   "tokens": []
+  },
+  "roles": {
+   "search": "front",
+   "notify": "middle",
+   "mailer": "middle",
+   "wishlist": "middle",
+   "readings": "middle",
+   "audit": "middle",
+   "tickets": "store",
+   "tokens": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.89,
+ "fault_on": 1798304270.224,
+ "fault_off": 1798304286.242,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

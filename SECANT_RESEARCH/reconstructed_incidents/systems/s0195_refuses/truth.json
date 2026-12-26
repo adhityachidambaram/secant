@@ -1,0 +1,199 @@
+{
+ "run": "s0195_refuses",
+ "kind": "refuses",
+ "seed": 195,
+ "part": "learn",
+ "node": "archive",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6560301581589743
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "seats",
+   "pricing",
+   "billing",
+   "basket",
+   "shipping",
+   "archive",
+   "reports",
+   "warehouse"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [],
+   "reports": [],
+   "warehouse": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "seats": "middle",
+   "pricing": "middle",
+   "billing": "middle",
+   "basket": "middle",
+   "shipping": "middle",
+   "archive": "store",
+   "reports": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.4,
+ "fault_on": 1798301514.676,
+ "fault_off": 1798301530.677,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

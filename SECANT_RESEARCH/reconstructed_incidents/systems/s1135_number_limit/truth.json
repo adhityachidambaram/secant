@@ -1,0 +1,161 @@
+{
+ "run": "s1135_number_limit",
+ "kind": "number_limit",
+ "seed": 1135,
+ "part": "test",
+ "node": "mailer",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "geo",
+   "session",
+   "basket",
+   "fraud",
+   "mailer",
+   "tickets",
+   "checkin"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "tickets": [],
+   "checkin": []
+  },
+  "roles": {
+   "invoice": "front",
+   "geo": "middle",
+   "session": "middle",
+   "basket": "middle",
+   "fraud": "middle",
+   "mailer": "store",
+   "tickets": "partner",
+   "checkin": "store"
+  },
+  "says": {
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.68,
+ "fault_on": 1798306795.061,
+ "fault_off": 1798306811.061,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

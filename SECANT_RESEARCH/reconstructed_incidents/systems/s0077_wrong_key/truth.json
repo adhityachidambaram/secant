@@ -1,0 +1,145 @@
+{
+ "run": "s0077_wrong_key",
+ "kind": "wrong_key",
+ "seed": 77,
+ "part": "learn",
+ "node": "reports",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "returns",
+   "luggage",
+   "coupons",
+   "reports",
+   "planner",
+   "partner",
+   "reviews"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "partner": [],
+   "reviews": []
+  },
+  "roles": {
+   "returns": "front",
+   "luggage": "middle",
+   "coupons": "middle",
+   "reports": "middle",
+   "planner": "middle",
+   "partner": "store",
+   "reviews": "store"
+  },
+  "says": {
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.97,
+ "fault_on": 1798300788.192,
+ "fault_off": 1798300804.191,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

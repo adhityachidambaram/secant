@@ -1,0 +1,147 @@
+{
+ "run": "s0299_nothing",
+ "kind": "nothing",
+ "seed": 299,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "mailer",
+   "ledger",
+   "ranking",
+   "courier",
+   "shipping",
+   "settlement",
+   "checkin"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "shipping": [],
+   "settlement": [],
+   "checkin": []
+  },
+  "roles": {
+   "mailer": "front",
+   "ledger": "middle",
+   "ranking": "middle",
+   "courier": "middle",
+   "shipping": "store",
+   "settlement": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.2,
+ "fault_on": 1798303895.522,
+ "fault_off": 1798303911.525,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

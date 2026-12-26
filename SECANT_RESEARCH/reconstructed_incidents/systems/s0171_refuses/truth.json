@@ -1,0 +1,184 @@
+{
+ "run": "s0171_refuses",
+ "kind": "refuses",
+ "seed": 171,
+ "part": "learn",
+ "node": "tokens",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.7648465536168452
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "tax",
+   "billing",
+   "readings",
+   "luggage",
+   "media",
+   "tokens",
+   "claims",
+   "feed"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "tokens": [],
+   "claims": [],
+   "feed": []
+  },
+  "roles": {
+   "invoice": "front",
+   "tax": "middle",
+   "billing": "middle",
+   "readings": "middle",
+   "luggage": "middle",
+   "media": "middle",
+   "tokens": "store",
+   "claims": "store",
+   "feed": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.32,
+ "fault_on": 1798301390.211,
+ "fault_off": 1798301406.211,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

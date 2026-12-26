@@ -1,0 +1,39 @@
+{
+ "run": "retry_storm_2",
+ "kind": "retry_storm",
+ "seed": 2,
+ "node": "bank",
+ "also": [
+  "payments"
+ ],
+ "origin": "88",
+ "failure_class": 7,
+ "shows_in": "workload",
+ "seen_at": "bank",
+ "causal_chain": [
+  "bank refuses calls",
+  "payments tries many times without a pause",
+  "bank gets far more calls"
+ ],
+ "fault": {
+  "refuse": 0.9
+ },
+ "second": [
+  "payments",
+  {
+   "tries": 15,
+   "pause": 0.0
+  }
+ ],
+ "surge": 1,
+ "requests_per_second": 16.39,
+ "fault_on": 1798295979.605,
+ "fault_off": 1798295999.605,
+ "first_sample": 1798295956.605,
+ "last_sample": 1798296006.635,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

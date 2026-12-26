@@ -2,8 +2,9 @@
 
 A full-evidence folder holds what the platform already records: alert.json, jobs.json, runs.json, changes.json,
 metrics.json, sql.json, ledger.json, logs.jsonl and a read-only copy of the tables in snapshot.duckdb. With it the Court
-can undo a change and replay the result, which is what lets it prove a cause. Every file except alert.json is optional:
-a missing one becomes missing evidence, never a guess.
+can undo a change and replay the result, which is what lets it prove a cause. used_by.json may add which jobs use a part of
+the platform that is on no map, such as {"dns-provider": ["load_orders"], "grafana": []}. Every file except alert.json is
+optional: a missing one becomes missing evidence, never a guess.
 """
 from __future__ import annotations
 

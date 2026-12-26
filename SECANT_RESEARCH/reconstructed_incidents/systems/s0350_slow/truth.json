@@ -1,0 +1,200 @@
+{
+ "run": "s0350_slow",
+ "kind": "slow",
+ "seed": 350,
+ "part": "learn",
+ "node": "ledger",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.49434759469337564
+ },
+ "system": {
+  "names": [
+   "translate",
+   "seats",
+   "tokens",
+   "ledger",
+   "warehouse",
+   "index",
+   "calendar",
+   "returns",
+   "reports"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "returns": [],
+   "reports": []
+  },
+  "roles": {
+   "translate": "front",
+   "seats": "middle",
+   "tokens": "middle",
+   "ledger": "middle",
+   "warehouse": "middle",
+   "index": "middle",
+   "calendar": "middle",
+   "returns": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.67,
+ "fault_on": 1798304180.57,
+ "fault_off": 1798304196.57,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

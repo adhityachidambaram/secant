@@ -1,0 +1,200 @@
+{
+ "run": "s1072_lock",
+ "kind": "lock",
+ "seed": 1072,
+ "part": "test",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6062289142075026
+ },
+ "system": {
+  "names": [
+   "fares",
+   "search",
+   "ledger",
+   "media",
+   "checkin",
+   "index",
+   "wishlist",
+   "courier",
+   "reports",
+   "fraud"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reports",
+     0.6,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [],
+   "fraud": []
+  },
+  "roles": {
+   "fares": "front",
+   "search": "middle",
+   "ledger": "middle",
+   "media": "middle",
+   "checkin": "middle",
+   "index": "middle",
+   "wishlist": "middle",
+   "courier": "middle",
+   "reports": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.22,
+ "fault_on": 1798306375.633,
+ "fault_off": 1798306391.632,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

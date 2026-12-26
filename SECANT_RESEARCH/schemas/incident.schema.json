@@ -1,0 +1,432 @@
+{
+ "$defs": {
+  "Reading": {
+   "additionalProperties": false,
+   "description": "Our words. Never presented as a quotation.",
+   "properties": {
+    "root_cause": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Root Cause"
+    },
+    "trigger": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Trigger"
+    },
+    "failure_classes": {
+     "items": {
+      "type": "integer"
+     },
+     "title": "Failure Classes",
+     "type": "array"
+    },
+    "failure_subtype": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Failure Subtype"
+    },
+    "causal_chain": {
+     "default": [],
+     "items": {
+      "type": "string"
+     },
+     "title": "Causal Chain",
+     "type": "array"
+    },
+    "mechanism": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Mechanism"
+    },
+    "cause_certainty": {
+     "enum": [
+      "stated",
+      "preliminary",
+      "suspected",
+      "partial",
+      "not_stated"
+     ],
+     "title": "Cause Certainty",
+     "type": "string"
+    },
+    "read_by_hand": {
+     "title": "Read By Hand",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "root_cause",
+    "failure_classes",
+    "failure_subtype",
+    "cause_certainty",
+    "read_by_hand"
+   ],
+   "title": "Reading",
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "properties": {
+  "incident_id": {
+   "pattern": "^INC-[0-9a-f]{12}$",
+   "title": "Incident Id",
+   "type": "string"
+  },
+  "source_id": {
+   "title": "Source Id",
+   "type": "string"
+  },
+  "source_url": {
+   "pattern": "^https?://",
+   "title": "Source Url",
+   "type": "string"
+  },
+  "source_type": {
+   "enum": [
+    "official_postmortem",
+    "official_status_feed",
+    "secondary_report"
+   ],
+   "title": "Source Type",
+   "type": "string"
+  },
+  "primary_or_secondary": {
+   "enum": [
+    "primary",
+    "secondary"
+   ],
+   "title": "Primary Or Secondary",
+   "type": "string"
+  },
+  "evidence_level": {
+   "enum": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Evidence Level",
+   "type": "integer"
+  },
+  "title": {
+   "title": "Title",
+   "type": "string"
+  },
+  "organisation": {
+   "title": "Organisation",
+   "type": "string"
+  },
+  "service": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Service"
+  },
+  "incident_date": {
+   "anyOf": [
+    {
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Incident Date"
+  },
+  "publication_date": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Publication Date"
+  },
+  "failure_class": {
+   "title": "Failure Class",
+   "type": "string"
+  },
+  "failure_subtype": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Failure Subtype"
+  },
+  "root_cause": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Root Cause"
+  },
+  "trigger": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Trigger"
+  },
+  "symptoms": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Symptoms"
+  },
+  "affected_components": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Affected Components",
+   "type": "array"
+  },
+  "upstream_dependencies": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Upstream Dependencies",
+   "type": "array"
+  },
+  "downstream_dependencies": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Downstream Dependencies",
+   "type": "array"
+  },
+  "timeline": {
+   "items": {
+    "additionalProperties": {
+     "type": "string"
+    },
+    "type": "object"
+   },
+   "title": "Timeline",
+   "type": "array"
+  },
+  "duration_minutes": {
+   "anyOf": [
+    {
+     "minimum": 0,
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Duration Minutes"
+  },
+  "metrics": {
+   "default": null,
+   "title": "Metrics",
+   "type": "null"
+  },
+  "logs": {
+   "default": null,
+   "title": "Logs",
+   "type": "null"
+  },
+  "traces": {
+   "default": null,
+   "title": "Traces",
+   "type": "null"
+  },
+  "configuration_changes": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Configuration Changes"
+  },
+  "deployment_history": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Deployment History"
+  },
+  "business_impact": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Business Impact"
+  },
+  "remediation": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Remediation"
+  },
+  "validation": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Validation"
+  },
+  "confidence": {
+   "enum": [
+    "high",
+    "medium",
+    "low"
+   ],
+   "title": "Confidence",
+   "type": "string"
+  },
+  "missing_evidence": {
+   "items": {
+    "type": "string"
+   },
+   "title": "Missing Evidence",
+   "type": "array"
+  },
+  "telemetry_provenance": {
+   "const": "none published in usable form",
+   "title": "Telemetry Provenance",
+   "type": "string"
+  },
+  "synthetic_status": {
+   "const": "historical",
+   "title": "Synthetic Status",
+   "type": "string"
+  },
+  "reconstruction": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Reconstruction"
+  },
+  "interpretation": {
+   "$ref": "#/$defs/Reading"
+  },
+  "source_sha256": {
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "title": "Source Sha256"
+  }
+ },
+ "required": [
+  "incident_id",
+  "source_id",
+  "source_url",
+  "source_type",
+  "primary_or_secondary",
+  "evidence_level",
+  "title",
+  "organisation",
+  "service",
+  "failure_class",
+  "failure_subtype",
+  "root_cause",
+  "trigger",
+  "symptoms",
+  "affected_components",
+  "upstream_dependencies",
+  "downstream_dependencies",
+  "timeline",
+  "configuration_changes",
+  "deployment_history",
+  "business_impact",
+  "remediation",
+  "validation",
+  "confidence",
+  "missing_evidence",
+  "telemetry_provenance",
+  "synthetic_status",
+  "reconstruction",
+  "interpretation",
+  "source_sha256"
+ ],
+ "title": "Incident",
+ "type": "object"
+}

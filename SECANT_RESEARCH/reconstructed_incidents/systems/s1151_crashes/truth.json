@@ -1,0 +1,195 @@
+{
+ "run": "s1151_crashes",
+ "kind": "crashes",
+ "seed": 1151,
+ "part": "test",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.23243445871680884
+ },
+ "system": {
+  "names": [
+   "pricing",
+   "identity",
+   "basket",
+   "meters",
+   "readings",
+   "settlement",
+   "wishlist",
+   "rates",
+   "planner"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "planner": []
+  },
+  "roles": {
+   "pricing": "front",
+   "identity": "middle",
+   "basket": "middle",
+   "meters": "middle",
+   "readings": "middle",
+   "settlement": "middle",
+   "wishlist": "middle",
+   "rates": "store",
+   "planner": "partner"
+  },
+  "says": {
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.44,
+ "fault_on": 1798306910.412,
+ "fault_off": 1798306926.412,
+ "surge": 1,
+ "restarts": 17,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

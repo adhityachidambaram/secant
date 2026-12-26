@@ -1,0 +1,220 @@
+{
+ "run": "s0207_refuses",
+ "kind": "refuses",
+ "seed": 207,
+ "part": "learn",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8221162601954053
+ },
+ "system": {
+  "names": [
+   "translate",
+   "claims",
+   "ledger",
+   "planner",
+   "profile",
+   "calendar",
+   "ranking",
+   "audit",
+   "reports",
+   "stream"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "stream": []
+  },
+  "roles": {
+   "translate": "front",
+   "claims": "middle",
+   "ledger": "middle",
+   "planner": "middle",
+   "profile": "middle",
+   "calendar": "middle",
+   "ranking": "middle",
+   "audit": "middle",
+   "reports": "store",
+   "stream": "store"
+  },
+  "says": {
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.56,
+ "fault_on": 1798301594.325,
+ "fault_off": 1798301610.329,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

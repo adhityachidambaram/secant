@@ -1,0 +1,140 @@
+{
+ "run": "s2054_slow_wire",
+ "kind": "slow_wire",
+ "seed": 2054,
+ "part": "test",
+ "node": "currency",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.22692971327166434,
+  "lost": 0.023548752153651265
+ },
+ "system": {
+  "names": [
+   "index",
+   "currency",
+   "mailer",
+   "coupons",
+   "documents",
+   "luggage",
+   "settlement"
+  ],
+  "calls": {
+   "index": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "luggage": [],
+   "settlement": []
+  },
+  "roles": {
+   "index": "front",
+   "currency": "middle",
+   "mailer": "middle",
+   "coupons": "middle",
+   "documents": "store",
+   "luggage": "store",
+   "settlement": "store"
+  },
+  "says": {
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.43,
+ "fault_on": 1798310892.858,
+ "fault_off": 1798310908.858,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

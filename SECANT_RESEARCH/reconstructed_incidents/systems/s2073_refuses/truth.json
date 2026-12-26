@@ -1,0 +1,164 @@
+{
+ "run": "s2073_refuses",
+ "kind": "refuses",
+ "seed": 2073,
+ "part": "test",
+ "node": "checkin",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.42711721767460653
+ },
+ "system": {
+  "names": [
+   "session",
+   "media",
+   "ledger",
+   "currency",
+   "shipping",
+   "billing",
+   "checkin"
+  ],
+  "calls": {
+   "session": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [],
+   "billing": [],
+   "checkin": []
+  },
+  "roles": {
+   "session": "front",
+   "media": "middle",
+   "ledger": "middle",
+   "currency": "middle",
+   "shipping": "store",
+   "billing": "partner",
+   "checkin": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.51,
+ "fault_on": 1798311017.143,
+ "fault_off": 1798311033.143,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,203 @@
+{
+ "run": "s1081_busy",
+ "kind": "busy",
+ "seed": 1081,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "currency",
+   "seats",
+   "tariffs",
+   "search",
+   "basket",
+   "courier",
+   "profile",
+   "documents",
+   "rates",
+   "tokens"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "rates": [],
+   "tokens": []
+  },
+  "roles": {
+   "currency": "front",
+   "seats": "middle",
+   "tariffs": "middle",
+   "search": "middle",
+   "basket": "middle",
+   "courier": "middle",
+   "profile": "middle",
+   "documents": "middle",
+   "rates": "store",
+   "tokens": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.69,
+ "fault_on": 1798306419.629,
+ "fault_off": 1798306435.629,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

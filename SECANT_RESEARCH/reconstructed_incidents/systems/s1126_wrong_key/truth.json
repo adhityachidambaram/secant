@@ -1,0 +1,179 @@
+{
+ "run": "s1126_wrong_key",
+ "kind": "wrong_key",
+ "seed": 1126,
+ "part": "test",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "pricing",
+   "checkin",
+   "luggage",
+   "rates",
+   "suggestions",
+   "feed",
+   "coupons"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [],
+   "feed": [],
+   "coupons": []
+  },
+  "roles": {
+   "ledger": "front",
+   "pricing": "middle",
+   "checkin": "middle",
+   "luggage": "middle",
+   "rates": "middle",
+   "suggestions": "store",
+   "feed": "partner",
+   "coupons": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.0,
+ "fault_on": 1798306744.678,
+ "fault_off": 1798306760.678,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

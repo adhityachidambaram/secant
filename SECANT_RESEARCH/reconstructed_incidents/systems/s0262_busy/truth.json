@@ -1,0 +1,148 @@
+{
+ "run": "s0262_busy",
+ "kind": "busy",
+ "seed": 262,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "calendar",
+   "tickets",
+   "currency",
+   "tokens",
+   "readings",
+   "rates",
+   "profile"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "rates": [],
+   "profile": []
+  },
+  "roles": {
+   "calendar": "front",
+   "tickets": "middle",
+   "currency": "middle",
+   "tokens": "middle",
+   "readings": "middle",
+   "rates": "store",
+   "profile": "store"
+  },
+  "says": {
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.75,
+ "fault_on": 1798303728.14,
+ "fault_off": 1798303744.14,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

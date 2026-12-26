@@ -1,0 +1,180 @@
+{
+ "run": "s1007_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 1007,
+ "part": "test",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "planner",
+   "media",
+   "tariffs",
+   "luggage",
+   "inventory",
+   "translate",
+   "documents",
+   "audit",
+   "suggestions"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [],
+   "audit": [],
+   "suggestions": []
+  },
+  "roles": {
+   "planner": "front",
+   "media": "middle",
+   "tariffs": "middle",
+   "luggage": "middle",
+   "inventory": "middle",
+   "translate": "middle",
+   "documents": "store",
+   "audit": "partner",
+   "suggestions": "store"
+  },
+  "says": {
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.11,
+ "fault_on": 1798305923.017,
+ "fault_off": 1798305939.017,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

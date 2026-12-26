@@ -1,0 +1,239 @@
+{
+ "run": "s0289_memory_leak",
+ "kind": "memory_leak",
+ "seed": 289,
+ "part": "learn",
+ "node": "inventory",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "geo",
+   "returns",
+   "luggage",
+   "tax",
+   "readings",
+   "media",
+   "documents",
+   "shipping",
+   "inventory",
+   "warehouse",
+   "reviews"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "warehouse": [],
+   "reviews": []
+  },
+  "roles": {
+   "geo": "front",
+   "returns": "middle",
+   "luggage": "middle",
+   "tax": "middle",
+   "readings": "middle",
+   "media": "middle",
+   "documents": "middle",
+   "shipping": "middle",
+   "inventory": "store",
+   "warehouse": "partner",
+   "reviews": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.35,
+ "fault_on": 1798303853.321,
+ "fault_off": 1798303869.321,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,172 @@
+{
+ "run": "s1005_busy",
+ "kind": "busy",
+ "seed": 1005,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "reports",
+   "geo",
+   "tickets",
+   "index",
+   "luggage",
+   "mailer",
+   "planner",
+   "tariffs"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [],
+   "planner": [],
+   "tariffs": []
+  },
+  "roles": {
+   "reports": "front",
+   "geo": "middle",
+   "tickets": "middle",
+   "index": "middle",
+   "luggage": "middle",
+   "mailer": "store",
+   "planner": "partner",
+   "tariffs": "store"
+  },
+  "says": {
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.58,
+ "fault_on": 1798305882.724,
+ "fault_off": 1798305898.724,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

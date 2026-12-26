@@ -1,0 +1,203 @@
+{
+ "run": "s0143_nothing",
+ "kind": "nothing",
+ "seed": 143,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "policies",
+   "ranking",
+   "checkin",
+   "fares",
+   "rates",
+   "audit",
+   "media",
+   "currency",
+   "wishlist"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [],
+   "wishlist": []
+  },
+  "roles": {
+   "policies": "front",
+   "ranking": "middle",
+   "checkin": "middle",
+   "fares": "middle",
+   "rates": "middle",
+   "audit": "middle",
+   "media": "middle",
+   "currency": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.26,
+ "fault_on": 1798301119.993,
+ "fault_off": 1798301135.993,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

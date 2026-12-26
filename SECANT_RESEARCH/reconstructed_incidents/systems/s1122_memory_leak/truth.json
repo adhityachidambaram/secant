@@ -1,0 +1,189 @@
+{
+ "run": "s1122_memory_leak",
+ "kind": "memory_leak",
+ "seed": 1122,
+ "part": "test",
+ "node": "invoice",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "translate",
+   "currency",
+   "inventory",
+   "warehouse",
+   "session",
+   "archive",
+   "search",
+   "invoice",
+   "checkin"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [],
+   "invoice": [],
+   "checkin": []
+  },
+  "roles": {
+   "translate": "front",
+   "currency": "middle",
+   "inventory": "middle",
+   "warehouse": "middle",
+   "session": "middle",
+   "archive": "middle",
+   "search": "store",
+   "invoice": "partner",
+   "checkin": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.36,
+ "fault_on": 1798306706.766,
+ "fault_off": 1798306722.766,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

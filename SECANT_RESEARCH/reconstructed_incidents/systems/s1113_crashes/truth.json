@@ -1,0 +1,259 @@
+{
+ "run": "s1113_crashes",
+ "kind": "crashes",
+ "seed": 1113,
+ "part": "test",
+ "node": "reviews",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.06951210192431907
+ },
+ "system": {
+  "names": [
+   "stream",
+   "loyalty",
+   "basket",
+   "tariffs",
+   "search",
+   "suggestions",
+   "translate",
+   "claims",
+   "identity",
+   "archive",
+   "reviews"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "loyalty",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "archive": [],
+   "reviews": []
+  },
+  "roles": {
+   "stream": "front",
+   "loyalty": "middle",
+   "basket": "middle",
+   "tariffs": "middle",
+   "search": "middle",
+   "suggestions": "middle",
+   "translate": "middle",
+   "claims": "middle",
+   "identity": "store",
+   "archive": "partner",
+   "reviews": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.57,
+ "fault_on": 1798306639.706,
+ "fault_off": 1798306655.721,
+ "surge": 1,
+ "restarts": 23,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,160 @@
+{
+ "run": "s2132_bad_release",
+ "kind": "bad_release",
+ "seed": 2132,
+ "part": "test",
+ "node": "returns",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.4645288851765635,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "index",
+   "luggage",
+   "rates",
+   "audit",
+   "feed",
+   "profile",
+   "returns"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [],
+   "profile": [],
+   "returns": []
+  },
+  "roles": {
+   "coupons": "front",
+   "index": "middle",
+   "luggage": "middle",
+   "rates": "middle",
+   "audit": "middle",
+   "feed": "store",
+   "profile": "store",
+   "returns": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.73,
+ "fault_on": 1798311428.166,
+ "fault_off": 1798311444.166,
+ "surge": 1,
+ "restarts": 1,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

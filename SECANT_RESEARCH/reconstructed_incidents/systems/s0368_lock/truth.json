@@ -1,0 +1,195 @@
+{
+ "run": "s0368_lock",
+ "kind": "lock",
+ "seed": 368,
+ "part": "learn",
+ "node": "media",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6000720643629853
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "currency",
+   "customs",
+   "stream",
+   "notify",
+   "seats",
+   "partner",
+   "media"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "media": []
+  },
+  "roles": {
+   "calendar": "front",
+   "currency": "middle",
+   "customs": "middle",
+   "stream": "middle",
+   "notify": "middle",
+   "seats": "middle",
+   "partner": "store",
+   "media": "store"
+  },
+  "says": {
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.7,
+ "fault_on": 1798304263.958,
+ "fault_off": 1798304279.958,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

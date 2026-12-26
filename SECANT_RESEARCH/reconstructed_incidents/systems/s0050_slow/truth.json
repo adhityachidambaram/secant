@@ -1,0 +1,170 @@
+{
+ "run": "s0050_slow",
+ "kind": "slow",
+ "seed": 50,
+ "part": "learn",
+ "node": "reviews",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.31245366481046244
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "invoice",
+   "suggestions",
+   "billing",
+   "reviews",
+   "feed",
+   "geo"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "feed",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [],
+   "geo": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "invoice": "middle",
+   "suggestions": "middle",
+   "billing": "middle",
+   "reviews": "middle",
+   "feed": "store",
+   "geo": "store"
+  },
+  "says": {
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.99,
+ "fault_on": 1798300628.142,
+ "fault_off": 1798300644.169,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

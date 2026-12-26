@@ -1,0 +1,175 @@
+{
+ "run": "s2069_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 2069,
+ "part": "test",
+ "node": "stream",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "meters",
+   "notify",
+   "suggestions",
+   "inventory",
+   "translate",
+   "archive",
+   "checkin",
+   "stream"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "checkin": [],
+   "stream": []
+  },
+  "roles": {
+   "meters": "front",
+   "notify": "middle",
+   "suggestions": "middle",
+   "inventory": "middle",
+   "translate": "middle",
+   "archive": "middle",
+   "checkin": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.42,
+ "fault_on": 1798310981.403,
+ "fault_off": 1798310997.403,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

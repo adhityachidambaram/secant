@@ -1,0 +1,215 @@
+{
+ "run": "s0156_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 156,
+ "part": "learn",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "basket",
+   "profile",
+   "tax",
+   "documents",
+   "meters",
+   "settlement",
+   "ledger",
+   "luggage",
+   "tickets",
+   "wishlist"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "luggage": [],
+   "tickets": [],
+   "wishlist": []
+  },
+  "roles": {
+   "basket": "front",
+   "profile": "middle",
+   "tax": "middle",
+   "documents": "middle",
+   "meters": "middle",
+   "settlement": "middle",
+   "ledger": "middle",
+   "luggage": "store",
+   "tickets": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.5,
+ "fault_on": 1798301303.859,
+ "fault_off": 1798301319.859,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

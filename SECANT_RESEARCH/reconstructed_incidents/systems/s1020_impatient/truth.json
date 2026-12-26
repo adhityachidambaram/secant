@@ -1,0 +1,201 @@
+{
+ "run": "s1020_impatient",
+ "kind": "impatient",
+ "seed": 1020,
+ "part": "test",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "impatient": [
+   "reviews"
+  ]
+ },
+ "system": {
+  "names": [
+   "tax",
+   "search",
+   "reviews",
+   "profile",
+   "audit",
+   "identity",
+   "pricing",
+   "luggage",
+   "shipping"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "pricing": [],
+   "luggage": [],
+   "shipping": []
+  },
+  "roles": {
+   "tax": "front",
+   "search": "middle",
+   "reviews": "middle",
+   "profile": "middle",
+   "audit": "middle",
+   "identity": "middle",
+   "pricing": "store",
+   "luggage": "partner",
+   "shipping": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.55,
+ "fault_on": 1798306005.585,
+ "fault_off": 1798306021.584,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

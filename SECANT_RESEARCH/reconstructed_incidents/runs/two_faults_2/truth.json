@@ -1,0 +1,36 @@
+{
+ "run": "two_faults_2",
+ "kind": "two_faults",
+ "seed": 2,
+ "node": "bank",
+ "also": [
+  "catalog"
+ ],
+ "origin": null,
+ "failure_class": 7,
+ "shows_in": "latency",
+ "seen_at": "bank",
+ "causal_chain": [
+  "two unrelated faults at once"
+ ],
+ "fault": {
+  "slow": 0.4
+ },
+ "second": [
+  "catalog",
+  {
+   "leak": 700
+  }
+ ],
+ "surge": 1,
+ "requests_per_second": 14.92,
+ "fault_on": 1798295979.475,
+ "fault_off": 1798295999.475,
+ "first_sample": 1798295956.475,
+ "last_sample": 1798296006.481,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

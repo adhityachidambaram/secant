@@ -1,0 +1,175 @@
+{
+ "run": "s0098_slow",
+ "kind": "slow",
+ "seed": 98,
+ "part": "learn",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.3374582492856364
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "translate",
+   "mailer",
+   "customs",
+   "planner",
+   "profile",
+   "reports",
+   "calendar"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "reports",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "reports": [],
+   "calendar": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "translate": "middle",
+   "mailer": "middle",
+   "customs": "middle",
+   "planner": "middle",
+   "profile": "middle",
+   "reports": "store",
+   "calendar": "store"
+  },
+  "says": {
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.03,
+ "fault_on": 1798300874.891,
+ "fault_off": 1798300890.891,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

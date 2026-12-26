@@ -1,0 +1,214 @@
+{
+ "run": "s2095_slow",
+ "kind": "slow",
+ "seed": 2095,
+ "part": "test",
+ "node": "ledger",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5082438124443551
+ },
+ "system": {
+  "names": [
+   "notify",
+   "ranking",
+   "identity",
+   "courier",
+   "readings",
+   "ledger",
+   "search",
+   "partner",
+   "fraud",
+   "shipping"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "fraud": [],
+   "shipping": []
+  },
+  "roles": {
+   "notify": "front",
+   "ranking": "middle",
+   "identity": "middle",
+   "courier": "middle",
+   "readings": "middle",
+   "ledger": "middle",
+   "search": "middle",
+   "partner": "store",
+   "fraud": "partner",
+   "shipping": "store"
+  },
+  "says": {
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.99,
+ "fault_on": 1798311151.874,
+ "fault_off": 1798311167.874,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

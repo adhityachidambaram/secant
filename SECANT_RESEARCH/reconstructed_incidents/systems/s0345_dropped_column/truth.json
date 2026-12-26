@@ -1,0 +1,212 @@
+{
+ "run": "s0345_dropped_column",
+ "kind": "dropped_column",
+ "seed": 345,
+ "part": "learn",
+ "node": "tax",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "returns",
+   "index",
+   "loyalty",
+   "fraud",
+   "rates",
+   "invoice",
+   "currency",
+   "tax",
+   "tickets"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "tax": [],
+   "tickets": []
+  },
+  "roles": {
+   "returns": "front",
+   "index": "middle",
+   "loyalty": "middle",
+   "fraud": "middle",
+   "rates": "middle",
+   "invoice": "middle",
+   "currency": "middle",
+   "tax": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.76,
+ "fault_on": 1798304143.044,
+ "fault_off": 1798304159.044,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

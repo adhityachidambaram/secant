@@ -1,0 +1,144 @@
+{
+ "run": "s1009_slow",
+ "kind": "slow",
+ "seed": 1009,
+ "part": "test",
+ "node": "profile",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5742739473294572
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "warehouse",
+   "returns",
+   "ranking",
+   "seats",
+   "session",
+   "profile"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "seats": [],
+   "session": [],
+   "profile": []
+  },
+  "roles": {
+   "tokens": "front",
+   "warehouse": "middle",
+   "returns": "middle",
+   "ranking": "middle",
+   "seats": "store",
+   "session": "store",
+   "profile": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.68,
+ "fault_on": 1798305923.638,
+ "fault_off": 1798305939.637,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

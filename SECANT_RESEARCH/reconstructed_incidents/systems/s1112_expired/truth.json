@@ -1,0 +1,139 @@
+{
+ "run": "s1112_expired",
+ "kind": "expired",
+ "seed": 1112,
+ "part": "test",
+ "node": "basket",
+ "role": "store",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "expires_in": 0
+ },
+ "system": {
+  "names": [
+   "geo",
+   "tax",
+   "tariffs",
+   "claims",
+   "customs",
+   "suggestions",
+   "basket"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [],
+   "suggestions": [],
+   "basket": []
+  },
+  "roles": {
+   "geo": "front",
+   "tax": "middle",
+   "tariffs": "middle",
+   "claims": "middle",
+   "customs": "store",
+   "suggestions": "partner",
+   "basket": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.38,
+ "fault_on": 1798306632.555,
+ "fault_off": 1798306648.555,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

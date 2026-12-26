@@ -1,0 +1,171 @@
+{
+ "run": "s0141_dropped_column",
+ "kind": "dropped_column",
+ "seed": 141,
+ "part": "learn",
+ "node": "partner",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "reports",
+   "settlement",
+   "rates",
+   "returns",
+   "courier",
+   "partner",
+   "identity",
+   "archive"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "identity": [],
+   "archive": []
+  },
+  "roles": {
+   "reports": "front",
+   "settlement": "middle",
+   "rates": "middle",
+   "returns": "middle",
+   "courier": "middle",
+   "partner": "store",
+   "identity": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.67,
+ "fault_on": 1798301112.245,
+ "fault_off": 1798301128.245,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

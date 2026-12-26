@@ -1,0 +1,162 @@
+{
+ "run": "s1002_number_limit",
+ "kind": "number_limit",
+ "seed": 1002,
+ "part": "test",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "archive",
+   "identity",
+   "notify",
+   "basket",
+   "translate",
+   "documents"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "translate": [],
+   "documents": []
+  },
+  "roles": {
+   "luggage": "front",
+   "archive": "middle",
+   "identity": "middle",
+   "notify": "middle",
+   "basket": "middle",
+   "translate": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.6,
+ "fault_on": 1798305882.342,
+ "fault_off": 1798305898.342,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

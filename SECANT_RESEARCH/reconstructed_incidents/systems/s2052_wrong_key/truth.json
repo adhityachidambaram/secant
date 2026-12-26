@@ -1,0 +1,220 @@
+{
+ "run": "s2052_wrong_key",
+ "kind": "wrong_key",
+ "seed": 2052,
+ "part": "test",
+ "node": "documents",
+ "role": "front",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "documents",
+   "identity",
+   "readings",
+   "suggestions",
+   "mailer",
+   "geo",
+   "shipping",
+   "pricing",
+   "invoice",
+   "coupons"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "invoice": [],
+   "coupons": []
+  },
+  "roles": {
+   "documents": "front",
+   "identity": "middle",
+   "readings": "middle",
+   "suggestions": "middle",
+   "mailer": "middle",
+   "geo": "middle",
+   "shipping": "middle",
+   "pricing": "middle",
+   "invoice": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.39,
+ "fault_on": 1798310859.806,
+ "fault_off": 1798310875.806,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

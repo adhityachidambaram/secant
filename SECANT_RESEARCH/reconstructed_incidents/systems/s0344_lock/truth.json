@@ -1,0 +1,219 @@
+{
+ "run": "s0344_lock",
+ "kind": "lock",
+ "seed": 344,
+ "part": "learn",
+ "node": "partner",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5615525128441818
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "pricing",
+   "index",
+   "search",
+   "feed",
+   "checkin",
+   "fares",
+   "partner",
+   "policies",
+   "inventory"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "inventory",
+     0.6,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "policies": [],
+   "inventory": []
+  },
+  "roles": {
+   "tickets": "front",
+   "pricing": "middle",
+   "index": "middle",
+   "search": "middle",
+   "feed": "middle",
+   "checkin": "middle",
+   "fares": "middle",
+   "partner": "store",
+   "policies": "partner",
+   "inventory": "store"
+  },
+  "says": {
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.24,
+ "fault_on": 1798304140.004,
+ "fault_off": 1798304156.004,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

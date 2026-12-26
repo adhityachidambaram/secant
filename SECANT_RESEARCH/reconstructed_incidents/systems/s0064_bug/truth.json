@@ -1,0 +1,195 @@
+{
+ "run": "s0064_bug",
+ "kind": "bug",
+ "seed": 64,
+ "part": "learn",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.3186661649885407,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "documents",
+   "inventory",
+   "settlement",
+   "mailer",
+   "tariffs",
+   "partner",
+   "wishlist",
+   "stream",
+   "translate"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "stream": [],
+   "translate": []
+  },
+  "roles": {
+   "documents": "front",
+   "inventory": "middle",
+   "settlement": "middle",
+   "mailer": "middle",
+   "tariffs": "middle",
+   "partner": "middle",
+   "wishlist": "store",
+   "stream": "partner",
+   "translate": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.41,
+ "fault_on": 1798300709.419,
+ "fault_off": 1798300725.419,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

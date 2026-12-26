@@ -121,7 +121,7 @@ The engine's modules, in the order they work:
 |---|---|
 | Read the evidence | `bundle`, `clean`, `files`, `status`, `words`, `sqlguard`, `context` |
 | Is it real, how bad | `observe`, `health`, `trend`, `tolerance` |
-| Who could it be | `census`, `books`, `telemetry` |
+| Who could it be | `census`, `books`, `telemetry`, `signs` |
 | Test and replay | `trial`, `undo`, `edits`, `replay`, `drift`, `mend`, `oddrows`, `contract` |
 | Decide | `repair`, `explain`, `concerns`, `decide`, `belief`, `next_step`, `where` |
 | Say it | `claims`, `say`, `package`, `remedy`, `verify` |

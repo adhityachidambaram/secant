@@ -1,0 +1,250 @@
+{
+ "run": "s2027_refuses",
+ "kind": "refuses",
+ "seed": 2027,
+ "part": "test",
+ "node": "checkin",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5040754313911833
+ },
+ "system": {
+  "names": [
+   "feed",
+   "warehouse",
+   "documents",
+   "customs",
+   "tariffs",
+   "shipping",
+   "reports",
+   "basket",
+   "settlement",
+   "returns",
+   "checkin"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "returns": [],
+   "checkin": []
+  },
+  "roles": {
+   "feed": "front",
+   "warehouse": "middle",
+   "documents": "middle",
+   "customs": "middle",
+   "tariffs": "middle",
+   "shipping": "middle",
+   "reports": "middle",
+   "basket": "middle",
+   "settlement": "middle",
+   "returns": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.63,
+ "fault_on": 1798310693.803,
+ "fault_off": 1798310709.803,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

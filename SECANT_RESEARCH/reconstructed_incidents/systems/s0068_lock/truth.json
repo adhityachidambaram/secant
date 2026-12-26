@@ -1,0 +1,134 @@
+{
+ "run": "s0068_lock",
+ "kind": "lock",
+ "seed": 68,
+ "part": "learn",
+ "node": "ranking",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6298542543722914
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "fares",
+   "fraud",
+   "session",
+   "ledger",
+   "index",
+   "ranking"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "ledger": [],
+   "index": [],
+   "ranking": []
+  },
+  "roles": {
+   "mailer": "front",
+   "fares": "middle",
+   "fraud": "middle",
+   "session": "middle",
+   "ledger": "store",
+   "index": "store",
+   "ranking": "store"
+  },
+  "says": {
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.34,
+ "fault_on": 1798300714.927,
+ "fault_off": 1798300730.927,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

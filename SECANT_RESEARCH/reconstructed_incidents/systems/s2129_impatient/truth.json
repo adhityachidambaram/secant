@@ -1,0 +1,192 @@
+{
+ "run": "s2129_impatient",
+ "kind": "impatient",
+ "seed": 2129,
+ "part": "test",
+ "node": "ranking",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "impatient": [
+   "reports"
+  ]
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "mailer",
+   "pricing",
+   "ranking",
+   "tax",
+   "readings",
+   "reports",
+   "suggestions"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "suggestions": []
+  },
+  "roles": {
+   "checkin": "front",
+   "mailer": "middle",
+   "pricing": "middle",
+   "ranking": "middle",
+   "tax": "middle",
+   "readings": "middle",
+   "reports": "store",
+   "suggestions": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.46,
+ "fault_on": 1798311392.269,
+ "fault_off": 1798311408.269,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

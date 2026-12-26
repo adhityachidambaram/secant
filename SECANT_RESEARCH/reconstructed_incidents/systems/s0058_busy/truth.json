@@ -1,0 +1,197 @@
+{
+ "run": "s0058_busy",
+ "kind": "busy",
+ "seed": 58,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "reviews",
+   "returns",
+   "stream",
+   "readings",
+   "calendar",
+   "fraud",
+   "customs",
+   "suggestions",
+   "loyalty"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "customs": [],
+   "suggestions": [],
+   "loyalty": []
+  },
+  "roles": {
+   "reviews": "front",
+   "returns": "middle",
+   "stream": "middle",
+   "readings": "middle",
+   "calendar": "middle",
+   "fraud": "middle",
+   "customs": "store",
+   "suggestions": "partner",
+   "loyalty": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.8,
+ "fault_on": 1798300668.761,
+ "fault_off": 1798300684.761,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -14,7 +14,7 @@ import duckdb
 
 from guardrails.redactor import SemanticRedactor
 
-from . import belief, claims, observe, package
+from . import belief, claims, observe, package, signs
 from .books import BOOKS, FALLBACK_DOMAIN, PLAYBOOK_DIR
 from .bundle import Bundle
 from .case import SUPPORTS, Case
@@ -40,7 +40,7 @@ _FILES_READ = 9
 def _fingerprint() -> str:
     """One hash over the engine, the guard rails and the playbooks: two runs with the same hash ran the same code, whatever line endings a checkout has."""
     digest = hashlib.sha256()
-    files = [*(_ROOT / "secant_court").glob("*.py"), belief.FILE, *(_ROOT / "guardrails").glob("*.py"), *(_ROOT / "config").glob("*.yaml"), *PLAYBOOK_DIR.glob("*.yaml")]
+    files = [*(_ROOT / "secant_court").glob("*.py"), belief.FILE, signs.FILE, *(_ROOT / "guardrails").glob("*.py"), *(_ROOT / "config").glob("*.yaml"), *PLAYBOOK_DIR.glob("*.yaml")]
     for file in sorted(files):
         digest.update(file.name.encode() + file.read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()[:16]

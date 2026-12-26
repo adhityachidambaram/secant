@@ -1,0 +1,36 @@
+id|classes|subtype|root_cause|mechanism|certainty|checked_on
+2dpbcq5j165n|7|upstream cloud provider throttles requests|The cloud provider behind the runners limited the number of requests, so jobs started late|rate_limit|stated|official page
+169pg72gg9jr|7,6|a service it depends on stopped sending data|A change in another service stopped the data that code review needs|dependency_down|stated|official page
+8zc63m64hy36|6|planned database maintenance failed|A planned maintenance step on a primary database failed|node_loss|stated|official page
+f6yrxnz5f7bs|6|one storage server ran out of memory|A routine maintenance job on a very large repository used nearly all memory of one storage server|memory_leak|stated|official page
+zw1hbx2yyhvr|5,6|permissions of a service changed|A change to the service's permissions stopped it from sending finished reviews|permission_revoked|stated|official page
+jk2dy5h9yp3m|6|sudden load filled the workers|A sharp rise in pushes filled the worker pools and the job queue|pool_exhaustion|stated|official page
+5bn0vk444m1w|6|heavy work slowed the storage layer|A concentrated workload slowed the data storage layer|lock_wait|partial|official page
+y1t7p9fzrlj2|6,7|database could not keep up with writes|Growing daily load and a burst from an upstream event system filled the write capacity of a primary database|retry_storm|stated|official page
+lyppgxbq1nyk|0,6|disk of one node failed|A disk failed on a node that ran one of the instances that hand out jobs|node_loss|stated|official page
+wms44hv62t3p|9,6|software fault set off by a configuration change|A configuration change set off a fault in the software of the load balancers|bad_config|stated|official page
+bmpybhnrky3x|5|certificate of one service expired|A certificate had been renewed in the store, but the step that puts it into use was paused, so the old one expired|cert_expiry|stated|official page
+zkxwbgr0cnmx|6|limits of a side container not watched by the scaling rule|A side container reached its limit of connections; the scaling rule watched only the main service, so nothing was added|pool_exhaustion|stated|official page
+pf25whpq58hh|6|temporary change left in place|A temporary limit from an earlier problem was never removed and delayed the sync at high volume|bad_config|stated|official page
+lsvy8xsf0gxv|7|unusual traffic overloaded one part|An unusual pattern of requests overloaded the part that serves visitors who are not signed in|thundering_herd|partial|official page
+vm1w8zq95wkt|6|one site ran short of resources|Higher use at one site made its dependencies compete for resources, and requests timed out|pool_exhaustion|partial|official page
+1t7x65n7kvt1|2|published format could not be read back|A change to how model data were published could not be read by the reading side, which fell back to a short default list|schema_type|stated|official page
+qcvjkzcs7j74|9,6|old fault in job assignment brought out by a deploy|A routine deploy brought out an old fault: runners got jobs that were no longer valid and kept retrying them|queue_poison|stated|official page
+9wzhl5jr80jt|6|internal limit switched on too widely|An internal rate limit was switched on for more traffic than planned|rate_limit|stated|official page
+75g5xmzptjqb|6|service too small ran out of memory|An internal service had too few resources at one site, ran out of memory, and requests waiting for it timed out|memory_leak|stated|official page
+3rjsfq4q663b|0,6|network hardware fault|Network hardware in one data centre had a fault|node_loss|stated|official page
+k4crxsx8xk36|6|release with a wrong setting|A release with a wrong setting made connections to customer databases fail|bad_config|stated|official page
+1z5kbv8r5pkv|7|payment provider down|The payment provider had an outage|dependency_down|stated|official feed
+hm33xk31dk46|6,7|network fault at the cloud provider|A network fault, worked on together with the cloud provider, slowed messaging and streaming|network_delay|partial|official feed
+z95xc4ythnnn|7|outside service down|An outside service needed for signed publishing was down|dependency_down|stated|official feed
+bndr0gf8nnsq|9|fault met during database maintenance|An internal fault showed up during regular database maintenance|partial_deploy|partial|official feed
+w39v80r1tw7p|6|database cluster overloaded|The database cluster was overloaded, so pages and requests timed out|pool_exhaustion|partial|official page
+01KY23QHWJSW7BDJ353WBPTCPG|7,5|code host refused deploy keys|An outage at the code host made cloning with deploy keys fail|dependency_down|stated|official page
+grb2v0td1nq5|7|outside service down|An outside service behind the support portal had an outage|dependency_down|stated|official page
+cg3q7h89dbnq|5|encrypted connection between two services failed|The encrypted connection between two of its own services failed, so requests ended in a timeout|cert_expiry|partial|official page
+w53965shllfq|7,6|fault in the network of a carrier|A fault inside the network of an outside carrier cut traffic between two regions|network_delay|stated|official page
+8sjb7kmqnvk9|6|wrong setting in the model service|A wrong setting in the service behind the model slowed answers until they timed out|bad_config|stated|official page
+7s119p1yxttr|7,5|own permission check hit a rate limit|Clients asked for a list more often, the permission check behind it ran into a rate limit, and users saw errors|rate_limit|stated|official page
+0pl74z9tcpmk|6,9|bad rollout|A bad rollout made functions fail because a module could not be found|partial_deploy|stated|official page
+ccv3pcf00mbt|7|fault at a cloud provider|One of its cloud providers had a fault, and notifications were not delivered|dependency_down|partial|official page
+224ybqqkrvfd|6,5|configuration change broke sign-in|A configuration change stopped people from signing in; it was taken back|bad_config|stated|official page

@@ -1,0 +1,235 @@
+{
+ "run": "s0122_slow",
+ "kind": "slow",
+ "seed": 122,
+ "part": "learn",
+ "node": "session",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.2786219029770972
+ },
+ "system": {
+  "names": [
+   "policies",
+   "reviews",
+   "luggage",
+   "media",
+   "mailer",
+   "inventory",
+   "customs",
+   "claims",
+   "readings",
+   "session"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "readings": [],
+   "session": []
+  },
+  "roles": {
+   "policies": "front",
+   "reviews": "middle",
+   "luggage": "middle",
+   "media": "middle",
+   "mailer": "middle",
+   "inventory": "middle",
+   "customs": "middle",
+   "claims": "middle",
+   "readings": "store",
+   "session": "store"
+  },
+  "says": {
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.48,
+ "fault_on": 1798300999.229,
+ "fault_off": 1798301015.229,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

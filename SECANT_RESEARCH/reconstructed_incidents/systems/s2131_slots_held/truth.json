@@ -1,0 +1,239 @@
+{
+ "run": "s2131_slots_held",
+ "kind": "slots_held",
+ "seed": 2131,
+ "part": "test",
+ "node": "media",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.2933437035067634
+ },
+ "system": {
+  "names": [
+   "rates",
+   "calendar",
+   "mailer",
+   "luggage",
+   "policies",
+   "search",
+   "invoice",
+   "checkin",
+   "media",
+   "currency",
+   "index"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "media": [],
+   "currency": [],
+   "index": []
+  },
+  "roles": {
+   "rates": "front",
+   "calendar": "middle",
+   "mailer": "middle",
+   "luggage": "middle",
+   "policies": "middle",
+   "search": "middle",
+   "invoice": "middle",
+   "checkin": "middle",
+   "media": "store",
+   "currency": "partner",
+   "index": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.79,
+ "fault_on": 1798311403.856,
+ "fault_off": 1798311419.856,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

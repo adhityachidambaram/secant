@@ -6,13 +6,14 @@ from dataclasses import dataclass, field
 from . import health
 from .bundle import Bundle
 from .tolerance import UNMEASURED, tolerance
-from .words import linked, only_gives, signature
+from .words import bond, only_gives, signature
 
 SUPPORTS, CLEARED, NOT_TESTABLE = "SUPPORTS", "CLEARED", "NOT_TESTABLE"
 STRONG = {"T3", "T3n", "T4", "T5", "T8", "T9"}
 MECHANISM = ("T4", "T5", "T9", "LINK")
 SHARED_BY = ("api", "region", "account")
 USUAL_SPREADS = 3
+WORDS_TIE = 2  # shared words from which a change is tied to an error; a single one is shared with harmless changes just as often
 
 
 @dataclass(frozen=True)
@@ -55,6 +56,9 @@ class Suspect:
     model_link: bool = False
     reaches: list[str] = field(default_factory=list)  # jobs a file outside the lineage map can affect, as stated by the project's owner
     linked_job: str | None = None
+    bond: float = 0.0  # how many words it shares with the error on that job
+    alone: bool = False  # no other recorded change shares a word with the error
+    fine_since: int = 0  # how often the failing jobs ran normally with this change in place
     bad_input: str | None = None
     moves_total: bool = False
     opposed: bool = False  # taking it out moves the total away from the ledger, and most belief lies in explanations that leave it in
@@ -71,7 +75,12 @@ class Suspect:
 
     @property
     def has_mechanism(self) -> bool:
-        return any(self.says(t) == SUPPORTS for t in MECHANISM)
+        return any(self.says(t) == SUPPORTS for t in MECHANISM if t != "LINK") or self.linked
+
+    @property
+    def linked(self) -> bool:
+        """Its words and the error's say the same thing, or a model proposed so. One word in common is a hint, unless no other change has one."""
+        return self.says("LINK") == SUPPORTS and (self.model_link or self.bond >= WORDS_TIE or (self.alone and self.bond >= 1))
 
     def symptom_of(self, cause: str) -> None:
         self.verdict, self.explained_by = "SYMPTOM", cause
@@ -109,6 +118,7 @@ class Case:
         self.undo_of: dict[str, str] = {}
         self.same_damage: dict[str, str] = {}
         self.mended: set[str] = set()
+        self.places: list[tuple[str, float]] = []  # services that could hold the fault, with the belief in each, while none of them is sure
         self.worlds = None
         self.repair = None
         self._targets: dict[tuple, list[str]] = {}
@@ -177,7 +187,7 @@ class Case:
         """True when the words match; "model" when only a model's proposal ties this change to this error."""
         if only_gives(change.summary, error):
             return False
-        if linked(change.summary, error):
+        if bond(change.summary, error):
             return True
         return "model" if (sig or signature(error)) in self.proposed.get(change.cid, ()) else False
 
@@ -211,6 +221,15 @@ class Case:
         """Jobs that share this dependency and failed the same way today."""
         users = set(self.target_jobs(s))
         return {r["job"] for r in self.bad_runs if r["job"] in users and signature(r["error"]) == s.family}
+
+    def only_one_that_fits(self) -> Suspect | None:
+        """A single word in common with the error is worth little while other changes share one as well. For the only change that does, it is enough."""
+        hints = [s for s in self.suspects.values() if s.kind == "change" and s.verdict not in ("CLEARED", "SYMPTOM") and s.says("LINK") == SUPPORTS]
+        s = hints[0] if len(hints) == 1 else None
+        if s is None or s.linked or s.bond < 1:
+            return None
+        s.alone, s.tests["LINK"] = True, (SUPPORTS, f"{s.tests['LINK'][1].removesuffix(': a hint')}, and no other recorded change does")
+        return s
 
     def by_verdict(self, *verdicts: str) -> list[Suspect]:
         return [s for s in self.suspects.values() if s.verdict in verdicts]

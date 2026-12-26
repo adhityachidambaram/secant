@@ -1,0 +1,204 @@
+{
+ "run": "s1041_slots_held",
+ "kind": "slots_held",
+ "seed": 1041,
+ "part": "test",
+ "node": "tax",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.0411845870800036
+ },
+ "system": {
+  "names": [
+   "billing",
+   "rates",
+   "profile",
+   "archive",
+   "inventory",
+   "ledger",
+   "feed",
+   "tax",
+   "invoice",
+   "fares"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tax": [],
+   "invoice": [],
+   "fares": []
+  },
+  "roles": {
+   "billing": "front",
+   "rates": "middle",
+   "profile": "middle",
+   "archive": "middle",
+   "inventory": "middle",
+   "ledger": "middle",
+   "feed": "middle",
+   "tax": "store",
+   "invoice": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.75,
+ "fault_on": 1798306132.235,
+ "fault_off": 1798306148.235,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

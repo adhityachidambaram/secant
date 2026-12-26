@@ -1,0 +1,165 @@
+{
+ "run": "s0204_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 204,
+ "part": "learn",
+ "node": "courier",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "session",
+   "readings",
+   "feed",
+   "courier",
+   "returns",
+   "currency",
+   "warehouse",
+   "claims"
+  ],
+  "calls": {
+   "session": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "warehouse",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [],
+   "warehouse": [],
+   "claims": []
+  },
+  "roles": {
+   "session": "front",
+   "readings": "middle",
+   "feed": "middle",
+   "courier": "middle",
+   "returns": "middle",
+   "currency": "store",
+   "warehouse": "partner",
+   "claims": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.73,
+ "fault_on": 1798301556.354,
+ "fault_off": 1798301572.354,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,148 @@
+{
+ "run": "s0239_nothing",
+ "kind": "nothing",
+ "seed": 239,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "geo",
+   "invoice",
+   "tickets",
+   "returns",
+   "ranking",
+   "fraud",
+   "translate"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "fraud": [],
+   "translate": []
+  },
+  "roles": {
+   "geo": "front",
+   "invoice": "middle",
+   "tickets": "middle",
+   "returns": "middle",
+   "ranking": "middle",
+   "fraud": "store",
+   "translate": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.51,
+ "fault_on": 1798303606.456,
+ "fault_off": 1798303622.457,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

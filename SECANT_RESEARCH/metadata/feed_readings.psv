@@ -1,0 +1,90 @@
+feed|id|classes|subtype|root_cause|mechanism|certainty
+fivetran|c9da23ac|7,1|source API returns errors|The source system was in maintenance and its API returned errors, so syncs failed|dependency_down|stated
+fivetran|609172c0|6,1|configuration made internal services unreachable|A configuration change made internal services unreachable and syncs ran late|bad_config|stated
+fivetran|bb3857fd|5,1|old credentials kept in a cache after rotation|Some services kept using old credentials from a cache after a rotation|permission_revoked|stated
+fivetran|dc1af61a|7,1|source not reachable|The source system was disrupted and its host name did not resolve|dns_lost|stated
+fivetran|ee1889ab|6,1|too little capacity|The region had too few resources for the load|pool_exhaustion|stated
+fivetran|bb1815c8|7,5,1|source refuses credentials|An incident at the source made it refuse valid credentials|permission_revoked|stated
+fivetran|d8c6429c|7,1|source API returns errors|The source API had a fault|dependency_down|stated
+fivetran|fad5dd70|7,1|source API returns errors|The source service was disrupted|dependency_down|stated
+fivetran|7c931e4f|7,1|rate limit at the source|The source answered with rate limit errors without a change in the pipeline|rate_limit|stated
+fivetran|719c0703|9,2,1|driver update changed behaviour|A database driver update changed how the host name is sent when a secure connection starts|schema_type|stated
+fivetran|7ad528fc|9,1|event processing stopped by a bug|A bug stopped the processing of webhook events and they queued up|queue_poison|stated
+fivetran|23352d56|7,1|source API returns errors|Planned maintenance at the source made one endpoint fail|dependency_down|stated
+fivetran|babddfcd|5,7,1|access token expired during a long sync|Access tokens of the source are valid for an hour and ran out|cert_expiry|stated
+fivetran|99ceb27f|2,1|schema metadata not available|An internal error kept the connector from reading schema metadata|dependency_down|stated
+fivetran|ef45de66|5,6,1|credential not reachable after a configuration change|A configuration change kept webhook jobs from reading a credential they need|permission_revoked|stated
+fivetran|a9792d7a|5,1|authentication of a background job failed|The job that updates statistics and sends mail could not authenticate|permission_revoked|stated
+fivetran|874067a9|5,7,1|source refuses credentials|The source rejected existing credentials|permission_revoked|stated
+fivetran|ad8b245b|6,4,1|cluster autoscaler stopped adding machines|New scaling definitions made the autoscaler ignore the older machine pools|bad_config|stated
+fivetran|ddec5061|7,1|source service down|The source service had an outage|dependency_down|stated
+fivetran|381de5d7|7,1|network delay at the source|The data centre of the source had network delay after an upgrade|network_delay|stated
+fivetran|d8e9d639|7,1|planned resync went over a rate limit|A planned resync of one endpoint went over the rate limit of the source|rate_limit|stated
+fivetran|57abf34c|7,2,1|source changed its error answers|The source began to return an error code that the connector did not expect|schema_type|stated
+fivetran|6a31ee4e|6,1|load balancer recreated by a configuration change|A configuration change caused a load balancer to be created again|bad_config|stated
+dbt_cloud|01MA5FTX|7,1|package source not reachable|The package host could not be reached, so the dependency step of runs failed|dependency_down|stated
+dbt_cloud|01M8773C|5,6|integration credentials changed|A configuration change affected the credentials of an integration|permission_revoked|stated
+dbt_cloud|01M6M2B9|9|deployment broke pages|A deployment broke the job and run pages|bad_config|stated
+dbt_cloud|01M4ZTXQ|7,1|package downloads fail at times|The delivery network for packages is suspected; the cause is not confirmed|network_delay|suspected
+astronomer|01M2R82A|5,9|permissions dropped from custom roles|A change removed permissions from custom roles without an error|permission_revoked|stated
+astronomer|01M1N67N|5,6|network change during an upgrade|A network change in an upgrade cut the control plane from customer deployments|network_delay|stated
+prefect|01KYB023|6|edge case in autoscaling|An unusual case in automatic scaling disrupted the log component|pool_exhaustion|stated
+snowflake|5hnxv3mv|7,0|storage fault at the cloud provider|Storage at a cloud provider had errors|dependency_down|preliminary
+snowflake|yhdf5phs|6|requests routed wrongly|A configuration change sent internal requests to the wrong place|bad_config|preliminary
+snowflake|95brjqss|7,6|provider configuration rollout|The cloud provider had a problem during a configuration rollout|dependency_down|preliminary
+snowflake|hgppvbwc|6,9|update to resource allocation|An update of how resources are given to warehouses misbehaved and was rolled back|bad_config|preliminary
+snowflake|trp7qhwg|6,1|task execution ran out of resources|Servers that run scheduled tasks had no resources left and tasks ran late|pool_exhaustion|preliminary
+snowflake|7wgkgjgt|6|warehouse coordination ran out of resources|Servers that coordinate warehouses had no resources left|pool_exhaustion|preliminary
+snowflake|gcsk36bw|5|certificate problem|A certificate problem prevented connections to data flow runtimes|cert_expiry|preliminary
+snowflake|bfh045zc|6|services stopped after a configuration change|A configuration change made services stop processing requests|bad_config|preliminary
+snowflake|3401d2qn|0,7|power event at the provider|A power event took one availability zone of the provider down|node_loss|preliminary
+snowflake|939svhht|6,9|many setup operations at once after an update|An update started many background operations together, which used up resources for queries|thundering_herd|preliminary
+snowflake|35r1b6t7|8,1|task metadata inconsistent|Part of the infrastructure left the metadata of tasks inconsistent|split_brain|preliminary
+snowflake|g8td4vy3|6|metadata database unavailable|The internal metadata database became unavailable; why is not stated|dependency_down|preliminary
+snowflake|8c1snlr8|5,9|update to sign-in|An update of authentication made single sign-on fail or loop|permission_revoked|preliminary
+snowflake|x3f2pxm6|5,6|network rules too strict after an update|A configuration update made network authorisation block valid traffic|permission_revoked|preliminary
+snowflake|fl9tkpj8|5,6|network rules too strict after an update|A configuration update made network authorisation block valid traffic|permission_revoked|preliminary
+snowflake|847dlygl|2,5|update to database objects for sign-in|An update to the database objects behind sign-in had a configuration error|schema_type|preliminary
+snowflake|09f44bx0|6,2|configuration not compatible with request handling|A configuration change did not fit how the systems handle requests|bad_config|preliminary
+snowflake|7wg7mlfg|6|health check change broke private connections|A change to load balancer health checks affected private connections|bad_config|preliminary
+snowflake|mhntf8gm|6,9|old application version deployed|A configuration change caused an outdated version to be deployed|partial_deploy|preliminary
+snowflake|yk5sqhcj|6|containers could not be scheduled|Compute resources ran out and containers could not be placed|pool_exhaustion|preliminary
+snowflake|v8nyb5fh|6|tuning change slowed metadata|A change meant to improve speed made the metadata layer slow|bad_config|preliminary
+snowflake|0js22rxj|6|routing change broke private endpoints|A routing change broke access through private endpoints|bad_config|preliminary
+snowflake|0yt2v05n|7,6|provider limited new machines|Demand was above capacity and the provider limited provisioning|rate_limit|preliminary
+snowflake|46l87jjm|6|download service ran out of resources|The service that delivers software to warehouses had no resources left|pool_exhaustion|preliminary
+snowflake|rqkrpr2h|5,6|sign-in broken by configuration|A routine configuration change caused sign-in problems|permission_revoked|preliminary
+snowflake|w9qjc26y|6|load on the metadata database|A configuration problem raised the load on the metadata database and other services followed|cache_miss_storm|preliminary
+snowflake|0nxtj28g|6,5|name resolution broken by configuration|A configuration change affected DNS in the region|dns_lost|preliminary
+snowflake|dt63jcq3|9|operations tagged wrongly|A code fault gave repository actions a wrong internal class and they failed|bad_config|stated
+snowflake|g4d0vxhf|6,5|outbound network change|A network change broke outbound connections of stored procedures|network_delay|preliminary
+snowflake|980k6ghp|6|mistake during maintenance|A wrong setting during maintenance broke connections|bad_config|preliminary
+clickhouse|01M34MAD|7,0|cloud region outage|The cloud provider had an outage in the region|dependency_down|stated
+clickhouse|01M2K6X3|7,5,1|authorisation of a stream call changed|A change at the stream provider checked permission on another resource, so stream pipes failed|permission_revoked|stated
+clickhouse|01KWVPRA|7,0|cloud region outage|The cloud provider had an outage in the region|dependency_down|stated
+confluent|k2qn7x0b|7,0|cloud region outage|The cloud provider had an outage in the region|dependency_down|stated
+confluent|68qx82dg|6|network configuration change|A network configuration change caused connection problems for clients|bad_config|stated
+hightouch|7j55yrt1|7,2,1|destination changed its API|The destination changed its API and syncs were refused|schema_type|stated
+hex|7zdshmk7|6,9|flag, deploy at peak and connection handling together|A feature flag, a deploy at peak time and weak connection handling together overloaded the database|pool_exhaustion|stated
+hex|3lkm1shz|7|cloud provider fault|The cloud provider had a fault|dependency_down|stated
+segment|fzd22x6v|7,1|query platform down|An outside query platform failed and previews did not run|dependency_down|stated
+mongodb|7g5qmxgk|0,7|power problem in one zone|The provider reported power and connection problems in one zone|node_loss|stated
+mongodb|q5ybj217|5,6|change to access rules|A configuration change to authentication by cloud roles made access fail|permission_revoked|stated
+influxdata|nw5fkj0r|9,8,1|optimisation could not read some files|An optimisation brought a bug that made the compactor fail on some source files|silent_loss|stated
+influxdata|phbxyj90|5,6|clocks not in step|Some nodes had a clock slightly behind, so tokens were refused|clock_skew|stated
+influxdata|blcshtzy|6|new machine pool too small|A new machine pool had too little capacity|pool_exhaustion|stated
+elastic|jth48zp1|8,9|snapshots damaged|Snapshots on one cloud can be damaged for certain versions; the cause is not in the part read|silent_loss|partial
+elastic|2w8qm3hz|3,9|query returns wrong results|A defect in one version returns wrong results for some fields|silent_quality|stated
+elastic|8htnrfnb|0,7|power event at the provider|A power event in a data centre of the provider|node_loss|stated
+planetscale|01KWWDWD|9,6|development branches without a primary|Branches with one instance had no primary; the trigger is not in the part read|node_loss|partial
+cockroach|fhx8k1nh|0,7|damage at the provider|Damage to provider sites cut the power in several zones|node_loss|stated
+google_cloud|Xs2XTHzA|0|power system of a data centre|A power fault at one site; the control of the backup generators is named in the report|node_loss|stated
+google_workspace|oZGf98jg|8,1|clean-up job trusted an incomplete export|A weekly clean-up compared versions in use with an export; a version missing from the export was treated as unused and deleted|silent_loss|stated
+google_workspace|PbhPjRTj|6|capacity test left too little capacity|A planned test lowered capacity below the need at peak time|pool_exhaustion|stated
+google_workspace|y2ufhCB8|2,9|incompatible schema change|A global schema change did not fit and a rare race made message writes fail|schema_type|stated
+google_workspace|sjDiph2N|6|traffic counted for the wrong service|A wrong setting counted bandwidth for the wrong service, which was then limited|rate_limit|stated
+google_workspace|CzZUn98m|3,6|index design caused a hot spot|An index on a column with many similar values sent the reads to one place|lock_wait|stated
+google_workspace|vagmms1y|6|rapid configuration changes|Many configuration changes in a short time overloaded service discovery|thundering_herd|stated
+google_workspace|224ozRqz|7|outside mail provider|Connections to an outside mail provider failed|dependency_down|stated
+google_workspace|NNnDkY9C|7,9|retries overloaded spam checks|A short backend fault led to too many retries, which overloaded spam checks|retry_storm|stated
+google_workspace|9q5n4sfD|8,9|account data damaged by a code change|A code change damaged account metadata in a secondary store|silent_quality|stated

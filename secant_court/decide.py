@@ -72,7 +72,7 @@ def _pick(case: Case) -> Finding:
         rivals = [o for o in confirmed if o.id not in proven] if s.id in proven else confirmed[1:]
         return Finding("ROOT_CAUSE", s, earned - (SECOND_CAUSE if rivals else 0), [o.id for o in confirmed[1:]])
     leads = sorted([*case.by_verdict("PLAUSIBLE"), *_measured(case)], key=lambda s: (
-        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, s.opposed, -s.moves_total, *_unannounced(case, s),
+        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, -s.moves_total, *_unannounced(case, s),
         s.cid not in proposed, "T7u" not in s.tests, -s.strong, -s.support))
     if leads:
         s = leads[0]
@@ -100,7 +100,7 @@ def _unannounced(case: Case, s: Suspect) -> tuple[int, bool]:
 
 def _why_only_a_lead(case: Case, s: Suspect) -> str:
     if not s.moves_total:
-        return "right place and time, but nothing ties it to the fault"
+        return f"right place and time, but {'a single shared word' if s.bond else 'nothing'} ties it to the fault"
     return f"undoing it moves the number, but {'does not explain the gap' if case.has_ledger else 'without a ledger nothing says which of the two numbers is right'}"
 
 

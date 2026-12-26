@@ -1,0 +1,160 @@
+{
+ "run": "s1117_slots_held",
+ "kind": "slots_held",
+ "seed": 1117,
+ "part": "test",
+ "node": "archive",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.3569539903767638
+ },
+ "system": {
+  "names": [
+   "currency",
+   "tariffs",
+   "planner",
+   "readings",
+   "audit",
+   "archive",
+   "invoice"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [],
+   "invoice": []
+  },
+  "roles": {
+   "currency": "front",
+   "tariffs": "middle",
+   "planner": "middle",
+   "readings": "middle",
+   "audit": "middle",
+   "archive": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.16,
+ "fault_on": 1798306668.948,
+ "fault_off": 1798306684.948,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

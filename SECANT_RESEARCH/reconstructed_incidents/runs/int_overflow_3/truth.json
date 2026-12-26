@@ -1,0 +1,33 @@
+{
+ "run": "int_overflow_3",
+ "kind": "int_overflow",
+ "seed": 3,
+ "node": "db",
+ "also": [],
+ "origin": "73@May 16 07:17",
+ "failure_class": 9,
+ "shows_in": "error",
+ "seen_at": "db",
+ "causal_chain": [
+  "key reaches the largest 32-bit value",
+  "inserts fail",
+  "orders fail"
+ ],
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 14.18,
+ "fault_on": 1798296147.137,
+ "fault_off": 1798296167.137,
+ "first_sample": 1798296124.137,
+ "last_sample": 1798296174.137,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

@@ -1,0 +1,202 @@
+{
+ "run": "s0263_nothing",
+ "kind": "nothing",
+ "seed": 263,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "currency",
+   "media",
+   "courier",
+   "index",
+   "archive",
+   "fraud",
+   "partner",
+   "notify",
+   "shipping"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "partner": [],
+   "notify": [],
+   "shipping": []
+  },
+  "roles": {
+   "currency": "front",
+   "media": "middle",
+   "courier": "middle",
+   "index": "middle",
+   "archive": "middle",
+   "fraud": "middle",
+   "partner": "store",
+   "notify": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.82,
+ "fault_on": 1798303728.328,
+ "fault_off": 1798303744.328,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

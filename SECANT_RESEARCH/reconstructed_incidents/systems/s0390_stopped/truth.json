@@ -1,0 +1,237 @@
+{
+ "run": "s0390_stopped",
+ "kind": "stopped",
+ "seed": 390,
+ "part": "learn",
+ "node": "reports",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "readings",
+   "reports",
+   "shipping",
+   "pricing",
+   "basket",
+   "policies",
+   "coupons",
+   "identity",
+   "fares",
+   "luggage",
+   "partner"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "luggage": [],
+   "partner": []
+  },
+  "roles": {
+   "readings": "front",
+   "reports": "middle",
+   "shipping": "middle",
+   "pricing": "middle",
+   "basket": "middle",
+   "policies": "middle",
+   "coupons": "middle",
+   "identity": "middle",
+   "fares": "store",
+   "luggage": "partner",
+   "partner": "store"
+  },
+  "says": {
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.68,
+ "fault_on": 1798304386.06,
+ "fault_off": 1798304402.273,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

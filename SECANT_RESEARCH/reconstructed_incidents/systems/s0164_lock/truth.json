@@ -1,0 +1,160 @@
+{
+ "run": "s0164_lock",
+ "kind": "lock",
+ "seed": 164,
+ "part": "learn",
+ "node": "index",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.4659824790778164
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "inventory",
+   "fares",
+   "seats",
+   "readings",
+   "identity",
+   "index",
+   "invoice"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "index",
+     1,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "index": [],
+   "invoice": []
+  },
+  "roles": {
+   "checkin": "front",
+   "inventory": "middle",
+   "fares": "middle",
+   "seats": "middle",
+   "readings": "middle",
+   "identity": "middle",
+   "index": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.62,
+ "fault_on": 1798301348.813,
+ "fault_off": 1798301364.813,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

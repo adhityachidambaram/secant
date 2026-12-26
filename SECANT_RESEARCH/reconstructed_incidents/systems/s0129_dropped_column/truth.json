@@ -1,0 +1,231 @@
+{
+ "run": "s0129_dropped_column",
+ "kind": "dropped_column",
+ "seed": 129,
+ "part": "learn",
+ "node": "readings",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "settlement",
+   "archive",
+   "calendar",
+   "search",
+   "invoice",
+   "reviews",
+   "notify",
+   "readings",
+   "customs",
+   "translate"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "customs",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [],
+   "customs": [],
+   "translate": []
+  },
+  "roles": {
+   "fraud": "front",
+   "settlement": "middle",
+   "archive": "middle",
+   "calendar": "middle",
+   "search": "middle",
+   "invoice": "middle",
+   "reviews": "middle",
+   "notify": "middle",
+   "readings": "store",
+   "customs": "partner",
+   "translate": "store"
+  },
+  "says": {
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.58,
+ "fault_on": 1798301038.189,
+ "fault_off": 1798301054.19,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

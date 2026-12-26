@@ -1,0 +1,144 @@
+{
+ "run": "s1084_memory_leak",
+ "kind": "memory_leak",
+ "seed": 1084,
+ "part": "test",
+ "node": "identity",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "claims",
+   "session",
+   "reviews",
+   "invoice",
+   "identity",
+   "translate"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "invoice": [],
+   "identity": [],
+   "translate": []
+  },
+  "roles": {
+   "inventory": "front",
+   "claims": "middle",
+   "session": "middle",
+   "reviews": "middle",
+   "invoice": "store",
+   "identity": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.46,
+ "fault_on": 1798306457.565,
+ "fault_off": 1798306473.565,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

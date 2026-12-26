@@ -1,0 +1,137 @@
+{
+ "run": "s1013_stopped",
+ "kind": "stopped",
+ "seed": 1013,
+ "part": "test",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "planner",
+   "currency",
+   "tax",
+   "policies",
+   "meters",
+   "translate",
+   "calendar"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "translate": [],
+   "calendar": []
+  },
+  "roles": {
+   "planner": "front",
+   "currency": "middle",
+   "tax": "middle",
+   "policies": "middle",
+   "meters": "store",
+   "translate": "partner",
+   "calendar": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.31,
+ "fault_on": 1798305963.5,
+ "fault_off": 1798305979.662,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

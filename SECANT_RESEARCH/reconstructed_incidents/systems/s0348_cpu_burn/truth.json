@@ -1,0 +1,176 @@
+{
+ "run": "s0348_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 348,
+ "part": "learn",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "seats",
+   "suggestions",
+   "claims",
+   "checkin",
+   "inventory",
+   "planner",
+   "index",
+   "billing"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "index": [],
+   "billing": []
+  },
+  "roles": {
+   "seats": "front",
+   "suggestions": "middle",
+   "claims": "middle",
+   "checkin": "middle",
+   "inventory": "middle",
+   "planner": "middle",
+   "index": "store",
+   "billing": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.83,
+ "fault_on": 1798304147.168,
+ "fault_off": 1798304163.168,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,174 @@
+{
+ "run": "s0026_slow",
+ "kind": "slow",
+ "seed": 26,
+ "part": "learn",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.15330673065999492
+ },
+ "system": {
+  "names": [
+   "notify",
+   "wishlist",
+   "audit",
+   "tariffs",
+   "archive",
+   "fares",
+   "index",
+   "luggage",
+   "feed"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "index": [],
+   "luggage": [],
+   "feed": []
+  },
+  "roles": {
+   "notify": "front",
+   "wishlist": "middle",
+   "audit": "middle",
+   "tariffs": "middle",
+   "archive": "middle",
+   "fares": "middle",
+   "index": "store",
+   "luggage": "partner",
+   "feed": "store"
+  },
+  "says": {
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.43,
+ "fault_on": 1798300504.381,
+ "fault_off": 1798300520.38,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

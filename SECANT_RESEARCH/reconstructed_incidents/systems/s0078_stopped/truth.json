@@ -1,0 +1,188 @@
+{
+ "run": "s0078_stopped",
+ "kind": "stopped",
+ "seed": 78,
+ "part": "learn",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "mailer",
+   "billing",
+   "customs",
+   "profile",
+   "tokens",
+   "feed",
+   "ledger",
+   "settlement"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ledger": [],
+   "settlement": []
+  },
+  "roles": {
+   "mailer": "front",
+   "billing": "middle",
+   "customs": "middle",
+   "profile": "middle",
+   "tokens": "middle",
+   "feed": "middle",
+   "ledger": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.39,
+ "fault_on": 1798300789.44,
+ "fault_off": 1798300805.571,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

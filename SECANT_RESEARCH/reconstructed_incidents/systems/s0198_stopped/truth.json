@@ -1,0 +1,147 @@
+{
+ "run": "s0198_stopped",
+ "kind": "stopped",
+ "seed": 198,
+ "part": "learn",
+ "node": "tickets",
+ "role": "partner",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "ledger",
+   "suggestions",
+   "meters",
+   "geo",
+   "mailer",
+   "tickets",
+   "fares"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "tickets": [],
+   "fares": []
+  },
+  "roles": {
+   "ledger": "front",
+   "suggestions": "middle",
+   "meters": "middle",
+   "geo": "middle",
+   "mailer": "store",
+   "tickets": "partner",
+   "fares": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.83,
+ "fault_on": 1798301548.622,
+ "fault_off": 1798301564.763,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

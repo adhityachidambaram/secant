@@ -1,0 +1,244 @@
+{
+ "run": "s0080_lock",
+ "kind": "lock",
+ "seed": 80,
+ "part": "learn",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.3475201026953582
+ },
+ "system": {
+  "names": [
+   "session",
+   "settlement",
+   "readings",
+   "geo",
+   "claims",
+   "tickets",
+   "suggestions",
+   "tax",
+   "wishlist",
+   "index",
+   "reports"
+  ],
+  "calls": {
+   "session": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [],
+   "index": [],
+   "reports": []
+  },
+  "roles": {
+   "session": "front",
+   "settlement": "middle",
+   "readings": "middle",
+   "geo": "middle",
+   "claims": "middle",
+   "tickets": "middle",
+   "suggestions": "middle",
+   "tax": "middle",
+   "wishlist": "store",
+   "index": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.65,
+ "fault_on": 1798300790.763,
+ "fault_off": 1798300806.763,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

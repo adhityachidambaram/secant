@@ -1,0 +1,175 @@
+{
+ "run": "s0116_lock",
+ "kind": "lock",
+ "seed": 116,
+ "part": "learn",
+ "node": "geo",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6904874118921875
+ },
+ "system": {
+  "names": [
+   "currency",
+   "wishlist",
+   "search",
+   "seats",
+   "loyalty",
+   "returns",
+   "geo",
+   "notify"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [],
+   "notify": []
+  },
+  "roles": {
+   "currency": "front",
+   "wishlist": "middle",
+   "search": "middle",
+   "seats": "middle",
+   "loyalty": "middle",
+   "returns": "middle",
+   "geo": "store",
+   "notify": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.42,
+ "fault_on": 1798300962.971,
+ "fault_off": 1798300978.971,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

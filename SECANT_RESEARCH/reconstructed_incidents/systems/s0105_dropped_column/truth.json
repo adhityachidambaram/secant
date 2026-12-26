@@ -1,0 +1,212 @@
+{
+ "run": "s0105_dropped_column",
+ "kind": "dropped_column",
+ "seed": 105,
+ "part": "learn",
+ "node": "warehouse",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "geo",
+   "planner",
+   "media",
+   "wishlist",
+   "rates",
+   "loyalty",
+   "stream",
+   "warehouse",
+   "checkin"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [],
+   "checkin": []
+  },
+  "roles": {
+   "geo": "front",
+   "planner": "middle",
+   "media": "middle",
+   "wishlist": "middle",
+   "rates": "middle",
+   "loyalty": "middle",
+   "stream": "middle",
+   "warehouse": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.52,
+ "fault_on": 1798300914.711,
+ "fault_off": 1798300930.711,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

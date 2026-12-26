@@ -1,0 +1,150 @@
+{
+ "run": "s0036_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 36,
+ "part": "learn",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "customs",
+   "fraud",
+   "shipping",
+   "index",
+   "meters",
+   "ranking"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "index": [],
+   "meters": [],
+   "ranking": []
+  },
+  "roles": {
+   "tokens": "front",
+   "customs": "middle",
+   "fraud": "middle",
+   "shipping": "middle",
+   "index": "store",
+   "meters": "partner",
+   "ranking": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.47,
+ "fault_on": 1798300548.236,
+ "fault_off": 1798300564.235,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

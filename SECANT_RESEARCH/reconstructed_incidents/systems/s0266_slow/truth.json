@@ -1,0 +1,200 @@
+{
+ "run": "s0266_slow",
+ "kind": "slow",
+ "seed": 266,
+ "part": "learn",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5544591178971572
+ },
+ "system": {
+  "names": [
+   "search",
+   "suggestions",
+   "ledger",
+   "wishlist",
+   "reviews",
+   "courier",
+   "billing",
+   "pricing",
+   "inventory"
+  ],
+  "calls": {
+   "search": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "pricing": [],
+   "inventory": []
+  },
+  "roles": {
+   "search": "front",
+   "suggestions": "middle",
+   "ledger": "middle",
+   "wishlist": "middle",
+   "reviews": "middle",
+   "courier": "middle",
+   "billing": "middle",
+   "pricing": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.49,
+ "fault_on": 1798303730.082,
+ "fault_off": 1798303746.082,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

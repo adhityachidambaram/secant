@@ -1,0 +1,256 @@
+{
+ "run": "s2010_dropped_column",
+ "kind": "dropped_column",
+ "seed": 2010,
+ "part": "test",
+ "node": "checkin",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "rates",
+   "readings",
+   "loyalty",
+   "profile",
+   "warehouse",
+   "luggage",
+   "index",
+   "feed",
+   "checkin",
+   "calendar",
+   "audit"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     2
+    ]
+   ],
+   "checkin": [],
+   "calendar": [],
+   "audit": []
+  },
+  "roles": {
+   "rates": "front",
+   "readings": "middle",
+   "loyalty": "middle",
+   "profile": "middle",
+   "warehouse": "middle",
+   "luggage": "middle",
+   "index": "middle",
+   "feed": "middle",
+   "checkin": "store",
+   "calendar": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.61,
+ "fault_on": 1798310566.939,
+ "fault_off": 1798310582.939,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

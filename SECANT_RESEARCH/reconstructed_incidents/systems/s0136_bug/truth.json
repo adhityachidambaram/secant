@@ -1,0 +1,150 @@
+{
+ "run": "s0136_bug",
+ "kind": "bug",
+ "seed": 136,
+ "part": "learn",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.32891368164220797,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "partner",
+   "invoice",
+   "media",
+   "luggage",
+   "readings",
+   "notify"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "luggage": [],
+   "readings": [],
+   "notify": []
+  },
+  "roles": {
+   "reviews": "front",
+   "partner": "middle",
+   "invoice": "middle",
+   "media": "middle",
+   "luggage": "store",
+   "readings": "partner",
+   "notify": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.01,
+ "fault_on": 1798301079.885,
+ "fault_off": 1798301095.885,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -101,7 +101,7 @@ def _tried(case: tuple[Path, str, str]) -> list[bool]:
     for setting in (*SETTINGS, kept):
         for name, value in zip(LIMITS, setting):
             setattr(telemetry, name, value)
-        hits.append(telemetry.order(found)[0].node == case[1])
+        hits.append(telemetry.order_by_rule(found)[0].node == case[1])
     return hits[:-1]
 
 

@@ -1,0 +1,149 @@
+{
+ "run": "s0039_refuses",
+ "kind": "refuses",
+ "seed": 39,
+ "part": "learn",
+ "node": "basket",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8072681732209874
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "inventory",
+   "suggestions",
+   "identity",
+   "basket",
+   "returns",
+   "readings"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "basket": [],
+   "returns": [],
+   "readings": []
+  },
+  "roles": {
+   "calendar": "front",
+   "inventory": "middle",
+   "suggestions": "middle",
+   "identity": "middle",
+   "basket": "store",
+   "returns": "partner",
+   "readings": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.43,
+ "fault_on": 1798300584.975,
+ "fault_off": 1798300600.975,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

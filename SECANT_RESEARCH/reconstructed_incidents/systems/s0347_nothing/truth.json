@@ -1,0 +1,162 @@
+{
+ "run": "s0347_nothing",
+ "kind": "nothing",
+ "seed": 347,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "session",
+   "audit",
+   "feed",
+   "tariffs",
+   "fraud",
+   "currency",
+   "reviews",
+   "inventory"
+  ],
+  "calls": {
+   "session": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "currency": [],
+   "reviews": [],
+   "inventory": []
+  },
+  "roles": {
+   "session": "front",
+   "audit": "middle",
+   "feed": "middle",
+   "tariffs": "middle",
+   "fraud": "middle",
+   "currency": "store",
+   "reviews": "partner",
+   "inventory": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.58,
+ "fault_on": 1798304146.643,
+ "fault_off": 1798304162.645,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

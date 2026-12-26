@@ -1,0 +1,217 @@
+{
+ "run": "s2130_number_limit",
+ "kind": "number_limit",
+ "seed": 2130,
+ "part": "test",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "documents",
+   "feed",
+   "checkin",
+   "mailer",
+   "invoice",
+   "inventory",
+   "translate",
+   "billing",
+   "wishlist",
+   "suggestions"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [],
+   "suggestions": []
+  },
+  "roles": {
+   "documents": "front",
+   "feed": "middle",
+   "checkin": "middle",
+   "mailer": "middle",
+   "invoice": "middle",
+   "inventory": "middle",
+   "translate": "middle",
+   "billing": "middle",
+   "wishlist": "store",
+   "suggestions": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.6,
+ "fault_on": 1798311392.462,
+ "fault_off": 1798311408.462,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

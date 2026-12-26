@@ -1,0 +1,182 @@
+{
+ "run": "s1096_impatient",
+ "kind": "impatient",
+ "seed": 1096,
+ "part": "test",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "impatient": [
+   "tickets"
+  ]
+ },
+ "system": {
+  "names": [
+   "courier",
+   "profile",
+   "tariffs",
+   "checkin",
+   "luggage",
+   "returns",
+   "tickets",
+   "stream"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "tickets": [],
+   "stream": []
+  },
+  "roles": {
+   "courier": "front",
+   "profile": "middle",
+   "tariffs": "middle",
+   "checkin": "middle",
+   "luggage": "middle",
+   "returns": "middle",
+   "tickets": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.72,
+ "fault_on": 1798306539.926,
+ "fault_off": 1798306555.925,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

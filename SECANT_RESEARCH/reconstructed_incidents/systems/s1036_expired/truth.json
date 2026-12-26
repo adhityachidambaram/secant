@@ -1,0 +1,145 @@
+{
+ "run": "s1036_expired",
+ "kind": "expired",
+ "seed": 1036,
+ "part": "test",
+ "node": "tokens",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "expires_in": 0
+ },
+ "system": {
+  "names": [
+   "policies",
+   "documents",
+   "meters",
+   "notify",
+   "tokens",
+   "reports",
+   "wishlist"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "wishlist": []
+  },
+  "roles": {
+   "policies": "front",
+   "documents": "middle",
+   "meters": "middle",
+   "notify": "middle",
+   "tokens": "middle",
+   "reports": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.61,
+ "fault_on": 1798306125.912,
+ "fault_off": 1798306141.912,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

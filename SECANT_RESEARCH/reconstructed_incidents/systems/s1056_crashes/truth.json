@@ -1,0 +1,225 @@
+{
+ "run": "s1056_crashes",
+ "kind": "crashes",
+ "seed": 1056,
+ "part": "test",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.13673704457833258
+ },
+ "system": {
+  "names": [
+   "customs",
+   "coupons",
+   "basket",
+   "courier",
+   "tickets",
+   "settlement",
+   "planner",
+   "billing",
+   "wishlist",
+   "fraud"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "fraud": []
+  },
+  "roles": {
+   "customs": "front",
+   "coupons": "middle",
+   "basket": "middle",
+   "courier": "middle",
+   "tickets": "middle",
+   "settlement": "middle",
+   "planner": "middle",
+   "billing": "middle",
+   "wishlist": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.08,
+ "fault_on": 1798306255.228,
+ "fault_off": 1798306271.228,
+ "surge": 1,
+ "restarts": 12,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

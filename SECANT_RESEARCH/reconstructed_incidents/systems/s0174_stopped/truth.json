@@ -1,0 +1,223 @@
+{
+ "run": "s0174_stopped",
+ "kind": "stopped",
+ "seed": 174,
+ "part": "learn",
+ "node": "fares",
+ "role": "partner",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "archive",
+   "geo",
+   "calendar",
+   "feed",
+   "seats",
+   "reviews",
+   "identity",
+   "invoice",
+   "shipping",
+   "tax",
+   "fares"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "calendar",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "tax": [],
+   "fares": []
+  },
+  "roles": {
+   "archive": "front",
+   "geo": "middle",
+   "calendar": "middle",
+   "feed": "middle",
+   "seats": "middle",
+   "reviews": "middle",
+   "identity": "middle",
+   "invoice": "middle",
+   "shipping": "middle",
+   "tax": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.7,
+ "fault_on": 1798301425.905,
+ "fault_off": 1798301442.031,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

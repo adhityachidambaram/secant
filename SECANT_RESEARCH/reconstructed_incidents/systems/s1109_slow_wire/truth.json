@@ -1,0 +1,226 @@
+{
+ "run": "s1109_slow_wire",
+ "kind": "slow_wire",
+ "seed": 1109,
+ "part": "test",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.3930498375362512,
+  "lost": 0.11446354178977487
+ },
+ "system": {
+  "names": [
+   "media",
+   "policies",
+   "identity",
+   "ranking",
+   "rates",
+   "seats",
+   "fraud",
+   "readings",
+   "checkin",
+   "reports",
+   "translate"
+  ],
+  "calls": {
+   "media": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "translate": []
+  },
+  "roles": {
+   "media": "front",
+   "policies": "middle",
+   "identity": "middle",
+   "ranking": "middle",
+   "rates": "middle",
+   "seats": "middle",
+   "fraud": "middle",
+   "readings": "middle",
+   "checkin": "middle",
+   "reports": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.32,
+ "fault_on": 1798306622.627,
+ "fault_off": 1798306638.627,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,164 @@
+{
+ "run": "s0027_refuses",
+ "kind": "refuses",
+ "seed": 27,
+ "part": "learn",
+ "node": "documents",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.7825325247776227
+ },
+ "system": {
+  "names": [
+   "basket",
+   "pricing",
+   "rates",
+   "billing",
+   "search",
+   "invoice",
+   "documents",
+   "claims"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [],
+   "documents": [],
+   "claims": []
+  },
+  "roles": {
+   "basket": "front",
+   "pricing": "middle",
+   "rates": "middle",
+   "billing": "middle",
+   "search": "middle",
+   "invoice": "store",
+   "documents": "partner",
+   "claims": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.62,
+ "fault_on": 1798300505.154,
+ "fault_off": 1798300521.154,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

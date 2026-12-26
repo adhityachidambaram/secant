@@ -1,0 +1,202 @@
+{
+ "run": "s0177_dropped_column",
+ "kind": "dropped_column",
+ "seed": 177,
+ "part": "learn",
+ "node": "fares",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "identity",
+   "basket",
+   "reports",
+   "search",
+   "luggage",
+   "loyalty",
+   "customs",
+   "wishlist",
+   "fares"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [],
+   "fares": []
+  },
+  "roles": {
+   "identity": "front",
+   "basket": "middle",
+   "reports": "middle",
+   "search": "middle",
+   "luggage": "middle",
+   "loyalty": "middle",
+   "customs": "middle",
+   "wishlist": "store",
+   "fares": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.4,
+ "fault_on": 1798301428.383,
+ "fault_off": 1798301444.409,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

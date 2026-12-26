@@ -1,0 +1,222 @@
+{
+ "run": "s2125_dropped_column",
+ "kind": "dropped_column",
+ "seed": 2125,
+ "part": "test",
+ "node": "checkin",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "pricing",
+   "index",
+   "geo",
+   "partner",
+   "tax",
+   "meters",
+   "ledger",
+   "translate",
+   "fares",
+   "checkin"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "checkin": []
+  },
+  "roles": {
+   "pricing": "front",
+   "index": "middle",
+   "geo": "middle",
+   "partner": "middle",
+   "tax": "middle",
+   "meters": "middle",
+   "ledger": "middle",
+   "translate": "middle",
+   "fares": "store",
+   "checkin": "store"
+  },
+  "says": {
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.14,
+ "fault_on": 1798311362.779,
+ "fault_off": 1798311378.779,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,258 @@
+{
+ "run": "s0215_nothing",
+ "kind": "nothing",
+ "seed": 215,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "readings",
+   "wishlist",
+   "coupons",
+   "tariffs",
+   "notify",
+   "pricing",
+   "audit",
+   "tickets",
+   "meters",
+   "mailer",
+   "calendar"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [],
+   "calendar": []
+  },
+  "roles": {
+   "readings": "front",
+   "wishlist": "middle",
+   "coupons": "middle",
+   "tariffs": "middle",
+   "notify": "middle",
+   "pricing": "middle",
+   "audit": "middle",
+   "tickets": "middle",
+   "meters": "middle",
+   "mailer": "store",
+   "calendar": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.18,
+ "fault_on": 1798301635.966,
+ "fault_off": 1798301651.965,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,201 @@
+{
+ "run": "s0283_slow_wire",
+ "kind": "slow_wire",
+ "seed": 283,
+ "part": "learn",
+ "node": "billing",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.3376427019213569,
+  "lost": 0.07907024054794531
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "wishlist",
+   "identity",
+   "settlement",
+   "index",
+   "tax",
+   "tickets",
+   "billing",
+   "coupons"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "coupons": []
+  },
+  "roles": {
+   "checkin": "front",
+   "wishlist": "middle",
+   "identity": "middle",
+   "settlement": "middle",
+   "index": "middle",
+   "tax": "middle",
+   "tickets": "middle",
+   "billing": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.36,
+ "fault_on": 1798303813.234,
+ "fault_off": 1798303829.234,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

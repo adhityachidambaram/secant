@@ -1,0 +1,174 @@
+{
+ "run": "s0097_memory_leak",
+ "kind": "memory_leak",
+ "seed": 97,
+ "part": "learn",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "index",
+   "translate",
+   "checkin",
+   "readings",
+   "profile",
+   "policies",
+   "partner",
+   "wishlist"
+  ],
+  "calls": {
+   "index": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "partner": [],
+   "wishlist": []
+  },
+  "roles": {
+   "index": "front",
+   "translate": "middle",
+   "checkin": "middle",
+   "readings": "middle",
+   "profile": "middle",
+   "policies": "store",
+   "partner": "partner",
+   "wishlist": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.0,
+ "fault_on": 1798300874.342,
+ "fault_off": 1798300890.354,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,156 @@
+{
+ "run": "s0273_dropped_column",
+ "kind": "dropped_column",
+ "seed": 273,
+ "part": "learn",
+ "node": "claims",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "geo",
+   "documents",
+   "translate",
+   "search",
+   "claims",
+   "basket",
+   "calendar"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [],
+   "basket": [],
+   "calendar": []
+  },
+  "roles": {
+   "geo": "front",
+   "documents": "middle",
+   "translate": "middle",
+   "search": "middle",
+   "claims": "store",
+   "basket": "partner",
+   "calendar": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.36,
+ "fault_on": 1798303771.196,
+ "fault_off": 1798303787.197,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

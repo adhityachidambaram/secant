@@ -1,0 +1,215 @@
+{
+ "run": "s2074_bug",
+ "kind": "bug",
+ "seed": 2074,
+ "part": "test",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.48768303789904943,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "index",
+   "archive",
+   "tickets",
+   "luggage",
+   "settlement",
+   "search",
+   "stream",
+   "rates",
+   "fares",
+   "returns"
+  ],
+  "calls": {
+   "index": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "fares": [],
+   "returns": []
+  },
+  "roles": {
+   "index": "front",
+   "archive": "middle",
+   "tickets": "middle",
+   "luggage": "middle",
+   "settlement": "middle",
+   "search": "middle",
+   "stream": "middle",
+   "rates": "store",
+   "fares": "partner",
+   "returns": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.45,
+ "fault_on": 1798311021.453,
+ "fault_off": 1798311037.453,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

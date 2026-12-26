@@ -1,0 +1,73 @@
+{
+ "zenodo": {
+  "8196385": {
+   "name": "Loghub",
+   "folder": "logs/loghub",
+   "files": [
+    "Zookeeper.tar.gz",
+    "Apache.tar.gz",
+    "Hadoop.zip",
+    "OpenStack.tar.gz",
+    "BGL.zip"
+   ]
+  },
+  "20136820": {
+   "name": "OpenStack-RCA-Bench",
+   "folder": "benchmarks/openstack_rca_bench",
+   "files": [
+    "openstack-rca-bench-main_v2.zip"
+   ]
+  },
+  "24217071": {
+   "name": "Log-guided code localisation benchmark",
+   "folder": "benchmarks/log_code_localisation",
+   "files": "all"
+  },
+  "8275861": {
+   "name": "Loghub-2.0",
+   "folder": "logs/loghub2",
+   "files": [
+    "Apache.zip",
+    "Zookeeper.zip",
+    "OpenStack.zip",
+    "Hadoop.zip"
+   ]
+  },
+  "3549604": {
+   "name": "MSDS",
+   "folder": "metrics/msds",
+   "files": [
+    "concurrent data.zip"
+   ]
+  }
+ },
+ "huggingface": {
+  "phamquiluan/RCAEval": {
+   "name": "RCAEval",
+   "folder": "benchmarks/rcaeval_hf",
+   "keep": "^(re2ob|re2ss|re2tt|re3ob|re3ss|re3tt)_[^/]+/logs\\.parquet$|^re3[^/]+/(traces\\.parquet|root_cause\\.txt)$|^(re2ob|re2tt|re3ob|re3ss|re3tt)_[^/]+/(inject_time\\.txt|metrics\\.parquet)$|^(README\\.md|cases\\.parquet)$",
+   "licence": "cc-by-4.0"
+  },
+  "beatsprom/incidentdb": {
+   "name": "IncidentDB",
+   "folder": "incident_collections/incidentdb",
+   "keep": "^(README\\.md|incident_database\\.jsonl)$",
+   "licence": "mit"
+  }
+ },
+ "github": {
+  "hanxiao0607/AERCA": {
+   "name": "AERCA",
+   "folder": "metrics/aerca",
+   "licence": "mit",
+   "files": [
+    "LICENSE",
+    "README.md",
+    "datasets/msds.py",
+    "datasets/msds/README.md",
+    "datasets/msds/labels.csv",
+    "datasets/swat/README.md"
+   ]
+  }
+ }
+}

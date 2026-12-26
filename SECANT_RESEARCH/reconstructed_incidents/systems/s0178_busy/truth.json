@@ -1,0 +1,193 @@
+{
+ "run": "s0178_busy",
+ "kind": "busy",
+ "seed": 178,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "rates",
+   "feed",
+   "profile",
+   "inventory",
+   "fraud",
+   "notify",
+   "tickets",
+   "ranking",
+   "luggage"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "ranking": [],
+   "luggage": []
+  },
+  "roles": {
+   "rates": "front",
+   "feed": "middle",
+   "profile": "middle",
+   "inventory": "middle",
+   "fraud": "middle",
+   "notify": "middle",
+   "tickets": "middle",
+   "ranking": "store",
+   "luggage": "store"
+  },
+  "says": {
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.8,
+ "fault_on": 1798301430.823,
+ "fault_off": 1798301446.882,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

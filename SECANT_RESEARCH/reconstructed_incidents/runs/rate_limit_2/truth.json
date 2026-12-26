@@ -1,0 +1,31 @@
+{
+ "run": "rate_limit_2",
+ "kind": "rate_limit",
+ "seed": 2,
+ "node": "bank",
+ "also": [],
+ "origin": "127",
+ "failure_class": 7,
+ "shows_in": "error",
+ "seen_at": "bank",
+ "causal_chain": [
+  "bank refuses part of the calls",
+  "payments tries again",
+  "orders slower"
+ ],
+ "fault": {
+  "refuse": 0.5017502818460237
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 15.91,
+ "fault_on": 1798295866.329,
+ "fault_off": 1798295886.329,
+ "first_sample": 1798295843.329,
+ "last_sample": 1798295893.329,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

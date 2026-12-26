@@ -1,0 +1,161 @@
+{
+ "run": "s0043_slow_wire",
+ "kind": "slow_wire",
+ "seed": 43,
+ "part": "learn",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.10796680099218198,
+  "lost": 0.04059861167338688
+ },
+ "system": {
+  "names": [
+   "reports",
+   "shipping",
+   "fraud",
+   "index",
+   "archive",
+   "luggage",
+   "mailer"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "luggage": [],
+   "mailer": []
+  },
+  "roles": {
+   "reports": "front",
+   "shipping": "middle",
+   "fraud": "middle",
+   "index": "middle",
+   "archive": "middle",
+   "luggage": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.74,
+ "fault_on": 1798300587.577,
+ "fault_off": 1798300603.578,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

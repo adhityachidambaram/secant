@@ -1,0 +1,236 @@
+{
+ "run": "s1033_slow_wire",
+ "kind": "slow_wire",
+ "seed": 1033,
+ "part": "test",
+ "node": "ranking",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.19071497694401607,
+  "lost": 0.014077247662889559
+ },
+ "system": {
+  "names": [
+   "archive",
+   "ranking",
+   "search",
+   "readings",
+   "ledger",
+   "planner",
+   "fares",
+   "feed",
+   "stream",
+   "mailer"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "mailer": []
+  },
+  "roles": {
+   "archive": "front",
+   "ranking": "middle",
+   "search": "middle",
+   "readings": "middle",
+   "ledger": "middle",
+   "planner": "middle",
+   "fares": "middle",
+   "feed": "middle",
+   "stream": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.18,
+ "fault_on": 1798306087.069,
+ "fault_off": 1798306103.069,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

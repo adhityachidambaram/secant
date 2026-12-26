@@ -1,0 +1,150 @@
+{
+ "run": "s0144_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 144,
+ "part": "learn",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "planner",
+   "pricing",
+   "shipping",
+   "settlement",
+   "search",
+   "fraud",
+   "basket"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     0.6,
+     2
+    ]
+   ],
+   "search": [],
+   "fraud": [],
+   "basket": []
+  },
+  "roles": {
+   "planner": "front",
+   "pricing": "middle",
+   "shipping": "middle",
+   "settlement": "middle",
+   "search": "store",
+   "fraud": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.84,
+ "fault_on": 1798301120.27,
+ "fault_off": 1798301136.271,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

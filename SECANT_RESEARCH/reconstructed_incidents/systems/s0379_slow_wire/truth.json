@@ -1,0 +1,215 @@
+{
+ "run": "s0379_slow_wire",
+ "kind": "slow_wire",
+ "seed": 379,
+ "part": "learn",
+ "node": "ledger",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.2653388829748943,
+  "lost": 0.10689542307148087
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "currency",
+   "courier",
+   "shipping",
+   "media",
+   "audit",
+   "feed",
+   "ledger",
+   "archive",
+   "meters"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "meters",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "ledger": [],
+   "archive": [],
+   "meters": []
+  },
+  "roles": {
+   "mailer": "front",
+   "currency": "middle",
+   "courier": "middle",
+   "shipping": "middle",
+   "media": "middle",
+   "audit": "middle",
+   "feed": "middle",
+   "ledger": "store",
+   "archive": "partner",
+   "meters": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.44,
+ "fault_on": 1798304311.527,
+ "fault_off": 1798304327.527,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

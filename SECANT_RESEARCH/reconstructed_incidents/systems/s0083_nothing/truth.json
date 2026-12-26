@@ -1,0 +1,227 @@
+{
+ "run": "s0083_nothing",
+ "kind": "nothing",
+ "seed": 83,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "customs",
+   "courier",
+   "index",
+   "inventory",
+   "billing",
+   "seats",
+   "basket",
+   "tickets",
+   "ledger",
+   "archive"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [],
+   "ledger": [],
+   "archive": []
+  },
+  "roles": {
+   "customs": "front",
+   "courier": "middle",
+   "index": "middle",
+   "inventory": "middle",
+   "billing": "middle",
+   "seats": "middle",
+   "basket": "middle",
+   "tickets": "store",
+   "ledger": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.05,
+ "fault_on": 1798300793.698,
+ "fault_off": 1798300809.698,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

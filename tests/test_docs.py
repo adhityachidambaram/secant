@@ -45,7 +45,7 @@ def test_every_file_named_in_a_document_exists(page):
     named = re.findall(r"`((?:[\w.-]+/)*[\w.-]+\.(?:py|yaml|yml|json|js|sh|ps1|toml|css|sql))(?:::\w+)?`", _text(page))
     places = [ROOT, ROOT / "secant_court", ROOT / "tests", ROOT / "docs"]
     produced = {"approval_package.json", "evidence_store.json", "reasoning_trace.json", "usage.json", "secant.yaml", "ledger.json", "alert.json", "jobs.json", "runs.json", "changes.json",
-                "metrics.json", "sql.json", "source.json", "scale.json", "models.json"}
+                "metrics.json", "sql.json", "source.json", "scale.json", "models.json", "used_by.json"}
     missing = [n for n in named if n not in produced and not any((place / n).exists() for place in places)]
     assert not missing, f"{page.name}: {sorted(set(missing))}"
 

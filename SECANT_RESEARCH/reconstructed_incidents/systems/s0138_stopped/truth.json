@@ -1,0 +1,188 @@
+{
+ "run": "s0138_stopped",
+ "kind": "stopped",
+ "seed": 138,
+ "part": "learn",
+ "node": "profile",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "basket",
+   "stream",
+   "rates",
+   "geo",
+   "luggage",
+   "media",
+   "notify",
+   "profile",
+   "readings"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "geo": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "readings": []
+  },
+  "roles": {
+   "basket": "front",
+   "stream": "middle",
+   "rates": "middle",
+   "geo": "middle",
+   "luggage": "middle",
+   "media": "middle",
+   "notify": "middle",
+   "profile": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.84,
+ "fault_on": 1798301082.693,
+ "fault_off": 1798301098.886,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

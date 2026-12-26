@@ -1,0 +1,197 @@
+{
+ "run": "s0294_stopped",
+ "kind": "stopped",
+ "seed": 294,
+ "part": "learn",
+ "node": "seats",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "documents",
+   "profile",
+   "audit",
+   "fraud",
+   "readings",
+   "coupons",
+   "tariffs",
+   "seats",
+   "mailer",
+   "inventory"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "seats": [],
+   "mailer": [],
+   "inventory": []
+  },
+  "roles": {
+   "documents": "front",
+   "profile": "middle",
+   "audit": "middle",
+   "fraud": "middle",
+   "readings": "middle",
+   "coupons": "middle",
+   "tariffs": "middle",
+   "seats": "store",
+   "mailer": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.83,
+ "fault_on": 1798303893.817,
+ "fault_off": 1798303910.005,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,225 @@
+{
+ "run": "s0252_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 252,
+ "part": "learn",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "pricing",
+   "profile",
+   "billing",
+   "calendar",
+   "tokens",
+   "wishlist",
+   "index",
+   "notify",
+   "settlement",
+   "tickets",
+   "planner"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "settlement": [],
+   "tickets": [],
+   "planner": []
+  },
+  "roles": {
+   "pricing": "front",
+   "profile": "middle",
+   "billing": "middle",
+   "calendar": "middle",
+   "tokens": "middle",
+   "wishlist": "middle",
+   "index": "middle",
+   "notify": "middle",
+   "settlement": "store",
+   "tickets": "partner",
+   "planner": "partner"
+  },
+  "says": {
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.06,
+ "fault_on": 1798303647.769,
+ "fault_off": 1798303663.768,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,205 @@
+{
+ "run": "s0184_bug",
+ "kind": "bug",
+ "seed": 184,
+ "part": "learn",
+ "node": "returns",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.9382028424885962,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "wishlist",
+   "settlement",
+   "reports",
+   "archive",
+   "documents",
+   "returns",
+   "coupons",
+   "stream"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "returns": [],
+   "coupons": [],
+   "stream": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "wishlist": "middle",
+   "settlement": "middle",
+   "reports": "middle",
+   "archive": "middle",
+   "documents": "middle",
+   "returns": "store",
+   "coupons": "partner",
+   "stream": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.71,
+ "fault_on": 1798301469.585,
+ "fault_off": 1798301485.585,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,205 @@
+{
+ "run": "s2039_slots_held",
+ "kind": "slots_held",
+ "seed": 2039,
+ "part": "test",
+ "node": "calendar",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 0.9374804666410325
+ },
+ "system": {
+  "names": [
+   "meters",
+   "billing",
+   "claims",
+   "courier",
+   "fares",
+   "ranking",
+   "tickets",
+   "calendar",
+   "coupons"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [],
+   "coupons": []
+  },
+  "roles": {
+   "meters": "front",
+   "billing": "middle",
+   "claims": "middle",
+   "courier": "middle",
+   "fares": "middle",
+   "ranking": "middle",
+   "tickets": "middle",
+   "calendar": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.63,
+ "fault_on": 1798310774.909,
+ "fault_off": 1798310790.909,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

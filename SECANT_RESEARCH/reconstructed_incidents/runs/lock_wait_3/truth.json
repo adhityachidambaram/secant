@@ -1,0 +1,31 @@
+{
+ "run": "lock_wait_3",
+ "kind": "lock_wait",
+ "seed": 3,
+ "node": "db",
+ "also": [],
+ "origin": "63",
+ "failure_class": 6,
+ "shows_in": "latency",
+ "seen_at": "db",
+ "causal_chain": [
+  "migration takes an exclusive lock",
+  "queries wait",
+  "callers wait"
+ ],
+ "fault": {
+  "lock": 0.6982198566985476
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 17.09,
+ "fault_on": 1798296037.65,
+ "fault_off": 1798296057.65,
+ "first_sample": 1798296014.65,
+ "last_sample": 1798296064.65,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

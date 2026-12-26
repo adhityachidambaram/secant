@@ -1,0 +1,160 @@
+{
+ "run": "s0197_wrong_key",
+ "kind": "wrong_key",
+ "seed": 197,
+ "part": "learn",
+ "node": "media",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "session",
+   "archive",
+   "media",
+   "audit",
+   "feed",
+   "translate"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "feed": [],
+   "translate": []
+  },
+  "roles": {
+   "ranking": "front",
+   "session": "middle",
+   "archive": "middle",
+   "media": "middle",
+   "audit": "middle",
+   "feed": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.64,
+ "fault_on": 1798301519.542,
+ "fault_off": 1798301535.539,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,210 @@
+{
+ "run": "s0031_slow_wire",
+ "kind": "slow_wire",
+ "seed": 31,
+ "part": "learn",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.1859611777041172,
+  "lost": 0.1417029146095937
+ },
+ "system": {
+  "names": [
+   "archive",
+   "partner",
+   "media",
+   "tokens",
+   "shipping",
+   "feed",
+   "invoice",
+   "fraud",
+   "meters",
+   "planner"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "meters": [],
+   "planner": []
+  },
+  "roles": {
+   "archive": "front",
+   "partner": "middle",
+   "media": "middle",
+   "tokens": "middle",
+   "shipping": "middle",
+   "feed": "middle",
+   "invoice": "middle",
+   "fraud": "store",
+   "meters": "partner",
+   "planner": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.58,
+ "fault_on": 1798300543.92,
+ "fault_off": 1798300559.919,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

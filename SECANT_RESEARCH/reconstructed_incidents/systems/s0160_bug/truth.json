@@ -1,0 +1,196 @@
+{
+ "run": "s0160_bug",
+ "kind": "bug",
+ "seed": 160,
+ "part": "learn",
+ "node": "tokens",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.84022676615922,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "customs",
+   "stream",
+   "checkin",
+   "currency",
+   "inventory",
+   "settlement",
+   "tokens"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "settlement": [],
+   "tokens": []
+  },
+  "roles": {
+   "ledger": "front",
+   "customs": "middle",
+   "stream": "middle",
+   "checkin": "middle",
+   "currency": "middle",
+   "inventory": "middle",
+   "settlement": "store",
+   "tokens": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.47,
+ "fault_on": 1798301346.019,
+ "fault_off": 1798301362.019,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

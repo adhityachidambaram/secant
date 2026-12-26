@@ -1,0 +1,231 @@
+{
+ "run": "s0060_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 60,
+ "part": "learn",
+ "node": "identity",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "tokens",
+   "billing",
+   "shipping",
+   "invoice",
+   "claims",
+   "currency",
+   "documents",
+   "customs",
+   "identity",
+   "courier"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "courier": []
+  },
+  "roles": {
+   "tickets": "front",
+   "tokens": "middle",
+   "billing": "middle",
+   "shipping": "middle",
+   "invoice": "middle",
+   "claims": "middle",
+   "currency": "middle",
+   "documents": "middle",
+   "customs": "middle",
+   "identity": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.79,
+ "fault_on": 1798300671.62,
+ "fault_off": 1798300687.619,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

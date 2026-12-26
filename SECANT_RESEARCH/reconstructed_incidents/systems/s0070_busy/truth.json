@@ -1,0 +1,218 @@
+{
+ "run": "s0070_busy",
+ "kind": "busy",
+ "seed": 70,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "seats",
+   "loyalty",
+   "courier",
+   "reviews",
+   "suggestions",
+   "notify",
+   "wishlist",
+   "inventory",
+   "ranking",
+   "index"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "index",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "index",
+     0.6,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [],
+   "index": []
+  },
+  "roles": {
+   "seats": "front",
+   "loyalty": "middle",
+   "courier": "middle",
+   "reviews": "middle",
+   "suggestions": "middle",
+   "notify": "middle",
+   "wishlist": "middle",
+   "inventory": "middle",
+   "ranking": "store",
+   "index": "store"
+  },
+  "says": {
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.1,
+ "fault_on": 1798300748.625,
+ "fault_off": 1798300764.625,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

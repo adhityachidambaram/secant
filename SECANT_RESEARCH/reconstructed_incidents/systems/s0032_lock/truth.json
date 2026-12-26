@@ -1,0 +1,234 @@
+{
+ "run": "s0032_lock",
+ "kind": "lock",
+ "seed": 32,
+ "part": "learn",
+ "node": "reviews",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.34400959816656534
+ },
+ "system": {
+  "names": [
+   "notify",
+   "warehouse",
+   "settlement",
+   "tickets",
+   "fraud",
+   "readings",
+   "archive",
+   "tokens",
+   "reviews",
+   "geo",
+   "media"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "reviews": [],
+   "geo": [],
+   "media": []
+  },
+  "roles": {
+   "notify": "front",
+   "warehouse": "middle",
+   "settlement": "middle",
+   "tickets": "middle",
+   "fraud": "middle",
+   "readings": "middle",
+   "archive": "middle",
+   "tokens": "middle",
+   "reviews": "store",
+   "geo": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.71,
+ "fault_on": 1798300544.329,
+ "fault_off": 1798300560.329,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

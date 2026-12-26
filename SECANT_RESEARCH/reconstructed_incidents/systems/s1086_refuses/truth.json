@@ -1,0 +1,189 @@
+{
+ "run": "s1086_refuses",
+ "kind": "refuses",
+ "seed": 1086,
+ "part": "test",
+ "node": "archive",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.4157177562288066
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "notify",
+   "settlement",
+   "search",
+   "index",
+   "translate",
+   "claims",
+   "warehouse",
+   "archive"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "claims": [],
+   "warehouse": [],
+   "archive": []
+  },
+  "roles": {
+   "shipping": "front",
+   "notify": "middle",
+   "settlement": "middle",
+   "search": "middle",
+   "index": "middle",
+   "translate": "middle",
+   "claims": "store",
+   "warehouse": "partner",
+   "archive": "store"
+  },
+  "says": {
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.97,
+ "fault_on": 1798306460.122,
+ "fault_off": 1798306476.122,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

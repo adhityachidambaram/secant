@@ -1,0 +1,224 @@
+{
+ "run": "s1098_slots_held",
+ "kind": "slots_held",
+ "seed": 1098,
+ "part": "test",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.241469022674547
+ },
+ "system": {
+  "names": [
+   "media",
+   "calendar",
+   "settlement",
+   "translate",
+   "loyalty",
+   "identity",
+   "basket",
+   "tokens",
+   "planner",
+   "rates",
+   "claims"
+  ],
+  "calls": {
+   "media": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "planner": [],
+   "rates": [],
+   "claims": []
+  },
+  "roles": {
+   "media": "front",
+   "calendar": "middle",
+   "settlement": "middle",
+   "translate": "middle",
+   "loyalty": "middle",
+   "identity": "middle",
+   "basket": "middle",
+   "tokens": "middle",
+   "planner": "store",
+   "rates": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.79,
+ "fault_on": 1798306542.333,
+ "fault_off": 1798306558.333,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

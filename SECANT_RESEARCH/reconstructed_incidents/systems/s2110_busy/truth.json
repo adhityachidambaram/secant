@@ -1,0 +1,162 @@
+{
+ "run": "s2110_busy",
+ "kind": "busy",
+ "seed": 2110,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tokens",
+   "wishlist",
+   "translate",
+   "ranking",
+   "rates",
+   "fares",
+   "meters",
+   "stream"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "meters": [],
+   "stream": []
+  },
+  "roles": {
+   "tokens": "front",
+   "wishlist": "middle",
+   "translate": "middle",
+   "ranking": "middle",
+   "rates": "middle",
+   "fares": "store",
+   "meters": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.15,
+ "fault_on": 1798311265.962,
+ "fault_off": 1798311281.962,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

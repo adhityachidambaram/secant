@@ -1,0 +1,221 @@
+{
+ "run": "s0120_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 120,
+ "part": "learn",
+ "node": "readings",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "translate",
+   "tokens",
+   "warehouse",
+   "audit",
+   "readings",
+   "ranking",
+   "fraud",
+   "settlement",
+   "index",
+   "notify"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "index": [],
+   "notify": []
+  },
+  "roles": {
+   "translate": "front",
+   "tokens": "middle",
+   "warehouse": "middle",
+   "audit": "middle",
+   "readings": "middle",
+   "ranking": "middle",
+   "fraud": "middle",
+   "settlement": "middle",
+   "index": "store",
+   "notify": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.43,
+ "fault_on": 1798300996.831,
+ "fault_off": 1798301012.83,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,202 @@
+{
+ "run": "s0286_busy",
+ "kind": "busy",
+ "seed": 286,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "luggage",
+   "profile",
+   "archive",
+   "geo",
+   "ledger",
+   "checkin",
+   "courier",
+   "partner",
+   "claims"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "courier": [],
+   "partner": [],
+   "claims": []
+  },
+  "roles": {
+   "luggage": "front",
+   "profile": "middle",
+   "archive": "middle",
+   "geo": "middle",
+   "ledger": "middle",
+   "checkin": "middle",
+   "courier": "store",
+   "partner": "partner",
+   "claims": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.58,
+ "fault_on": 1798303852.821,
+ "fault_off": 1798303868.821,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

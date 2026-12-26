@@ -1,0 +1,253 @@
+{
+ "run": "s2122_stopped",
+ "kind": "stopped",
+ "seed": 2122,
+ "part": "test",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "settlement",
+   "invoice",
+   "inventory",
+   "meters",
+   "profile",
+   "index",
+   "archive",
+   "search",
+   "media",
+   "currency",
+   "reviews"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "currency": [],
+   "reviews": []
+  },
+  "roles": {
+   "settlement": "front",
+   "invoice": "middle",
+   "inventory": "middle",
+   "meters": "middle",
+   "profile": "middle",
+   "index": "middle",
+   "archive": "middle",
+   "search": "middle",
+   "media": "middle",
+   "currency": "store",
+   "reviews": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.49,
+ "fault_on": 1798311349.815,
+ "fault_off": 1798311366.009,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

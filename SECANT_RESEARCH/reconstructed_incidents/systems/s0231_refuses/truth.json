@@ -1,0 +1,209 @@
+{
+ "run": "s0231_refuses",
+ "kind": "refuses",
+ "seed": 231,
+ "part": "learn",
+ "node": "tokens",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.40066453448600836
+ },
+ "system": {
+  "names": [
+   "policies",
+   "translate",
+   "fraud",
+   "checkin",
+   "feed",
+   "stream",
+   "warehouse",
+   "tariffs",
+   "tokens",
+   "reports"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "tokens": [],
+   "reports": []
+  },
+  "roles": {
+   "policies": "front",
+   "translate": "middle",
+   "fraud": "middle",
+   "checkin": "middle",
+   "feed": "middle",
+   "stream": "middle",
+   "warehouse": "middle",
+   "tariffs": "store",
+   "tokens": "store",
+   "reports": "store"
+  },
+  "says": {
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.76,
+ "fault_on": 1798301717.955,
+ "fault_off": 1798301733.955,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

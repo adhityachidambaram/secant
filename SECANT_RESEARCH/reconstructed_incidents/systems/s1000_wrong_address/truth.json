@@ -1,0 +1,244 @@
+{
+ "run": "s1000_wrong_address",
+ "kind": "wrong_address",
+ "seed": 1000,
+ "part": "test",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wrong_address": "inventory"
+ },
+ "system": {
+  "names": [
+   "index",
+   "ranking",
+   "inventory",
+   "suggestions",
+   "feed",
+   "basket",
+   "warehouse",
+   "tax",
+   "readings",
+   "calendar",
+   "fares"
+  ],
+  "calls": {
+   "index": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "calendar": [],
+   "fares": []
+  },
+  "roles": {
+   "index": "front",
+   "ranking": "middle",
+   "inventory": "middle",
+   "suggestions": "middle",
+   "feed": "middle",
+   "basket": "middle",
+   "warehouse": "middle",
+   "tax": "middle",
+   "readings": "store",
+   "calendar": "partner",
+   "fares": "store"
+  },
+  "says": {
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.33,
+ "fault_on": 1798305882.346,
+ "fault_off": 1798305898.346,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

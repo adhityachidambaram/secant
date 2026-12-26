@@ -1,0 +1,142 @@
+{
+ "run": "s0167_nothing",
+ "kind": "nothing",
+ "seed": 167,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "courier",
+   "calendar",
+   "identity",
+   "warehouse",
+   "shipping",
+   "coupons",
+   "wishlist"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "shipping": [],
+   "coupons": [],
+   "wishlist": []
+  },
+  "roles": {
+   "courier": "front",
+   "calendar": "middle",
+   "identity": "middle",
+   "warehouse": "middle",
+   "shipping": "store",
+   "coupons": "partner",
+   "wishlist": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.66,
+ "fault_on": 1798301385.6,
+ "fault_off": 1798301401.6,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

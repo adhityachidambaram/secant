@@ -1,0 +1,144 @@
+{
+ "run": "s1012_wrong_key",
+ "kind": "wrong_key",
+ "seed": 1012,
+ "part": "test",
+ "node": "index",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "reports",
+   "tokens",
+   "index",
+   "search",
+   "basket",
+   "suggestions",
+   "warehouse"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "search",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "basket": [],
+   "suggestions": [],
+   "warehouse": []
+  },
+  "roles": {
+   "reports": "front",
+   "tokens": "middle",
+   "index": "middle",
+   "search": "middle",
+   "basket": "store",
+   "suggestions": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.29,
+ "fault_on": 1798305963.47,
+ "fault_off": 1798305979.47,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,179 @@
+{
+ "run": "s2004_refuses",
+ "kind": "refuses",
+ "seed": 2004,
+ "part": "test",
+ "node": "planner",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8867538925540643
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "reports",
+   "tax",
+   "ledger",
+   "calendar",
+   "search",
+   "checkin",
+   "planner"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "search": [],
+   "checkin": [],
+   "planner": []
+  },
+  "roles": {
+   "reviews": "front",
+   "reports": "middle",
+   "tax": "middle",
+   "ledger": "middle",
+   "calendar": "middle",
+   "search": "store",
+   "checkin": "store",
+   "planner": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.41,
+ "fault_on": 1798310525.602,
+ "fault_off": 1798310541.602,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,240 @@
+{
+ "run": "s1143_refuses",
+ "kind": "refuses",
+ "seed": 1143,
+ "part": "test",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5110880973674713
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "billing",
+   "meters",
+   "media",
+   "ledger",
+   "warehouse",
+   "suggestions",
+   "reports",
+   "wishlist",
+   "tax",
+   "translate"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "tax": [],
+   "translate": []
+  },
+  "roles": {
+   "inventory": "front",
+   "billing": "middle",
+   "meters": "middle",
+   "media": "middle",
+   "ledger": "middle",
+   "warehouse": "middle",
+   "suggestions": "middle",
+   "reports": "middle",
+   "wishlist": "middle",
+   "tax": "store",
+   "translate": "store"
+  },
+  "says": {
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.02,
+ "fault_on": 1798306844.463,
+ "fault_off": 1798306860.463,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

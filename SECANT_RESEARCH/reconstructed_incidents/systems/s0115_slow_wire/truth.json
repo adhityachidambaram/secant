@@ -1,0 +1,191 @@
+{
+ "run": "s0115_slow_wire",
+ "kind": "slow_wire",
+ "seed": 115,
+ "part": "learn",
+ "node": "index",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.21646057322354065,
+  "lost": 0.0787049211285229
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "tickets",
+   "courier",
+   "index",
+   "readings",
+   "tokens",
+   "tariffs",
+   "calendar"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "calendar": []
+  },
+  "roles": {
+   "reviews": "front",
+   "tickets": "middle",
+   "courier": "middle",
+   "index": "middle",
+   "readings": "middle",
+   "tokens": "middle",
+   "tariffs": "store",
+   "calendar": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.89,
+ "fault_on": 1798300958.316,
+ "fault_off": 1798300974.318,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

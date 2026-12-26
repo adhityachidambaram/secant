@@ -1,0 +1,174 @@
+{
+ "run": "s0338_slow",
+ "kind": "slow",
+ "seed": 338,
+ "part": "learn",
+ "node": "basket",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.3541274871113396
+ },
+ "system": {
+  "names": [
+   "tax",
+   "identity",
+   "mailer",
+   "reviews",
+   "partner",
+   "basket",
+   "customs",
+   "session"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "identity",
+     0.6,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "customs": [],
+   "session": []
+  },
+  "roles": {
+   "tax": "front",
+   "identity": "middle",
+   "mailer": "middle",
+   "reviews": "middle",
+   "partner": "middle",
+   "basket": "store",
+   "customs": "partner",
+   "session": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.79,
+ "fault_on": 1798304103.135,
+ "fault_off": 1798304119.135,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

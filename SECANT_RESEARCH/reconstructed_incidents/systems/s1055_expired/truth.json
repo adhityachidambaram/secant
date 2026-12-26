@@ -1,0 +1,240 @@
+{
+ "run": "s1055_expired",
+ "kind": "expired",
+ "seed": 1055,
+ "part": "test",
+ "node": "inventory",
+ "role": "store",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "expires_in": 0
+ },
+ "system": {
+  "names": [
+   "meters",
+   "wishlist",
+   "ranking",
+   "claims",
+   "geo",
+   "reviews",
+   "fraud",
+   "billing",
+   "partner",
+   "inventory"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "partner": [],
+   "inventory": []
+  },
+  "roles": {
+   "meters": "front",
+   "wishlist": "middle",
+   "ranking": "middle",
+   "claims": "middle",
+   "geo": "middle",
+   "reviews": "middle",
+   "fraud": "middle",
+   "billing": "middle",
+   "partner": "store",
+   "inventory": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.46,
+ "fault_on": 1798306252.694,
+ "fault_off": 1798306268.694,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

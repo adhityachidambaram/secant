@@ -1,0 +1,236 @@
+{
+ "run": "s0057_dropped_column",
+ "kind": "dropped_column",
+ "seed": 57,
+ "part": "learn",
+ "node": "audit",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "warehouse",
+   "billing",
+   "tariffs",
+   "planner",
+   "fraud",
+   "basket",
+   "media",
+   "audit",
+   "session",
+   "tokens"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [],
+   "session": [],
+   "tokens": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "warehouse": "middle",
+   "billing": "middle",
+   "tariffs": "middle",
+   "planner": "middle",
+   "fraud": "middle",
+   "basket": "middle",
+   "media": "middle",
+   "audit": "store",
+   "session": "store",
+   "tokens": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.21,
+ "fault_on": 1798300667.809,
+ "fault_off": 1798300683.81,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

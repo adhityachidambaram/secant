@@ -1,0 +1,210 @@
+{
+ "run": "s2050_refuses",
+ "kind": "refuses",
+ "seed": 2050,
+ "part": "test",
+ "node": "suggestions",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.825881535997415
+ },
+ "system": {
+  "names": [
+   "notify",
+   "loyalty",
+   "returns",
+   "archive",
+   "invoice",
+   "readings",
+   "tax",
+   "wishlist",
+   "documents",
+   "suggestions"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "suggestions",
+     1,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "documents": [],
+   "suggestions": []
+  },
+  "roles": {
+   "notify": "front",
+   "loyalty": "middle",
+   "returns": "middle",
+   "archive": "middle",
+   "invoice": "middle",
+   "readings": "middle",
+   "tax": "middle",
+   "wishlist": "middle",
+   "documents": "store",
+   "suggestions": "store"
+  },
+  "says": {
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.74,
+ "fault_on": 1798310858.549,
+ "fault_off": 1798310874.549,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

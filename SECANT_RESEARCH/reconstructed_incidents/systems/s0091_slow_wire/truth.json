@@ -1,0 +1,185 @@
+{
+ "run": "s0091_slow_wire",
+ "kind": "slow_wire",
+ "seed": 91,
+ "part": "learn",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.26080769530791054,
+  "lost": 0.15107875384948696
+ },
+ "system": {
+  "names": [
+   "media",
+   "ranking",
+   "rates",
+   "fraud",
+   "session",
+   "billing",
+   "invoice",
+   "inventory",
+   "warehouse"
+  ],
+  "calls": {
+   "media": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [],
+   "inventory": [],
+   "warehouse": []
+  },
+  "roles": {
+   "media": "front",
+   "ranking": "middle",
+   "rates": "middle",
+   "fraud": "middle",
+   "session": "middle",
+   "billing": "middle",
+   "invoice": "store",
+   "inventory": "partner",
+   "warehouse": "store"
+  },
+  "says": {
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.61,
+ "fault_on": 1798300834.511,
+ "fault_off": 1798300850.511,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

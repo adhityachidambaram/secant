@@ -1,0 +1,200 @@
+{
+ "run": "s1037_crashes",
+ "kind": "crashes",
+ "seed": 1037,
+ "part": "test",
+ "node": "warehouse",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.2043599904199812
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "planner",
+   "calendar",
+   "warehouse",
+   "billing",
+   "rates",
+   "wishlist",
+   "mailer",
+   "readings"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "mailer": [],
+   "readings": []
+  },
+  "roles": {
+   "inventory": "front",
+   "planner": "middle",
+   "calendar": "middle",
+   "warehouse": "middle",
+   "billing": "middle",
+   "rates": "middle",
+   "wishlist": "middle",
+   "mailer": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.25,
+ "fault_on": 1798306127.045,
+ "fault_off": 1798306143.045,
+ "surge": 1,
+ "restarts": 19,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

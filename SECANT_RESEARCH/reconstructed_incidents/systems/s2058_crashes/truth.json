@@ -1,0 +1,159 @@
+{
+ "run": "s2058_crashes",
+ "kind": "crashes",
+ "seed": 2058,
+ "part": "test",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.09120429593074196
+ },
+ "system": {
+  "names": [
+   "returns",
+   "feed",
+   "settlement",
+   "wishlist",
+   "archive",
+   "stream",
+   "fares",
+   "checkin"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "fares": [],
+   "checkin": []
+  },
+  "roles": {
+   "returns": "front",
+   "feed": "middle",
+   "settlement": "middle",
+   "wishlist": "middle",
+   "archive": "middle",
+   "stream": "store",
+   "fares": "partner",
+   "checkin": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.71,
+ "fault_on": 1798310900.371,
+ "fault_off": 1798310916.371,
+ "surge": 1,
+ "restarts": 4,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

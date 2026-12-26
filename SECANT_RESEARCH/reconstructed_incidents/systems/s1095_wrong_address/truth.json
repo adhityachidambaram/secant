@@ -1,0 +1,249 @@
+{
+ "run": "s1095_wrong_address",
+ "kind": "wrong_address",
+ "seed": 1095,
+ "part": "test",
+ "node": "readings",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wrong_address": "basket"
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "search",
+   "luggage",
+   "tax",
+   "customs",
+   "readings",
+   "translate",
+   "shipping",
+   "returns",
+   "profile",
+   "basket"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "returns": [],
+   "profile": [],
+   "basket": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "search": "middle",
+   "luggage": "middle",
+   "tax": "middle",
+   "customs": "middle",
+   "readings": "middle",
+   "translate": "middle",
+   "shipping": "middle",
+   "returns": "store",
+   "profile": "partner",
+   "basket": "store"
+  },
+  "says": {
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.29,
+ "fault_on": 1798306517.328,
+ "fault_off": 1798306533.328,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

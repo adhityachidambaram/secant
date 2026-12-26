@@ -1,0 +1,164 @@
+{
+ "run": "s0326_slow",
+ "kind": "slow",
+ "seed": 326,
+ "part": "learn",
+ "node": "planner",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.3827944315251452
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "partner",
+   "session",
+   "meters",
+   "warehouse",
+   "planner",
+   "pricing",
+   "claims"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [],
+   "pricing": [],
+   "claims": []
+  },
+  "roles": {
+   "luggage": "front",
+   "partner": "middle",
+   "session": "middle",
+   "meters": "middle",
+   "warehouse": "middle",
+   "planner": "store",
+   "pricing": "partner",
+   "claims": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.92,
+ "fault_on": 1798304057.435,
+ "fault_off": 1798304073.431,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,149 @@
+{
+ "run": "s2012_crashes",
+ "kind": "crashes",
+ "seed": 2012,
+ "part": "test",
+ "node": "tickets",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.15303336543606094
+ },
+ "system": {
+  "names": [
+   "tax",
+   "fraud",
+   "inventory",
+   "invoice",
+   "reviews",
+   "identity",
+   "tickets"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "reviews": [],
+   "identity": [],
+   "tickets": []
+  },
+  "roles": {
+   "tax": "front",
+   "fraud": "middle",
+   "inventory": "middle",
+   "invoice": "middle",
+   "reviews": "store",
+   "identity": "store",
+   "tickets": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.41,
+ "fault_on": 1798310606.55,
+ "fault_off": 1798310622.55,
+ "surge": 1,
+ "restarts": 21,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

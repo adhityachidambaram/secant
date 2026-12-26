@@ -1,0 +1,200 @@
+{
+ "run": "s0048_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 48,
+ "part": "learn",
+ "node": "geo",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "feed",
+   "warehouse",
+   "geo",
+   "wishlist",
+   "ranking",
+   "coupons",
+   "rates",
+   "media",
+   "luggage"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "rates": [],
+   "media": [],
+   "luggage": []
+  },
+  "roles": {
+   "feed": "front",
+   "warehouse": "middle",
+   "geo": "middle",
+   "wishlist": "middle",
+   "ranking": "middle",
+   "coupons": "middle",
+   "rates": "store",
+   "media": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.8,
+ "fault_on": 1798300626.622,
+ "fault_off": 1798300642.622,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

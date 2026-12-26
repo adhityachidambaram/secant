@@ -1,0 +1,185 @@
+{
+ "run": "s0341_wrong_key",
+ "kind": "wrong_key",
+ "seed": 341,
+ "part": "learn",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "planner",
+   "calendar",
+   "ledger",
+   "feed",
+   "partner",
+   "geo",
+   "meters",
+   "tickets"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "meters": [],
+   "tickets": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "planner": "middle",
+   "calendar": "middle",
+   "ledger": "middle",
+   "feed": "middle",
+   "partner": "middle",
+   "geo": "middle",
+   "meters": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.78,
+ "fault_on": 1798304106.871,
+ "fault_off": 1798304122.871,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,30 @@
+{
+ "run": "memory_leak_3",
+ "kind": "memory_leak",
+ "seed": 3,
+ "node": "catalog",
+ "also": [],
+ "origin": "177",
+ "failure_class": 9,
+ "shows_in": "mem",
+ "seen_at": "catalog",
+ "causal_chain": [
+  "release that keeps every request",
+  "memory of catalog grows"
+ ],
+ "fault": {
+  "leak": 800
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 18.09,
+ "fault_on": 1798296038.414,
+ "fault_off": 1798296058.414,
+ "first_sample": 1798296015.414,
+ "last_sample": 1798296065.414,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

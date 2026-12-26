@@ -1,0 +1,200 @@
+{
+ "run": "s0307_slow_wire",
+ "kind": "slow_wire",
+ "seed": 307,
+ "part": "learn",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.145840044521752,
+  "lost": 0.008516015710110713
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "ledger",
+   "claims",
+   "profile",
+   "ranking",
+   "policies",
+   "inventory",
+   "media",
+   "documents",
+   "settlement"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "documents",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "media": [],
+   "documents": [],
+   "settlement": []
+  },
+  "roles": {
+   "checkin": "front",
+   "ledger": "middle",
+   "claims": "middle",
+   "profile": "middle",
+   "ranking": "middle",
+   "policies": "middle",
+   "inventory": "middle",
+   "media": "store",
+   "documents": "partner",
+   "settlement": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.11,
+ "fault_on": 1798303938.449,
+ "fault_off": 1798303954.448,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

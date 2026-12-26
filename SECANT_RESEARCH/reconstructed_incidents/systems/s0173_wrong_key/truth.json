@@ -1,0 +1,204 @@
+{
+ "run": "s0173_wrong_key",
+ "kind": "wrong_key",
+ "seed": 173,
+ "part": "learn",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "suggestions",
+   "inventory",
+   "media",
+   "session",
+   "planner",
+   "coupons",
+   "tax",
+   "search",
+   "tickets"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "tax": [],
+   "search": [],
+   "tickets": []
+  },
+  "roles": {
+   "shipping": "front",
+   "suggestions": "middle",
+   "inventory": "middle",
+   "media": "middle",
+   "session": "middle",
+   "planner": "middle",
+   "coupons": "middle",
+   "tax": "store",
+   "search": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.19,
+ "fault_on": 1798301391.883,
+ "fault_off": 1798301407.883,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

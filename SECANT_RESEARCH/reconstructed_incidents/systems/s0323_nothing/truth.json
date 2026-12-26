@@ -1,0 +1,173 @@
+{
+ "run": "s0323_nothing",
+ "kind": "nothing",
+ "seed": 323,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "translate",
+   "courier",
+   "tariffs",
+   "coupons",
+   "feed",
+   "shipping",
+   "audit"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [],
+   "audit": []
+  },
+  "roles": {
+   "translate": "front",
+   "courier": "middle",
+   "tariffs": "middle",
+   "coupons": "middle",
+   "feed": "middle",
+   "shipping": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.36,
+ "fault_on": 1798304021.425,
+ "fault_off": 1798304037.423,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

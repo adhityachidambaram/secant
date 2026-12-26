@@ -41,6 +41,7 @@ def explain(case: Case) -> dict[str, Reach]:
         _writer_of_bad_input(case)
         _first_bad_step(case)
         _new_since_healthy(case, reach)
+    case.only_one_that_fits()
     return reach
 
 
@@ -128,7 +129,7 @@ def _causes(case: Case, cause: Suspect, failed: Suspect, upstream: set[str]) -> 
 
 def _named_changes_explain_failures(case: Case, reach: dict[str, Reach]) -> None:
     """A failure whose error names an earlier change is explained by it, even when the change's own data looks healthy."""
-    changes = [s for s in case.suspects.values() if s.kind == "change" and s.says("T1") == SUPPORTS and s.says("LINK") == SUPPORTS]
+    changes = sorted((s for s in case.suspects.values() if s.kind == "change" and s.says("T1") == SUPPORTS and s.says("LINK") == SUPPORTS), key=lambda s: -s.bond)
     explained: set[str] = set()
     for failed in [s for s in case.by_verdict("CONFIRMED") if s.kind == "job"]:
         names_it = lambda c, f=failed: c.linked_job == f.target or (f.target in case.target_jobs(c) and case.tied(c, f.summary, f.sig))
@@ -188,16 +189,18 @@ def _new_since_healthy(case: Case, reach: dict[str, Reach]) -> None:
     if not healthy or any(s.says(t) == SUPPORTS for s in case.suspects.values() for t in ("T5", "T9")):
         return
     since = {s.id: max(sum(at > s.at for at in times) for times in healthy.values()) for s in changes}
+    for s in changes:
+        s.fine_since = since[s.id]
     errors = [r["error"] for r in case.bad_runs]
     about = concerns.of_errors(errors)
     shared = {s.id: sorted(about.keys() & concerns.of_change(f"{s.summary} {s.target}")) for s in changes}
     # one playbook covers a password and a certificate: where the error says which of them failed, that alone ties a change to nothing
-    tied = [s for s in changes if s.says("LINK") == SUPPORTS and (s.model_link or shared[s.id] or not about or any(shares_a_word(s.summary, e) for e in errors))]
+    tied = [s for s in changes if s.linked and (s.model_link or shared[s.id] or not about or any(shares_a_word(s.summary, e) for e in errors))]
     if any(s.kind == "shared" and reach[s.id].named for s in case.by_verdict("CONFIRMED")) or any(not since[s.id] for s in tied):
         return
     can_wait = lambda s: any(about[name].late for name in shared[s.id])
     unweighed, uses = bool(case.by_verdict("UNPLACED")), [{case.b.jobs[j].get(attr) for attr in SHARED_BY} - {None} for j in failed]
-    about_it = lambda s: bool(shared[s.id]) or all(s.target in used for used in uses)
+    about_it = lambda s: bool(shared[s.id]) or all(s.target in used for used in uses) or (bool(s.reaches) and set(failed) <= {*s.reaches, *(j for j in failed if set(s.reaches) & case.b.ancestors(j))})
     # a text that quotes the error before it happened, or that hands out what the error says is missing, speaks of the part that failed and did not break it
     beside = lambda s: s.says("LINK") == NOT_TESTABLE or any(only_gives(s.summary, e) for e in errors)
     leads = [s for s in changes if s.at <= min(failed.values()) and _all_can_feel(case, s, set(failed)) and (not since[s.id] or can_wait(s))
@@ -210,7 +213,7 @@ def _new_since_healthy(case: Case, reach: dict[str, Reach]) -> None:
             s.tests["LINK"] = (NOT_TESTABLE, f"its words are close to the error on {s.linked_job}, but {ran}")
     for s in case.by_verdict("CONFIRMED"):
         s.verdict = "PLAUSIBLE"
-    for turn, s in enumerate(sorted(sorted(leads, key=lambda s: s.at, reverse=True), key=lambda s: (bool(since[s.id]), s.target not in failed))):
+    for turn, s in enumerate(sorted(sorted(leads, key=lambda s: s.at, reverse=True), key=lambda s: (bool(since[s.id]), s.target not in failed, -s.bond))):
         s.verdict, s.unplaced, s.turn = "PLAUSIBLE", False, turn
         same = f"; it touches {listed(shared[s.id])}, which the error is about" if shared[s.id] else ""
         s.tests["T1h"] = ((NOT_TESTABLE, f"the failing jobs ran normally {since[s.id]} time(s) with it in place, but such a fault can wait{same}") if since[s.id] else

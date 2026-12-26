@@ -1,0 +1,211 @@
+{
+ "run": "s0189_dropped_column",
+ "kind": "dropped_column",
+ "seed": 189,
+ "part": "learn",
+ "node": "mailer",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "ranking",
+   "claims",
+   "audit",
+   "media",
+   "meters",
+   "shipping",
+   "mailer",
+   "tariffs",
+   "ledger"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "tariffs": [],
+   "ledger": []
+  },
+  "roles": {
+   "tickets": "front",
+   "ranking": "middle",
+   "claims": "middle",
+   "audit": "middle",
+   "media": "middle",
+   "meters": "middle",
+   "shipping": "middle",
+   "mailer": "store",
+   "tariffs": "partner",
+   "ledger": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.31,
+ "fault_on": 1798301474.05,
+ "fault_off": 1798301490.05,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

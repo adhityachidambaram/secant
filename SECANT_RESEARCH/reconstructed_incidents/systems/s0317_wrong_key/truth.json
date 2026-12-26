@@ -1,0 +1,200 @@
+{
+ "run": "s0317_wrong_key",
+ "kind": "wrong_key",
+ "seed": 317,
+ "part": "learn",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "currency",
+   "documents",
+   "rates",
+   "luggage",
+   "coupons",
+   "partner",
+   "readings",
+   "archive",
+   "index"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [],
+   "index": []
+  },
+  "roles": {
+   "currency": "front",
+   "documents": "middle",
+   "rates": "middle",
+   "luggage": "middle",
+   "coupons": "middle",
+   "partner": "middle",
+   "readings": "middle",
+   "archive": "store",
+   "index": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.74,
+ "fault_on": 1798303983.4,
+ "fault_off": 1798303999.401,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

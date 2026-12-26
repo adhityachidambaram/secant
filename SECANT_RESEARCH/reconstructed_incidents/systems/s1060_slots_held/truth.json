@@ -1,0 +1,230 @@
+{
+ "run": "s1060_slots_held",
+ "kind": "slots_held",
+ "seed": 1060,
+ "part": "test",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.2597553518752733
+ },
+ "system": {
+  "names": [
+   "identity",
+   "search",
+   "returns",
+   "index",
+   "pricing",
+   "shipping",
+   "meters",
+   "readings",
+   "fraud",
+   "rates"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "rates": []
+  },
+  "roles": {
+   "identity": "front",
+   "search": "middle",
+   "returns": "middle",
+   "index": "middle",
+   "pricing": "middle",
+   "shipping": "middle",
+   "meters": "middle",
+   "readings": "middle",
+   "fraud": "store",
+   "rates": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.9,
+ "fault_on": 1798306291.295,
+ "fault_off": 1798306307.295,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

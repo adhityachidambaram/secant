@@ -1,0 +1,231 @@
+{
+ "run": "s1073_dropped_column",
+ "kind": "dropped_column",
+ "seed": 1073,
+ "part": "test",
+ "node": "documents",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "rates",
+   "ranking",
+   "tariffs",
+   "tickets",
+   "warehouse",
+   "seats",
+   "reports",
+   "documents",
+   "notify",
+   "meters"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "notify": [],
+   "meters": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "rates": "middle",
+   "ranking": "middle",
+   "tariffs": "middle",
+   "tickets": "middle",
+   "warehouse": "middle",
+   "seats": "middle",
+   "reports": "middle",
+   "documents": "store",
+   "notify": "partner",
+   "meters": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.25,
+ "fault_on": 1798306376.677,
+ "fault_off": 1798306392.677,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

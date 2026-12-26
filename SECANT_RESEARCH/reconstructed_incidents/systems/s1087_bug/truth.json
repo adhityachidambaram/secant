@@ -1,0 +1,251 @@
+{
+ "run": "s1087_bug",
+ "kind": "bug",
+ "seed": 1087,
+ "part": "test",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7606021228922935,
+  "which": 2
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "basket",
+   "tickets",
+   "geo",
+   "search",
+   "partner",
+   "settlement",
+   "tax",
+   "feed",
+   "rates",
+   "archive"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [],
+   "archive": []
+  },
+  "roles": {
+   "ledger": "front",
+   "basket": "middle",
+   "tickets": "middle",
+   "geo": "middle",
+   "search": "middle",
+   "partner": "middle",
+   "settlement": "middle",
+   "tax": "middle",
+   "feed": "middle",
+   "rates": "store",
+   "archive": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.0,
+ "fault_on": 1798306461.46,
+ "fault_off": 1798306477.46,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

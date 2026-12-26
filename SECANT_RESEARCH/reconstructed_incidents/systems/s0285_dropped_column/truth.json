@@ -1,0 +1,187 @@
+{
+ "run": "s0285_dropped_column",
+ "kind": "dropped_column",
+ "seed": 285,
+ "part": "learn",
+ "node": "billing",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "partner",
+   "stream",
+   "geo",
+   "notify",
+   "warehouse",
+   "customs",
+   "billing",
+   "policies"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [],
+   "policies": []
+  },
+  "roles": {
+   "partner": "front",
+   "stream": "middle",
+   "geo": "middle",
+   "notify": "middle",
+   "warehouse": "middle",
+   "customs": "middle",
+   "billing": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.16,
+ "fault_on": 1798303813.593,
+ "fault_off": 1798303829.593,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

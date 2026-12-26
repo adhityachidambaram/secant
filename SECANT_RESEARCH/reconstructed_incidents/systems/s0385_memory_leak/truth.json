@@ -1,0 +1,205 @@
+{
+ "run": "s0385_memory_leak",
+ "kind": "memory_leak",
+ "seed": 385,
+ "part": "learn",
+ "node": "search",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "geo",
+   "calendar",
+   "tariffs",
+   "tickets",
+   "search",
+   "media",
+   "suggestions",
+   "mailer",
+   "tax",
+   "coupons"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "tax": [],
+   "coupons": []
+  },
+  "roles": {
+   "geo": "front",
+   "calendar": "middle",
+   "tariffs": "middle",
+   "tickets": "middle",
+   "search": "middle",
+   "media": "middle",
+   "suggestions": "middle",
+   "mailer": "middle",
+   "tax": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.03,
+ "fault_on": 1798304348.946,
+ "fault_off": 1798304364.946,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

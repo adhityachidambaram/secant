@@ -1,0 +1,215 @@
+{
+ "run": "s1003_slots_held",
+ "kind": "slots_held",
+ "seed": 1003,
+ "part": "test",
+ "node": "session",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.1974596339279293
+ },
+ "system": {
+  "names": [
+   "pricing",
+   "policies",
+   "reviews",
+   "ranking",
+   "readings",
+   "currency",
+   "settlement",
+   "geo",
+   "translate",
+   "session"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "geo": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "translate": [],
+   "session": []
+  },
+  "roles": {
+   "pricing": "front",
+   "policies": "middle",
+   "reviews": "middle",
+   "ranking": "middle",
+   "readings": "middle",
+   "currency": "middle",
+   "settlement": "middle",
+   "geo": "middle",
+   "translate": "store",
+   "session": "store"
+  },
+  "says": {
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.41,
+ "fault_on": 1798305882.42,
+ "fault_off": 1798305898.42,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

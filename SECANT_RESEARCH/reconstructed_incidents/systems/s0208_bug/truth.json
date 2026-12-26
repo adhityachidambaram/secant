@@ -1,0 +1,216 @@
+{
+ "run": "s0208_bug",
+ "kind": "bug",
+ "seed": 208,
+ "part": "learn",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.5085255418035416,
+  "which": 0
+ },
+ "system": {
+  "names": [
+   "archive",
+   "stream",
+   "rates",
+   "policies",
+   "translate",
+   "session",
+   "loyalty",
+   "mailer",
+   "basket",
+   "partner"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [],
+   "partner": []
+  },
+  "roles": {
+   "archive": "front",
+   "stream": "middle",
+   "rates": "middle",
+   "policies": "middle",
+   "translate": "middle",
+   "session": "middle",
+   "loyalty": "middle",
+   "mailer": "middle",
+   "basket": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.11,
+ "fault_on": 1798301596.521,
+ "fault_off": 1798301612.522,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

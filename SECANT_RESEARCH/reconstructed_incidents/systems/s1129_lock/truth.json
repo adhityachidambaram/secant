@@ -1,0 +1,245 @@
+{
+ "run": "s1129_lock",
+ "kind": "lock",
+ "seed": 1129,
+ "part": "test",
+ "node": "notify",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5597612192533221
+ },
+ "system": {
+  "names": [
+   "feed",
+   "seats",
+   "rates",
+   "tickets",
+   "index",
+   "claims",
+   "identity",
+   "policies",
+   "ranking",
+   "notify",
+   "readings"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "notify": [],
+   "readings": []
+  },
+  "roles": {
+   "feed": "front",
+   "seats": "middle",
+   "rates": "middle",
+   "tickets": "middle",
+   "index": "middle",
+   "claims": "middle",
+   "identity": "middle",
+   "policies": "middle",
+   "ranking": "middle",
+   "notify": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.74,
+ "fault_on": 1798306754.704,
+ "fault_off": 1798306770.703,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

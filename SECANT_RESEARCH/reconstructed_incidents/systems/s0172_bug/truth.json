@@ -1,0 +1,225 @@
+{
+ "run": "s0172_bug",
+ "kind": "bug",
+ "seed": 172,
+ "part": "learn",
+ "node": "pricing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.31550877599689614,
+  "which": 2
+ },
+ "system": {
+  "names": [
+   "stream",
+   "pricing",
+   "reviews",
+   "policies",
+   "documents",
+   "wishlist",
+   "currency",
+   "meters",
+   "translate",
+   "tickets"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "translate": [],
+   "tickets": []
+  },
+  "roles": {
+   "stream": "front",
+   "pricing": "middle",
+   "reviews": "middle",
+   "policies": "middle",
+   "documents": "middle",
+   "wishlist": "middle",
+   "currency": "middle",
+   "meters": "store",
+   "translate": "partner",
+   "tickets": "store"
+  },
+  "says": {
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.04,
+ "fault_on": 1798301390.693,
+ "fault_off": 1798301406.693,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

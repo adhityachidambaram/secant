@@ -1,0 +1,224 @@
+{
+ "run": "s0013_memory_leak",
+ "kind": "memory_leak",
+ "seed": 13,
+ "part": "learn",
+ "node": "geo",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "media",
+   "calendar",
+   "archive",
+   "courier",
+   "index",
+   "geo",
+   "session",
+   "settlement",
+   "ledger",
+   "seats"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [],
+   "ledger": [],
+   "seats": []
+  },
+  "roles": {
+   "reviews": "front",
+   "media": "middle",
+   "calendar": "middle",
+   "archive": "middle",
+   "courier": "middle",
+   "index": "middle",
+   "geo": "middle",
+   "session": "middle",
+   "settlement": "store",
+   "ledger": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.98,
+ "fault_on": 1798300462.564,
+ "fault_off": 1798300478.564,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

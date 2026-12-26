@@ -1,0 +1,179 @@
+{
+ "run": "s2126_expired",
+ "kind": "expired",
+ "seed": 2126,
+ "part": "test",
+ "node": "search",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "expires_in": 0
+ },
+ "system": {
+  "names": [
+   "audit",
+   "calendar",
+   "tickets",
+   "search",
+   "courier",
+   "suggestions",
+   "translate",
+   "geo",
+   "settlement"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "translate": [],
+   "geo": [],
+   "settlement": []
+  },
+  "roles": {
+   "audit": "front",
+   "calendar": "middle",
+   "tickets": "middle",
+   "search": "middle",
+   "courier": "middle",
+   "suggestions": "middle",
+   "translate": "store",
+   "geo": "partner",
+   "settlement": "partner"
+  },
+  "says": {
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.24,
+ "fault_on": 1798311387.866,
+ "fault_off": 1798311403.866,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

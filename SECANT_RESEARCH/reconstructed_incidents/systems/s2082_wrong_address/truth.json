@@ -1,0 +1,225 @@
+{
+ "run": "s2082_wrong_address",
+ "kind": "wrong_address",
+ "seed": 2082,
+ "part": "test",
+ "node": "courier",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wrong_address": "tickets"
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "identity",
+   "fares",
+   "rates",
+   "courier",
+   "checkin",
+   "billing",
+   "tariffs",
+   "ledger",
+   "planner",
+   "tickets"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "tickets": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "identity": "middle",
+   "fares": "middle",
+   "rates": "middle",
+   "courier": "middle",
+   "checkin": "middle",
+   "billing": "middle",
+   "tariffs": "middle",
+   "ledger": "middle",
+   "planner": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.66,
+ "fault_on": 1798311065.624,
+ "fault_off": 1798311081.623,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

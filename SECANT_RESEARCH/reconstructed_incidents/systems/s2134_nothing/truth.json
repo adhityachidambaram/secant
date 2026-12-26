@@ -1,0 +1,182 @@
+{
+ "run": "s2134_nothing",
+ "kind": "nothing",
+ "seed": 2134,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "media",
+   "documents",
+   "fraud",
+   "suggestions",
+   "session",
+   "ranking",
+   "tax",
+   "checkin"
+  ],
+  "calls": {
+   "media": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "ranking",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "ranking": [],
+   "tax": [],
+   "checkin": []
+  },
+  "roles": {
+   "media": "front",
+   "documents": "middle",
+   "fraud": "middle",
+   "suggestions": "middle",
+   "session": "middle",
+   "ranking": "store",
+   "tax": "partner",
+   "checkin": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.45,
+ "fault_on": 1798311431.826,
+ "fault_off": 1798311447.826,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

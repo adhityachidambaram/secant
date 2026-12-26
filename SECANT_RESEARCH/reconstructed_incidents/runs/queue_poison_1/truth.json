@@ -1,0 +1,32 @@
+{
+ "run": "queue_poison_1",
+ "kind": "queue_poison",
+ "seed": 1,
+ "node": "worker",
+ "also": [],
+ "origin": "139",
+ "failure_class": 9,
+ "shows_in": "queue",
+ "seen_at": "broker",
+ "causal_chain": [
+  "message that cannot be handled",
+  "worker stops",
+  "message comes back",
+  "worker stops again"
+ ],
+ "fault": {
+  "put": "bad"
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 21.17,
+ "fault_on": 1798295751.23,
+ "fault_off": 1798295771.23,
+ "first_sample": 1798295728.229,
+ "last_sample": 1798295778.23,
+ "restarts": 29,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

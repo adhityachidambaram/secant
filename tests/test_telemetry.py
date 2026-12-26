@@ -11,7 +11,7 @@ import pytest
 from agent.graph import run_secant
 from bench import rcaeval
 from bench.scenarios import forge, services
-from secant_court import court, telemetry
+from secant_court import court, signs, telemetry
 from secant_court.case import STRONG
 from tools.evidence_folder import load_bundle
 
@@ -125,7 +125,30 @@ def test_errors_out_of_nothing_are_passed_on_and_name_nobody():
     t = _system(prices__p90=(3, 4), shop__p90=(80, 1.1))
     t.series["gate_error"] = [0.0] * 300 + [2.0] * 300
     found = telemetry.rank(t, 300)
-    assert [r.node for r in found] == ["prices", "gate", "shop"] and found[1].move.text == "error went from 0 to 2"
+    assert {r.node for r in found[:2]} == {"prices", "gate"} and not found[0].sure and "error went from 0 to 2" in [r.move.text for r in found]
+
+
+def test_where_failures_are_reported_the_one_that_fails_most_without_waiting_leads():
+    t = _system(prices__p90=(3, 1.02), basket__p90=(8, 9), shop__p90=(80, 1.5))
+    t.series.update({"prices_error": [0.0] * 300 + [20.0] * 300, "basket_error": [0.0] * 300 + [5.0] * 300, "shop_error": [0.0] * 300 + [5.0] * 300})
+    first = telemetry.rank(t, 300)[0]
+    assert (first.node, first.move.text, first.own) == ("prices", "error went from 0 to 20", False)
+    assert telemetry.order_by_rule(telemetry.levels(t, 300))[0].node == "basket"
+
+
+def test_without_failures_the_learned_signs_change_nothing():
+    t = _system(shop__p90=(80, 30), prices__p90=(3, 12), prices__cpu=(5, 9), ads__p90=(2, 1.5))
+    t.series["shop_error"] = [0.0] * 600
+    assert telemetry.rank(t, 300) == telemetry.order_by_rule(telemetry.levels(t, 300))
+
+
+def test_every_sign_has_a_learned_weight_and_counts_alike_in_any_unit():
+    t = _system(prices__p90=(3, 4), shop__p90=(80, 1.6))
+    t.series["shop_error"] = [0.0] * 300 + [2.0] * 300
+    other = telemetry.Telemetry(t.times, {name: [v * 1000 for v in values] for name, values in t.series.items()})
+    one, two = (signs.signs(telemetry.levels(x, 300)) for x in (t, other))
+    assert len(signs.weights()) == len(signs.NAMES) == len(one["shop"])
+    assert all(row == pytest.approx(two[node], abs=1e-6) for node, row in one.items())
 
 
 def test_a_burst_at_the_end_does_not_outrank_a_lasting_rise():
@@ -173,3 +196,29 @@ def test_an_unreadable_file_is_reported_and_costs_nothing_else(tmp_path):
     (tmp_path / "inc" / "telemetry.csv").write_text("a,b\n1,2\n")
     answer = court.investigate(tmp_path / "inc")
     assert answer["root"] == key["cause"] and any("telemetry.csv could not be read" in f for f in answer["injection_flags"])
+
+
+def test_a_service_that_swings_by_itself_is_not_blamed_for_its_next_swing():
+    rng, times = random.Random(5), list(range(600))
+    swinging = [10 * (2 if (i // 40) % 3 == 0 else 1) * rng.gauss(1, 0.02) for i in times]
+    calm = [10 * rng.gauss(1, 0.02) for _ in times]
+    assert not any(r.rise for r in telemetry.rank(telemetry.Telemetry(times, dict(prices_cpu=swinging, shop_cpu=calm)), 480))
+    risen = [v * (8 if i >= 480 else 1) for i, v in enumerate(swinging)]
+    first = telemetry.rank(telemetry.Telemetry(times, dict(prices_cpu=risen, shop_cpu=calm)), 480)[0]
+    assert first.node == "prices" and first.rise
+
+
+@pytest.mark.parametrize("jumps, alone", [(dict(prices=9), "prices"), (dict(prices=9, basket=8), None), ({}, None)])
+def test_a_short_jump_points_to_a_service_only_when_it_is_the_only_one(jumps, alone):
+    rng = random.Random(6)
+    t = telemetry.Telemetry(list(range(600)), {f"{n}_cpu": [5 * (jumps.get(n, 1) if 310 <= i < 312 else 1) * rng.gauss(1, 0.02) for i in range(600)] for n in ("shop", "prices", "basket")})
+    assert signs.jumped_alone(telemetry.levels(t, 300)) == alone
+
+
+def test_new_weights_give_the_engine_another_mark(tmp_path, monkeypatch):
+    file, mark = tmp_path / "signs.json", court._fingerprint.__wrapped__
+    file.write_bytes(signs.FILE.read_bytes())
+    monkeypatch.setattr(signs, "FILE", file)
+    before = mark()
+    file.write_text(json.dumps(json.loads(file.read_text(encoding="utf-8")) | {"sure_from": 0.5}), encoding="utf-8")
+    assert mark() != before

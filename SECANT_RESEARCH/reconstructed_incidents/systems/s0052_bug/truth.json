@@ -1,0 +1,155 @@
+{
+ "run": "s0052_bug",
+ "kind": "bug",
+ "seed": 52,
+ "part": "learn",
+ "node": "index",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.4827012167099112,
+  "which": 0
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "pricing",
+   "fares",
+   "fraud",
+   "ranking",
+   "index",
+   "shipping"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "ranking": [],
+   "index": [],
+   "shipping": []
+  },
+  "roles": {
+   "tickets": "front",
+   "pricing": "middle",
+   "fares": "middle",
+   "fraud": "middle",
+   "ranking": "store",
+   "index": "store",
+   "shipping": "store"
+  },
+  "says": {
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.09,
+ "fault_on": 1798300631.091,
+ "fault_off": 1798300647.091,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

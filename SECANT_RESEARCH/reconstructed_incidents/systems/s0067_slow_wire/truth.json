@@ -1,0 +1,251 @@
+{
+ "run": "s0067_slow_wire",
+ "kind": "slow_wire",
+ "seed": 67,
+ "part": "learn",
+ "node": "currency",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.10679102294085821,
+  "lost": 0.1699526274915588
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "search",
+   "ledger",
+   "inventory",
+   "media",
+   "feed",
+   "reports",
+   "currency",
+   "index",
+   "profile",
+   "geo"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "reports",
+     0.6,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "profile": [],
+   "geo": []
+  },
+  "roles": {
+   "checkin": "front",
+   "search": "middle",
+   "ledger": "middle",
+   "inventory": "middle",
+   "media": "middle",
+   "feed": "middle",
+   "reports": "middle",
+   "currency": "middle",
+   "index": "middle",
+   "profile": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.43,
+ "fault_on": 1798300711.321,
+ "fault_off": 1798300727.321,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

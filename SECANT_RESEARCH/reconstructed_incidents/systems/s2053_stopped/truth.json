@@ -1,0 +1,142 @@
+{
+ "run": "s2053_stopped",
+ "kind": "stopped",
+ "seed": 2053,
+ "part": "test",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "reports",
+   "tariffs",
+   "notify",
+   "meters",
+   "rates",
+   "calendar",
+   "policies"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [],
+   "calendar": [],
+   "policies": []
+  },
+  "roles": {
+   "reports": "front",
+   "tariffs": "middle",
+   "notify": "middle",
+   "meters": "middle",
+   "rates": "store",
+   "calendar": "partner",
+   "policies": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.88,
+ "fault_on": 1798310864.62,
+ "fault_off": 1798310880.782,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

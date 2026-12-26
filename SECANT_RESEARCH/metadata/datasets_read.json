@@ -1,0 +1,150 @@
+{
+ "loghub": {
+  "Apache": {
+   "Apache.log": 56481
+  },
+  "Zookeeper": {
+   "Zookeeper.log": 74380
+  },
+  "OpenStack": {
+   "anomaly_labels.txt": 5,
+   "openstack_abnormal.log": 18434,
+   "openstack_normal1.log": 52312,
+   "openstack_normal2.log": 137074
+  },
+  "Hadoop": {
+   "files": 978,
+   "lines": 394308,
+   "runs": {
+    "Normal": 11,
+    "Machine down": 28,
+    "Network disconnection": 7,
+    "Disk full": 9
+   }
+  },
+  "BGL": {
+   "lines": 4747963,
+   "alert_lines": 348460
+  }
+ },
+ "loghub2": {
+  "Apache": {
+   "lines": 51978,
+   "templates": 29
+  },
+  "Hadoop": {
+   "lines": 179993,
+   "templates": 236
+  },
+  "OpenStack": {
+   "lines": 207632,
+   "templates": 48
+  },
+  "Zookeeper": {
+   "lines": 74273,
+   "templates": 89
+  }
+ },
+ "openstack_rca_bench": {
+  "incidents": 64,
+  "kinds": {
+   "service-stop": 56,
+   "port-block": 4,
+   "process-kill": 2,
+   "config-corruption": 2
+  },
+  "services": 38,
+  "log_files": 64,
+  "first": "2026-04-21T11:02:15.108587",
+  "last": "2026-04-24T13:43:19.868486"
+ },
+ "inquest": {
+  "ambari": 3286,
+  "beam": 316,
+  "camel": 869,
+  "cassandra": 1421,
+  "derby": 677,
+  "drill": 536,
+  "flink": 1085,
+  "geode": 628,
+  "groovy": 1007,
+  "hadoop": 4385,
+  "hbase": 3245,
+  "hive": 4692,
+  "ignite": 695,
+  "impala": 776,
+  "infinispan": 862,
+  "kafka": 683,
+  "keycloak": 431,
+  "mariadb": 1715,
+  "mongodb": 3629,
+  "pdfbox": 713,
+  "phoenix": 802,
+  "pig": 606,
+  "qt": 456,
+  "sakai": 1440,
+  "solr": 756,
+  "spark": 1565,
+  "wildfly": 725
+ },
+ "rcaeval": {
+  "cases_with_logs": {
+   "re2ob": 90,
+   "re2ss": 90,
+   "re2tt": 89,
+   "re3ob": 30,
+   "re3ss": 30,
+   "re3tt": 30
+  },
+  "cases_with_traces": {
+   "re3ob": 30,
+   "re3tt": 30
+  },
+  "cases": 270,
+  "suites": {
+   "re2ob": 90,
+   "re2tt": 90,
+   "re3ob": 30,
+   "re3ss": 30,
+   "re3tt": 30
+  },
+  "faults": {
+   "cpu": 30,
+   "delay": 30,
+   "disk": 30,
+   "loss": 30,
+   "mem": 30,
+   "socket": 30,
+   "f3": 26,
+   "f4": 19,
+   "f5": 6,
+   "f1": 26,
+   "f2": 13
+  },
+  "services": 19
+ },
+ "incidentdb": {
+  "entries": 448,
+  "companies": {
+   "GitHub": 50,
+   "Cloudflare": 50,
+   "OpenAI": 25,
+   "Datadog": 50,
+   "Vercel": 50,
+   "Discord": 50,
+   "npm": 48,
+   "Sentry": 50,
+   "HashiCorp": 25,
+   "DigitalOcean": 50
+  },
+  "first": "2024-01-24",
+  "last": "2026-10-05",
+  "different_repairs": 10,
+  "causes_copied_from_the_updates": 440
+ },
+ "msds_labels": {
+  "readings": 29286,
+  "marked": 21160,
+  "columns": 10
+ }
+}

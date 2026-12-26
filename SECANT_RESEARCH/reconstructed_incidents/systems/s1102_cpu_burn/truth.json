@@ -1,0 +1,225 @@
+{
+ "run": "s1102_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 1102,
+ "part": "test",
+ "node": "currency",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "warehouse",
+   "calendar",
+   "tax",
+   "returns",
+   "stream",
+   "session",
+   "luggage",
+   "settlement",
+   "currency",
+   "claims"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "currency": [],
+   "claims": []
+  },
+  "roles": {
+   "ranking": "front",
+   "warehouse": "middle",
+   "calendar": "middle",
+   "tax": "middle",
+   "returns": "middle",
+   "stream": "middle",
+   "session": "middle",
+   "luggage": "middle",
+   "settlement": "store",
+   "currency": "partner",
+   "claims": "store"
+  },
+  "says": {
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.82,
+ "fault_on": 1798306580.587,
+ "fault_off": 1798306596.582,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,246 @@
+{
+ "run": "s0004_bug",
+ "kind": "bug",
+ "seed": 4,
+ "part": "learn",
+ "node": "customs",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.6968062858634376,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "fares",
+   "mailer",
+   "courier",
+   "stream",
+   "tokens",
+   "loyalty",
+   "meters",
+   "documents",
+   "currency",
+   "billing",
+   "customs"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [],
+   "customs": []
+  },
+  "roles": {
+   "fares": "front",
+   "mailer": "middle",
+   "courier": "middle",
+   "stream": "middle",
+   "tokens": "middle",
+   "loyalty": "middle",
+   "meters": "middle",
+   "documents": "middle",
+   "currency": "middle",
+   "billing": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.21,
+ "fault_on": 1798300349.708,
+ "fault_off": 1798300365.708,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

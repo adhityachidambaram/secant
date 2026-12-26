@@ -1,0 +1,175 @@
+{
+ "run": "s0073_memory_leak",
+ "kind": "memory_leak",
+ "seed": 73,
+ "part": "learn",
+ "node": "planner",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "policies",
+   "reports",
+   "index",
+   "fraud",
+   "archive",
+   "suggestions",
+   "planner",
+   "audit"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "audit": []
+  },
+  "roles": {
+   "policies": "front",
+   "reports": "middle",
+   "index": "middle",
+   "fraud": "middle",
+   "archive": "middle",
+   "suggestions": "middle",
+   "planner": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.78,
+ "fault_on": 1798300750.103,
+ "fault_off": 1798300766.103,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

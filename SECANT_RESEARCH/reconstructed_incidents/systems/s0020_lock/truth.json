@@ -1,0 +1,159 @@
+{
+ "run": "s0020_lock",
+ "kind": "lock",
+ "seed": 20,
+ "part": "learn",
+ "node": "coupons",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.41393817323313453
+ },
+ "system": {
+  "names": [
+   "search",
+   "basket",
+   "wishlist",
+   "returns",
+   "reports",
+   "ranking",
+   "coupons"
+  ],
+  "calls": {
+   "search": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [],
+   "ranking": [],
+   "coupons": []
+  },
+  "roles": {
+   "search": "front",
+   "basket": "middle",
+   "wishlist": "middle",
+   "returns": "middle",
+   "reports": "store",
+   "ranking": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.36,
+ "fault_on": 1798300462.537,
+ "fault_off": 1798300478.537,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

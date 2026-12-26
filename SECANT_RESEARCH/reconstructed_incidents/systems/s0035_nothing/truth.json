@@ -1,0 +1,147 @@
+{
+ "run": "s0035_nothing",
+ "kind": "nothing",
+ "seed": 35,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "documents",
+   "archive",
+   "seats",
+   "partner",
+   "pricing",
+   "settlement",
+   "customs"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [],
+   "settlement": [],
+   "customs": []
+  },
+  "roles": {
+   "documents": "front",
+   "archive": "middle",
+   "seats": "middle",
+   "partner": "middle",
+   "pricing": "store",
+   "settlement": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.68,
+ "fault_on": 1798300546.586,
+ "fault_off": 1798300562.586,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

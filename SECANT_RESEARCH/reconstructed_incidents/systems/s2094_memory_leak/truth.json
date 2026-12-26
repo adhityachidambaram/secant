@@ -1,0 +1,259 @@
+{
+ "run": "s2094_memory_leak",
+ "kind": "memory_leak",
+ "seed": 2094,
+ "part": "test",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "stream",
+   "tax",
+   "partner",
+   "session",
+   "billing",
+   "fraud",
+   "calendar",
+   "mailer",
+   "reviews",
+   "geo"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [],
+   "reviews": [],
+   "geo": []
+  },
+  "roles": {
+   "ledger": "front",
+   "stream": "middle",
+   "tax": "middle",
+   "partner": "middle",
+   "session": "middle",
+   "billing": "middle",
+   "fraud": "middle",
+   "calendar": "middle",
+   "mailer": "store",
+   "reviews": "partner",
+   "geo": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.45,
+ "fault_on": 1798311146.892,
+ "fault_off": 1798311162.892,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,174 @@
+{
+ "run": "s0089_wrong_key",
+ "kind": "wrong_key",
+ "seed": 89,
+ "part": "learn",
+ "node": "tokens",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "meters",
+   "tax",
+   "warehouse",
+   "tokens",
+   "claims",
+   "currency",
+   "settlement",
+   "invoice"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "claims",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [],
+   "settlement": [],
+   "invoice": []
+  },
+  "roles": {
+   "meters": "front",
+   "tax": "middle",
+   "warehouse": "middle",
+   "tokens": "middle",
+   "claims": "middle",
+   "currency": "store",
+   "settlement": "partner",
+   "invoice": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.7,
+ "fault_on": 1798300834.017,
+ "fault_off": 1798300850.026,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,167 @@
+{
+ "run": "s0150_stopped",
+ "kind": "stopped",
+ "seed": 150,
+ "part": "learn",
+ "node": "ranking",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "tickets",
+   "settlement",
+   "audit",
+   "ranking",
+   "returns",
+   "invoice",
+   "partner",
+   "geo"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "invoice": [],
+   "partner": [],
+   "geo": []
+  },
+  "roles": {
+   "tickets": "front",
+   "settlement": "middle",
+   "audit": "middle",
+   "ranking": "middle",
+   "returns": "middle",
+   "invoice": "store",
+   "partner": "partner",
+   "geo": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.84,
+ "fault_on": 1798301303.527,
+ "fault_off": 1798301319.762,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

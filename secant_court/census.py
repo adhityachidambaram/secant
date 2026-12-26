@@ -13,7 +13,7 @@ def take_census(case: Case) -> None:
     b = case.b
     for ch in b.changes:
         evidence = b.cite("change", {k: ch.get(k) for k in _CHANGE_FIELDS})
-        reaches = [str(j) for j in ch.get("reaches") or [] if str(j) in b.jobs]
+        reaches = [str(j) for j in ch.get("reaches") or b.used_by.get(ch["target"]) or [] if str(j) in b.jobs]
         _add(case, Suspect(f"change:{ch['id']}", "change", ch["target"], ch["at"], ch["summary"], evidence, sub=ch["kind"], cid=ch["id"], reaches=reaches))
     for run in case.bad_runs:
         kind = family(run["error"])

@@ -1,0 +1,245 @@
+{
+ "run": "s0269_wrong_key",
+ "kind": "wrong_key",
+ "seed": 269,
+ "part": "learn",
+ "node": "rates",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "geo",
+   "basket",
+   "policies",
+   "warehouse",
+   "rates",
+   "invoice",
+   "feed",
+   "fraud",
+   "media",
+   "pricing",
+   "courier"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [],
+   "courier": []
+  },
+  "roles": {
+   "geo": "front",
+   "basket": "middle",
+   "policies": "middle",
+   "warehouse": "middle",
+   "rates": "middle",
+   "invoice": "middle",
+   "feed": "middle",
+   "fraud": "middle",
+   "media": "middle",
+   "pricing": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.48,
+ "fault_on": 1798303731.698,
+ "fault_off": 1798303747.698,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

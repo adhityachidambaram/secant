@@ -1,0 +1,255 @@
+{
+ "run": "s2121_wrong_key",
+ "kind": "wrong_key",
+ "seed": 2121,
+ "part": "test",
+ "node": "tariffs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "courier",
+   "wishlist",
+   "documents",
+   "policies",
+   "tariffs",
+   "basket",
+   "archive",
+   "returns",
+   "partner",
+   "currency"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "partner",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "currency": []
+  },
+  "roles": {
+   "checkin": "front",
+   "courier": "middle",
+   "wishlist": "middle",
+   "documents": "middle",
+   "policies": "middle",
+   "tariffs": "middle",
+   "basket": "middle",
+   "archive": "middle",
+   "returns": "middle",
+   "partner": "store",
+   "currency": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.94,
+ "fault_on": 1798311347.31,
+ "fault_off": 1798311363.31,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

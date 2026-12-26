@@ -113,12 +113,12 @@ New incidents, first version and present one on the same folders. All incidents 
 
 | Of 663 incidents | First version | Now | First version, no ledger | Now, no ledger |
 |---|---|---|---|---|
-| Named the cause | 499 (75.3%) | 617 (93.1%) | 463 (69.8%) | 597 (90.0%) |
-| Settled, and right | 315 | 415 | 315 | 276 |
-| Settled, and wrong | 33 | 1 | 42 | 0 |
-| Innocent change blamed | 47 | 1 | 47 | 11 |
-| True cause cleared | 28 | 0 | 28 | 4 |
-| Both of two causes named | 27 of 45 | 39 of 45 | 27 of 45 | 28 of 45 |
+| Named the cause | 499 (75.3%) | 618 (93.2%) | 463 (69.8%) | 600 (90.5%) |
+| Settled, and right | 314 | 416 | 314 | 269 |
+| Settled, and wrong | 36 | 1 | 44 | 1 |
+| Innocent change blamed | 46 | 1 | 47 | 7 |
+| True cause cleared | 31 | 0 | 31 | 1 |
+| Both of two causes named | 27 of 45 | 39 of 45 | 27 of 45 | 27 of 45 |
 | Crashes | 0 | 0 | 0 | 0 |
 | Secrets shown | 0 | 0 | 0 | 0 |
 

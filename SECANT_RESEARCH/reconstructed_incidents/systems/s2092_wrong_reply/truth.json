@@ -1,0 +1,220 @@
+{
+ "run": "s2092_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 2092,
+ "part": "test",
+ "node": "inventory",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "pricing",
+   "calendar",
+   "rates",
+   "customs",
+   "warehouse",
+   "settlement",
+   "tokens",
+   "mailer",
+   "readings",
+   "inventory"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "inventory": []
+  },
+  "roles": {
+   "pricing": "front",
+   "calendar": "middle",
+   "rates": "middle",
+   "customs": "middle",
+   "warehouse": "middle",
+   "settlement": "middle",
+   "tokens": "middle",
+   "mailer": "middle",
+   "readings": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.16,
+ "fault_on": 1798311143.677,
+ "fault_off": 1798311159.677,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

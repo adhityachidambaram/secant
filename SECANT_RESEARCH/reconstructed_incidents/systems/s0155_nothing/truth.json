@@ -1,0 +1,193 @@
+{
+ "run": "s0155_nothing",
+ "kind": "nothing",
+ "seed": 155,
+ "part": "learn",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "planner",
+   "partner",
+   "tax",
+   "index",
+   "profile",
+   "calendar",
+   "basket",
+   "luggage"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [],
+   "luggage": []
+  },
+  "roles": {
+   "planner": "front",
+   "partner": "middle",
+   "tax": "middle",
+   "index": "middle",
+   "profile": "middle",
+   "calendar": "middle",
+   "basket": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.45,
+ "fault_on": 1798301303.796,
+ "fault_off": 1798301319.796,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

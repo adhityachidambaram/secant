@@ -1,0 +1,250 @@
+{
+ "run": "s0313_memory_leak",
+ "kind": "memory_leak",
+ "seed": 313,
+ "part": "learn",
+ "node": "fares",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "stream",
+   "tax",
+   "seats",
+   "ranking",
+   "tariffs",
+   "planner",
+   "fares",
+   "translate",
+   "reports",
+   "notify",
+   "mailer"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [],
+   "mailer": []
+  },
+  "roles": {
+   "stream": "front",
+   "tax": "middle",
+   "seats": "middle",
+   "ranking": "middle",
+   "tariffs": "middle",
+   "planner": "middle",
+   "fares": "middle",
+   "translate": "middle",
+   "reports": "middle",
+   "notify": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.52,
+ "fault_on": 1798303976.768,
+ "fault_off": 1798303992.769,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

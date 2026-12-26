@@ -1,0 +1,190 @@
+{
+ "run": "s1142_slow",
+ "kind": "slow",
+ "seed": 1142,
+ "part": "test",
+ "node": "search",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5420640679569382
+ },
+ "system": {
+  "names": [
+   "customs",
+   "courier",
+   "geo",
+   "basket",
+   "search",
+   "warehouse",
+   "returns",
+   "media",
+   "session"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "media": [],
+   "session": []
+  },
+  "roles": {
+   "customs": "front",
+   "courier": "middle",
+   "geo": "middle",
+   "basket": "middle",
+   "search": "middle",
+   "warehouse": "middle",
+   "returns": "middle",
+   "media": "store",
+   "session": "store"
+  },
+  "says": {
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.5,
+ "fault_on": 1798306842.605,
+ "fault_off": 1798306858.605,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

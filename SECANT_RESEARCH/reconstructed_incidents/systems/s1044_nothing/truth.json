@@ -1,0 +1,158 @@
+{
+ "run": "s1044_nothing",
+ "kind": "nothing",
+ "seed": 1044,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tax",
+   "session",
+   "fraud",
+   "warehouse",
+   "wishlist",
+   "basket",
+   "checkin"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "checkin": []
+  },
+  "roles": {
+   "tax": "front",
+   "session": "middle",
+   "fraud": "middle",
+   "warehouse": "middle",
+   "wishlist": "middle",
+   "basket": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.96,
+ "fault_on": 1798306169.743,
+ "fault_off": 1798306185.756,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

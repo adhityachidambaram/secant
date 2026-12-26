@@ -1,0 +1,31 @@
+{
+ "run": "dependency_slow_3",
+ "kind": "dependency_slow",
+ "seed": 3,
+ "node": "bank",
+ "also": [],
+ "origin": "105",
+ "failure_class": 7,
+ "shows_in": "latency",
+ "seen_at": "bank",
+ "causal_chain": [
+  "outside service slow",
+  "payments waits",
+  "orders wait"
+ ],
+ "fault": {
+  "slow": 0.33428979765652056
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 21.39,
+ "fault_on": 1798296091.752,
+ "fault_off": 1798296111.752,
+ "first_sample": 1798296068.752,
+ "last_sample": 1798296118.752,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

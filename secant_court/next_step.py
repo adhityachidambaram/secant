@@ -11,6 +11,7 @@ from .repair import CLEAR, CONVICT, acts_on
 from .say import num
 
 AT_MOST = 4
+OLD = 0.05  # chance that a change does harm only after the jobs ran normally with it
 
 
 def bits(p: float) -> float:
@@ -24,7 +25,7 @@ def uncertainty(case: Case) -> float | None:
 
 
 def next_checks(case: Case, root: Suspect | None, settled: bool) -> list[dict]:
-    found = _open_worlds(case) + _open_places(case) + _outside_the_map(case)
+    found = _open_worlds(case) + _open_places(case) + _outside_the_map(case) + _between_services(case)
     if not settled:
         found += _missing_reference(case) + ([] if _placed(case) else _unmeasured_tables(case))
     best: dict[str, dict] = {}
@@ -66,6 +67,15 @@ def _open_worlds(case: Case) -> list[dict]:
     return out
 
 
+def _between_services(case: Case) -> list[dict]:
+    """Two or three services are left. Requests that pass one of them and not the other tell them apart."""
+    out = []
+    for (first, much), (other, less) in zip(case.places[:1] * 2, case.places[1:3]):
+        out.append(_check(f"Look at requests that reach {first} without passing {other}: do they fail or take long as well?", much / (much + less),
+                          f"{first} holds the fault and {other} only suffers from it", f"{other} is the better suspect: look at its own work first"))
+    return out
+
+
 def _open_places(case: Case) -> list[dict]:
     """The damaged table is known, but not what damaged it."""
     out = []
@@ -79,8 +89,10 @@ def _open_places(case: Case) -> list[dict]:
 
 
 def _outside_the_map(case: Case) -> list[dict]:
+    """What changed since the failing jobs last ran normally is asked about first. The answer goes into used_by.json, and Secant weighs the change like any other."""
     lost = case.by_verdict("UNPLACED")
-    return [_check(f"Does anything on the path to {case.node} use {s.target}?", 1 / (len(lost) + 1), f"{s.id} can be tested like the others",
+    new = [s for s in lost if not s.fine_since]
+    return [_check(f"Does anything on the path to {case.node} use {s.target}?", 1 / (len(new) + 1) if s in new else OLD, f"{s.id} can be tested like the others",
                    f"{s.id} is cleared") for s in lost]
 
 

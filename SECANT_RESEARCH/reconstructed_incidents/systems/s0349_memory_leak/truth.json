@@ -1,0 +1,245 @@
+{
+ "run": "s0349_memory_leak",
+ "kind": "memory_leak",
+ "seed": 349,
+ "part": "learn",
+ "node": "tariffs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "search",
+   "audit",
+   "stream",
+   "reviews",
+   "tickets",
+   "session",
+   "returns",
+   "tariffs",
+   "documents",
+   "customs",
+   "translate"
+  ],
+  "calls": {
+   "search": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "session",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [],
+   "translate": []
+  },
+  "roles": {
+   "search": "front",
+   "audit": "middle",
+   "stream": "middle",
+   "reviews": "middle",
+   "tickets": "middle",
+   "session": "middle",
+   "returns": "middle",
+   "tariffs": "middle",
+   "documents": "middle",
+   "customs": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.08,
+ "fault_on": 1798304147.512,
+ "fault_off": 1798304163.512,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

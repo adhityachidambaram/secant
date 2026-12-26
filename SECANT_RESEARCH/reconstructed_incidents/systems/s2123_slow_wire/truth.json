@@ -1,0 +1,166 @@
+{
+ "run": "s2123_slow_wire",
+ "kind": "slow_wire",
+ "seed": 2123,
+ "part": "test",
+ "node": "profile",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.36130337701704074,
+  "lost": 0.04785273056436626
+ },
+ "system": {
+  "names": [
+   "stream",
+   "reports",
+   "ranking",
+   "coupons",
+   "meters",
+   "billing",
+   "profile",
+   "translate"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "translate",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [],
+   "translate": []
+  },
+  "roles": {
+   "stream": "front",
+   "reports": "middle",
+   "ranking": "middle",
+   "coupons": "middle",
+   "meters": "middle",
+   "billing": "middle",
+   "profile": "store",
+   "translate": "store"
+  },
+  "says": {
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.25,
+ "fault_on": 1798311349.743,
+ "fault_off": 1798311365.743,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

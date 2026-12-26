@@ -1,0 +1,184 @@
+{
+ "run": "s2080_expired",
+ "kind": "expired",
+ "seed": 2080,
+ "part": "test",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "expires_in": 0
+ },
+ "system": {
+  "names": [
+   "rates",
+   "partner",
+   "pricing",
+   "reports",
+   "invoice",
+   "translate",
+   "meters",
+   "identity",
+   "shipping"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "identity": [],
+   "shipping": []
+  },
+  "roles": {
+   "rates": "front",
+   "partner": "middle",
+   "pricing": "middle",
+   "reports": "middle",
+   "invoice": "middle",
+   "translate": "middle",
+   "meters": "store",
+   "identity": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.07,
+ "fault_on": 1798311062.161,
+ "fault_off": 1798311078.161,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

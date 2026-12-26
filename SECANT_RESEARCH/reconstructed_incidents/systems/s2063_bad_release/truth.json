@@ -1,0 +1,176 @@
+{
+ "run": "s2063_bad_release",
+ "kind": "bad_release",
+ "seed": 2063,
+ "part": "test",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.545775425524764,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "warehouse",
+   "ranking",
+   "settlement",
+   "returns",
+   "documents",
+   "search",
+   "planner"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "search": [],
+   "planner": []
+  },
+  "roles": {
+   "coupons": "front",
+   "warehouse": "middle",
+   "ranking": "middle",
+   "settlement": "middle",
+   "returns": "middle",
+   "documents": "middle",
+   "search": "store",
+   "planner": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.41,
+ "fault_on": 1798310940.328,
+ "fault_off": 1798310956.328,
+ "surge": 1,
+ "restarts": 1,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

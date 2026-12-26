@@ -1,0 +1,251 @@
+{
+ "run": "s0220_bug",
+ "kind": "bug",
+ "seed": 220,
+ "part": "learn",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.3330809448007704,
+  "which": 2
+ },
+ "system": {
+  "names": [
+   "stream",
+   "tax",
+   "billing",
+   "luggage",
+   "tokens",
+   "checkin",
+   "customs",
+   "loyalty",
+   "documents",
+   "pricing",
+   "planner"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "pricing": [],
+   "planner": []
+  },
+  "roles": {
+   "stream": "front",
+   "tax": "middle",
+   "billing": "middle",
+   "luggage": "middle",
+   "tokens": "middle",
+   "checkin": "middle",
+   "customs": "middle",
+   "loyalty": "middle",
+   "documents": "middle",
+   "pricing": "store",
+   "planner": "store"
+  },
+  "says": {
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.67,
+ "fault_on": 1798301642.472,
+ "fault_off": 1798301658.472,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

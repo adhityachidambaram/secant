@@ -1,0 +1,195 @@
+{
+ "run": "s2116_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 2116,
+ "part": "test",
+ "node": "tickets",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "media",
+   "profile",
+   "settlement",
+   "index",
+   "rates",
+   "wishlist",
+   "tickets",
+   "checkin",
+   "pricing"
+  ],
+  "calls": {
+   "media": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [],
+   "checkin": [],
+   "pricing": []
+  },
+  "roles": {
+   "media": "front",
+   "profile": "middle",
+   "settlement": "middle",
+   "index": "middle",
+   "rates": "middle",
+   "wishlist": "middle",
+   "tickets": "store",
+   "checkin": "partner",
+   "pricing": "store"
+  },
+  "says": {
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.84,
+ "fault_on": 1798311309.011,
+ "fault_off": 1798311325.012,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

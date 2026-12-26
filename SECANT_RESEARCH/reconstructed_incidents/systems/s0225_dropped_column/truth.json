@@ -1,0 +1,232 @@
+{
+ "run": "s0225_dropped_column",
+ "kind": "dropped_column",
+ "seed": 225,
+ "part": "learn",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "luggage",
+   "identity",
+   "documents",
+   "ledger",
+   "coupons",
+   "search",
+   "profile",
+   "rates",
+   "shipping"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "shipping": []
+  },
+  "roles": {
+   "settlement": "front",
+   "luggage": "middle",
+   "identity": "middle",
+   "documents": "middle",
+   "ledger": "middle",
+   "coupons": "middle",
+   "search": "middle",
+   "profile": "middle",
+   "rates": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.48,
+ "fault_on": 1798301678.299,
+ "fault_off": 1798301694.299,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

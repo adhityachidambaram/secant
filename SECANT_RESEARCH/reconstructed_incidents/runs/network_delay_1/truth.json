@@ -1,0 +1,31 @@
+{
+ "run": "network_delay_1",
+ "kind": "network_delay",
+ "seed": 1,
+ "node": "stock",
+ "also": [],
+ "origin": "191",
+ "failure_class": 6,
+ "shows_in": "latency",
+ "seen_at": "orders",
+ "causal_chain": [
+  "answers of stock are late or lost on the way",
+  "orders wait"
+ ],
+ "fault": {
+  "wire": 0.16993843332562933,
+  "lost": 0.04491773409340526
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 17.54,
+ "fault_on": 1798295808.221,
+ "fault_off": 1798295828.221,
+ "first_sample": 1798295785.221,
+ "last_sample": 1798295835.221,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

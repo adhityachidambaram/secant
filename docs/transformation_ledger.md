@@ -105,6 +105,11 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 79 | The faulty service is told from those that wait for it by the largest rise as a ratio, for typical and for the slowest requests. An idle service that wakes up no longer counts, and the last step is taken only to a service whose answers get lost on the way | `secant_court/telemetry.py` | `test_the_node_that_holds_the_fault_is_told_from_those_that_suffer`; 362 of 375 public failures, and 86 of 90 blind: [benchmarks.md](benchmarks.md#data-we-didnt-make) |
 | 80 | BARO, the scorer we compare with, gets memory in megabytes, as in its authors' code. In bytes it had come out too low | `bench/rcaeval.py` | its Avg@5 equals the ten values its authors list; `test_the_baseline_gets_what_its_authors_feed_it` |
 | 81 | **Command center**: a new console in React and TypeScript with a War Room, causal graph, evidence explorer, replay lab, remediation, approvals and benchmark lab. The API gained a list of runs and the measured results | `frontend/`, `web/`, `service/app.py`, `bench/publish.py` | `test_web`, `test_service`, `frontend/e2e/walk.ts` |
+| 82 | **A learned order of services.** Where a service clearly fails more than usual, 16 readable signs with learned weights put the services in order. Without failures the rule of rows 77 and 79 stands unchanged | `secant_court/signs.py`, `signs.json`, `telemetry.py`, `SECANT_RESEARCH/benchmarking/train_ranker.py` | `test_telemetry`; [benchmarks.md](benchmarks.md#the-learned-order-of-services) |
+| 83 | **Research collection:** published incidents read from their official pages, a small shop in which the same mechanisms really happen, variations of its recordings, and the scores on all of them | `SECANT_RESEARCH/` | its own `validate.py`, `test_research` |
+| 84 | **The order of services learns from more kinds of evidence.** 53 signs now, from readings, log lines and recorded requests. The weights come from public failures, the test shop and 548 small systems drawn at random. Where two services fit equally well, both are named | `secant_court/signs.py`, `said.py`, `paths.py`, `SECANT_RESEARCH/benchmarking/train_ranker.py` | `test_telemetry`, `test_said`, `test_paths`; [benchmarks.md](benchmarks.md#the-learned-order-of-services) |
+| 85 | Lines that say a service was stopped, killed or started count for that service, also when systemd, Podman, Docker, Kubernetes, Pacemaker or HAProxy wrote them | `secant_court/stops.py` | `test_stops` |
+| 86 | The callers of a service are held against each other: one that alone is refused or no longer gets through is the suspect, not the service it calls | `secant_court/paths.py` | `test_paths` |
 
 ## Removed or moved
 
@@ -188,7 +193,7 @@ The rules were fixed before the first look at the final incidents. These were fo
 
 | What | Why |
 |---|---|
-| The rest of RCAEval (Online Boutique and Train Ticket in RE2, and all of RE3), and any outside incident with queries to replay | Not downloaded. The reader and the scorer for RCAEval are ready |
+| Any outside incident with queries to replay | None was found in public. RCAEval has none; its 735 failures were all scored |
 | A whole investigation inside the container, and the compose file | GitHub's pipeline builds the image, starts it read-only as an ordinary user and gets an answer from it. More was not tried |
 | Fresh installation from the internet | The setup script was run with the packages already present, see [testing.md](testing.md) |
 | macOS | Built and tested on Windows 11; GitHub's pipeline runs every test on Linux |

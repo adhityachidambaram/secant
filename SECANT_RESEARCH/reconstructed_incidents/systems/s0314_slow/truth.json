@@ -1,0 +1,229 @@
+{
+ "run": "s0314_slow",
+ "kind": "slow",
+ "seed": 314,
+ "part": "learn",
+ "node": "documents",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5598267317141401
+ },
+ "system": {
+  "names": [
+   "stream",
+   "ranking",
+   "mailer",
+   "archive",
+   "invoice",
+   "identity",
+   "geo",
+   "tax",
+   "documents",
+   "meters"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [],
+   "documents": [],
+   "meters": []
+  },
+  "roles": {
+   "stream": "front",
+   "ranking": "middle",
+   "mailer": "middle",
+   "archive": "middle",
+   "invoice": "middle",
+   "identity": "middle",
+   "geo": "middle",
+   "tax": "store",
+   "documents": "partner",
+   "meters": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.83,
+ "fault_on": 1798303979.365,
+ "fault_off": 1798303995.365,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

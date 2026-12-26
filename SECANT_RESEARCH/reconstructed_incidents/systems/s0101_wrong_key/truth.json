@@ -1,0 +1,199 @@
+{
+ "run": "s0101_wrong_key",
+ "kind": "wrong_key",
+ "seed": 101,
+ "part": "learn",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "billing",
+   "invoice",
+   "currency",
+   "archive",
+   "warehouse",
+   "basket",
+   "pricing",
+   "session",
+   "policies"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "pricing": [],
+   "session": [],
+   "policies": []
+  },
+  "roles": {
+   "reviews": "front",
+   "billing": "middle",
+   "invoice": "middle",
+   "currency": "middle",
+   "archive": "middle",
+   "warehouse": "middle",
+   "basket": "middle",
+   "pricing": "store",
+   "session": "partner",
+   "policies": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.13,
+ "fault_on": 1798300909.381,
+ "fault_off": 1798300925.381,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

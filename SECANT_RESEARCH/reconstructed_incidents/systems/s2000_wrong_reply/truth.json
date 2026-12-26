@@ -1,0 +1,144 @@
+{
+ "run": "s2000_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 2000,
+ "part": "test",
+ "node": "tariffs",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "planner",
+   "stream",
+   "customs",
+   "tariffs",
+   "calendar",
+   "notify"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [],
+   "calendar": [],
+   "notify": []
+  },
+  "roles": {
+   "coupons": "front",
+   "planner": "middle",
+   "stream": "middle",
+   "customs": "middle",
+   "tariffs": "store",
+   "calendar": "partner",
+   "notify": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.93,
+ "fault_on": 1798310525.945,
+ "fault_off": 1798310541.945,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

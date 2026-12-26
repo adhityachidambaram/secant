@@ -1,0 +1,215 @@
+{
+ "run": "s0353_wrong_key",
+ "kind": "wrong_key",
+ "seed": 353,
+ "part": "learn",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "shipping",
+   "session",
+   "wishlist",
+   "ranking",
+   "basket",
+   "reports",
+   "suggestions",
+   "calendar",
+   "currency"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [],
+   "currency": []
+  },
+  "roles": {
+   "invoice": "front",
+   "shipping": "middle",
+   "session": "middle",
+   "wishlist": "middle",
+   "ranking": "middle",
+   "basket": "middle",
+   "reports": "middle",
+   "suggestions": "middle",
+   "calendar": "store",
+   "currency": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.48,
+ "fault_on": 1798304183.597,
+ "fault_off": 1798304199.598,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

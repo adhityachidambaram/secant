@@ -1,0 +1,145 @@
+{
+ "run": "s0176_lock",
+ "kind": "lock",
+ "seed": 176,
+ "part": "learn",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.46115371203687333
+ },
+ "system": {
+  "names": [
+   "documents",
+   "fares",
+   "inventory",
+   "audit",
+   "fraud",
+   "reports",
+   "currency"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [],
+   "currency": []
+  },
+  "roles": {
+   "documents": "front",
+   "fares": "middle",
+   "inventory": "middle",
+   "audit": "middle",
+   "fraud": "middle",
+   "reports": "store",
+   "currency": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.57,
+ "fault_on": 1798301427.229,
+ "fault_off": 1798301443.229,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

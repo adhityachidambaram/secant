@@ -1,0 +1,210 @@
+{
+ "run": "s0235_slow_wire",
+ "kind": "slow_wire",
+ "seed": 235,
+ "part": "learn",
+ "node": "fraud",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.27699090348347766,
+  "lost": 0.1079197740338712
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "ranking",
+   "feed",
+   "suggestions",
+   "reviews",
+   "geo",
+   "media",
+   "fraud",
+   "meters",
+   "customs"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "meters": [],
+   "customs": []
+  },
+  "roles": {
+   "coupons": "front",
+   "ranking": "middle",
+   "feed": "middle",
+   "suggestions": "middle",
+   "reviews": "middle",
+   "geo": "middle",
+   "media": "middle",
+   "fraud": "store",
+   "meters": "partner",
+   "customs": "store"
+  },
+  "says": {
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.35,
+ "fault_on": 1798301722.199,
+ "fault_off": 1798301738.199,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,244 @@
+{
+ "run": "s1031_wrong_key",
+ "kind": "wrong_key",
+ "seed": 1031,
+ "part": "test",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "partner",
+   "claims",
+   "currency",
+   "basket",
+   "search",
+   "profile",
+   "customs",
+   "notify",
+   "ledger",
+   "meters"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "ledger": [],
+   "meters": []
+  },
+  "roles": {
+   "reviews": "front",
+   "partner": "middle",
+   "claims": "middle",
+   "currency": "middle",
+   "basket": "middle",
+   "search": "middle",
+   "profile": "middle",
+   "customs": "middle",
+   "notify": "store",
+   "ledger": "partner",
+   "meters": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.12,
+ "fault_on": 1798306086.431,
+ "fault_off": 1798306102.431,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

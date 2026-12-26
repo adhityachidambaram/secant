@@ -1,0 +1,170 @@
+{
+ "run": "s1028_slow",
+ "kind": "slow",
+ "seed": 1028,
+ "part": "test",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.268550966920083
+ },
+ "system": {
+  "names": [
+   "tax",
+   "policies",
+   "reviews",
+   "reports",
+   "calendar",
+   "loyalty",
+   "tariffs",
+   "notify"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "notify": []
+  },
+  "roles": {
+   "tax": "front",
+   "policies": "middle",
+   "reviews": "middle",
+   "reports": "middle",
+   "calendar": "middle",
+   "loyalty": "middle",
+   "tariffs": "store",
+   "notify": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.65,
+ "fault_on": 1798306048.591,
+ "fault_off": 1798306064.592,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

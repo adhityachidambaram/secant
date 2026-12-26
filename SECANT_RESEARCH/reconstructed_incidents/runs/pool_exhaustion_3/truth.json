@@ -1,0 +1,31 @@
+{
+ "run": "pool_exhaustion_3",
+ "kind": "pool_exhaustion",
+ "seed": 3,
+ "node": "orders",
+ "also": [],
+ "origin": "79",
+ "failure_class": 9,
+ "shows_in": "pool",
+ "seen_at": "orders",
+ "causal_chain": [
+  "transaction kept open too long",
+  "no free connection",
+  "orders fail"
+ ],
+ "fault": {
+  "hold": 1.1756836698035693
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 19.63,
+ "fault_on": 1798296038.213,
+ "fault_off": 1798296058.214,
+ "first_sample": 1798296015.213,
+ "last_sample": 1798296065.213,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

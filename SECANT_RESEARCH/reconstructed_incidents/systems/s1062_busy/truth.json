@@ -1,0 +1,218 @@
+{
+ "run": "s1062_busy",
+ "kind": "busy",
+ "seed": 1062,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "seats",
+   "invoice",
+   "media",
+   "stream",
+   "session",
+   "tickets",
+   "customs",
+   "translate",
+   "checkin",
+   "ranking"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "checkin": [],
+   "ranking": []
+  },
+  "roles": {
+   "seats": "front",
+   "invoice": "middle",
+   "media": "middle",
+   "stream": "middle",
+   "session": "middle",
+   "tickets": "middle",
+   "customs": "middle",
+   "translate": "middle",
+   "checkin": "store",
+   "ranking": "store"
+  },
+  "says": {
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.65,
+ "fault_on": 1798306295.308,
+ "fault_off": 1798306311.309,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

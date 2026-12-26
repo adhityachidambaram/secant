@@ -1,0 +1,207 @@
+{
+ "run": "s0054_stopped",
+ "kind": "stopped",
+ "seed": 54,
+ "part": "learn",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "fares",
+   "luggage",
+   "currency",
+   "loyalty",
+   "customs",
+   "basket",
+   "reviews",
+   "identity",
+   "tokens",
+   "checkin"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [],
+   "tokens": [],
+   "checkin": []
+  },
+  "roles": {
+   "fares": "front",
+   "luggage": "middle",
+   "currency": "middle",
+   "loyalty": "middle",
+   "customs": "middle",
+   "basket": "middle",
+   "reviews": "middle",
+   "identity": "store",
+   "tokens": "partner",
+   "checkin": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.11,
+ "fault_on": 1798300666.542,
+ "fault_off": 1798300682.806,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

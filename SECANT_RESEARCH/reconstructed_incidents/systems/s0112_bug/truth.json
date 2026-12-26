@@ -1,0 +1,195 @@
+{
+ "run": "s0112_bug",
+ "kind": "bug",
+ "seed": 112,
+ "part": "learn",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.6270619976367648,
+  "which": 2
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "seats",
+   "reports",
+   "ranking",
+   "calendar",
+   "readings",
+   "tax",
+   "feed",
+   "currency"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "tax",
+     0.6,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [],
+   "feed": [],
+   "currency": []
+  },
+  "roles": {
+   "luggage": "front",
+   "seats": "middle",
+   "reports": "middle",
+   "ranking": "middle",
+   "calendar": "middle",
+   "readings": "middle",
+   "tax": "store",
+   "feed": "store",
+   "currency": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.65,
+ "fault_on": 1798300956.24,
+ "fault_off": 1798300972.24,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

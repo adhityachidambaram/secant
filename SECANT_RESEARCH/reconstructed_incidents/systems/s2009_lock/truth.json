@@ -1,0 +1,184 @@
+{
+ "run": "s2009_lock",
+ "kind": "lock",
+ "seed": 2009,
+ "part": "test",
+ "node": "inventory",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.692112619866045
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "profile",
+   "tokens",
+   "wishlist",
+   "luggage",
+   "loyalty",
+   "inventory",
+   "feed",
+   "billing"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "inventory": [],
+   "feed": [],
+   "billing": []
+  },
+  "roles": {
+   "invoice": "front",
+   "profile": "middle",
+   "tokens": "middle",
+   "wishlist": "middle",
+   "luggage": "middle",
+   "loyalty": "middle",
+   "inventory": "store",
+   "feed": "store",
+   "billing": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.8,
+ "fault_on": 1798310566.617,
+ "fault_off": 1798310582.618,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

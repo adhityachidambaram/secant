@@ -1,0 +1,181 @@
+{
+ "run": "s2015_number_limit",
+ "kind": "number_limit",
+ "seed": 2015,
+ "part": "test",
+ "node": "media",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "policies",
+   "currency",
+   "returns",
+   "fares",
+   "tickets",
+   "settlement",
+   "media",
+   "ranking",
+   "tokens"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "media": [],
+   "ranking": [],
+   "tokens": []
+  },
+  "roles": {
+   "policies": "front",
+   "currency": "middle",
+   "returns": "middle",
+   "fares": "middle",
+   "tickets": "middle",
+   "settlement": "middle",
+   "media": "store",
+   "ranking": "partner",
+   "tokens": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.62,
+ "fault_on": 1798310608.366,
+ "fault_off": 1798310624.367,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

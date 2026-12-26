@@ -1,0 +1,163 @@
+{
+ "run": "s1138_busy",
+ "kind": "busy",
+ "seed": 1138,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "coupons",
+   "customs",
+   "tariffs",
+   "suggestions",
+   "seats",
+   "luggage",
+   "fares"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "luggage": [],
+   "fares": []
+  },
+  "roles": {
+   "coupons": "front",
+   "customs": "middle",
+   "tariffs": "middle",
+   "suggestions": "middle",
+   "seats": "middle",
+   "luggage": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.53,
+ "fault_on": 1798306826.351,
+ "fault_off": 1798306842.35,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

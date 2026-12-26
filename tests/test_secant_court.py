@@ -11,7 +11,7 @@ from secant_court import court, remedy
 from secant_court.books import load_playbooks
 from secant_court.health import seasonal_abnormal
 from secant_court.replay import run_sql
-from secant_court.words import linked
+from secant_court.words import bond
 
 
 @pytest.mark.parametrize("klass", forge.CLASSES)
@@ -359,8 +359,8 @@ def test_a_change_just_after_the_alert_is_not_cleared_on_timing_alone(tmp_path):
 
 
 def test_family_vocabulary_links_a_credential_change_to_an_auth_error():
-    assert linked("Rotated storage credentials for the exporter", "401 Unauthorized: the access key does not exist")
-    assert not linked("Dashboard cache ttl 300 -> 600", "403 Forbidden: sa-x does not have permission")
+    assert bond("Rotated storage credentials for the exporter", "401 Unauthorized: the access key does not exist")
+    assert not bond("Dashboard cache ttl 300 -> 600", "403 Forbidden: sa-x does not have permission")
 
 
 
@@ -393,8 +393,8 @@ def test_database_errors_are_masked_before_they_become_evidence():
 
 
 def test_a_masked_credential_does_not_link_a_change_to_an_auth_error():
-    assert not linked("rotate token=<REDACTED_KEY_1> for the exporter", "401 Unauthorized: token expired")
-    assert linked("Revoked reader role from sa-x", "403 Forbidden: sa-x does not have permission")
+    assert not bond("rotate token=<REDACTED_KEY_1> for the exporter", "401 Unauthorized: token expired")
+    assert bond("Revoked reader role from sa-x", "403 Forbidden: sa-x does not have permission")
 
 
 def test_without_change_history_the_place_of_the_change_is_named(tmp_path):

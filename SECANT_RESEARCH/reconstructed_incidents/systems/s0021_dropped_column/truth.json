@@ -1,0 +1,147 @@
+{
+ "run": "s0021_dropped_column",
+ "kind": "dropped_column",
+ "seed": 21,
+ "part": "learn",
+ "node": "media",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "customs",
+   "index",
+   "mailer",
+   "rates",
+   "media",
+   "invoice"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "media": [],
+   "invoice": []
+  },
+  "roles": {
+   "fraud": "front",
+   "customs": "middle",
+   "index": "middle",
+   "mailer": "middle",
+   "rates": "middle",
+   "media": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.41,
+ "fault_on": 1798300503.023,
+ "fault_off": 1798300519.023,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

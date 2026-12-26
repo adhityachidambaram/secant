@@ -1,0 +1,234 @@
+{
+ "run": "s0206_slow",
+ "kind": "slow",
+ "seed": 206,
+ "part": "learn",
+ "node": "search",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.31631042374523877
+ },
+ "system": {
+  "names": [
+   "media",
+   "policies",
+   "audit",
+   "search",
+   "tickets",
+   "ledger",
+   "meters",
+   "feed",
+   "rates",
+   "currency"
+  ],
+  "calls": {
+   "media": [
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "rates": [],
+   "currency": []
+  },
+  "roles": {
+   "media": "front",
+   "policies": "middle",
+   "audit": "middle",
+   "search": "middle",
+   "tickets": "middle",
+   "ledger": "middle",
+   "meters": "middle",
+   "feed": "store",
+   "rates": "partner",
+   "currency": "store"
+  },
+  "says": {
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.38,
+ "fault_on": 1798301591.574,
+ "fault_off": 1798301607.571,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

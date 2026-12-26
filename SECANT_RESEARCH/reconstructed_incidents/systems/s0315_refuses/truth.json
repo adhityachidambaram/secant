@@ -1,0 +1,250 @@
+{
+ "run": "s0315_refuses",
+ "kind": "refuses",
+ "seed": 315,
+ "part": "learn",
+ "node": "claims",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.4575708702027937
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "profile",
+   "coupons",
+   "calendar",
+   "policies",
+   "shipping",
+   "identity",
+   "planner",
+   "partner",
+   "claims",
+   "reports"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [],
+   "reports": []
+  },
+  "roles": {
+   "tokens": "front",
+   "profile": "middle",
+   "coupons": "middle",
+   "calendar": "middle",
+   "policies": "middle",
+   "shipping": "middle",
+   "identity": "middle",
+   "planner": "middle",
+   "partner": "middle",
+   "claims": "store",
+   "reports": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.06,
+ "fault_on": 1798303980.691,
+ "fault_off": 1798303996.69,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

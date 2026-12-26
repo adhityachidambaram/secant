@@ -1,0 +1,201 @@
+{
+ "run": "s0237_dropped_column",
+ "kind": "dropped_column",
+ "seed": 237,
+ "part": "learn",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "stream",
+   "session",
+   "identity",
+   "basket",
+   "returns",
+   "calendar",
+   "warehouse",
+   "coupons",
+   "billing",
+   "reports",
+   "search"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "warehouse",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "reports",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "session",
+     0.6,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [],
+   "reports": [],
+   "search": []
+  },
+  "roles": {
+   "stream": "front",
+   "session": "middle",
+   "identity": "middle",
+   "basket": "middle",
+   "returns": "middle",
+   "calendar": "middle",
+   "warehouse": "middle",
+   "coupons": "middle",
+   "billing": "store",
+   "reports": "store",
+   "search": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.64,
+ "fault_on": 1798301725.71,
+ "fault_off": 1798301741.71,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,162 @@
+{
+ "run": "s2107_number_limit",
+ "kind": "number_limit",
+ "seed": 2107,
+ "part": "test",
+ "node": "pricing",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "reports",
+   "stream",
+   "search",
+   "fares",
+   "translate",
+   "pricing",
+   "invoice"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "pricing": [],
+   "invoice": []
+  },
+  "roles": {
+   "reports": "front",
+   "stream": "middle",
+   "search": "middle",
+   "fares": "middle",
+   "translate": "middle",
+   "pricing": "store",
+   "invoice": "store"
+  },
+  "says": {
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.86,
+ "fault_on": 1798311234.992,
+ "fault_off": 1798311250.992,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

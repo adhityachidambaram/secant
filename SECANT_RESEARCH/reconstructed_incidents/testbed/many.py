@@ -1,0 +1,282 @@
+"""Draws a new small system for every run, breaks one thing in it and records what is measured. No two runs share names, connections or wording.
+
+What may be learned from and what is kept for the test is decided by the seed and the kind before anything is recorded:
+  seeds below 1000        kinds of LEARN only, for learning and choosing
+  seeds 1000 to 1999      every kind of KINDS; the first final test, opened on 26 December 2026, and learned from since then
+  seeds from 2000 on      every kind and the four of NEW, for the second final test; the kinds of NEW appear nowhere else
+
+python SECANT_RESEARCH/reconstructed_incidents/testbed/many.py --seeds 1-150 [--together 6]"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import queue
+import random
+import shutil
+import sqlite3
+import statistics
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from http.client import HTTPConnection, HTTPException
+from pathlib import Path
+
+import psutil
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE.parent / "systems"
+sys.path.insert(0, str(HERE))
+
+from run import ask, watch  # noqa: E402
+from service import TOP  # noqa: E402
+
+WARM, BEFORE, DURING = 3, 20, 16
+WORDS = ("search basket ledger mailer pricing tax profile session ranking feed media shipping returns coupons audit notify geo inventory billing invoice reports tokens rates partner archive index stream loyalty identity tickets "
+         "reviews wishlist fraud settlement customs warehouse courier planner calendar documents translate currency suggestions seats fares luggage checkin meters readings tariffs claims policies").split()
+ERRORS = ("{other} answered {status}: {what}", "call to {other} failed with status {status}: {what}", "GET http://{other}:8080/ask returned {status} ({what})", "upstream error from {other}: {what}", "rpc error: code = {status} desc = {what}, target {other}")
+LEAF, CALLER, ANY, STORE = "leaf", "caller", "any", "store"
+KINDS = {
+    "cpu_burn": (ANY, 9, lambda r: dict(pattern=r"(a+)+$", length=r.choice([18, 19]))),
+    "memory_leak": (ANY, 9, lambda r: dict(leak=r.choice([300, 500, 800]))),
+    "slow": (ANY, 7, lambda r: dict(slow=r.uniform(0.15, 0.6))),
+    "refuses": (LEAF, 7, lambda r: dict(refuse=r.uniform(0.4, 0.9))),
+    "bug": (ANY, 9, lambda r: dict(bug=r.uniform(0.3, 1), which=r.randrange(5))),
+    "wrong_key": (CALLER, 5, lambda r: dict(key="rotated")),
+    "stopped": (ANY, 6, lambda r: {}),
+    "slow_wire": (ANY, 6, lambda r: dict(wire=r.uniform(0.1, 0.4), lost=r.uniform(0, 0.2))),
+    "lock": (STORE, 6, lambda r: dict(lock=r.uniform(0.3, 0.7))),
+    "dropped_column": (STORE, 2, lambda r: dict(run=["ALTER TABLE items RENAME COLUMN left_over TO remaining"])),
+    "expired": (ANY, 5, lambda r: dict(expires_in=0)),
+    "crashes": (ANY, 9, lambda r: dict(crash=r.uniform(0.05, 0.3))),
+    "wrong_address": (CALLER, 6, lambda r: {}),
+    "impatient": (CALLER, 6, lambda r: {}),
+    "number_limit": (STORE, 9, lambda r: dict(run=[f"INSERT INTO orders (id, item) VALUES ({TOP}, 0)"])),
+    "slots_held": (STORE, 9, lambda r: dict(hold=r.uniform(0.9, 1.4))),
+    "bad_release": (ANY, 9, lambda r: dict(bug=r.uniform(0.4, 1), which=r.randrange(5))),
+    "busy": (None, None, lambda r: {}),
+    "nothing": (None, None, lambda r: {}),
+}
+NEW = {  # recorded from seed 2000 on, and learned from by nothing
+    "disk_full": (STORE, 9, lambda r: dict(full=True)),
+    "one_at_a_time": (ANY, 9, lambda r: dict(one_at_a_time=r.uniform(0.04, 0.12))),
+    "storm": (CALLER, 9, lambda r: dict(repeat=r.randint(8, 20))),
+    "wrong_reply": (LEAF, 9, lambda r: dict(empty=True)),
+}
+KEPT = ("expired", "crashes", "wrong_address", "impatient", "number_limit", "slots_held", "bad_release")
+LEARN = tuple(k for k in KINDS if k not in KEPT)
+
+
+def draw(rng: random.Random) -> dict:
+    """A front, one to three layers behind it, and at the end stores and outside partners. Everybody calls into deeper layers only."""
+    names = rng.sample(WORDS, rng.randint(7, 11))
+    front, *rest = names
+    ends = rest[-rng.randint(2, 3):]
+    middle = rest[:-len(ends)]
+    depth = {n: rng.randint(1, 3) for n in middle} | {n: 9 for n in ends} | {front: 0}
+    calls: dict[str, list] = {n: [] for n in names}
+    for n in [front, *middle]:
+        deeper = [m for m in rest if depth[m] > depth[n]]
+        for other in rng.sample(deeper, min(len(deeper), rng.randint(1, 3))):
+            calls[n].append([other, rng.choice([1, 1, 0.6]), rng.choice([1, 1, 2, 3])])
+    for n in rest:
+        if not any(n == c[0] for found in calls.values() for c in found):
+            calls[rng.choice([m for m in [front, *middle] if depth[m] < depth[n]])].append([n, 1, 1])
+    roles = {n: "front" if n == front else "middle" if n in middle else "store" if n == ends[0] or rng.random() < 0.3 else "partner" for n in names}
+    wording = rng.choice(ERRORS)
+    says = {n: dict(error=wording if rng.random() < 0.6 else rng.choice(ERRORS), quotes=rng.random() < 0.7, passes_on=n == front or rng.random() < 0.75, everyday=rng.choice([0, 0, 0.02, 0.1])) for n in names}
+    return dict(names=names, calls=calls, roles=roles, kinds=roles, says=says)
+
+
+class Lab:
+    def __init__(self, base: int, folder: Path, seed: int, about: dict):
+        self.base, self.folder, self.seed, self.names, self.alive = base, folder, seed, about["names"], True
+        self.stopped, self.restarts, self.after_start = set(), 0, {}
+        (folder / "system.json").write_text(json.dumps(about), encoding="utf-8")
+        for n in (n for n in self.names if about["roles"][n] == "store"):
+            (folder / n).mkdir()
+            con = sqlite3.connect(folder / n / "shop.db")
+            con.execute("CREATE TABLE items (id INTEGER PRIMARY KEY, price REAL, left_over INTEGER)")
+            con.executemany("INSERT INTO items VALUES (?, ?, 1000)", [(i, i * 1.5) for i in range(200)])
+            con.execute(f"CREATE TABLE orders (id INTEGER PRIMARY KEY CHECK (id <= {TOP}), item INTEGER)")
+            con.commit()
+            con.close()
+        self.lines = {n: HTTPConnection("127.0.0.1", self.port(n), timeout=1.0) for n in self.names}
+        self.doors: queue.LifoQueue = queue.LifoQueue()
+        self.jobs = {n: self.start(n) for n in self.names}
+        for n in self.names:
+            while ask(self.port(n), "/_stats") is None:
+                time.sleep(0.1)
+        threading.Thread(target=self.watch, daemon=True).start()
+
+    def port(self, name: str) -> int:
+        return self.base + self.names.index(name)
+
+    def start(self, name: str) -> psutil.Popen:
+        return psutil.Popen([getattr(sys, "_base_executable", sys.executable), "-B", str(HERE / "node.py"), name, str(self.base), str(self.folder), str(self.seed)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def watch(self) -> None:
+        """A supervisor starts an ended process again. What was wrong with it is still wrong afterwards."""
+        while self.alive:
+            for n, job in list(self.jobs.items()):
+                if self.alive and job.poll() is not None and n not in self.stopped:
+                    self.restarts += 1
+                    self.jobs[n] = self.start(n)
+                    if n in self.after_start:
+                        for _ in range(60):
+                            if ask(self.port(n), "/_fault", self.after_start[n]) is not None:
+                                break
+                            time.sleep(0.05)
+            time.sleep(0.2)
+
+    def close(self) -> None:
+        self.alive = False
+        for job in self.jobs.values():
+            try:
+                job.kill()
+            except psutil.Error:
+                pass
+
+
+def send(lab: Lab, item: int, trace: str) -> None:
+    try:
+        line = lab.doors.get_nowait()
+    except queue.Empty:
+        line = HTTPConnection("127.0.0.1", lab.base, timeout=6)
+    try:
+        line.request("GET", f"/ask/{item}", headers={"X-Trace": trace})
+        line.getresponse().read()
+    except (OSError, HTTPException):
+        line.close()
+    lab.doors.put(line)
+
+
+def crowd(lab: Lab, rate: list[float], until: float, rng: random.Random, pool: ThreadPoolExecutor) -> None:
+    count = 0
+    while time.time() < until:
+        count += 1
+        pool.submit(send, lab, rng.randrange(10_000), f"t{count}")
+        time.sleep(rng.expovariate(rate[0]))
+
+
+def sample(lab: Lab, name: str, seen: dict) -> tuple[dict, dict]:
+    got = watch(lab.lines[name])
+    if got is None:
+        return {}, {}
+    job = lab.jobs[name]
+    try:
+        cpu, mem = sum(job.cpu_times()[:2]), job.memory_info().rss
+    except psutil.Error:
+        return {}, got
+    now, (last, before, pid) = time.time(), seen.get(name, (0, 0, None))
+    seen[name] = (now, cpu, job.pid)
+    row, times = {"mem": mem, "connection": got["busy"], "error": got["errors"], "workload": len(got["times"]), "pool": got["taken"]}, sorted(got["times"])
+    if pid == job.pid:
+        row["cpu"] = round((cpu - before) / (now - last), 5)
+    if times:
+        row["latency-50"], row["latency-90"] = round(statistics.median(times), 6), round(times[min(int(len(times) * 0.9), len(times) - 1)], 6)
+    return row, got
+
+
+def one(kind: str, seed: int, base: int) -> str:
+    rng = random.Random(f"system {seed} {kind}")
+    about, (where, klass, make) = draw(rng), (KINDS | NEW)[kind]
+    names, roles, calls = about["names"], about["roles"], about["calls"]
+    stores = [n for n in names if roles[n] == "store"]
+    callers = [n for n in names if any(c[0] in stores for c in calls[n])] if kind == "wrong_key" else [n for n in names[1:] if calls[n]] or [names[0]]
+    fits = {LEAF: [n for n in names if roles[n] in ("store", "partner")], CALLER: callers or [names[0]], ANY: names[1:], STORE: stores, None: [None]}[where]
+    node, fault = rng.choice(fits), make(rng)
+    if kind in ("wrong_address", "impatient"):
+        other = max(calls[node], key=lambda c: c[1])[0]
+        fault = dict(wrong_address=other) if kind == "wrong_address" else dict(impatient=[other])
+    folder, out = Path(tempfile.mkdtemp(prefix="testbed_")), OUT / f"s{seed:04d}_{kind}"
+    lab = Lab(base, folder, seed, about)
+    shown, rows, logs, spans, seen, on = json.loads(json.dumps(fault)), [], [], [], {}, None
+    try:
+        rate = [rng.uniform(10, 18)]
+        usual, began = rate[0], time.time()
+        at, stop = began + WARM + BEFORE, began + WARM + BEFORE + DURING
+        with ThreadPoolExecutor(100) as people, ThreadPoolExecutor(len(names)) as eyes:
+            sender = threading.Thread(target=crowd, args=(lab, rate, stop, rng, people), daemon=True)
+            sender.start()
+            time.sleep(WARM)
+            list(eyes.map(lambda n: sample(lab, n, seen), names))
+            tick = time.time() + 1
+            while tick < stop:
+                time.sleep(max(tick - time.time(), 0))
+                now = time.time()
+                if on is None and now >= at:
+                    on, rate[0] = now, usual * (1.3 if kind == "busy" else 1)
+                    if kind == "stopped":
+                        lab.stopped.add(node)
+                        lab.jobs[node].kill()
+                    elif kind == "bad_release":
+                        lab.after_start[node] = fault
+                        lab.jobs[node].kill()
+                    elif node:
+                        if kind == "crashes":
+                            lab.after_start[node] = fault
+                        ask(lab.port(node), "/_fault", fault, 10)
+                row = {"time": round(now, 3)}
+                for name, (found, got) in zip(names, eyes.map(lambda n: sample(lab, n, seen), names)):
+                    row |= {f"{name}_{k}": v for k, v in found.items()}
+                    for text, n in got.get("events", {}).items():
+                        level, _, rest = text.partition(" ")
+                        logs.append(dict(time=round(now, 3), service=name, level=level if level in ("INFO", "WARN") else "ERROR", message=rest if level in ("INFO", "WARN") else text, count=n))
+                    spans += [dict(trace=t, service=name, start=s, seconds=d, status=c) for t, s, d, c in got.get("spans", [])]
+                rows.append(row)
+                tick += 1
+            sender.join()
+            people.shutdown(wait=False, cancel_futures=True)
+    finally:
+        lab.close()
+        time.sleep(0.3)
+        shutil.rmtree(folder, ignore_errors=True)
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    columns = ["time"] + sorted({c for r in rows for c in r} - {"time"})
+    with (out / "telemetry.csv").open("w", newline="", encoding="utf-8") as f:
+        table = csv.DictWriter(f, columns)
+        table.writeheader()
+        table.writerows(rows)
+    for file, found in (("logs.jsonl", logs), ("traces.jsonl", spans)):
+        (out / file).write_text("".join(json.dumps(x) + "\n" for x in found), encoding="utf-8", newline="\n")
+    truth = dict(run=out.name, kind=kind, seed=seed, part="test" if seed >= 2000 else "learn", node=node, role=roles.get(node), also=[], failure_class=klass, fault=shown, system={k: about[k] for k in ("names", "calls", "roles", "says")}, requests_per_second=round(usual, 2), fault_on=round(on, 3), fault_off=rows[-1]["time"] + 1,
+                 surge=1.3 if kind == "busy" else 1, restarts=lab.restarts, samples=len(rows), measured=True, telemetry_provenance="measured on a drawn test system", evidence_level=5)
+    (out / "truth.json").write_text(json.dumps(truth, indent=1), encoding="utf-8", newline="\n")
+    return out.name
+
+
+def main() -> None:
+    ask_for = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ask_for.add_argument("--seeds", required=True, help="first-last")
+    ask_for.add_argument("--together", type=int, default=6)
+    ask_for.add_argument("--one", nargs=3, help=argparse.SUPPRESS)
+    a = ask_for.parse_args()
+    if a.one:
+        print(one(a.one[0], int(a.one[1]), int(a.one[2])), flush=True)
+        return
+    first, last = map(int, a.seeds.split("-"))
+    jobs: queue.Queue = queue.Queue()
+    for s in range(first, last + 1):
+        kinds = (*KINDS, *NEW) if s >= 2000 else tuple(KINDS) if s >= 1000 else LEARN
+        if not (OUT / f"s{s:04d}_{kinds[s % len(kinds)]}" / "truth.json").exists():
+            jobs.put((kinds[s % len(kinds)], s))
+
+    def lane(i: int) -> None:
+        while True:
+            try:
+                kind, s = jobs.get_nowait()
+            except queue.Empty:
+                return
+            done = subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()), "--seeds", a.seeds, "--one", kind, str(s), str(21000 + 20 * i)], capture_output=True, text=True, timeout=180)
+            print(done.stdout.strip() or f"s{s} {kind} FAILED {done.stderr[-300:]}", flush=True)
+    with ThreadPoolExecutor(a.together) as pool:
+        list(pool.map(lane, range(a.together)))
+
+
+if __name__ == "__main__":
+    main()

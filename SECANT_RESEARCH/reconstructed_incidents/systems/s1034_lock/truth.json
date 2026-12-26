@@ -1,0 +1,170 @@
+{
+ "run": "s1034_lock",
+ "kind": "lock",
+ "seed": 1034,
+ "part": "test",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6843430825619838
+ },
+ "system": {
+  "names": [
+   "reports",
+   "coupons",
+   "policies",
+   "courier",
+   "pricing",
+   "fraud",
+   "feed",
+   "warehouse"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "warehouse": []
+  },
+  "roles": {
+   "reports": "front",
+   "coupons": "middle",
+   "policies": "middle",
+   "courier": "middle",
+   "pricing": "middle",
+   "fraud": "middle",
+   "feed": "store",
+   "warehouse": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.74,
+ "fault_on": 1798306089.711,
+ "fault_off": 1798306105.712,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

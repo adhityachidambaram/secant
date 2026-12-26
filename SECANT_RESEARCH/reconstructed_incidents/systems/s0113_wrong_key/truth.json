@@ -1,0 +1,174 @@
+{
+ "run": "s0113_wrong_key",
+ "kind": "wrong_key",
+ "seed": 113,
+ "part": "learn",
+ "node": "archive",
+ "role": "front",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "archive",
+   "ranking",
+   "seats",
+   "tax",
+   "shipping",
+   "meters",
+   "profile",
+   "tariffs"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "profile": [],
+   "tariffs": []
+  },
+  "roles": {
+   "archive": "front",
+   "ranking": "middle",
+   "seats": "middle",
+   "tax": "middle",
+   "shipping": "middle",
+   "meters": "store",
+   "profile": "partner",
+   "tariffs": "store"
+  },
+  "says": {
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.94,
+ "fault_on": 1798300956.909,
+ "fault_off": 1798300972.909,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

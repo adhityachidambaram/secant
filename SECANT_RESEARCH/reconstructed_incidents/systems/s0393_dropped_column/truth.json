@@ -1,0 +1,167 @@
+{
+ "run": "s0393_dropped_column",
+ "kind": "dropped_column",
+ "seed": 393,
+ "part": "learn",
+ "node": "planner",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "courier",
+   "claims",
+   "archive",
+   "notify",
+   "fraud",
+   "planner",
+   "fares"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "fares": []
+  },
+  "roles": {
+   "courier": "front",
+   "claims": "middle",
+   "archive": "middle",
+   "notify": "middle",
+   "fraud": "middle",
+   "planner": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.17,
+ "fault_on": 1798304389.76,
+ "fault_off": 1798304405.761,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

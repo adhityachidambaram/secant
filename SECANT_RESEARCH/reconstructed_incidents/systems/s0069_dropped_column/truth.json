@@ -1,0 +1,232 @@
+{
+ "run": "s0069_dropped_column",
+ "kind": "dropped_column",
+ "seed": 69,
+ "part": "learn",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "audit",
+   "shipping",
+   "invoice",
+   "seats",
+   "readings",
+   "partner",
+   "basket",
+   "checkin",
+   "index",
+   "reports",
+   "coupons"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [],
+   "coupons": []
+  },
+  "roles": {
+   "audit": "front",
+   "shipping": "middle",
+   "invoice": "middle",
+   "seats": "middle",
+   "readings": "middle",
+   "partner": "middle",
+   "basket": "middle",
+   "checkin": "middle",
+   "index": "middle",
+   "reports": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.49,
+ "fault_on": 1798300746.698,
+ "fault_off": 1798300762.698,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

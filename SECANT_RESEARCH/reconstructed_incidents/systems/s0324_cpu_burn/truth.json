@@ -1,0 +1,251 @@
+{
+ "run": "s0324_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 324,
+ "part": "learn",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "calendar",
+   "inventory",
+   "meters",
+   "claims",
+   "billing",
+   "warehouse",
+   "pricing",
+   "tickets",
+   "basket",
+   "translate"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "translate": []
+  },
+  "roles": {
+   "coupons": "front",
+   "calendar": "middle",
+   "inventory": "middle",
+   "meters": "middle",
+   "claims": "middle",
+   "billing": "middle",
+   "warehouse": "middle",
+   "pricing": "middle",
+   "tickets": "middle",
+   "basket": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.94,
+ "fault_on": 1798304022.18,
+ "fault_off": 1798304038.173,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

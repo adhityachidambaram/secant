@@ -1,0 +1,247 @@
+{
+ "run": "s0309_dropped_column",
+ "kind": "dropped_column",
+ "seed": 309,
+ "part": "learn",
+ "node": "suggestions",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "claims",
+   "courier",
+   "tickets",
+   "tokens",
+   "notify",
+   "planner",
+   "policies",
+   "calendar",
+   "customs",
+   "suggestions",
+   "basket"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     3
+    ]
+   ],
+   "suggestions": [],
+   "basket": []
+  },
+  "roles": {
+   "claims": "front",
+   "courier": "middle",
+   "tickets": "middle",
+   "tokens": "middle",
+   "notify": "middle",
+   "planner": "middle",
+   "policies": "middle",
+   "calendar": "middle",
+   "customs": "middle",
+   "suggestions": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.32,
+ "fault_on": 1798303940.29,
+ "fault_off": 1798303956.29,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

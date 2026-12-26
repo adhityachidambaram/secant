@@ -1,0 +1,199 @@
+{
+ "run": "s2101_lock",
+ "kind": "lock",
+ "seed": 2101,
+ "part": "test",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6075305504128066
+ },
+ "system": {
+  "names": [
+   "claims",
+   "checkin",
+   "warehouse",
+   "invoice",
+   "seats",
+   "wishlist",
+   "reports",
+   "partner",
+   "calendar"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "reports": [],
+   "partner": [],
+   "calendar": []
+  },
+  "roles": {
+   "claims": "front",
+   "checkin": "middle",
+   "warehouse": "middle",
+   "invoice": "middle",
+   "seats": "middle",
+   "wishlist": "middle",
+   "reports": "store",
+   "partner": "partner",
+   "calendar": "partner"
+  },
+  "says": {
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.26,
+ "fault_on": 1798311193.053,
+ "fault_off": 1798311209.052,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

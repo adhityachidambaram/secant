@@ -1,0 +1,245 @@
+{
+ "run": "s1103_memory_leak",
+ "kind": "memory_leak",
+ "seed": 1103,
+ "part": "test",
+ "node": "identity",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "tax",
+   "partner",
+   "checkin",
+   "ranking",
+   "documents",
+   "tariffs",
+   "calendar",
+   "identity",
+   "customs",
+   "courier",
+   "stream"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [],
+   "stream": []
+  },
+  "roles": {
+   "tax": "front",
+   "partner": "middle",
+   "checkin": "middle",
+   "ranking": "middle",
+   "documents": "middle",
+   "tariffs": "middle",
+   "calendar": "middle",
+   "identity": "middle",
+   "customs": "middle",
+   "courier": "store",
+   "stream": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.65,
+ "fault_on": 1798306581.917,
+ "fault_off": 1798306597.917,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

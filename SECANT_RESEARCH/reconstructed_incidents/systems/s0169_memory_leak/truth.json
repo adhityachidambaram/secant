@@ -1,0 +1,170 @@
+{
+ "run": "s0169_memory_leak",
+ "kind": "memory_leak",
+ "seed": 169,
+ "part": "learn",
+ "node": "tickets",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "tickets",
+   "archive",
+   "stream",
+   "tax",
+   "coupons",
+   "partner",
+   "luggage"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "partner": [],
+   "luggage": []
+  },
+  "roles": {
+   "mailer": "front",
+   "tickets": "middle",
+   "archive": "middle",
+   "stream": "middle",
+   "tax": "middle",
+   "coupons": "middle",
+   "partner": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.68,
+ "fault_on": 1798301386.342,
+ "fault_off": 1798301402.342,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,180 @@
+{
+ "run": "s1075_crashes",
+ "kind": "crashes",
+ "seed": 1075,
+ "part": "test",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.229380567085208
+ },
+ "system": {
+  "names": [
+   "documents",
+   "suggestions",
+   "ledger",
+   "customs",
+   "checkin",
+   "planner",
+   "rates",
+   "tickets"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "tickets": []
+  },
+  "roles": {
+   "documents": "front",
+   "suggestions": "middle",
+   "ledger": "middle",
+   "customs": "middle",
+   "checkin": "middle",
+   "planner": "middle",
+   "rates": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.25,
+ "fault_on": 1798306378.489,
+ "fault_off": 1798306394.489,
+ "surge": 1,
+ "restarts": 23,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,225 @@
+{
+ "run": "s0230_slow",
+ "kind": "slow",
+ "seed": 230,
+ "part": "learn",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.43596858656950466
+ },
+ "system": {
+  "names": [
+   "readings",
+   "policies",
+   "tax",
+   "archive",
+   "rates",
+   "claims",
+   "pricing",
+   "partner",
+   "mailer",
+   "coupons",
+   "courier"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "courier": []
+  },
+  "roles": {
+   "readings": "front",
+   "policies": "middle",
+   "tax": "middle",
+   "archive": "middle",
+   "rates": "middle",
+   "claims": "middle",
+   "pricing": "middle",
+   "partner": "middle",
+   "mailer": "middle",
+   "coupons": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.56,
+ "fault_on": 1798301716.706,
+ "fault_off": 1798301732.706,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

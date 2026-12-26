@@ -1,0 +1,150 @@
+{
+ "run": "s0372_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 372,
+ "part": "learn",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "partner",
+   "fares",
+   "feed",
+   "search",
+   "loyalty",
+   "fraud",
+   "mailer"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "loyalty",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [],
+   "fraud": [],
+   "mailer": []
+  },
+  "roles": {
+   "reviews": "front",
+   "partner": "middle",
+   "fares": "middle",
+   "feed": "middle",
+   "search": "middle",
+   "loyalty": "store",
+   "fraud": "partner",
+   "mailer": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.78,
+ "fault_on": 1798304272.55,
+ "fault_off": 1798304288.563,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

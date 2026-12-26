@@ -1,0 +1,159 @@
+{
+ "run": "s0218_slow",
+ "kind": "slow",
+ "seed": 218,
+ "part": "learn",
+ "node": "returns",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5117191301604325
+ },
+ "system": {
+  "names": [
+   "courier",
+   "tariffs",
+   "returns",
+   "seats",
+   "settlement",
+   "basket",
+   "pricing"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "basket": [],
+   "pricing": []
+  },
+  "roles": {
+   "courier": "front",
+   "tariffs": "middle",
+   "returns": "middle",
+   "seats": "middle",
+   "settlement": "store",
+   "basket": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.02,
+ "fault_on": 1798301639.378,
+ "fault_off": 1798301655.378,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

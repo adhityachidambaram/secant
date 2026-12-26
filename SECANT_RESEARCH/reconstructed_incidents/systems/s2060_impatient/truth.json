@@ -1,0 +1,221 @@
+{
+ "run": "s2060_impatient",
+ "kind": "impatient",
+ "seed": 2060,
+ "part": "test",
+ "node": "fares",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "impatient": [
+   "settlement"
+  ]
+ },
+ "system": {
+  "names": [
+   "returns",
+   "identity",
+   "stream",
+   "profile",
+   "tariffs",
+   "rates",
+   "fares",
+   "session",
+   "audit",
+   "basket",
+   "settlement"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "audit": [],
+   "basket": [],
+   "settlement": []
+  },
+  "roles": {
+   "returns": "front",
+   "identity": "middle",
+   "stream": "middle",
+   "profile": "middle",
+   "tariffs": "middle",
+   "rates": "middle",
+   "fares": "middle",
+   "session": "middle",
+   "audit": "store",
+   "basket": "partner",
+   "settlement": "store"
+  },
+  "says": {
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.62,
+ "fault_on": 1798310933.872,
+ "fault_off": 1798310949.872,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

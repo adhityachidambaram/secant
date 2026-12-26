@@ -1,0 +1,161 @@
+{
+ "run": "s1099_bad_release",
+ "kind": "bad_release",
+ "seed": 1099,
+ "part": "test",
+ "node": "reviews",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.8824911345360507,
+  "which": 2
+ },
+ "system": {
+  "names": [
+   "archive",
+   "tickets",
+   "reports",
+   "returns",
+   "reviews",
+   "checkin",
+   "coupons"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "checkin": [],
+   "coupons": []
+  },
+  "roles": {
+   "archive": "front",
+   "tickets": "middle",
+   "reports": "middle",
+   "returns": "middle",
+   "reviews": "middle",
+   "checkin": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.92,
+ "fault_on": 1798306542.617,
+ "fault_off": 1798306558.618,
+ "surge": 1,
+ "restarts": 1,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,240 @@
+{
+ "run": "s0015_refuses",
+ "kind": "refuses",
+ "seed": 15,
+ "part": "learn",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6380332436340195
+ },
+ "system": {
+  "names": [
+   "policies",
+   "stream",
+   "billing",
+   "reviews",
+   "courier",
+   "tokens",
+   "settlement",
+   "readings",
+   "shipping",
+   "feed",
+   "coupons"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "coupons": []
+  },
+  "roles": {
+   "policies": "front",
+   "stream": "middle",
+   "billing": "middle",
+   "reviews": "middle",
+   "courier": "middle",
+   "tokens": "middle",
+   "settlement": "middle",
+   "readings": "middle",
+   "shipping": "middle",
+   "feed": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.44,
+ "fault_on": 1798300463.007,
+ "fault_off": 1798300479.007,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

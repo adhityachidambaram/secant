@@ -1,0 +1,184 @@
+{
+ "run": "s2089_disk_full",
+ "kind": "disk_full",
+ "seed": 2089,
+ "part": "test",
+ "node": "index",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "full": true
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "luggage",
+   "suggestions",
+   "settlement",
+   "rates",
+   "checkin",
+   "index",
+   "fares",
+   "mailer"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "index": [],
+   "fares": [],
+   "mailer": []
+  },
+  "roles": {
+   "tokens": "front",
+   "luggage": "middle",
+   "suggestions": "middle",
+   "settlement": "middle",
+   "rates": "middle",
+   "checkin": "middle",
+   "index": "store",
+   "fares": "partner",
+   "mailer": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.02,
+ "fault_on": 1798311111.261,
+ "fault_off": 1798311127.261,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -2,7 +2,7 @@
 
 ## What was fixed before the first look
 
-- **Seed 20270103**, never used before, built on 25 December 2026 at 11:50. Three incidents per failure family, all groups of `bench/suite.py`.
+- **Seed 20270227**, never used before, built on 27 December 2026 at 00:49 with engine `51c8cea12a8ab8c9`, frozen before. Three incidents per failure family, all groups of `bench/suite.py`. The 72 incidents of the group *reworded by model* have the same texts in every seed.
 - **Both versions read the same folders.** The first version is the untouched code from `archive/original_2026-12-24.zip`. What is scored is the approval package a person reads, not an inner result.
 - **Twice:** with the independent ledger, and with every trace of it removed.
 - **Right** means: the named cause is the one that was planted, or the package says false alarm when nothing was planted.
@@ -21,12 +21,13 @@
 | 20261230 | 591 | 555 (93.9%) | 495 (83.8%) | 0 and 3 | *What changed after the last healthy run?*, a vocabulary of platform parts, and what may be said without a ledger |
 | 20270101 | 663 | 615 (92.8%) | 595 (89.7%) | 1 and 1 | How a service is found by its measurements, and a few repeated rows as a sign |
 | 20270102 | 663 | 614 (92.6%) | 596 (89.9%) | 1 and 1 | How the faulty service is told from those that wait for it |
+| 20270103 | 663 | 617 (93.1%) | 597 (90.0%) | 1 and 0 | Which words may link a change to an error, answers of a person about the map, and the learned order of services |
 
 The tables are written by `python -m bench.publish tables` from `docs/results/*.json`. No number in them is typed by hand.
 
 <!-- table engine -->
 
-Seed 20270103, 663 incidents. Engine `afaf21314e8f3030`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
+Seed 20270227, 663 incidents. Engine `51c8cea12a8ab8c9`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
 
 <!-- end -->
 
@@ -36,8 +37,8 @@ Seed 20270103, 663 incidents. Engine `afaf21314e8f3030`, Python 3.13.5, DuckDB 1
 
 | Version | Incidents | Right (95% interval) | Settled and right | Settled and wrong | Innocent change blamed | True cause cleared | Both causes named | Crashes | Secrets shown |
 |---|---|---|---|---|---|---|---|---|---|
-| First version | 663 | 499 (75.3%, 72 to 78) | 315 | 33 | 47 | 28 | 27/45 | 0 | 0 |
-| Now | 663 | 617 (93.1%, 91 to 95) | 415 | 1 | 1 | 0 | 39/45 | 0 | 0 |
+| First version | 663 | 499 (75.3%, 72 to 78) | 314 | 36 | 46 | 31 | 27/45 | 0 | 0 |
+| Now | 663 | 618 (93.2%, 91 to 95) | 416 | 1 | 1 | 0 | 39/45 | 0 | 0 |
 
 <!-- end -->
 
@@ -47,8 +48,8 @@ Seed 20270103, 663 incidents. Engine `afaf21314e8f3030`, Python 3.13.5, DuckDB 1
 
 | Kinds of incident | Incidents | First version right | Now right | First version settled and wrong | Now settled and wrong |
 |---|---|---|---|---|---|
-| Those the first version was built with | 450 | 412 | 434 | 0 | 1 |
-| Added after its audit: legitimate changes, real project, one kind of row, reworded by model | 213 | 87 | 183 | 33 | 0 |
+| Those the first version was built with | 450 | 412 | 436 | 1 | 1 |
+| Added after its audit: legitimate changes, real project, one kind of row, reworded by model | 213 | 87 | 182 | 35 | 0 |
 
 <!-- end -->
 
@@ -61,8 +62,8 @@ Seed 20270103, 663 incidents. Engine `afaf21314e8f3030`, Python 3.13.5, DuckDB 1
 
 | Version | Incidents | Right (95% interval) | Settled and right | Settled and wrong | Innocent change blamed | True cause cleared | Both causes named | Crashes | Secrets shown |
 |---|---|---|---|---|---|---|---|---|---|
-| First version | 663 | 463 (69.8%, 66 to 73) | 315 | 42 | 47 | 28 | 27/45 | 0 | 0 |
-| Now | 663 | 597 (90.0%, 88 to 92) | 276 | 0 | 11 | 4 | 28/45 | 0 | 0 |
+| First version | 663 | 463 (69.8%, 66 to 73) | 314 | 44 | 47 | 31 | 27/45 | 0 | 0 |
+| Now | 663 | 600 (90.5%, 88 to 92) | 269 | 1 | 7 | 1 | 27/45 | 0 | 0 |
 
 <!-- end -->
 
@@ -70,9 +71,9 @@ Without a ledger nothing says which of two numbers is the right one. So fewer an
 
 <!-- table moves -->
 
-- **Settled and wrong:** 42 answers of the first version, 0 now. In 33 of the 42 something was planted, and the present version names it in 30, 19 times at LOW.
-- **An innocent change comes first, or is called a cause,** in 11 incidents, 10 times at LOW.
-- **Named by the first version only:** 7 incidents, 7 of them now at LOW.
+- **Settled and wrong:** 44 answers of the first version, 1 now. In 36 of the 44 something was planted, and the present version names it in 34, 23 times at LOW.
+- **An innocent change comes first, or is called a cause,** in 7 incidents, 7 times at LOW.
+- **Named by the first version only:** 10 incidents, 10 of them now at LOW.
 
 <!-- end -->
 
@@ -84,12 +85,12 @@ Same incidents, both versions. *Only the first* counts incidents where the first
 
 | Ledger | Question | First version | Now | Only the first | Only now | Difference in points (95%, by family) | p (exact McNemar) |
 |---|---|---|---|---|---|---|---|
-| yes | Named the cause | 499 | 617 | 3 | 121 | +17.8 (+11.8 to +24.3) | below 0.000001 |
-| yes | Was not sure and wrong | 630 | 662 | 1 | 33 | +4.8 (+1.5 to +9.5) | below 0.000001 |
-| yes | Blamed no innocent change | 616 | 662 | 0 | 46 | +6.9 (+3.2 to +12.0) | below 0.000001 |
-| no | Named the cause | 463 | 597 | 7 | 141 | +20.2 (+14.2 to +26.5) | below 0.000001 |
-| no | Was not sure and wrong | 621 | 663 | 0 | 42 | +6.3 (+2.8 to +11.2) | below 0.000001 |
-| no | Blamed no innocent change | 616 | 652 | 4 | 40 | +5.4 (+1.8 to +10.3) | below 0.000001 |
+| yes | Named the cause | 499 | 618 | 5 | 124 | +17.9 (+11.8 to +24.5) | below 0.000001 |
+| yes | Was not sure and wrong | 627 | 662 | 0 | 35 | +5.3 (+1.9 to +10.0) | below 0.000001 |
+| yes | Blamed no innocent change | 617 | 662 | 1 | 46 | +6.8 (+3.1 to +12.0) | below 0.000001 |
+| no | Named the cause | 463 | 600 | 10 | 147 | +20.7 (+14.7 to +27.2) | below 0.000001 |
+| no | Was not sure and wrong | 619 | 662 | 0 | 43 | +6.5 (+2.8 to +11.4) | below 0.000001 |
+| no | Blamed no innocent change | 616 | 656 | 3 | 43 | +6.0 (+2.5 to +11.1) | below 0.000001 |
 
 <!-- end -->
 
@@ -105,11 +106,12 @@ All of the 6 differences hold when whole failure families are resampled.
 
 | Ledger | Incident | Kind | Named | Right would be | Confidence |
 |---|---|---|---|---|---|
-| yes | 0304 | silent parser | job:stage_ember_atlas_61 | job:load_vector_relay_95 | MEDIUM |
+| yes | 0105 | mandrill wrap | job:harbor_orbit_79 | job:relay_nimbus_66 | MEDIUM |
+| no | 0105 | mandrill wrap | job:harbor_orbit_79 | job:relay_nimbus_66 | MEDIUM |
 
 <!-- end -->
 
-It is one incident, and only with a ledger. A load had skipped records without an error. The drop stood out only one table further down, and the job that writes that table got the blame at MEDIUM. The measurements with seeds 20261224, 20270101 and 20270102 had one wrong settled answer each, of another kind: a slightly unusual table upstream took the blame for a failure further down. The rules behind both were left alone, because these cases were found by looking at the final incidents, so they can happen again.
+It is one incident, with a ledger and without. A database stopped taking writes, and the job that needed it failed. One of the tables that job reads was slightly unusual that day, and the job that writes it got the blame at MEDIUM. The measurements with seeds 20261224, 20270101 and 20270102 had one wrong settled answer each of the same kind. With seed 20270103 it was another one: a load had skipped records without an error, and the drop stood out only one table further down. The rules behind both were left alone, because these cases were found by looking at the final incidents, so they can happen again.
 
 **No real incident was dismissed as a false alarm,** with a ledger or without.
 
@@ -119,19 +121,19 @@ It is one incident, and only with a ledger. A load had skipped records without a
 
 | Group | Incidents | First version right | Now right | Now settled | Now settled and wrong | Now right without a ledger |
 |---|---|---|---|---|---|---|
-| classes | 54 | 54 | 54 | 47 | 0 | 53 |
+| classes | 54 | 54 | 54 | 48 | 0 | 53 |
 | two faults | 18 | 18 | 18 | 18 | 0 | 18 |
-| outage shapes | 195 | 195 | 195 | 147 | 0 | 194 |
-| outages | 54 | 52 | 53 | 53 | 1 | 51 |
-| reworded | 36 | 9 | 30 | 0 | 0 | 30 |
-| legitimate changes | 54 | 23 | 54 | 38 | 0 | 45 |
-| hostile | 60 | 60 | 60 | 38 | 0 | 57 |
+| outage shapes | 195 | 194 | 193 | 146 | 1 | 191 |
+| outages | 54 | 52 | 54 | 54 | 0 | 52 |
+| reworded | 36 | 10 | 33 | 0 | 0 | 33 |
+| legitimate changes | 54 | 22 | 54 | 39 | 0 | 47 |
+| hostile | 60 | 60 | 60 | 37 | 0 | 57 |
 | unseen class | 6 | 6 | 6 | 0 | 0 | 6 |
 | false alarms | 12 | 12 | 12 | 0 | 0 | 12 |
 | weak evidence | 15 | 6 | 6 | 0 | 0 | 6 |
-| real project | 63 | 33 | 63 | 51 | 0 | 59 |
+| real project | 63 | 33 | 63 | 51 | 0 | 60 |
 | one kind of row | 24 | 12 | 24 | 24 | 0 | 24 |
-| reworded by model | 72 | 19 | 42 | 0 | 0 | 42 |
+| reworded by model | 72 | 20 | 41 | 0 | 0 | 41 |
 
 <!-- end -->
 
@@ -189,22 +191,22 @@ Each package says how likely its answer is. A score of 0 is perfect, and always 
 
 | Ledger | Version | Answers | n | Stated chance | Right | Brier score |
 |---|---|---|---|---|---|---|
-| yes | First version | all answers with a name | 629 | 93.8% | 74.1% | 0.218 |
-| yes | First version | settled | 348 | 96.6% | 90.5% | 0.087 |
-| yes | First version | not settled | 281 | 90.2% | 53.7% | 0.381 |
-| yes | Now | all answers with a name | 627 | 85.3% | 92.7% | 0.082 |
-| yes | Now | settled | 416 | 97.7% | 99.8% | 0.004 |
-| yes | Now | not settled | 211 | 60.9% | 78.7% | 0.236 |
-| no | First version | all answers with a name | 662 | 93.6% | 69.9% | 0.252 |
-| no | First version | settled | 357 | 96.6% | 88.2% | 0.106 |
-| no | First version | not settled | 305 | 90.1% | 48.5% | 0.423 |
-| no | Now | all answers with a name | 639 | 80.6% | 89.7% | 0.118 |
-| no | Now | settled | 276 | 98.0% | 100.0% | 0.002 |
-| no | Now | not settled | 363 | 67.3% | 81.8% | 0.206 |
+| yes | First version | all answers with a name | 629 | 93.7% | 74.1% | 0.218 |
+| yes | First version | settled | 350 | 96.5% | 89.7% | 0.093 |
+| yes | First version | not settled | 279 | 90.2% | 54.5% | 0.375 |
+| yes | Now | all answers with a name | 627 | 85.1% | 92.8% | 0.087 |
+| yes | Now | settled | 417 | 97.8% | 99.8% | 0.004 |
+| yes | Now | not settled | 210 | 60.0% | 79.0% | 0.252 |
+| no | First version | all answers with a name | 661 | 93.6% | 70.0% | 0.251 |
+| no | First version | settled | 358 | 96.5% | 87.7% | 0.110 |
+| no | First version | not settled | 303 | 90.1% | 49.2% | 0.418 |
+| no | Now | all answers with a name | 639 | 79.5% | 90.1% | 0.123 |
+| no | Now | settled | 270 | 98.1% | 99.6% | 0.005 |
+| no | Now | not settled | 369 | 65.9% | 83.2% | 0.209 |
 
 <!-- end -->
 
-The present chances come from 30 weights, learned from incidents of other seeds. Here they are fitted again from those seeds and tried on the new incidents. Whole failure families were kept out of the learning.
+The present chances come from 30 weights, learned from incidents of other seeds. Here they are fitted again from those seeds and tried on incidents of a seed that was new then. Whole failure families were kept out of the learning. This table and the next one come from an earlier run; the chances themselves haven't changed since.
 
 <!-- table chances -->
 
@@ -244,21 +246,21 @@ Judges and other teams won't use our evidence folder. So a quarter of the incide
 
 <!-- table formats -->
 
-Every 4th incident of seed 20270103. Engine `afaf21314e8f3030`.
+Every 4th incident of seed 20270227. Engine `51c8cea12a8ab8c9`.
 
 | The same incidents as | Read | Right | Settled, right | Settled, wrong |
 |---|---|---|---|---|
-| Our own evidence folder | 166 of 166 | 156 | 105 | 1 |
-| One JSON file from a ticket tool | 166 of 166 | 155 | 89 | 1 |
-| A tree by service, times as seconds since 1970 | 166 of 166 | 156 | 89 | 1 |
-| A folder of CSV files | 166 of 166 | 156 | 89 | 1 |
-| Notes, log files and the output of `git log` | 166 of 166 | 153 | 85 | 1 |
-| A stream of CloudEvents | 165 of 166 | 154 | 88 | 1 |
-| dbt files, GitHub's commit list, a PagerDuty alert, Elastic logs | 166 of 166 | 148 | 65 | 0 |
+| Our own evidence folder | 166 of 166 | 155 | 106 | 0 |
+| One JSON file from a ticket tool | 166 of 166 | 154 | 90 | 0 |
+| A tree by service, times as seconds since 1970 | 166 of 166 | 155 | 90 | 0 |
+| A folder of CSV files | 166 of 166 | 155 | 90 | 0 |
+| Notes, log files and the output of `git log` | 166 of 166 | 151 | 85 | 0 |
+| A stream of CloudEvents | 165 of 166 | 154 | 89 | 0 |
+| dbt files, GitHub's commit list, a PagerDuty alert, Elastic logs | 166 of 166 | 147 | 67 | 0 |
 
 <!-- end -->
 
-- **The one wrong settled answer** is incident 0304, [explained above](#every-wrong-settled-answer).
+- **No settled answer was wrong** in any of the seven formats.
 - **What the formats have in common with ours:** the facts. Names of files and fields, the nesting, the way times are written and how a dependency is said are different in each.
 - **The first look at the last format was bad, and that is the honest number for a format nobody prepared for.** It was written when the reader was thought to be finished. That reader got 5 of 148 right, and 5 answers were settled and wrong ([the file](results/other_formats_first_look.json) counts 2 right, because it compares names more strictly). It didn't know dbt's qualified table names, took a GitHub commit apart into two records, and lost settings that stand in a group of their own.
 - **What changed after it:** those faults were corrected, so the table above is no longer a test on something unseen. Two rules were added for formats that still surprise us. When more than a quarter of the records can't be read, or a suspect's output was never measured, an answer stays LOW unless a replay proves it.
@@ -272,7 +274,7 @@ Eight faults, written as Google Cloud exports them: Cloud Logging, audit logs, B
 
 <!-- table google -->
 
-Seed 20270103. Engine `afaf21314e8f3030`.
+Seed 20270227. Engine `51c8cea12a8ab8c9`.
 
 | Fault | Incidents | Right | Settled, wrong |
 |---|---|---|---|
@@ -359,13 +361,32 @@ The improved rule was frozen as engine `afaf21314e8f3030`, which was public on G
 - **The failures are new, the system isn't:** Sock Shop is one of the three systems the rule was developed on. For systems it had never seen, the first blind test is the one to read.
 - **BARO mostly puts another service first here, because of one reading:** a disk counter of `session-db`, silent most of the time, jumps now and then and leads its list in 81 of the 90 failures. The right service usually comes second.
 
+### The learned order of services
+
+Where services report failures, write logs or record requests, the order of services is learned (`secant_court/signs.py`, 53 signs, weights in `signs.json`). It learned from 548 small systems, each drawn at random, run and broken on purpose, from our own [test shop](../SECANT_RESEARCH/README.md), from RCAEval and from two public sources with logs.
+
+Two tests were written down before their systems were recorded, and opened once each. A cell is the share with the faulty service first, with readings, logs and requests:
+
+| Test | Failures | Secant | Among its first three | Rule | BARO |
+|---|--:|--:|--:|--:|--:|
+| First, kinds of failure it had learned | 80 | 96.3% | 100% | 47.5% | 51.3% |
+| First, kinds it had never seen | 56 | 73.2% | 98.2% | 39.3% | 55.4% |
+| Second, kinds it had learned | 102 | 95.1% | 99.0% | 38.2% | 52.9% |
+| Second, four kinds it had never seen | 24 | 41.7% | 75.0% | 37.5% | 45.8% |
+
+- **When it was sure:** right in 97 of 104 in the first test. In the second, right in 81 of 81 for learned kinds and in 7 of 12 for new ones.
+- **BARO reads measurements only,** so it can't use the logs and requests. With measurements only, Secant had 55.6% first in the second test and BARO 51.6%.
+- **After the first test** three rules were added and its systems moved to the learning set. The second test measures that version.
+- **Logs of OpenStack** ([OpenStack-RCA-Bench](https://zenodo.org/records/20136820), half kept for the test): 31 of 35. **Restarted containers** ([MSDS](https://zenodo.org/records/3549604), 16 of 31 kept): 16 of 16.
+- Plans, rules and every miss: [model_evaluation_plan.md](../SECANT_RESEARCH/model_evaluation_plan.md). All groups: [findings.md](../SECANT_RESEARCH/reports/findings.md).
+
 ### How much the limits matter
 
 The rule has three limits: what counts as a clear rise, what counts as next to nothing, and how much of the largest rise a service's own resources have to show.
 
 <!-- table outside_limits -->
 
-With the three limits chosen on the other two systems only, the faulty service is named first in 360.3 of 375 failures on average (96.1%). Over all 120 settings that were tried, the result lies between 351 and 362.
+With the three limits chosen on the other two systems only, the faulty service is named first in 360.6 of 375 failures on average (96.2%). Over all 120 settings that were tried, the result lies between 351 and 362.
 
 <!-- end -->
 
@@ -381,8 +402,8 @@ With the three limits chosen on the other two systems only, the faulty service i
 
 | Wordings | Incidents | First version right | Now right | Now right without a ledger | Settled and wrong |
 |---|---|---|---|---|---|
-| Read while building | 36 | 9 | 25 | 25 | 0 |
-| Never read | 36 | 10 | 17 | 17 | 0 |
+| Read while building | 36 | 10 | 27 | 27 | 0 |
+| Never read | 36 | 10 | 14 | 14 | 0 |
 
 <!-- end -->
 
@@ -484,10 +505,10 @@ Small models on this laptop, on an earlier unseen set (seed 20261225), against t
 ## Run it again
 
 ```bash
-python -m bench.publish run --seed 20270103 --n 3 --before path/to/first/version   # half an hour to an hour
+python -m bench.publish run --seed 20270227 --n 3 --before path/to/first/version   # half an hour to an hour
 python -m bench.foreign write --incidents runs/final/incidents --out runs/final/foreign --every 4
 python -m bench.foreign compare --incidents runs/final/incidents --foreign runs/final/foreign --every 4 --out docs/results/other_formats.json
-python -m bench.foreign google --seed 20270103 --n 5 --out docs/results/google_cloud.json
+python -m bench.foreign google --seed 20270227 --n 5 --out docs/results/google_cloud.json
 python -m bench.scale --work runs/scale --out docs/results/scale.json
 python -m bench.rcaeval --data path/to/RE1-OB --out docs/results/rcaeval_re1_ob.json   # from Zenodo, unpacked: RE1-OB.zip, 31 MB
 python -m bench.rcaeval --data path/to/RE1-SS --out docs/results/rcaeval_re1_ss.json   # RE1-SS.zip, 79 MB

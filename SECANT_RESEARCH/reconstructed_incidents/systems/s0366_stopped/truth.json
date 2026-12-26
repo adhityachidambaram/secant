@@ -1,0 +1,168 @@
+{
+ "run": "s0366_stopped",
+ "kind": "stopped",
+ "seed": 366,
+ "part": "learn",
+ "node": "tariffs",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "billing",
+   "tax",
+   "tokens",
+   "mailer",
+   "audit",
+   "tariffs",
+   "session"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "session": []
+  },
+  "roles": {
+   "billing": "front",
+   "tax": "middle",
+   "tokens": "middle",
+   "mailer": "middle",
+   "audit": "middle",
+   "tariffs": "store",
+   "session": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.12,
+ "fault_on": 1798304262.012,
+ "fault_off": 1798304278.206,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

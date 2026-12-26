@@ -1,0 +1,220 @@
+{
+ "run": "s1132_crashes",
+ "kind": "crashes",
+ "seed": 1132,
+ "part": "test",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.06122029243739317
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "coupons",
+   "media",
+   "customs",
+   "loyalty",
+   "basket",
+   "policies",
+   "shipping",
+   "profile",
+   "wishlist"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "wishlist": []
+  },
+  "roles": {
+   "fraud": "front",
+   "coupons": "middle",
+   "media": "middle",
+   "customs": "middle",
+   "loyalty": "middle",
+   "basket": "middle",
+   "policies": "middle",
+   "shipping": "middle",
+   "profile": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.85,
+ "fault_on": 1798306785.447,
+ "fault_off": 1798306801.447,
+ "surge": 1,
+ "restarts": 15,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

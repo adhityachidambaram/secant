@@ -1,0 +1,245 @@
+{
+ "run": "s2016_slots_held",
+ "kind": "slots_held",
+ "seed": 2016,
+ "part": "test",
+ "node": "ledger",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hold": 1.122024478621675
+ },
+ "system": {
+  "names": [
+   "policies",
+   "index",
+   "checkin",
+   "returns",
+   "wishlist",
+   "billing",
+   "settlement",
+   "stream",
+   "suggestions",
+   "ledger",
+   "reports"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "ledger": [],
+   "reports": []
+  },
+  "roles": {
+   "policies": "front",
+   "index": "middle",
+   "checkin": "middle",
+   "returns": "middle",
+   "wishlist": "middle",
+   "billing": "middle",
+   "settlement": "middle",
+   "stream": "middle",
+   "suggestions": "middle",
+   "ledger": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.75,
+ "fault_on": 1798310608.815,
+ "fault_off": 1798310624.814,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

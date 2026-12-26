@@ -1,0 +1,184 @@
+{
+ "run": "s0061_memory_leak",
+ "kind": "memory_leak",
+ "seed": 61,
+ "part": "learn",
+ "node": "readings",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "identity",
+   "media",
+   "readings",
+   "translate",
+   "feed",
+   "stream",
+   "partner",
+   "audit",
+   "coupons"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "audit": [],
+   "coupons": []
+  },
+  "roles": {
+   "identity": "front",
+   "media": "middle",
+   "readings": "middle",
+   "translate": "middle",
+   "feed": "middle",
+   "stream": "middle",
+   "partner": "store",
+   "audit": "partner",
+   "coupons": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.15,
+ "fault_on": 1798300706.184,
+ "fault_off": 1798300722.183,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,213 @@
+{
+ "run": "s0186_stopped",
+ "kind": "stopped",
+ "seed": 186,
+ "part": "learn",
+ "node": "luggage",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "warehouse",
+   "rates",
+   "tickets",
+   "identity",
+   "suggestions",
+   "customs",
+   "settlement",
+   "luggage",
+   "currency",
+   "stream"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "currency": [],
+   "stream": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "rates": "middle",
+   "tickets": "middle",
+   "identity": "middle",
+   "suggestions": "middle",
+   "customs": "middle",
+   "settlement": "middle",
+   "luggage": "middle",
+   "currency": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.16,
+ "fault_on": 1798301472.533,
+ "fault_off": 1798301488.745,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

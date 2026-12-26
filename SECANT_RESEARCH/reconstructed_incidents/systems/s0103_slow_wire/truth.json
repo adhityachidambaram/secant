@@ -1,0 +1,251 @@
+{
+ "run": "s0103_slow_wire",
+ "kind": "slow_wire",
+ "seed": 103,
+ "part": "learn",
+ "node": "currency",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.3466039626193148,
+  "lost": 0.16103588505036157
+ },
+ "system": {
+  "names": [
+   "claims",
+   "audit",
+   "tickets",
+   "geo",
+   "fraud",
+   "pricing",
+   "invoice",
+   "inventory",
+   "currency",
+   "basket",
+   "media"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [],
+   "media": []
+  },
+  "roles": {
+   "claims": "front",
+   "audit": "middle",
+   "tickets": "middle",
+   "geo": "middle",
+   "fraud": "middle",
+   "pricing": "middle",
+   "invoice": "middle",
+   "inventory": "middle",
+   "currency": "middle",
+   "basket": "store",
+   "media": "partner"
+  },
+  "says": {
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.24,
+ "fault_on": 1798300913.01,
+ "fault_off": 1798300929.01,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

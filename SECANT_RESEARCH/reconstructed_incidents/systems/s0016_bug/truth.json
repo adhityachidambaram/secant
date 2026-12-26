@@ -1,0 +1,191 @@
+{
+ "run": "s0016_bug",
+ "kind": "bug",
+ "seed": 16,
+ "part": "learn",
+ "node": "claims",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.3895828854299744,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "identity",
+   "search",
+   "stream",
+   "claims",
+   "courier",
+   "checkin",
+   "reports",
+   "basket"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [],
+   "basket": []
+  },
+  "roles": {
+   "identity": "front",
+   "search": "middle",
+   "stream": "middle",
+   "claims": "middle",
+   "courier": "middle",
+   "checkin": "middle",
+   "reports": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.37,
+ "fault_on": 1798300462.84,
+ "fault_off": 1798300478.84,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

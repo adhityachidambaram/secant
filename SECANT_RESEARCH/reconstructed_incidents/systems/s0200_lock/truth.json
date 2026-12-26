@@ -1,0 +1,154 @@
+{
+ "run": "s0200_lock",
+ "kind": "lock",
+ "seed": 200,
+ "part": "learn",
+ "node": "currency",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5762905196634678
+ },
+ "system": {
+  "names": [
+   "index",
+   "policies",
+   "settlement",
+   "reports",
+   "currency",
+   "warehouse",
+   "translate"
+  ],
+  "calls": {
+   "index": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "currency": [],
+   "warehouse": [],
+   "translate": []
+  },
+  "roles": {
+   "index": "front",
+   "policies": "middle",
+   "settlement": "middle",
+   "reports": "middle",
+   "currency": "store",
+   "warehouse": "partner",
+   "translate": "store"
+  },
+  "says": {
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.43,
+ "fault_on": 1798301551.125,
+ "fault_off": 1798301567.123,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,144 @@
+{
+ "run": "s0128_lock",
+ "kind": "lock",
+ "seed": 128,
+ "part": "learn",
+ "node": "basket",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.32848374607197717
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "media",
+   "suggestions",
+   "identity",
+   "basket",
+   "profile",
+   "audit"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "profile": [],
+   "audit": []
+  },
+  "roles": {
+   "calendar": "front",
+   "media": "middle",
+   "suggestions": "middle",
+   "identity": "middle",
+   "basket": "store",
+   "profile": "partner",
+   "audit": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.45,
+ "fault_on": 1798301037.449,
+ "fault_off": 1798301053.449,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -11,7 +11,7 @@ import duckdb
 from guardrails.injection_guard import is_injection, may_instruct
 from guardrails.redactor import SemanticRedactor
 
-from . import clean, telemetry
+from . import clean, paths, telemetry
 from .context import RunContext
 from .files import read_json, read_json_lines
 from .status import normalise
@@ -90,6 +90,7 @@ class Bundle:
         self.ledger = clean.ledger(self._read("ledger.json", {}), self.flags)
         self.contract = self.redactor.redact_payload(self._read("contract.json", {}))
         self.past = [{**p, **{f: clean.text(p.get(f)) for f in ("id", "summary", "signature") if f in p}} for p in self._records("past_incidents.json")]
+        self.used_by = self._load_users()
         self.runs, self.changes, self.logs = self._load_runs(), self._load_changes(), self._load_logs()
         self.alert["fired_at"] = norm_ts(self.alert["fired_at"])
         if self.alert.get("expected") is None and self.alert["day"] in self.ledger:
@@ -130,6 +131,21 @@ class Bundle:
             runs.append({**r, "error": self.redactor.redact_text(str(r.get("error") or "")), "status": normalise(r.get("status")),
                          "start": clean.moment(r.get("start"))})
         return runs
+
+    def _load_users(self) -> dict[str, list[str]]:
+        """Which jobs use a part of the platform, from a service catalogue or from the person who was asked. An empty list says that none does."""
+        given = self._read("used_by.json", {})
+        if not isinstance(given, dict):
+            self.flags.append("used_by.json is not a list of parts with the jobs that use them, and was ignored")
+            return {}
+        found = {}
+        for part, jobs in given.items():
+            known = [j for j in clean.names(jobs) if j in self.jobs] if isinstance(jobs, list) else []
+            if isinstance(jobs, list) and (known or not jobs):
+                found[str(part)] = known
+            else:
+                self.flags.append(f"used_by.json names no known job for {self.redactor.redact_text(str(part))[:60]}, so it was ignored")
+        return found
 
     def _load_changes(self) -> list[dict]:
         changes = []
@@ -191,6 +207,17 @@ class Bundle:
                         self.redactor.redact_text(value)
         except duckdb.Error as exc:
             self.flags.append(f"the data snapshot could not be scanned: {self.redactor.redact_text(str(exc).splitlines()[0])[:120]}")
+
+    @property
+    def spans(self) -> list[paths.Span]:
+        """One record for each service's part in a request. Only names, times and status numbers are read."""
+        if "spans" not in self.memo:
+            records, broken = read_json_lines(self.path / paths.FILE)
+            found = [paths.span(r) for r in records]
+            self.memo["spans"] = [s for s in found if s]
+            if lost := broken + found.count(None):
+                self.flags.append(f"{lost} unreadable span(s) ignored")
+        return self.memo["spans"]
 
     @property
     def telemetry(self) -> telemetry.Telemetry | None:

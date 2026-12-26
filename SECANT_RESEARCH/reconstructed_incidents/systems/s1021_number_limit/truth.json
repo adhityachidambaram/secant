@@ -1,0 +1,202 @@
+{
+ "run": "s1021_number_limit",
+ "kind": "number_limit",
+ "seed": 1021,
+ "part": "test",
+ "node": "coupons",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "run": [
+   "INSERT INTO orders (id, item) VALUES (2147483647, 0)"
+  ]
+ },
+ "system": {
+  "names": [
+   "feed",
+   "rates",
+   "settlement",
+   "basket",
+   "mailer",
+   "tariffs",
+   "courier",
+   "coupons",
+   "stream"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "coupons": [],
+   "stream": []
+  },
+  "roles": {
+   "feed": "front",
+   "rates": "middle",
+   "settlement": "middle",
+   "basket": "middle",
+   "mailer": "middle",
+   "tariffs": "middle",
+   "courier": "middle",
+   "coupons": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.5,
+ "fault_on": 1798306005.766,
+ "fault_off": 1798306021.766,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

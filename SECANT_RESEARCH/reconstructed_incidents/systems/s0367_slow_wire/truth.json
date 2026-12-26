@@ -1,0 +1,241 @@
+{
+ "run": "s0367_slow_wire",
+ "kind": "slow_wire",
+ "seed": 367,
+ "part": "learn",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.17118693227889142,
+  "lost": 0.15566645067706752
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "documents",
+   "loyalty",
+   "tickets",
+   "planner",
+   "media",
+   "billing",
+   "profile",
+   "wishlist",
+   "mailer",
+   "notify"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [],
+   "notify": []
+  },
+  "roles": {
+   "reviews": "front",
+   "documents": "middle",
+   "loyalty": "middle",
+   "tickets": "middle",
+   "planner": "middle",
+   "media": "middle",
+   "billing": "middle",
+   "profile": "middle",
+   "wishlist": "middle",
+   "mailer": "store",
+   "notify": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.62,
+ "fault_on": 1798304263.342,
+ "fault_off": 1798304279.342,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

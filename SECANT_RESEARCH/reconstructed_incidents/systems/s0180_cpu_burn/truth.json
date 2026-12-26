@@ -1,0 +1,220 @@
+{
+ "run": "s0180_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 180,
+ "part": "learn",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "courier",
+   "tickets",
+   "session",
+   "documents",
+   "media",
+   "shipping",
+   "claims",
+   "seats",
+   "coupons",
+   "tax"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "seats": [],
+   "coupons": [],
+   "tax": []
+  },
+  "roles": {
+   "courier": "front",
+   "tickets": "middle",
+   "session": "middle",
+   "documents": "middle",
+   "media": "middle",
+   "shipping": "middle",
+   "claims": "middle",
+   "seats": "store",
+   "coupons": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.06,
+ "fault_on": 1798301432.928,
+ "fault_off": 1798301448.929,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

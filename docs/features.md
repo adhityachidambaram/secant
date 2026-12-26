@@ -28,6 +28,12 @@ What exists, where it lives and what checks it. Anything not listed here does no
 | Playbook per failure class, plus one for the unknown | improved | `playbooks/` | `test_playbooks` |
 | Read-only proxy, tool lock, loop breaker, budgets | kept | `tools/`, `harness/` | `test_readonly`, `test_harness` |
 | Telemetry as a second kind of evidence | new | `secant_court/telemetry.py`, `where.py` | `test_telemetry` |
+| Failures, silence, error lines and requests that lose time: the order of services is learned from measured failures. Elsewhere a fixed rule decides | new | `secant_court/signs.py`, `signs.json`, `said.py`, `paths.py` | `test_telemetry`, `test_said`, `test_paths` |
+| A service is named alone only with enough belief and a plain sign of its own. Otherwise the two or three likeliest are named, with the check that tells them apart | new | `secant_court/signs.py`, `where.py`, `next_step.py` | `test_said` |
+| Readings are held against the service's own healthy swings | new | `secant_court/telemetry.py` | `test_telemetry` |
+| Lines that say a service was stopped, killed or started count for that service, also when systemd, Podman, Docker, Kubernetes, Pacemaker or HAProxy wrote them. Only the first 90 seconds count: a later restart is mostly the work of a health check | new | `secant_court/stops.py`, `said.py` | `test_stops` |
+| The callers of a service are held against each other. Where one alone is refused or no longer gets through, the fault lies with it. Where nobody gets through, it lies with the service. With one caller only, both are named | new | `secant_court/paths.py`, `signs.py` | `tests/test_paths.py` |
+| `used_by.json` may state which jobs use a part of the platform. An answer to Secant's question goes there, and the change is then weighed like any other | new | `secant_court/bundle.py`, `census.py` | `test_since_healthy` |
 
 ## Diagnose
 

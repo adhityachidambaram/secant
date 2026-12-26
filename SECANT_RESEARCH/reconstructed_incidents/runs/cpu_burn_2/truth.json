@@ -1,0 +1,32 @@
+{
+ "run": "cpu_burn_2",
+ "kind": "cpu_burn",
+ "seed": 2,
+ "node": "auth",
+ "also": [],
+ "origin": "181",
+ "failure_class": 9,
+ "shows_in": "cpu",
+ "seen_at": "auth",
+ "causal_chain": [
+  "rule with a bad pattern",
+  "auth uses a whole core",
+  "every request waits"
+ ],
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 17.01,
+ "fault_on": 1798295865.197,
+ "fault_off": 1798295885.197,
+ "first_sample": 1798295842.197,
+ "last_sample": 1798295892.197,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

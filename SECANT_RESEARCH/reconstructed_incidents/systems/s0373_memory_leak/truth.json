@@ -1,0 +1,165 @@
+{
+ "run": "s0373_memory_leak",
+ "kind": "memory_leak",
+ "seed": 373,
+ "part": "learn",
+ "node": "meters",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "identity",
+   "readings",
+   "mailer",
+   "reports",
+   "meters",
+   "tickets",
+   "search"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [],
+   "search": []
+  },
+  "roles": {
+   "checkin": "front",
+   "identity": "middle",
+   "readings": "middle",
+   "mailer": "middle",
+   "reports": "middle",
+   "meters": "middle",
+   "tickets": "store",
+   "search": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.17,
+ "fault_on": 1798304272.019,
+ "fault_off": 1798304288.021,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

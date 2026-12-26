@@ -1,0 +1,239 @@
+{
+ "run": "s0111_refuses",
+ "kind": "refuses",
+ "seed": 111,
+ "part": "learn",
+ "node": "ledger",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6974893350406386
+ },
+ "system": {
+  "names": [
+   "search",
+   "shipping",
+   "translate",
+   "calendar",
+   "mailer",
+   "fraud",
+   "invoice",
+   "tax",
+   "planner",
+   "ledger",
+   "tariffs"
+  ],
+  "calls": {
+   "search": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "planner",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [],
+   "ledger": [],
+   "tariffs": []
+  },
+  "roles": {
+   "search": "front",
+   "shipping": "middle",
+   "translate": "middle",
+   "calendar": "middle",
+   "mailer": "middle",
+   "fraud": "middle",
+   "invoice": "middle",
+   "tax": "middle",
+   "planner": "store",
+   "ledger": "partner",
+   "tariffs": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.23,
+ "fault_on": 1798300955.218,
+ "fault_off": 1798300971.218,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

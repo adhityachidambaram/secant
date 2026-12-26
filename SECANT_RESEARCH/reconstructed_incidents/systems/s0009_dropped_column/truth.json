@@ -1,0 +1,242 @@
+{
+ "run": "s0009_dropped_column",
+ "kind": "dropped_column",
+ "seed": 9,
+ "part": "learn",
+ "node": "tokens",
+ "role": "store",
+ "also": [],
+ "failure_class": 2,
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "system": {
+  "names": [
+   "search",
+   "pricing",
+   "audit",
+   "identity",
+   "inventory",
+   "warehouse",
+   "feed",
+   "media",
+   "tickets",
+   "tokens",
+   "checkin"
+  ],
+  "calls": {
+   "search": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "tokens",
+     0.6,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "tokens",
+     0.6,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "checkin": []
+  },
+  "roles": {
+   "search": "front",
+   "pricing": "middle",
+   "audit": "middle",
+   "identity": "middle",
+   "inventory": "middle",
+   "warehouse": "middle",
+   "feed": "middle",
+   "media": "middle",
+   "tickets": "middle",
+   "tokens": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.77,
+ "fault_on": 1798300389.946,
+ "fault_off": 1798300405.946,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

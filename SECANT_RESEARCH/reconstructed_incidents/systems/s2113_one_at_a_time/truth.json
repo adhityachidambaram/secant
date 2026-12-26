@@ -1,0 +1,215 @@
+{
+ "run": "s2113_one_at_a_time",
+ "kind": "one_at_a_time",
+ "seed": 2113,
+ "part": "test",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_at_a_time": 0.059438727859272865
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "stream",
+   "rates",
+   "tax",
+   "pricing",
+   "shipping",
+   "reviews",
+   "documents",
+   "feed",
+   "tickets"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "tickets": []
+  },
+  "roles": {
+   "ranking": "front",
+   "stream": "middle",
+   "rates": "middle",
+   "tax": "middle",
+   "pricing": "middle",
+   "shipping": "middle",
+   "reviews": "middle",
+   "documents": "middle",
+   "feed": "store",
+   "tickets": "store"
+  },
+  "says": {
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.23,
+ "fault_on": 1798311275.652,
+ "fault_off": 1798311291.653,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

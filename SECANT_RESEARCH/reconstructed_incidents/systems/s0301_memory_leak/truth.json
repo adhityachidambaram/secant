@@ -1,0 +1,204 @@
+{
+ "run": "s0301_memory_leak",
+ "kind": "memory_leak",
+ "seed": 301,
+ "part": "learn",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "feed",
+   "seats",
+   "wishlist",
+   "claims",
+   "loyalty",
+   "search",
+   "geo",
+   "inventory",
+   "settlement",
+   "calendar"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "settlement": [],
+   "calendar": []
+  },
+  "roles": {
+   "feed": "front",
+   "seats": "middle",
+   "wishlist": "middle",
+   "claims": "middle",
+   "loyalty": "middle",
+   "search": "middle",
+   "geo": "middle",
+   "inventory": "store",
+   "settlement": "partner",
+   "calendar": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.94,
+ "fault_on": 1798303899.053,
+ "fault_off": 1798303915.053,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

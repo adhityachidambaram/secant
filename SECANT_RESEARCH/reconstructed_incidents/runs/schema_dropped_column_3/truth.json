@@ -1,0 +1,33 @@
+{
+ "run": "schema_dropped_column_3",
+ "kind": "schema_dropped_column",
+ "seed": 3,
+ "node": "db",
+ "also": [],
+ "origin": "193@August 5 15:42",
+ "failure_class": 2,
+ "shows_in": "error",
+ "seen_at": "db",
+ "causal_chain": [
+  "migration renames a column",
+  "stock query fails",
+  "orders fail"
+ ],
+ "fault": {
+  "run": [
+   "ALTER TABLE items RENAME COLUMN left_over TO remaining"
+  ]
+ },
+ "second": null,
+ "surge": 1,
+ "requests_per_second": 19.94,
+ "fault_on": 1798296095.139,
+ "fault_off": 1798296115.139,
+ "first_sample": 1798296072.139,
+ "last_sample": 1798296122.14,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

@@ -1,0 +1,196 @@
+{
+ "run": "s1106_bug",
+ "kind": "bug",
+ "seed": 1106,
+ "part": "test",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.4998980040984864,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "meters",
+   "luggage",
+   "checkin",
+   "basket",
+   "feed",
+   "invoice",
+   "mailer",
+   "media"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "media": []
+  },
+  "roles": {
+   "tokens": "front",
+   "meters": "middle",
+   "luggage": "middle",
+   "checkin": "middle",
+   "basket": "middle",
+   "feed": "middle",
+   "invoice": "middle",
+   "mailer": "store",
+   "media": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.4,
+ "fault_on": 1798306591.866,
+ "fault_off": 1798306607.866,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

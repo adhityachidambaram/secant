@@ -1,0 +1,203 @@
+{
+ "run": "s1043_busy",
+ "kind": "busy",
+ "seed": 1043,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "fraud",
+   "pricing",
+   "documents",
+   "seats",
+   "currency",
+   "notify",
+   "claims",
+   "tickets",
+   "invoice"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "tickets": [],
+   "invoice": []
+  },
+  "roles": {
+   "fraud": "front",
+   "pricing": "middle",
+   "documents": "middle",
+   "seats": "middle",
+   "currency": "middle",
+   "notify": "middle",
+   "claims": "middle",
+   "tickets": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.51,
+ "fault_on": 1798306168.136,
+ "fault_off": 1798306184.136,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,210 @@
+{
+ "run": "s2026_slow",
+ "kind": "slow",
+ "seed": 2026,
+ "part": "test",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5546215562486119
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "tax",
+   "coupons",
+   "ranking",
+   "tokens",
+   "billing",
+   "tariffs",
+   "reviews",
+   "warehouse"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [],
+   "warehouse": []
+  },
+  "roles": {
+   "fraud": "front",
+   "tax": "middle",
+   "coupons": "middle",
+   "ranking": "middle",
+   "tokens": "middle",
+   "billing": "middle",
+   "tariffs": "middle",
+   "reviews": "store",
+   "warehouse": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.8,
+ "fault_on": 1798310689.402,
+ "fault_off": 1798310705.403,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

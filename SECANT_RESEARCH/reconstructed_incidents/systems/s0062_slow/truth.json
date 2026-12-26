@@ -1,0 +1,180 @@
+{
+ "run": "s0062_slow",
+ "kind": "slow",
+ "seed": 62,
+ "part": "learn",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5335937990865297
+ },
+ "system": {
+  "names": [
+   "stream",
+   "tax",
+   "tickets",
+   "translate",
+   "mailer",
+   "billing",
+   "rates",
+   "customs"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "rates": [],
+   "customs": []
+  },
+  "roles": {
+   "stream": "front",
+   "tax": "middle",
+   "tickets": "middle",
+   "translate": "middle",
+   "mailer": "middle",
+   "billing": "middle",
+   "rates": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.9,
+ "fault_on": 1798300707.437,
+ "fault_off": 1798300723.437,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

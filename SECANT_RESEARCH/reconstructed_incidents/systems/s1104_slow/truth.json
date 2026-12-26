@@ -1,0 +1,200 @@
+{
+ "run": "s1104_slow",
+ "kind": "slow",
+ "seed": 1104,
+ "part": "test",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5691734737334715
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "checkin",
+   "stream",
+   "readings",
+   "translate",
+   "notify",
+   "identity",
+   "basket",
+   "session"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "translate",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "basket": [],
+   "session": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "checkin": "middle",
+   "stream": "middle",
+   "readings": "middle",
+   "translate": "middle",
+   "notify": "middle",
+   "identity": "middle",
+   "basket": "store",
+   "session": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.16,
+ "fault_on": 1798306583.19,
+ "fault_off": 1798306599.19,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

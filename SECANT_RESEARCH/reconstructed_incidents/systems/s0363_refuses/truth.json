@@ -1,0 +1,175 @@
+{
+ "run": "s0363_refuses",
+ "kind": "refuses",
+ "seed": 363,
+ "part": "learn",
+ "node": "shipping",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.40555606600042965
+ },
+ "system": {
+  "names": [
+   "index",
+   "profile",
+   "suggestions",
+   "identity",
+   "coupons",
+   "planner",
+   "reviews",
+   "shipping"
+  ],
+  "calls": {
+   "index": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "shipping": []
+  },
+  "roles": {
+   "index": "front",
+   "profile": "middle",
+   "suggestions": "middle",
+   "identity": "middle",
+   "coupons": "middle",
+   "planner": "middle",
+   "reviews": "store",
+   "shipping": "store"
+  },
+  "says": {
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.23,
+ "fault_on": 1798304229.617,
+ "fault_off": 1798304245.617,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

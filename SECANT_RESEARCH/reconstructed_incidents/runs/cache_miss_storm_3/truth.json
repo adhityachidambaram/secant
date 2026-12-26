@@ -1,0 +1,31 @@
+{
+ "run": "cache_miss_storm_3",
+ "kind": "cache_miss_storm",
+ "seed": 3,
+ "node": "cache",
+ "also": [],
+ "origin": "76",
+ "failure_class": 6,
+ "shows_in": "latency",
+ "seen_at": "cache",
+ "causal_chain": [
+  "cache lifetime cut to nothing",
+  "every read goes to the database"
+ ],
+ "fault": {
+  "ttl": 0
+ },
+ "second": null,
+ "surge": 1,
+ "items_asked_for": 12,
+ "requests_per_second": 17.72,
+ "fault_on": 1798296334.919,
+ "fault_off": 1798296354.919,
+ "first_sample": 1798296311.919,
+ "last_sample": 1798296361.921,
+ "restarts": 0,
+ "samples": 51,
+ "measured": true,
+ "telemetry_provenance": "measured on the test system, not data of the original incident",
+ "evidence_level": 5
+}

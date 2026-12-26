@@ -1,0 +1,255 @@
+{
+ "run": "s0028_bug",
+ "kind": "bug",
+ "seed": 28,
+ "part": "learn",
+ "node": "courier",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.41583788897087937,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "claims",
+   "mailer",
+   "tokens",
+   "courier",
+   "index",
+   "loyalty",
+   "inventory",
+   "reports",
+   "geo",
+   "fraud",
+   "coupons"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "geo": [],
+   "fraud": [],
+   "coupons": []
+  },
+  "roles": {
+   "claims": "front",
+   "mailer": "middle",
+   "tokens": "middle",
+   "courier": "middle",
+   "index": "middle",
+   "loyalty": "middle",
+   "inventory": "middle",
+   "reports": "middle",
+   "geo": "store",
+   "fraud": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.07,
+ "fault_on": 1798300505.929,
+ "fault_off": 1798300521.929,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -53,6 +53,9 @@ The work closest to ours, for comparison.
 | 83 public outages, rebuilt as small pipelines | Public post-mortems, each named in `bench/scenarios/forge.py` (65) or `bench/scenarios/outages.py` (18) | Benchmark groups `outage_shapes`, `outages`, `reworded` | Facts retold; no text or logs copied |
 | A small company with Git, warehouse, runs, logs, ledger | `demo/shop.py` | Demo, group `real_project` | Ours, MIT |
 | RCAEval, parts RE1 and RE2-SS | [Zenodo 14590730](https://zenodo.org/records/14590730) | The telemetry rule was developed on RE1, after a blind test on two of its three systems, and then scored blind on RE2-SS. Not in this repository; only our scores are | CC BY 4.0 on Zenodo |
+| RCAEval, the rest of RE2 and all of RE3 | [Hugging Face](https://huggingface.co/datasets/phamquiluan/RCAEval) | Kept for testing the learned order of services | MIT there, CC BY 4.0 on Zenodo |
+| Recordings of a small shop with real faults, and variations | `SECANT_RESEARCH/` | Learning and testing the order of services, split by kind of failure | Ours, MIT |
+| Published incidents | [SECANT_RESEARCH](../SECANT_RESEARCH/README.md) | Which failures happen; no scores | Addresses and our own notes only |
 
 ### Where the outages come from
 
@@ -90,6 +93,6 @@ and [danluu/post-mortems](https://github.com/danluu/post-mortems) for the rest. 
 | Before | Correct |
 |---|---|
 | "Proof-Carrying Claims (2026)" | No paper of that name found. The idea is *Proof-Carrying Numbers*, 2025 |
-| "OpsHarness (2026)" | No such paper found. Removed |
-| "Cloud-OpsBench: 754 cases" | 452 cases, 40 kinds |
+| "OpsHarness (2026)" | No such paper found. Removed. A repository of that name exists; it was not used |
+| "Cloud-OpsBench: 754 cases" | Right for the current release: 754 cases, 57 fault types. An earlier version of this page said 452 cases, 40 kinds |
 | "Prover–Verifier (Google, Micron)" | It is ChipAgents, about chips |

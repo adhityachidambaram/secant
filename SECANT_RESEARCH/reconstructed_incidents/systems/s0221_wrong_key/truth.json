@@ -1,0 +1,144 @@
+{
+ "run": "s0221_wrong_key",
+ "kind": "wrong_key",
+ "seed": 221,
+ "part": "learn",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "profile",
+   "ledger",
+   "archive",
+   "seats",
+   "checkin",
+   "readings"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "seats": [],
+   "checkin": [],
+   "readings": []
+  },
+  "roles": {
+   "reviews": "front",
+   "profile": "middle",
+   "ledger": "middle",
+   "archive": "middle",
+   "seats": "store",
+   "checkin": "partner",
+   "readings": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.14,
+ "fault_on": 1798301642.443,
+ "fault_off": 1798301658.443,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

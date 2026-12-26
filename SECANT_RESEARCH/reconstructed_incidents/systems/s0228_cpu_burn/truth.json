@@ -1,0 +1,151 @@
+{
+ "run": "s0228_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 228,
+ "part": "learn",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "stream",
+   "audit",
+   "billing",
+   "feed",
+   "readings",
+   "returns",
+   "reports"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "returns": [],
+   "reports": []
+  },
+  "roles": {
+   "stream": "front",
+   "audit": "middle",
+   "billing": "middle",
+   "feed": "middle",
+   "readings": "middle",
+   "returns": "store",
+   "reports": "store"
+  },
+  "says": {
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.14,
+ "fault_on": 1798301682.964,
+ "fault_off": 1798301698.964,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

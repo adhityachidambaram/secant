@@ -1,0 +1,162 @@
+{
+ "run": "s2088_nothing",
+ "kind": "nothing",
+ "seed": 2088,
+ "part": "test",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "wishlist",
+   "warehouse",
+   "tariffs",
+   "luggage",
+   "claims",
+   "tokens",
+   "stream",
+   "translate"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "stream": [],
+   "translate": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "warehouse": "middle",
+   "tariffs": "middle",
+   "luggage": "middle",
+   "claims": "middle",
+   "tokens": "store",
+   "stream": "partner",
+   "translate": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.77,
+ "fault_on": 1798311106.365,
+ "fault_off": 1798311122.364,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -84,3 +84,31 @@ def test_a_text_that_quotes_the_error_or_grants_what_was_missing_is_no_lead(tmp_
 def test_the_answer_says_that_the_reach_of_its_lead_is_not_known(tmp_path):
     pkg = _hear(tmp_path, "getaddrinfo EAI_AGAIN", [("resolver-asg", "2026-12-21T00:50:00", "Drop the lower bound on instances")])
     assert pkg["root"] == "change:c0" and any("outside the lineage map" in m for m in pkg["missing_evidence"])
+
+
+LOST = "cannot reach the resolver at the edge"
+
+
+@pytest.mark.parametrize("second, linked", [("Drop the lower bound on instances", True), ("Move the edge cache to another rack", False)])
+def test_one_shared_word_counts_only_for_the_only_change_that_has_one(tmp_path, second, linked):
+    """The first change shares one word with the error. When another one does as well, a word decides nothing."""
+    pkg = _hear(tmp_path, LOST, [("alpha", "2026-12-21T00:50:00", "Restart the resolver"), ("beta", "2026-12-21T00:40:00", second)])
+    said = pkg["suspects"]["change:c0"]["tests"]["LINK"][1]
+    assert said.endswith("and no other recorded change does") is linked and said.endswith(": a hint") is not linked
+
+
+def _used_by(tmp_path, content) -> dict:
+    (tmp_path / "used_by.json").write_text(json.dumps(content), encoding="utf-8")
+    return _hear(tmp_path, "step ended with status 9", [("alpha", "2026-12-20T20:00:00", "Release 8.4"), ("beta", "2026-12-21T01:10:00", "Release 2.0")])
+
+
+def test_who_uses_a_part_settles_which_change_can_have_caused_it(tmp_path):
+    pkg = _used_by(tmp_path, dict(alpha=["load_a", "load_b"], beta=[]))
+    assert pkg["root"] == "change:c0" and pkg["suspects"]["change:c1"]["verdict"] == "CLEARED"
+    assert "as stated in used_by.json" in pkg["suspects"]["change:c1"]["tests"]["T2"][1] and pkg["suspects"]["change:c0"]["tests"]["T2"][0] == "SUPPORTS"
+
+
+@pytest.mark.parametrize("content", [["alpha"], dict(alpha="load_a"), dict(beta=["a job nobody knows"])])
+def test_an_unreadable_list_of_users_is_reported_and_ignored(tmp_path, content):
+    pkg = _used_by(tmp_path, content)
+    assert pkg["root"] == "change:c1" and any("used_by.json" in f for f in pkg["injection_flags"])

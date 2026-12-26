@@ -1,0 +1,240 @@
+{
+ "run": "s0029_wrong_key",
+ "kind": "wrong_key",
+ "seed": 29,
+ "part": "learn",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "ranking",
+   "currency",
+   "customs",
+   "translate",
+   "suggestions",
+   "session",
+   "profile",
+   "courier",
+   "media",
+   "fares"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "media": [],
+   "fares": []
+  },
+  "roles": {
+   "inventory": "front",
+   "ranking": "middle",
+   "currency": "middle",
+   "customs": "middle",
+   "translate": "middle",
+   "suggestions": "middle",
+   "session": "middle",
+   "profile": "middle",
+   "courier": "middle",
+   "media": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.68,
+ "fault_on": 1798300543.472,
+ "fault_off": 1798300559.472,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
