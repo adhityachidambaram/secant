@@ -1,0 +1,144 @@
+{
+ "run": "s3119_one_at_a_time",
+ "kind": "one_at_a_time",
+ "seed": 3119,
+ "part": "test 3",
+ "node": "tariffs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_at_a_time": 0.11263866483233631
+ },
+ "system": {
+  "names": [
+   "planner",
+   "meters",
+   "audit",
+   "tariffs",
+   "ranking",
+   "partner",
+   "tickets"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [],
+   "partner": [],
+   "tickets": []
+  },
+  "roles": {
+   "planner": "front",
+   "meters": "middle",
+   "audit": "middle",
+   "tariffs": "middle",
+   "ranking": "store",
+   "partner": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.87,
+ "fault_on": 1798321942.135,
+ "fault_off": 1798321958.135,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

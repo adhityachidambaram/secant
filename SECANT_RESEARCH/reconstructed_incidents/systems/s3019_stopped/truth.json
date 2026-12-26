@@ -1,0 +1,197 @@
+{
+ "run": "s3019_stopped",
+ "kind": "stopped",
+ "seed": 3019,
+ "part": "test 3",
+ "node": "planner",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "luggage",
+   "returns",
+   "fares",
+   "rates",
+   "suggestions",
+   "session",
+   "planner",
+   "reports",
+   "audit"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "reports": [],
+   "audit": []
+  },
+  "roles": {
+   "luggage": "front",
+   "returns": "middle",
+   "fares": "middle",
+   "rates": "middle",
+   "suggestions": "middle",
+   "session": "middle",
+   "planner": "store",
+   "reports": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.45,
+ "fault_on": 1798320933.267,
+ "fault_off": 1798320949.267,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

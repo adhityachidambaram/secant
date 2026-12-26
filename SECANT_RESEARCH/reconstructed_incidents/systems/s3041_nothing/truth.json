@@ -1,0 +1,217 @@
+{
+ "run": "s3041_nothing",
+ "kind": "nothing",
+ "seed": 3041,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "suggestions",
+   "partner",
+   "reviews",
+   "tariffs",
+   "basket",
+   "rates",
+   "calendar",
+   "billing",
+   "stream",
+   "feed"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [],
+   "stream": [],
+   "feed": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "partner": "middle",
+   "reviews": "middle",
+   "tariffs": "middle",
+   "basket": "middle",
+   "rates": "middle",
+   "calendar": "middle",
+   "billing": "store",
+   "stream": "partner",
+   "feed": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.44,
+ "fault_on": 1798321171.098,
+ "fault_off": 1798321187.098,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

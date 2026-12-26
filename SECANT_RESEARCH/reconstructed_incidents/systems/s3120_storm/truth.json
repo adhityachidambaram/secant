@@ -1,0 +1,189 @@
+{
+ "run": "s3120_storm",
+ "kind": "storm",
+ "seed": 3120,
+ "part": "test 3",
+ "node": "pricing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "repeat": 20
+ },
+ "system": {
+  "names": [
+   "audit",
+   "pricing",
+   "customs",
+   "coupons",
+   "meters",
+   "stream",
+   "translate",
+   "planner",
+   "shipping"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "planner": [],
+   "shipping": []
+  },
+  "roles": {
+   "audit": "front",
+   "pricing": "middle",
+   "customs": "middle",
+   "coupons": "middle",
+   "meters": "middle",
+   "stream": "middle",
+   "translate": "store",
+   "planner": "partner",
+   "shipping": "store"
+  },
+  "says": {
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.78,
+ "fault_on": 1798321972.957,
+ "fault_off": 1798321988.957,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,230 @@
+{
+ "run": "s3090_crashes",
+ "kind": "crashes",
+ "seed": 3090,
+ "part": "test 3",
+ "node": "ledger",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.19686599567654317
+ },
+ "system": {
+  "names": [
+   "tax",
+   "fares",
+   "calendar",
+   "planner",
+   "archive",
+   "billing",
+   "readings",
+   "notify",
+   "currency",
+   "invoice",
+   "ledger"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "invoice": [],
+   "ledger": []
+  },
+  "roles": {
+   "tax": "front",
+   "fares": "middle",
+   "calendar": "middle",
+   "planner": "middle",
+   "archive": "middle",
+   "billing": "middle",
+   "readings": "middle",
+   "notify": "middle",
+   "currency": "middle",
+   "invoice": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.42,
+ "fault_on": 1798321657.541,
+ "fault_off": 1798321673.541,
+ "surge": 1,
+ "restarts": 60,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,250 @@
+{
+ "run": "s3029_one_at_a_time",
+ "kind": "one_at_a_time",
+ "seed": 3029,
+ "part": "test 3",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_at_a_time": 0.10776013729079353
+ },
+ "system": {
+  "names": [
+   "rates",
+   "index",
+   "shipping",
+   "luggage",
+   "coupons",
+   "reviews",
+   "planner",
+   "geo",
+   "inventory",
+   "media"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "inventory": [],
+   "media": []
+  },
+  "roles": {
+   "rates": "front",
+   "index": "middle",
+   "shipping": "middle",
+   "luggage": "middle",
+   "coupons": "middle",
+   "reviews": "middle",
+   "planner": "middle",
+   "geo": "middle",
+   "inventory": "store",
+   "media": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.8,
+ "fault_on": 1798321051.078,
+ "fault_off": 1798321067.078,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

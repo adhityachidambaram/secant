@@ -1,0 +1,205 @@
+{
+ "run": "s3125_lock",
+ "kind": "lock",
+ "seed": 3125,
+ "part": "test 3",
+ "node": "documents",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5625416395456784
+ },
+ "system": {
+  "names": [
+   "planner",
+   "tax",
+   "fraud",
+   "feed",
+   "rates",
+   "readings",
+   "identity",
+   "documents",
+   "loyalty"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "loyalty": []
+  },
+  "roles": {
+   "planner": "front",
+   "tax": "middle",
+   "fraud": "middle",
+   "feed": "middle",
+   "rates": "middle",
+   "readings": "middle",
+   "identity": "middle",
+   "documents": "store",
+   "loyalty": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.54,
+ "fault_on": 1798322014.371,
+ "fault_off": 1798322030.371,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

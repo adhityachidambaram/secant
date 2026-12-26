@@ -1,0 +1,213 @@
+{
+ "run": "s3109_stopped",
+ "kind": "stopped",
+ "seed": 3109,
+ "part": "test 3",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "returns",
+   "notify",
+   "rates",
+   "ranking",
+   "warehouse",
+   "tax",
+   "profile",
+   "reports",
+   "session",
+   "policies"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "tax",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "session": [],
+   "policies": []
+  },
+  "roles": {
+   "returns": "front",
+   "notify": "middle",
+   "rates": "middle",
+   "ranking": "middle",
+   "warehouse": "middle",
+   "tax": "middle",
+   "profile": "middle",
+   "reports": "middle",
+   "session": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.12,
+ "fault_on": 1798321854.192,
+ "fault_off": 1798321870.192,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

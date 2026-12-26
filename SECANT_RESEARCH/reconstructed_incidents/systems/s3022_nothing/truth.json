@@ -1,0 +1,222 @@
+{
+ "run": "s3022_nothing",
+ "kind": "nothing",
+ "seed": 3022,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "wishlist",
+   "audit",
+   "planner",
+   "reviews",
+   "checkin",
+   "luggage",
+   "tax",
+   "coupons",
+   "pricing",
+   "claims"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "coupons": [],
+   "pricing": [],
+   "claims": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "audit": "middle",
+   "planner": "middle",
+   "reviews": "middle",
+   "checkin": "middle",
+   "luggage": "middle",
+   "tax": "middle",
+   "coupons": "store",
+   "pricing": "partner",
+   "claims": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.03,
+ "fault_on": 1798320972.03,
+ "fault_off": 1798320988.03,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

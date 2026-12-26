@@ -1,0 +1,185 @@
+{
+ "run": "s3068_slow",
+ "kind": "slow",
+ "seed": 3068,
+ "part": "test 3",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.3636295065435059
+ },
+ "system": {
+  "names": [
+   "geo",
+   "planner",
+   "ledger",
+   "archive",
+   "seats",
+   "fraud",
+   "coupons",
+   "translate",
+   "fares"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "fares": []
+  },
+  "roles": {
+   "geo": "front",
+   "planner": "middle",
+   "ledger": "middle",
+   "archive": "middle",
+   "seats": "middle",
+   "fraud": "middle",
+   "coupons": "middle",
+   "translate": "store",
+   "fares": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.6,
+ "fault_on": 1798321451.174,
+ "fault_off": 1798321467.174,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

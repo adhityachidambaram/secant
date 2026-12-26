@@ -1,0 +1,155 @@
+{
+ "run": "s3118_disk_full",
+ "kind": "disk_full",
+ "seed": 3118,
+ "part": "test 3",
+ "node": "audit",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "full": true
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "shipping",
+   "feed",
+   "policies",
+   "reports",
+   "audit",
+   "coupons"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "audit": [],
+   "coupons": []
+  },
+  "roles": {
+   "ranking": "front",
+   "shipping": "middle",
+   "feed": "middle",
+   "policies": "middle",
+   "reports": "middle",
+   "audit": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.05,
+ "fault_on": 1798321936.8,
+ "fault_off": 1798321952.8,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

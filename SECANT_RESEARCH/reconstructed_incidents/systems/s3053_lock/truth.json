@@ -1,0 +1,165 @@
+{
+ "run": "s3053_lock",
+ "kind": "lock",
+ "seed": 3053,
+ "part": "test 3",
+ "node": "warehouse",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5429878654827839
+ },
+ "system": {
+  "names": [
+   "index",
+   "mailer",
+   "customs",
+   "claims",
+   "readings",
+   "policies",
+   "warehouse"
+  ],
+  "calls": {
+   "index": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "warehouse": []
+  },
+  "roles": {
+   "index": "front",
+   "mailer": "middle",
+   "customs": "middle",
+   "claims": "middle",
+   "readings": "middle",
+   "policies": "store",
+   "warehouse": "store"
+  },
+  "says": {
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.54,
+ "fault_on": 1798321290.317,
+ "fault_off": 1798321306.317,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,76 @@
+"""Two request signs added after the last training, the rule for naming nothing, and the higher bar for certainty (Phase 7)."""
+from secant_court import signs
+from secant_court.paths import Span, follow
+
+SINCE = 100.0
+
+
+def _calls(asks: int, before: float = 0.004, after: float = 0.004, fails_after: bool = False) -> list[Span]:
+    """front asks store, `asks` times a request from SINCE on and once before; store's own work takes `before`, then `after` seconds."""
+    found = []
+    for i in range(200):
+        at, later, trace = float(i), i >= SINCE, f"r{i}"
+        n = asks if later else 1
+        own = after if later else before
+        t = at + 0.002
+        for k in range(n):
+            found.append(Span(trace, "store", t, own, 200, f"s{k}", "f"))
+            t += own + 0.001
+        failed = later and fails_after
+        found.append(Span(trace, "front", at, t - at + 0.001, 500 if failed else 200, "f", ""))
+    return found
+
+
+def test_a_service_that_asks_the_same_one_many_times_in_one_request_shows_it():
+    ways = follow(_calls(asks=10), SINCE)
+    assert ways["front"].repeats > 2 and ways["store"].repeats == 0
+
+
+def test_asking_a_little_more_often_is_no_sign():
+    ways = follow(_calls(asks=2), SINCE)
+    assert ways["front"].repeats == 0
+
+
+def test_an_answer_that_became_far_quicker_and_is_followed_by_its_askers_failure_points_at_the_one_that_answered():
+    ways = follow(_calls(asks=1, before=0.02, after=0.002, fails_after=True), SINCE)
+    assert ways["store"].spoiled == 1.0 and ways["front"].spoiled == 0.0
+
+
+def test_failures_after_an_answer_as_quick_as_ever_point_nowhere_new():
+    ways = follow(_calls(asks=1, before=0.02, after=0.02, fails_after=True), SINCE)
+    assert ways["store"].spoiled == 0.0
+
+
+def test_signs_not_yet_trained_count_with_their_starting_weight_and_the_shipped_weights_stay_as_they_are():
+    learned = signs._learned()["weights"]
+    w = dict(zip(signs.NAMES, signs.weights()))
+    assert all(name not in learned for name in signs.UNLEARNED)
+    assert all(w[name] == start for name, start in signs.UNLEARNED.items())
+    assert all(w[name] == learned[name] for name in learned)
+
+
+def test_certainty_needs_a_belief_of_at_least_098():
+    assert signs.sure_from() >= 0.98
+
+
+def _incident(tmp_path, factor: float):
+    import json
+    from datetime import datetime, timezone
+    clock = lambda s: datetime.fromtimestamp(1_798_300_000 + s, timezone.utc).replace(tzinfo=None).isoformat()
+    folder = tmp_path / f"inc{factor}"
+    folder.mkdir()
+    (folder / "alert.json").write_text(json.dumps(dict(id="inc", node="shop", day=clock(0)[:10], fired_at=clock(40), started_at=clock(30), kind="service", summary="shop is slow")), encoding="utf-8")
+    (folder / "jobs.json").write_text("{}", encoding="utf-8")
+    rows = ["time,shop_cpu,shop_latency-50,stock_cpu,stock_latency-50"]
+    for i in range(60):
+        later = i >= 30
+        rows.append(f"{1_798_300_000 + i},{0.20 + 0.001 * (i % 3)},{0.010 + 0.0001 * (i % 3)},{(0.30 * (factor if later else 1)) + 0.001 * (i % 3)},{0.008 + 0.0001 * (i % 3)}")
+    (folder / "telemetry.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    return folder
+
+
+def test_a_measure_a_little_out_of_its_range_names_no_cause_and_one_that_tripled_does(tmp_path):
+    from secant_court import court
+    small, large = court.investigate(_incident(tmp_path, 1.3)), court.investigate(_incident(tmp_path, 3.0))
+    assert small["verdict"] == "INSUFFICIENT_EVIDENCE"
+    assert large["verdict"] == "LIKELY_CAUSE" and large["root"] == "service:stock"

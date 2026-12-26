@@ -1,0 +1,179 @@
+{
+ "run": "s3025_big_reply",
+ "kind": "big_reply",
+ "seed": 3025,
+ "part": "test 3",
+ "node": "meters",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pad": 1000000
+ },
+ "system": {
+  "names": [
+   "currency",
+   "media",
+   "suggestions",
+   "invoice",
+   "warehouse",
+   "customs",
+   "archive",
+   "meters",
+   "wishlist"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [],
+   "meters": [],
+   "wishlist": []
+  },
+  "roles": {
+   "currency": "front",
+   "media": "middle",
+   "suggestions": "middle",
+   "invoice": "middle",
+   "warehouse": "middle",
+   "customs": "middle",
+   "archive": "store",
+   "meters": "store",
+   "wishlist": "store"
+  },
+  "says": {
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.99,
+ "fault_on": 1798321009.388,
+ "fault_off": 1798321025.388,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

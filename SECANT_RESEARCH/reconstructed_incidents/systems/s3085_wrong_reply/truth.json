@@ -1,0 +1,190 @@
+{
+ "run": "s3085_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 3085,
+ "part": "test 3",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "rates",
+   "identity",
+   "index",
+   "warehouse",
+   "stream",
+   "readings",
+   "feed",
+   "billing"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "warehouse",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "billing": []
+  },
+  "roles": {
+   "tokens": "front",
+   "rates": "middle",
+   "identity": "middle",
+   "index": "middle",
+   "warehouse": "middle",
+   "stream": "middle",
+   "readings": "middle",
+   "feed": "store",
+   "billing": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.16,
+ "fault_on": 1798321613.554,
+ "fault_off": 1798321629.554,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

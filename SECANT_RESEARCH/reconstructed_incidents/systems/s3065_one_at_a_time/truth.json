@@ -1,0 +1,164 @@
+{
+ "run": "s3065_one_at_a_time",
+ "kind": "one_at_a_time",
+ "seed": 3065,
+ "part": "test 3",
+ "node": "luggage",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_at_a_time": 0.09195012536082227
+ },
+ "system": {
+  "names": [
+   "tax",
+   "claims",
+   "ranking",
+   "currency",
+   "invoice",
+   "media",
+   "luggage",
+   "search"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     3
+    ]
+   ],
+   "media": [],
+   "luggage": [],
+   "search": []
+  },
+  "roles": {
+   "tax": "front",
+   "claims": "middle",
+   "ranking": "middle",
+   "currency": "middle",
+   "invoice": "middle",
+   "media": "store",
+   "luggage": "partner",
+   "search": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.19,
+ "fault_on": 1798321411.701,
+ "fault_off": 1798321427.701,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

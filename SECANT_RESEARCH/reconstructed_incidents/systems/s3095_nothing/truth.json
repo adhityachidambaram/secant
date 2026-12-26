@@ -1,0 +1,178 @@
+{
+ "run": "s3095_nothing",
+ "kind": "nothing",
+ "seed": 3095,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "media",
+   "invoice",
+   "notify",
+   "pricing",
+   "currency",
+   "feed",
+   "settlement",
+   "checkin"
+  ],
+  "calls": {
+   "media": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "checkin": []
+  },
+  "roles": {
+   "media": "front",
+   "invoice": "middle",
+   "notify": "middle",
+   "pricing": "middle",
+   "currency": "middle",
+   "feed": "middle",
+   "settlement": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.82,
+ "fault_on": 1798321699.032,
+ "fault_off": 1798321715.032,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

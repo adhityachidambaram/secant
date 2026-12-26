@@ -1,0 +1,154 @@
+{
+ "run": "s3044_slow_writes",
+ "kind": "slow_writes",
+ "seed": 3044,
+ "part": "test 3",
+ "node": "fares",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "slow_writes": 0.4864346991951414
+ },
+ "system": {
+  "names": [
+   "reports",
+   "coupons",
+   "index",
+   "policies",
+   "fares",
+   "settlement",
+   "luggage"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "settlement": [],
+   "luggage": []
+  },
+  "roles": {
+   "reports": "front",
+   "coupons": "middle",
+   "index": "middle",
+   "policies": "middle",
+   "fares": "store",
+   "settlement": "partner",
+   "luggage": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.12,
+ "fault_on": 1798321207.694,
+ "fault_off": 1798321223.694,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

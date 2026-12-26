@@ -1,0 +1,198 @@
+{
+ "run": "s3058_nothing",
+ "kind": "nothing",
+ "seed": 3058,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "billing",
+   "stream",
+   "ledger",
+   "suggestions",
+   "claims",
+   "profile",
+   "meters",
+   "coupons",
+   "tax"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "tax": []
+  },
+  "roles": {
+   "billing": "front",
+   "stream": "middle",
+   "ledger": "middle",
+   "suggestions": "middle",
+   "claims": "middle",
+   "profile": "middle",
+   "meters": "middle",
+   "coupons": "store",
+   "tax": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.3,
+ "fault_on": 1798321334.13,
+ "fault_off": 1798321350.13,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

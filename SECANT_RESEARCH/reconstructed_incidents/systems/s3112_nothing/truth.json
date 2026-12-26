@@ -1,0 +1,147 @@
+{
+ "run": "s3112_nothing",
+ "kind": "nothing",
+ "seed": 3112,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "archive",
+   "inventory",
+   "tariffs",
+   "reports",
+   "suggestions",
+   "ledger",
+   "coupons"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "ledger": [],
+   "coupons": []
+  },
+  "roles": {
+   "archive": "front",
+   "inventory": "middle",
+   "tariffs": "middle",
+   "reports": "middle",
+   "suggestions": "store",
+   "ledger": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.76,
+ "fault_on": 1798321889.983,
+ "fault_off": 1798321905.983,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

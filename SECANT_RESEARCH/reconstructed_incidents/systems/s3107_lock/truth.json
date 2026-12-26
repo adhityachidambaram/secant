@@ -1,0 +1,139 @@
+{
+ "run": "s3107_lock",
+ "kind": "lock",
+ "seed": 3107,
+ "part": "test 3",
+ "node": "mailer",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5786825933815312
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "luggage",
+   "suggestions",
+   "meters",
+   "mailer",
+   "shipping",
+   "rates"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "shipping": [],
+   "rates": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "luggage": "middle",
+   "suggestions": "middle",
+   "meters": "middle",
+   "mailer": "store",
+   "shipping": "partner",
+   "rates": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.84,
+ "fault_on": 1798321817.803,
+ "fault_off": 1798321833.803,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

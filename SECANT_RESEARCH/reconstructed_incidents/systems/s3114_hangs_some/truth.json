@@ -1,0 +1,205 @@
+{
+ "run": "s3114_hangs_some",
+ "kind": "hangs_some",
+ "seed": 3114,
+ "part": "test 3",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hang": 0.2113817025395614
+ },
+ "system": {
+  "names": [
+   "tax",
+   "settlement",
+   "courier",
+   "loyalty",
+   "ranking",
+   "luggage",
+   "session",
+   "policies",
+   "tickets",
+   "suggestions"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [],
+   "suggestions": []
+  },
+  "roles": {
+   "tax": "front",
+   "settlement": "middle",
+   "courier": "middle",
+   "loyalty": "middle",
+   "ranking": "middle",
+   "luggage": "middle",
+   "session": "middle",
+   "policies": "middle",
+   "tickets": "store",
+   "suggestions": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.92,
+ "fault_on": 1798321895.346,
+ "fault_off": 1798321911.346,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

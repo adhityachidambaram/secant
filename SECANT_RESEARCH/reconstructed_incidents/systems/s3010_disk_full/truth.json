@@ -1,0 +1,229 @@
+{
+ "run": "s3010_disk_full",
+ "kind": "disk_full",
+ "seed": 3010,
+ "part": "test 3",
+ "node": "settlement",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "full": true
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "identity",
+   "fares",
+   "basket",
+   "session",
+   "luggage",
+   "suggestions",
+   "settlement",
+   "warehouse",
+   "tickets"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "warehouse": [],
+   "tickets": []
+  },
+  "roles": {
+   "checkin": "front",
+   "identity": "middle",
+   "fares": "middle",
+   "basket": "middle",
+   "session": "middle",
+   "luggage": "middle",
+   "suggestions": "middle",
+   "settlement": "store",
+   "warehouse": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.11,
+ "fault_on": 1798320850.27,
+ "fault_off": 1798320866.27,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

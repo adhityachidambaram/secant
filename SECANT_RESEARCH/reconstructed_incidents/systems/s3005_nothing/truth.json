@@ -1,0 +1,237 @@
+{
+ "run": "s3005_nothing",
+ "kind": "nothing",
+ "seed": 3005,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "stream",
+   "fares",
+   "identity",
+   "tariffs",
+   "partner",
+   "settlement",
+   "inventory",
+   "reports",
+   "profile",
+   "notify",
+   "claims"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "profile": [],
+   "notify": [],
+   "claims": []
+  },
+  "roles": {
+   "stream": "front",
+   "fares": "middle",
+   "identity": "middle",
+   "tariffs": "middle",
+   "partner": "middle",
+   "settlement": "middle",
+   "inventory": "middle",
+   "reports": "middle",
+   "profile": "store",
+   "notify": "partner",
+   "claims": "store"
+  },
+  "says": {
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.02,
+ "fault_on": 1798320810.423,
+ "fault_off": 1798320826.423,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

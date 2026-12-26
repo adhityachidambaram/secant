@@ -1,0 +1,230 @@
+{
+ "run": "s3052_bug",
+ "kind": "bug",
+ "seed": 3052,
+ "part": "test 3",
+ "node": "tariffs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.9843996149669816,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "reports",
+   "index",
+   "wishlist",
+   "profile",
+   "tariffs",
+   "billing",
+   "ranking",
+   "invoice",
+   "readings",
+   "checkin",
+   "suggestions"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "ranking",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "checkin": [],
+   "suggestions": []
+  },
+  "roles": {
+   "reports": "front",
+   "index": "middle",
+   "wishlist": "middle",
+   "profile": "middle",
+   "tariffs": "middle",
+   "billing": "middle",
+   "ranking": "middle",
+   "invoice": "middle",
+   "readings": "store",
+   "checkin": "partner",
+   "suggestions": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.82,
+ "fault_on": 1798321290.043,
+ "fault_off": 1798321306.043,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

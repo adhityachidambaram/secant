@@ -1,0 +1,203 @@
+{
+ "run": "s3004_nothing",
+ "kind": "nothing",
+ "seed": 3004,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "audit",
+   "currency",
+   "returns",
+   "media",
+   "checkin",
+   "tickets",
+   "archive",
+   "geo",
+   "feed",
+   "search"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "feed",
+     0.6,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "search",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [],
+   "search": []
+  },
+  "roles": {
+   "audit": "front",
+   "currency": "middle",
+   "returns": "middle",
+   "media": "middle",
+   "checkin": "middle",
+   "tickets": "middle",
+   "archive": "middle",
+   "geo": "middle",
+   "feed": "store",
+   "search": "store"
+  },
+  "says": {
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.92,
+ "fault_on": 1798320810.222,
+ "fault_off": 1798320826.222,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

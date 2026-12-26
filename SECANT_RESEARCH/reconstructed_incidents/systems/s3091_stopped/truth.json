@@ -1,0 +1,208 @@
+{
+ "run": "s3091_stopped",
+ "kind": "stopped",
+ "seed": 3091,
+ "part": "test 3",
+ "node": "reports",
+ "role": "partner",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "ranking",
+   "documents",
+   "notify",
+   "readings",
+   "inventory",
+   "currency",
+   "checkin",
+   "session",
+   "profile",
+   "reports"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "profile",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [],
+   "reports": []
+  },
+  "roles": {
+   "ranking": "front",
+   "documents": "middle",
+   "notify": "middle",
+   "readings": "middle",
+   "inventory": "middle",
+   "currency": "middle",
+   "checkin": "middle",
+   "session": "middle",
+   "profile": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.53,
+ "fault_on": 1798321659.359,
+ "fault_off": 1798321675.359,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

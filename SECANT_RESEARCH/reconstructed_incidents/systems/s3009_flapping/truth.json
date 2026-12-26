@@ -1,0 +1,179 @@
+{
+ "run": "s3009_flapping",
+ "kind": "flapping",
+ "seed": 3009,
+ "part": "test 3",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "flap": 1.5
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "search",
+   "planner",
+   "stream",
+   "archive",
+   "profile",
+   "billing",
+   "ranking"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "billing": [],
+   "ranking": []
+  },
+  "roles": {
+   "mailer": "front",
+   "search": "middle",
+   "planner": "middle",
+   "stream": "middle",
+   "archive": "middle",
+   "profile": "store",
+   "billing": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.94,
+ "fault_on": 1798320850.077,
+ "fault_off": 1798320866.077,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

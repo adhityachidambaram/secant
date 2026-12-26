@@ -1,0 +1,175 @@
+{
+ "run": "s3063_flapping",
+ "kind": "flapping",
+ "seed": 3063,
+ "part": "test 3",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "flap": 1.5
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "returns",
+   "rates",
+   "partner",
+   "documents",
+   "reports",
+   "index",
+   "session"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "index": [],
+   "session": []
+  },
+  "roles": {
+   "tokens": "front",
+   "returns": "middle",
+   "rates": "middle",
+   "partner": "middle",
+   "documents": "middle",
+   "reports": "middle",
+   "index": "store",
+   "session": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.15,
+ "fault_on": 1798321377.226,
+ "fault_off": 1798321393.226,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

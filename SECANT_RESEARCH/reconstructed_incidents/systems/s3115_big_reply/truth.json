@@ -1,0 +1,239 @@
+{
+ "run": "s3115_big_reply",
+ "kind": "big_reply",
+ "seed": 3115,
+ "part": "test 3",
+ "node": "customs",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pad": 2000000
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "ranking",
+   "coupons",
+   "courier",
+   "geo",
+   "search",
+   "tax",
+   "reviews",
+   "customs",
+   "calendar",
+   "shipping"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "geo": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "customs": [],
+   "calendar": [],
+   "shipping": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "ranking": "middle",
+   "coupons": "middle",
+   "courier": "middle",
+   "geo": "middle",
+   "search": "middle",
+   "tax": "middle",
+   "reviews": "middle",
+   "customs": "store",
+   "calendar": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.33,
+ "fault_on": 1798321902.57,
+ "fault_off": 1798321918.57,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

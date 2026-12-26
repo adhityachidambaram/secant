@@ -1,0 +1,191 @@
+{
+ "run": "s3124_bug",
+ "kind": "bug",
+ "seed": 3124,
+ "part": "test 3",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.6831479252675252,
+  "which": 0
+ },
+ "system": {
+  "names": [
+   "rates",
+   "meters",
+   "partner",
+   "notify",
+   "tokens",
+   "tickets",
+   "customs",
+   "policies",
+   "fraud"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "policies": [],
+   "fraud": []
+  },
+  "roles": {
+   "rates": "front",
+   "meters": "middle",
+   "partner": "middle",
+   "notify": "middle",
+   "tokens": "middle",
+   "tickets": "middle",
+   "customs": "middle",
+   "policies": "store",
+   "fraud": "store"
+  },
+  "says": {
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.64,
+ "fault_on": 1798322012.495,
+ "fault_off": 1798322028.495,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

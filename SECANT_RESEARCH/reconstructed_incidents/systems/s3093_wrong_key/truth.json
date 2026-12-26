@@ -1,0 +1,174 @@
+{
+ "run": "s3093_wrong_key",
+ "kind": "wrong_key",
+ "seed": 3093,
+ "part": "test 3",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "planner",
+   "customs",
+   "profile",
+   "courier",
+   "calendar",
+   "fraud",
+   "tariffs"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "fraud": [],
+   "tariffs": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "planner": "middle",
+   "customs": "middle",
+   "profile": "middle",
+   "courier": "middle",
+   "calendar": "store",
+   "fraud": "store",
+   "tariffs": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.67,
+ "fault_on": 1798321693.424,
+ "fault_off": 1798321709.424,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

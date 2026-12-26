@@ -1,0 +1,195 @@
+{
+ "run": "s3103_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 3103,
+ "part": "test 3",
+ "node": "luggage",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "notify",
+   "shipping",
+   "pricing",
+   "planner",
+   "media",
+   "settlement",
+   "warehouse",
+   "luggage",
+   "coupons"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "luggage": [],
+   "coupons": []
+  },
+  "roles": {
+   "notify": "front",
+   "shipping": "middle",
+   "pricing": "middle",
+   "planner": "middle",
+   "media": "middle",
+   "settlement": "middle",
+   "warehouse": "middle",
+   "luggage": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.08,
+ "fault_on": 1798321778.263,
+ "fault_off": 1798321794.263,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

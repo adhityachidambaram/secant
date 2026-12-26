@@ -1,0 +1,229 @@
+{
+ "run": "s3056_memory_leak",
+ "kind": "memory_leak",
+ "seed": 3056,
+ "part": "test 3",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "fares",
+   "pricing",
+   "partner",
+   "index",
+   "calendar",
+   "currency",
+   "feed",
+   "returns",
+   "reports",
+   "reviews",
+   "search"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [],
+   "reviews": [],
+   "search": []
+  },
+  "roles": {
+   "fares": "front",
+   "pricing": "middle",
+   "partner": "middle",
+   "index": "middle",
+   "calendar": "middle",
+   "currency": "middle",
+   "feed": "middle",
+   "returns": "middle",
+   "reports": "store",
+   "reviews": "partner",
+   "search": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.51,
+ "fault_on": 1798321329.719,
+ "fault_off": 1798321345.719,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

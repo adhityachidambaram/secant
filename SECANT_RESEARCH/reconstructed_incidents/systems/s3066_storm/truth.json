@@ -1,0 +1,139 @@
+{
+ "run": "s3066_storm",
+ "kind": "storm",
+ "seed": 3066,
+ "part": "test 3",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "repeat": 19
+ },
+ "system": {
+  "names": [
+   "media",
+   "shipping",
+   "session",
+   "archive",
+   "readings",
+   "index",
+   "meters"
+  ],
+  "calls": {
+   "media": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [],
+   "index": [],
+   "meters": []
+  },
+  "roles": {
+   "media": "front",
+   "shipping": "middle",
+   "session": "middle",
+   "archive": "middle",
+   "readings": "store",
+   "index": "partner",
+   "meters": "store"
+  },
+  "says": {
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.87,
+ "fault_on": 1798321416.867,
+ "fault_off": 1798321432.867,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,230 @@
+{
+ "run": "s3042_hangs_some",
+ "kind": "hangs_some",
+ "seed": 3042,
+ "part": "test 3",
+ "node": "identity",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hang": 0.2194446112104958
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "tickets",
+   "index",
+   "courier",
+   "identity",
+   "partner",
+   "settlement",
+   "luggage",
+   "invoice",
+   "tokens",
+   "media"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "tokens",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "media": []
+  },
+  "roles": {
+   "fraud": "front",
+   "tickets": "middle",
+   "index": "middle",
+   "courier": "middle",
+   "identity": "middle",
+   "partner": "middle",
+   "settlement": "middle",
+   "luggage": "middle",
+   "invoice": "middle",
+   "tokens": "store",
+   "media": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.41,
+ "fault_on": 1798321171.506,
+ "fault_off": 1798321187.506,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

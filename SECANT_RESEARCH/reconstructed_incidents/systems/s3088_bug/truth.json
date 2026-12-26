@@ -1,0 +1,176 @@
+{
+ "run": "s3088_bug",
+ "kind": "bug",
+ "seed": 3088,
+ "part": "test 3",
+ "node": "index",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.8446899624365087,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "wishlist",
+   "reports",
+   "returns",
+   "identity",
+   "index",
+   "meters",
+   "tickets"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "tickets": []
+  },
+  "roles": {
+   "calendar": "front",
+   "wishlist": "middle",
+   "reports": "middle",
+   "returns": "middle",
+   "identity": "middle",
+   "index": "middle",
+   "meters": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.33,
+ "fault_on": 1798321650.534,
+ "fault_off": 1798321666.534,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

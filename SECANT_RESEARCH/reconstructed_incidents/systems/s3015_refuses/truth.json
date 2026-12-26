@@ -1,0 +1,205 @@
+{
+ "run": "s3015_refuses",
+ "kind": "refuses",
+ "seed": 3015,
+ "part": "test 3",
+ "node": "media",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8795354873288618
+ },
+ "system": {
+  "names": [
+   "fares",
+   "ranking",
+   "notify",
+   "audit",
+   "translate",
+   "invoice",
+   "geo",
+   "settlement",
+   "media"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "settlement": [],
+   "media": []
+  },
+  "roles": {
+   "fares": "front",
+   "ranking": "middle",
+   "notify": "middle",
+   "audit": "middle",
+   "translate": "middle",
+   "invoice": "middle",
+   "geo": "middle",
+   "settlement": "store",
+   "media": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.08,
+ "fault_on": 1798320893.568,
+ "fault_off": 1798320909.568,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

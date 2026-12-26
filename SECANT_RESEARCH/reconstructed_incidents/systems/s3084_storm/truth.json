@@ -1,0 +1,230 @@
+{
+ "run": "s3084_storm",
+ "kind": "storm",
+ "seed": 3084,
+ "part": "test 3",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "repeat": 9
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "billing",
+   "policies",
+   "settlement",
+   "geo",
+   "tickets",
+   "calendar",
+   "stream",
+   "luggage",
+   "readings"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "luggage": [],
+   "readings": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "billing": "middle",
+   "policies": "middle",
+   "settlement": "middle",
+   "geo": "middle",
+   "tickets": "middle",
+   "calendar": "middle",
+   "stream": "middle",
+   "luggage": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.76,
+ "fault_on": 1798321610.846,
+ "fault_off": 1798321626.846,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

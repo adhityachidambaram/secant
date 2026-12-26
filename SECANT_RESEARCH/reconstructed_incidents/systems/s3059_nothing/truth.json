@@ -1,0 +1,157 @@
+{
+ "run": "s3059_nothing",
+ "kind": "nothing",
+ "seed": 3059,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "customs",
+   "tax",
+   "returns",
+   "rates",
+   "luggage",
+   "invoice",
+   "courier",
+   "audit"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tax",
+     0.6,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "invoice": [],
+   "courier": [],
+   "audit": []
+  },
+  "roles": {
+   "customs": "front",
+   "tax": "middle",
+   "returns": "middle",
+   "rates": "middle",
+   "luggage": "middle",
+   "invoice": "store",
+   "courier": "partner",
+   "audit": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.05,
+ "fault_on": 1798321337.669,
+ "fault_off": 1798321353.669,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

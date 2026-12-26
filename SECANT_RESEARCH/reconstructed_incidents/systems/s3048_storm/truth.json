@@ -1,0 +1,195 @@
+{
+ "run": "s3048_storm",
+ "kind": "storm",
+ "seed": 3048,
+ "part": "test 3",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "repeat": 16
+ },
+ "system": {
+  "names": [
+   "currency",
+   "seats",
+   "warehouse",
+   "coupons",
+   "translate",
+   "feed",
+   "billing",
+   "tariffs",
+   "fraud"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "fraud": []
+  },
+  "roles": {
+   "currency": "front",
+   "seats": "middle",
+   "warehouse": "middle",
+   "coupons": "middle",
+   "translate": "middle",
+   "feed": "middle",
+   "billing": "middle",
+   "tariffs": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.63,
+ "fault_on": 1798321249.933,
+ "fault_off": 1798321265.933,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

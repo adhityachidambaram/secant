@@ -1,0 +1,209 @@
+{
+ "run": "s3039_wrong_key",
+ "kind": "wrong_key",
+ "seed": 3039,
+ "part": "test 3",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "geo",
+   "checkin",
+   "planner",
+   "customs",
+   "reviews",
+   "search",
+   "tax",
+   "meters",
+   "warehouse",
+   "ledger"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [],
+   "warehouse": [],
+   "ledger": []
+  },
+  "roles": {
+   "geo": "front",
+   "checkin": "middle",
+   "planner": "middle",
+   "customs": "middle",
+   "reviews": "middle",
+   "search": "middle",
+   "tax": "middle",
+   "meters": "store",
+   "warehouse": "partner",
+   "ledger": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.01,
+ "fault_on": 1798321135.521,
+ "fault_off": 1798321151.521,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,194 @@
+{
+ "run": "s3072_crashes",
+ "kind": "crashes",
+ "seed": 3072,
+ "part": "test 3",
+ "node": "pricing",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.06134510749256582
+ },
+ "system": {
+  "names": [
+   "tax",
+   "courier",
+   "identity",
+   "documents",
+   "archive",
+   "readings",
+   "warehouse",
+   "media",
+   "pricing"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [],
+   "media": [],
+   "pricing": []
+  },
+  "roles": {
+   "tax": "front",
+   "courier": "middle",
+   "identity": "middle",
+   "documents": "middle",
+   "archive": "middle",
+   "readings": "middle",
+   "warehouse": "store",
+   "media": "partner",
+   "pricing": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.68,
+ "fault_on": 1798321491.366,
+ "fault_off": 1798321507.366,
+ "surge": 1,
+ "restarts": 17,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

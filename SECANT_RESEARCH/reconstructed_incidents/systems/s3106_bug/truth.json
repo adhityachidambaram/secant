@@ -1,0 +1,271 @@
+{
+ "run": "s3106_bug",
+ "kind": "bug",
+ "seed": 3106,
+ "part": "test 3",
+ "node": "suggestions",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.803952036067874,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "search",
+   "calendar",
+   "suggestions",
+   "documents",
+   "wishlist",
+   "feed",
+   "claims",
+   "identity",
+   "planner",
+   "tariffs",
+   "reviews"
+  ],
+  "calls": {
+   "search": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "documents",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [],
+   "reviews": []
+  },
+  "roles": {
+   "search": "front",
+   "calendar": "middle",
+   "suggestions": "middle",
+   "documents": "middle",
+   "wishlist": "middle",
+   "feed": "middle",
+   "claims": "middle",
+   "identity": "middle",
+   "planner": "middle",
+   "tariffs": "store",
+   "reviews": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.4,
+ "fault_on": 1798321815.825,
+ "fault_off": 1798321831.825,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

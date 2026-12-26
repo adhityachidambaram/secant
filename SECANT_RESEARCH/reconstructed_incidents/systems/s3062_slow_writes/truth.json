@@ -1,0 +1,175 @@
+{
+ "run": "s3062_slow_writes",
+ "kind": "slow_writes",
+ "seed": 3062,
+ "part": "test 3",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "slow_writes": 0.3892653328977847
+ },
+ "system": {
+  "names": [
+   "meters",
+   "search",
+   "billing",
+   "settlement",
+   "rates",
+   "readings",
+   "translate",
+   "ranking"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "ranking": []
+  },
+  "roles": {
+   "meters": "front",
+   "search": "middle",
+   "billing": "middle",
+   "settlement": "middle",
+   "rates": "middle",
+   "readings": "middle",
+   "translate": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.21,
+ "fault_on": 1798321373.997,
+ "fault_off": 1798321389.997,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

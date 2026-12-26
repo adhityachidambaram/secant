@@ -1,0 +1,214 @@
+{
+ "run": "s3031_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 3031,
+ "part": "test 3",
+ "node": "courier",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "feed",
+   "invoice",
+   "meters",
+   "translate",
+   "suggestions",
+   "seats",
+   "courier",
+   "tax",
+   "ranking"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [],
+   "tax": [],
+   "ranking": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "feed": "middle",
+   "invoice": "middle",
+   "meters": "middle",
+   "translate": "middle",
+   "suggestions": "middle",
+   "seats": "middle",
+   "courier": "store",
+   "tax": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.98,
+ "fault_on": 1798321052.492,
+ "fault_off": 1798321068.492,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

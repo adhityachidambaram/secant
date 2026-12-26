@@ -1,0 +1,153 @@
+{
+ "run": "s3113_nothing",
+ "kind": "nothing",
+ "seed": 3113,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "warehouse",
+   "ranking",
+   "feed",
+   "shipping",
+   "index",
+   "luggage",
+   "planner"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [],
+   "planner": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "ranking": "middle",
+   "feed": "middle",
+   "shipping": "middle",
+   "index": "middle",
+   "luggage": "store",
+   "planner": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.99,
+ "fault_on": 1798321893.703,
+ "fault_off": 1798321909.703,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

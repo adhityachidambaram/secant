@@ -1,0 +1,261 @@
+{
+ "run": "s3034_bug",
+ "kind": "bug",
+ "seed": 3034,
+ "part": "test 3",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7096115588561365,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "profile",
+   "suggestions",
+   "warehouse",
+   "tokens",
+   "feed",
+   "wishlist",
+   "index",
+   "settlement",
+   "media",
+   "rates",
+   "pricing"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "pricing",
+     0.6,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "rates": [],
+   "pricing": []
+  },
+  "roles": {
+   "profile": "front",
+   "suggestions": "middle",
+   "warehouse": "middle",
+   "tokens": "middle",
+   "feed": "middle",
+   "wishlist": "middle",
+   "index": "middle",
+   "settlement": "middle",
+   "media": "middle",
+   "rates": "store",
+   "pricing": "store"
+  },
+  "says": {
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.54,
+ "fault_on": 1798321092.201,
+ "fault_off": 1798321108.201,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

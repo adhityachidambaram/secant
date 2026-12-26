@@ -1,0 +1,199 @@
+{
+ "run": "s3020_memory_leak",
+ "kind": "memory_leak",
+ "seed": 3020,
+ "part": "test 3",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "session",
+   "planner",
+   "tariffs",
+   "suggestions",
+   "calendar",
+   "geo",
+   "invoice",
+   "fraud",
+   "translate",
+   "partner"
+  ],
+  "calls": {
+   "session": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "translate": [],
+   "partner": []
+  },
+  "roles": {
+   "session": "front",
+   "planner": "middle",
+   "tariffs": "middle",
+   "suggestions": "middle",
+   "calendar": "middle",
+   "geo": "middle",
+   "invoice": "middle",
+   "fraud": "store",
+   "translate": "store",
+   "partner": "store"
+  },
+  "says": {
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.46,
+ "fault_on": 1798320969.378,
+ "fault_off": 1798320985.378,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

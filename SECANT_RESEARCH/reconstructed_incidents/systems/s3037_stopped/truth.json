@@ -1,0 +1,193 @@
+{
+ "run": "s3037_stopped",
+ "kind": "stopped",
+ "seed": 3037,
+ "part": "test 3",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "tokens",
+   "warehouse",
+   "courier",
+   "translate",
+   "fraud",
+   "reports",
+   "billing",
+   "fares",
+   "profile"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "fares",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "profile": []
+  },
+  "roles": {
+   "tokens": "front",
+   "warehouse": "middle",
+   "courier": "middle",
+   "translate": "middle",
+   "fraud": "middle",
+   "reports": "middle",
+   "billing": "middle",
+   "fares": "store",
+   "profile": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.39,
+ "fault_on": 1798321131.408,
+ "fault_off": 1798321147.408,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

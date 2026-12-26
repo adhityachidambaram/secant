@@ -1,0 +1,214 @@
+{
+ "run": "s3122_slow",
+ "kind": "slow",
+ "seed": 3122,
+ "part": "test 3",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.48247519651054027
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "notify",
+   "claims",
+   "calendar",
+   "tax",
+   "archive",
+   "returns",
+   "translate",
+   "customs",
+   "suggestions"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "customs": [],
+   "suggestions": []
+  },
+  "roles": {
+   "coupons": "front",
+   "notify": "middle",
+   "claims": "middle",
+   "calendar": "middle",
+   "tax": "middle",
+   "archive": "middle",
+   "returns": "middle",
+   "translate": "store",
+   "customs": "partner",
+   "suggestions": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.43,
+ "fault_on": 1798321976.517,
+ "fault_off": 1798321992.517,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

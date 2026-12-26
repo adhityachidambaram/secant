@@ -1,0 +1,194 @@
+{
+ "run": "s3069_refuses",
+ "kind": "refuses",
+ "seed": 3069,
+ "part": "test 3",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6529913546640436
+ },
+ "system": {
+  "names": [
+   "planner",
+   "checkin",
+   "luggage",
+   "returns",
+   "tokens",
+   "partner",
+   "loyalty",
+   "warehouse",
+   "session"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [],
+   "warehouse": [],
+   "session": []
+  },
+  "roles": {
+   "planner": "front",
+   "checkin": "middle",
+   "luggage": "middle",
+   "returns": "middle",
+   "tokens": "middle",
+   "partner": "middle",
+   "loyalty": "store",
+   "warehouse": "store",
+   "session": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.41,
+ "fault_on": 1798321455.215,
+ "fault_off": 1798321471.215,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

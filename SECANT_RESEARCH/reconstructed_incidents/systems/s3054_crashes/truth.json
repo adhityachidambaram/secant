@@ -1,0 +1,199 @@
+{
+ "run": "s3054_crashes",
+ "kind": "crashes",
+ "seed": 3054,
+ "part": "test 3",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.23137561288177194
+ },
+ "system": {
+  "names": [
+   "customs",
+   "translate",
+   "wishlist",
+   "ledger",
+   "meters",
+   "documents",
+   "feed",
+   "coupons",
+   "stream"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "feed": [],
+   "coupons": [],
+   "stream": []
+  },
+  "roles": {
+   "customs": "front",
+   "translate": "middle",
+   "wishlist": "middle",
+   "ledger": "middle",
+   "meters": "middle",
+   "documents": "middle",
+   "feed": "store",
+   "coupons": "partner",
+   "stream": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.71,
+ "fault_on": 1798321292.461,
+ "fault_off": 1798321308.461,
+ "surge": 1,
+ "restarts": 44,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

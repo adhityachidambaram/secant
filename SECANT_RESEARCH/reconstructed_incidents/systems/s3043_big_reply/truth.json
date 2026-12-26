@@ -1,0 +1,184 @@
+{
+ "run": "s3043_big_reply",
+ "kind": "big_reply",
+ "seed": 3043,
+ "part": "test 3",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pad": 1000000
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "documents",
+   "claims",
+   "ledger",
+   "loyalty",
+   "tickets",
+   "feed",
+   "customs",
+   "partner"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "feed": [],
+   "customs": [],
+   "partner": []
+  },
+  "roles": {
+   "tokens": "front",
+   "documents": "middle",
+   "claims": "middle",
+   "ledger": "middle",
+   "loyalty": "middle",
+   "tickets": "middle",
+   "feed": "store",
+   "customs": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.4,
+ "fault_on": 1798321175.122,
+ "fault_off": 1798321191.122,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

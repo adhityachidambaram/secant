@@ -1,0 +1,225 @@
+{
+ "run": "s3050_slow",
+ "kind": "slow",
+ "seed": 3050,
+ "part": "test 3",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.27717824781948536
+ },
+ "system": {
+  "names": [
+   "stream",
+   "returns",
+   "billing",
+   "warehouse",
+   "tax",
+   "tariffs",
+   "tokens",
+   "translate",
+   "reports",
+   "calendar"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "reports": [],
+   "calendar": []
+  },
+  "roles": {
+   "stream": "front",
+   "returns": "middle",
+   "billing": "middle",
+   "warehouse": "middle",
+   "tax": "middle",
+   "tariffs": "middle",
+   "tokens": "middle",
+   "translate": "middle",
+   "reports": "store",
+   "calendar": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.88,
+ "fault_on": 1798321252.862,
+ "fault_off": 1798321268.862,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,169 @@
+{
+ "run": "s3047_one_at_a_time",
+ "kind": "one_at_a_time",
+ "seed": 3047,
+ "part": "test 3",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_at_a_time": 0.10129579871758031
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "luggage",
+   "basket",
+   "audit",
+   "search",
+   "tax",
+   "billing",
+   "returns"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "returns",
+     0.6,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "tax": [],
+   "billing": [],
+   "returns": []
+  },
+  "roles": {
+   "mailer": "front",
+   "luggage": "middle",
+   "basket": "middle",
+   "audit": "middle",
+   "search": "middle",
+   "tax": "store",
+   "billing": "partner",
+   "returns": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.04,
+ "fault_on": 1798321214.918,
+ "fault_off": 1798321230.918,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

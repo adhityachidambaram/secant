@@ -1,0 +1,170 @@
+{
+ "run": "s3121_wrong_reply",
+ "kind": "wrong_reply",
+ "seed": 3121,
+ "part": "test 3",
+ "node": "suggestions",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "empty": true
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "seats",
+   "rates",
+   "tax",
+   "tariffs",
+   "profile",
+   "suggestions"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "profile": [],
+   "suggestions": []
+  },
+  "roles": {
+   "inventory": "front",
+   "seats": "middle",
+   "rates": "middle",
+   "tax": "middle",
+   "tariffs": "middle",
+   "profile": "store",
+   "suggestions": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.96,
+ "fault_on": 1798321974.652,
+ "fault_off": 1798321990.652,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

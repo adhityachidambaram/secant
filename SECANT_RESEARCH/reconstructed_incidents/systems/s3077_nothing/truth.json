@@ -1,0 +1,158 @@
+{
+ "run": "s3077_nothing",
+ "kind": "nothing",
+ "seed": 3077,
+ "part": "test 3",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "loyalty",
+   "readings",
+   "session",
+   "reports",
+   "planner",
+   "mailer",
+   "notify"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [],
+   "notify": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "readings": "middle",
+   "session": "middle",
+   "reports": "middle",
+   "planner": "middle",
+   "mailer": "store",
+   "notify": "store"
+  },
+  "says": {
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.94,
+ "fault_on": 1798321534.436,
+ "fault_off": 1798321550.436,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

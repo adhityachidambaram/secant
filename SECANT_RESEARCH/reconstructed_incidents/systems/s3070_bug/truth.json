@@ -1,0 +1,215 @@
+{
+ "run": "s3070_bug",
+ "kind": "bug",
+ "seed": 3070,
+ "part": "test 3",
+ "node": "ledger",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7840839463795218,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "stream",
+   "translate",
+   "mailer",
+   "audit",
+   "luggage",
+   "ledger",
+   "reports",
+   "search",
+   "coupons",
+   "media"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "search": [],
+   "coupons": [],
+   "media": []
+  },
+  "roles": {
+   "stream": "front",
+   "translate": "middle",
+   "mailer": "middle",
+   "audit": "middle",
+   "luggage": "middle",
+   "ledger": "middle",
+   "reports": "middle",
+   "search": "store",
+   "coupons": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.46,
+ "fault_on": 1798321456.6,
+ "fault_off": 1798321472.6,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

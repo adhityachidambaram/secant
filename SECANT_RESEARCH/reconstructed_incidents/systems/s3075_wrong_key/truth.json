@@ -1,0 +1,144 @@
+{
+ "run": "s3075_wrong_key",
+ "kind": "wrong_key",
+ "seed": 3075,
+ "part": "test 3",
+ "node": "readings",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "tax",
+   "checkin",
+   "billing",
+   "readings",
+   "planner",
+   "documents",
+   "settlement"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [],
+   "documents": [],
+   "settlement": []
+  },
+  "roles": {
+   "tax": "front",
+   "checkin": "middle",
+   "billing": "middle",
+   "readings": "middle",
+   "planner": "store",
+   "documents": "partner",
+   "settlement": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.67,
+ "fault_on": 1798321498.807,
+ "fault_off": 1798321514.807,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
