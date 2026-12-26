@@ -12,6 +12,7 @@ import duckdb
 
 from guardrails.redactor import SemanticRedactor
 from secant_court.bundle import quoted
+from secant_court.db import connect
 from secant_court.sqlguard import inspect
 
 from . import records, warehouse
@@ -31,7 +32,7 @@ def last_day(project: Project) -> str:
         days = [str(r.get("day"))[:10] for r in records.rows_of(project.at(project.runs))[0] if r.get("day")]
         if days:
             return max(days)
-    with duckdb.connect(str(project.at(project.warehouse)), read_only=True, config={"TimeZone": "UTC"}) as con:
+    with connect(str(project.at(project.warehouse)), read_only=True) as con:
         for name, kind in [(r[0], r[1]) for r in con.execute(f"DESCRIBE {quoted(project.report.reads)}").fetchall()]:
             if kind == "DATE" or kind.startswith("TIMESTAMP"):
                 return str(con.execute(f"SELECT MAX({quoted(name)}) FROM {quoted(project.report.reads)}").fetchone()[0])[:10]

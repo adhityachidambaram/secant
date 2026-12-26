@@ -11,6 +11,7 @@ from pathlib import Path
 import duckdb
 
 from secant_court.bundle import day_of, is_number, quoted
+from secant_court.db import connect
 
 from .project import ProjectError
 
@@ -33,7 +34,7 @@ class Copied:
 def copy(warehouse: Path, out: Path, tables: list[str], day: str, history_days: int, used_columns: set[str] | None, first: dict[str, str]) -> Copied:
     """used_columns: names any query uses, or None when a query takes all. first: {table: the column to put right after the day}."""
     done = Copied()
-    with duckdb.connect(config={"threads": 2, "memory_limit": "1GB", "TimeZone": "UTC"}) as con:
+    with connect(config={"threads": 2, "memory_limit": "1GB"}) as con:
         try:
             con.execute(f"ATTACH '{_path(warehouse)}' AS src (READ_ONLY)")
         except duckdb.Error as exc:

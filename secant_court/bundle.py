@@ -12,6 +12,7 @@ from guardrails.injection_guard import is_injection, may_instruct
 from guardrails.redactor import SemanticRedactor
 
 from . import clean, paths, telemetry
+from .db import connect
 from .context import RunContext
 from .files import read_json, read_json_lines
 from .status import normalise
@@ -277,7 +278,7 @@ class Bundle:
         """A separate read-only session on the one attached snapshot. Without a snapshot an empty stand-in is used,
         so tests that need data report NOT_TESTABLE instead of failing. Times with a zone are read in UTC, wherever this runs."""
         if self._db is None:
-            db = duckdb.connect(config={"threads": 2, "memory_limit": "1GB", "TimeZone": "UTC"})
+            db = connect(config={"threads": 2, "memory_limit": "1GB"})
             if self.has_snapshot:
                 db.execute(f"ATTACH '{str(self.path / 'snapshot.duckdb').replace(chr(39), chr(39) * 2)}' AS snap (READ_ONLY)")
             else:

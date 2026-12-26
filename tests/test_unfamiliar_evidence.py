@@ -12,6 +12,7 @@ from bench.scenarios import forge
 from ingest.anything import NotAnIncident, read_any
 from secant_court import court
 from secant_court.bundle import Bundle, BundleError, quoted
+from secant_court.db import connect, zone
 
 
 @pytest.fixture(scope="module")
@@ -36,7 +37,7 @@ def _edit(folder: Path, name: str, change) -> None:
 def test_times_with_a_zone_mean_the_same_everywhere(case, tmp_path, found, wanted):
     """The same rows in the column types of other warehouses give the same answer, on a computer in any time zone."""
     folder = _copy(case, tmp_path)
-    with duckdb.connect(str(folder / "snapshot.duckdb"), config={"TimeZone": "UTC"}) as con:
+    with connect(str(folder / "snapshot.duckdb")) as con:
         for table, column in con.execute("SELECT table_name, column_name FROM duckdb_columns() WHERE NOT internal AND data_type = ?", [found]).fetchall():
             if found == "VARCHAR" and con.execute(f"SELECT COUNT(*) FROM {quoted(table)} WHERE NOT regexp_matches({quoted(column)}, '^\\d{{4}}-\\d{{2}}-\\d{{2}}$')").fetchone()[0]:
                 continue
@@ -45,7 +46,7 @@ def test_times_with_a_zone_mean_the_same_everywhere(case, tmp_path, found, wante
     answer = court.investigate(folder)
     assert (answer["verdict"], answer["root"], answer["band"]) == (case[2]["verdict"], case[2]["root"], case[2]["band"]) == ("ROOT_CAUSE", case[1]["cause"], "HIGH")
     with Bundle(folder) as b:
-        assert b.con().execute("SELECT current_setting('TimeZone')").fetchone() == ("UTC",)
+        assert zone(b.con()) == "UTC"
 
 
 def _first(d: dict) -> str:
@@ -95,3 +96,13 @@ def test_reading_twice_into_one_folder_replaces_only_what_secant_made(tmp_path):
     with pytest.raises(NotAnIncident, match="already holds other files"):
         read_any(tmp_path / "in", tmp_path / "mine")
     assert [f.name for f in (tmp_path / "mine").iterdir()] == ["keep.txt"]
+
+
+def test_without_the_time_zone_extension_times_stay_in_utc(tmp_path):
+    """A computer without internet can't fetch DuckDB's time-zone extension; a connection must still open and read times as UTC."""
+    from secant_court.db import connect, zone
+    with connect(str(tmp_path / "x.duckdb")) as con:
+        con.execute("CREATE TABLE t (moment TIMESTAMPTZ)")
+        con.execute("INSERT INTO t VALUES ('2026-12-21 10:00:00+00')")
+        assert zone(con) == "UTC"
+        assert str(con.execute("SELECT moment::VARCHAR FROM t").fetchone()[0]).startswith("2026-12-21 10:00:00")

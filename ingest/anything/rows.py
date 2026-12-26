@@ -10,6 +10,7 @@ from pathlib import Path
 import duckdb
 
 from secant_court.bundle import day_of, is_number, quoted
+from secant_court.db import connect
 
 from .. import warehouse
 from .sources import Found
@@ -23,7 +24,7 @@ def copy_rows(found: Found, name_of: Callable[[str], str], out: Path, day: str) 
     problems: list[str] = []
     with tempfile.TemporaryDirectory(prefix="secant_rows_", ignore_cleanup_errors=True) as tmp:
         source = Path(tmp) / "source.duckdb"
-        with duckdb.connect(str(source), config={"TimeZone": "UTC"}) as con:
+        with connect(str(source)) as con:
             for number, (name, rows) in enumerate(found.tables.items()):
                 file = Path(tmp) / f"{number}.csv"
                 with file.open("w", encoding="utf-8", newline="") as f:
@@ -68,7 +69,7 @@ def tables_in(files: list[Path]) -> list[str]:
 
 def column_with(snapshot: Path, tables: list[str], day: str, total: float) -> str | None:
     """The column that adds up to the number in the alert on this day, which is the number the alert is about."""
-    with duckdb.connect(str(snapshot), read_only=True, config={"TimeZone": "UTC"}) as con:
+    with connect(str(snapshot), read_only=True) as con:
         for table in tables:
             columns = [(r[0], r[1]) for r in con.execute("SELECT column_name, data_type FROM duckdb_columns() WHERE table_name = ?", [table]).fetchall()]
             numbers = [n for n, kind in columns if is_number(kind)]
