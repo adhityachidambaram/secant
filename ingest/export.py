@@ -8,7 +8,6 @@ from datetime import date, datetime, timedelta
 from fnmatch import fnmatch
 from pathlib import Path, PurePosixPath
 
-import duckdb
 
 from guardrails.redactor import SemanticRedactor
 from secant_court.bundle import quoted

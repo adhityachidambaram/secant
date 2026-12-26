@@ -14,14 +14,14 @@ from secant_court.replay import near
 from secant_court.say import listed
 
 from ..project import ProjectError
-from . import lines, meaning
+from . import lines, meaning, spans
 from .columns import learn
 from .entities import Entities
 from .graph import Graph
 from .measurements import Measured, reference_totals
 from .recognise import Said, is_query, kind_of
 from .rows import column_with, copy_rows, tables_in
-from .sources import Record, open_all
+from .sources import Record, manifest, open_all
 from .times import moment
 
 _ENDED_WELL = re.compile(r"\b(succeeded|success|successfully|completed|finished|done)\b", re.I)
@@ -494,6 +494,8 @@ class _Reading:
             if len(tables := jobs.get(job, {}).get("outputs", [])) == 1:
                 measured.count(tables[0], day, rows)
         readings = measured.finish()
+        if self.found.samples:
+            readings = spans.readings_csv(self.found.samples, readings or "")
         jobs.setdefault(self.node, dict(inputs=[], outputs=[self.node], region=None, account=None, api=None))
         if not self.drawn:
             others = [j for j in jobs if j != self.node]
@@ -507,17 +509,30 @@ class _Reading:
         if "observed" in alert and (shown := [t for t in jobs[self.node]["outputs"] if t in from_rows]):  # the number stands in a table of the bundle: the report reads that table, and the table is judged like every other
             alert["node"] = self.node = f"report on {shown[0]}"
             jobs[self.node] = dict(inputs=shown, outputs=[], region=None, account=None, api=None)
-        for name, value in dict(jobs=jobs, runs=[{k: v for k, v in r.items() if k != "guessed"} for r in self.runs], changes=changes, metrics=metrics, ledger=ledger,
+        runs = [{k: v for k, v in r.items() if k != "guessed"} for r in self.runs]
+        if self._about_services(changes, from_rows):  # requests and service readings, and no job, table or change: the answer is a service, as in a bundle of traces and metrics
+            jobs, runs = {}, []
+            alert |= dict(kind="service", lineage="assumed")
+            if self.alert and (began := self.alert.when("start", "fired")) and began <= alert["fired_at"]:  # an alert that says when it began (Alertmanager's startsAt): the readings from then on are the incident
+                alert["started_at"] = began
+            self.assumed.append("the bundle holds requests and readings of services and no runs, tables or changes: it is read as a service incident")
+        for name, value in dict(jobs=jobs, runs=runs, changes=changes, metrics=metrics, ledger=ledger,
                                 past_incidents=self._past(), sql=self._queries(jobs), config=self.found.settings, alert=alert, alerts=self._other_alerts()).items():
             self._put(out / f"{name}.json", value)
         entries = self.entries if len(self.entries) <= _LINES_KEPT else [e for e in self.entries if e["level"] in ("WARN", "ERROR") or e["ts"][:10] == self.day][-_LINES_KEPT:]
         (out / "logs.jsonl").write_text("\n".join(json.dumps(self._masked(e)) for e in entries), encoding="utf-8")
         if readings:
             (out / "telemetry.csv").write_text(self._masked(readings), encoding="utf-8")
+        if self.found.spans:  # names, times and status numbers only: nothing a request said is kept
+            (out / "traces.jsonl").write_text("\n".join(json.dumps(s) for s in sorted(self.found.spans, key=lambda s: (s["start"], s["trace"]))) + "\n", encoding="utf-8")
+        self._put(out / "manifest.json", manifest(self.found))
         left = [f"{name}: {n} record(s) that fit no known kind" for name, n in self.unused.most_common(8) if n]
-        self._put(out / "source.json", dict(read=self.path.name, understood={k: len(v) for k, v in sorted(self.of.items())} | {"log lines": len(self.log), "commits": len(self.commits), "queries": len(self.found.queries)},
+        self._put(out / "source.json", dict(read=self.path.name, understood={k: len(v) for k, v in sorted(self.of.items())} | {"log lines": len(self.log), "commits": len(self.commits), "queries": len(self.found.queries), "spans": len(self.found.spans), "readings": len(self.found.samples)},
                                             assumed=list(dict.fromkeys([*self.assumed, *measured.assumed])), not_used=[*self.found.not_read, *left], left_over=sum(self.unused.values()), not_available=[*self.missing, *problems]))
         return out
+
+    def _about_services(self, changes: list[dict], rows: dict) -> bool:
+        return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)
 
     def _masked(self, value: Any) -> Any:
         return self.mask.redact_text(value) if isinstance(value, str) else self.mask.redact_payload(value)

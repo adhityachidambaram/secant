@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import io
 import json
 import re
+import tarfile
 import zipfile
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
@@ -14,13 +17,17 @@ from typing import Any
 
 import yaml
 
-from . import cloud, meaning
-from .times import STAMP
+from . import cloud, meaning, spans
+from .times import STAMP, moment
 
 LARGEST, MOST_FILES, DEEPEST = 50_000_000, 2_000, 12
+NESTED = 3  # archives inside archives, at most this deep
+# What became of each file. A file is never dropped without one of these.
+PROCESSED, PARTIAL, CORRUPTED, UNSUPPORTED, IRRELEVANT, MANUAL = "processed", "partially processed", "corrupted", "unsupported", "irrelevant", "needs a person"
 _TEXT = {"", ".log", ".txt", ".out", ".err", ".md", ".rst"}
 _CONFIG = {".toml", ".ini", ".cfg", ".conf", ".env", ".properties", ".tf", ".hcl"}
 _NO_NEWS = {"readme", "license", "licence", "contributing", "changelog"}
+_CODE = {".py", ".js", ".ts", ".java", ".go", ".sh", ".ps1", ".bat", ".rb", ".pl"}
 _SKIP = {".git", "__pycache__", "node_modules", ".venv", ".idea", ".vscode"}
 
 
@@ -44,95 +51,292 @@ class Found:
     settings: dict[str, Any] = field(default_factory=dict)
     not_read: list[str] = field(default_factory=list)
     notes: set[str] = field(default_factory=set)  # names of files a person wrote; they are no job
+    spans: list[dict] = field(default_factory=list)  # requests, in the shape secant_court/paths.py reads
+    samples: list[tuple[float, str, float]] = field(default_factory=list)  # readings: (time, <service>_<measure>, value)
+    files: dict[str, dict] = field(default_factory=dict)  # the ingestion manifest: one entry per file, with what became of it
+    seen: dict[str, str] = field(default_factory=dict)  # checksum of content: the first file that held it
+    repeated_spans: int = 0  # requests found more than once and kept once
+
+    def mark(self, name: str, status: str, kind: str = "", note: str = "", **more: Any) -> None:
+        entry = self.files.setdefault(name, dict(file=name))
+        entry.update({k: v for k, v in dict(status=status, kind=kind or entry.get("kind", ""), note=note, **more).items() if v not in (None, "")})
+        if status in (CORRUPTED, UNSUPPORTED, MANUAL) or status == PARTIAL:
+            self.not_read.append(f"{name}: {note or status}")
 
 
 def open_all(path: Path) -> Found:
     found = Found()
     for name, content, real in _files(path, found):
         _read(name, content, real, found)
+    kept: dict[tuple, dict] = {}
+    for one in found.spans:  # the same request exported twice, in one format or in two, counts once
+        kept.setdefault((one["trace"], one["service"], round(one["start"], 4), round(one["seconds"], 4)), one)
+    found.repeated_spans, found.spans = len(found.spans) - len(kept), list(kept.values())
     return found
 
 
+def manifest(found: Found) -> dict[str, Any]:
+    """Every file that was found, what it was taken for and what became of it, with a count of each outcome."""
+    files = sorted(found.files.values(), key=lambda f: f["file"])
+    counts = Counter(f.get("status", PROCESSED) for f in files)
+    return dict(statuses={k: counts.get(k, 0) for k in (PROCESSED, PARTIAL, CORRUPTED, UNSUPPORTED, IRRELEVANT, MANUAL)},
+                spans=len(found.spans), repeated_spans_dropped=found.repeated_spans, readings=len(found.samples), files=files)
+
+
+def _inner(name: str) -> str:
+    """The name a file has inside the archive that held it, which is the name it is read by: a//b.json is b.json. The manifest keeps the whole path."""
+    return name.rpartition("//")[2]
+
+
 def _files(path: Path, found: Found) -> Iterator[tuple[str, bytes, Path | None]]:
-    """(name inside the bundle, content, the real file). A zip is read in memory, so nothing it holds can be put anywhere else."""
-    if path.is_file() and path.suffix.lower() == ".zip":
-        yield from _zipped(path.name, path.read_bytes(), found)
-        return
+    """(name inside the bundle, content, the real file). Archives are read in memory, so nothing they hold can be put anywhere else."""
     if path.is_file():
         yield from _one(path.name, path, found)
         return
-    files = sorted(p for p in path.rglob("*") if p.is_file() and not _SKIP & set(p.relative_to(path).parts))
+    files = sorted(p for p in path.rglob("*") if p.is_file() and not p.is_symlink() and not _SKIP & set(p.relative_to(path).parts))
     found.repositories += [g.parent for g in (path / ".git", *path.glob("*/.git")) if g.exists()]
+    for link in (p for p in path.rglob("*") if p.is_symlink()):
+        found.mark(link.relative_to(path).as_posix(), MANUAL, "link", "a symbolic link is not followed")
     if len(files) > MOST_FILES:
         found.not_read.append(f"{len(files) - MOST_FILES} of {len(files)} files: more than one incident needs")
+        for file in files[MOST_FILES:]:
+            found.files[file.relative_to(path).as_posix()] = dict(file=file.relative_to(path).as_posix(), status=MANUAL, note="beyond the number of files read")
     for file in files[:MOST_FILES]:
         yield from _one(file.relative_to(path).as_posix(), file, found)
 
 
 def _one(name: str, file: Path, found: Found) -> Iterator[tuple[str, bytes, Path | None]]:
-    if file.stat().st_size > LARGEST and file.suffix.lower() not in (".duckdb", ".parquet"):
-        found.not_read.append(f"{name}: larger than {LARGEST // 1_000_000} MB")
-    elif file.suffix.lower() == ".zip":
-        yield from _zipped(name, file.read_bytes(), found)
-    elif file.suffix.lower() in (".duckdb", ".parquet"):
+    size = file.stat().st_size
+    if file.suffix.lower() in (".duckdb", ".parquet"):
         found.databases.append(file)
+        found.mark(name, PROCESSED, "database", bytes=size)
+    elif size > (most := 4 * LARGEST if kind_of(name, _head(file)) in ("zip", "tar", "tar.gz") else LARGEST):  # an archive may be as large as what it may unpack to
+        found.mark(name, MANUAL, "", f"larger than {most // 1_000_000} MB", bytes=size)
     else:
-        yield name, file.read_bytes(), file
+        yield from _unpacked_archive(name, file.read_bytes(), found, 0, file)
 
 
-def _zipped(name: str, content: bytes, found: Found) -> Iterator[tuple[str, bytes, Path | None]]:
+def _head(file: Path) -> bytes:
+    with file.open("rb") as f:
+        return f.read(512)
+
+
+def kind_of(name: str, content: bytes) -> str:
+    """What a file is, by its first bytes before its name: a misleading name changes nothing."""
+    lower = name.lower()
+    if content[:4] == b"PK\x03\x04":
+        return "zip"
+    if content[:2] == b"\x1f\x8b":
+        return "tar.gz" if lower.endswith((".tar.gz", ".tgz")) or _gz_holds_tar(content) else "gz"
+    if len(content) > 262 and content[257:262] == b"ustar":
+        return "tar"
+    return ""
+
+
+def _gz_holds_tar(content: bytes) -> bool:
+    try:
+        with gzip.GzipFile(fileobj=io.BytesIO(content)) as g:
+            head = g.read(512)
+        return len(head) > 262 and head[257:262] == b"ustar"
+    except (OSError, EOFError):
+        return False
+
+
+def _unpacked_archive(name: str, content: bytes, found: Found, depth: int, real: Path | None) -> Iterator[tuple[str, bytes, Path | None]]:
+    kind = kind_of(name, content)
+    if not kind:
+        yield name, content, real
+        return
+    if depth >= NESTED:
+        found.mark(name, MANUAL, kind, f"an archive nested more than {NESTED} deep is not opened", bytes=len(content))
+        return
+    if kind == "gz":
+        yield name, content, real  # one compressed file: _read opens it
+        return
+    entries = _zip_entries(name, content, found) if kind == "zip" else _tar_entries(name, content, found, kind)
+    if entries is None:
+        return
+    found.mark(name, PROCESSED, kind, bytes=len(content), holds=len(entries))
+    for inner, data in entries:
+        yield from _unpacked_archive(f"{name}//{inner}", data, found, depth + 1, None)
+
+
+def _safe(inner: str) -> bool:
+    """A name that stays inside the bundle: no absolute path, no step up, no drive letter."""
+    part = PurePosixPath(inner.replace("\\", "/"))
+    return bool(inner) and not part.is_absolute() and ".." not in part.parts and not re.match(r"^[A-Za-z]:", inner)
+
+
+def _zip_entries(name: str, content: bytes, found: Found) -> list[tuple[str, bytes]] | None:
     try:
         with zipfile.ZipFile(io.BytesIO(content)) as z:
             entries = [i for i in z.infolist() if not i.is_dir() and not _SKIP & set(PurePosixPath(i.filename).parts)]
+            unsafe = [i.filename for i in entries if not _safe(i.filename)]
+            for bad in unsafe:
+                found.mark(f"{name}//{bad}", MANUAL, "", "a path that leaves the archive is not read")
+            entries = [i for i in entries if _safe(i.filename)]
             if sum(i.file_size for i in entries) > 4 * LARGEST or len(entries) > MOST_FILES:
-                found.not_read.append(f"{name}: too large once unpacked")
-                return
-            for i in entries:
-                yield i.filename, z.read(i), None
-    except (zipfile.BadZipFile, RuntimeError, NotImplementedError) as exc:
-        found.not_read.append(f"{name}: {exc}")
+                found.mark(name, MANUAL, "zip", "too large once unpacked", bytes=len(content))
+                return None
+            return [(i.filename, z.read(i)) for i in entries]
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, EOFError, OSError) as exc:
+        found.mark(name, CORRUPTED, "zip", f"damaged archive: {exc}"[:160], bytes=len(content))
+        return None
+
+
+def _tar_entries(name: str, content: bytes, found: Found, kind: str) -> list[tuple[str, bytes]] | None:
+    try:
+        with tarfile.open(fileobj=io.BytesIO(content), mode="r:*") as t:
+            members, out, total = t.getmembers(), [], 0
+            for m in members:
+                if m.isdir():
+                    continue
+                if not m.isfile():
+                    found.mark(f"{name}//{m.name}", MANUAL, "", "links and devices in an archive are not followed")
+                    continue
+                if not _safe(m.name) or _SKIP & set(PurePosixPath(m.name).parts):
+                    found.mark(f"{name}//{m.name}", MANUAL, "", "a path that leaves the archive is not read") if not _safe(m.name) else None
+                    continue
+                total += m.size
+                if total > 4 * LARGEST or len(out) >= MOST_FILES:
+                    found.mark(name, MANUAL, kind, "too large once unpacked", bytes=len(content))
+                    return None
+                data = t.extractfile(m)
+                out.append((m.name, data.read() if data else b""))
+            return out
+    except (tarfile.TarError, OSError, EOFError) as exc:
+        found.mark(name, CORRUPTED, kind, f"damaged archive: {exc}"[:160], bytes=len(content))
+        return None
 
 
 def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
-    place = PurePosixPath(name)
-    if place.suffix.lower() == ".gz":
+    """Read one file by what it holds, and say in the manifest what became of it."""
+    place, size = PurePosixPath(_inner(name)), len(content)
+    found.mark(name, PROCESSED, bytes=size)
+    sum_ = hashlib.sha256(content).hexdigest()
+    if sum_ in found.seen:
+        found.mark(name, IRRELEVANT, "duplicate", f"same content as {found.seen[sum_]}")
+        return
+    found.seen[sum_] = name
+    if content[:2] == b"\x1f\x8b":  # compressed, whatever the name says
         try:
-            content, place = gzip.decompress(content)[:LARGEST], place.with_suffix("")
-        except (OSError, EOFError):
-            found.not_read.append(f"{name}: damaged")
+            with gzip.GzipFile(fileobj=io.BytesIO(content)) as g:
+                content = g.read(LARGEST + 1)
+        except (OSError, EOFError) as exc:
+            found.mark(name, CORRUPTED, "gz", f"damaged: {exc}"[:160])
             return
+        if len(content) > LARGEST:
+            content = content[:LARGEST]
+            found.mark(name, PARTIAL, "gz", f"only the first {LARGEST // 1_000_000} MB once unpacked were read")
+        place = place.with_suffix("") if place.suffix.lower() in (".gz", ".gzip") else place
     suffix, where = place.suffix.lower(), (*place.parent.parts, place.stem)
+    if content.startswith((b"Obj\x01",)):
+        found.mark(name, UNSUPPORTED, "avro", "Avro needs the fastavro package, which is not installed")
+        return
+    if content.startswith(b"PAR1"):
+        found.mark(name, UNSUPPORTED, "parquet", "a Parquet file under another name; rename it .parquet to have it read")
+        return
     if b"\0" in content[:4096] and not content.startswith((b"\xff\xfe", b"\xfe\xff")):
-        found.not_read.append(f"{name}: not text")
+        found.mark(name, UNSUPPORTED, "binary", "not text")
         return
-    text = content.decode("utf-16" if content.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig", "replace")
+    text, damaged = _decoded(content)
     if not text.strip():
+        found.mark(name, IRRELEVANT, "empty", "empty")
         return
-    if suffix in (".jsonl", ".ndjson") or (suffix in {".json", *_TEXT} and text.lstrip()[:1] in "{["):
-        if not _json(text, where, found):
-            found.texts.append((text, where)) if suffix in _TEXT else found.not_read.append(f"{name}: not valid JSON")
-    elif suffix in (".yaml", ".yml"):
+    before = (len(found.records), len(found.texts), len(found.spans), len(found.samples), len(found.not_read))
+    kind = _read_text(name, text, suffix, place, where, found)
+    if kind is None:
+        return
+    status = found.files[name]["status"]
+    if (len(found.records), len(found.texts), len(found.spans), len(found.samples), len(found.queries), len(found.settings)) == (*before[:4], len(found.queries), len(found.settings)) and kind not in ("query", "settings", "note"):
+        if status == PROCESSED:
+            found.mark(name, IRRELEVANT, kind, "nothing in it bears on an incident")
+        return
+    broken = len(found.not_read) > before[4] and status == PROCESSED
+    if damaged or broken:
+        found.mark(name, PARTIAL, kind, "some of it could not be read" if broken else "some characters were not valid text and were replaced")
+    else:
+        found.mark(name, status, kind, found.files[name].get("note", ""))
+
+
+def _decoded(content: bytes) -> tuple[str, bool]:
+    if content.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return content.decode("utf-16", "replace"), False
+    try:
+        return content.decode("utf-8-sig"), False
+    except UnicodeDecodeError:
+        try:
+            return content.decode("cp1252"), False  # Windows text, as old tools write it
+        except UnicodeDecodeError:
+            return content.decode("utf-8", "replace"), True
+
+
+def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: tuple[str, ...], found: Found) -> str | None:
+    """Returns the kind of file it was, or None when the manifest already says why it was not read."""
+    first = text.lstrip()[:1]
+    if spans.is_prometheus_text(text) and suffix not in (".csv", ".tsv", ".psv", ".yaml", ".yml"):
+        got = spans.prometheus_text(text, _scraped_at(text, place))
+        found.samples += got
+        if not got:
+            found.mark(name, MANUAL, "prometheus", "readings with no time and no service label")
+            return None
+        return "prometheus"
+    if suffix in (".jsonl", ".ndjson", ".json") or (first in ("{", "[") and suffix not in {".yaml", ".yml", ".csv", ".tsv", ".psv", ".sql", ".diff", ".patch", *_CONFIG, *_CODE}):
+        kind = _json(text, where, found)
+        if kind:
+            return kind
+        if suffix in _TEXT:
+            found.texts.append((text, where))
+            return "log"
+        found.mark(name, CORRUPTED, "json", "not valid JSON")
+        return None
+    if suffix in (".yaml", ".yml"):
         try:
             for part in yaml.safe_load_all(text):
                 walk(part, where, found)
+            return "yaml"
         except yaml.YAMLError:
-            found.not_read.append(f"{name}: not valid YAML")
-    elif suffix in (".csv", ".tsv", ".psv"):
-        rows = table_rows(text)
+            found.mark(name, CORRUPTED, "yaml", "not valid YAML")
+            return None
+    if suffix in (".csv", ".tsv", ".psv"):
+        try:
+            rows = table_rows(text)
+        except csv.Error as exc:
+            found.mark(name, CORRUPTED, "table", f"not a readable table: {exc}"[:160])
+            return None
         found.records += [Record({meaning.spelled(k): v for k, v in r.items() if k and v not in (None, "")}, where) for r in rows]
         found.tables["/".join(where)] = rows
-    elif suffix == ".sql":
+        return "table"
+    if suffix == ".sql":
         found.queries[place.stem] = text
-    elif suffix in (".diff", ".patch"):
+        return "query"
+    if suffix in (".diff", ".patch"):
         found.texts.append((text, (*where, "diff")))
-    elif suffix in _CONFIG:
-        found.settings[name] = text
-    elif suffix in _TEXT:
+        return "change"
+    if suffix in _CONFIG:
+        found.settings[_inner(name)] = text
+        return "settings"
+    if suffix in _TEXT:
         text = _fenced(_drawn_tables(text, where, found), where, found)
         if place.stem.lower() not in _NO_NEWS or meaning.place(where[:-1]) or STAMP.search(text):
             found.texts.append((text, where))
-    elif suffix not in (".py", ".js", ".java", ".go", ".sh"):
-        found.not_read.append(f"{name}: no reader for {suffix} files")
+            return "log"
+        found.mark(name, IRRELEVANT, "note", "a project file with nothing dated in it")
+        return None
+    if suffix in _CODE:
+        found.mark(name, MANUAL, "code", "code is never run; a person can read it")
+        return None
+    found.mark(name, UNSUPPORTED, suffix.lstrip(".") or "unknown", f"no reader for {suffix or 'files without an ending'}")
+    return None
+
+
+def _scraped_at(text: str, place: PurePosixPath) -> float | None:
+    """A scrape saved without timestamps: the time in a comment at the top, or in the file's name."""
+    for said in (*re.findall(r"^#.*?(" + STAMP.pattern + ")", text[:2000], re.M), *STAMP.findall(place.name.replace("_", " "))):
+        if at := moment(said if isinstance(said, str) else said[0]):
+            from datetime import datetime, timezone
+            return datetime.fromisoformat(at).replace(tzinfo=timezone.utc).timestamp()
+    return None
 
 
 def _fenced(text: str, where: tuple[str, ...], found: Found) -> str:
@@ -171,10 +375,9 @@ def table_rows(text: str) -> list[dict[str, str]]:
     return [dict(r) for r in csv.DictReader(io.StringIO(text.lstrip()), delimiter=mark)]
 
 
-def _json(text: str, where: tuple[str, ...], found: Found) -> bool:
+def _json(text: str, where: tuple[str, ...], found: Found) -> str | None:
     try:
-        walk(json.loads(text), where, found)
-        return True
+        return _parsed(json.loads(text), where, found)
     except ValueError:
         pass
     lines, bad = [], 0
@@ -184,11 +387,22 @@ def _json(text: str, where: tuple[str, ...], found: Found) -> bool:
         except ValueError:
             bad += 1
     if not lines or bad > len(lines):
-        return False
+        return None
     if bad:
         found.not_read.append(f"{'/'.join(where)}: {bad} broken line(s)")
-    walk(lines, where, found)
-    return True
+    return _parsed(lines, where, found)
+
+
+def _parsed(value: Any, where: tuple[str, ...], found: Found) -> str:
+    if got := spans.spans_in(value):
+        kind, requests = got
+        found.spans += requests
+        return kind
+    if (readings := spans.prometheus_json(value)) is not None:
+        found.samples += readings
+        return "prometheus"
+    walk(value, where, found)
+    return "json"
 
 
 def walk(value: Any, where: tuple[str, ...], found: Found, named: str | None = None) -> None:

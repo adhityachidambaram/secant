@@ -1,0 +1,169 @@
+"""Tracing and monitoring exports, untidy bundles, and what becomes of every file.
+
+The recordings in reconstructed_incidents/systems are written again in the formats real tools export (SECANT_RESEARCH/ingestion/formats.py); reading
+them back must give the engine the same requests and readings. SECANT_RESEARCH/ingestion/measure.py does this for every recording; here a few
+are checked, together with every kind of untidiness the messy bundle holds."""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "SECANT_RESEARCH/ingestion"))
+
+import formats  # noqa: E402
+from ingest.anything import spans as readers  # noqa: E402
+from ingest.anything.assemble import read_any  # noqa: E402
+from ingest.anything.sources import CORRUPTED, IRRELEVANT, MANUAL, PROCESSED, UNSUPPORTED, open_all  # noqa: E402
+from ingest.anything.times import moment  # noqa: E402
+
+SYSTEMS = ROOT / "SECANT_RESEARCH/reconstructed_incidents/systems"
+ONE = next(f for f in sorted(SYSTEMS.iterdir()) if f.name.endswith("_crashes"))
+
+
+def _requests(spans: list[dict]) -> Counter:
+    return Counter((s["service"], s["start"], s["seconds"], s["status"]) for s in spans)
+
+
+@pytest.fixture(scope="module")
+def written(tmp_path_factory) -> dict[str, Path]:
+    return formats.write_all(ONE, tmp_path_factory.mktemp("formats"))
+
+
+@pytest.mark.parametrize("name", ["otlp", "jaeger", "zipkin"])
+def test_every_request_comes_back_exactly_from_each_tracing_format(written, name):
+    want = [json.loads(x) for x in (ONE / "traces.jsonl").read_text(encoding="utf-8").splitlines()]
+    found = open_all(written[name])
+    assert _requests(found.spans) == _requests(want)
+    assert len({s["trace"] for s in found.spans}) == len({s["trace"] for s in want})
+
+
+def test_every_reading_comes_back_from_a_prometheus_scrape(written):
+    want = list(csv.DictReader((ONE / "telemetry.csv").open(encoding="utf-8")))
+    back = list(csv.DictReader(io.StringIO(readers.readings_csv(open_all(written["otlp"]).samples))))
+    assert len(back) == len(want)
+    for a, b in zip(want, back):
+        assert float(a["time"]) == pytest.approx(float(b["time"]), abs=1e-3)
+        assert {k: float(v) for k, v in a.items() if k != "time" and v != ""} == {k: float(v) for k, v in b.items() if k != "time" and v != ""}
+
+
+def test_nanoseconds_since_1970_are_read_without_losing_digits():
+    assert readers._seconds("1798310606550000001", 1e9) == 1798310606.55
+    one = dict(resourceSpans=[dict(resource=dict(attributes=[dict(key="service.name", value=dict(stringValue="a"))]),
+                                   scopeSpans=[dict(spans=[dict(traceId="t", spanId="s", startTimeUnixNano="1798310606550000000", endTimeUnixNano="1798310606550123000")])])])
+    assert readers.spans_in(one)[1][0]["seconds"] == 0.000123
+
+
+def test_an_error_without_a_status_number_counts_as_500_and_a_child_keeps_its_parent():
+    otlp = dict(resourceSpans=[dict(resource=dict(attributes=[dict(key="service.name", value=dict(stringValue="pay"))]),
+                                    scopeSpans=[dict(spans=[dict(traceId="t", spanId="b", parentSpanId="a", startTimeUnixNano="1", endTimeUnixNano="2", status=dict(code=2))])])])
+    got = readers.spans_in(otlp)[1][0]
+    assert (got["status"], got["parent"]) == (500, "a")
+    jaeger = dict(data=[dict(traceID="t", processes=dict(p1=dict(serviceName="pay")), spans=[dict(traceID="t", spanID="b", processID="p1", startTime=1, duration=5,
+                                                                                                   references=[dict(refType="CHILD_OF", spanID="a")], tags=[dict(key="error", value=True)])])])
+    got = readers.spans_in(jaeger)[1][0]
+    assert (got["status"], got["parent"], got["service"]) == (500, "a", "pay")
+
+
+def test_the_answer_of_the_prometheus_api_becomes_readings():
+    answer = dict(status="success", data=dict(resultType="matrix", result=[dict(metric=dict(__name__="http_errors_total", job="pay"), values=[[1798310606, "3"], [1798310607, "5"]])]))
+    assert readers.prometheus_json(answer) == [(1798310606.0, "pay_http-errors", 3.0), (1798310607.0, "pay_http-errors", 5.0)]
+
+
+@pytest.fixture(scope="module")
+def messy(tmp_path_factory) -> tuple[Path, dict]:
+    bundle = formats.messy(ONE, tmp_path_factory.mktemp("messy") / "bundle")
+    found = open_all(bundle)
+    return bundle, found
+
+
+def _status(found, name: str) -> str:
+    return found.files[name]["status"]
+
+
+def test_a_file_is_read_by_what_it_holds_and_not_by_its_name(messy):
+    _, found = messy
+    assert found.files["copy_of_screenshot_notes.txt"]["kind"] == "OpenTelemetry"  # a trace export called notes
+    assert found.files["dashboard.json"]["kind"] == "prometheus"  # a scrape called JSON
+    assert found.files["app.log"]["kind"] == "json" and _status(found, "app.log") == PROCESSED  # compressed, called plain text
+
+
+def test_the_same_content_twice_is_read_once_and_the_same_request_in_two_formats_counts_once(messy):
+    _, found = messy
+    assert _status(found, "screenshot_notes.txt") == IRRELEVANT and "same content" in found.files["screenshot_notes.txt"]["note"]
+    want = len((ONE / "traces.jsonl").read_text(encoding="utf-8").splitlines())
+    assert len(found.spans) == want and found.repeated_spans == 400  # the Zipkin and Jaeger copies inside the archive repeat 200 requests each
+
+
+def test_damaged_binary_unknown_empty_and_code_files_each_have_their_own_status(messy):
+    _, found = messy
+    assert _status(found, "traces_partial.json") == CORRUPTED
+    assert _status(found, "core.dump") == UNSUPPORTED
+    assert _status(found, "events.avro") == UNSUPPORTED and "fastavro" in found.files["events.avro"]["note"]
+    assert _status(found, "empty.log") == IRRELEVANT
+    assert _status(found, "restart.sh") == MANUAL
+
+
+def test_every_file_in_the_bundle_and_in_its_archives_is_in_the_manifest(messy):
+    bundle, found = messy
+    on_disk = {p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file()}
+    assert on_disk <= set(found.files)
+    statuses = {f["status"] for f in found.files.values()}
+    assert statuses <= {PROCESSED, "partially processed", CORRUPTED, UNSUPPORTED, IRRELEVANT, MANUAL}
+    inside = {n for n in found.files if n.startswith("support_bundle.tgz//")}
+    assert {"support_bundle.tgz//support/jaeger.json", "support_bundle.tgz//support/inner.zip", "support_bundle.tgz//support/inner.zip//zipkin/spans.json"} <= inside
+
+
+def test_archive_entries_that_leave_the_bundle_or_point_elsewhere_are_never_read(messy, tmp_path):
+    bundle, found = messy
+    for name in ("support_bundle.tgz///abs/path.json", "support_bundle.tgz//support/inner.zip//../../etc/escape.txt", "support_bundle.tgz//support/passwd"):
+        assert _status(found, name) == MANUAL
+    assert not any(p.name in ("escape.txt", "passwd") for p in bundle.parent.rglob("*"))  # nothing was unpacked to disk
+
+
+def test_archives_nested_too_deep_and_archives_that_unpack_to_too_much_are_left_to_a_person(messy):
+    _, found = messy
+    assert _status(found, "deep.zip//level4.zip//level3.zip//level2.zip") == MANUAL
+    assert _status(found, "small.zip") == MANUAL and "too large" in found.files["small.zip"]["note"]
+
+
+def test_a_damaged_archive_is_corrupted_and_the_rest_of_the_bundle_is_still_read(tmp_path):
+    (tmp_path / "broken.tar.gz").write_bytes(b"\x1f\x8b" + b"not really" * 10)
+    (tmp_path / "half.zip").write_bytes(b"PK\x03\x04" + b"\0" * 40)
+    (tmp_path / "zipkin.json").write_text(json.dumps(formats.zipkin([dict(trace="t", service="a", start=1798310606.5, seconds=0.1, status=200)])), encoding="utf-8")
+    found = open_all(tmp_path)
+    assert _status(found, "broken.tar.gz") == CORRUPTED and _status(found, "half.zip") == CORRUPTED
+    assert len(found.spans) == 1
+
+
+def test_times_written_on_another_clock_land_on_the_same_utc_moment():
+    assert moment("2026-12-27T00:13:26.550000+05:30") == moment("2026-12-26T18:43:26.55Z") == moment(1798310606.55)
+
+
+def test_a_raw_bundle_of_traces_metrics_logs_and_an_alert_becomes_a_service_incident(written, tmp_path):
+    out = read_any(written["jaeger"], tmp_path / "evidence")
+    alert = json.loads((out / "alert.json").read_text(encoding="utf-8"))
+    truth = json.loads((ONE / "truth.json").read_text(encoding="utf-8"))
+    assert alert["kind"] == "service" and moment(alert["started_at"]) == moment(truth["fault_on"])[:19]
+    assert json.loads((out / "jobs.json").read_text(encoding="utf-8")) == {} and json.loads((out / "runs.json").read_text(encoding="utf-8")) == []
+    assert len((out / "traces.jsonl").read_text(encoding="utf-8").splitlines()) == len((ONE / "traces.jsonl").read_text(encoding="utf-8").splitlines())
+    listed = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert listed["statuses"]["processed"] == 4 and listed["spans"] > 0 and listed["readings"] > 0
+
+
+def test_a_prometheus_scrape_without_timestamps_takes_the_time_it_names():
+    text = "# scraped at 2026-12-26T18:43:26Z\n# TYPE up gauge\nup{job=\"pay\"} 1\n"
+    assert readers.prometheus_text(text, 1798310606.0) == [(1798310606.0, "pay_up", 1.0)]
+
+
+def test_ini_settings_that_start_with_a_bracket_stay_settings(tmp_path):
+    (tmp_path / "app.conf").write_text("[database]\npool = 10\n", encoding="utf-8")
+    (tmp_path / "logs.log").write_text("2026-12-26T18:43:26Z ERROR pay timeout\n", encoding="utf-8")
+    found = open_all(tmp_path)
+    assert found.settings["app.conf"].startswith("[database]") and _status(found, "app.conf") == PROCESSED

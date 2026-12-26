@@ -1,0 +1,141 @@
+{
+ "same rows, seeds 2000-2137": {
+  "systems": 138,
+  "formats": {
+   "otlp": {
+    "same": 138,
+    "different": 0
+   },
+   "jaeger": {
+    "same": 138,
+    "different": 0
+   },
+   "zipkin": {
+    "same": 138,
+    "different": 0
+   }
+  },
+  "different": []
+ },
+ "same rows, seeds 1-1999": {
+  "systems": 548,
+  "formats": {
+   "otlp": {
+    "same": 548,
+    "different": 0
+   },
+   "jaeger": {
+    "same": 548,
+    "different": 0
+   },
+   "zipkin": {
+    "same": 548,
+    "different": 0
+   }
+  },
+  "different": []
+ },
+ "speed, tgz, 20 recordings": {
+  "shape": "tgz",
+  "recordings": 20,
+  "seconds": 0.54,
+  "records": 96091,
+  "spans": 14191,
+  "readings": 51132,
+  "files": 241,
+  "statuses": {
+   "processed": 121,
+   "partially processed": 0,
+   "corrupted": 0,
+   "unsupported": 0,
+   "irrelevant": 120,
+   "needs a person": 0
+  },
+  "peak_rss_mb": 123,
+  "records_per_second": 177946,
+  "bundle_mb": 1.9
+ },
+ "speed, tgz, 160 recordings": {
+  "shape": "tgz",
+  "recordings": 160,
+  "seconds": 4.27,
+  "records": 757299,
+  "spans": 114415,
+  "readings": 395434,
+  "files": 1921,
+  "statuses": {
+   "processed": 961,
+   "partially processed": 0,
+   "corrupted": 0,
+   "unsupported": 0,
+   "irrelevant": 960,
+   "needs a person": 0
+  },
+  "peak_rss_mb": 505,
+  "records_per_second": 177353,
+  "bundle_mb": 15.0
+ },
+ "speed, otlp, 230 recordings": {
+  "shape": "otlp",
+  "recordings": 230,
+  "seconds": 1.31,
+  "records": 169904,
+  "spans": 169904,
+  "readings": 0,
+  "files": 1,
+  "statuses": {
+   "processed": 1,
+   "partially processed": 0,
+   "corrupted": 0,
+   "unsupported": 0,
+   "irrelevant": 0,
+   "needs a person": 0
+  },
+  "peak_rss_mb": 447,
+  "records_per_second": 129698,
+  "bundle_mb": 49.5
+ },
+ "speed, prom, 280 recordings": {
+  "shape": "prom",
+  "recordings": 280,
+  "seconds": 3.07,
+  "records": 694062,
+  "spans": 0,
+  "readings": 694062,
+  "files": 1,
+  "statuses": {
+   "processed": 1,
+   "partially processed": 0,
+   "corrupted": 0,
+   "unsupported": 0,
+   "irrelevant": 0,
+   "needs a person": 0
+  },
+  "peak_rss_mb": 375,
+  "records_per_second": 226079,
+  "bundle_mb": 47.7
+ },
+ "whole path, otlp, seeds 2000-2137": {
+  "healthy": {
+   "cases": 12,
+   "right": 0,
+   "named_and_right": 0,
+   "named_and_wrong": 9,
+   "not_named": 3
+  },
+  "kinds never learned": {
+   "cases": 24,
+   "right": 10,
+   "named_and_right": 10,
+   "named_and_wrong": 14,
+   "not_named": 0
+  },
+  "known kinds": {
+   "cases": 102,
+   "right": 95,
+   "named_and_right": 95,
+   "named_and_wrong": 7,
+   "not_named": 0
+  }
+ }
+}
