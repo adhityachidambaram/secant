@@ -41,11 +41,11 @@ def test_failures_after_an_answer_as_quick_as_ever_point_nowhere_new():
     assert ways["store"].spoiled == 0.0
 
 
-def test_signs_not_yet_trained_count_with_their_starting_weight_and_the_shipped_weights_stay_as_they_are():
+def test_signs_not_yet_trained_count_for_nothing_and_the_shipped_weights_stay_as_they_are():
     learned = signs._learned()["weights"]
     w = dict(zip(signs.NAMES, signs.weights()))
     assert all(name not in learned for name in signs.UNLEARNED)
-    assert all(w[name] == start for name, start in signs.UNLEARNED.items())
+    assert all(w[name] == 0.0 for name in signs.UNLEARNED) and not set(signs.UNLEARNED) & set(signs.PLAIN)
     assert all(w[name] == learned[name] for name in learned)
 
 

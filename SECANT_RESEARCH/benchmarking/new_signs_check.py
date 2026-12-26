@@ -1,5 +1,5 @@
 """Do the two signs added after the last training change anything on the learning recordings? The shipped weights are used as they are; the new
-signs count with their starting weight, or not at all. Learning seeds only.
+signs count with their starting weight, or not at all (as shipped since the third test). Learning seeds only.
 
 python SECANT_RESEARCH/benchmarking/new_signs_check.py rows/own_learn_v2.json"""
 from __future__ import annotations
@@ -14,14 +14,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "benchmarking")]
 import train_ranker as tr  # noqa: E402
-from secant_court.signs import NAMES, UNLEARNED, weights  # noqa: E402
+from secant_court.signs import NAMES, STARTING, weights  # noqa: E402
 
 
 def main() -> None:
     rows = [r for r in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")) if r["source"] == "systems" and r["has"] == "all"]
     assert all(int(r["case"][1:5]) < 2000 for r in rows), "learning recordings only"
-    with_new = np.array(weights())
-    without = np.array([0.0 if n in UNLEARNED else w for n, w in zip(NAMES, with_new)])
+    without = np.array(weights())
+    with_new = np.array([STARTING.get(n, w) for n, w in zip(NAMES, without)])
     sure = json.loads((ROOT.parent / "secant_court/signs.json").read_text(encoding="utf-8"))["sure_from"]
     out = {}
     for name, w in (("without the new signs", without), ("with them", with_new)):

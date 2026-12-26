@@ -29,7 +29,7 @@ from bench.stats import mcnemar, wilson  # noqa: E402
 from secant_court.paths import Span, follow, span  # noqa: E402
 from secant_court.said import listen  # noqa: E402
 from secant_court.stops import called  # noqa: E402
-from secant_court.signs import NAMES, UNLEARNED, failing, may_be_certain, signs  # noqa: E402
+from secant_court.signs import NAMES, STARTING, UNLEARNED, failing, may_be_certain, signs  # noqa: E402
 from secant_court.telemetry import Telemetry, also_known, baro, levels, order_by_rule, read, speaks, split_name  # noqa: E402
 
 SHOP = ("cpu_burn", "dependency_slow", "rate_limit", "lock_wait", "cache_miss_storm", "schema_dropped_column", "traffic_surge", "memory_leak", "permission_revoked", "busy_day")
@@ -37,7 +37,7 @@ KEPT = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
 STRENGTHS = (0.05, 0.02, 0.01, 0.005, 0.002, 0.001)
 OWN, OWN_WEIGHT = ("systems", "shop", "shop variations"), 3.0  # the recordings made here, against one of the public ones
 MEANING = {"silent": 6.0, "no longer reached": 6.0, "late after answering": 6.0, "loses time": 6.0, "failures begin here": 6.0, "short jump, twice the next": 6.0, "asks and is refused": 12.0, "alone is refused": 6.0, "refuses everybody": 6.0, "reached by nobody": 6.0, "alone does not reach another": 12.0, "asks a living one in vain": 6.0,
-           "went down": 6.0, "first to go down or come up": 6.0, "came up again": 3.0, **UNLEARNED}
+           "went down": 6.0, "first to go down or come up": 6.0, "came up again": 3.0, **STARTING}
 WANTED, LEAST_WANTED = 0.98, 0.95  # of the services named with certainty have to be right: on average over the families, and in each of them, so that a large one cannot hide a small one
 LOWEST = 0.94  # the first test had 93% right where the left-out cases had promised 98%, so the limit does not go below the one of then
 FAMILIES = {"systems": "new kinds of fault", "systems, known kinds": "known kinds of fault", "shop": "shop", "shop variations": "shop"}  # all others are public recordings

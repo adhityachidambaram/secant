@@ -34,9 +34,10 @@ NAMES = ("own rise", "own rise, bare", "typical wait", "slowest wait", "wait gai
          "reached by nobody", "alone does not reach another", "alone is refused", "refuses everybody", "asks a living one in vain",
          "asks again and again", "answers, then its asker fails")
 SURE_AT_LEAST = 0.98  # chosen on the learning recordings with each kind of fault left out in turn: from 0.94, three of 365 named with certainty were wrong; from 0.98, one of 327
-UNLEARNED = {"asks again and again": 6.0, "answers, then its asker fails": 6.0}  # signs added after the last training: they count as much as the signs whose meaning is as plain, until training sees them
+STARTING = {"asks again and again": 6.0, "answers, then its asker fails": 6.0}  # where training starts for the two signs added after the last training
+UNLEARNED = {name: 0.0 for name in STARTING}  # until training gives them a weight they count for nothing: on the third test they gained no answer and lost one
 PLAIN = ("own rise, bare", "slowest wait, bare", "silent", "own errors", "blame ends here", "failures begin here", "loses time", "late after answering",
-         "short jump, twice the next", "went down", "came up again", "reached by nobody", "alone does not reach another", "alone is refused", "refuses everybody", "asks again and again")  # what shows at the service itself; without one of them it is named, but never with certainty
+         "short jump, twice the next", "went down", "came up again", "reached by nobody", "alone does not reach another", "alone is refused", "refuses everybody")  # what shows at the service itself; without one of them it is named, but never with certainty
 JUMPS = ("cpu",)  # a service that was just started again, with a new version or after a crash, works hard for a moment
 SILENT = "readings"  # the measure that stands for a service whose readings stopped; its level is the share that is missing
 
