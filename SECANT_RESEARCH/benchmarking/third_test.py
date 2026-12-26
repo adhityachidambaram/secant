@@ -1,0 +1,103 @@
+"""Scores the third final test (seeds 3000 on). Run once, after SECANT_RESEARCH/third_test_plan.md was written and the recording made.
+
+  product  --code <repo>   each recording as a raw bundle through read_any and investigate, with the code of <repo> (this one, or the one before the change)
+  rows     --rows <file>   the learned ranking alone, from `train_ranker.py look --final` rows, for every strategy of the plan
+
+python SECANT_RESEARCH/benchmarking/third_test.py product --code . --out SECANT_RESEARCH/reports/third_test_product_chosen.json"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+SYSTEMS = HERE / "reconstructed_incidents/systems"
+THIRD = ("hangs_some", "big_reply", "slow_writes", "flapping")
+LEARNED = Path.home() / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
+SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
+
+
+def group(truth: dict) -> str:
+    return "healthy" if not truth["node"] else "C brand-new kinds" if truth["kind"] in THIRD else "kinds of the second test" if truth["kind"] in SEEN_IN_TEST_2 else "A known kinds"
+
+
+def recordings() -> list[Path]:
+    return [f for f in sorted(SYSTEMS.iterdir()) if f.name[:2] == "s3" and (f / "truth.json").exists() and json.loads((f / "truth.json").read_text(encoding="utf-8"))["seed"] >= 3000]
+
+
+def _one(job: tuple[str, Path]) -> dict:
+    code, folder = job
+    sys.path[:0] = [code, str(Path(code) / "SECANT_RESEARCH/ingestion")]
+    import formats
+    from ingest.anything.assemble import read_any
+    from secant_court import court
+    truth = json.loads((folder / "truth.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as tmp:
+        answer = court.investigate(read_any(formats.write_all(folder, Path(tmp) / "made")["otlp"], Path(tmp) / "evidence"))
+    root = (answer.get("root") or "").rpartition(":")[2]
+    sure = answer.get("verdict") == "LIKELY_CAUSE" and str(answer.get("band", "")).upper() == "HIGH"
+    return dict(case=folder.name, kind=truth["kind"], group=group(truth), right=bool(truth["node"]) and root in {truth["node"], *truth["also"]}, named=answer.get("verdict") == "LIKELY_CAUSE",
+                root=root, verdict=answer.get("verdict"), confidence=answer.get("confidence"), sure=sure)
+
+
+def product(code: str, out: Path) -> None:
+    with ProcessPoolExecutor(3) as pool:
+        found = list(pool.map(_one, [(str(Path(code).resolve()), f) for f in recordings()]))
+    result = {}
+    for g in ("A known kinds", "kinds of the second test", "C brand-new kinds", "healthy"):
+        mine = [f for f in found if f["group"] == g]
+        result[g] = dict(cases=len(mine), right=sum(f["right"] for f in mine), named_and_wrong=sum(f["named"] and not f["right"] for f in mine), nothing_named=sum(not f["named"] for f in mine),
+                         sure=sum(f["sure"] for f in mine), sure_and_wrong=sum(f["sure"] and not f["right"] for f in mine))
+    kinds = defaultdict(Counter)
+    for f in found:
+        kinds[f["kind"]].update(cases=1, right=f["right"], named_and_wrong=f["named"] and not f["right"])
+    result["by kind"] = {k: dict(v) for k, v in sorted(kinds.items())}
+    out.write_text(json.dumps(dict(result=result, cases=found), indent=1), encoding="utf-8")
+    print(json.dumps(result, indent=1))
+
+
+def rows(file: Path, out: Path) -> None:
+    sys.path[:0] = [str(HERE.parent), str(HERE / "benchmarking")]
+    import numpy as np
+    import train_ranker as tr
+    from secant_court.signs import NAMES, UNLEARNED, weights
+    from strategies import GUARDS, familiar_patterns, guard, nearest, reach_of
+    every = [r for r in json.loads(file.read_text(encoding="utf-8")) if r["source"] == "systems" and r["has"] == "all"]
+    test = [r for r in every if int(r["case"][1:5]) >= 3000]
+    learned = [r for r in json.loads(LEARNED.read_text(encoding="utf-8")) if r["speaks"] and r["right"] and r["has"] == "all"]
+    seen, cloud = familiar_patterns(learned), nearest(learned)
+    reach = reach_of(cloud)
+    shipped = np.array(weights())
+    variants = {"without the new signs": np.array([0.0 if n in UNLEARNED else w for n, w in zip(NAMES, shipped)]), "with the new signs": shipped}
+    result = {}
+    for vname, w in variants.items():
+        for gname in GUARDS:
+            c = defaultdict(Counter)
+            for r in test:
+                names, belief = tr.ranked(r, w)
+                truth = json.loads((SYSTEMS / r["case"] / "truth.json").read_text(encoding="utf-8"))
+                g, right = group(truth), bool(r["right"]) and tr.place(names, r["right"]) == 1
+                sure = guard(gname, r, names, belief, seen, cloud, reach) if gname != "as shipped" else tr.certain(r, names, belief, 0.94)
+                c[g].update(cases=1, right=right, sure=sure, sure_and_wrong=sure and not right)
+            result[f"{vname}, {gname}"] = {g: dict(v) for g, v in sorted(c.items())}
+    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    for k, v in result.items():
+        print(k, json.dumps(v))
+
+
+def main() -> None:
+    ask = argparse.ArgumentParser()
+    ask.add_argument("step", choices=("product", "rows"))
+    ask.add_argument("--code", default=".")
+    ask.add_argument("--rows", type=Path)
+    ask.add_argument("--out", type=Path, required=True)
+    a = ask.parse_args()
+    product(a.code, a.out) if a.step == "product" else rows(a.rows, a.out)
+
+
+if __name__ == "__main__":
+    main()

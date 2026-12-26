@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from math import log
 
 from guardrails.injection_guard import is_injection
 
@@ -12,6 +13,7 @@ from .said import Said, listen
 from .telemetry import LEAD_SECONDS, Reading, rank, seconds, split_name
 
 LISTED = 5
+SPEAKS, DOUBLED = 0.5, log(2)  # a cause is named only where the learned signs give one service more than half, or one of its measures at least doubled
 WORTH_NAMING = 0.05  # of the belief: a service whose readings look usual is still listed from here on
 
 
@@ -43,8 +45,11 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     if not clear:
         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
-    finding = Finding("LIKELY_CAUSE" if lead else "INSUFFICIENT_EVIDENCE", lead, LEAD if clear else BELOW_MEDIUM - 0.05 * (not out),
+    shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
+    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear else BELOW_MEDIUM - 0.05 * (not out),
                       missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
+    if lead and not shows:
+        finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
     if case.places:
         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
     finding.open_reasons.append("no recorded change, so the place is known and the reason is not")

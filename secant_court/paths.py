@@ -13,7 +13,7 @@ import statistics
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from math import isfinite
+from math import isfinite, log
 from typing import Iterable
 
 FILE = "traces.jsonl"
@@ -62,6 +62,8 @@ class Path:
     closed: float = 0.0  # of the failures, those where it refuses all of its several askers
     in_vain: tuple[tuple[str, float], ...] = ()  # whom it alone usually asks and no longer reaches, each with the share of the failures
     slower: bool = False  # its own work takes clearly longer than usual
+    repeats: float = 0.0  # how many times more often than usual it asks one service in one request, in logarithms, where it is at least three times
+    spoiled: float = 0.0  # of the failures, those that begin at an asker just after this one answered, where its answers became far quicker than usual
 
 
 def span(record: dict) -> Span | None:
@@ -178,6 +180,17 @@ def follow(spans: Iterable[Span], since: float) -> dict[str, Path]:
         begins[s.service] += 1
         if s.refused and id(s) in askers:
             turned_away[askers[id(s)], s.service] += 1
+    spoiled = Counter()
+    quick = {n for n in own_now if len(own.get(n, [])) >= ENOUGH and len(own_now[n]) >= ENOUGH and statistics.median(own_now[n]) <= statistics.median(own[n]) / 2}
+    for s, asked in after:
+        if s.failed and asked and not any(c.failed for c in asked) and asked[-1].service in quick and not (s.refused or s.status in TOO_MANY):
+            spoiled[asked[-1].service] += 1
+    repeats = {}
+    for asker, now in _per_request(after).items():
+        usual_counts = _per_request(before).get(asker, {})
+        rise = max((log(n / usual_counts[c]) for c, n in now.items() if usual_counts.get(c)), default=0.0)
+        if rise >= log(3) and spans_of[asker] >= ENOUGH:
+            repeats[asker] = rise
     bad = missed + turned_away
     missing, shut, cut, refused, closed, denied = (Counter() for _ in range(6))
     in_vain: dict[str, dict[str, int]] = defaultdict(dict)
@@ -201,7 +214,17 @@ def follow(spans: Iterable[Span], since: float) -> dict[str, Path]:
     names = {s.service for t in ordered for s in t}
     return {n: Path(of(gained.get(n, 0.0), time), of(lost.get(n, 0.0), time), of(begins[n], failures), of(missing[n], failures), of(refused[n], failures),
                     of(shut[n], failures), of(cut[n], failures), of(denied[n], failures), of(closed[n], failures),
-                    tuple((other, of(count, failures)) for other, count in in_vain[n].items()), gained.get(n, 0.0) > 0) for n in names}
+                    tuple((other, of(count, failures)) for other, count in in_vain[n].items()), gained.get(n, 0.0) > 0, repeats.get(n, 0.0), of(spoiled[n], failures)) for n in names}
+
+
+def _per_request(walked: list[tuple[Span, list[Span]]]) -> dict[str, dict[str, float]]:
+    """How often a service asks each other one in one of its requests, on average, counting only the requests in which it asks it."""
+    count, requests = defaultdict(Counter), defaultdict(Counter)
+    for s, asked in walked:
+        found = Counter(c.service for c in asked)
+        count[s.service].update(found)
+        requests[s.service].update(found.keys())
+    return {a: {c: n / requests[a][c] for c, n in found.items()} for a, found in count.items()}
 
 
 def _others(asker: str, asked: str, served: Counter, bad: Counter) -> str:

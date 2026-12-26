@@ -61,11 +61,17 @@ class Node(Service):
             with self.turn:
                 time.sleep(self.fault["one_at_a_time"])
                 found = self.work_on(path, trace, key)
+        if self.fault.get("pad") and found:
+            found = {**found, "pad": "x" * self.fault["pad"]}
         return {} if self.fault.get("empty") else found
 
     def work_on(self, path: str, trace: str, key: str) -> dict:
         f = self.fault
         time.sleep(self.work * self.rng.uniform(0.7, 1.5) + f.get("slow", 0) * self.rng.uniform(0.7, 1.3))
+        if self.rng.random() < f.get("hang", 0):
+            time.sleep(service.WAIT * 1.5)
+        if (cycle := f.get("flap")) and time.time() % (2 * cycle) < cycle:
+            raise Refused(503, "service unavailable")
         if "pattern" in f:
             re.match(f["pattern"], "a" * f["length"] + "!")
         if "leak" in f:
@@ -105,6 +111,7 @@ class Node(Service):
             if item % 2:
                 self.sql("SELECT price, left_over FROM items WHERE id = ?", item % 200)
             else:
+                time.sleep(self.fault.get("slow_writes", 0) * self.rng.uniform(0.7, 1.3))
                 self.sql("INSERT INTO orders (id, item) SELECT coalesce(max(id), 0) + 1, ? FROM orders", item % 200)
             return {"ok": True}
         except sqlite3.Error as why:
