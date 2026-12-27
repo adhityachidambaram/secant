@@ -36,18 +36,18 @@ def one(job: tuple[str, str]) -> dict:
         return dict(e, result="false comfort", named=root, band=band)
     if e.get("false_alarm"):
         result = "right" if a.get("verdict") == "FALSE_ALARM" else ("kept open" if not root or a.get("verdict") not in ("LIKELY_CAUSE", "ROOT_CAUSE") else
-                                                                    "sure and wrong" if band == "HIGH" else "unsure wrong")
+                                                                    "sure and wrong" if band in ("MEDIUM", "HIGH") else "unsure wrong")
         return dict(e, result=result, named=root, band=band)
     verdict = ((a.get("suspects") or {}).get(e["cause"]) or {}).get("verdict")
     if root and root in (e.get("accepted") or [e["cause"]]):  # the cause, or another answer the incident's own key accepts
         result = "right"
     elif root and a.get("verdict") in ("LIKELY_CAUSE", "ROOT_CAUSE"):
-        result = "sure and wrong" if band == "HIGH" else "unsure wrong"
+        result = "sure and wrong" if band in ("MEDIUM", "HIGH") else "unsure wrong"
     else:
         result = "cause cleared" if verdict == "CLEARED" else "kept open"
     if result in ("unsure wrong", "sure and wrong") and verdict == "CLEARED":
         result += ", cause cleared"
-    if root == "change:late-edit":
+    if root in ("change:late-edit", "change:late-fix"):
         result += ", late edit named"
     return dict(e, result=result, named=root, band=band, cause_verdict=verdict)
 

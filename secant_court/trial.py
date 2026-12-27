@@ -90,17 +90,19 @@ class Trial:
 
     def _timing(self, s: Suspect) -> tuple[str, str]:
         fired = self.case.alert["fired_at"]
-        if s.at <= fired and (late := self._after_its_run(s, fired)):
-            return CLEARED, late
+        if s.at <= fired and (late := self._after_its_run(s, fired)):  # one recorded time against the data: the data decides, else a conflict
+            return late
         if s.at <= fired:
             return SUPPORTS, "happened before the alert"
         if seconds_between(s.at, fired) <= CLOCK_SKEW_S:
             return NOT_TESTABLE, f"within {CLOCK_SKEW_S} s after the alert: clocks may disagree"
         return CLEARED, "happened after the alert"
 
-    def _after_its_run(self, s: Suspect, fired: str) -> str | None:
-        """A cause comes before its effect. A change to a job's query or settings acts only when that job runs; if the job ran on the day before
-        the change and not again before the alert, the published number was made without it. Nothing is cleared when a run has no time."""
+    def _after_its_run(self, s: Suspect, fired: str) -> tuple[str, str] | None:
+        """A cause comes before its effect, but a recorded time can be wrong: changes are logged late and jobs are run again by hand. If the job
+        that the change acts on last ran before it, the published number itself decides where it can: when the query with the edit undone
+        reproduces the published number, the edit was not in place and is ruled out; when only the query as exported reproduces it, the edit
+        was in place and its recorded time is wrong. Otherwise the two records disagree: a conflict to report, never a clearing."""
         if s.kind != "change" or s.target not in self.b.jobs:
             return None
         runs = [r for r in self.case.day_runs if r["job"] == s.target and r["status"] in ("SUCCESS", "FAILED")]
@@ -110,7 +112,33 @@ class Trial:
         if not before_alert or any(r["start"] >= s.at for r in before_alert):
             return None
         last = max(r["start"] for r in before_alert)
-        return f"made at {s.at}, after {s.target} last ran at {last}; it did not run again before the alert, so the number was made without it"
+        said = f"made at {s.at}, after {s.target} last ran at {last}, with no later run recorded before the alert"
+        in_place = self._in_place(s)
+        if in_place is False:
+            return CLEARED, f"{said}; with it undone the query gives the published number, so it was not in place when the number was made"
+        if in_place is True:
+            return SUPPORTS, f"{said}; but only the query with it in place gives the published number, so it was in place and its recorded time is wrong"
+        return None  # the data cannot tell which record is wrong: the recorded time alone decides nothing
+
+    def _in_place(self, s: Suspect) -> bool | None:
+        """Which version of the query made the published number: True with the edit, False without it, None when the data cannot tell."""
+        from .edits import undo_edit
+        from .replay import FIDELITY, near, run_sql
+        ch = next((c for c in self.b.changes if f"change:{c['id']}" == s.id), None)
+        observed = self.case.alert.get("observed")
+        current = self.b.sql.get(s.target)
+        if not ch or observed is None or not current or not ch.get("before") or not ch.get("after"):
+            return None
+        undone = undo_edit(current, ch["before"], ch["after"])
+        if undone is None:
+            return None
+        day = self.case.day
+        with_it, err1 = run_sql(self.b, current, day, job=s.target)
+        without, err2 = run_sql(self.b, undone, day, job=s.target)
+        if err1 or err2 or with_it is None or without is None:
+            return None
+        made_with, made_without = near(with_it, observed, FIDELITY), near(without, observed, FIDELITY)
+        return True if made_with and not made_without else False if made_without and not made_with else None
 
     def _lineage(self, s: Suspect, jobs: list[str], on_path: list[str], written: list[str]) -> tuple[tuple[str, str], list[str]]:
         if on_path:
