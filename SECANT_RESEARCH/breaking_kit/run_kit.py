@@ -7,6 +7,7 @@ A case expects either a service to be named (any of `services`), or that no caus
   sure and wrong    a cause named with band HIGH that is not an expected one
   unsure and wrong  a cause named, not with band HIGH, that is not an expected one
   missed            nothing named where the evidence names a cause
+  change not listed the right service, but a change made to it just before the fault is not listed beside it (round 2)
   incomplete        two causes at once, and only one of them named or listed (counted since the second kit; the first kit's
                     published run counted this as a pass)
 A case built to break Secant is meant to fail sometimes: a kit that passes everything is too easy.
@@ -51,6 +52,8 @@ def one(job: tuple[str, str]) -> dict:
     result = "pass" if ok else ("sure and wrong" if sure else "unsure and wrong" if named else "missed")
     if ok and e.get("both") and not set(e["services"]) <= mentioned | {root}:
         result = "incomplete"
+    if ok and e.get("change") and e["change"] not in mentioned:
+        result = "change not listed"
     out = dict(case=folder.name, gap=exp["gap"], source=exp["source"], result=result, named=root or None, sure=sure, verdict=answer.get("verdict"),
                confidence=answer.get("confidence"), expected=e)
     if e.get("both"):
@@ -73,11 +76,11 @@ def main() -> None:
     for r in got:
         by[r["gap"]][r["result"]] += 1
         by["ALL"][r["result"]] += 1
-    summary = {g: dict(cases=sum(c.values()), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "crashed")}) for g, c in sorted(by.items())}
+    summary = {g: dict(cases=sum(c.values()), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed")}) for g, c in sorted(by.items())}
     x.out.write_text(json.dumps(dict(summary=summary, cases=got), indent=1), encoding="utf-8")
-    print(f"{'gap':40s} cases pass  sure-wrong unsure-wrong missed incomplete crashed")
+    print(f"{'gap':40s} cases pass  sure-wrong unsure-wrong missed incomplete no-chg crashed")
     for g, s in summary.items():
-        print(f"{g:40s} {s['cases']:5d} {s['pass']:4d} {s['sure and wrong']:11d} {s['unsure and wrong']:12d} {s['missed']:6d} {s['incomplete']:10d} {s['crashed']:7d}")
+        print(f"{g:40s} {s['cases']:5d} {s['pass']:4d} {s['sure and wrong']:11d} {s['unsure and wrong']:12d} {s['missed']:6d} {s['incomplete']:10d} {s['change not listed']:7d} {s['crashed']:7d}")
     print()
     for r in got:
         if r["result"] != "pass":

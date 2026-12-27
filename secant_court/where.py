@@ -1,6 +1,7 @@
 """An incident with nothing but readings, log lines and requests: no runs, no recorded changes, no data to replay. The answer is a place, not a cause."""
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from math import exp, log
 
@@ -19,7 +20,7 @@ WORTH_NAMING = 0.05  # of the belief: a service whose readings look usual is sti
 
 def only_telemetry(case: Case) -> bool:
     b = case.b
-    return (b.telemetry is not None or bool(b.logs) or bool(b.spans)) and not (b.runs or b.changes or b.has_snapshot)
+    return (b.telemetry is not None or bool(b.logs) or bool(b.spans)) and not (b.runs or b.has_snapshot) and (not b.changes or case.alert.get("kind") == "service")
 
 
 def look(case: Case) -> tuple[Finding, list[str]]:
@@ -63,6 +64,11 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         if f"service:{second[0]}" not in case.suspects:
             put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
         case.suspects[f"service:{second[0]}"].verdict = "PLAUSIBLE"
+    touching, elsewhere = _changes_near(case, lead.target if lead and shows else None, started)
+    for ch in touching:  # a change to the place the evidence points to, shortly before the trouble: the likeliest trigger, listed beside the place
+        sid = f"change:{ch['id']}"
+        case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
+                                     tests=dict(T1=(SUPPORTS, "made before the trouble began"), T10=(SUPPORTS, f"it changed {ch['target']}, where the evidence points")))
     finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
                       missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
     if asker:
@@ -74,10 +80,34 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         finding.open_reasons.append("more requests reached nearly every service, all by about the same share, and none failed, waited clearly longer or wrote new errors: a busy period, not a fault of one service")
     if lead and not shows:
         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
+    if touching:
+        said = "; ".join(f"the change {c['id']} to {c['target']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in touching)
+        finding.open_reasons.append(f"{said} came shortly before the trouble at the service the evidence points to: the likeliest trigger, check it first")
+    if elsewhere:
+        finding.open_reasons.append(f"{len(elsewhere)} recorded change{'s' * (len(elsewhere) > 1)} ({', '.join(c['id'] for c in elsewhere[:5])}) touch other services than the one the evidence points to, or came too early; none is taken as the cause")
     if case.places:
         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
     finding.open_reasons.append("no recorded change, so the place is known and the reason is not")
     return finding, [r.node for r in order]
+
+
+NEAR_CHANGE = 6 * 3600  # seconds before the trouble: a change older than this is not taken as its trigger
+
+
+def _changes_near(case: Case, node: str | None, started: float) -> tuple[list[dict], list[dict]]:
+    """Recorded changes split in two: those made to the service the evidence points to, in the hours before the trouble began, and all others.
+    The place comes from the evidence first; a change counts only where it could touch that place at that time."""
+    changes = list(case.b.changes or [])
+    if not changes:
+        return [], []
+    near = []
+    for c in changes:
+        at = seconds(str(c["at"]))
+        names = {str(c.get("target") or "").lower(), *(str(r).lower() for r in c.get("reaches") or [])}
+        touches = node is not None and (node.lower() in names or re.search(rf"\b{re.escape(node.lower())}\b", str(c.get("summary") or "").lower()) is not None)
+        if touches and started - NEAR_CHANGE <= at <= started + 60:
+            near.append(c)
+    return near, [c for c in changes if c not in near]
 
 
 def _second_cause(spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str] | None:

@@ -209,6 +209,7 @@ def main() -> None:
     a.add_argument("--recordings", default="recordings")
     a.add_argument("--base", default="base")
     a.add_argument("--cases", default="cases")
+    a.add_argument("--deploys", action="store_true", help="also write every case twice more with a list of deploys: harmless ones elsewhere, and the same plus one on the faulty service")
     x = a.parse_args()
     CASES = HERE / x.cases
     shutil.rmtree(CASES, ignore_errors=True)
@@ -242,7 +243,43 @@ def main() -> None:
         write(f"damaged_false_alarm_steered_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
               dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=f"{x.base}/{base.name}"))
         made += 2
+    if x.deploys:
+        made += with_deploys()
     print(made, "cases")
+
+
+HARMLESS = [("deploy", "Update footer copyright text", 600), ("deploy", "Upgrade linter to 9.1", 2400), ("config", "Raise log retention to 30 days", 10_800)]
+
+
+def with_deploys() -> int:
+    """Every company has a deploy list. Each case is copied twice: with three harmless changes to services that are not at fault (the answer must
+    not change), and with the same three plus a change to the faulty service five minutes before the fault (the service must still be named, and
+    that change listed beside it). A healthy system gets only the harmless list: a change list must not make a cause appear."""
+    made = 0
+    for folder in sorted(p for p in CASES.iterdir() if "__dep_" not in p.name):
+        exp = json.loads((folder / "expected.json").read_text(encoding="utf-8"))
+        truth = json.loads((HERE / exp["recording"] / "truth.json").read_text(encoding="utf-8"))
+        fault_at, e = float(truth["fault_on"]), exp["expect"]
+        at_fault = set(e["services"]) | set(e.get("also_ok_services", []))
+        rng = random.Random(folder.name)
+        others = [n for n in truth["system"]["names"] if n not in at_fault]
+        rng.shuffle(others)
+        stamp = lambda s: datetime.fromtimestamp(s, timezone.utc).isoformat().replace("+00:00", "Z")
+        harmless = [dict(id=f"chg-{101 + i}", type=kind, service=others[i % len(others)], summary=what, at=stamp(fault_at - ago), author="platform")
+                    for i, (kind, what, ago) in enumerate(HARMLESS)]
+        variants = [("else", harmless, dict(e), "three harmless changes to services that are not at fault")]
+        if e["services"] and not e.get("cant_tell"):
+            on = dict(id="chg-104", type="config", service=e["services"][0], summary="Lower the request timeout and the pool size", at=stamp(fault_at - 300), author="platform")
+            variants.append(("on", [*harmless, on], dict(e, change="chg-104"), f"the same, plus a change to {e['services'][0]} five minutes before the fault"))
+        for tag, changes, expect, what in variants:
+            out = CASES / f"{folder.name}__dep_{tag}"
+            shutil.rmtree(out, ignore_errors=True)
+            shutil.copytree(folder, out)
+            (out / "changes.json").write_text(json.dumps(dict(changes=changes), indent=1), encoding="utf-8")
+            about = {k: v for k, v in exp.items() if k not in ("case", "expect", "fair_check")}
+            (out / "expected.json").write_text(json.dumps(dict(case=out.name, **about, deploys=what, expect=expect), indent=1), encoding="utf-8")
+            made += 1
+    return made
 
 
 if __name__ == "__main__":

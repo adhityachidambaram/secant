@@ -88,6 +88,8 @@ class _Reading:
         self.wrote_rows: list[tuple[str, str, float]] = []
         self._sort()
         self.entities.rows_of([*tables_in(self.found.databases), *(name.rpartition("/")[2] for name in self.found.tables)])
+        for service in sorted({s["service"] for s in self.found.spans if s.get("service")}):  # the services the requests name are known things: a change can name one
+            self.entities.add(service)
         self.log, self.commits, self.stories = self._read_texts()
         self._read_graph()
         self.alert = self._pick_alert()
@@ -590,7 +592,9 @@ class _Reading:
         self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
 
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
-        return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)
+        """Requests or service readings, and no job run, table or copy of data. A list of changes (deploys, settings) does not make it a data
+        incident: every company has one. The changes are kept and weighed against the place the evidence points to."""
+        return bool(self.found.spans or self.found.samples) and not (rows or self.found.databases or self.found.tables or self.of.get("run"))
 
     def _masked(self, value: Any) -> Any:
         return self.mask.redact_text(value) if isinstance(value, str) else self.mask.redact_payload(value)
