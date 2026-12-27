@@ -16,9 +16,10 @@ These packages are installed from PyPI:
 | Starlette | BSD-3-Clause | Comes with FastAPI |
 | uvicorn | BSD-3-Clause | Web server |
 | httpx | BSD-3-Clause | Only when a language model is called |
+| fastavro | MIT | Avro files in incident bundles |
+| NumPy | BSD-3-Clause | Finding when an incident began, from readings alone; benchmark and training |
 | pytest | MIT | Tests only |
 | ruff | MIT | Style check only |
-| NumPy | BSD-3-Clause | Benchmark and training only |
 | scikit-learn | BSD-3-Clause | Isolation forest as a baseline, in the benchmark only |
 
 The console in `web/` is built from `frontend/` with these packages from npm. Their code is part of the built files, and every licence text is in [web/licences.txt](web/licences.txt):

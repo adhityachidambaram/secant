@@ -16,8 +16,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEMS = ROOT / "reconstructed_incidents/systems"
 ONE = r'''
-import json, resource, sys, tempfile, time
+import json, sys, tempfile, time
 from pathlib import Path
+
+
+def peak_mb():
+    try:
+        import resource
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    except ImportError:
+        import ctypes
+        from ctypes import wintypes as w
+        class Memory(ctypes.Structure):
+            _fields_ = [("cb", w.DWORD), ("faults", w.DWORD), ("peak", ctypes.c_size_t), *((f"other{i}", ctypes.c_size_t) for i in range(7))]
+        kernel, found = ctypes.WinDLL("kernel32"), Memory(cb=ctypes.sizeof(Memory))
+        kernel.GetCurrentProcess.restype = w.HANDLE
+        kernel.K32GetProcessMemoryInfo.argtypes = [w.HANDLE, ctypes.POINTER(Memory), w.DWORD]
+        if not kernel.K32GetProcessMemoryInfo(kernel.GetCurrentProcess(), ctypes.byref(found), found.cb):
+            raise OSError("Windows did not say how much memory was used")
+        return found.peak / 1024 ** 2
+
+
 code, folder = sys.argv[1], Path(sys.argv[2])
 sys.path[:0] = [code, code + "/SECANT_RESEARCH/ingestion"]
 import formats
@@ -30,7 +49,7 @@ with tempfile.TemporaryDirectory() as tmp:
     t1 = time.perf_counter(); answer = court.investigate(evidence)
     t2 = time.perf_counter()
 print(json.dumps(dict(bytes=size, read_seconds=round(t1 - t0, 3), investigate_seconds=round(t2 - t1, 3),
-                      peak_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024, 1), verdict=answer.get("verdict"))))
+                      peak_mb=round(peak_mb(), 1), verdict=answer.get("verdict"))))
 '''
 
 
@@ -45,9 +64,11 @@ def main() -> None:
     folders = [f for f in sorted(SYSTEMS.iterdir()) if (f / "truth.json").exists() and low <= json.loads((f / "truth.json").read_text())["seed"] <= high][::a.every]
     rows = []
     for f in folders:
-        done = subprocess.run([sys.executable, "-I", "-c", ONE, a.code, str(f)], capture_output=True, text=True, timeout=300)
+        done = subprocess.run([sys.executable, "-P", "-c", ONE, a.code, str(f)], capture_output=True, text=True, timeout=300)
         rows.append(dict(case=f.name, **json.loads(done.stdout.strip().splitlines()[-1])) if done.returncode == 0 else dict(case=f.name, failed=done.stderr[-200:]))
     ok = [r for r in rows if "failed" not in r]
+    if not ok:
+        raise SystemExit(f"no recording could be measured: {rows[0]['failed'] if rows else 'none has such a seed'}")
     q = lambda key, p: round(statistics.quantiles([r[key] for r in ok], n=100)[p - 1], 3) if len(ok) > 1 else None
     result = dict(seeds=a.seeds, every=a.every, recordings=len(rows), failed=len(rows) - len(ok),
                   bundle_kb=dict(median=round(statistics.median(r["bytes"] for r in ok) / 1024, 1), largest=round(max(r["bytes"] for r in ok) / 1024, 1)),
