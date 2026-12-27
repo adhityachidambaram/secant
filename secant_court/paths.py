@@ -299,6 +299,47 @@ def calls_between(spans: Iterable[Span]) -> list[tuple[str, str, int]]:
     return sorted(((a, b, n) for (a, b), n in found.items() if n >= ENOUGH and a != b), key=lambda x: (-x[2], x[0], x[1]))
 
 
+ASKS_AGAIN = 0.15  # of a service's requests, now and as a rise on before: twice the largest rise of any healthy learning recording (0.07)
+
+
+def asks_again(spans: Iterable[Span], since: float) -> dict[str, float]:
+    """The services that now, in clearly more of their requests than before, ask one callee again after it has already answered well
+    (a retry follows a failure; asking again after a good answer is the service's own doing: a cache that emptied, a loop that asks twice).
+    Each with the share of its requests in which it does so now."""
+    traces: dict[str, list[Span]] = defaultdict(list)
+    for s in spans:
+        traces[s.trace].append(s)
+    ordered = [sorted(found, key=lambda s: (s.start, -s.seconds)) for found in traces.values()]
+    earlier, later = [t for t in ordered if t[0].start < since], [t for t in ordered if t[0].start >= since]
+    if len(earlier) < ENOUGH or len(later) < ENOUGH:
+        return {}
+    calls = Counter((s.service, c.service) for s, asked in _walk(earlier, Counter()) for c in asked)
+    calls = Counter({pair: n for pair, n in calls.items() if n >= ENOUGH})
+
+    def again(asked: list[Span]) -> bool:
+        answered = set()
+        for c in sorted(asked, key=lambda c: c.start):
+            if c.service in answered:
+                return True
+            if not c.failed:
+                answered.add(c.service)
+        return False
+
+    def share(walked) -> dict[str, tuple[int, int]]:
+        found: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+        for s, asked in walked:
+            found[s.service][0] += again(asked)
+            found[s.service][1] += 1
+        return found
+    before, after = share(_walk(earlier, calls)), share(_walk(later, calls))
+    out = {}
+    for n, (k, m) in after.items():
+        kb, mb = before.get(n, (0, 0))
+        if m >= ENOUGH and mb >= ENOUGH and k / m >= ASKS_AGAIN and k / m - kb / mb >= ASKS_AGAIN:
+            out[n] = round(k / m, 2)
+    return out
+
+
 def tells(paths: dict[str, Path] | None) -> bool:
     """Is there anything in the requests that points somewhere?"""
     return any(max(p.gained, p.late, p.begins, p.missing, p.cut, p.stalls, p.spoils) >= 1 / 3 or p.asks for p in (paths or {}).values())

@@ -8,7 +8,7 @@ from guardrails.injection_guard import is_injection
 
 from .case import SUPPORTS, Case, Suspect
 from .decide import BELOW_MEDIUM, LEAD, Finding
-from .paths import Path, follow
+from .paths import Path, asks_again, follow
 from .said import Said, listen
 from .telemetry import LEAD_SECONDS, Reading, grows, rank, seconds, split_name
 
@@ -47,8 +47,15 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
     shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
-    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear else BELOW_MEDIUM - 0.05 * (not out),
+    again = {} if shows or not out else asks_again(b.spans, started)
+    asker = next(iter(again)) if len(again) == 1 and f"service:{next(iter(again))}" in case.suspects else None
+    if asker:  # one service alone now asks a callee again after a good answer: the extra load starts there
+        lead, shows = case.suspects[f"service:{asker}"], True
+    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
                       missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
+    if asker:
+        finding.open_reasons.append(f"named because {asker} alone now asks a callee again after a good answer in {again[asker]:.0%} of its requests, more than before, "
+                                    "so the extra load starts there; the readings alone would not name it, so it is not certain")
     if lead and not shows:
         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
     if case.places:

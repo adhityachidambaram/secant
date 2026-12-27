@@ -111,3 +111,18 @@ def test_secant_s_own_fix_first_and_the_team_s_template_only_where_the_court_has
     used = chosen_remedy(escalate, template)
     assert used.proposed_change == template.proposed_change and used.only_if.startswith("The evidence does not settle") and "logs" in used.only_if
     assert chosen_remedy(escalate, None) is None
+
+
+def test_a_service_that_asks_again_after_a_good_answer_is_found_and_a_retry_after_a_failure_is_not():
+    from secant_court.paths import Span, asks_again
+    def made(again_from: int, status: int) -> list:
+        spans = []
+        for i in range(40):
+            t = float(i)
+            spans.append(Span(f"t{i}", "front", t, 0.05, id=f"a{i}"))
+            spans.append(Span(f"t{i}", "store", t + 0.01, 0.005, status=status if i >= again_from else 200, id=f"b{i}", parent=f"a{i}"))
+            if i >= again_from and i % 3 == 0:  # one request in three asks the store again
+                spans.append(Span(f"t{i}", "store", t + 0.02, 0.005, status=200, id=f"c{i}", parent=f"a{i}"))
+        return spans
+    assert set(asks_again(made(20, 200), 20.0)) == {"front"}
+    assert asks_again(made(20, 500), 20.0) == {}  # asking again after a failure is a retry
