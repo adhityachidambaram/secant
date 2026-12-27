@@ -1,4 +1,5 @@
 {
+  "what_this_is": "Simple comparison models trained on latency features only, scored with one incident held out at a time. They are not Secant, and Secant was not run on LEMMA-RCA.",
   "dataset": "LEMMA-RCA (Product_Review_Preprocessed)",
   "incidents": [
     "20210517",
@@ -44,5 +45,11 @@
       "anomaly_rate_pct": 1.0,
       "flagged_points": 2000
     }
-  }
+  },
+  "most_common_service": {
+    "service": "Book_Info_product",
+    "share": 0.5,
+    "note": "Always guessing this one service scores this accuracy; a model has learned something only if it beats it. Read from the Random Forest confusion matrix: 100,000 of the 200,000 points are Book_Info_product."
+  },
+  "reading": "None of the three models did better than always guessing Book_Info_product; the Random Forest confusion matrix shows it guessed that service for every point."
 }

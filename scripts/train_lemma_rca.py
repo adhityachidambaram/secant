@@ -54,7 +54,7 @@ def main():
 
     print(f"Loaded {len(df)} rows across {df['incident'].nunique()} incidents. Classes: {class_names}")
 
-    # 1. Supervised Service/Component Classification (5-fold Stratified CV)
+    # 1. Comparison models, not Secant: guess the service from latency features alone (one incident held out at a time)
     clf_models = {
         "Logistic Regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, class_weight="balanced")),
         "Random Forest": RandomForestClassifier(n_estimators=50, random_state=42, class_weight="balanced", n_jobs=-1),
@@ -101,13 +101,19 @@ def main():
         "Isolation Forest (1%)": {"anomaly_rate_pct": round(float(iso_pred.mean() * 100), 2), "flagged_points": int(iso_pred.sum())},
     }
 
+    counts = np.bincount(y, minlength=len(class_names))
+    most = int(counts.argmax())
     summary = {
+        "what_this_is": ("Simple comparison models trained on latency features only, scored with one incident held out at a time. "
+                         "They are not Secant, and Secant was not run on LEMMA-RCA."),
         "dataset": "LEMMA-RCA (Product_Review_Preprocessed)",
         "incidents": sorted(df["incident"].unique().tolist()),
         "samples_evaluated": int(len(df)),
         "classes": class_names,
         "classification_models": cls_results,
         "anomaly_detection": anom_results,
+        "most_common_service": {"service": class_names[most], "share": round(float(counts[most] / counts.sum()), 4),
+                                "note": "Always guessing this one service scores this accuracy; a model has learned something only if it beats it."},
     }
     (OUT_DIR / "results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
@@ -122,10 +128,12 @@ def main():
     plt.bar(x - w, accs, w, label="Accuracy", color="#1565c0")
     plt.bar(x, precs, w, label="Precision (Macro)", color="#ef6c00")
     plt.bar(x + w, f1s, w, label="F1-Score (Macro)", color="#2e7d32")
+    share = summary["most_common_service"]["share"]
+    plt.axhline(share, color="#555555", ls="--", lw=1, label=f"Always guessing {class_names[most]} ({share:.2f})")
     plt.ylim(0, 1.1)
     plt.xticks(x, names)
     plt.ylabel("Score")
-    plt.title("LEMMA-RCA: Service/Component Classification Performance")
+    plt.title("Simple comparison models on LEMMA-RCA latency only (not Secant)")
     plt.legend()
     plt.tight_layout()
     plt.savefig(GRAPHS_DIR / "lemma_rca_model_comparison.png", dpi=180)
@@ -134,7 +142,7 @@ def main():
     # Graph 2: Confusion Matrix for Best Model
     plt.figure(figsize=(6, 5))
     plt.imshow(best_cm, cmap="Blues")
-    plt.title(f"LEMMA-RCA Confusion Matrix ({best_name})")
+    plt.title(f"{best_name} on latency only (not Secant)")
     plt.colorbar()
     tick_marks = np.arange(len(class_names))
     plt.xticks(tick_marks, class_names, rotation=20, ha="right")
@@ -157,7 +165,7 @@ def main():
     plt.scatter(sub_anom.index, sub_anom["Latency"], color="#d32f2f", s=20, zorder=4, label="3-Sigma Anomaly")
     plt.xlabel("Time Step (First 2,000 samples)")
     plt.ylabel("Latency")
-    plt.title(f"LEMMA-RCA Incident Timeline & Anomaly Detection ({first_inc})")
+    plt.title(f"LEMMA-RCA incident {first_inc}: raw latency with a simple 3-sigma rule (not Secant)")
     plt.legend()
     plt.tight_layout()
     plt.savefig(GRAPHS_DIR / "lemma_rca_incident_timeline.png", dpi=180)
