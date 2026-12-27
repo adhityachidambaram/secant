@@ -1,8 +1,9 @@
-# Phase 9: research acquisition cycles (design; nothing scheduled yet)
+# Phase 9: research acquisition cycles (partly running: finding candidates only)
 
 - The acquisition scripts already exist and run by hand: `SECANT_RESEARCH/acquisition_scripts/` (`fetch.py` with retries, checksums and a resumable manifest; `get_datasets.py`, `get_papers.py`, `get_postmortems.py`, `get_status_feeds.py`, `inspect_repositories.py`).
 - What is missing is the cycle: running them on a schedule and turning what they find into tests, never into silent changes.
-- A schedule is set up from the main chat as a scheduled task. This file is what such a task would do. It is not running.
+- Running since 27 December 2026: a daily scheduled task, set up from the main chat, at 5:09 PM IST. It finds public incidents, datasets, papers and projects and notes them as candidates in the project's memory (`secant-research.md`). It downloads nothing, registers nothing and changes no code.
+- Still done by hand: the downloads, checksums, licence checks and registration below (steps 1 to 3), and turning a candidate into a test (step 4).
 
 ## One cycle
 1. Fetch new records only:
@@ -29,4 +30,4 @@
 - Nothing from a fetched file is run or installed.
 
 ## Not done
-- No cycle has been scheduled or run here.
+- The full cycle (fetch, check, register, turn into tests) has not been scheduled or run; only the search for candidates runs on its schedule. Phase 9 is not complete.
