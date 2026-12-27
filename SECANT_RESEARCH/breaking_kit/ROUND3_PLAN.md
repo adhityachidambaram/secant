@@ -11,3 +11,41 @@ once (5.2), the ledger never doubted (3.6), a busy healthy system accused (2.5),
   renamed so nothing can be compared (make_h7.py).
 - **Proved wrong if:** any `renamed` case still ends in "no incident" (false comfort); or any `plain` case changes its answer; or the full
   test suite or the 2,352 older outage cases change.
+
+## Hypothesis 8: fewer healthy days, less certainty (written before its fresh cases were scored)
+- **Change:** when a third or more of the earlier days in the range the evidence covers are missing from the statistics of the tables on the
+  path, no answer is given at HIGH.
+- **Fresh test:** warehouse incidents on seed 9315 with at least six earlier days, as built and with every other earlier day removed from the
+  table statistics, the ledger and the run history (make_h8.py).
+- **Proved wrong if:** in `thin` a HIGH answer is still wrong; or right answers fall; or any `plain` answer changes, band included.
+
+## Changed order after examiner report 3 (written 20:45 UTC, before round 3's fresh outages were recorded)
+Round 2 found the place far more often, but sure-and-wrong answers rose from 11 to 21 of 253, so the score stayed level. My own test showed none
+because it counted only HIGH as sure (the examiner counts MEDIUM too) and because every fault started where it showed. Fix 8 is set aside: the
+current version was never sure and wrong on thin history in its fresh test, so there was nothing to measure.
+
+### Hypothesis 9: sure only with a reason the trouble started there
+- **Change:** a service located by its symptoms is named at LOW. MEDIUM needs a reason of its own: its own error lines that do not quote
+  another service, its own work time grown in requests where every service it asks answered well, or a change to it that its own words do not
+  contradict.
+
+### Hypothesis 10: a deploy close in time is a suspect, not the cause
+- **Change:** a change to the located service is named as the cause only if no error line of that service states another reason, or its words
+  agree with them. With several changes in the window, or a change whose time is missing, hours off or a few minutes late, the one whose words
+  agree with the service's own error lines is named; the time alone names none.
+
+### Hypothesis 11: one recorded time does not clear a change
+- **Change:** a change recorded after its job's last run is no longer ruled out. It is marked as a conflict between records and ranked behind
+  suspects without one.
+
+### Hypothesis 12: a faulty monitor
+- **Change:** when no service shows trouble and a change to the alerting or monitoring itself came shortly before the alert, that change is
+  named at LOW as the likely reason the alert fired.
+
+### The fresh test for all four
+- New recordings on seeds 30301 to 30303 and plain faults on 34001 to 34011, each case with the round 2 deploy versions plus: a harmless
+  deploy to the faulty service ten minutes before; a harmless and a guilty one together; the guilty one with its time three hours off, missing,
+  or three minutes late (make_cases.py --deploys --round3). Live scenarios already include faults that start in one service and show in another.
+- **Judged against main (eca814e) and round 2.** "Sure" means MEDIUM or HIGH, as the examiner counts it.
+- **Proved wrong if:** sure-and-wrong answers across all versions are not below round 2's and main's; or right answers fall below round 2's
+  in the round 2 versions; or the older outage tests or the warehouse guards get worse.

@@ -4,8 +4,8 @@ python SECANT_RESEARCH/breaking_kit/run_kit.py [--code <secant checkout>] [--out
 
 A case expects either a service to be named (any of `services`), or that no cause can be told (`cant_tell`), where naming one of
 `also_ok_services` without certainty is still accepted. Every failure is one of:
-  sure and wrong    a cause named with band HIGH that is not an expected one
-  unsure and wrong  a cause named, not with band HIGH, that is not an expected one
+  sure and wrong    a cause named at MEDIUM or HIGH that is not an expected one (HIGH only before round 3)
+  unsure and wrong  a cause named at LOW that is not an expected one
   missed            nothing named where the evidence names a cause
   change not listed the right service, but a change made to it just before the fault is not listed beside it (round 2)
   incomplete        two causes at once, and only one of them named or listed (counted since the second kit; the first kit's
@@ -26,6 +26,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+SURE = ("MEDIUM", "HIGH")  # bands that settle an answer; before round 3 only HIGH was counted
+
+
 def one(job: tuple[str, str]) -> dict:
     code, case = job
     sys.path[:0] = [code]
@@ -43,7 +46,7 @@ def one(job: tuple[str, str]) -> dict:
         return dict(case=folder.name, gap=exp["gap"], source=exp["source"], result="crashed", error=f"{type(why).__name__}: {why}"[:300], expected=e)
     named = answer.get("verdict") == "LIKELY_CAUSE"
     root = (answer.get("root") or "").rpartition(":")[2] if named else ""
-    sure = named and str(answer.get("band", "")).upper() == "HIGH"
+    sure = named and str(answer.get("band", "")).upper() in SURE  # the examiner counts MEDIUM as sure as well as HIGH
     mentioned = {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_plausible") or []) + (answer.get("others_confirmed") or [])}
     changed = {}
     if (folder / "changes.json").exists():
@@ -84,7 +87,8 @@ def summarize(got: list[dict]) -> dict:
         for g in ("ALL", f"ALL, deploys: {variant}"):
             by[g]["extra cause named"] += bool(r.get("extra_cause"))
             by[g]["one cause, named"] += "extra_cause" in r
-    summary = {g: dict(cases=sum(n for k, n in c.items() if k not in ("extra cause named", "one cause, named")), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed", "extra cause named", "one cause, named")}) for g, c in sorted(by.items())}
+            by[g]["change named as the cause"] += bool(r["expected"].get("change")) and r.get("named") == r["expected"].get("change")
+    summary = {g: dict(cases=sum(n for k, n in c.items() if k not in ("extra cause named", "one cause, named", "change named as the cause")), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed", "extra cause named", "one cause, named", "change named as the cause")}) for g, c in sorted(by.items())}
     return summary
 
 

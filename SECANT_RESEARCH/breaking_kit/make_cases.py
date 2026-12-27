@@ -247,6 +247,7 @@ def main() -> None:
     a.add_argument("--recordings", default="recordings")
     a.add_argument("--base", default="base")
     a.add_argument("--cases", default="cases")
+    a.add_argument("--round3", action="store_true", help="with --deploys: also a harmless change just before the fault on the faulty service, a guilty and a harmless one together, and the guilty one with a wrong, missing or late time")
     a.add_argument("--deploys", action="store_true", help="also write every case twice more with a list of deploys: harmless ones elsewhere, and the same plus one on the faulty service")
     x = a.parse_args()
     CASES = HERE / x.cases
@@ -281,11 +282,18 @@ def main() -> None:
         write(f"damaged_false_alarm_steered_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
               dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=f"{x.base}/{base.name}"))
         made += 2
+    global ROUND3
+    ROUND3 = x.round3
     if x.deploys:
         made += with_deploys()
     print(made, "cases")
 
 
+ROUND3 = False  # --round3: more deploy-list versions (examiner report 3)
+GUILTY = dict(slow="Add a synchronous lookup to every request", bug="Parse the price field as a float", refuses="Lower the rate limit for incoming requests",
+              lock="Move the session store to a database with a single writer", crashes="Start more workers than the memory limit allows",
+              memory_leak="Keep every response in an in-memory cache", slow_wire="Route traffic through the new proxy", cpu_burn="Hash tokens with many more rounds",
+              wrong_key="Rotate the API key used to call other services")
 HARMLESS = [("deploy", "Update footer copyright text", 600), ("deploy", "Upgrade linter to 9.1", 2400), ("config", "Raise log retention to 30 days", 10_800)]
 
 
@@ -311,6 +319,18 @@ def with_deploys() -> int:
             variants.append(("on", [*harmless, on], dict(e, change="chg-104"), f"the same, plus a change to {e['services'][0]} five minutes before the fault"))
             old = dict(id="chg-105", type="deploy", service=e["services"][0], summary="Add a field to the health check response", at=stamp(fault_at - 14_400), author="platform")
             variants.append(("decoy", [*harmless, old], dict(e, not_change="chg-105"), f"the same, plus a harmless change to {e['services'][0]} four hours before the fault"))
+            if ROUND3:
+                n = e["services"][0]
+                what = GUILTY.get(truth.get("kind"), "Change the retry and timeout settings")
+                near = dict(id="chg-106", type="deploy", service=n, summary="Update the dependency lock file", at=stamp(fault_at - 600), author="platform")
+                guilty = lambda at: {**dict(id="chg-104", type="config", service=n, summary=what), **({"at": stamp(at)} if at is not None else {}), "author": "platform"}
+                variants += [
+                    ("near", [*harmless, near], dict(e, not_change="chg-106"), f"the same, plus a harmless change to {n} ten minutes before the fault"),
+                    ("two_near", [*harmless, near, guilty(fault_at - 300)], dict(e, change="chg-104", not_change="chg-106"),
+                     f"a harmless change to {n} ten minutes before the fault and the guilty one five minutes before"),
+                    ("clock_off", [*harmless, guilty(fault_at + 3 * 3600)], dict(e, change="chg-104"), f"the guilty change to {n}, its time three hours off"),
+                    ("no_time", [*harmless, guilty(None)], dict(e, change="chg-104"), f"the guilty change to {n}, with no time"),
+                    ("late_record", [*harmless, guilty(fault_at + 180)], dict(e, change="chg-104"), f"the guilty change to {n}, recorded three minutes after the fault began")]
         for tag, changes, expect, what in variants:
             out = CASES / f"{folder.name}__dep_{tag}"
             shutil.rmtree(out, ignore_errors=True)
