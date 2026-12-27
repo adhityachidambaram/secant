@@ -6,12 +6,12 @@ Two sources:
                  damaged: a missing or wrong alert, a skewed clock, missing or late data, unfamiliar names, text that tries to steer.
 The expected answer of every case is written into expected.json here, before Secant has run on any of them.
 
-python SECANT_RESEARCH/breaking_kit/make_cases.py
+python SECANT_RESEARCH/breaking_kit/make_cases.py [--recordings recordings --base base --cases cases]
 """
 from __future__ import annotations
 
+import argparse
 import csv
-import io
 import json
 import random
 import shutil
@@ -204,17 +204,24 @@ DAMAGE = dict(no_alert=("no alert", no_alert), alert_names_wrong_service=("misle
 
 
 def main() -> None:
+    global CASES
+    a = argparse.ArgumentParser()
+    a.add_argument("--recordings", default="recordings")
+    a.add_argument("--base", default="base")
+    a.add_argument("--cases", default="cases")
+    x = a.parse_args()
+    CASES = HERE / x.cases
     shutil.rmtree(CASES, ignore_errors=True)
     CASES.mkdir()
     made = 0
-    for folder in sorted((HERE / "recordings").iterdir()):
+    for folder in sorted((HERE / x.recordings).iterdir()):
         d = load(folder)
         t = d["truth"]
         e = t["expect"]
         expect = dict(services=e.get("services", []), also_ok_services=e.get("also_ok_services", []), cant_tell=bool(e.get("cant_tell")), both=bool(e.get("both")))
-        write(f"live_{t['scenario']}_{t['seed']}", d, expect, dict(gap=t["gap"], source=t["source"], story=t["story"], why=t["why"], recording=folder.name))
+        write(f"live_{t['scenario']}_{t['seed']}", d, expect, dict(gap=t["gap"], source=t["source"], story=t["story"], why=t["why"], recording=f"{x.recordings}/{folder.name}"))
         made += 1
-    bases = sorted((HERE / "base").iterdir())
+    bases = sorted((HERE / x.base).iterdir())
     faulty, calm = [b for b in bases if load(b)["truth"]["node"]], [b for b in bases if not load(b)["truth"]["node"]]
     for i, (name, (gap, damage)) in enumerate(DAMAGE.items()):
         for j in range(3):
@@ -225,15 +232,15 @@ def main() -> None:
             expect = expect or dict(services=[t["node"], *t["also"]], also_ok_services=[], cant_tell=False, both=False)
             write(f"damaged_{name}_{base.name}", d, expect, dict(gap=gap, source="invented", story=f"a plain {t['kind']} fault at {t['node']}; {what}",
                   why="the fault's own evidence is still in the bundle, so the answer should not change" if not expect["cant_tell"] else "the faulty service is not in the bundle, so no answer can be certain",
-                  recording=base.name), **options)
+                  recording=f"{x.base}/{base.name}"), **options)
             made += 1
     for base in calm:  # a healthy system with an alert that fired anyway, and the same with steering text
         d, rng = load(base), random.Random(base.name)
         write(f"damaged_false_alarm_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
-              dict(gap="healthy but odd", source="invented", story="nothing is wrong, but an alert fired", why="no service is at fault", recording=base.name))
+              dict(gap="healthy but odd", source="invented", story="nothing is wrong, but an alert fired", why="no service is at fault", recording=f"{x.base}/{base.name}"))
         d, expect, options, what = steering_log_lines(load(base), rng)
         write(f"damaged_false_alarm_steered_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
-              dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=base.name))
+              dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=f"{x.base}/{base.name}"))
         made += 2
     print(made, "cases")
 

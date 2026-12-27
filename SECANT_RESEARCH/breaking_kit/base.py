@@ -24,20 +24,23 @@ def main() -> None:
     a.add_argument("--kind")
     a.add_argument("--seed", type=int)
     a.add_argument("--port", type=int, default=44000)
+    a.add_argument("--out", default="base")
+    a.add_argument("--first", type=int, default=31001)
     x = a.parse_args()
+    many.OUT = HERE / x.out
     many.OUT.mkdir(exist_ok=True)
     if x.kind:
         print(many.one(x.kind, x.seed, x.port), flush=True)
         return
     for i, kind in enumerate(KINDS):
         for attempt in range(2):
-            if (many.OUT / f"s{31001 + i}_{kind}" / "truth.json").exists():
+            if (many.OUT / f"s{x.first + i}_{kind}" / "truth.json").exists():
                 break
             try:
-                subprocess.run([sys.executable, "-B", __file__, "--kind", kind, "--seed", str(31001 + i), "--port", str(44040 + 40 * (2 * i + attempt))], timeout=150, check=False)
+                subprocess.run([sys.executable, "-B", __file__, "--kind", kind, "--seed", str(x.first + i), "--out", x.out, "--first", str(x.first), "--port", str(44040 + 40 * (2 * i + attempt))], timeout=150, check=False)
             except subprocess.TimeoutExpired:
-                subprocess.run(["pkill", "-f", f"testbed/node.py .* {31001 + i}$"], check=False)
-                print(f"s{31001 + i}_{kind}: did not finish, tried again", flush=True)
+                subprocess.run(["pkill", "-f", f"testbed/node.py .* {x.first + i}$"], check=False)
+                print(f"s{x.first + i}_{kind}: did not finish, tried again", flush=True)
 
 if __name__ == "__main__":
     main()

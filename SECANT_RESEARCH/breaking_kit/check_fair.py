@@ -10,10 +10,11 @@ and in each way of looking it must be among the two strongest services.
 Where none of these holds, the case is not fair as it stands: its expected answer becomes "can't tell" (naming the service without
 certainty still passes), and the change is written into expected.json with the reason. Cases that already expect "can't tell" are kept.
 
-python SECANT_RESEARCH/breaking_kit/check_fair.py
+python SECANT_RESEARCH/breaking_kit/check_fair.py [--cases cases]
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import statistics
@@ -109,11 +110,14 @@ def shows(case: Path, on: float) -> dict[str, list[str]]:
 
 
 def main() -> None:
+    a = argparse.ArgumentParser()
+    a.add_argument("--cases", default="cases")
+    x = a.parse_args()
     changed = 0
-    for case in sorted((HERE / "cases").iterdir()):
+    for case in sorted((HERE / x.cases).iterdir()):
         f = case / "expected.json"
         exp = json.loads(f.read_text(encoding="utf-8"))
-        rec = HERE / ("recordings" if case.name.startswith("live_") else "base") / exp["recording"]
+        rec = HERE / exp["recording"] if "/" in exp["recording"] else HERE / ("recordings" if case.name.startswith("live_") else "base") / exp["recording"]
         on = json.loads((rec / "truth.json").read_text(encoding="utf-8"))["fault_on"]
         e = exp["expect"]
         found = shows(case, on)

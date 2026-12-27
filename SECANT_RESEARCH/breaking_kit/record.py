@@ -212,7 +212,10 @@ def main() -> None:
     a.add_argument("--only")
     a.add_argument("--seeds", default="30001-30002")
     a.add_argument("--together", type=int, default=4)
+    a.add_argument("--out", default="recordings")
     x = a.parse_args()
+    global OUT
+    OUT = HERE / x.out
     first, last = map(int, x.seeds.split("-"))
     jobs = [(n, s) for n in SCENARIOS if not x.only or n == x.only for s in range(first, last + 1)]
     bases = __import__("queue").Queue()
