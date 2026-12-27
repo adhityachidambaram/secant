@@ -20,7 +20,7 @@ from harness.closure_gate import check_evidence_closure
 from harness.cycle_detector import CycleDetector, StagnationError
 from harness.manifest_lock import verify_manifest_lock
 from harness.replay import step_digest
-from schemas.approval_package import ApprovalPackage, ConfidenceBand, DiagnosisResult, ObserveResult
+from schemas.approval_package import ApprovalPackage, ConfidenceBand, DiagnosisResult, ObserveResult, RemediationRecommendation
 from schemas.incident_bundle import IncidentBundle
 from schemas.reasoning_trace import ReasoningTrace, TraceStep
 from secant_court.say import listed, name
@@ -32,6 +32,20 @@ _ORDER = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 _SEVERITY = {"SEV1": "CRITICAL", "SEV2": "HIGH"}
 _SEVERITY_ORDER = ("INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL")
 _NOTE_LIMIT = 300
+
+
+def chosen_remedy(court_remedy: RemediationRecommendation | None, template: RemediationRecommendation | None) -> RemediationRecommendation | None:
+    """Secant's own fix first; the team's template (agent/remediator.py) only where the Court has no fix to offer.
+    The Court prepares a remedy only at level 2. When it ran and found no fix it can stand behind (an escalation: no step, no target),
+    the template is shown instead, marked as not executed, with the Court's open questions as the condition for using it.
+    No remedy at level 1, none when the Court did not run, and none where the template itself declines (a false alarm, an undetermined cause)."""
+    if court_remedy is None:
+        return None
+    if court_remedy.steps or court_remedy.target_file:
+        return court_remedy
+    if template is None:
+        return None
+    return template.model_copy(update={"only_if": " ".join([court_remedy.proposed_change, *court_remedy.validation_plan]).strip()})
 
 
 def run_secant(bundle: IncidentBundle, listen: Listener | None = None, level: int | None = None) -> tuple[ApprovalPackage, ReasoningTrace, AgentState]:
@@ -53,9 +67,11 @@ def run_secant(bundle: IncidentBundle, listen: Listener | None = None, level: in
     if unread:
         diagnosis = diagnosis.model_copy(update={"missing_evidence": [*diagnosis.missing_evidence, f"bundle fields not understood: {', '.join(unread)}"]})
 
-    package = build_approval_package(state, diagnosis, redactor).model_copy(update=dict(
-        court=hearing.summary, remediation_recommendation=hearing.remedy, scope_level=level, evidence_digest=evidence_digest(state.evidence_store),
-        justification=justification(diagnosis, hearing.remedy), tool_calls=dict(total=tracker.metrics.total_tool_calls, blocked=tracker.metrics.blocked_tool_calls)))
+    package = build_approval_package(state, diagnosis, redactor)
+    remedy = chosen_remedy(hearing.remedy, package.remediation_recommendation)
+    package = package.model_copy(update=dict(
+        court=hearing.summary, remediation_recommendation=remedy, scope_level=level, evidence_digest=evidence_digest(state.evidence_store),
+        justification=justification(diagnosis, remedy), tool_calls=dict(total=tracker.metrics.total_tool_calls, blocked=tracker.metrics.blocked_tool_calls)))
     package = package.model_copy(update={"plan_hash": plan_hash_of(package)})
     state.note("gate", f"halted:{package.gate_status.value}")
     chain_steps(state.steps)

@@ -98,3 +98,17 @@ def test_no_justification_when_the_court_only_escalates():
     fix = RemediationRecommendation(proposed_change="Pin the schema.", target_file="models/x.sql", blast_radius="x", rollback_plan="Revert.")
     assert justification(d, None) is None and justification(d, escalate) is None
     assert justification(d, fix) == "Proposed because Court: job x failed; supported by evidence ev-1."
+
+
+def test_secant_s_own_fix_first_and_the_team_s_template_only_where_the_court_has_none():
+    from agent.graph import chosen_remedy
+    from schemas.approval_package import RemediationRecommendation
+    fix = RemediationRecommendation(proposed_change="Pin the schema.", target_file="models/x.sql", blast_radius="x", rollback_plan="Revert.")
+    escalate = RemediationRecommendation(proposed_change="The evidence does not settle the cause, so no fix is proposed.", validation_plan=["Check again once this is known: logs"],
+                                         blast_radius="none", rollback_plan="Nothing applied.")
+    template = RemediationRecommendation(proposed_change="[PROPOSED — NOT EXECUTED] Align the schema.", target_file="mart", blast_radius="mart", rollback_plan="Revert.")
+    assert chosen_remedy(None, template) is None  # level 1, or the Court did not run
+    assert chosen_remedy(fix, template) is fix
+    used = chosen_remedy(escalate, template)
+    assert used.proposed_change == template.proposed_change and used.only_if.startswith("The evidence does not settle") and "logs" in used.only_if
+    assert chosen_remedy(escalate, None) is None
