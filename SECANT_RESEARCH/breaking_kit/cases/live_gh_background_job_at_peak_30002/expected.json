@@ -1,0 +1,31 @@
+{
+ "case": "live_gh_background_job_at_peak_30002",
+ "gap": "cause outside the bundle",
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+ "story": "A background job, not traced, runs far too often and loads the repository store during peak traffic: the store is slow, everything above it is slow.",
+ "why": "The store's own work is what slowed; the job that loads it is outside the bundle, so the store is the deepest visible cause.",
+ "recording": "k30002_gh_background_job_at_peak",
+ "expect": {
+  "services": [
+   "geo"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "geo": [
+    "its spans take 94.7 times as long",
+    "latency_50 moved 49 standard deviations",
+    "latency_90 moved 61 standard deviations"
+   ],
+   "inventory": [
+    "its spans take 2.9 times as long",
+    "latency_50 moved 35 standard deviations",
+    "latency_90 moved 56 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

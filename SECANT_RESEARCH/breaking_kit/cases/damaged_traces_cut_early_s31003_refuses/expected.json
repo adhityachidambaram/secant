@@ -1,0 +1,41 @@
+{
+ "case": "damaged_traces_cut_early_s31003_refuses",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain refuses fault at notify; the trace export stops 3 seconds after the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31003_refuses",
+ "expect": {
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "notify": [
+    "6 failed requests start failing there",
+    "error moved 50 standard deviations",
+    "15 new error lines"
+   ],
+   "suggestions": [
+    "its spans take 3.4 times as long",
+    "latency_90 moved 18 standard deviations"
+   ],
+   "search": [
+    "error moved 24 standard deviations",
+    "latency_50 moved 15 standard deviations",
+    "32 new error lines"
+   ],
+   "returns": [
+    "latency_50 moved 8 standard deviations"
+   ],
+   "geo": [
+    "latency_90 moved 17 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

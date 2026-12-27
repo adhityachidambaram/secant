@@ -1,0 +1,32 @@
+{
+ "case": "damaged_alert_late_s31009_wrong_key",
+ "gap": "alert at the wrong time",
+ "source": "invented",
+ "story": "a plain wrong_key fault at claims; the alert fires 12 seconds after the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31009_wrong_key",
+ "expect": {
+  "services": [
+   "claims"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "geo": [
+    "18 failed requests start failing there",
+    "error moved 66 standard deviations"
+   ],
+   "claims": [
+    "error moved 66 standard deviations",
+    "15 new error lines"
+   ],
+   "warehouse": [
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

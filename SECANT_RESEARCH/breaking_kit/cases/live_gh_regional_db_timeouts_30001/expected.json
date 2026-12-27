@@ -1,0 +1,46 @@
+{
+ "case": "live_gh_regional_db_timeouts_30001",
+ "gap": "dependency outage",
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "why": "Every failure starts at calls into the store.",
+ "recording": "k30001_gh_regional_db_timeouts",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "archive": [
+    "35 failed requests start failing there",
+    "error moved 27 standard deviations",
+    "latency_50 moved 353 standard deviations",
+    "62 new error lines"
+   ],
+   "shipping": [
+    "8 failed requests start failing there",
+    "its spans take 133.1 times as long"
+   ],
+   "partner": [
+    "its spans take 344.7 times as long",
+    "connection moved 77 standard deviations",
+    "latency_50 moved 520 standard deviations",
+    "mem moved 20 standard deviations"
+   ],
+   "tickets": [
+    "connection moved 38 standard deviations",
+    "error moved 29 standard deviations",
+    "latency_90 moved 813 standard deviations",
+    "39 new error lines"
+   ],
+   "checkin": [
+    "latency_90 moved 813 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

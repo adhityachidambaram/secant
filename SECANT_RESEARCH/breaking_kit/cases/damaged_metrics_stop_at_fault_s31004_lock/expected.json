@@ -1,0 +1,58 @@
+{
+ "case": "damaged_metrics_stop_at_fault_s31004_lock",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain lock fault at warehouse; the metrics stop when the fault begins (the scrape fell behind)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31004_lock",
+ "expect": {
+  "services": [
+   "warehouse"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "warehouse": [
+    "its spans take 132.0 times as long",
+    "its metrics thin out or stop after the fault began",
+    "7 new error lines"
+   ],
+   "seats": [
+    "its spans take 38.9 times as long",
+    "its metrics thin out or stop after the fault began"
+   ],
+   "claims": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "identity": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "ledger": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "mailer": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "planner": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "stream": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "suggestions": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "tariffs": [
+    "its metrics thin out or stop after the fault began",
+    "17 new error lines"
+   ],
+   "tax": [
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

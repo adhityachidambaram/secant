@@ -1,0 +1,24 @@
+{
+ "case": "damaged_duplicated_spans_s31006_memory_leak",
+ "gap": "messy data",
+ "source": "invented",
+ "story": "a plain memory_leak fault at profile; every span is exported twice",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31006_memory_leak",
+ "expect": {
+  "services": [
+   "profile"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "profile": [
+    "mem moved 29 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

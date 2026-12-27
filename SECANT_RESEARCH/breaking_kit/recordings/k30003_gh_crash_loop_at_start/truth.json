@@ -1,0 +1,256 @@
+{
+ "run": "k30003_gh_crash_loop_at_start",
+ "scenario": "gh_crash_loop_at_start",
+ "seed": 30003,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "gap": "cause outside the bundle",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "crash_loop"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "profile"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "profile"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "system": {
+  "names": [
+   "reviews",
+   "profile",
+   "pricing",
+   "courier",
+   "media",
+   "claims",
+   "suggestions",
+   "fares",
+   "meters",
+   "geo",
+   "session"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "geo": [],
+   "session": []
+  },
+  "roles": {
+   "reviews": "front",
+   "profile": "middle",
+   "pricing": "middle",
+   "courier": "middle",
+   "media": "middle",
+   "claims": "middle",
+   "suggestions": "middle",
+   "fares": "middle",
+   "meters": "middle",
+   "geo": "store",
+   "session": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.19,
+ "fault_on": 1798387009.427,
+ "fault_off": 1798387039.427,
+ "restarts": 110,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_crash_loop_at_start"
+}

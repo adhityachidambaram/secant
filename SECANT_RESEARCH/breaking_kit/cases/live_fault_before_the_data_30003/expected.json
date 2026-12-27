@@ -1,0 +1,28 @@
+{
+ "case": "live_fault_before_the_data_30003",
+ "gap": "missing baseline",
+ "source": "invented",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "recording": "k30003_fault_before_the_data",
+ "expect": {
+  "services": [
+   "suggestions"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "suggestions": [
+    "9 failed requests start failing there",
+    "11 new error lines"
+   ],
+   "partner": [
+    "9 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

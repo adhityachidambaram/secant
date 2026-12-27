@@ -1,0 +1,199 @@
+{
+ "run": "k30002_rare_failures",
+ "scenario": "rare_failures",
+ "seed": 30002,
+ "source": "invented",
+ "gap": "gray failure",
+ "story": "One request in thirty fails at one service; nothing else changes.",
+ "timeline": [
+  [
+   0,
+   "middle2",
+   {
+    "bug": 0.033,
+    "which": 2
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "customs"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle2"
+  ],
+  "services": [
+   "customs"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there, even though there are few.",
+ "system": {
+  "names": [
+   "shipping",
+   "wishlist",
+   "fraud",
+   "planner",
+   "reports",
+   "customs",
+   "suggestions",
+   "settlement"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [],
+   "settlement": []
+  },
+  "roles": {
+   "shipping": "front",
+   "wishlist": "middle",
+   "fraud": "middle",
+   "planner": "middle",
+   "reports": "middle",
+   "customs": "middle",
+   "suggestions": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.51,
+ "fault_on": 1798386328.924,
+ "fault_off": 1798386358.924,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "rare_failures"
+}

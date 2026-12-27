@@ -1,0 +1,42 @@
+{
+ "case": "damaged_metrics_stop_at_fault_s31006_memory_leak",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain memory_leak fault at profile; the metrics stop when the fault begins (the scrape fell behind)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31006_memory_leak",
+ "expect": {
+  "services": [
+   "profile"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "meters": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "notify": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "policies": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "profile": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "rates": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "suggestions": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "warehouse": [
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

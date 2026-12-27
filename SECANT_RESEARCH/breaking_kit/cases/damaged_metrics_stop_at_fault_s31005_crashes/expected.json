@@ -1,0 +1,56 @@
+{
+ "case": "damaged_metrics_stop_at_fault_s31005_crashes",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain crashes fault at seats; the metrics stop when the fault begins (the scrape fell behind)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31005_crashes",
+ "expect": {
+  "services": [
+   "seats"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "luggage": [
+    "12 failed requests start failing there",
+    "its spans take 6.6 times as long",
+    "its metrics thin out or stop after the fault began",
+    "22 new error lines"
+   ],
+   "coupons": [
+    "its spans take 8.6 times as long",
+    "its metrics thin out or stop after the fault began"
+   ],
+   "billing": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "ledger": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "policies": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "pricing": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "reports": [
+    "its metrics thin out or stop after the fault began",
+    "27 new error lines"
+   ],
+   "reviews": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "seats": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "suggestions": [
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

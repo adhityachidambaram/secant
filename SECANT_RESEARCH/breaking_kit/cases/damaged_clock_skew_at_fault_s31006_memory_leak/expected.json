@@ -1,0 +1,24 @@
+{
+ "case": "damaged_clock_skew_at_fault_s31006_memory_leak",
+ "gap": "clock skew",
+ "source": "invented",
+ "story": "a plain memory_leak fault at profile; profile's spans are stamped 2.5 seconds late (its clock runs ahead)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31006_memory_leak",
+ "expect": {
+  "services": [
+   "profile"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "profile": [
+    "mem moved 29 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "run": "k30003_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30003,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "media",
+   "profile"
+  ],
+  "store": [
+   "customs"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "customs"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "meters",
+   "media",
+   "settlement",
+   "coupons",
+   "translate",
+   "profile",
+   "tariffs",
+   "customs",
+   "policies",
+   "documents"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [],
+   "policies": [],
+   "documents": []
+  },
+  "roles": {
+   "meters": "front",
+   "media": "middle",
+   "settlement": "middle",
+   "coupons": "middle",
+   "translate": "middle",
+   "profile": "middle",
+   "tariffs": "middle",
+   "customs": "store",
+   "policies": "partner",
+   "documents": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.02,
+ "fault_on": 1798385823.748,
+ "fault_off": 1798385853.748,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

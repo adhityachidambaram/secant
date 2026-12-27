@@ -1,0 +1,37 @@
+{
+ "case": "damaged_metrics_missing_at_fault_s31001_slow",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain slow fault at partner; no metrics for partner (not scraped)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31001_slow",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "its spans take 54.6 times as long"
+   ],
+   "shipping": [
+    "its spans take 19.9 times as long",
+    "latency_50 moved 56 standard deviations",
+    "latency_90 moved 68 standard deviations"
+   ],
+   "wishlist": [
+    "connection moved 13 standard deviations",
+    "latency_50 moved 145 standard deviations",
+    "latency_90 moved 177 standard deviations"
+   ],
+   "media": [
+    "connection moved 5 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

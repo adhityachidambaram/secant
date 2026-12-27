@@ -1,0 +1,41 @@
+{
+ "case": "damaged_metrics_say_healthy_s31004_lock",
+ "gap": "contradictory data",
+ "source": "invented",
+ "story": "a plain lock fault at warehouse; warehouse's metrics are frozen at their last healthy values (a stuck exporter), while its spans show the fault",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31004_lock",
+ "expect": {
+  "services": [
+   "warehouse"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "warehouse": [
+    "its spans take 132.0 times as long",
+    "7 new error lines"
+   ],
+   "seats": [
+    "its spans take 38.9 times as long"
+   ],
+   "tariffs": [
+    "connection moved 21 standard deviations",
+    "latency_50 moved 284 standard deviations",
+    "latency_90 moved 446 standard deviations",
+    "17 new error lines"
+   ],
+   "planner": [
+    "connection moved 11 standard deviations",
+    "latency_50 moved 119 standard deviations"
+   ],
+   "claims": [
+    "latency_90 moved 241 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

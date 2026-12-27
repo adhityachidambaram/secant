@@ -1,0 +1,209 @@
+{
+ "run": "s31009_wrong_key",
+ "kind": "wrong_key",
+ "seed": 31009,
+ "part": "cloud test 9",
+ "node": "claims",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "invoice",
+   "reports",
+   "claims",
+   "returns",
+   "seats",
+   "profile",
+   "reviews",
+   "planner",
+   "geo"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "planner": [],
+   "geo": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "invoice": "middle",
+   "reports": "middle",
+   "claims": "middle",
+   "returns": "middle",
+   "seats": "middle",
+   "profile": "middle",
+   "reviews": "store",
+   "planner": "partner",
+   "geo": "store"
+  },
+  "says": {
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.3,
+ "fault_on": 1798387747.091,
+ "fault_off": 1798387763.091,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

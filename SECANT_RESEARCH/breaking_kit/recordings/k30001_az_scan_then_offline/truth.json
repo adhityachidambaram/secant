@@ -1,0 +1,253 @@
+{
+ "run": "k30001_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30001,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "planner"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "planner"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "billing",
+   "courier",
+   "customs",
+   "basket",
+   "warehouse",
+   "media",
+   "calendar",
+   "invoice",
+   "inventory",
+   "planner",
+   "ledger"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "courier",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "ledger": []
+  },
+  "roles": {
+   "billing": "front",
+   "courier": "middle",
+   "customs": "middle",
+   "basket": "middle",
+   "warehouse": "middle",
+   "media": "middle",
+   "calendar": "middle",
+   "invoice": "middle",
+   "inventory": "middle",
+   "planner": "store",
+   "ledger": "store"
+  },
+  "says": {
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.48,
+ "fault_on": 1798386060.405,
+ "fault_off": 1798386090.405,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

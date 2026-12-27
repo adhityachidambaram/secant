@@ -1,0 +1,34 @@
+{
+ "case": "live_flapping_partner_30001",
+ "gap": "intermittent",
+ "source": "invented",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "why": "Every failure starts there.",
+ "recording": "k30001_flapping_partner",
+ "expect": {
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "notify": [
+    "19 failed requests start failing there",
+    "error moved 25 standard deviations"
+   ],
+   "policies": [
+    "its spans take 2.0 times as long",
+    "latency_90 moved 5 standard deviations",
+    "20 new error lines"
+   ],
+   "courier": [
+    "error moved 12 standard deviations",
+    "21 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

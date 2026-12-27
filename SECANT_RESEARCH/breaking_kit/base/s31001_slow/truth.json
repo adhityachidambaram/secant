@@ -1,0 +1,164 @@
+{
+ "run": "s31001_slow",
+ "kind": "slow",
+ "seed": 31001,
+ "part": "cloud test 9",
+ "node": "partner",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.2951734787706214
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "shipping",
+   "stream",
+   "media",
+   "partner",
+   "currency",
+   "basket"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "partner": [],
+   "currency": [],
+   "basket": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "shipping": "middle",
+   "stream": "middle",
+   "media": "middle",
+   "partner": "store",
+   "currency": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.95,
+ "fault_on": 1798387421.858,
+ "fault_off": 1798387437.858,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

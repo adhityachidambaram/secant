@@ -1,0 +1,46 @@
+{
+ "case": "damaged_clock_skew_at_fault_s31005_crashes",
+ "gap": "clock skew",
+ "source": "invented",
+ "story": "a plain crashes fault at seats; seats's spans are stamped 2.5 seconds late (its clock runs ahead)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31005_crashes",
+ "expect": {
+  "services": [
+   "seats"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "luggage": [
+    "12 failed requests start failing there",
+    "its spans take 6.6 times as long",
+    "error moved 15 standard deviations",
+    "latency_50 moved 12 standard deviations",
+    "22 new error lines"
+   ],
+   "coupons": [
+    "its spans take 8.6 times as long",
+    "latency_50 moved 21 standard deviations",
+    "latency_90 moved 44 standard deviations"
+   ],
+   "policies": [
+    "error moved 20 standard deviations",
+    "workload moved 5 standard deviations"
+   ],
+   "ledger": [
+    "latency_90 moved 47 standard deviations"
+   ],
+   "seats": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "reports": [
+    "27 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

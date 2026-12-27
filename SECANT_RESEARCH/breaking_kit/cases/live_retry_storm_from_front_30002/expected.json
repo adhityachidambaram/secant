@@ -1,0 +1,26 @@
+{
+ "case": "live_retry_storm_from_front_30002",
+ "gap": "retry storm",
+ "source": "invented",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "recording": "k30002_retry_storm_from_front",
+ "expect": {
+  "services": [
+   "reviews"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "reviews": [
+    "36 failed requests start failing there",
+    "error moved 47 standard deviations",
+    "29 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

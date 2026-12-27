@@ -1,0 +1,30 @@
+{
+ "case": "damaged_sampled_traces_s31007_slow_wire",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain slow_wire fault at session; only 3% of traces are kept (head sampling)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31007_slow_wire",
+ "expect": {
+  "services": [],
+  "also_ok_services": [
+   "session"
+  ],
+  "cant_tell": true,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "tickets": [
+    "latency_50 moved 34 standard deviations",
+    "latency_90 moved 40 standard deviations"
+   ],
+   "stream": [
+    "latency_50 moved 34 standard deviations",
+    "latency_90 moved 40 standard deviations"
+   ]
+  },
+  "solvable": false,
+  "changed": "the bundle shows none of the expected services clearly, so the right answer is that it can't tell; naming one without certainty still passes"
+ }
+}

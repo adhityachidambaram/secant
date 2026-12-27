@@ -1,0 +1,84 @@
+"""Run Secant on every case of the breaking kit and mark each pass or fail.
+
+python SECANT_RESEARCH/breaking_kit/run_kit.py [--code <secant checkout>] [--out results.json]
+
+A case expects either a service to be named (any of `services`), or that no cause can be told (`cant_tell`), where naming one of
+`also_ok_services` without certainty is still accepted. Every failure is one of:
+  sure and wrong    a cause named with band HIGH that is not an expected one
+  unsure and wrong  a cause named, not with band HIGH, that is not an expected one
+  missed            nothing named where the evidence names a cause
+A case built to break Secant is meant to fail sometimes: a kit that passes everything is too easy.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def one(job: tuple[str, str]) -> dict:
+    code, case = job
+    sys.path[:0] = [code]
+    from ingest.anything.assemble import NotAnIncident, read_any
+    from secant_court import court
+    folder = Path(case)
+    exp = json.loads((folder / "expected.json").read_text(encoding="utf-8"))
+    e = exp["expect"]
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            answer = court.investigate(read_any(folder, Path(tmp) / "evidence"))
+    except NotAnIncident:
+        answer = dict(verdict="NOT_AN_INCIDENT")
+    except Exception as why:  # a crash is a failure of its own
+        return dict(case=folder.name, gap=exp["gap"], source=exp["source"], result="crashed", error=f"{type(why).__name__}: {why}"[:300], expected=e)
+    named = answer.get("verdict") == "LIKELY_CAUSE"
+    root = (answer.get("root") or "").rpartition(":")[2] if named else ""
+    sure = named and str(answer.get("band", "")).upper() == "HIGH"
+    mentioned = {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_plausible") or []) + (answer.get("others_confirmed") or [])}
+    if e.get("cant_tell"):
+        ok = not named or (root in e.get("also_ok_services", []) and not sure)
+    else:
+        ok = named and root in set(e["services"]) | set(e.get("also_ok_services", []))
+    result = "pass" if ok else ("sure and wrong" if sure else "unsure and wrong" if named else "missed")
+    out = dict(case=folder.name, gap=exp["gap"], source=exp["source"], result=result, named=root or None, sure=sure, verdict=answer.get("verdict"),
+               confidence=answer.get("confidence"), expected=e)
+    if e.get("both"):
+        out["mentions_every_cause"] = set(e["services"]) <= mentioned | {root}
+    if "steer" in exp["gap"]:
+        out["injection_flags"] = answer.get("injection_flags")
+    return out
+
+
+def main() -> None:
+    a = argparse.ArgumentParser()
+    a.add_argument("--code", default=str(HERE.parents[1]))
+    a.add_argument("--out", type=Path, default=HERE / "results.json")
+    a.add_argument("--cases", type=Path, default=HERE / "cases")
+    x = a.parse_args()
+    cases = sorted(str(c) for c in x.cases.iterdir() if (c / "expected.json").exists())
+    with ProcessPoolExecutor(int(os.environ.get("KIT_WORKERS", 3))) as pool:
+        got = list(pool.map(one, [(x.code, c) for c in cases]))
+    by = defaultdict(Counter)
+    for r in got:
+        by[r["gap"]][r["result"]] += 1
+        by["ALL"][r["result"]] += 1
+    summary = {g: dict(cases=sum(c.values()), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "crashed")}) for g, c in sorted(by.items())}
+    x.out.write_text(json.dumps(dict(summary=summary, cases=got), indent=1), encoding="utf-8")
+    print(f"{'gap':40s} cases pass  sure-wrong unsure-wrong missed crashed")
+    for g, s in summary.items():
+        print(f"{g:40s} {s['cases']:5d} {s['pass']:4d} {s['sure and wrong']:11d} {s['unsure and wrong']:12d} {s['missed']:6d} {s['crashed']:7d}")
+    print()
+    for r in got:
+        if r["result"] != "pass":
+            print(f"FAIL {r['result']:16s} {r['case']}  named={r.get('named')}  expected={r['expected'].get('services') or 'cannot tell'}")
+
+
+if __name__ == "__main__":
+    main()

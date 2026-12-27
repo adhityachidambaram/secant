@@ -1,0 +1,170 @@
+{
+ "run": "k30001_two_faults_at_once",
+ "scenario": "two_faults_at_once",
+ "seed": 30001,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "slow": 0.4
+   }
+  ],
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "reviews"
+  ],
+  "partner": [
+   "translate"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle",
+   "partner"
+  ],
+  "both": true,
+  "services": [
+   "reviews",
+   "translate"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "system": {
+  "names": [
+   "returns",
+   "reviews",
+   "pricing",
+   "tickets",
+   "customs",
+   "media",
+   "translate"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "translate",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [],
+   "media": [],
+   "translate": []
+  },
+  "roles": {
+   "returns": "front",
+   "reviews": "middle",
+   "pricing": "middle",
+   "tickets": "middle",
+   "customs": "store",
+   "media": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.01,
+ "fault_on": 1798386119.218,
+ "fault_off": 1798386149.218,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "two_faults_at_once"
+}

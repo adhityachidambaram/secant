@@ -1,0 +1,212 @@
+{
+ "run": "k30001_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30001,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "meters"
+  ],
+  "store": [
+   "pricing"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "meters",
+   "pricing"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "media",
+   "feed",
+   "index",
+   "settlement",
+   "tariffs",
+   "meters",
+   "pricing",
+   "mailer"
+  ],
+  "calls": {
+   "media": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "pricing": [],
+   "mailer": []
+  },
+  "roles": {
+   "media": "front",
+   "feed": "middle",
+   "index": "middle",
+   "settlement": "middle",
+   "tariffs": "middle",
+   "meters": "middle",
+   "pricing": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.83,
+ "fault_on": 1798386177.934,
+ "fault_off": 1798386207.934,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

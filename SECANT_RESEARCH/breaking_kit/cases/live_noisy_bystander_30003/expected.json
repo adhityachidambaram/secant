@@ -1,0 +1,44 @@
+{
+ "case": "live_noisy_bystander_30003",
+ "gap": "healthy but odd",
+ "source": "invented",
+ "story": "A healthy service has always failed a fifth of its requests to a partner; then a real fault starts at the store.",
+ "why": "The partner's errors were the same before; only the store changed.",
+ "recording": "k30003_noisy_bystander",
+ "expect": {
+  "services": [
+   "returns"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "calendar": [
+    "25 failed requests start failing there"
+   ],
+   "returns": [
+    "its spans take 84.1 times as long",
+    "connection moved 11 standard deviations",
+    "latency_50 moved 84 standard deviations",
+    "latency_90 moved 258 standard deviations",
+    "mem moved 5 standard deviations",
+    "pool moved 7 standard deviations",
+    "9 new error lines"
+   ],
+   "inventory": [
+    "its spans take 21.8 times as long",
+    "latency_50 moved 138 standard deviations"
+   ],
+   "loyalty": [
+    "connection moved 11 standard deviations",
+    "25 new error lines"
+   ],
+   "warehouse": [
+    "latency_90 moved 173 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

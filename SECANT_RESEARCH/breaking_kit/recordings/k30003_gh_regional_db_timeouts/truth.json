@@ -1,0 +1,187 @@
+{
+ "run": "k30003_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30003,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "geo"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "geo"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "notify",
+   "loyalty",
+   "seats",
+   "returns",
+   "planner",
+   "geo",
+   "partner",
+   "tickets"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "geo": [],
+   "partner": [],
+   "tickets": []
+  },
+  "roles": {
+   "notify": "front",
+   "loyalty": "middle",
+   "seats": "middle",
+   "returns": "middle",
+   "planner": "middle",
+   "geo": "store",
+   "partner": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.4,
+ "fault_on": 1798385941.146,
+ "fault_off": 1798385971.146,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

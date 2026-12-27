@@ -1,0 +1,220 @@
+{
+ "run": "k30002_two_faults_at_once",
+ "scenario": "two_faults_at_once",
+ "seed": 30002,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "slow": 0.4
+   }
+  ],
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "session"
+  ],
+  "partner": [
+   "archive"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle",
+   "partner"
+  ],
+  "both": true,
+  "services": [
+   "archive",
+   "session"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "system": {
+  "names": [
+   "translate",
+   "session",
+   "reports",
+   "audit",
+   "warehouse",
+   "planner",
+   "rates",
+   "pricing",
+   "archive"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "rates": [],
+   "pricing": [],
+   "archive": []
+  },
+  "roles": {
+   "translate": "front",
+   "session": "middle",
+   "reports": "middle",
+   "audit": "middle",
+   "warehouse": "middle",
+   "planner": "middle",
+   "rates": "store",
+   "pricing": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.88,
+ "fault_on": 1798386119.245,
+ "fault_off": 1798386149.245,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "two_faults_at_once"
+}

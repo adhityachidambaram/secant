@@ -1,0 +1,42 @@
+{
+ "case": "damaged_unfamiliar_metric_names_s31003_refuses",
+ "gap": "unfamiliar names and formats",
+ "source": "invented",
+ "story": "a plain refuses fault at notify; metrics use other names and latency in milliseconds",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31003_refuses",
+ "expect": {
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "notify": [
+    "24 failed requests start failing there",
+    "http_server_errors_per_second moved 50 standard deviations",
+    "15 new error lines"
+   ],
+   "suggestions": [
+    "its spans take 3.1 times as long",
+    "http_server_request_duration_ms_p90 moved 18 standard deviations"
+   ],
+   "geo": [
+    "its spans take 2.1 times as long",
+    "http_server_request_duration_ms_p90 moved 17 standard deviations"
+   ],
+   "search": [
+    "http_server_errors_per_second moved 24 standard deviations",
+    "http_server_request_duration_ms_p50 moved 15 standard deviations",
+    "32 new error lines"
+   ],
+   "returns": [
+    "http_server_request_duration_ms_p50 moved 8 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

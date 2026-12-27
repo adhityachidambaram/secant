@@ -1,0 +1,25 @@
+{
+ "case": "damaged_clock_skew_at_asker_s31008_cpu_burn",
+ "gap": "clock skew",
+ "source": "invented",
+ "story": "a plain cpu_burn fault at suggestions; the spans of currency, which asks the faulty service, are stamped 2.5 seconds early",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31008_cpu_burn",
+ "expect": {
+  "services": [
+   "suggestions"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "suggestions": [
+    "its spans take 2.1 times as long",
+    "cpu moved 8 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

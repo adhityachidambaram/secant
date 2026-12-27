@@ -1,0 +1,188 @@
+{
+ "run": "k30002_noisy_bystander",
+ "scenario": "noisy_bystander",
+ "seed": 30002,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service has always failed a fifth of its requests to a partner; then a real fault starts at the store.",
+ "timeline": [
+  [
+   -999,
+   "partner",
+   {
+    "refuse": 0.2
+   }
+  ],
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "identity"
+  ],
+  "store": [
+   "mailer"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "mailer"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The partner's errors were the same before; only the store changed.",
+ "system": {
+  "names": [
+   "geo",
+   "luggage",
+   "courier",
+   "coupons",
+   "basket",
+   "mailer",
+   "identity"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [],
+   "identity": []
+  },
+  "roles": {
+   "geo": "front",
+   "luggage": "middle",
+   "courier": "middle",
+   "coupons": "middle",
+   "basket": "middle",
+   "mailer": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.5,
+ "fault_on": 1798386387.549,
+ "fault_off": 1798386417.549,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "noisy_bystander"
+}

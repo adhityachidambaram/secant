@@ -1,0 +1,25 @@
+{
+ "case": "damaged_pod_names_in_metrics_s31008_cpu_burn",
+ "gap": "unfamiliar names and formats",
+ "source": "invented",
+ "story": "a plain cpu_burn fault at suggestions; metrics name pods (payments-7f9c6d-12345), traces name services",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31008_cpu_burn",
+ "expect": {
+  "services": [
+   "suggestions"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "suggestions": [
+    "its spans take 2.1 times as long",
+    "cpu moved 8 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

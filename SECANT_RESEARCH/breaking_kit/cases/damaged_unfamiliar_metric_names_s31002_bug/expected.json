@@ -1,0 +1,32 @@
+{
+ "case": "damaged_unfamiliar_metric_names_s31002_bug",
+ "gap": "unfamiliar names and formats",
+ "source": "invented",
+ "story": "a plain bug fault at notify; metrics use other names and latency in milliseconds",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31002_bug",
+ "expect": {
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "notify": [
+    "11 failed requests start failing there",
+    "http_server_errors_per_second moved 16 standard deviations"
+   ],
+   "fraud": [
+    "http_server_errors_per_second moved 16 standard deviations",
+    "15 new error lines"
+   ],
+   "ranking": [
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

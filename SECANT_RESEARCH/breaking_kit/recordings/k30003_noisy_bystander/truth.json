@@ -1,0 +1,217 @@
+{
+ "run": "k30003_noisy_bystander",
+ "scenario": "noisy_bystander",
+ "seed": 30003,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service has always failed a fifth of its requests to a partner; then a real fault starts at the store.",
+ "timeline": [
+  [
+   -999,
+   "partner",
+   {
+    "refuse": 0.2
+   }
+  ],
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "calendar"
+  ],
+  "store": [
+   "returns"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "returns"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The partner's errors were the same before; only the store changed.",
+ "system": {
+  "names": [
+   "loyalty",
+   "feed",
+   "claims",
+   "warehouse",
+   "identity",
+   "inventory",
+   "returns",
+   "archive",
+   "calendar"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "returns": [],
+   "archive": [],
+   "calendar": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "feed": "middle",
+   "claims": "middle",
+   "warehouse": "middle",
+   "identity": "middle",
+   "inventory": "middle",
+   "returns": "store",
+   "archive": "store",
+   "calendar": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.32,
+ "fault_on": 1798386387.929,
+ "fault_off": 1798386417.929,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "noisy_bystander"
+}

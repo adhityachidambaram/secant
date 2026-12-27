@@ -1,0 +1,32 @@
+{
+ "case": "damaged_alert_early_s31002_bug",
+ "gap": "alert at the wrong time",
+ "source": "invented",
+ "story": "a plain bug fault at notify; the alert's start time is 15 seconds before the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31002_bug",
+ "expect": {
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "notify": [
+    "11 failed requests start failing there",
+    "error moved 16 standard deviations"
+   ],
+   "fraud": [
+    "error moved 16 standard deviations",
+    "15 new error lines"
+   ],
+   "ranking": [
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

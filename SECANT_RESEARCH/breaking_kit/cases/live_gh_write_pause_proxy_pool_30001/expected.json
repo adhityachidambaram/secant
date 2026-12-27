@@ -1,0 +1,41 @@
+{
+ "case": "live_gh_write_pause_proxy_pool_30001",
+ "gap": "cause ended before its symptoms",
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+ "story": "The store pauses writes for a few seconds; connections pile up; the service in front of it holds requests in line and stays overloaded after the store is fine again.",
+ "why": "The store's write pause started it and the asker's held pool kept it going after the store recovered: either is a right first place to look.",
+ "recording": "k30001_gh_write_pause_proxy_pool",
+ "expect": {
+  "services": [
+   "currency",
+   "ledger"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "geo": [
+    "10 failed requests start failing there",
+    "connection moved 8 standard deviations",
+    "error moved 7 standard deviations",
+    "9 new error lines"
+   ],
+   "ledger": [
+    "its spans take 63.6 times as long",
+    "connection moved 18 standard deviations",
+    "latency_50 moved 248 standard deviations",
+    "latency_90 moved 283 standard deviations"
+   ],
+   "currency": [
+    "its spans take 51.9 times as long"
+   ],
+   "readings": [
+    "latency_50 moved 126 standard deviations",
+    "latency_90 moved 132 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

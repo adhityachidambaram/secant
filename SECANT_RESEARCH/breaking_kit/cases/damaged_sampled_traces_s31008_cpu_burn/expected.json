@@ -1,0 +1,24 @@
+{
+ "case": "damaged_sampled_traces_s31008_cpu_burn",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain cpu_burn fault at suggestions; only 3% of traces are kept (head sampling)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31008_cpu_burn",
+ "expect": {
+  "services": [
+   "suggestions"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "suggestions": [
+    "cpu moved 8 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

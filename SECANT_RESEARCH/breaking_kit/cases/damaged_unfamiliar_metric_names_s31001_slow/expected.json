@@ -1,0 +1,36 @@
+{
+ "case": "damaged_unfamiliar_metric_names_s31001_slow",
+ "gap": "unfamiliar names and formats",
+ "source": "invented",
+ "story": "a plain slow fault at partner; metrics use other names and latency in milliseconds",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31001_slow",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "its spans take 54.6 times as long",
+    "tcp_connections_open moved 12 standard deviations",
+    "http_server_request_duration_ms_p90 moved 69 standard deviations",
+    "process_resident_memory_bytes moved 5 standard deviations"
+   ],
+   "shipping": [
+    "its spans take 19.9 times as long",
+    "http_server_request_duration_ms_p50 moved 56 standard deviations"
+   ],
+   "wishlist": [
+    "tcp_connections_open moved 13 standard deviations",
+    "http_server_request_duration_ms_p50 moved 145 standard deviations",
+    "http_server_request_duration_ms_p90 moved 177 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

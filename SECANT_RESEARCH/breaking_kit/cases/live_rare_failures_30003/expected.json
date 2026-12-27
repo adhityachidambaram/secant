@@ -1,0 +1,27 @@
+{
+ "case": "live_rare_failures_30003",
+ "gap": "gray failure",
+ "source": "invented",
+ "story": "One request in thirty fails at one service; nothing else changes.",
+ "why": "Every failure starts there, even though there are few.",
+ "recording": "k30003_rare_failures",
+ "expect": {
+  "services": [
+   "session"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "tokens": [
+    "16 new error lines"
+   ],
+   "session": [
+    "16 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "case": "live_az_scan_then_offline_30002",
+ "gap": "cause ended before its symptoms",
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "recording": "k30002_az_scan_then_offline",
+ "expect": {
+  "services": [
+   "translate"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "customs": [
+    "22 failed requests start failing there",
+    "its spans take 9.0 times as long",
+    "error moved 15 standard deviations",
+    "24 new error lines"
+   ],
+   "wishlist": [
+    "14 failed requests start failing there",
+    "error moved 24 standard deviations",
+    "latency_50 moved 17 standard deviations",
+    "48 new error lines"
+   ],
+   "translate": [
+    "its spans take 18.6 times as long",
+    "connection moved 6 standard deviations",
+    "cpu moved 68 standard deviations"
+   ],
+   "luggage": [
+    "latency_50 moved 40 standard deviations",
+    "latency_90 moved 66 standard deviations"
+   ],
+   "courier": [
+    "latency_90 moved 28 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

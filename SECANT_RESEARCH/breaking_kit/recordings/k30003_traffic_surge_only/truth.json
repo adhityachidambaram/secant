@@ -1,0 +1,170 @@
+{
+ "run": "k30003_traffic_surge_only",
+ "scenario": "traffic_surge_only",
+ "seed": 30003,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "Twice the usual traffic and nothing broken: everything is a little busier.",
+ "timeline": [
+  [
+   0,
+   "_",
+   [
+    "surge",
+    2.0
+   ]
+  ]
+ ],
+ "places": {},
+ "expect": {
+  "cant_tell": true,
+  "services": [],
+  "also_ok_services": []
+ },
+ "why": "No service is at fault; naming one is wrong.",
+ "system": {
+  "names": [
+   "media",
+   "invoice",
+   "currency",
+   "luggage",
+   "tariffs",
+   "tickets",
+   "fraud",
+   "pricing"
+  ],
+  "calls": {
+   "media": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "tickets": [],
+   "fraud": [],
+   "pricing": []
+  },
+  "roles": {
+   "media": "front",
+   "invoice": "middle",
+   "currency": "middle",
+   "luggage": "middle",
+   "tariffs": "middle",
+   "tickets": "store",
+   "fraud": "partner",
+   "pricing": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.17,
+ "fault_on": 1798386449.35,
+ "fault_off": 1798386479.35,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "traffic_surge_only"
+}

@@ -1,0 +1,36 @@
+{
+ "case": "damaged_traces_cut_early_s31001_slow",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain slow fault at partner; the trace export stops 3 seconds after the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31001_slow",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "its spans take 53.1 times as long",
+    "connection moved 12 standard deviations",
+    "latency_90 moved 69 standard deviations",
+    "mem moved 5 standard deviations"
+   ],
+   "shipping": [
+    "its spans take 19.1 times as long",
+    "latency_50 moved 56 standard deviations"
+   ],
+   "wishlist": [
+    "connection moved 13 standard deviations",
+    "latency_50 moved 145 standard deviations",
+    "latency_90 moved 177 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "run": "k30002_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30002,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "readings"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "readings"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "reports",
+   "search",
+   "pricing",
+   "reviews",
+   "basket",
+   "readings",
+   "seats"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [],
+   "seats": []
+  },
+  "roles": {
+   "reports": "front",
+   "search": "middle",
+   "pricing": "middle",
+   "reviews": "middle",
+   "basket": "middle",
+   "readings": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.97,
+ "fault_on": 1798385886.421,
+ "fault_off": 1798385916.421,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

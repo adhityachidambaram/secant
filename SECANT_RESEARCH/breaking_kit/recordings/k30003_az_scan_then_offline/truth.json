@@ -1,0 +1,198 @@
+{
+ "run": "k30003_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30003,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "ledger"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "ledger"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "inventory",
+   "translate",
+   "courier",
+   "documents",
+   "planner",
+   "identity",
+   "ledger",
+   "ranking"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "ranking",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [],
+   "ranking": []
+  },
+  "roles": {
+   "inventory": "front",
+   "translate": "middle",
+   "courier": "middle",
+   "documents": "middle",
+   "planner": "middle",
+   "identity": "middle",
+   "ledger": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.36,
+ "fault_on": 1798386062.699,
+ "fault_off": 1798386092.699,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

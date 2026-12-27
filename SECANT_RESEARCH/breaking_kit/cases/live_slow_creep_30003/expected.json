@@ -1,0 +1,33 @@
+{
+ "case": "live_slow_creep_30003",
+ "gap": "slow creep",
+ "source": "invented",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "recording": "k30003_slow_creep",
+ "expect": {
+  "services": [
+   "courier"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "courier": [
+    "its spans take 8.6 times as long"
+   ],
+   "settlement": [
+    "its spans take 5.5 times as long",
+    "latency_50 moved 23 standard deviations",
+    "latency_90 moved 23 standard deviations"
+   ],
+   "policies": [
+    "latency_50 moved 47 standard deviations",
+    "latency_90 moved 68 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

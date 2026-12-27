@@ -1,0 +1,31 @@
+{
+ "case": "damaged_sampled_traces_s31009_wrong_key",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain wrong_key fault at claims; only 3% of traces are kept (head sampling)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31009_wrong_key",
+ "expect": {
+  "services": [
+   "claims"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "claims": [
+    "error moved 66 standard deviations",
+    "15 new error lines"
+   ],
+   "geo": [
+    "error moved 66 standard deviations"
+   ],
+   "warehouse": [
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "case": "damaged_clock_skew_at_fault_s31004_lock",
+ "gap": "clock skew",
+ "source": "invented",
+ "story": "a plain lock fault at warehouse; warehouse's spans are stamped 2.5 seconds late (its clock runs ahead)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "s31004_lock",
+ "expect": {
+  "services": [
+   "warehouse"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "warehouse": [
+    "its spans take 116.2 times as long",
+    "connection moved 25 standard deviations",
+    "mem moved 7 standard deviations",
+    "pool moved 7 standard deviations",
+    "7 new error lines"
+   ],
+   "seats": [
+    "its spans take 38.9 times as long"
+   ],
+   "tariffs": [
+    "connection moved 21 standard deviations",
+    "latency_50 moved 284 standard deviations",
+    "latency_90 moved 446 standard deviations",
+    "17 new error lines"
+   ],
+   "planner": [
+    "latency_50 moved 119 standard deviations"
+   ],
+   "claims": [
+    "latency_90 moved 241 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

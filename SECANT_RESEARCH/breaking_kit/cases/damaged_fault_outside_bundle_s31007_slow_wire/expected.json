@@ -1,0 +1,29 @@
+{
+ "case": "damaged_fault_outside_bundle_s31007_slow_wire",
+ "gap": "cause outside the bundle",
+ "source": "invented",
+ "story": "a plain slow_wire fault at session; session is not in the bundle at all: no spans, metrics or logs (a managed service or another team's)",
+ "why": "the faulty service is not in the bundle, so no answer can be certain",
+ "recording": "s31007_slow_wire",
+ "expect": {
+  "cant_tell": true,
+  "also_ok_services": [
+   "tickets"
+  ],
+  "services": []
+ },
+ "fair_check": {
+  "signs": {
+   "tickets": [
+    "its spans take 8.4 times as long",
+    "latency_50 moved 34 standard deviations",
+    "latency_90 moved 40 standard deviations"
+   ],
+   "stream": [
+    "its spans take 4.5 times as long",
+    "latency_50 moved 34 standard deviations",
+    "latency_90 moved 40 standard deviations"
+   ]
+  }
+ }
+}

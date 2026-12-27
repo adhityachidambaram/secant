@@ -1,0 +1,192 @@
+{
+ "run": "s31011_nothing",
+ "kind": "nothing",
+ "seed": 31011,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tickets",
+   "documents",
+   "fares",
+   "tokens",
+   "audit",
+   "claims",
+   "shipping",
+   "tariffs",
+   "geo",
+   "readings"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [],
+   "geo": [],
+   "readings": []
+  },
+  "roles": {
+   "tickets": "front",
+   "documents": "middle",
+   "fares": "middle",
+   "tokens": "middle",
+   "audit": "middle",
+   "claims": "middle",
+   "shipping": "middle",
+   "tariffs": "store",
+   "geo": "partner",
+   "readings": "store"
+  },
+  "says": {
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.9,
+ "fault_on": 1798387826.474,
+ "fault_off": 1798387842.474,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

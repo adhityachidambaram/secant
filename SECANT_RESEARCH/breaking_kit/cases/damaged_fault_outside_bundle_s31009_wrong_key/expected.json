@@ -1,0 +1,29 @@
+{
+ "case": "damaged_fault_outside_bundle_s31009_wrong_key",
+ "gap": "cause outside the bundle",
+ "source": "invented",
+ "story": "a plain wrong_key fault at claims; claims is not in the bundle at all: no spans, metrics or logs (a managed service or another team's)",
+ "why": "the faulty service is not in the bundle, so no answer can be certain",
+ "recording": "s31009_wrong_key",
+ "expect": {
+  "cant_tell": true,
+  "also_ok_services": [
+   "seats",
+   "warehouse"
+  ],
+  "services": []
+ },
+ "fair_check": {
+  "signs": {
+   "geo": [
+    "18 failed requests start failing there",
+    "error moved 66 standard deviations",
+    "15 new error lines"
+   ],
+   "warehouse": [
+    "error moved 22 standard deviations",
+    "15 new error lines"
+   ]
+  }
+ }
+}

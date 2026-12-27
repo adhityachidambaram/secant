@@ -1,0 +1,18 @@
+{
+ "case": "damaged_fault_outside_bundle_s31008_cpu_burn",
+ "gap": "cause outside the bundle",
+ "source": "invented",
+ "story": "a plain cpu_burn fault at suggestions; suggestions is not in the bundle at all: no spans, metrics or logs (a managed service or another team's)",
+ "why": "the faulty service is not in the bundle, so no answer can be certain",
+ "recording": "s31008_cpu_burn",
+ "expect": {
+  "cant_tell": true,
+  "also_ok_services": [
+   "currency"
+  ],
+  "services": []
+ },
+ "fair_check": {
+  "signs": {}
+ }
+}
