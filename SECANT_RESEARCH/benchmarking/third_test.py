@@ -1,6 +1,6 @@
 """Scores the third final test (seeds 3000 on). Run once, after SECANT_RESEARCH/third_test_plan.md was written and the recording made.
 
-  product  --code <repo>   each recording as a raw bundle through read_any and investigate, with the code of <repo> (this one, or the one before the change)
+  product  --code <repo> [--test fourth] [--no-alert]   each recording as a raw bundle through read_any and investigate, with the code of <repo> (this one, or the one before the change)
   rows     --rows <file>   the learned ranking alone, from `train_ranker.py look --final` rows, for every strategy of the plan
 
 python SECANT_RESEARCH/benchmarking/third_test.py product --code . --out SECANT_RESEARCH/reports/third_test_product_chosen.json"""
@@ -17,27 +17,33 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 SYSTEMS = HERE / "reconstructed_incidents/systems"
 THIRD = ("hangs_some", "big_reply", "slow_writes", "flapping")
+FOURTH = ("gc_pauses", "creeping_delay", "fan_out", "connection_churn")
+TEST = dict(first=3000, last=3999, new=THIRD, studied=("disk_full", "one_at_a_time", "storm", "wrong_reply"), alert=True)
 LEARNED = HERE.parent.parent / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
 
 
 def group(truth: dict) -> str:
-    return "healthy" if not truth["node"] else "C brand-new kinds" if truth["kind"] in THIRD else "kinds of the second test" if truth["kind"] in SEEN_IN_TEST_2 else "A known kinds"
+    return "healthy" if not truth["node"] else "C brand-new kinds" if truth["kind"] in TEST["new"] else "kinds studied after an earlier test" if truth["kind"] in TEST["studied"] else "A known kinds"
 
 
 def recordings() -> list[Path]:
-    return [f for f in sorted(SYSTEMS.iterdir()) if f.name[:2] == "s3" and (f / "truth.json").exists() and json.loads((f / "truth.json").read_text(encoding="utf-8"))["seed"] >= 3000]
+    return [f for f in sorted(SYSTEMS.iterdir()) if (f / "truth.json").exists() and TEST["first"] <= json.loads((f / "truth.json").read_text(encoding="utf-8"))["seed"] <= TEST["last"]]
 
 
-def _one(job: tuple[str, Path]) -> dict:
-    code, folder = job
+def _one(job: tuple) -> dict:
+    code, folder, test = job
+    TEST.update(test)
     sys.path[:0] = [code, str(Path(code) / "SECANT_RESEARCH/ingestion")]
     import formats
     from ingest.anything.assemble import read_any
     from secant_court import court
     truth = json.loads((folder / "truth.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as tmp:
-        answer = court.investigate(read_any(formats.write_all(folder, Path(tmp) / "made")["otlp"], Path(tmp) / "evidence"))
+        made = formats.write_all(folder, Path(tmp) / "made")["otlp"]
+        if not TEST["alert"]:
+            (made / "alertmanager.json").unlink()
+        answer = court.investigate(read_any(made, Path(tmp) / "evidence"))
     root = (answer.get("root") or "").rpartition(":")[2]
     sure = answer.get("verdict") == "LIKELY_CAUSE" and str(answer.get("band", "")).upper() == "HIGH"
     return dict(case=folder.name, kind=truth["kind"], group=group(truth), right=bool(truth["node"]) and root in {truth["node"], *truth["also"]}, named=answer.get("verdict") == "LIKELY_CAUSE",
@@ -46,9 +52,9 @@ def _one(job: tuple[str, Path]) -> dict:
 
 def product(code: str, out: Path) -> None:
     with ProcessPoolExecutor(3) as pool:
-        found = list(pool.map(_one, [(str(Path(code).resolve()), f) for f in recordings()]))
+        found = list(pool.map(_one, [(str(Path(code).resolve()), f, dict(TEST)) for f in recordings()]))
     result = {}
-    for g in ("A known kinds", "kinds of the second test", "C brand-new kinds", "healthy"):
+    for g in ("A known kinds", "kinds studied after an earlier test", "C brand-new kinds", "healthy"):
         mine = [f for f in found if f["group"] == g]
         result[g] = dict(cases=len(mine), right=sum(f["right"] for f in mine), named_and_wrong=sum(f["named"] and not f["right"] for f in mine), nothing_named=sum(not f["named"] for f in mine),
                          sure=sum(f["sure"] for f in mine), sure_and_wrong=sum(f["sure"] and not f["right"] for f in mine))
@@ -95,7 +101,12 @@ def main() -> None:
     ask.add_argument("--code", default=".")
     ask.add_argument("--rows", type=Path)
     ask.add_argument("--out", type=Path, required=True)
+    ask.add_argument("--test", choices=("third", "fourth"), default="third")
+    ask.add_argument("--no-alert", action="store_true", help="take the Alertmanager webhook out of every bundle")
     a = ask.parse_args()
+    if a.test == "fourth":
+        TEST.update(first=4000, last=4999, new=FOURTH, studied=("hangs_some",))
+    TEST["alert"] = not a.no_alert
     product(a.code, a.out) if a.step == "product" else rows(a.rows, a.out)
 
 
