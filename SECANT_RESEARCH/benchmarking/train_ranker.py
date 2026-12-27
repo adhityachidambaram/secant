@@ -5,7 +5,7 @@
   test    scores the test runs that `look --final` has read, next to the order before this training, the rule and BARO
 
 Learning: RCAEval RE1, RE2 and RE3, the first test shop without the kinds kept for the test, the drawn systems with seeds below 2000, and the learning
-parts of OpenStack-RCA-Bench and MSDS. Test: the drawn systems with seeds from 7000 on (2000 to 6999 were tests that are opened), and the parts of those two that were kept. Seeds 1000 to 1999 were
+parts of OpenStack-RCA-Bench and MSDS. Test: the drawn systems with seeds from 8000 on (2000 to 7999 were tests that are opened), and the parts of those two that were kept. Seeds 1000 to 1999 were
 the first test, which stays in reports/trained_ranker_first_test.json. The quiet signs are left out here and learned by train_quiet_signs.py. The plan is in model_evaluation_plan.md and was written before any score."""
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ def look(outside: list[Path], out: Path, final: bool, together: int, part: str) 
             if not truth.get("answerable", True):
                 continue
             parents = {p.rsplit("_", 1)[0] for p in truth.get("setting", {}).get("together", [truth.get("parent", truth["run"])])}
-            test = truth["seed"] >= 7000 if source == "systems" else not parents <= set(SHOP)
+            test = truth["seed"] >= 8000 if source == "systems" else not parents <= set(SHOP)
             if test == final and (truth["node"] or source == "systems"):
                 fold = f"system {truth['seed'] % 5}" if source == "systems" else f"shop {truth['kind']}"
                 jobs.append(dict(source=source, case=folder.name, kind=truth["kind"], right=[n for n in (truth["node"], *truth["also"]) if n], fold=fold, folder=folder))

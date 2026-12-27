@@ -1,5 +1,5 @@
 {
- "own_systems": 1162,
+ "own_systems": 1302,
  "public_rows": 1108,
  "before": {
   "bad_release": {
@@ -21,22 +21,28 @@
    "first": 7
   },
   "bug": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "busy": {
-   "cases": 61,
+   "cases": 68,
    "right": 0,
-   "named_and_wrong": 1,
+   "named_and_wrong": 3,
    "first": 0
   },
-  "connection_churn": {
-   "cases": 14,
+  "cache_stampede": {
+   "cases": 7,
    "right": 0,
+   "named_and_wrong": 0,
+   "first": 2
+  },
+  "connection_churn": {
+   "cases": 21,
+   "right": 1,
    "named_and_wrong": 2,
-   "first": 1
+   "first": 8
   },
   "cpu_burn": {
    "cases": 47,
@@ -51,22 +57,28 @@
    "first": 7
   },
   "crashes": {
-   "cases": 42,
-   "right": 41,
+   "cases": 49,
+   "right": 48,
    "named_and_wrong": 1,
-   "first": 41
+   "first": 48
   },
   "creeping_delay": {
-   "cases": 14,
-   "right": 14,
+   "cases": 21,
+   "right": 21,
    "named_and_wrong": 0,
-   "first": 14
+   "first": 21
   },
   "disk_full": {
    "cases": 13,
    "right": 7,
    "named_and_wrong": 0,
    "first": 8
+  },
+  "disk_slow": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
   },
   "dropped_column": {
    "cases": 47,
@@ -81,16 +93,16 @@
    "first": 7
   },
   "fan_out": {
-   "cases": 14,
-   "right": 6,
+   "cases": 21,
+   "right": 10,
    "named_and_wrong": 1,
-   "first": 10
+   "first": 15
   },
   "faults": {
-   "cases": 991,
-   "right": 797,
-   "named_and_wrong": 54,
-   "first": 895
+   "cases": 1103,
+   "right": 877,
+   "named_and_wrong": 56,
+   "first": 996
   },
   "flapping": {
    "cases": 7,
@@ -99,10 +111,10 @@
    "first": 7
   },
   "gc_pauses": {
-   "cases": 14,
-   "right": 4,
-   "named_and_wrong": 3,
-   "first": 7
+   "cases": 21,
+   "right": 5,
+   "named_and_wrong": 4,
+   "first": 12
   },
   "hangs_some": {
    "cases": 14,
@@ -111,9 +123,9 @@
    "first": 11
   },
   "healthy": {
-   "cases": 171,
+   "cases": 199,
    "right": 0,
-   "named_and_wrong": 2,
+   "named_and_wrong": 5,
    "first": 0
   },
   "impatient": {
@@ -123,10 +135,10 @@
    "first": 12
   },
   "lock": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "log_spam": {
    "cases": 7,
@@ -135,10 +147,16 @@
    "first": 1
   },
   "memory_leak": {
-   "cases": 75,
+   "cases": 82,
    "right": 1,
    "named_and_wrong": 1,
-   "first": 74
+   "first": 81
+  },
+  "memory_spike": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
   },
   "msds, logs": {
    "cases": 15,
@@ -147,9 +165,9 @@
    "first": 14
   },
   "nothing": {
-   "cases": 110,
+   "cases": 131,
    "right": 0,
-   "named_and_wrong": 1,
+   "named_and_wrong": 2,
    "first": 0
   },
   "number_limit": {
@@ -169,6 +187,12 @@
    "right": 26,
    "named_and_wrong": 0,
    "first": 26
+  },
+  "poison_item": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 6
   },
   "pool_shrink": {
    "cases": 7,
@@ -273,10 +297,10 @@
    "first": 29
   },
   "refuses": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "slots_held": {
    "cases": 14,
@@ -285,10 +309,10 @@
    "first": 14
   },
   "slow": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "slow_lookup": {
    "cases": 7,
@@ -309,10 +333,10 @@
    "first": 7
   },
   "stopped": {
-   "cases": 75,
-   "right": 73,
-   "named_and_wrong": 2,
-   "first": 73
+   "cases": 82,
+   "right": 78,
+   "named_and_wrong": 3,
+   "first": 79
   },
   "storm": {
    "cases": 13,
@@ -345,10 +369,10 @@
    "first": 14
   },
   "wrong_key": {
-   "cases": 75,
-   "right": 65,
+   "cases": 82,
+   "right": 72,
    "named_and_wrong": 10,
-   "first": 65
+   "first": 72
   },
   "wrong_reply": {
    "cases": 13,
@@ -377,22 +401,28 @@
    "first": 7
   },
   "bug": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "busy": {
-   "cases": 61,
+   "cases": 68,
    "right": 0,
-   "named_and_wrong": 1,
+   "named_and_wrong": 3,
    "first": 0
   },
-  "connection_churn": {
-   "cases": 14,
+  "cache_stampede": {
+   "cases": 7,
    "right": 0,
+   "named_and_wrong": 0,
+   "first": 2
+  },
+  "connection_churn": {
+   "cases": 21,
+   "right": 1,
    "named_and_wrong": 2,
-   "first": 1
+   "first": 8
   },
   "cpu_burn": {
    "cases": 47,
@@ -407,22 +437,28 @@
    "first": 7
   },
   "crashes": {
-   "cases": 42,
-   "right": 40,
+   "cases": 49,
+   "right": 47,
    "named_and_wrong": 2,
-   "first": 40
+   "first": 47
   },
   "creeping_delay": {
-   "cases": 14,
-   "right": 14,
+   "cases": 21,
+   "right": 21,
    "named_and_wrong": 0,
-   "first": 14
+   "first": 21
   },
   "disk_full": {
    "cases": 13,
    "right": 7,
    "named_and_wrong": 0,
    "first": 8
+  },
+  "disk_slow": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
   },
   "dropped_column": {
    "cases": 47,
@@ -437,16 +473,16 @@
    "first": 6
   },
   "fan_out": {
-   "cases": 14,
-   "right": 14,
+   "cases": 21,
+   "right": 21,
    "named_and_wrong": 0,
-   "first": 14
+   "first": 21
   },
   "faults": {
-   "cases": 991,
-   "right": 850,
-   "named_and_wrong": 33,
-   "first": 935
+   "cases": 1103,
+   "right": 935,
+   "named_and_wrong": 35,
+   "first": 1039
   },
   "flapping": {
    "cases": 7,
@@ -455,21 +491,21 @@
    "first": 7
   },
   "gc_pauses": {
-   "cases": 14,
-   "right": 13,
+   "cases": 21,
+   "right": 17,
    "named_and_wrong": 1,
-   "first": 13
+   "first": 20
   },
   "hangs_some": {
    "cases": 14,
-   "right": 12,
-   "named_and_wrong": 1,
-   "first": 13
+   "right": 11,
+   "named_and_wrong": 2,
+   "first": 12
   },
   "healthy": {
-   "cases": 171,
+   "cases": 199,
    "right": 0,
-   "named_and_wrong": 3,
+   "named_and_wrong": 5,
    "first": 0
   },
   "impatient": {
@@ -479,10 +515,10 @@
    "first": 12
   },
   "lock": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "log_spam": {
    "cases": 7,
@@ -491,13 +527,19 @@
    "first": 7
   },
   "memory_leak": {
-   "cases": 75,
+   "cases": 82,
    "right": 2,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
+  },
+  "memory_spike": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
   },
   "nothing": {
-   "cases": 110,
+   "cases": 131,
    "right": 0,
    "named_and_wrong": 2,
    "first": 0
@@ -514,6 +556,12 @@
    "named_and_wrong": 1,
    "first": 12
   },
+  "poison_item": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 6
+  },
   "pool_shrink": {
    "cases": 7,
    "right": 0,
@@ -521,10 +569,10 @@
    "first": 1
   },
   "refuses": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "slots_held": {
    "cases": 14,
@@ -533,10 +581,10 @@
    "first": 14
   },
   "slow": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "slow_lookup": {
    "cases": 7,
@@ -557,10 +605,10 @@
    "first": 7
   },
   "stopped": {
-   "cases": 75,
-   "right": 73,
-   "named_and_wrong": 2,
-   "first": 73
+   "cases": 82,
+   "right": 78,
+   "named_and_wrong": 3,
+   "first": 79
   },
   "storm": {
    "cases": 13,
@@ -593,10 +641,10 @@
    "first": 14
   },
   "wrong_key": {
-   "cases": 75,
-   "right": 67,
+   "cases": 82,
+   "right": 74,
    "named_and_wrong": 8,
-   "first": 67
+   "first": 74
   },
   "wrong_reply": {
    "cases": 13,
@@ -625,22 +673,28 @@
    "first": 7
   },
   "bug": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "busy": {
-   "cases": 61,
+   "cases": 68,
    "right": 0,
-   "named_and_wrong": 1,
+   "named_and_wrong": 3,
    "first": 0
   },
-  "connection_churn": {
-   "cases": 14,
+  "cache_stampede": {
+   "cases": 7,
    "right": 0,
+   "named_and_wrong": 0,
+   "first": 2
+  },
+  "connection_churn": {
+   "cases": 21,
+   "right": 1,
    "named_and_wrong": 2,
-   "first": 1
+   "first": 8
   },
   "cpu_burn": {
    "cases": 47,
@@ -655,22 +709,28 @@
    "first": 7
   },
   "crashes": {
-   "cases": 42,
-   "right": 40,
+   "cases": 49,
+   "right": 47,
    "named_and_wrong": 2,
-   "first": 40
+   "first": 47
   },
   "creeping_delay": {
-   "cases": 14,
-   "right": 14,
+   "cases": 21,
+   "right": 21,
    "named_and_wrong": 0,
-   "first": 14
+   "first": 21
   },
   "disk_full": {
    "cases": 13,
    "right": 7,
    "named_and_wrong": 0,
    "first": 8
+  },
+  "disk_slow": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
   },
   "dropped_column": {
    "cases": 47,
@@ -685,16 +745,16 @@
    "first": 6
   },
   "fan_out": {
-   "cases": 14,
-   "right": 14,
+   "cases": 21,
+   "right": 21,
    "named_and_wrong": 0,
-   "first": 14
+   "first": 21
   },
   "faults": {
-   "cases": 991,
-   "right": 850,
-   "named_and_wrong": 33,
-   "first": 935
+   "cases": 1103,
+   "right": 935,
+   "named_and_wrong": 35,
+   "first": 1039
   },
   "flapping": {
    "cases": 7,
@@ -703,21 +763,21 @@
    "first": 7
   },
   "gc_pauses": {
-   "cases": 14,
-   "right": 13,
+   "cases": 21,
+   "right": 17,
    "named_and_wrong": 1,
-   "first": 13
+   "first": 20
   },
   "hangs_some": {
    "cases": 14,
-   "right": 12,
-   "named_and_wrong": 1,
-   "first": 13
+   "right": 11,
+   "named_and_wrong": 2,
+   "first": 12
   },
   "healthy": {
-   "cases": 171,
+   "cases": 199,
    "right": 0,
-   "named_and_wrong": 3,
+   "named_and_wrong": 5,
    "first": 0
   },
   "impatient": {
@@ -727,10 +787,10 @@
    "first": 12
   },
   "lock": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "log_spam": {
    "cases": 7,
@@ -739,13 +799,19 @@
    "first": 7
   },
   "memory_leak": {
-   "cases": 75,
+   "cases": 82,
    "right": 2,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
+  },
+  "memory_spike": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
   },
   "nothing": {
-   "cases": 110,
+   "cases": 131,
    "right": 0,
    "named_and_wrong": 2,
    "first": 0
@@ -762,6 +828,12 @@
    "named_and_wrong": 1,
    "first": 12
   },
+  "poison_item": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 6
+  },
   "pool_shrink": {
    "cases": 7,
    "right": 0,
@@ -769,10 +841,10 @@
    "first": 1
   },
   "refuses": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "slots_held": {
    "cases": 14,
@@ -781,10 +853,10 @@
    "first": 14
   },
   "slow": {
-   "cases": 75,
-   "right": 75,
+   "cases": 82,
+   "right": 82,
    "named_and_wrong": 0,
-   "first": 75
+   "first": 82
   },
   "slow_lookup": {
    "cases": 7,
@@ -805,10 +877,10 @@
    "first": 7
   },
   "stopped": {
-   "cases": 75,
-   "right": 73,
-   "named_and_wrong": 2,
-   "first": 73
+   "cases": 82,
+   "right": 78,
+   "named_and_wrong": 3,
+   "first": 79
   },
   "storm": {
    "cases": 13,
@@ -841,10 +913,10 @@
    "first": 14
   },
   "wrong_key": {
-   "cases": 75,
-   "right": 67,
+   "cases": 82,
+   "right": 74,
    "named_and_wrong": 8,
-   "first": 67
+   "first": 74
   },
   "wrong_reply": {
    "cases": 13,
@@ -964,16 +1036,16 @@
   }
  },
  "weights": {
-  "asks again and again": 2.9893,
+  "asks again and again": 2.9887,
   "answers, then its asker fails": 3.0,
-  "a request asks more": 6.0513,
-  "stands still": 5.9933,
-  "several askers fail after its answers": 5.9645,
-  "writes more": 5.9469,
-  "memory keeps growing": 5.7737,
-  "works harder for one request": 3.0907,
-  "works harder to ask one whose memory grows": 5.8396,
-  "blamed by those that fail after its answers": 12.0525,
-  "asked by one that asks differently": -5.871
+  "a request asks more": 6.0495,
+  "stands still": 5.9707,
+  "several askers fail after its answers": 5.9528,
+  "writes more": 5.9498,
+  "memory keeps growing": 5.837,
+  "works harder for one request": 3.0983,
+  "works harder to ask one whose memory grows": 5.8301,
+  "blamed by those that fail after its answers": 12.0361,
+  "asked by one that asks differently": -5.8327
  }
 }

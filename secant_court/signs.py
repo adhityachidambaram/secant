@@ -191,8 +191,13 @@ def sure_from() -> float:
     return max(_learned()["sure_from"], SURE_AT_LEAST)
 
 
+def without_quiet(rows: dict[str, list[float]]) -> dict[str, list[float]]:
+    return {node: [0.0 if name in QUIET else x for name, x in zip(NAMES, row)] for node, row in rows.items()}
+
+
 def certain(row: list[float], belief: float) -> bool:
-    """May the service be named without a second one? Not where it is believed only for lack of others, and not where one asker alone is refused or no longer
+    """May the service be named without a second one? The belief has to be enough with the quiet signs and without them, so that they never add to the certainty
+    of an answer. Not where it is believed only for lack of others, and not where one asker alone is refused or no longer
     gets through and there is no other to compare with: that looks the same whether the lock is broken or the key is wrong, the service is gone or the address is."""
     sign = dict(zip(NAMES, row))
     return belief >= sure_from() and may_be_certain(sign)

@@ -4,7 +4,7 @@ So nothing that Secant got right through the older signs is learned anew. The we
 say. They are judged twice, each time on systems that were left out: once with the kind of fault among the learned ones and once without it, which
 is how a kind nobody has seen looks. A service counts as named only with more than half of the belief, as in the product.
 
-Learning: every drawn system of the tests that are opened (seeds below 7000) and the public recordings. Rows come from `train_ranker.py look`.
+Learning: every drawn system of the tests that are opened (seeds below 8000) and the public recordings. Rows come from `train_ranker.py look`.
 
 python SECANT_RESEARCH/benchmarking/train_quiet_signs.py --own rows/own.json --outside rows/outside.json rows/logs.json [--write]"""
 from __future__ import annotations
@@ -22,7 +22,7 @@ from scipy.optimize import minimize
 from secant_court.signs import FILE, NAMES, QUIET
 from secant_court.where import SPEAKS
 
-FIRST_CLOSED_SEED = 7000
+FIRST_CLOSED_SEED = 8000
 SYSTEMS_LEFT_OUT = 3  # parts; each is left out in turn
 STRENGTH = 0.01
 MEANING = {"asks again and again": 3.0, "answers, then its asker fails": 3.0, "works harder for one request": 3.0, "blamed by those that fail after its answers": 12.0, "asked by one that asks differently": -6.0}

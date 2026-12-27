@@ -23,7 +23,7 @@ USUAL = 0.9  # of a service's calls: whom it reaches this often is expected
 GRPC_REFUSED, HTTP_REFUSED = (7, 16), (401, 403)
 TOO_MANY = (8, 429)
 MORE_CALLS, BEYOND_CHANCE = log(1.4), 4.0  # a request asks this much more than before, and by this many standard errors
-STALL, STALLS = 3.0, 2  # times the longest own work ever seen before; this many of them, or it was chance
+STALL = 3.0  # times the longest own work ever seen before
 
 
 @dataclass(slots=True)
@@ -169,16 +169,17 @@ def _asks_more(before: list[tuple[Span, list[Span]]], after: list[tuple[Span, li
 
 
 def _stalled(own: dict[str, list[float]], after: list[tuple[Span, list[Span]]], expected: dict[str, list[tuple[float, str]]]) -> dict[str, float]:
-    """Seconds lost in requests that stood still at a service far longer than any did before. One that never reached somebody it usually asks may have waited for that one."""
-    lost, now = {}, _times([(s, asked) for s, asked in after if {n for _, n in expected[s.service]} <= {c.service for c in asked}])[0]
-    for n, found in now.items():
-        if len(own.get(n, [])) < ENOUGH:
+    """Seconds lost in requests that stood still at a service far longer than any did before. One that never reached somebody it usually asks may have waited
+    for that one. A fault lasts and a hiccup passes, so it has to happen in the first half of the time since and in the second."""
+    most, middle = {n: max(found) for n, found in own.items() if len(found) >= ENOUGH}, (min(s.start for s, _ in after) + max(s.start for s, _ in after)) / 2
+    lost: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    for s, asked in after:
+        if s.service not in most or not {n for _, n in expected[s.service]} <= {c.service for c in asked}:
             continue
-        top = max(own[n])
-        long = [x - top for x in found if x > STALL * top + SLACK]
-        if len(long) >= STALLS:
-            lost[n] = sum(long)
-    return lost
+        stood = max(asked[0].start - s.start, 0.0) if asked else s.seconds
+        if stood > STALL * most[s.service] + SLACK:
+            lost[s.service][s.start >= middle] += stood - most[s.service]
+    return {n: sum(halves) for n, halves in lost.items() if min(halves) > 0}
 
 
 def follow(spans: Iterable[Span], since: float) -> dict[str, Path]:

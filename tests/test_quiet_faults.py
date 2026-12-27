@@ -47,6 +47,23 @@ def test_requests_that_stand_still_point_at_the_service_and_one_alone_is_chance(
     assert follow(_spans(stands_still=(120,)), SINCE)["front"].stalls == 0.0
 
 
+def test_a_short_burst_of_slow_requests_is_a_hiccup_and_no_service_that_stands_still():
+    assert follow(_spans(stands_still=(103, 104, 105)), SINCE)["store"].stalls == 0.0
+    assert follow(_spans(stands_still=(103, 104, 185)), SINCE)["store"].stalls > 0.5
+
+
+def test_a_quiet_sign_never_makes_an_answer_certain_that_was_not_certain_without_it(monkeypatch):
+    def row(**sign: float) -> list[float]:
+        return [sign.get(n.replace(" ", "_"), 0.0) for n in signs.NAMES]
+    moves = {n: [telemetry.Move("requests", 0.0, 0.0, 0.0, 0.0, None, False)] for n in ("shop", "geo")}
+    monkeypatch.setattr(telemetry, "speaks", lambda *_: True)
+    for plain, sure in ((0.5, False), (1.0, True)):
+        rows = {"shop": row(failures_begin_here=plain, stands_still=1.0), "geo": row()}
+        monkeypatch.setattr(telemetry, "signs", lambda *_, rows=rows: rows)
+        first = telemetry.order(moves)[0]
+        assert first.node == "shop" and first.belief >= signs.sure_from() and first.sure is sure
+
+
 def test_failures_of_several_askers_after_an_answer_point_at_the_one_that_answered():
     ways = follow(_spans(wrong_answer=True), SINCE)
     assert ways["store"].spoils == 1.0 and ways["front"].spoils == 0.0

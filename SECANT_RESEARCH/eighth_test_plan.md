@@ -22,3 +22,11 @@
 ## Rule
 - The kinds above may not be changed after this file is committed.
 - Every attempt is counted: the sixth and the seventh test each turned a change for unfamiliar kinds down. This is the third attempt, and its report says so.
+
+## What it judges (added before recording)
+- The change of commit 256d008 (signs for faults that move no reading far, and a moment for them without an alert), with two repairs made after the seventh test:
+  - a service stands still only if that happens in the first half of the time since the fault and in the second; one short burst is a hiccup;
+  - an answer is certain only if the belief is enough with the quiet signs and without them, so they never add to certainty.
+- The weights of the quiet signs were learned again, now with the seventh test's systems among them. The older weights are unchanged.
+- The kinds above were chosen for being common in operation. They and their code were known to the designer while the repairs were made; no recording of them existed.
+- Known and accepted before opening: on the opened tests a quiet sign that overrules the plain ones is right 24 times and wrong 6 times.

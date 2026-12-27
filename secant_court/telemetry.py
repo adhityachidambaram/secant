@@ -30,7 +30,7 @@ from .paths import Path as Way
 from .paths import moment as seconds
 from .paths import tells
 from .said import Said
-from .signs import CLEAR, OWN, SILENT, WAITING, beliefs, certain, failing, grown, grows_at, jumped_alone, keeps, rose_clearly, signs
+from .signs import CLEAR, OWN, SILENT, WAITING, beliefs, certain, failing, grown, grows_at, jumped_alone, keeps, rose_clearly, signs, without_quiet
 
 FILE = "telemetry.csv"
 BEFORE, AFTER, IN_A_ROW = 10, 3, 3
@@ -269,8 +269,8 @@ def order(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, way
         return nodes
     heard = [Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False) for n in also_known(said, ways) if n not in moves]
     rows, fails = signs(moves | {r.node: [] for r in heard}, nodes[0].node if nodes else None, said, ways), failing(moves)
-    share = beliefs(rows)
-    told = [replace(r, belief=share[r.node], sure=certain(rows[r.node], share[r.node]), **(dict(move=fails[r.node], own=False) if r.node in fails and not r.rise else {})) for r in nodes + heard]
+    share, plainly = beliefs(rows), beliefs(without_quiet(rows))
+    told = [replace(r, belief=share[r.node], sure=certain(rows[r.node], min(share[r.node], plainly[r.node])), **(dict(move=fails[r.node], own=False) if r.node in fails and not r.rise else {})) for r in nodes + heard]
     return sorted(told, key=lambda r: -r.belief)
 
 
