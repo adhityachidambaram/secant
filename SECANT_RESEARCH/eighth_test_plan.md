@@ -30,3 +30,4 @@
 - The weights of the quiet signs were learned again, now with the seventh test's systems among them. The older weights are unchanged.
 - The kinds above were chosen for being common in operation. They and their code were known to the designer while the repairs were made; no recording of them existed.
 - Known and accepted before opening: on the opened tests a quiet sign that overrules the plain ones is right 24 times and wrong 6 times.
+- Frozen at commit 6c26a0c, engine mark `696451f451a682c9`. Compared with 3ac9ccf.
