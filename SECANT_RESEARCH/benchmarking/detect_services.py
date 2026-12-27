@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 import warnings
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -31,8 +32,10 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent))
+from secant_court import detect  # noqa: E402
 SYSTEMS = ROOT / "reconstructed_incidents/systems"
-USUAL_ROWS, IN_A_ROW, MOST_FALSE = 12, 2, 0.05
+USUAL_ROWS, IN_A_ROW, MOST_FALSE = detect.USUAL, detect.IN_A_ROW, 0.05
 DETECTORS = ("three_sigma", "robust", "ewma", "cusum", "iforest", "requests", "by_measure", "vote", "vote_by_measure")
 MEASURES = ("cpu", "mem", "error", "latency-50", "latency-90", "workload", "connection", "pool")
 THIRD = ("hangs_some", "big_reply", "slow_writes", "flapping")
@@ -74,9 +77,7 @@ def scores(times: np.ndarray, x: np.ndarray, spans: list[dict], cols: list[str] 
     x = _fill(x)
     mean, sd = _usual(x)
     z = np.abs(x - mean) / sd
-    med = np.median(x[:USUAL_ROWS], axis=0)
-    mad = 1.4826 * np.median(np.abs(x[:USUAL_ROWS] - med), axis=0)
-    rz = np.abs(x - med) / np.maximum(mad, 1e-9 + 0.05 * np.abs(med))
+    rz = detect.standing(x)  # the product's own measure: secant_court/detect.py
     lam, e, ewma = 0.3, mean.copy(), np.zeros_like(x)
     for i in range(len(x)):
         e = lam * x[i] + (1 - lam) * e
@@ -215,6 +216,7 @@ def by(rows: list[dict], limits: dict, group) -> dict:
 def main() -> None:
     ask = argparse.ArgumentParser()
     ask.add_argument("--out", type=Path, required=True)
+    ask.add_argument("--write", action="store_true", help="write the limits of each kind of reading to secant_court/detect.json")
     a = ask.parse_args()
     folders = [f for f in sorted(SYSTEMS.iterdir()) if (f / "truth.json").exists() and (f / "telemetry.csv").exists()]
     with ProcessPoolExecutor(4) as pool:
@@ -226,6 +228,9 @@ def main() -> None:
                   learning=judge(learn, limits), second_test_check=judge(second, limits), third_test_check=judge(third, limits),
                   learning_by_kind=by(learn, limits, lambda r: r["kind"]), third_test_by_kind=by(third, limits, lambda r: r["kind"]))
     a.out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    if a.write:
+        detect.FILE.write_text(json.dumps(dict(learned_from=f"{sum(r['healthy'] for r in learn)} healthy and {sum(not r['healthy'] for r in learn)} faulty learning recordings (seeds below 2000)",
+                                               most_false_alarms=MOST_FALSE, limits={k: round(v, 4) for k, v in limits.items() if k.startswith("robust ")}), indent=1) + "\n", encoding="utf-8")
     for part in ("learning", "second_test_check", "third_test_check"):
         print(part)
         for name, v in result[part].items():

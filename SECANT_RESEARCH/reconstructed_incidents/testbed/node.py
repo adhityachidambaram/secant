@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import queue
 import re
 import sqlite3
 import sys
@@ -26,6 +27,12 @@ class Node(Service):
         self.note(f"INFO {name} started, listening on port {base + service.NAMES.index(name)}")
 
     def call(self, other: str, path: str, trace: str) -> dict:
+        if self.fault.get("churn"):  # a new connection for every call, never one kept from before
+            try:
+                while True:
+                    self.pools[other].get_nowait().close()
+            except queue.Empty:
+                pass
         if self.fault.get("wrong_address") == other:
             time.sleep(0.05)
             raise Refused(504, self.words(other, 504, "ConnectionRefusedError"))
@@ -72,6 +79,11 @@ class Node(Service):
             time.sleep(service.WAIT * 1.5)
         if (cycle := f.get("flap")) and time.time() % (2 * cycle) < cycle:
             raise Refused(503, "service unavailable")
+        if (every := f.get("every")) and (into := time.time() % every) < f["pause"]:  # everything waits while the pause lasts
+            time.sleep(f["pause"] - into)
+        if creep := f.get("creep"):
+            self.creep_from = getattr(self, "creep_from", None) or time.time()
+            time.sleep(creep * (time.time() - self.creep_from))
         if "pattern" in f:
             re.match(f["pattern"], "a" * f["length"] + "!")
         if "leak" in f:
@@ -88,8 +100,8 @@ class Node(Service):
             self.note("WARN cache entry missing, read again")
         if self.role == "store":
             return self.with_slot(lambda: self.read_or_write(int(path.rpartition("/")[2]), key))
-        for other, share, tries in self.calls:
-            if self.rng.random() >= share:
+        for other, share, tries in self.calls * f.get("fan_out", 1):
+            if self.rng.random() >= share and not f.get("fan_out"):
                 continue
             for attempt in range(f.get("tries", tries)):
                 try:

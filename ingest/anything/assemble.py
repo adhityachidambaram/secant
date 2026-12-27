@@ -515,6 +515,8 @@ class _Reading:
             alert |= dict(kind="service", lineage="assumed")
             if self.alert and (began := self.alert.when("start", "fired")) and began <= alert["fired_at"]:  # an alert that says when it began (Alertmanager's startsAt): the readings from then on are the incident
                 alert["started_at"] = began
+            elif not self.alert and readings:  # no alert: the moment comes from the readings themselves, where one left its usual range
+                self._detected(alert, readings)
             self.assumed.append("the bundle holds requests and readings of services and no runs, tables or changes: it is read as a service incident")
         for name, value in dict(jobs=jobs, runs=runs, changes=changes, metrics=metrics, ledger=ledger,
                                 past_incidents=self._past(), sql=self._queries(jobs), config=self.found.settings, alert=alert, alerts=self._other_alerts()).items():
@@ -557,6 +559,17 @@ class _Reading:
     def _real(self, name: str) -> Path | None:
         file = self.path / name if self.path.is_dir() else self.path
         return file if file.is_file() else None
+
+    def _detected(self, alert: dict, readings: str) -> None:
+        from secant_court.detect import from_csv
+        found = from_csv(readings)
+        if found is None:
+            alert["summary"] = alert["description"] = "no alert, and no reading left its usual range"
+            self.assumed.append("no alert was found, and no reading of any service left its usual range")
+            return
+        at = moment(found.at)
+        alert |= dict(fired_at=at, started_at=at, summary=f"{found.node}: {found.measure} left its usual range", description=f"{found.node}: {found.measure} left its usual range ({found.how_far:.0f} times its usual spread)")
+        self.assumed.append(f"no alert was found; the time of the incident is when {found.node}'s {found.measure} first left its usual range")
 
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
         return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)

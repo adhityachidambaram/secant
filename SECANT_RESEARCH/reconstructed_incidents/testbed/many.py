@@ -4,7 +4,8 @@ What may be learned from and what is kept for the test is decided by the seed an
   seeds below 1000        kinds of LEARN only, for learning and choosing
   seeds 1000 to 1999      every kind of KINDS; the first final test, opened on 26 December 2026, and learned from since then
   seeds 2000 to 2999      every kind and the four of NEW, for the second final test, opened on 26 December 2026
-  seeds from 3000 on      the four of THIRD, the four of NEW, eight known kinds and healthy systems, for the third final test
+  seeds 3000 to 3999      the four of THIRD, the four of NEW, eight known kinds and healthy systems, for the third final test, opened on 27 December 2026
+  seeds from 4000 on      the four of FOURTH, hanging requests, eight known kinds and healthy systems, for the fourth final test
 
 python SECANT_RESEARCH/reconstructed_incidents/testbed/many.py --seeds 1-150 [--together 6]"""
 from __future__ import annotations
@@ -73,6 +74,13 @@ THIRD = {  # recorded from seed 3000 on for the third final test. Written down o
     "slow_writes": (STORE, 9, lambda r: dict(slow_writes=r.uniform(0.15, 0.5))),  # writing is slow, reading is not
     "flapping": (ANY, 9, lambda r: dict(flap=r.choice([1.5, 2.0, 3.0]))),  # down and up again, by turns
 }
+FOURTH = {  # recorded from seed 4000 on for the fourth final test, as SECANT_RESEARCH/fourth_test_plan.md wrote them down on 27 December 2026
+    "gc_pauses": (ANY, 9, lambda r: dict(pause=r.uniform(0.3, 0.8), every=r.choice([2.0, 3.0]))),
+    "creeping_delay": (ANY, 9, lambda r: dict(creep=r.uniform(0.01, 0.03))),
+    "fan_out": (CALLER, 9, lambda r: dict(fan_out=2)),
+    "connection_churn": (CALLER, 9, lambda r: dict(churn=True)),
+}
+SEEN_IN_TEST_3 = ("hangs_some",)
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")  # studied after the second test opened: on the third they are not new to the design
 KNOWN_IN_TEST_3 = ("slow", "refuses", "bug", "lock", "crashes", "stopped", "memory_leak", "wrong_key")
 KEPT = ("expired", "crashes", "wrong_address", "impatient", "number_limit", "slots_held", "bad_release")
@@ -192,7 +200,7 @@ def sample(lab: Lab, name: str, seen: dict) -> tuple[dict, dict]:
 
 def one(kind: str, seed: int, base: int) -> str:
     rng = random.Random(f"system {seed} {kind}")
-    about, (where, klass, make) = draw(rng), (KINDS | NEW | THIRD)[kind]
+    about, (where, klass, make) = draw(rng), (KINDS | NEW | THIRD | FOURTH)[kind]
     names, roles, calls = about["names"], about["roles"], about["calls"]
     stores = [n for n in names if roles[n] == "store"]
     callers = [n for n in names if any(c[0] in stores for c in calls[n])] if kind == "wrong_key" else [n for n in names[1:] if calls[n]] or [names[0]]
@@ -253,7 +261,7 @@ def one(kind: str, seed: int, base: int) -> str:
         table.writerows(rows)
     for file, found in (("logs.jsonl", logs), ("traces.jsonl", spans)):
         (out / file).write_text("".join(json.dumps(x) + "\n" for x in found), encoding="utf-8", newline="\n")
-    truth = dict(run=out.name, kind=kind, seed=seed, part="test 3" if seed >= 3000 else "test" if seed >= 2000 else "learn", node=node, role=roles.get(node), also=[], failure_class=klass, fault=shown, system={k: about[k] for k in ("names", "calls", "roles", "says")}, requests_per_second=round(usual, 2), fault_on=round(on, 3), fault_off=rows[-1]["time"] + 1,
+    truth = dict(run=out.name, kind=kind, seed=seed, part="test 4" if seed >= 4000 else "test 3" if seed >= 3000 else "test" if seed >= 2000 else "learn", node=node, role=roles.get(node), also=[], failure_class=klass, fault=shown, system={k: about[k] for k in ("names", "calls", "roles", "says")}, requests_per_second=round(usual, 2), fault_on=round(on, 3), fault_off=rows[-1]["time"] + 1,
                  surge=1.3 if kind == "busy" else 1, restarts=lab.restarts, samples=len(rows), measured=True, telemetry_provenance="measured on a drawn test system", evidence_level=5)
     (out / "truth.json").write_text(json.dumps(truth, indent=1), encoding="utf-8", newline="\n")
     return out.name
@@ -271,7 +279,7 @@ def main() -> None:
     first, last = map(int, a.seeds.split("-"))
     jobs: queue.Queue = queue.Queue()
     for s in range(first, last + 1):
-        kinds = (*THIRD, *SEEN_IN_TEST_2, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 3000 else (*KINDS, *NEW) if s >= 2000 else tuple(KINDS) if s >= 1000 else LEARN
+        kinds = (*FOURTH, *SEEN_IN_TEST_3, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 4000 else (*THIRD, *SEEN_IN_TEST_2, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 3000 else (*KINDS, *NEW) if s >= 2000 else tuple(KINDS) if s >= 1000 else LEARN
         if not (OUT / f"s{s:04d}_{kinds[s % len(kinds)]}" / "truth.json").exists():
             jobs.put((kinds[s % len(kinds)], s))
 
