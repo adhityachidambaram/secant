@@ -1,0 +1,214 @@
+{
+ "run": "s33001_slow",
+ "kind": "slow",
+ "seed": 33001,
+ "part": "cloud test 9",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.26936925837944714
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "mailer",
+   "checkin",
+   "identity",
+   "index",
+   "partner",
+   "settlement",
+   "search",
+   "courier",
+   "translate"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "search": [],
+   "courier": [],
+   "translate": []
+  },
+  "roles": {
+   "invoice": "front",
+   "mailer": "middle",
+   "checkin": "middle",
+   "identity": "middle",
+   "index": "middle",
+   "partner": "middle",
+   "settlement": "middle",
+   "search": "store",
+   "courier": "partner",
+   "translate": "store"
+  },
+  "says": {
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.56,
+ "fault_on": 1798397661.625,
+ "fault_off": 1798397677.625,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

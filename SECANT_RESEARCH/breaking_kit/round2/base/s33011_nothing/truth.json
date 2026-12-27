@@ -1,0 +1,177 @@
+{
+ "run": "s33011_nothing",
+ "kind": "nothing",
+ "seed": 33011,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "stream",
+   "tariffs",
+   "pricing",
+   "inventory",
+   "settlement",
+   "readings",
+   "luggage",
+   "profile"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [],
+   "luggage": [],
+   "profile": []
+  },
+  "roles": {
+   "stream": "front",
+   "tariffs": "middle",
+   "pricing": "middle",
+   "inventory": "middle",
+   "settlement": "middle",
+   "readings": "store",
+   "luggage": "partner",
+   "profile": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.1,
+ "fault_on": 1798398062.929,
+ "fault_off": 1798398078.929,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

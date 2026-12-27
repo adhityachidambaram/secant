@@ -1,0 +1,246 @@
+{
+ "run": "k30203_retry_storm_from_front",
+ "scenario": "retry_storm_from_front",
+ "seed": 30203,
+ "source": "invented",
+ "gap": "retry storm",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.35
+   }
+  ],
+  [
+   0,
+   "askers_of_partner",
+   {
+    "tries": 10,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers_of_partner": [
+   "readings",
+   "billing",
+   "basket",
+   "ranking"
+  ],
+  "partner": [
+   "tariffs"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "tariffs"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "system": {
+  "names": [
+   "audit",
+   "readings",
+   "planner",
+   "billing",
+   "basket",
+   "ranking",
+   "session",
+   "calendar",
+   "profile",
+   "tariffs"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "profile": [],
+   "tariffs": []
+  },
+  "roles": {
+   "audit": "front",
+   "readings": "middle",
+   "planner": "middle",
+   "billing": "middle",
+   "basket": "middle",
+   "ranking": "middle",
+   "session": "middle",
+   "calendar": "store",
+   "profile": "store",
+   "tariffs": "partner"
+  },
+  "says": {
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.62,
+ "fault_on": 1798399032.597,
+ "fault_off": 1798399062.597,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "retry_storm_from_front"
+}

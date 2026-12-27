@@ -1,0 +1,238 @@
+{
+ "run": "k30201_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30201,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "planner"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "planner"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "reports",
+   "planner",
+   "meters",
+   "tax",
+   "invoice",
+   "search",
+   "luggage",
+   "reviews",
+   "currency",
+   "ledger",
+   "settlement"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "ledger": [],
+   "settlement": []
+  },
+  "roles": {
+   "reports": "front",
+   "planner": "middle",
+   "meters": "middle",
+   "tax": "middle",
+   "invoice": "middle",
+   "search": "middle",
+   "luggage": "middle",
+   "reviews": "middle",
+   "currency": "middle",
+   "ledger": "store",
+   "settlement": "store"
+  },
+  "says": {
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.74,
+ "fault_on": 1798398581.714,
+ "fault_off": 1798398641.714,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

@@ -1,0 +1,246 @@
+{
+ "run": "k30201_two_faults_at_once",
+ "scenario": "two_faults_at_once",
+ "seed": 30201,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "slow": 0.4
+   }
+  ],
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "luggage"
+  ],
+  "partner": [
+   "identity"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle",
+   "partner"
+  ],
+  "both": true,
+  "services": [
+   "identity",
+   "luggage"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "system": {
+  "names": [
+   "tax",
+   "luggage",
+   "stream",
+   "fares",
+   "readings",
+   "feed",
+   "courier",
+   "planner",
+   "audit",
+   "identity"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "audit",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [],
+   "identity": []
+  },
+  "roles": {
+   "tax": "front",
+   "luggage": "middle",
+   "stream": "middle",
+   "fares": "middle",
+   "readings": "middle",
+   "feed": "middle",
+   "courier": "middle",
+   "planner": "middle",
+   "audit": "store",
+   "identity": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.28,
+ "fault_on": 1798398462.685,
+ "fault_off": 1798398492.685,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "two_faults_at_once"
+}

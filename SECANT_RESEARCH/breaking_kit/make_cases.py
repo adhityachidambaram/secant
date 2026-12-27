@@ -177,6 +177,43 @@ def pod_names_in_metrics(d, rng):
     return d, None, dict(metrics=prometheus(d["rows"], rename=lambda node, m: (node + suffix[node], m))), "metrics name pods (payments-7f9c6d-12345), traces name services"
 
 
+K8S = "bcdfghjklmnpqrstvwxz2456789"  # the letters Kubernetes uses for the hash and suffix of a pod's name
+
+
+def k8s_pods(d, rng, keep_traces):
+    """Two pods per service, named as Kubernetes names them (checkout-7c9d8f6b5c-x2k9p). Measurements and logs name only the pod."""
+    def pod(n):
+        h = "".join(rng.choice(K8S) for _ in range(rng.choice((9, 10))))
+        return [f"{n}-{h}-{''.join(rng.choice(K8S) for _ in range(5))}" for _ in range(2)]
+    pods = {n: pod(n) for n in d["truth"]["system"]["names"]}
+    lines, typed = [], set()
+    for r in d["rows"]:
+        at = round(float(r["time"]) * 1000)
+        for name, cell in r.items():
+            if name == "time" or cell in ("", None):
+                continue
+            node, _, measure = name.rpartition("_")
+            metric = measure.replace("-", "_")
+            if metric not in typed:
+                lines.append(f"# TYPE {metric} gauge")
+                typed.add(metric)
+            for one in pods.get(node, [node]):
+                lines.append(f'{metric}{{pod="{one}",namespace="prod"}} {float(cell)} {at}')
+    d["logs"] = [dict(x, service=rng.choice(pods.get(x.get("service"), [x.get("service")]))) for x in d["logs"]]
+    if not keep_traces:
+        d["spans"] = []
+    return d, None, dict(metrics="\n".join(lines) + "\n", traces=keep_traces), \
+        "measurements and logs name two Kubernetes pods per service" + ("" if keep_traces else ", and there are no traces")
+
+
+def k8s_pods_no_traces(d, rng):
+    return k8s_pods(d, rng, False)
+
+
+def k8s_pods_with_traces(d, rng):
+    return k8s_pods(d, rng, True)
+
+
 def unfamiliar_metric_names(d, rng):
     names = dict(cpu="process_cpu_seconds_rate", mem="process_resident_memory_bytes", error="http_server_errors_per_second", workload="http_server_requests_per_second",
                  latency_50="http_server_request_duration_ms_p50", latency_90="http_server_request_duration_ms_p90", connection="tcp_connections_open", pool="db_pool_in_use")
@@ -200,7 +237,8 @@ DAMAGE = dict(no_alert=("no alert", no_alert), alert_names_wrong_service=("misle
               fault_outside_bundle=("cause outside the bundle", fault_outside_bundle), steering_log_lines=("text that tries to steer the answer", steering_log_lines),
               metrics_say_healthy=("contradictory data", metrics_say_healthy), sampled_traces=("missing data", sampled_traces), traces_cut_early=("late or partial data", traces_cut_early),
               metrics_stop_at_fault=("late or partial data", metrics_stop_at_fault), pod_names_in_metrics=("unfamiliar names and formats", pod_names_in_metrics),
-              unfamiliar_metric_names=("unfamiliar names and formats", unfamiliar_metric_names), duplicated_spans=("messy data", duplicated_spans), logs_only=("missing data", logs_only))
+              unfamiliar_metric_names=("unfamiliar names and formats", unfamiliar_metric_names), duplicated_spans=("messy data", duplicated_spans), logs_only=("missing data", logs_only),
+              k8s_pods_no_traces=("unfamiliar names and formats", k8s_pods_no_traces), k8s_pods_with_traces=("unfamiliar names and formats", k8s_pods_with_traces))
 
 
 def main() -> None:

@@ -1,0 +1,175 @@
+{
+ "run": "s33003_refuses",
+ "kind": "refuses",
+ "seed": 33003,
+ "part": "cloud test 9",
+ "node": "translate",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5061611544686111
+ },
+ "system": {
+  "names": [
+   "customs",
+   "reviews",
+   "profile",
+   "stream",
+   "billing",
+   "readings",
+   "calendar",
+   "translate"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "translate": []
+  },
+  "roles": {
+   "customs": "front",
+   "reviews": "middle",
+   "profile": "middle",
+   "stream": "middle",
+   "billing": "middle",
+   "readings": "middle",
+   "calendar": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.34,
+ "fault_on": 1798397741.253,
+ "fault_off": 1798397757.253,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,168 @@
+{
+ "run": "k30203_fault_before_the_data",
+ "scenario": "fault_before_the_data",
+ "seed": 30203,
+ "source": "invented",
+ "gap": "missing baseline",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "timeline": [
+  [
+   -999,
+   "middle",
+   {
+    "bug": 0.5,
+    "which": 3
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "archive"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "archive"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "system": {
+  "names": [
+   "fares",
+   "archive",
+   "tax",
+   "index",
+   "seats",
+   "courier",
+   "identity"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [],
+   "courier": [],
+   "identity": []
+  },
+  "roles": {
+   "fares": "front",
+   "archive": "middle",
+   "tax": "middle",
+   "index": "middle",
+   "seats": "store",
+   "courier": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.98,
+ "fault_on": 1798398914.966,
+ "fault_off": 1798398944.966,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "fault_before_the_data"
+}

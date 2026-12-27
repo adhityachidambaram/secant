@@ -1,0 +1,177 @@
+{
+ "run": "k30203_healthy_restart",
+ "scenario": "healthy_restart",
+ "seed": 30203,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service is restarted once (a deploy) and is back within a second.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "kill"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "reviews"
+  ]
+ },
+ "expect": {
+  "cant_tell": true,
+  "also_ok": [
+   "middle"
+  ],
+  "services": [],
+  "also_ok_services": [
+   "reviews"
+  ]
+ },
+ "why": "There is no lasting fault; naming the restarted service without certainty is acceptable, naming another is wrong.",
+ "system": {
+  "names": [
+   "tickets",
+   "reviews",
+   "ranking",
+   "warehouse",
+   "rates",
+   "index",
+   "courier"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     3
+    ]
+   ],
+   "index": [],
+   "courier": []
+  },
+  "roles": {
+   "tickets": "front",
+   "reviews": "middle",
+   "ranking": "middle",
+   "warehouse": "middle",
+   "rates": "middle",
+   "index": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.05,
+ "fault_on": 1798398856.471,
+ "fault_off": 1798398886.471,
+ "restarts": 1,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "healthy_restart"
+}

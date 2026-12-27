@@ -1,0 +1,162 @@
+{
+ "run": "k30201_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30201,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "coupons"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "coupons"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "identity",
+   "planner",
+   "seats",
+   "fares",
+   "coupons",
+   "courier",
+   "mailer"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "courier": [],
+   "mailer": []
+  },
+  "roles": {
+   "identity": "front",
+   "planner": "middle",
+   "seats": "middle",
+   "fares": "middle",
+   "coupons": "store",
+   "courier": "store",
+   "mailer": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.83,
+ "fault_on": 1798398226.008,
+ "fault_off": 1798398256.008,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

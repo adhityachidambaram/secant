@@ -1,0 +1,278 @@
+{
+ "run": "k30201_retry_storm_from_front",
+ "scenario": "retry_storm_from_front",
+ "seed": 30201,
+ "source": "invented",
+ "gap": "retry storm",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.35
+   }
+  ],
+  [
+   0,
+   "askers_of_partner",
+   {
+    "tries": 10,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers_of_partner": [
+   "warehouse",
+   "session",
+   "billing",
+   "profile",
+   "seats"
+  ],
+  "partner": [
+   "media"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "media"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "system": {
+  "names": [
+   "customs",
+   "warehouse",
+   "session",
+   "tickets",
+   "mailer",
+   "billing",
+   "profile",
+   "seats",
+   "meters",
+   "fares",
+   "media"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "media": []
+  },
+  "roles": {
+   "customs": "front",
+   "warehouse": "middle",
+   "session": "middle",
+   "tickets": "middle",
+   "mailer": "middle",
+   "billing": "middle",
+   "profile": "middle",
+   "seats": "middle",
+   "meters": "middle",
+   "fares": "store",
+   "media": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.91,
+ "fault_on": 1798399026.701,
+ "fault_off": 1798399056.701,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "retry_storm_from_front"
+}

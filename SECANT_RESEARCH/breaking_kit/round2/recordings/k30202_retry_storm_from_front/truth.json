@@ -1,0 +1,215 @@
+{
+ "run": "k30202_retry_storm_from_front",
+ "scenario": "retry_storm_from_front",
+ "seed": 30202,
+ "source": "invented",
+ "gap": "retry storm",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.35
+   }
+  ],
+  [
+   0,
+   "askers_of_partner",
+   {
+    "tries": 10,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers_of_partner": [
+   "courier",
+   "media",
+   "fares"
+  ],
+  "partner": [
+   "checkin"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "checkin"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "system": {
+  "names": [
+   "mailer",
+   "courier",
+   "meters",
+   "media",
+   "geo",
+   "fares",
+   "partner",
+   "checkin",
+   "ledger"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "checkin": [],
+   "ledger": []
+  },
+  "roles": {
+   "mailer": "front",
+   "courier": "middle",
+   "meters": "middle",
+   "media": "middle",
+   "geo": "middle",
+   "fares": "middle",
+   "partner": "store",
+   "checkin": "partner",
+   "ledger": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.42,
+ "fault_on": 1798399028.723,
+ "fault_off": 1798399058.723,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "retry_storm_from_front"
+}

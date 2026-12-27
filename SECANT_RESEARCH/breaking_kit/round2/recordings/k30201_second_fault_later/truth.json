@@ -1,0 +1,206 @@
+{
+ "run": "k30201_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30201,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "reports"
+  ],
+  "store": [
+   "checkin"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "checkin",
+   "reports"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "billing",
+   "tax",
+   "readings",
+   "warehouse",
+   "profile",
+   "reports",
+   "checkin",
+   "notify",
+   "invoice"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "checkin": [],
+   "notify": [],
+   "invoice": []
+  },
+  "roles": {
+   "billing": "front",
+   "tax": "middle",
+   "readings": "middle",
+   "warehouse": "middle",
+   "profile": "middle",
+   "reports": "middle",
+   "checkin": "store",
+   "notify": "partner",
+   "invoice": "store"
+  },
+  "says": {
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.08,
+ "fault_on": 1798398521.65,
+ "fault_off": 1798398551.65,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

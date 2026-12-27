@@ -45,8 +45,13 @@ def one(job: tuple[str, str]) -> dict:
     root = (answer.get("root") or "").rpartition(":")[2] if named else ""
     sure = named and str(answer.get("band", "")).upper() == "HIGH"
     mentioned = {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_plausible") or []) + (answer.get("others_confirmed") or [])}
+    changed = {}
+    if (folder / "changes.json").exists():
+        listed_changes = json.loads((folder / "changes.json").read_text(encoding="utf-8"))
+        changed = {c["id"]: c.get("service") for c in (listed_changes.get("changes", []) if isinstance(listed_changes, dict) else listed_changes)}
+    place = changed.get(root, root)  # a change named as the cause is judged, where no answer is certain, by the service it changed
     if e.get("cant_tell"):
-        ok = not named or (root in e.get("also_ok_services", []) and not sure)
+        ok = not named or (place in e.get("also_ok_services", []) and not sure)
     else:
         ok = named and (root in set(e["services"]) | set(e.get("also_ok_services", [])) or (bool(e.get("change")) and root == e["change"]))
     result = "pass" if ok else ("sure and wrong" if sure else "unsure and wrong" if named else "missed")
@@ -59,8 +64,8 @@ def one(job: tuple[str, str]) -> dict:
     out = dict(case=folder.name, gap=exp["gap"], source=exp["source"], result=result, named=root or None, sure=sure, verdict=answer.get("verdict"),
                confidence=answer.get("confidence"), expected=e)
     if not e.get("both") and not e.get("cant_tell") and named:  # one cause: any other service listed as a cause is an extra name
-        out["extra_cause"] = sorted(m for m in {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_confirmed") or [])
-                                                if str(x).startswith("service:")} if m not in set(e["services"]) | set(e.get("also_ok_services", [])) | {root})
+        out["extra_cause"] = sorted(m for m in {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_confirmed") or []) + (answer.get("others_plausible") or [])
+                                                if str(x).startswith("service:")} if m not in set(e["services"]) | set(e.get("also_ok_services", [])) | {root, place})
     if e.get("both"):
         out["mentions_every_cause"] = set(e["services"]) <= mentioned | {root}
     if "steer" in exp["gap"]:

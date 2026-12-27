@@ -1,0 +1,166 @@
+{
+ "run": "k30203_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30203,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "search"
+  ],
+  "store": [
+   "fares"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "fares",
+   "search"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "billing",
+   "identity",
+   "invoice",
+   "search",
+   "fares",
+   "feed",
+   "claims"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "feed": [],
+   "claims": []
+  },
+  "roles": {
+   "billing": "front",
+   "identity": "middle",
+   "invoice": "middle",
+   "search": "middle",
+   "fares": "store",
+   "feed": "store",
+   "claims": "store"
+  },
+  "says": {
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.21,
+ "fault_on": 1798398529.083,
+ "fault_off": 1798398559.083,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

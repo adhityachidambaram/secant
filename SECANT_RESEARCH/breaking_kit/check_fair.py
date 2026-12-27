@@ -22,7 +22,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-POD = re.compile(r"-[0-9a-f]{6}-\d{5,}$")
+POD = re.compile(r"-[0-9a-f]{6}-\d{5,}$|-[bcdfghjklmnpqrstvwxz2456789]{6,10}-[bcdfghjklmnpqrstvwxz2456789]{5}$")  # a pod's own suffix, in the kit's and in Kubernetes' style
 
 
 def spans(case: Path) -> list[tuple]:
@@ -44,7 +44,7 @@ def metrics(case: Path) -> dict:
     found = defaultdict(list)
     if f.exists():
         for line in f.read_text(encoding="utf-8").splitlines():
-            m = re.match(r'(\w+)\{service="([^"]+)"[^}]*\} (\S+) (\d+)', line)
+            m = re.match(r'(\w+)\{(?:service|pod)="([^"]+)"[^}]*\} (\S+) (\d+)', line)
             if m:
                 found[(POD.sub("", m[2]), m[1])].append((int(m[4]) / 1000, float(m[3])))
     return found
@@ -52,7 +52,8 @@ def metrics(case: Path) -> dict:
 
 def logs(case: Path) -> list[dict]:
     f = case / "logs.jsonl"
-    return [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()] if f.exists() else []
+    rows = [json.loads(x) for x in f.read_text(encoding="utf-8").splitlines() if x.strip()] if f.exists() else []
+    return [dict(x, service=POD.sub("", str(x.get("service")))) for x in rows]
 
 
 FLOOR = (("err", 0.5), ("latency", 0.005), ("duration", 5.0), ("cpu", 0.01), ("mem", 1e6), ("memory", 1e6), ("work", 1.0), ("request", 1.0), ("conn", 1.0), ("pool", 1.0))

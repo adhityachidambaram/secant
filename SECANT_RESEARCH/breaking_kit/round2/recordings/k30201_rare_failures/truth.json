@@ -1,0 +1,174 @@
+{
+ "run": "k30201_rare_failures",
+ "scenario": "rare_failures",
+ "seed": 30201,
+ "source": "invented",
+ "gap": "gray failure",
+ "story": "One request in thirty fails at one service; nothing else changes.",
+ "timeline": [
+  [
+   0,
+   "middle2",
+   {
+    "bug": 0.033,
+    "which": 2
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "partner"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle2"
+  ],
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there, even though there are few.",
+ "system": {
+  "names": [
+   "suggestions",
+   "customs",
+   "returns",
+   "tokens",
+   "partner",
+   "readings",
+   "invoice"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "invoice": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "customs": "middle",
+   "returns": "middle",
+   "tokens": "middle",
+   "partner": "middle",
+   "readings": "store",
+   "invoice": "store"
+  },
+  "says": {
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.59,
+ "fault_on": 1798398670.373,
+ "fault_off": 1798398700.373,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "rare_failures"
+}

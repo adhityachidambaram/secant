@@ -1,0 +1,158 @@
+{
+ "run": "k30203_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30203,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "reviews"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "reviews"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "index",
+   "ledger",
+   "basket",
+   "geo",
+   "checkin",
+   "reviews",
+   "search"
+  ],
+  "calls": {
+   "index": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "reviews",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "search": []
+  },
+  "roles": {
+   "index": "front",
+   "ledger": "middle",
+   "basket": "middle",
+   "geo": "middle",
+   "checkin": "middle",
+   "reviews": "store",
+   "search": "store"
+  },
+  "says": {
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.93,
+ "fault_on": 1798398226.651,
+ "fault_off": 1798398256.651,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

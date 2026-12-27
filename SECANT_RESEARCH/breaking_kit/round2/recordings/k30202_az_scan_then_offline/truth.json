@@ -1,0 +1,187 @@
+{
+ "run": "k30202_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30202,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "luggage"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "luggage"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "tickets",
+   "ledger",
+   "returns",
+   "basket",
+   "suggestions",
+   "luggage",
+   "checkin",
+   "index"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [],
+   "checkin": [],
+   "index": []
+  },
+  "roles": {
+   "tickets": "front",
+   "ledger": "middle",
+   "returns": "middle",
+   "basket": "middle",
+   "suggestions": "middle",
+   "luggage": "store",
+   "checkin": "store",
+   "index": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.31,
+ "fault_on": 1798398407.643,
+ "fault_off": 1798398437.643,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}
