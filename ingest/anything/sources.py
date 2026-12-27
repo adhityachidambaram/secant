@@ -227,9 +227,16 @@ def _tar_entries(name: str, content: bytes, found: Found, kind: str) -> list[tup
         return None
 
 
+_ANSWER = re.compile(r"^(expected|answers?|answer[_-]?key|ground[_-]?truth|truth|labels?|solution|.*\.key)(\.[a-z0-9]+)*\.(json|ya?ml|csv|txt|md)$", re.I)
+
+
 def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
     """Read one file by what it holds, and say in the manifest what became of it."""
     place, size = PurePosixPath(_inner(name)), len(content)
+    if _ANSWER.search(place.name):  # a test's answer or a label lying in the folder is what someone expects, not what happened
+        found.mark(name, IRRELEVANT, "answer key", "its name says it holds an expected answer or labels, which are not evidence; it was not read", bytes=size)
+        found.not_read.append(f"{name}: an answer or label file, not evidence")
+        return
     found.mark(name, PROCESSED, bytes=size)
     sum_ = hashlib.sha256(content).hexdigest()
     if sum_ in found.seen:
