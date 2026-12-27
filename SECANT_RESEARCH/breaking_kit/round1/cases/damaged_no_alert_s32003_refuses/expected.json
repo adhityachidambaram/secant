@@ -1,0 +1,40 @@
+{
+ "case": "damaged_no_alert_s32003_refuses",
+ "gap": "no alert",
+ "source": "invented",
+ "story": "a plain refuses fault at archive; the Alertmanager webhook is left out",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32003_refuses",
+ "expect": {
+  "services": [
+   "archive"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "archive": [
+    "21 failed requests start failing there",
+    "error moved 72 standard deviations"
+   ],
+   "customs": [
+    "its spans take 4.6 times as long",
+    "latency_90 moved 18 standard deviations"
+   ],
+   "shipping": [
+    "its spans take 2.6 times as long",
+    "error moved 14 standard deviations",
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 32 standard deviations",
+    "36 new error lines"
+   ],
+   "tax": [
+    "latency_50 moved 4 standard deviations",
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

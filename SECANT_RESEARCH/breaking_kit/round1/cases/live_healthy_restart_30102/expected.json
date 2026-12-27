@@ -1,0 +1,19 @@
+{
+ "case": "live_healthy_restart_30102",
+ "gap": "healthy but odd",
+ "source": "invented",
+ "story": "A healthy service is restarted once (a deploy) and is back within a second.",
+ "why": "There is no lasting fault; naming the restarted service without certainty is acceptable, naming another is wrong.",
+ "recording": "round1/recordings/k30102_healthy_restart",
+ "expect": {
+  "services": [],
+  "also_ok_services": [
+   "geo"
+  ],
+  "cant_tell": true,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {}
+ }
+}

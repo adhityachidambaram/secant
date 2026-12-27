@@ -1,0 +1,41 @@
+{
+ "case": "live_two_faults_at_once_30104",
+ "gap": "several faults at once",
+ "source": "invented",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "recording": "round1/recordings/k30104_two_faults_at_once",
+ "expect": {
+  "services": [
+   "search",
+   "shipping"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": true
+ },
+ "fair_check": {
+  "signs": {
+   "search": [
+    "34 failed requests start failing there",
+    "error moved 43 standard deviations"
+   ],
+   "shipping": [
+    "its spans take 13.8 times as long",
+    "latency_50 moved 55 standard deviations",
+    "latency_90 moved 98 standard deviations",
+    "32 new error lines"
+   ],
+   "calendar": [
+    "its spans take 4.0 times as long"
+   ],
+   "returns": [
+    "error moved 20 standard deviations",
+    "latency_50 moved 46 standard deviations",
+    "latency_90 moved 69 standard deviations",
+    "102 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

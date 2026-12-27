@@ -1,0 +1,202 @@
+{
+ "run": "k30102_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30102,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "archive",
+   "loyalty",
+   "claims",
+   "meters"
+  ],
+  "store": [
+   "tax"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "tax"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "coupons",
+   "tokens",
+   "archive",
+   "loyalty",
+   "claims",
+   "meters",
+   "tax",
+   "planner"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [],
+   "planner": []
+  },
+  "roles": {
+   "coupons": "front",
+   "tokens": "middle",
+   "archive": "middle",
+   "loyalty": "middle",
+   "claims": "middle",
+   "meters": "middle",
+   "tax": "store",
+   "planner": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.48,
+ "fault_on": 1798393452.875,
+ "fault_off": 1798393482.875,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

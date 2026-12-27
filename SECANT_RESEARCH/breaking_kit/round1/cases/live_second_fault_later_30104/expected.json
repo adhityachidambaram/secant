@@ -1,0 +1,48 @@
+{
+ "case": "live_second_fault_later_30104",
+ "gap": "several faults at once",
+ "source": "invented",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "why": "Both are real causes.",
+ "recording": "round1/recordings/k30104_second_fault_later",
+ "expect": {
+  "services": [
+   "courier",
+   "suggestions"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": true
+ },
+ "fair_check": {
+  "signs": {
+   "suggestions": [
+    "10 failed requests start failing there",
+    "its spans take 228.1 times as long",
+    "connection moved 49 standard deviations",
+    "error moved 6 standard deviations",
+    "mem moved 12 standard deviations",
+    "pool moved 8 standard deviations",
+    "18 new error lines"
+   ],
+   "courier": [
+    "10 failed requests start failing there"
+   ],
+   "seats": [
+    "its spans take 73.7 times as long",
+    "connection moved 39 standard deviations"
+   ],
+   "documents": [
+    "error moved 19 standard deviations",
+    "latency_50 moved 475 standard deviations",
+    "latency_90 moved 567 standard deviations",
+    "49 new error lines"
+   ],
+   "shipping": [
+    "latency_50 moved 403 standard deviations",
+    "latency_90 moved 572 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

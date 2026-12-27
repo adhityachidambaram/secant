@@ -1,0 +1,233 @@
+{
+ "run": "k30101_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30101,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "invoice"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "invoice"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "geo",
+   "invoice",
+   "mailer",
+   "audit",
+   "translate",
+   "pricing",
+   "fares",
+   "planner",
+   "currency"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "planner",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "planner": [],
+   "currency": []
+  },
+  "roles": {
+   "geo": "front",
+   "invoice": "middle",
+   "mailer": "middle",
+   "audit": "middle",
+   "translate": "middle",
+   "pricing": "middle",
+   "fares": "middle",
+   "planner": "store",
+   "currency": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.97,
+ "fault_on": 1798393867.525,
+ "fault_off": 1798393927.525,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

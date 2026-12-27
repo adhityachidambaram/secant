@@ -1,0 +1,42 @@
+{
+ "case": "damaged_traces_cut_early_s32002_bug",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain bug fault at customs; the trace export stops 3 seconds after the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32002_bug",
+ "expect": {
+  "services": [
+   "customs"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "customs": [
+    "5 failed requests start failing there",
+    "error moved 108 standard deviations"
+   ],
+   "wishlist": [
+    "its spans take 2.5 times as long",
+    "error moved 39 standard deviations",
+    "45 new error lines"
+   ],
+   "tax": [
+    "its spans take 2.2 times as long",
+    "78 new error lines"
+   ],
+   "basket": [
+    "latency_50 moved 29 standard deviations",
+    "latency_90 moved 51 standard deviations"
+   ],
+   "tokens": [
+    "latency_50 moved 16 standard deviations",
+    "latency_90 moved 45 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

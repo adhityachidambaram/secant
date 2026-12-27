@@ -1,0 +1,243 @@
+{
+ "run": "k30102_retry_storm_from_front",
+ "scenario": "retry_storm_from_front",
+ "seed": 30102,
+ "source": "invented",
+ "gap": "retry storm",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.35
+   }
+  ],
+  [
+   0,
+   "askers_of_partner",
+   {
+    "tries": 10,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers_of_partner": [
+   "ranking",
+   "partner",
+   "documents",
+   "customs",
+   "translate"
+  ],
+  "partner": [
+   "warehouse"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "warehouse"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "system": {
+  "names": [
+   "profile",
+   "ranking",
+   "partner",
+   "billing",
+   "documents",
+   "customs",
+   "translate",
+   "reports",
+   "warehouse"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "warehouse": []
+  },
+  "roles": {
+   "profile": "front",
+   "ranking": "middle",
+   "partner": "middle",
+   "billing": "middle",
+   "documents": "middle",
+   "customs": "middle",
+   "translate": "middle",
+   "reports": "store",
+   "warehouse": "store"
+  },
+  "says": {
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.35,
+ "fault_on": 1798394315.794,
+ "fault_off": 1798394345.794,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "retry_storm_from_front"
+}

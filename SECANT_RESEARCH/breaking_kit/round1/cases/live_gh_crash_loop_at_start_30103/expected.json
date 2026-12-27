@@ -1,0 +1,30 @@
+{
+ "case": "live_gh_crash_loop_at_start_30103",
+ "gap": "cause outside the bundle",
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "recording": "round1/recordings/k30103_gh_crash_loop_at_start",
+ "expect": {
+  "services": [
+   "rates"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "37 failed requests start failing there",
+    "error moved 25 standard deviations",
+    "61 new error lines"
+   ],
+   "rates": [
+    "workload moved 4 standard deviations",
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

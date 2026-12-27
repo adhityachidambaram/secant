@@ -1,0 +1,43 @@
+{
+ "case": "damaged_metrics_stop_at_fault_s32005_crashes",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain crashes fault at audit; the metrics stop when the fault begins (the scrape fell behind)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32005_crashes",
+ "expect": {
+  "services": [
+   "audit"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "audit": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "billing": [
+    "its metrics thin out or stop after the fault began",
+    "23 new error lines"
+   ],
+   "feed": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "index": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "mailer": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "tokens": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "wishlist": [
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

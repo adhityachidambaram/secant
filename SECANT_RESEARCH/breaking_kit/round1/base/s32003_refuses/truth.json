@@ -1,0 +1,155 @@
+{
+ "run": "s32003_refuses",
+ "kind": "refuses",
+ "seed": 32003,
+ "part": "cloud test 9",
+ "node": "archive",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6423411142471545
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "profile",
+   "tax",
+   "customs",
+   "loyalty",
+   "archive",
+   "notify"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [],
+   "notify": []
+  },
+  "roles": {
+   "shipping": "front",
+   "profile": "middle",
+   "tax": "middle",
+   "customs": "middle",
+   "loyalty": "middle",
+   "archive": "store",
+   "notify": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.27,
+ "fault_on": 1798395290.602,
+ "fault_off": 1798395306.602,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

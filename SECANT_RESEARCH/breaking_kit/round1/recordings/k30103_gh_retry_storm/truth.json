@@ -1,0 +1,247 @@
+{
+ "run": "k30103_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30103,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "shipping",
+   "audit",
+   "archive",
+   "ledger"
+  ],
+  "store": [
+   "tickets"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "tickets"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "warehouse",
+   "pricing",
+   "tariffs",
+   "shipping",
+   "audit",
+   "archive",
+   "ledger",
+   "coupons",
+   "tickets",
+   "fraud"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [],
+   "fraud": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "pricing": "middle",
+   "tariffs": "middle",
+   "shipping": "middle",
+   "audit": "middle",
+   "archive": "middle",
+   "ledger": "middle",
+   "coupons": "middle",
+   "tickets": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.55,
+ "fault_on": 1798393452.791,
+ "fault_off": 1798393482.791,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

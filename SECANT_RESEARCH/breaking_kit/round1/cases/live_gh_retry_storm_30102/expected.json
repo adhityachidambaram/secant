@@ -1,0 +1,29 @@
+{
+ "case": "live_gh_retry_storm_30102",
+ "gap": "retry storm",
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "recording": "round1/recordings/k30102_gh_retry_storm",
+ "expect": {
+  "services": [
+   "tax"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "tax": [
+    "31 failed requests start failing there",
+    "error moved 58 standard deviations",
+    "29 new error lines"
+   ],
+   "coupons": [
+    "6 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

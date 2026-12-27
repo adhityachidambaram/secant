@@ -1,0 +1,171 @@
+{
+ "run": "k30102_gh_background_job_at_peak",
+ "scenario": "gh_background_job_at_peak",
+ "seed": 30102,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+ "gap": "cause outside the bundle",
+ "story": "A background job, not traced, runs far too often and loads the repository store during peak traffic: the store is slow, everything above it is slow.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "slow": 0.25,
+    "spin": 0.004
+   }
+  ],
+  [
+   0,
+   "_",
+   [
+    "surge",
+    1.4
+   ]
+  ]
+ ],
+ "places": {
+  "store": [
+   "stream"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "stream"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's own work is what slowed; the job that loads it is outside the bundle, so the store is the deepest visible cause.",
+ "system": {
+  "names": [
+   "luggage",
+   "ledger",
+   "basket",
+   "seats",
+   "stream",
+   "claims",
+   "tickets"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "claims",
+     0.6,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "stream": [],
+   "claims": [],
+   "tickets": []
+  },
+  "roles": {
+   "luggage": "front",
+   "ledger": "middle",
+   "basket": "middle",
+   "seats": "middle",
+   "stream": "store",
+   "claims": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.49,
+ "fault_on": 1798393511.457,
+ "fault_off": 1798393541.457,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_background_job_at_peak"
+}

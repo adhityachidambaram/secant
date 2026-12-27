@@ -1,0 +1,232 @@
+{
+ "run": "k30103_gh_write_pause_proxy_pool",
+ "scenario": "gh_write_pause_proxy_pool",
+ "seed": 30103,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+ "gap": "cause ended before its symptoms",
+ "story": "The store pauses writes for a few seconds; connections pile up; the service in front of it holds requests in line and stays overloaded after the store is fine again.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "slow_writes": 1.5,
+    "hold": 0.6
+   }
+  ],
+  [
+   2,
+   "asker",
+   {
+    "one_conn": true,
+    "spin": 0.003
+   }
+  ],
+  [
+   7,
+   "store",
+   "clear"
+  ]
+ ],
+ "places": {
+  "asker": [
+   "notify"
+  ],
+  "store": [
+   "invoice"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "asker"
+  ],
+  "services": [
+   "invoice",
+   "notify"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's write pause started it and the asker's held pool kept it going after the store recovered: either is a right first place to look.",
+ "system": {
+  "names": [
+   "tokens",
+   "notify",
+   "geo",
+   "meters",
+   "courier",
+   "reviews",
+   "session",
+   "invoice",
+   "fraud"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "invoice": [],
+   "fraud": []
+  },
+  "roles": {
+   "tokens": "front",
+   "notify": "middle",
+   "geo": "middle",
+   "meters": "middle",
+   "courier": "middle",
+   "reviews": "middle",
+   "session": "middle",
+   "invoice": "store",
+   "fraud": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.51,
+ "fault_on": 1798393634.751,
+ "fault_off": 1798393664.751,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_write_pause_proxy_pool"
+}

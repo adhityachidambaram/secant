@@ -1,0 +1,186 @@
+{
+ "run": "k30103_gh_crash_loop_at_start",
+ "scenario": "gh_crash_loop_at_start",
+ "seed": 30103,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "gap": "cause outside the bundle",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "crash_loop"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "rates"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "rates"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "system": {
+  "names": [
+   "partner",
+   "rates",
+   "luggage",
+   "wishlist",
+   "ranking",
+   "suggestions",
+   "reviews",
+   "readings"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "reviews": [],
+   "readings": []
+  },
+  "roles": {
+   "partner": "front",
+   "rates": "middle",
+   "luggage": "middle",
+   "wishlist": "middle",
+   "ranking": "middle",
+   "suggestions": "middle",
+   "reviews": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.8,
+ "fault_on": 1798393576.253,
+ "fault_off": 1798393606.254,
+ "restarts": 105,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_crash_loop_at_start"
+}

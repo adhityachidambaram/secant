@@ -1,0 +1,174 @@
+{
+ "run": "k30101_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30101,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "basket",
+   "meters"
+  ],
+  "store": [
+   "partner"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "media",
+   "basket",
+   "meters",
+   "reviews",
+   "partner",
+   "suggestions",
+   "warehouse"
+  ],
+  "calls": {
+   "media": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "suggestions": [],
+   "warehouse": []
+  },
+  "roles": {
+   "media": "front",
+   "basket": "middle",
+   "meters": "middle",
+   "reviews": "middle",
+   "partner": "store",
+   "suggestions": "partner",
+   "warehouse": "store"
+  },
+  "says": {
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.92,
+ "fault_on": 1798393452.889,
+ "fault_off": 1798393482.888,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

@@ -1,0 +1,235 @@
+{
+ "run": "s32007_slow_wire",
+ "kind": "slow_wire",
+ "seed": 32007,
+ "part": "cloud test 9",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.1590122040808605,
+  "lost": 0.007523282960339706
+ },
+ "system": {
+  "names": [
+   "seats",
+   "profile",
+   "translate",
+   "search",
+   "documents",
+   "fraud",
+   "tickets",
+   "notify",
+   "pricing",
+   "tariffs",
+   "settlement"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [],
+   "tariffs": [],
+   "settlement": []
+  },
+  "roles": {
+   "seats": "front",
+   "profile": "middle",
+   "translate": "middle",
+   "search": "middle",
+   "documents": "middle",
+   "fraud": "middle",
+   "tickets": "middle",
+   "notify": "middle",
+   "pricing": "store",
+   "tariffs": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.83,
+ "fault_on": 1798395455.27,
+ "fault_off": 1798395471.27,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

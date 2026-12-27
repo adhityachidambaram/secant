@@ -1,0 +1,30 @@
+{
+ "case": "damaged_fault_outside_bundle_s32009_wrong_key",
+ "gap": "cause outside the bundle",
+ "source": "invented",
+ "story": "a plain wrong_key fault at index; index is not in the bundle at all: no spans, metrics or logs (a managed service or another team's)",
+ "why": "the faulty service is not in the bundle, so no answer can be certain",
+ "recording": "round1/base/s32009_wrong_key",
+ "expect": {
+  "cant_tell": true,
+  "also_ok_services": [
+   "ledger"
+  ],
+  "services": []
+ },
+ "fair_check": {
+  "signs": {
+   "stream": [
+    "14 failed requests start failing there",
+    "error moved 61 standard deviations",
+    "15 new error lines"
+   ],
+   "ledger": [
+    "error moved 20 standard deviations",
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 15 standard deviations",
+    "15 new error lines"
+   ]
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "case": "damaged_traces_missing_at_fault_s32004_lock",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain lock fault at partner; no spans from partner (not instrumented for tracing)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32004_lock",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "suggestions": [
+    "its spans take 64.4 times as long"
+   ],
+   "tariffs": [
+    "its spans take 62.3 times as long"
+   ],
+   "partner": [
+    "connection moved 59 standard deviations",
+    "error moved 10 standard deviations",
+    "mem moved 10 standard deviations",
+    "pool moved 8 standard deviations",
+    "18 new error lines"
+   ],
+   "mailer": [
+    "connection moved 51 standard deviations",
+    "error moved 10 standard deviations",
+    "latency_50 moved 630 standard deviations",
+    "latency_90 moved 876 standard deviations",
+    "21 new error lines"
+   ],
+   "documents": [
+    "latency_50 moved 319 standard deviations",
+    "latency_90 moved 502 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

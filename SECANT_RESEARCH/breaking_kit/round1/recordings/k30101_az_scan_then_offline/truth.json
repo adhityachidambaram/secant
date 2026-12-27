@@ -1,0 +1,157 @@
+{
+ "run": "k30101_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30101,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "coupons"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "coupons"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "media",
+   "shipping",
+   "audit",
+   "tariffs",
+   "coupons",
+   "policies",
+   "warehouse"
+  ],
+  "calls": {
+   "media": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "policies": [],
+   "warehouse": []
+  },
+  "roles": {
+   "media": "front",
+   "shipping": "middle",
+   "audit": "middle",
+   "tariffs": "middle",
+   "coupons": "store",
+   "policies": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.03,
+ "fault_on": 1798393689.049,
+ "fault_off": 1798393719.049,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

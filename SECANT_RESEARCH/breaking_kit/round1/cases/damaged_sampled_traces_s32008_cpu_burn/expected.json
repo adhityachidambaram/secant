@@ -1,0 +1,31 @@
+{
+ "case": "damaged_sampled_traces_s32008_cpu_burn",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain cpu_burn fault at tax; only 3% of traces are kept (head sampling)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32008_cpu_burn",
+ "expect": {
+  "services": [
+   "tax"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "tax": [
+    "cpu moved 23 standard deviations"
+   ],
+   "tariffs": [
+    "latency_50 moved 6 standard deviations",
+    "latency_90 moved 10 standard deviations"
+   ],
+   "wishlist": [
+    "latency_90 moved 8 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

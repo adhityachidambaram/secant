@@ -1,0 +1,35 @@
+{
+ "case": "damaged_sampled_traces_s32009_wrong_key",
+ "gap": "missing data",
+ "source": "invented",
+ "story": "a plain wrong_key fault at index; only 3% of traces are kept (head sampling)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32009_wrong_key",
+ "expect": {
+  "services": [
+   "index"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "stream": [
+    "error moved 61 standard deviations"
+   ],
+   "index": [
+    "error moved 20 standard deviations",
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 15 standard deviations",
+    "15 new error lines"
+   ],
+   "ledger": [
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 15 standard deviations",
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "case": "damaged_alert_early_s32001_slow",
+ "gap": "alert at the wrong time",
+ "source": "invented",
+ "story": "a plain slow fault at partner; the alert's start time is 15 seconds before the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32001_slow",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "its spans take 83.2 times as long",
+    "connection moved 50 standard deviations",
+    "mem moved 10 standard deviations"
+   ],
+   "readings": [
+    "its spans take 32.1 times as long"
+   ],
+   "index": [
+    "connection moved 39 standard deviations",
+    "latency_50 moved 398 standard deviations",
+    "latency_90 moved 408 standard deviations"
+   ],
+   "tariffs": [
+    "latency_50 moved 147 standard deviations",
+    "latency_90 moved 191 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

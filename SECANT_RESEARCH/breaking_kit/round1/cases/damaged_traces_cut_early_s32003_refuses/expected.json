@@ -1,0 +1,42 @@
+{
+ "case": "damaged_traces_cut_early_s32003_refuses",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain refuses fault at archive; the trace export stops 3 seconds after the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32003_refuses",
+ "expect": {
+  "services": [
+   "archive"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "archive": [
+    "5 failed requests start failing there",
+    "error moved 72 standard deviations"
+   ],
+   "shipping": [
+    "its spans take 2.9 times as long",
+    "error moved 14 standard deviations",
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 32 standard deviations",
+    "36 new error lines"
+   ],
+   "loyalty": [
+    "its spans take 1.8 times as long"
+   ],
+   "tax": [
+    "latency_50 moved 4 standard deviations",
+    "15 new error lines"
+   ],
+   "customs": [
+    "latency_90 moved 18 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

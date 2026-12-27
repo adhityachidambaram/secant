@@ -1,0 +1,40 @@
+{
+ "case": "damaged_unfamiliar_metric_names_s32003_refuses",
+ "gap": "unfamiliar names and formats",
+ "source": "invented",
+ "story": "a plain refuses fault at archive; metrics use other names and latency in milliseconds",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32003_refuses",
+ "expect": {
+  "services": [
+   "archive"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "archive": [
+    "21 failed requests start failing there",
+    "http_server_errors_per_second moved 72 standard deviations"
+   ],
+   "customs": [
+    "its spans take 4.6 times as long",
+    "http_server_request_duration_ms_p90 moved 18 standard deviations"
+   ],
+   "shipping": [
+    "its spans take 2.6 times as long",
+    "http_server_errors_per_second moved 14 standard deviations",
+    "http_server_request_duration_ms_p50 moved 11 standard deviations",
+    "http_server_request_duration_ms_p90 moved 32 standard deviations",
+    "36 new error lines"
+   ],
+   "tax": [
+    "http_server_request_duration_ms_p50 moved 4 standard deviations",
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

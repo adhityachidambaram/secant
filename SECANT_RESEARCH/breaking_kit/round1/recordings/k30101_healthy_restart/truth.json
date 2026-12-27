@@ -1,0 +1,261 @@
+{
+ "run": "k30101_healthy_restart",
+ "scenario": "healthy_restart",
+ "seed": 30101,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service is restarted once (a deploy) and is back within a second.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "kill"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "ledger"
+  ]
+ },
+ "expect": {
+  "cant_tell": true,
+  "also_ok": [
+   "middle"
+  ],
+  "services": [],
+  "also_ok_services": [
+   "ledger"
+  ]
+ },
+ "why": "There is no lasting fault; naming the restarted service without certainty is acceptable, naming another is wrong.",
+ "system": {
+  "names": [
+   "ranking",
+   "ledger",
+   "reviews",
+   "mailer",
+   "billing",
+   "fraud",
+   "documents",
+   "wishlist",
+   "stream",
+   "geo",
+   "media"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "geo": [],
+   "media": []
+  },
+  "roles": {
+   "ranking": "front",
+   "ledger": "middle",
+   "reviews": "middle",
+   "mailer": "middle",
+   "billing": "middle",
+   "fraud": "middle",
+   "documents": "middle",
+   "wishlist": "middle",
+   "stream": "store",
+   "geo": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.31,
+ "fault_on": 1798394138.066,
+ "fault_off": 1798394168.066,
+ "restarts": 1,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "healthy_restart"
+}

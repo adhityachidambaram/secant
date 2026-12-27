@@ -1,0 +1,21 @@
+{
+ "case": "damaged_metrics_say_healthy_s32006_memory_leak",
+ "gap": "contradictory data",
+ "source": "invented",
+ "story": "a plain memory_leak fault at documents; documents's metrics are frozen at their last healthy values (a stuck exporter), while its spans show the fault",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32006_memory_leak",
+ "expect": {
+  "services": [],
+  "also_ok_services": [
+   "documents"
+  ],
+  "cant_tell": true,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {},
+  "solvable": false,
+  "changed": "the bundle shows none of the expected services clearly, so the right answer is that it can't tell; naming one without certainty still passes"
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "run": "k30102_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30102,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "wishlist"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "wishlist"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "coupons",
+   "wishlist",
+   "meters",
+   "partner",
+   "fares",
+   "identity",
+   "archive",
+   "rates",
+   "audit",
+   "translate",
+   "mailer"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "fares",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "audit": [],
+   "translate": [],
+   "mailer": []
+  },
+  "roles": {
+   "coupons": "front",
+   "wishlist": "middle",
+   "meters": "middle",
+   "partner": "middle",
+   "fares": "middle",
+   "identity": "middle",
+   "archive": "middle",
+   "rates": "middle",
+   "audit": "store",
+   "translate": "store",
+   "mailer": "store"
+  },
+  "says": {
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.03,
+ "fault_on": 1798393869.493,
+ "fault_off": 1798393929.493,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

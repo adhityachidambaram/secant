@@ -1,0 +1,242 @@
+{
+ "run": "k30101_flapping_partner",
+ "scenario": "flapping_partner",
+ "seed": 30101,
+ "source": "invented",
+ "gap": "intermittent",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "flap": 3.0
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "tokens"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "tokens"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there.",
+ "system": {
+  "names": [
+   "partner",
+   "reviews",
+   "identity",
+   "profile",
+   "search",
+   "translate",
+   "calendar",
+   "shipping",
+   "tokens",
+   "ranking"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "shipping": [],
+   "tokens": [],
+   "ranking": []
+  },
+  "roles": {
+   "partner": "front",
+   "reviews": "middle",
+   "identity": "middle",
+   "profile": "middle",
+   "search": "middle",
+   "translate": "middle",
+   "calendar": "middle",
+   "shipping": "store",
+   "tokens": "partner",
+   "ranking": "store"
+  },
+  "says": {
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.39,
+ "fault_on": 1798394255.31,
+ "fault_off": 1798394285.31,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "flapping_partner"
+}

@@ -1,0 +1,208 @@
+{
+ "run": "k30102_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30102,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "stream"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "stream"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "checkin",
+   "invoice",
+   "feed",
+   "coupons",
+   "shipping",
+   "fares",
+   "stream",
+   "partner"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [],
+   "partner": []
+  },
+  "roles": {
+   "checkin": "front",
+   "invoice": "middle",
+   "feed": "middle",
+   "coupons": "middle",
+   "shipping": "middle",
+   "fares": "middle",
+   "stream": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.86,
+ "fault_on": 1798393512.838,
+ "fault_off": 1798393542.838,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

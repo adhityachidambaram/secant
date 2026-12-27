@@ -1,0 +1,58 @@
+{
+ "case": "damaged_metrics_stop_at_fault_s32004_lock",
+ "gap": "late or partial data",
+ "source": "invented",
+ "story": "a plain lock fault at partner; the metrics stop when the fault begins (the scrape fell behind)",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32004_lock",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "its spans take 304.9 times as long",
+    "its metrics thin out or stop after the fault began",
+    "18 new error lines"
+   ],
+   "suggestions": [
+    "its spans take 64.4 times as long",
+    "its metrics thin out or stop after the fault began"
+   ],
+   "claims": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "documents": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "index": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "mailer": [
+    "its metrics thin out or stop after the fault began",
+    "21 new error lines"
+   ],
+   "meters": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "policies": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "search": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "tariffs": [
+    "its metrics thin out or stop after the fault began"
+   ],
+   "tickets": [
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

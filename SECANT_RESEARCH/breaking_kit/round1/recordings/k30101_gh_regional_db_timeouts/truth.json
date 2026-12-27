@@ -1,0 +1,178 @@
+{
+ "run": "k30101_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30101,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "currency"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "currency"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "fraud",
+   "fares",
+   "meters",
+   "geo",
+   "rates",
+   "currency",
+   "checkin"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "currency": [],
+   "checkin": []
+  },
+  "roles": {
+   "fraud": "front",
+   "fares": "middle",
+   "meters": "middle",
+   "geo": "middle",
+   "rates": "middle",
+   "currency": "store",
+   "checkin": "store"
+  },
+  "says": {
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.16,
+ "fault_on": 1798393511.628,
+ "fault_off": 1798393541.628,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

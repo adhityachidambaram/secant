@@ -1,0 +1,41 @@
+{
+ "case": "damaged_metrics_say_healthy_s32004_lock",
+ "gap": "contradictory data",
+ "source": "invented",
+ "story": "a plain lock fault at partner; partner's metrics are frozen at their last healthy values (a stuck exporter), while its spans show the fault",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32004_lock",
+ "expect": {
+  "services": [
+   "partner"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "partner": [
+    "its spans take 304.9 times as long",
+    "18 new error lines"
+   ],
+   "suggestions": [
+    "its spans take 64.4 times as long",
+    "connection moved 36 standard deviations",
+    "error moved 8 standard deviations"
+   ],
+   "mailer": [
+    "connection moved 51 standard deviations",
+    "error moved 10 standard deviations",
+    "latency_50 moved 630 standard deviations",
+    "latency_90 moved 876 standard deviations",
+    "21 new error lines"
+   ],
+   "documents": [
+    "latency_50 moved 319 standard deviations",
+    "latency_90 moved 502 standard deviations"
+   ]
+  },
+  "solvable": true
+ }
+}

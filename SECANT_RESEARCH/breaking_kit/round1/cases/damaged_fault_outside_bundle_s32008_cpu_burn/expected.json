@@ -1,0 +1,32 @@
+{
+ "case": "damaged_fault_outside_bundle_s32008_cpu_burn",
+ "gap": "cause outside the bundle",
+ "source": "invented",
+ "story": "a plain cpu_burn fault at tax; tax is not in the bundle at all: no spans, metrics or logs (a managed service or another team's)",
+ "why": "the faulty service is not in the bundle, so no answer can be certain",
+ "recording": "round1/base/s32008_cpu_burn",
+ "expect": {
+  "cant_tell": true,
+  "also_ok_services": [
+   "audit",
+   "rates",
+   "wishlist"
+  ],
+  "services": []
+ },
+ "fair_check": {
+  "signs": {
+   "wishlist": [
+    "its spans take 1.9 times as long",
+    "latency_90 moved 8 standard deviations"
+   ],
+   "audit": [
+    "its spans take 1.9 times as long"
+   ],
+   "tariffs": [
+    "latency_50 moved 6 standard deviations",
+    "latency_90 moved 10 standard deviations"
+   ]
+  }
+ }
+}

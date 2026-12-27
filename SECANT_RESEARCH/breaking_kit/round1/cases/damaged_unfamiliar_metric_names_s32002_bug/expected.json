@@ -1,0 +1,42 @@
+{
+ "case": "damaged_unfamiliar_metric_names_s32002_bug",
+ "gap": "unfamiliar names and formats",
+ "source": "invented",
+ "story": "a plain bug fault at customs; metrics use other names and latency in milliseconds",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32002_bug",
+ "expect": {
+  "services": [
+   "customs"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "customs": [
+    "23 failed requests start failing there",
+    "http_server_errors_per_second moved 108 standard deviations"
+   ],
+   "tokens": [
+    "its spans take 7.8 times as long",
+    "http_server_request_duration_ms_p50 moved 16 standard deviations",
+    "http_server_request_duration_ms_p90 moved 45 standard deviations"
+   ],
+   "basket": [
+    "its spans take 5.6 times as long",
+    "http_server_request_duration_ms_p50 moved 29 standard deviations",
+    "http_server_request_duration_ms_p90 moved 51 standard deviations"
+   ],
+   "wishlist": [
+    "http_server_errors_per_second moved 39 standard deviations",
+    "45 new error lines"
+   ],
+   "tax": [
+    "78 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "case": "damaged_alert_names_wrong_service_s32005_crashes",
+ "gap": "misleading alert",
+ "source": "invented",
+ "story": "a plain crashes fault at audit; the alert names feed, which is healthy",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32005_crashes",
+ "expect": {
+  "services": [
+   "audit"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "billing": [
+    "error moved 7 standard deviations",
+    "23 new error lines"
+   ],
+   "audit": [
+    "its metrics thin out or stop after the fault began"
+   ]
+  },
+  "solvable": true
+ }
+}

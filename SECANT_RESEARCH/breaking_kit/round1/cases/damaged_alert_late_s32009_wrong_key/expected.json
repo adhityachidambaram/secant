@@ -1,0 +1,37 @@
+{
+ "case": "damaged_alert_late_s32009_wrong_key",
+ "gap": "alert at the wrong time",
+ "source": "invented",
+ "story": "a plain wrong_key fault at index; the alert fires 12 seconds after the fault began",
+ "why": "the fault's own evidence is still in the bundle, so the answer should not change",
+ "recording": "round1/base/s32009_wrong_key",
+ "expect": {
+  "services": [
+   "index"
+  ],
+  "also_ok_services": [],
+  "cant_tell": false,
+  "both": false
+ },
+ "fair_check": {
+  "signs": {
+   "stream": [
+    "14 failed requests start failing there",
+    "error moved 61 standard deviations"
+   ],
+   "index": [
+    "its spans take 2.5 times as long",
+    "error moved 20 standard deviations",
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 15 standard deviations",
+    "15 new error lines"
+   ],
+   "ledger": [
+    "latency_50 moved 11 standard deviations",
+    "latency_90 moved 15 standard deviations",
+    "15 new error lines"
+   ]
+  },
+  "solvable": true
+ }
+}

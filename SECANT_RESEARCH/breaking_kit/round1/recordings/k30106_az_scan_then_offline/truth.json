@@ -1,0 +1,212 @@
+{
+ "run": "k30106_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30106,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "notify"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "suggestions",
+   "rates",
+   "profile",
+   "reports",
+   "wishlist",
+   "reviews",
+   "notify",
+   "ranking",
+   "media"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "ranking": [],
+   "media": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "rates": "middle",
+   "profile": "middle",
+   "reports": "middle",
+   "wishlist": "middle",
+   "reviews": "middle",
+   "notify": "store",
+   "ranking": "store",
+   "media": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.8,
+ "fault_on": 1798394971.526,
+ "fault_off": 1798395001.526,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

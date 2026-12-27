@@ -1,0 +1,150 @@
+{
+ "run": "s32008_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 32008,
+ "part": "cloud test 9",
+ "node": "tax",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "rates",
+   "audit",
+   "wishlist",
+   "archive",
+   "identity",
+   "tax"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "archive": [],
+   "identity": [],
+   "tax": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "rates": "middle",
+   "audit": "middle",
+   "wishlist": "middle",
+   "archive": "store",
+   "identity": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.88,
+ "fault_on": 1798395494.986,
+ "fault_off": 1798395510.986,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

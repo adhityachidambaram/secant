@@ -1,0 +1,255 @@
+{
+ "run": "k30104_two_faults_at_once",
+ "scenario": "two_faults_at_once",
+ "seed": 30104,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "slow": 0.4
+   }
+  ],
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "shipping"
+  ],
+  "partner": [
+   "search"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle",
+   "partner"
+  ],
+  "both": true,
+  "services": [
+   "search",
+   "shipping"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "system": {
+  "names": [
+   "returns",
+   "shipping",
+   "policies",
+   "basket",
+   "profile",
+   "billing",
+   "calendar",
+   "geo",
+   "readings",
+   "search"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "geo": [],
+   "readings": [],
+   "search": []
+  },
+  "roles": {
+   "returns": "front",
+   "shipping": "middle",
+   "policies": "middle",
+   "basket": "middle",
+   "profile": "middle",
+   "billing": "middle",
+   "calendar": "middle",
+   "geo": "store",
+   "readings": "store",
+   "search": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.0,
+ "fault_on": 1798395030.687,
+ "fault_off": 1798395060.687,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "two_faults_at_once"
+}
