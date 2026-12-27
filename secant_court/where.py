@@ -61,11 +61,18 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     if shows and _busy_day(b.telemetry, started, ways, said):  # more of the same everywhere, and nothing failing or slowing: a busy hour, not a fault
         shows, asker = False, None
         case.places = []
+    second = _second_cause(b.spans, started, ways, lead.target if lead and shows else None, {r.node for r in ranked})
+    if second:  # a separate fault of its own: listed beside the named one, never in its place
+        if f"service:{second[0]}" not in case.suspects:
+            put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
+        case.suspects[f"service:{second[0]}"].verdict = "PLAUSIBLE"
     finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
                       missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
     if asker:
         finding.open_reasons.append(f"named because {asker} alone now asks a callee again after a good answer in {again[asker]:.0%} of its requests, more than before, "
                                     "so the extra load starts there; the readings alone would not name it, so it is not certain")
+    if second:
+        finding.open_reasons.append(f"a second, separate cause is likely as well: {second[0]} {second[1]}, which the named service does not explain; check both")
     if behind:
         finding.open_reasons.append(f"named {behind[0]} rather than {behind[1]}: {behind[1]}'s requests fail on calls to {behind[0]}, and {behind[0]} itself {behind[2]}")
     if lead and not shows and _busy_day(b.telemetry, started, ways, said):
@@ -110,6 +117,29 @@ def _callee_behind(case: Case, spans, started: float, ways: dict[str, Path], nam
         if rate(c, False) >= 10 and now < QUIET * was and rate(named, True) / span_after >= 0.5 * rate(named, False) / span_before:
             return c, named, f"answers {now / was:.0%} of its usual requests while {named} goes on asking"
     return None
+
+
+def _second_cause(spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str] | None:
+    """Two faults can start together. Another service counts as a second cause only where its own work holds a large part of the lost time,
+    or failures start there, and this is new: its own failures or its own time grew against before. A service that only asks the named one
+    and fails with it is a symptom, not a second cause."""
+    if not named:
+        return None
+    def own(n: str, after: bool) -> tuple[float, float]:
+        got = [s for s in spans if s.service == n and (s.start >= started) == after]
+        return (sum(s.failed for s in got) / len(got), sorted(s.seconds for s in got)[len(got) // 2]) if got else (0.0, 0.0)
+    best = None
+    for n, p in ways.items():
+        if n == named or n not in known:
+            continue
+        work, fails = max(p.gained, p.stalls), p.begins
+        if max(work, fails) < 1 / 3 or (named in p.whom and work < 1 / 3):
+            continue
+        (fb, tb), (fa, ta) = own(n, False), own(n, True)
+        new = (fails >= 1 / 3 and fa > 2 * fb + 0.02) or (work >= 1 / 3 and tb > 0 and ta >= 2 * tb)
+        if new and (best is None or max(work, fails) > best[1]):
+            best = (n, max(work, fails), "does most of the standing still" if work >= fails else "is where failures start")
+    return (best[0], best[2]) if best else None
 
 
 BUSY, EVERYWHERE, EVENLY, CALM = log(1.3), 0.8, log(1.3), log(1.5)  # load up by 30% at four services in five, within 30% of each other, and no wait up by half
