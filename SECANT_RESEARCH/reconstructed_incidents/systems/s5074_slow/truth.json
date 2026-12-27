@@ -1,0 +1,154 @@
+{
+ "run": "s5074_slow",
+ "kind": "slow",
+ "seed": 5074,
+ "part": "test 5",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.16405876723478702
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "billing",
+   "archive",
+   "fraud",
+   "wishlist",
+   "documents",
+   "policies"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [],
+   "documents": [],
+   "policies": []
+  },
+  "roles": {
+   "checkin": "front",
+   "billing": "middle",
+   "archive": "middle",
+   "fraud": "middle",
+   "wishlist": "store",
+   "documents": "partner",
+   "policies": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.67,
+ "fault_on": 1798356196.144,
+ "fault_off": 1798356212.144,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

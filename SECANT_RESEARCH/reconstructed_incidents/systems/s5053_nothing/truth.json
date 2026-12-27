@@ -1,0 +1,182 @@
+{
+ "run": "s5053_nothing",
+ "kind": "nothing",
+ "seed": 5053,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "session",
+   "mailer",
+   "calendar",
+   "shipping",
+   "fraud",
+   "policies",
+   "stream",
+   "currency",
+   "fares"
+  ],
+  "calls": {
+   "session": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [],
+   "currency": [],
+   "fares": []
+  },
+  "roles": {
+   "session": "front",
+   "mailer": "middle",
+   "calendar": "middle",
+   "shipping": "middle",
+   "fraud": "middle",
+   "policies": "middle",
+   "stream": "store",
+   "currency": "partner",
+   "fares": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.5,
+ "fault_on": 1798356045.782,
+ "fault_off": 1798356061.782,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

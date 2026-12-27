@@ -1,0 +1,144 @@
+{
+ "run": "s5000_refuses",
+ "kind": "refuses",
+ "seed": 5000,
+ "part": "test 5",
+ "node": "session",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5089953283715568
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "customs",
+   "seats",
+   "billing",
+   "translate",
+   "search",
+   "session"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "search",
+     0.6,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "search": [],
+   "session": []
+  },
+  "roles": {
+   "inventory": "front",
+   "customs": "middle",
+   "seats": "middle",
+   "billing": "middle",
+   "translate": "store",
+   "search": "partner",
+   "session": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.07,
+ "fault_on": 1798355717.188,
+ "fault_off": 1798355733.188,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

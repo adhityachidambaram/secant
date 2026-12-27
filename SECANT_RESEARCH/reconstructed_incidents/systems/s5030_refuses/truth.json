@@ -1,0 +1,239 @@
+{
+ "run": "s5030_refuses",
+ "kind": "refuses",
+ "seed": 5030,
+ "part": "test 5",
+ "node": "shipping",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5444194772224472
+ },
+ "system": {
+  "names": [
+   "readings",
+   "checkin",
+   "partner",
+   "billing",
+   "documents",
+   "tickets",
+   "audit",
+   "reviews",
+   "archive",
+   "shipping",
+   "inventory"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "archive": [],
+   "shipping": [],
+   "inventory": []
+  },
+  "roles": {
+   "readings": "front",
+   "checkin": "middle",
+   "partner": "middle",
+   "billing": "middle",
+   "documents": "middle",
+   "tickets": "middle",
+   "audit": "middle",
+   "reviews": "middle",
+   "archive": "store",
+   "shipping": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.57,
+ "fault_on": 1798355916.011,
+ "fault_off": 1798355932.011,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

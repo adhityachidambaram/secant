@@ -1,0 +1,185 @@
+{
+ "run": "s5085_warm_up",
+ "kind": "warm_up",
+ "seed": 5085,
+ "part": "test 5",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "warm": 0.6594698302189212,
+  "warm_for": 12.0
+ },
+ "system": {
+  "names": [
+   "search",
+   "fares",
+   "basket",
+   "audit",
+   "session",
+   "billing",
+   "meters",
+   "reports",
+   "loyalty"
+  ],
+  "calls": {
+   "search": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "reports",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "reports",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "reports": [],
+   "loyalty": []
+  },
+  "roles": {
+   "search": "front",
+   "fares": "middle",
+   "basket": "middle",
+   "audit": "middle",
+   "session": "middle",
+   "billing": "middle",
+   "meters": "store",
+   "reports": "partner",
+   "loyalty": "store"
+  },
+  "says": {
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.49,
+ "fault_on": 1798356273.707,
+ "fault_off": 1798356289.707,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

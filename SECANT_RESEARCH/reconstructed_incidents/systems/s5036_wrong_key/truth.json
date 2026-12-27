@@ -1,0 +1,129 @@
+{
+ "run": "s5036_wrong_key",
+ "kind": "wrong_key",
+ "seed": 5036,
+ "part": "test 5",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "geo",
+   "search",
+   "loyalty",
+   "claims",
+   "tickets",
+   "meters",
+   "courier"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "claims",
+     0.6,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "tickets": [],
+   "meters": [],
+   "courier": []
+  },
+  "roles": {
+   "geo": "front",
+   "search": "middle",
+   "loyalty": "middle",
+   "claims": "middle",
+   "tickets": "store",
+   "meters": "partner",
+   "courier": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.68,
+ "fault_on": 1798355955.857,
+ "fault_off": 1798355971.857,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

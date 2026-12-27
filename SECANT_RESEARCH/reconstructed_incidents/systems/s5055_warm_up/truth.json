@@ -1,0 +1,215 @@
+{
+ "run": "s5055_warm_up",
+ "kind": "warm_up",
+ "seed": 5055,
+ "part": "test 5",
+ "node": "seats",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "warm": 0.7554692856845524,
+  "warm_for": 12.0
+ },
+ "system": {
+  "names": [
+   "identity",
+   "loyalty",
+   "settlement",
+   "customs",
+   "search",
+   "session",
+   "audit",
+   "documents",
+   "seats",
+   "media"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "seats": [],
+   "media": []
+  },
+  "roles": {
+   "identity": "front",
+   "loyalty": "middle",
+   "settlement": "middle",
+   "customs": "middle",
+   "search": "middle",
+   "session": "middle",
+   "audit": "middle",
+   "documents": "store",
+   "seats": "partner",
+   "media": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.15,
+ "fault_on": 1798356075.054,
+ "fault_off": 1798356091.054,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

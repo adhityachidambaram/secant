@@ -1,0 +1,245 @@
+{
+ "run": "s5041_slow_lookup",
+ "kind": "slow_lookup",
+ "seed": 5041,
+ "part": "test 5",
+ "node": "index",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "lookup": 0.1007917849908585
+ },
+ "system": {
+  "names": [
+   "documents",
+   "billing",
+   "index",
+   "session",
+   "archive",
+   "tickets",
+   "feed",
+   "audit",
+   "stream",
+   "planner",
+   "ledger"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [],
+   "ledger": []
+  },
+  "roles": {
+   "documents": "front",
+   "billing": "middle",
+   "index": "middle",
+   "session": "middle",
+   "archive": "middle",
+   "tickets": "middle",
+   "feed": "middle",
+   "audit": "middle",
+   "stream": "middle",
+   "planner": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.12,
+ "fault_on": 1798355963.47,
+ "fault_off": 1798355979.47,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

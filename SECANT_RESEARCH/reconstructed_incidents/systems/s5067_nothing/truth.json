@@ -1,0 +1,188 @@
+{
+ "run": "s5067_nothing",
+ "kind": "nothing",
+ "seed": 5067,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "reviews",
+   "settlement",
+   "tariffs",
+   "suggestions",
+   "search",
+   "tickets",
+   "pricing",
+   "basket",
+   "currency"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "currency": []
+  },
+  "roles": {
+   "reviews": "front",
+   "settlement": "middle",
+   "tariffs": "middle",
+   "suggestions": "middle",
+   "search": "middle",
+   "tickets": "middle",
+   "pricing": "middle",
+   "basket": "store",
+   "currency": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.0,
+ "fault_on": 1798356154.813,
+ "fault_off": 1798356170.813,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

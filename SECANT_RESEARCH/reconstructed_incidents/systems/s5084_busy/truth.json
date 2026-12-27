@@ -1,0 +1,162 @@
+{
+ "run": "s5084_busy",
+ "kind": "busy",
+ "seed": 5084,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "currency",
+   "tax",
+   "session",
+   "rates",
+   "billing",
+   "settlement",
+   "planner",
+   "index"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "settlement": [],
+   "planner": [],
+   "index": []
+  },
+  "roles": {
+   "currency": "front",
+   "tax": "middle",
+   "session": "middle",
+   "rates": "middle",
+   "billing": "middle",
+   "settlement": "store",
+   "planner": "partner",
+   "index": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.79,
+ "fault_on": 1798356273.494,
+ "fault_off": 1798356289.494,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

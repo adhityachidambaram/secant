@@ -1,0 +1,256 @@
+{
+ "run": "s5010_warm_up",
+ "kind": "warm_up",
+ "seed": 5010,
+ "part": "test 5",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "warm": 0.6897855892845571,
+  "warm_for": 12.0
+ },
+ "system": {
+  "names": [
+   "tax",
+   "ranking",
+   "geo",
+   "loyalty",
+   "tokens",
+   "luggage",
+   "fraud",
+   "courier",
+   "identity",
+   "documents",
+   "customs"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [],
+   "customs": []
+  },
+  "roles": {
+   "tax": "front",
+   "ranking": "middle",
+   "geo": "middle",
+   "loyalty": "middle",
+   "tokens": "middle",
+   "luggage": "middle",
+   "fraud": "middle",
+   "courier": "middle",
+   "identity": "middle",
+   "documents": "store",
+   "customs": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.61,
+ "fault_on": 1798355757.335,
+ "fault_off": 1798355773.335,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

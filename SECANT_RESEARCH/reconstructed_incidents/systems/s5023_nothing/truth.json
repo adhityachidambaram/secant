@@ -1,0 +1,212 @@
+{
+ "run": "s5023_nothing",
+ "kind": "nothing",
+ "seed": 5023,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "reports",
+   "courier",
+   "translate",
+   "tokens",
+   "coupons",
+   "wishlist",
+   "meters",
+   "loyalty",
+   "index",
+   "checkin"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [],
+   "index": [],
+   "checkin": []
+  },
+  "roles": {
+   "reports": "front",
+   "courier": "middle",
+   "translate": "middle",
+   "tokens": "middle",
+   "coupons": "middle",
+   "wishlist": "middle",
+   "meters": "middle",
+   "loyalty": "store",
+   "index": "partner",
+   "checkin": "store"
+  },
+  "says": {
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.14,
+ "fault_on": 1798355844.193,
+ "fault_off": 1798355860.193,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,209 @@
+{
+ "run": "s5065_memory_leak",
+ "kind": "memory_leak",
+ "seed": 5065,
+ "part": "test 5",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "feed",
+   "seats",
+   "archive",
+   "invoice",
+   "tickets",
+   "checkin",
+   "luggage",
+   "customs",
+   "profile",
+   "documents",
+   "mailer"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [],
+   "documents": [],
+   "mailer": []
+  },
+  "roles": {
+   "feed": "front",
+   "seats": "middle",
+   "archive": "middle",
+   "invoice": "middle",
+   "tickets": "middle",
+   "checkin": "middle",
+   "luggage": "middle",
+   "customs": "middle",
+   "profile": "store",
+   "documents": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.59,
+ "fault_on": 1798356126.392,
+ "fault_off": 1798356142.392,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

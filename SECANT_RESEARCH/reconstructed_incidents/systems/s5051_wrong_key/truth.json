@@ -1,0 +1,224 @@
+{
+ "run": "s5051_wrong_key",
+ "kind": "wrong_key",
+ "seed": 5051,
+ "part": "test 5",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "currency",
+   "shipping",
+   "identity",
+   "policies",
+   "coupons",
+   "tokens",
+   "session",
+   "basket",
+   "tax",
+   "pricing",
+   "fares"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "tax": [],
+   "pricing": [],
+   "fares": []
+  },
+  "roles": {
+   "currency": "front",
+   "shipping": "middle",
+   "identity": "middle",
+   "policies": "middle",
+   "coupons": "middle",
+   "tokens": "middle",
+   "session": "middle",
+   "basket": "middle",
+   "tax": "store",
+   "pricing": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.92,
+ "fault_on": 1798356037.518,
+ "fault_off": 1798356053.518,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

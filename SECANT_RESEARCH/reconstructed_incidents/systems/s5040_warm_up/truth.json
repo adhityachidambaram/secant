@@ -1,0 +1,176 @@
+{
+ "run": "s5040_warm_up",
+ "kind": "warm_up",
+ "seed": 5040,
+ "part": "test 5",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "warm": 0.424140698369589,
+  "warm_for": 12.0
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "notify",
+   "billing",
+   "archive",
+   "documents",
+   "meters",
+   "coupons",
+   "claims"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "coupons": [],
+   "claims": []
+  },
+  "roles": {
+   "invoice": "front",
+   "notify": "middle",
+   "billing": "middle",
+   "archive": "middle",
+   "documents": "middle",
+   "meters": "middle",
+   "coupons": "store",
+   "claims": "store"
+  },
+  "says": {
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.9,
+ "fault_on": 1798355958.362,
+ "fault_off": 1798355974.362,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

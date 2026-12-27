@@ -1,0 +1,253 @@
+{
+ "run": "s5037_nothing",
+ "kind": "nothing",
+ "seed": 5037,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "planner",
+   "rates",
+   "tokens",
+   "tariffs",
+   "claims",
+   "calendar",
+   "fares",
+   "pricing",
+   "fraud",
+   "feed",
+   "policies"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "policies": []
+  },
+  "roles": {
+   "planner": "front",
+   "rates": "middle",
+   "tokens": "middle",
+   "tariffs": "middle",
+   "claims": "middle",
+   "calendar": "middle",
+   "fares": "middle",
+   "pricing": "middle",
+   "fraud": "middle",
+   "feed": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.33,
+ "fault_on": 1798355955.949,
+ "fault_off": 1798355971.949,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

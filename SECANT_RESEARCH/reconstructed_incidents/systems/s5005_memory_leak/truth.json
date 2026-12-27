@@ -1,0 +1,229 @@
+{
+ "run": "s5005_memory_leak",
+ "kind": "memory_leak",
+ "seed": 5005,
+ "part": "test 5",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "currency",
+   "basket",
+   "profile",
+   "claims",
+   "coupons",
+   "archive",
+   "documents",
+   "luggage",
+   "returns"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "claims",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [],
+   "luggage": [],
+   "returns": []
+  },
+  "roles": {
+   "tokens": "front",
+   "currency": "middle",
+   "basket": "middle",
+   "profile": "middle",
+   "claims": "middle",
+   "coupons": "middle",
+   "archive": "middle",
+   "documents": "store",
+   "luggage": "partner",
+   "returns": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.85,
+ "fault_on": 1798355717.405,
+ "fault_off": 1798355733.405,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

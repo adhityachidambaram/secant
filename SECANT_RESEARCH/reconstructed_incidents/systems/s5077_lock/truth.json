@@ -1,0 +1,164 @@
+{
+ "run": "s5077_lock",
+ "kind": "lock",
+ "seed": 5077,
+ "part": "test 5",
+ "node": "archive",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5633936543802496
+ },
+ "system": {
+  "names": [
+   "media",
+   "mailer",
+   "ledger",
+   "settlement",
+   "reviews",
+   "archive",
+   "identity",
+   "tickets"
+  ],
+  "calls": {
+   "media": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "archive": [],
+   "identity": [],
+   "tickets": []
+  },
+  "roles": {
+   "media": "front",
+   "mailer": "middle",
+   "ledger": "middle",
+   "settlement": "middle",
+   "reviews": "middle",
+   "archive": "store",
+   "identity": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.24,
+ "fault_on": 1798356205.768,
+ "fault_off": 1798356221.768,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

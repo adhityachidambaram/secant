@@ -1,0 +1,238 @@
+{
+ "run": "s5034_stopped",
+ "kind": "stopped",
+ "seed": 5034,
+ "part": "test 5",
+ "node": "media",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "pricing",
+   "translate",
+   "customs",
+   "geo",
+   "fares",
+   "session",
+   "media",
+   "checkin",
+   "reviews",
+   "readings",
+   "feed"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "readings": [],
+   "feed": []
+  },
+  "roles": {
+   "pricing": "front",
+   "translate": "middle",
+   "customs": "middle",
+   "geo": "middle",
+   "fares": "middle",
+   "session": "middle",
+   "media": "middle",
+   "checkin": "middle",
+   "reviews": "middle",
+   "readings": "store",
+   "feed": "partner"
+  },
+  "says": {
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.78,
+ "fault_on": 1798355918.793,
+ "fault_off": 1798355934.793,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

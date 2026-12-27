@@ -1,0 +1,188 @@
+{
+ "run": "s5049_stopped",
+ "kind": "stopped",
+ "seed": 5049,
+ "part": "test 5",
+ "node": "media",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "rates",
+   "media",
+   "currency",
+   "feed",
+   "tax",
+   "audit",
+   "search",
+   "pricing",
+   "luggage"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [],
+   "luggage": []
+  },
+  "roles": {
+   "rates": "front",
+   "media": "middle",
+   "currency": "middle",
+   "feed": "middle",
+   "tax": "middle",
+   "audit": "middle",
+   "search": "middle",
+   "pricing": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.23,
+ "fault_on": 1798356035.326,
+ "fault_off": 1798356051.326,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

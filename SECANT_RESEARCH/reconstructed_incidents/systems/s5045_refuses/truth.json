@@ -1,0 +1,215 @@
+{
+ "run": "s5045_refuses",
+ "kind": "refuses",
+ "seed": 5045,
+ "part": "test 5",
+ "node": "suggestions",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8117292279714726
+ },
+ "system": {
+  "names": [
+   "index",
+   "currency",
+   "mailer",
+   "pricing",
+   "documents",
+   "tax",
+   "reports",
+   "warehouse",
+   "profile",
+   "suggestions"
+  ],
+  "calls": {
+   "index": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "suggestions",
+     1,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "documents",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "suggestions": []
+  },
+  "roles": {
+   "index": "front",
+   "currency": "middle",
+   "mailer": "middle",
+   "pricing": "middle",
+   "documents": "middle",
+   "tax": "middle",
+   "reports": "middle",
+   "warehouse": "middle",
+   "profile": "store",
+   "suggestions": "store"
+  },
+  "says": {
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.59,
+ "fault_on": 1798355997.853,
+ "fault_off": 1798356013.853,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

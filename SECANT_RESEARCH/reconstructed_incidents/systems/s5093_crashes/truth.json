@@ -1,0 +1,199 @@
+{
+ "run": "s5093_crashes",
+ "kind": "crashes",
+ "seed": 5093,
+ "part": "test 5",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.15199218222728145
+ },
+ "system": {
+  "names": [
+   "audit",
+   "loyalty",
+   "ranking",
+   "mailer",
+   "readings",
+   "tax",
+   "inventory",
+   "planner",
+   "claims",
+   "pricing"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "loyalty",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [],
+   "claims": [],
+   "pricing": []
+  },
+  "roles": {
+   "audit": "front",
+   "loyalty": "middle",
+   "ranking": "middle",
+   "mailer": "middle",
+   "readings": "middle",
+   "tax": "middle",
+   "inventory": "middle",
+   "planner": "store",
+   "claims": "partner",
+   "pricing": "partner"
+  },
+  "says": {
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.58,
+ "fault_on": 1798356316.151,
+ "fault_off": 1798356332.151,
+ "surge": 1,
+ "restarts": 50,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

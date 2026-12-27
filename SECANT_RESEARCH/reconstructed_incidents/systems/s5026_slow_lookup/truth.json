@@ -1,0 +1,139 @@
+{
+ "run": "s5026_slow_lookup",
+ "kind": "slow_lookup",
+ "seed": 5026,
+ "part": "test 5",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "lookup": 0.11484630288357896
+ },
+ "system": {
+  "names": [
+   "identity",
+   "index",
+   "tax",
+   "notify",
+   "claims",
+   "courier",
+   "checkin"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [],
+   "courier": [],
+   "checkin": []
+  },
+  "roles": {
+   "identity": "front",
+   "index": "middle",
+   "tax": "middle",
+   "notify": "middle",
+   "claims": "store",
+   "courier": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.11,
+ "fault_on": 1798355876.622,
+ "fault_off": 1798355892.622,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

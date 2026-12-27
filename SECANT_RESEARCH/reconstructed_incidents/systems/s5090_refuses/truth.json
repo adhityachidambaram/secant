@@ -1,0 +1,175 @@
+{
+ "run": "s5090_refuses",
+ "kind": "refuses",
+ "seed": 5090,
+ "part": "test 5",
+ "node": "policies",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5073378159654316
+ },
+ "system": {
+  "names": [
+   "courier",
+   "wishlist",
+   "meters",
+   "mailer",
+   "pricing",
+   "profile",
+   "fares",
+   "policies"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "fares": [],
+   "policies": []
+  },
+  "roles": {
+   "courier": "front",
+   "wishlist": "middle",
+   "meters": "middle",
+   "mailer": "middle",
+   "pricing": "middle",
+   "profile": "middle",
+   "fares": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.13,
+ "fault_on": 1798356313.158,
+ "fault_off": 1798356329.158,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

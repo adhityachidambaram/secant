@@ -1,0 +1,198 @@
+{
+ "run": "s5079_stopped",
+ "kind": "stopped",
+ "seed": 5079,
+ "part": "test 5",
+ "node": "media",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "tokens",
+   "feed",
+   "basket",
+   "rates",
+   "courier",
+   "translate",
+   "media",
+   "readings",
+   "fares"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "fares",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "readings": [],
+   "fares": []
+  },
+  "roles": {
+   "tokens": "front",
+   "feed": "middle",
+   "basket": "middle",
+   "rates": "middle",
+   "courier": "middle",
+   "translate": "middle",
+   "media": "middle",
+   "readings": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.43,
+ "fault_on": 1798356234.155,
+ "fault_off": 1798356250.155,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

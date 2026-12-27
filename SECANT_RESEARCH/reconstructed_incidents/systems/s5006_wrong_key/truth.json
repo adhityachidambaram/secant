@@ -1,0 +1,255 @@
+{
+ "run": "s5006_wrong_key",
+ "kind": "wrong_key",
+ "seed": 5006,
+ "part": "test 5",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "archive",
+   "seats",
+   "reviews",
+   "policies",
+   "tax",
+   "invoice",
+   "feed",
+   "stream",
+   "index",
+   "mailer",
+   "readings"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "readings": []
+  },
+  "roles": {
+   "archive": "front",
+   "seats": "middle",
+   "reviews": "middle",
+   "policies": "middle",
+   "tax": "middle",
+   "invoice": "middle",
+   "feed": "middle",
+   "stream": "middle",
+   "index": "middle",
+   "mailer": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.51,
+ "fault_on": 1798355757.022,
+ "fault_off": 1798355773.022,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

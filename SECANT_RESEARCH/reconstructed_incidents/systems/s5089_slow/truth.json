@@ -1,0 +1,180 @@
+{
+ "run": "s5089_slow",
+ "kind": "slow",
+ "seed": 5089,
+ "part": "test 5",
+ "node": "mailer",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5646284757783342
+ },
+ "system": {
+  "names": [
+   "meters",
+   "notify",
+   "policies",
+   "suggestions",
+   "ranking",
+   "mailer",
+   "tickets",
+   "identity"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tickets": [],
+   "identity": []
+  },
+  "roles": {
+   "meters": "front",
+   "notify": "middle",
+   "policies": "middle",
+   "suggestions": "middle",
+   "ranking": "middle",
+   "mailer": "middle",
+   "tickets": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.28,
+ "fault_on": 1798356286.256,
+ "fault_off": 1798356302.256,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

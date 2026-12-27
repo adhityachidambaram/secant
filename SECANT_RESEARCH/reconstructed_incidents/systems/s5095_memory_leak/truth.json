@@ -1,0 +1,220 @@
+{
+ "run": "s5095_memory_leak",
+ "kind": "memory_leak",
+ "seed": 5095,
+ "part": "test 5",
+ "node": "returns",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "reports",
+   "returns",
+   "calendar",
+   "courier",
+   "reviews",
+   "notify",
+   "pricing",
+   "ranking",
+   "customs",
+   "fraud"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "customs": [],
+   "fraud": []
+  },
+  "roles": {
+   "reports": "front",
+   "returns": "middle",
+   "calendar": "middle",
+   "courier": "middle",
+   "reviews": "middle",
+   "notify": "middle",
+   "pricing": "middle",
+   "ranking": "middle",
+   "customs": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.32,
+ "fault_on": 1798356326.643,
+ "fault_off": 1798356342.643,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

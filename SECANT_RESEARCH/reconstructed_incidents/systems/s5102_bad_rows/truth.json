@@ -1,0 +1,139 @@
+{
+ "run": "s5102_bad_rows",
+ "kind": "bad_rows",
+ "seed": 5102,
+ "part": "test 5",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.4701134581454975
+ },
+ "system": {
+  "names": [
+   "rates",
+   "seats",
+   "identity",
+   "documents",
+   "feed",
+   "search",
+   "readings"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [],
+   "search": [],
+   "readings": []
+  },
+  "roles": {
+   "rates": "front",
+   "seats": "middle",
+   "identity": "middle",
+   "documents": "middle",
+   "feed": "store",
+   "search": "partner",
+   "readings": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.86,
+ "fault_on": 1798356392.608,
+ "fault_off": 1798356408.608,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

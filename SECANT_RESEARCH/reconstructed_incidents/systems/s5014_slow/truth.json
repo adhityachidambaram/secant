@@ -1,0 +1,234 @@
+{
+ "run": "s5014_slow",
+ "kind": "slow",
+ "seed": 5014,
+ "part": "test 5",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5482515580582862
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "inventory",
+   "archive",
+   "media",
+   "checkin",
+   "partner",
+   "ranking",
+   "readings",
+   "wishlist",
+   "mailer",
+   "warehouse"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "archive",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "partner",
+     0.6,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "mailer": [],
+   "warehouse": []
+  },
+  "roles": {
+   "tickets": "front",
+   "inventory": "middle",
+   "archive": "middle",
+   "media": "middle",
+   "checkin": "middle",
+   "partner": "middle",
+   "ranking": "middle",
+   "readings": "middle",
+   "wishlist": "store",
+   "mailer": "partner",
+   "warehouse": "store"
+  },
+  "says": {
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.36,
+ "fault_on": 1798355797.097,
+ "fault_off": 1798355813.097,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

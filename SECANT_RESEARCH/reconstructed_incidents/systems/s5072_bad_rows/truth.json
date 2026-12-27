@@ -1,0 +1,254 @@
+{
+ "run": "s5072_bad_rows",
+ "kind": "bad_rows",
+ "seed": 5072,
+ "part": "test 5",
+ "node": "pricing",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.414486764063811
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "inventory",
+   "identity",
+   "planner",
+   "geo",
+   "billing",
+   "tariffs",
+   "seats",
+   "pricing",
+   "feed",
+   "readings"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [],
+   "feed": [],
+   "readings": []
+  },
+  "roles": {
+   "invoice": "front",
+   "inventory": "middle",
+   "identity": "middle",
+   "planner": "middle",
+   "geo": "middle",
+   "billing": "middle",
+   "tariffs": "middle",
+   "seats": "middle",
+   "pricing": "store",
+   "feed": "partner",
+   "readings": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.64,
+ "fault_on": 1798356194.323,
+ "fault_off": 1798356210.323,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

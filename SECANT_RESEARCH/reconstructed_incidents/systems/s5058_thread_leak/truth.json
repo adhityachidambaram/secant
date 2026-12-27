@@ -1,0 +1,239 @@
+{
+ "run": "s5058_thread_leak",
+ "kind": "thread_leak",
+ "seed": 5058,
+ "part": "test 5",
+ "node": "tickets",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "threads": 1
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "wishlist",
+   "meters",
+   "shipping",
+   "archive",
+   "audit",
+   "courier",
+   "session",
+   "rates",
+   "profile",
+   "tickets"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "profile",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "meters",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "profile": [],
+   "tickets": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "wishlist": "middle",
+   "meters": "middle",
+   "shipping": "middle",
+   "archive": "middle",
+   "audit": "middle",
+   "courier": "middle",
+   "session": "middle",
+   "rates": "store",
+   "profile": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.75,
+ "fault_on": 1798356077.374,
+ "fault_off": 1798356093.374,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

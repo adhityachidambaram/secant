@@ -1,0 +1,159 @@
+{
+ "run": "s5027_bad_rows",
+ "kind": "bad_rows",
+ "seed": 5027,
+ "part": "test 5",
+ "node": "profile",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.35751542022823657
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "settlement",
+   "translate",
+   "planner",
+   "profile",
+   "notify",
+   "invoice"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "notify": [],
+   "invoice": []
+  },
+  "roles": {
+   "ledger": "front",
+   "settlement": "middle",
+   "translate": "middle",
+   "planner": "middle",
+   "profile": "store",
+   "notify": "partner",
+   "invoice": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.45,
+ "fault_on": 1798355876.801,
+ "fault_off": 1798355892.801,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

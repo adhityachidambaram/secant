@@ -1,0 +1,230 @@
+{
+ "run": "s5059_slow",
+ "kind": "slow",
+ "seed": 5059,
+ "part": "test 5",
+ "node": "archive",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.17205842587231268
+ },
+ "system": {
+  "names": [
+   "fares",
+   "invoice",
+   "pricing",
+   "returns",
+   "shipping",
+   "profile",
+   "stream",
+   "warehouse",
+   "tokens",
+   "archive",
+   "calendar"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [],
+   "calendar": []
+  },
+  "roles": {
+   "fares": "front",
+   "invoice": "middle",
+   "pricing": "middle",
+   "returns": "middle",
+   "shipping": "middle",
+   "profile": "middle",
+   "stream": "middle",
+   "warehouse": "middle",
+   "tokens": "middle",
+   "archive": "store",
+   "calendar": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.36,
+ "fault_on": 1798356085.477,
+ "fault_off": 1798356101.477,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

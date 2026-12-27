@@ -1,0 +1,159 @@
+{
+ "run": "s5042_bad_rows",
+ "kind": "bad_rows",
+ "seed": 5042,
+ "part": "test 5",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.35829734922848144
+ },
+ "system": {
+  "names": [
+   "pricing",
+   "tax",
+   "index",
+   "profile",
+   "coupons",
+   "tariffs",
+   "wishlist"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "coupons": [],
+   "tariffs": [],
+   "wishlist": []
+  },
+  "roles": {
+   "pricing": "front",
+   "tax": "middle",
+   "index": "middle",
+   "profile": "middle",
+   "coupons": "store",
+   "tariffs": "partner",
+   "wishlist": "store"
+  },
+  "says": {
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.95,
+ "fault_on": 1798355995.575,
+ "fault_off": 1798356011.575,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

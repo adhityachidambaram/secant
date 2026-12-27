@@ -1,0 +1,167 @@
+{
+ "run": "s5083_nothing",
+ "kind": "nothing",
+ "seed": 5083,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "returns",
+   "invoice",
+   "ranking",
+   "index",
+   "settlement",
+   "documents",
+   "basket",
+   "wishlist"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "ranking",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "basket": [],
+   "wishlist": []
+  },
+  "roles": {
+   "returns": "front",
+   "invoice": "middle",
+   "ranking": "middle",
+   "index": "middle",
+   "settlement": "middle",
+   "documents": "store",
+   "basket": "partner",
+   "wishlist": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.66,
+ "fault_on": 1798356246.718,
+ "fault_off": 1798356262.718,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

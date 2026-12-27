@@ -1,0 +1,168 @@
+{
+ "run": "s5069_busy",
+ "kind": "busy",
+ "seed": 5069,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "partner",
+   "loyalty",
+   "tokens",
+   "mailer",
+   "identity",
+   "ranking",
+   "media",
+   "shipping"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "media": [],
+   "shipping": []
+  },
+  "roles": {
+   "partner": "front",
+   "loyalty": "middle",
+   "tokens": "middle",
+   "mailer": "middle",
+   "identity": "middle",
+   "ranking": "middle",
+   "media": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.07,
+ "fault_on": 1798356156.738,
+ "fault_off": 1798356172.739,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,142 @@
+{
+ "run": "s5007_nothing",
+ "kind": "nothing",
+ "seed": 5007,
+ "part": "test 5",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "seats",
+   "suggestions",
+   "fraud",
+   "reviews",
+   "courier",
+   "calendar",
+   "settlement"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "courier": [],
+   "calendar": [],
+   "settlement": []
+  },
+  "roles": {
+   "seats": "front",
+   "suggestions": "middle",
+   "fraud": "middle",
+   "reviews": "middle",
+   "courier": "store",
+   "calendar": "partner",
+   "settlement": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.7,
+ "fault_on": 1798355757.052,
+ "fault_off": 1798355773.052,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

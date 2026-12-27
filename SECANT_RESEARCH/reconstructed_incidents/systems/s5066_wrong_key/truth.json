@@ -1,0 +1,139 @@
+{
+ "run": "s5066_wrong_key",
+ "kind": "wrong_key",
+ "seed": 5066,
+ "part": "test 5",
+ "node": "tax",
+ "role": "front",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "tax",
+   "coupons",
+   "fraud",
+   "shipping",
+   "reviews",
+   "rates",
+   "warehouse"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "reviews",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "rates": [],
+   "warehouse": []
+  },
+  "roles": {
+   "tax": "front",
+   "coupons": "middle",
+   "fraud": "middle",
+   "shipping": "middle",
+   "reviews": "store",
+   "rates": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.5,
+ "fault_on": 1798356154.419,
+ "fault_off": 1798356170.419,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,161 @@
+{
+ "run": "s5031_bug",
+ "kind": "bug",
+ "seed": 5031,
+ "part": "test 5",
+ "node": "fraud",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.46916122049955356,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "reports",
+   "rates",
+   "feed",
+   "tariffs",
+   "pricing",
+   "fraud",
+   "settlement"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [],
+   "settlement": []
+  },
+  "roles": {
+   "reports": "front",
+   "rates": "middle",
+   "feed": "middle",
+   "tariffs": "middle",
+   "pricing": "middle",
+   "fraud": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.98,
+ "fault_on": 1798355916.172,
+ "fault_off": 1798355932.172,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

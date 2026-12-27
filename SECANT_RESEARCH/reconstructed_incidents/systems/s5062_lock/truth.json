@@ -1,0 +1,159 @@
+{
+ "run": "s5062_lock",
+ "kind": "lock",
+ "seed": 5062,
+ "part": "test 5",
+ "node": "index",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5490141963887903
+ },
+ "system": {
+  "names": [
+   "session",
+   "policies",
+   "feed",
+   "rates",
+   "wishlist",
+   "index",
+   "fraud",
+   "fares"
+  ],
+  "calls": {
+   "session": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "index": [],
+   "fraud": [],
+   "fares": []
+  },
+  "roles": {
+   "session": "front",
+   "policies": "middle",
+   "feed": "middle",
+   "rates": "middle",
+   "wishlist": "middle",
+   "index": "store",
+   "fraud": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.17,
+ "fault_on": 1798356115.88,
+ "fault_off": 1798356131.88,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

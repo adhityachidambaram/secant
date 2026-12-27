@@ -1,0 +1,246 @@
+{
+ "run": "s5100_warm_up",
+ "kind": "warm_up",
+ "seed": 5100,
+ "part": "test 5",
+ "node": "tokens",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "warm": 0.6218330596911669,
+  "warm_for": 8.0
+ },
+ "system": {
+  "names": [
+   "rates",
+   "tariffs",
+   "tokens",
+   "pricing",
+   "returns",
+   "archive",
+   "profile",
+   "checkin",
+   "identity",
+   "meters",
+   "tickets"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "tickets": []
+  },
+  "roles": {
+   "rates": "front",
+   "tariffs": "middle",
+   "tokens": "middle",
+   "pricing": "middle",
+   "returns": "middle",
+   "archive": "middle",
+   "profile": "middle",
+   "checkin": "middle",
+   "identity": "middle",
+   "meters": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.73,
+ "fault_on": 1798356357.387,
+ "fault_off": 1798356373.388,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

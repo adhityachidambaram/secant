@@ -1,0 +1,160 @@
+{
+ "run": "s5017_lock",
+ "kind": "lock",
+ "seed": 5017,
+ "part": "test 5",
+ "node": "meters",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5714930925489505
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "audit",
+   "wishlist",
+   "settlement",
+   "loyalty",
+   "meters",
+   "claims"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "meters",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "claims": []
+  },
+  "roles": {
+   "calendar": "front",
+   "audit": "middle",
+   "wishlist": "middle",
+   "settlement": "middle",
+   "loyalty": "middle",
+   "meters": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.94,
+ "fault_on": 1798355799.512,
+ "fault_off": 1798355815.512,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

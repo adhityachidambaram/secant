@@ -1,0 +1,191 @@
+{
+ "run": "s5025_warm_up",
+ "kind": "warm_up",
+ "seed": 5025,
+ "part": "test 5",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "warm": 0.7434239140782026,
+  "warm_for": 12.0
+ },
+ "system": {
+  "names": [
+   "currency",
+   "tickets",
+   "tariffs",
+   "coupons",
+   "wishlist",
+   "stream",
+   "basket",
+   "reports",
+   "mailer"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "reports": [],
+   "mailer": []
+  },
+  "roles": {
+   "currency": "front",
+   "tickets": "middle",
+   "tariffs": "middle",
+   "coupons": "middle",
+   "wishlist": "middle",
+   "stream": "middle",
+   "basket": "middle",
+   "reports": "store",
+   "mailer": "store"
+  },
+  "says": {
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.11,
+ "fault_on": 1798355876.317,
+ "fault_off": 1798355892.317,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

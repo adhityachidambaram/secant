@@ -1,0 +1,234 @@
+{
+ "run": "s5103_thread_leak",
+ "kind": "thread_leak",
+ "seed": 5103,
+ "part": "test 5",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "threads": 1
+ },
+ "system": {
+  "names": [
+   "customs",
+   "feed",
+   "seats",
+   "pricing",
+   "courier",
+   "billing",
+   "geo",
+   "partner",
+   "audit",
+   "fares"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "partner": [],
+   "audit": [],
+   "fares": []
+  },
+  "roles": {
+   "customs": "front",
+   "feed": "middle",
+   "seats": "middle",
+   "pricing": "middle",
+   "courier": "middle",
+   "billing": "middle",
+   "geo": "middle",
+   "partner": "store",
+   "audit": "partner",
+   "fares": "store"
+  },
+  "says": {
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.63,
+ "fault_on": 1798356393.366,
+ "fault_off": 1798356409.366,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,180 @@
+{
+ "run": "s5047_lock",
+ "kind": "lock",
+ "seed": 5047,
+ "part": "test 5",
+ "node": "policies",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.44420168739386057
+ },
+ "system": {
+  "names": [
+   "geo",
+   "claims",
+   "wishlist",
+   "ranking",
+   "archive",
+   "meters",
+   "policies",
+   "session"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "policies": [],
+   "session": []
+  },
+  "roles": {
+   "geo": "front",
+   "claims": "middle",
+   "wishlist": "middle",
+   "ranking": "middle",
+   "archive": "middle",
+   "meters": "middle",
+   "policies": "store",
+   "session": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.21,
+ "fault_on": 1798356003.488,
+ "fault_off": 1798356019.488,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
