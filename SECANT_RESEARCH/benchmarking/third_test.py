@@ -21,6 +21,7 @@ THIRD = ("hangs_some", "big_reply", "slow_writes", "flapping")
 FOURTH = ("gc_pauses", "creeping_delay", "fan_out", "connection_churn")
 FIFTH = ("warm_up", "slow_lookup", "bad_rows", "thread_leak")
 SIXTH = ("cpu_steal", "pool_shrink", "tail_spikes", "log_spam")
+SEVENTH = ("poison_item", "memory_spike", "disk_slow", "cache_stampede")
 TEST = dict(first=3000, last=3999, new=THIRD, studied=("disk_full", "one_at_a_time", "storm", "wrong_reply"), alert=True)
 LEARNED = HERE.parent.parent / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
@@ -104,7 +105,7 @@ def main() -> None:
     ask.add_argument("--code", default=".")
     ask.add_argument("--rows", type=Path)
     ask.add_argument("--out", type=Path, required=True)
-    ask.add_argument("--test", choices=("learning", "third", "fourth", "fifth", "sixth"), default="third")
+    ask.add_argument("--test", choices=("learning", "third", "fourth", "fifth", "sixth", "seventh"), default="third")
     ask.add_argument("--no-alert", action="store_true", help="take the Alertmanager webhook out of every bundle")
     a = ask.parse_args()
     if a.test == "fourth":
@@ -113,6 +114,8 @@ def main() -> None:
         TEST.update(first=5000, last=5999, new=FIFTH, studied=())
     if a.test == "learning":  # the recordings a change may be designed on: seeds below 2000
         TEST.update(first=0, last=1999, new=(), studied=())
+    if a.test == "seventh":
+        TEST.update(first=7000, last=7999, new=SEVENTH, studied=FOURTH)
     if a.test == "sixth":
         TEST.update(first=6000, last=6999, new=SIXTH, studied=FOURTH)
     TEST["alert"] = not a.no_alert

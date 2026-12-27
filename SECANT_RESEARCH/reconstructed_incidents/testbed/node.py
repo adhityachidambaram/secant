@@ -60,6 +60,8 @@ class Node(Service):
         """The store's own disk must not be the slowest part of the system, or it fails before anything is broken."""
         if not hasattr(self.local, "con"):
             super().sql("PRAGMA synchronous = OFF")
+        if disk := self.fault.get("disk"):  # every query waits on the disk
+            time.sleep(disk * self.rng.uniform(0.7, 1.3))
         if self.fault.get("full") and not getattr(self.local, "full", False):
             self.local.full = True
             super().sql(f"PRAGMA max_page_count = {super().sql('PRAGMA page_count')[0][0]}")
@@ -88,6 +90,12 @@ class Node(Service):
             raise Refused(503, "service unavailable")
         if (every := f.get("every")) and (into := time.time() % every) < f["pause"]:  # everything waits while the pause lasts
             time.sleep(f["pause"] - into)
+        if (poison := f.get("poison")) is not None and path.rpartition("/")[2].isdigit() and int(path.rpartition("/")[2]) % 50 == poison:
+            raise Refused(500, "ValueError: malformed record")
+        if size := f.get("spike_mb"):  # tens of megabytes, touched page by page, then given back
+            taken = bytearray(size << 20)
+            taken[::4096] = b"x" * len(range(0, len(taken), 4096))
+            del taken
         if spin := f.get("spin"):  # the processor kept busy, for nothing
             end = time.perf_counter() + spin
             while time.perf_counter() < end:
@@ -121,7 +129,8 @@ class Node(Service):
             self.note("WARN cache entry missing, read again")
         if self.role == "store":
             return self.with_slot(lambda: self.read_or_write(int(path.rpartition("/")[2]), key))
-        for other, share, tries in self.calls * f.get("fan_out", 1):
+        twice = (every := f.get("stampede")) and time.time() % every < 1.0  # the cache just emptied: ask everything twice
+        for other, share, tries in self.calls * (2 if twice else f.get("fan_out", 1)):
             if self.rng.random() >= share and not f.get("fan_out"):
                 continue
             for attempt in range(f.get("tries", tries)):
