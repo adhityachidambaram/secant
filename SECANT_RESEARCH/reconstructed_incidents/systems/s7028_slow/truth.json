@@ -1,0 +1,205 @@
+{
+ "run": "s7028_slow",
+ "kind": "slow",
+ "seed": 7028,
+ "part": "test 7",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.16554539134495497
+ },
+ "system": {
+  "names": [
+   "notify",
+   "shipping",
+   "warehouse",
+   "tickets",
+   "planner",
+   "reviews",
+   "tariffs",
+   "tax",
+   "ledger"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tax": [],
+   "ledger": []
+  },
+  "roles": {
+   "notify": "front",
+   "shipping": "middle",
+   "warehouse": "middle",
+   "tickets": "middle",
+   "planner": "middle",
+   "reviews": "middle",
+   "tariffs": "middle",
+   "tax": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.16,
+ "fault_on": 1798366591.264,
+ "fault_off": 1798366607.264,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

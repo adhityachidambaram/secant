@@ -1,0 +1,235 @@
+{
+ "run": "s7126_fan_out",
+ "kind": "fan_out",
+ "seed": 7126,
+ "part": "test 7",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "courier",
+   "claims",
+   "invoice",
+   "billing",
+   "customs",
+   "mailer",
+   "fraud",
+   "planner",
+   "policies",
+   "pricing"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "pricing": []
+  },
+  "roles": {
+   "courier": "front",
+   "claims": "middle",
+   "invoice": "middle",
+   "billing": "middle",
+   "customs": "middle",
+   "mailer": "middle",
+   "fraud": "middle",
+   "planner": "middle",
+   "policies": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.17,
+ "fault_on": 1798367286.386,
+ "fault_off": 1798367302.386,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

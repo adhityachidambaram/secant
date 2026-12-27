@@ -1,0 +1,160 @@
+{
+ "run": "s7051_lock",
+ "kind": "lock",
+ "seed": 7051,
+ "part": "test 7",
+ "node": "returns",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.45459568119618077
+ },
+ "system": {
+  "names": [
+   "customs",
+   "loyalty",
+   "basket",
+   "seats",
+   "wishlist",
+   "returns",
+   "documents"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "returns": [],
+   "documents": []
+  },
+  "roles": {
+   "customs": "front",
+   "loyalty": "middle",
+   "basket": "middle",
+   "seats": "middle",
+   "wishlist": "middle",
+   "returns": "store",
+   "documents": "store"
+  },
+  "says": {
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.57,
+ "fault_on": 1798366755.269,
+ "fault_off": 1798366771.269,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

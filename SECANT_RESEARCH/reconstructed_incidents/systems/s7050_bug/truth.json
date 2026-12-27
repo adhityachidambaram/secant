@@ -1,0 +1,170 @@
+{
+ "run": "s7050_bug",
+ "kind": "bug",
+ "seed": 7050,
+ "part": "test 7",
+ "node": "invoice",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7285228123508467,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "basket",
+   "media",
+   "identity",
+   "policies",
+   "profile",
+   "invoice",
+   "mailer"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "profile": [],
+   "invoice": [],
+   "mailer": []
+  },
+  "roles": {
+   "tokens": "front",
+   "basket": "middle",
+   "media": "middle",
+   "identity": "middle",
+   "policies": "middle",
+   "profile": "store",
+   "invoice": "partner",
+   "mailer": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.5,
+ "fault_on": 1798366754.667,
+ "fault_off": 1798366770.667,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

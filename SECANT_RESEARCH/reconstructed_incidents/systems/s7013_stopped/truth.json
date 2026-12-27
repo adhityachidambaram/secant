@@ -1,0 +1,142 @@
+{
+ "run": "s7013_stopped",
+ "kind": "stopped",
+ "seed": 7013,
+ "part": "test 7",
+ "node": "basket",
+ "role": "partner",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "tokens",
+   "tickets",
+   "geo",
+   "audit",
+   "fares",
+   "archive",
+   "basket"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "geo": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "archive": [],
+   "basket": []
+  },
+  "roles": {
+   "tokens": "front",
+   "tickets": "middle",
+   "geo": "middle",
+   "audit": "middle",
+   "fares": "store",
+   "archive": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.11,
+ "fault_on": 1798366506.106,
+ "fault_off": 1798366522.247,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

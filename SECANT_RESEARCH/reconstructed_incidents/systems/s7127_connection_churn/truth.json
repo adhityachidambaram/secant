@@ -1,0 +1,250 @@
+{
+ "run": "s7127_connection_churn",
+ "kind": "connection_churn",
+ "seed": 7127,
+ "part": "test 7",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "translate",
+   "returns",
+   "tickets",
+   "index",
+   "audit",
+   "loyalty",
+   "meters",
+   "policies",
+   "calendar",
+   "feed",
+   "ledger"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "feed": [],
+   "ledger": []
+  },
+  "roles": {
+   "translate": "front",
+   "returns": "middle",
+   "tickets": "middle",
+   "index": "middle",
+   "audit": "middle",
+   "loyalty": "middle",
+   "meters": "middle",
+   "policies": "middle",
+   "calendar": "middle",
+   "feed": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.96,
+ "fault_on": 1798367288.302,
+ "fault_off": 1798367304.301,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

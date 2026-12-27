@@ -1,0 +1,152 @@
+{
+ "run": "s7093_stopped",
+ "kind": "stopped",
+ "seed": 7093,
+ "part": "test 7",
+ "node": "ranking",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "archive",
+   "geo",
+   "session",
+   "ranking",
+   "basket",
+   "inventory",
+   "tax",
+   "mailer"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [],
+   "tax": [],
+   "mailer": []
+  },
+  "roles": {
+   "archive": "front",
+   "geo": "middle",
+   "session": "middle",
+   "ranking": "middle",
+   "basket": "middle",
+   "inventory": "store",
+   "tax": "partner",
+   "mailer": "store"
+  },
+  "says": {
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.81,
+ "fault_on": 1798367043.088,
+ "fault_off": 1798367059.256,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

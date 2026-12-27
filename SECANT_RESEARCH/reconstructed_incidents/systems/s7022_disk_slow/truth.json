@@ -1,0 +1,165 @@
+{
+ "run": "s7022_disk_slow",
+ "kind": "disk_slow",
+ "seed": 7022,
+ "part": "test 7",
+ "node": "stream",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.13131752979345498
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "ledger",
+   "notify",
+   "geo",
+   "billing",
+   "media",
+   "stream",
+   "tickets"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "stream": [],
+   "tickets": []
+  },
+  "roles": {
+   "checkin": "front",
+   "ledger": "middle",
+   "notify": "middle",
+   "geo": "middle",
+   "billing": "middle",
+   "media": "middle",
+   "stream": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.25,
+ "fault_on": 1798366550.538,
+ "fault_off": 1798366566.538,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,172 @@
+{
+ "run": "s7117_nothing",
+ "kind": "nothing",
+ "seed": 7117,
+ "part": "test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "meters",
+   "fares",
+   "notify",
+   "reports",
+   "suggestions",
+   "translate",
+   "policies",
+   "identity"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "policies",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [],
+   "policies": [],
+   "identity": []
+  },
+  "roles": {
+   "meters": "front",
+   "fares": "middle",
+   "notify": "middle",
+   "reports": "middle",
+   "suggestions": "middle",
+   "translate": "store",
+   "policies": "partner",
+   "identity": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.08,
+ "fault_on": 1798367210.006,
+ "fault_off": 1798367226.006,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

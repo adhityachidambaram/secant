@@ -1,0 +1,164 @@
+{
+ "run": "s7086_fan_out",
+ "kind": "fan_out",
+ "seed": 7086,
+ "part": "test 7",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "search",
+   "policies",
+   "ranking",
+   "wishlist",
+   "audit",
+   "returns",
+   "translate",
+   "basket"
+  ],
+  "calls": {
+   "search": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "returns": [],
+   "translate": [],
+   "basket": []
+  },
+  "roles": {
+   "search": "front",
+   "policies": "middle",
+   "ranking": "middle",
+   "wishlist": "middle",
+   "audit": "middle",
+   "returns": "store",
+   "translate": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.59,
+ "fault_on": 1798367001.648,
+ "fault_off": 1798367017.648,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

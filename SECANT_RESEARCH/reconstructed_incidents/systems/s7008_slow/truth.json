@@ -1,0 +1,149 @@
+{
+ "run": "s7008_slow",
+ "kind": "slow",
+ "seed": 7008,
+ "part": "test 7",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.19208009758393751
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "tariffs",
+   "planner",
+   "inventory",
+   "customs",
+   "feed",
+   "suggestions"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "feed",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [],
+   "feed": [],
+   "suggestions": []
+  },
+  "roles": {
+   "shipping": "front",
+   "tariffs": "middle",
+   "planner": "middle",
+   "inventory": "middle",
+   "customs": "store",
+   "feed": "store",
+   "suggestions": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.65,
+ "fault_on": 1798366465.655,
+ "fault_off": 1798366481.654,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,245 @@
+{
+ "run": "s7095_wrong_key",
+ "kind": "wrong_key",
+ "seed": 7095,
+ "part": "test 7",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "archive",
+   "coupons",
+   "planner",
+   "session",
+   "settlement",
+   "luggage",
+   "tokens",
+   "media",
+   "feed",
+   "stream",
+   "readings"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "readings": []
+  },
+  "roles": {
+   "archive": "front",
+   "coupons": "middle",
+   "planner": "middle",
+   "session": "middle",
+   "settlement": "middle",
+   "luggage": "middle",
+   "tokens": "middle",
+   "media": "middle",
+   "feed": "middle",
+   "stream": "store",
+   "readings": "store"
+  },
+  "says": {
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.24,
+ "fault_on": 1798367051.428,
+ "fault_off": 1798367067.428,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

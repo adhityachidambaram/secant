@@ -1,0 +1,198 @@
+{
+ "run": "s7039_nothing",
+ "kind": "nothing",
+ "seed": 7039,
+ "part": "test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "meters",
+   "luggage",
+   "feed",
+   "translate",
+   "ranking",
+   "readings",
+   "geo",
+   "warehouse",
+   "notify"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [],
+   "notify": []
+  },
+  "roles": {
+   "meters": "front",
+   "luggage": "middle",
+   "feed": "middle",
+   "translate": "middle",
+   "ranking": "middle",
+   "readings": "middle",
+   "geo": "middle",
+   "warehouse": "store",
+   "notify": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.28,
+ "fault_on": 1798366672.438,
+ "fault_off": 1798366688.438,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

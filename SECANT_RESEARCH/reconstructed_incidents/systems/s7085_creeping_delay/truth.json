@@ -1,0 +1,160 @@
+{
+ "run": "s7085_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 7085,
+ "part": "test 7",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.010029765024064814
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "session",
+   "customs",
+   "loyalty",
+   "warehouse",
+   "ranking",
+   "mailer"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "ranking": [],
+   "mailer": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "session": "middle",
+   "customs": "middle",
+   "loyalty": "middle",
+   "warehouse": "middle",
+   "ranking": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.82,
+ "fault_on": 1798367001.528,
+ "fault_off": 1798367017.528,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

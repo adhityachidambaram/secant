@@ -1,0 +1,230 @@
+{
+ "run": "s7030_bug",
+ "kind": "bug",
+ "seed": 7030,
+ "part": "test 7",
+ "node": "returns",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.5960046199078113,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "courier",
+   "tax",
+   "stream",
+   "returns",
+   "settlement",
+   "checkin",
+   "currency",
+   "luggage",
+   "tokens",
+   "seats",
+   "billing"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "seats",
+     0.6,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "tokens": [],
+   "seats": [],
+   "billing": []
+  },
+  "roles": {
+   "courier": "front",
+   "tax": "middle",
+   "stream": "middle",
+   "returns": "middle",
+   "settlement": "middle",
+   "checkin": "middle",
+   "currency": "middle",
+   "luggage": "middle",
+   "tokens": "store",
+   "seats": "store",
+   "billing": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.69,
+ "fault_on": 1798366628.468,
+ "fault_off": 1798366644.467,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

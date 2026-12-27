@@ -1,0 +1,263 @@
+{
+ "run": "s7038_busy",
+ "kind": "busy",
+ "seed": 7038,
+ "part": "test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "geo",
+   "reports",
+   "translate",
+   "calendar",
+   "coupons",
+   "suggestions",
+   "seats",
+   "currency",
+   "identity",
+   "basket",
+   "policies"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "policies": []
+  },
+  "roles": {
+   "geo": "front",
+   "reports": "middle",
+   "translate": "middle",
+   "calendar": "middle",
+   "coupons": "middle",
+   "suggestions": "middle",
+   "seats": "middle",
+   "currency": "middle",
+   "identity": "middle",
+   "basket": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.21,
+ "fault_on": 1798366671.708,
+ "fault_off": 1798366687.709,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

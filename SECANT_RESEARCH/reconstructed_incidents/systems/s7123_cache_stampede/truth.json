@@ -1,0 +1,195 @@
+{
+ "run": "s7123_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 7123,
+ "part": "test 7",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 3.0
+ },
+ "system": {
+  "names": [
+   "rates",
+   "coupons",
+   "ledger",
+   "archive",
+   "notify",
+   "translate",
+   "planner",
+   "stream",
+   "ranking"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [],
+   "ranking": []
+  },
+  "roles": {
+   "rates": "front",
+   "coupons": "middle",
+   "ledger": "middle",
+   "archive": "middle",
+   "notify": "middle",
+   "translate": "middle",
+   "planner": "middle",
+   "stream": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.58,
+ "fault_on": 1798367251.229,
+ "fault_off": 1798367267.23,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

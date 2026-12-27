@@ -1,0 +1,162 @@
+{
+ "run": "s7033_stopped",
+ "kind": "stopped",
+ "seed": 7033,
+ "part": "test 7",
+ "node": "meters",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "archive",
+   "reports",
+   "feed",
+   "tax",
+   "tariffs",
+   "meters",
+   "index",
+   "identity"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "meters": [],
+   "index": [],
+   "identity": []
+  },
+  "roles": {
+   "archive": "front",
+   "reports": "middle",
+   "feed": "middle",
+   "tax": "middle",
+   "tariffs": "middle",
+   "meters": "store",
+   "index": "partner",
+   "identity": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.6,
+ "fault_on": 1798366630.361,
+ "fault_off": 1798366646.532,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

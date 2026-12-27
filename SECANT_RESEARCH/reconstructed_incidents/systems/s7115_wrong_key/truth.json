@@ -1,0 +1,225 @@
+{
+ "run": "s7115_wrong_key",
+ "kind": "wrong_key",
+ "seed": 7115,
+ "part": "test 7",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "documents",
+   "wishlist",
+   "tokens",
+   "seats",
+   "media",
+   "fares",
+   "courier",
+   "feed",
+   "basket"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "basket",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "feed": [],
+   "basket": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "documents": "middle",
+   "wishlist": "middle",
+   "tokens": "middle",
+   "seats": "middle",
+   "media": "middle",
+   "fares": "middle",
+   "courier": "middle",
+   "feed": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.35,
+ "fault_on": 1798367206.468,
+ "fault_off": 1798367222.468,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,180 @@
+{
+ "run": "s7075_wrong_key",
+ "kind": "wrong_key",
+ "seed": 7075,
+ "part": "test 7",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "planner",
+   "stream",
+   "invoice",
+   "feed",
+   "loyalty",
+   "basket",
+   "documents",
+   "session"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [],
+   "session": []
+  },
+  "roles": {
+   "planner": "front",
+   "stream": "middle",
+   "invoice": "middle",
+   "feed": "middle",
+   "loyalty": "middle",
+   "basket": "middle",
+   "documents": "store",
+   "session": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.75,
+ "fault_on": 1798366920.234,
+ "fault_off": 1798366936.234,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

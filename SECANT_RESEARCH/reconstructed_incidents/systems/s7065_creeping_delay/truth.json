@@ -1,0 +1,245 @@
+{
+ "run": "s7065_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 7065,
+ "part": "test 7",
+ "node": "claims",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.017975227619647732
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "profile",
+   "coupons",
+   "calendar",
+   "reports",
+   "planner",
+   "feed",
+   "stream",
+   "notify",
+   "seats",
+   "claims"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "seats": [],
+   "claims": []
+  },
+  "roles": {
+   "reviews": "front",
+   "profile": "middle",
+   "coupons": "middle",
+   "calendar": "middle",
+   "reports": "middle",
+   "planner": "middle",
+   "feed": "middle",
+   "stream": "middle",
+   "notify": "middle",
+   "seats": "store",
+   "claims": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.87,
+ "fault_on": 1798366843.133,
+ "fault_off": 1798366859.133,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

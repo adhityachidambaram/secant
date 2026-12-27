@@ -1,0 +1,159 @@
+{
+ "run": "s7060_poison_item",
+ "kind": "poison_item",
+ "seed": 7060,
+ "part": "test 7",
+ "node": "ranking",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 48
+ },
+ "system": {
+  "names": [
+   "readings",
+   "identity",
+   "returns",
+   "tariffs",
+   "planner",
+   "session",
+   "ranking",
+   "audit"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "ranking",
+     1,
+     3
+    ]
+   ],
+   "session": [],
+   "ranking": [],
+   "audit": []
+  },
+  "roles": {
+   "readings": "front",
+   "identity": "middle",
+   "returns": "middle",
+   "tariffs": "middle",
+   "planner": "middle",
+   "session": "store",
+   "ranking": "partner",
+   "audit": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.07,
+ "fault_on": 1798366833.6,
+ "fault_off": 1798366849.6,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

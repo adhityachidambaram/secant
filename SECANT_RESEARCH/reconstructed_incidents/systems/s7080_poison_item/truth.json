@@ -1,0 +1,179 @@
+{
+ "run": "s7080_poison_item",
+ "kind": "poison_item",
+ "seed": 7080,
+ "part": "test 7",
+ "node": "reviews",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 34
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "shipping",
+   "notify",
+   "reviews",
+   "stream",
+   "geo",
+   "mailer",
+   "media"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "geo": [],
+   "mailer": [],
+   "media": []
+  },
+  "roles": {
+   "settlement": "front",
+   "shipping": "middle",
+   "notify": "middle",
+   "reviews": "middle",
+   "stream": "middle",
+   "geo": "store",
+   "mailer": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.92,
+ "fault_on": 1798366961.051,
+ "fault_off": 1798366977.051,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

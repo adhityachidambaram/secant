@@ -1,0 +1,160 @@
+{
+ "run": "s7122_disk_slow",
+ "kind": "disk_slow",
+ "seed": 7122,
+ "part": "test 7",
+ "node": "tax",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.10667122376643354
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "checkin",
+   "ranking",
+   "ledger",
+   "stream",
+   "reports",
+   "tax"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [],
+   "tax": []
+  },
+  "roles": {
+   "tickets": "front",
+   "checkin": "middle",
+   "ranking": "middle",
+   "ledger": "middle",
+   "stream": "middle",
+   "reports": "store",
+   "tax": "store"
+  },
+  "says": {
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.84,
+ "fault_on": 1798367249.131,
+ "fault_off": 1798367265.131,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

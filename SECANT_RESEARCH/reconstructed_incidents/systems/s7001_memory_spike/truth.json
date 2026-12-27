@@ -1,0 +1,200 @@
+{
+ "run": "s7001_memory_spike",
+ "kind": "memory_spike",
+ "seed": 7001,
+ "part": "test 7",
+ "node": "returns",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 25
+ },
+ "system": {
+  "names": [
+   "basket",
+   "rates",
+   "feed",
+   "partner",
+   "coupons",
+   "calendar",
+   "invoice",
+   "stream",
+   "returns"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "returns": []
+  },
+  "roles": {
+   "basket": "front",
+   "rates": "middle",
+   "feed": "middle",
+   "partner": "middle",
+   "coupons": "middle",
+   "calendar": "middle",
+   "invoice": "middle",
+   "stream": "store",
+   "returns": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.26,
+ "fault_on": 1798366424.147,
+ "fault_off": 1798366440.147,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

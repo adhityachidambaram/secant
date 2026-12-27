@@ -1,0 +1,215 @@
+{
+ "run": "s7104_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 7104,
+ "part": "test 7",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.5875513804079535,
+  "every": 2.0
+ },
+ "system": {
+  "names": [
+   "stream",
+   "reviews",
+   "tokens",
+   "archive",
+   "geo",
+   "seats",
+   "shipping",
+   "settlement",
+   "coupons",
+   "readings"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "settlement": [],
+   "coupons": [],
+   "readings": []
+  },
+  "roles": {
+   "stream": "front",
+   "reviews": "middle",
+   "tokens": "middle",
+   "archive": "middle",
+   "geo": "middle",
+   "seats": "middle",
+   "shipping": "middle",
+   "settlement": "store",
+   "coupons": "store",
+   "readings": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.86,
+ "fault_on": 1798367126.546,
+ "fault_off": 1798367142.546,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

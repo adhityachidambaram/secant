@@ -1,0 +1,214 @@
+{
+ "run": "s7072_crashes",
+ "kind": "crashes",
+ "seed": 7072,
+ "part": "test 7",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.09032076014877437
+ },
+ "system": {
+  "names": [
+   "fares",
+   "tokens",
+   "profile",
+   "returns",
+   "seats",
+   "invoice",
+   "reports",
+   "ledger",
+   "planner",
+   "readings"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "ledger": [],
+   "planner": [],
+   "readings": []
+  },
+  "roles": {
+   "fares": "front",
+   "tokens": "middle",
+   "profile": "middle",
+   "returns": "middle",
+   "seats": "middle",
+   "invoice": "middle",
+   "reports": "middle",
+   "ledger": "store",
+   "planner": "partner",
+   "readings": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.7,
+ "fault_on": 1798366915.248,
+ "fault_off": 1798366931.247,
+ "surge": 1,
+ "restarts": 13,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

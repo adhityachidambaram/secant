@@ -1,0 +1,223 @@
+{
+ "run": "s7079_nothing",
+ "kind": "nothing",
+ "seed": 7079,
+ "part": "test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "ranking",
+   "coupons",
+   "courier",
+   "luggage",
+   "identity",
+   "meters",
+   "policies",
+   "wishlist",
+   "feed",
+   "documents"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [],
+   "documents": []
+  },
+  "roles": {
+   "ranking": "front",
+   "coupons": "middle",
+   "courier": "middle",
+   "luggage": "middle",
+   "identity": "middle",
+   "meters": "middle",
+   "policies": "middle",
+   "wishlist": "middle",
+   "feed": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.26,
+ "fault_on": 1798366960.916,
+ "fault_off": 1798366976.918,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,247 @@
+{
+ "run": "s7113_stopped",
+ "kind": "stopped",
+ "seed": 7113,
+ "part": "test 7",
+ "node": "tariffs",
+ "role": "partner",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "planner",
+   "media",
+   "ledger",
+   "wishlist",
+   "fraud",
+   "notify",
+   "fares",
+   "luggage",
+   "pricing",
+   "tariffs",
+   "suggestions"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [],
+   "tariffs": [],
+   "suggestions": []
+  },
+  "roles": {
+   "planner": "front",
+   "media": "middle",
+   "ledger": "middle",
+   "wishlist": "middle",
+   "fraud": "middle",
+   "notify": "middle",
+   "fares": "middle",
+   "luggage": "middle",
+   "pricing": "store",
+   "tariffs": "partner",
+   "suggestions": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.73,
+ "fault_on": 1798367174.306,
+ "fault_off": 1798367190.546,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

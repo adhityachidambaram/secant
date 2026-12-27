@@ -1,0 +1,197 @@
+{
+ "run": "s7057_nothing",
+ "kind": "nothing",
+ "seed": 7057,
+ "part": "test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "media",
+   "fares",
+   "courier",
+   "seats",
+   "mailer",
+   "partner",
+   "luggage",
+   "fraud",
+   "basket"
+  ],
+  "calls": {
+   "media": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "luggage": [],
+   "fraud": [],
+   "basket": []
+  },
+  "roles": {
+   "media": "front",
+   "fares": "middle",
+   "courier": "middle",
+   "seats": "middle",
+   "mailer": "middle",
+   "partner": "middle",
+   "luggage": "store",
+   "fraud": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.45,
+ "fault_on": 1798366798.159,
+ "fault_off": 1798366814.16,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

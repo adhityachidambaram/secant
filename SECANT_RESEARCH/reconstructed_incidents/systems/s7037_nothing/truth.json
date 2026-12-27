@@ -1,0 +1,142 @@
+{
+ "run": "s7037_nothing",
+ "kind": "nothing",
+ "seed": 7037,
+ "part": "test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "coupons",
+   "reviews",
+   "session",
+   "loyalty",
+   "index",
+   "currency",
+   "warehouse"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ]
+   ],
+   "index": [],
+   "currency": [],
+   "warehouse": []
+  },
+  "roles": {
+   "coupons": "front",
+   "reviews": "middle",
+   "session": "middle",
+   "loyalty": "middle",
+   "index": "store",
+   "currency": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.88,
+ "fault_on": 1798366670.672,
+ "fault_off": 1798366686.672,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
