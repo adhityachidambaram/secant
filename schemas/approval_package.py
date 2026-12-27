@@ -121,6 +121,14 @@ class ApprovalPackage(BaseModel):
     evidence_digest: str | None = None
     # Hash of what the engineer approves; a decision on an older hash is refused (agent/gate.py record_decision).
     plan_hash: str | None = None
+    # The alert as it reached Secant, before anything was concluded: what the engineer was first told.
+    initial_signal: dict[str, Any] | None = None
+    # How much of what the diagnosis says rests on evidence: claims checked against evidence, claims not checked, and evidence that was missing.
+    evidence_status: dict[str, Any] = Field(default_factory=dict)
+    # Why the remedy is proposed, in one sentence that names the cause and the evidence ids it rests on; None without a remedy.
+    justification: str | None = None
+    # Tool calls made while investigating, and how many of them the read-only proxy refused.
+    tool_calls: dict[str, int] = Field(default_factory=dict)
 
     @field_validator("court")
     @classmethod

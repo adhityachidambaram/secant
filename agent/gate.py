@@ -89,6 +89,8 @@ def build_approval_package(
         proposed_draft_playbook=draft_pb,
         redaction_summary=redactor.summary(),
         injection_flags=sorted(set(state.injection_flags)),
+        initial_signal=initial_signal(state),
+        evidence_status=evidence_status(diagnosis),
     )
 
 
@@ -113,3 +115,26 @@ def record_human_decision(
         "executed": False,
         "recorded_at": datetime.now(timezone.utc).isoformat(),
     }
+
+
+def initial_signal(state: AgentState) -> dict:
+    """The alert as it arrived (its title and description already redacted), before any step of the investigation."""
+    s = state.bundle.signal
+    return dict(signal_id=s.signal_id, at=s.timestamp.isoformat(), source=s.source_system, component=s.component, severity=s.severity, title=s.title, description=s.description,
+                related_alerts=list(s.related_alerts))
+
+
+def evidence_status(diagnosis: DiagnosisResult) -> dict:
+    """How much of the diagnosis rests on evidence."""
+    verified, unverified = len(diagnosis.verified_claims), len(diagnosis.unverified_claims)
+    return dict(verified_claims=verified, unverified_claims=unverified, missing_evidence=len(diagnosis.missing_evidence), tool_failures=len(diagnosis.tool_failures),
+                status="supported" if verified and not unverified and not diagnosis.missing_evidence else "partly supported" if verified else "unsupported")
+
+
+def justification(diagnosis: DiagnosisResult, remedy) -> str | None:
+    """Why the remedy is proposed: the cause it answers and the evidence ids that support the cause. Only the ids, so the sentence can be checked."""
+    if remedy is None:
+        return None
+    ids = sorted({v for c in diagnosis.verified_claims for k, v in c.items() if k.endswith("evidence_id") and isinstance(v, str) and v})[:8]
+    cause = diagnosis.root_cause_summary.strip().rstrip(".")
+    return f"Proposed because {cause}" + (f"; supported by evidence {', '.join(ids)}." if ids else "; no verified claim cites evidence, so a person checks the cause before approving.")

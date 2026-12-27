@@ -8,7 +8,7 @@ import json
 
 from agent.court import NOT_RUN, Hearing, hold_court
 from agent.diagnoser import run_diagnose
-from agent.gate import build_approval_package, evidence_digest, plan_hash_of
+from agent.gate import build_approval_package, evidence_digest, justification, plan_hash_of
 from agent.investigate import Toolbox, run_investigate, uninspected_upstream
 from agent.observe import run_observe
 from agent.router import load_playbook
@@ -54,7 +54,8 @@ def run_secant(bundle: IncidentBundle, listen: Listener | None = None, level: in
         diagnosis = diagnosis.model_copy(update={"missing_evidence": [*diagnosis.missing_evidence, f"bundle fields not understood: {', '.join(unread)}"]})
 
     package = build_approval_package(state, diagnosis, redactor).model_copy(update=dict(
-        court=hearing.summary, remediation_recommendation=hearing.remedy, scope_level=level, evidence_digest=evidence_digest(state.evidence_store)))
+        court=hearing.summary, remediation_recommendation=hearing.remedy, scope_level=level, evidence_digest=evidence_digest(state.evidence_store),
+        justification=justification(diagnosis, hearing.remedy), tool_calls=dict(total=tracker.metrics.total_tool_calls, blocked=tracker.metrics.blocked_tool_calls)))
     package = package.model_copy(update={"plan_hash": plan_hash_of(package)})
     state.note("gate", f"halted:{package.gate_status.value}")
     chain_steps(state.steps)

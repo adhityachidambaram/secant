@@ -1,4 +1,6 @@
 """Two request signs added after the last training, the rule for naming nothing, and the higher bar for certainty (Phase 7)."""
+from pathlib import Path
+
 from secant_court import signs
 from secant_court.paths import Span, follow
 
@@ -74,3 +76,15 @@ def test_a_measure_a_little_out_of_its_range_names_no_cause_and_one_that_tripled
     small, large = court.investigate(_incident(tmp_path, 1.3)), court.investigate(_incident(tmp_path, 3.0))
     assert small["verdict"] == "INSUFFICIENT_EVIDENCE"
     assert large["verdict"] == "LIKELY_CAUSE" and large["root"] == "service:stock"
+
+
+def test_the_approval_package_carries_the_initial_signal_the_evidence_status_the_justification_and_the_tool_calls():
+    import json
+    from agent.graph import run_secant
+    from schemas.incident_bundle import IncidentBundle
+    folder = next(p for p in sorted((Path(__file__).resolve().parents[1] / "bundles").glob("*.json")))
+    package, _, _ = run_secant(IncidentBundle.model_validate(json.loads(folder.read_text(encoding="utf-8"))))
+    assert package.initial_signal and package.initial_signal["title"]
+    assert package.evidence_status["status"] in ("supported", "partly supported", "unsupported")
+    assert package.tool_calls["total"] >= 0 and "blocked" in package.tool_calls
+    assert package.justification is None if package.remediation_recommendation is None else package.justification.startswith("Proposed because")
