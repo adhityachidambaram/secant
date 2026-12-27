@@ -14,7 +14,7 @@ def test_level2_remediation_populated_and_unexecuted():
     bundle = IncidentBundle.model_validate(
         json.loads(Path("bundles/sample_01_upstream_schema.json").read_text(encoding="utf-8"))
     )
-    package, _, _ = run_secant(bundle)
+    package, _, _ = run_secant(bundle, level=2)
 
     assert package.gate_status == GateStatus.PENDING_HUMAN_APPROVAL
     assert package.remediation_recommendation is not None
