@@ -60,6 +60,8 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         for s in case.suspects.values():
             s.verdict = "OPEN"
     second = _second_cause(b.spans, started, ways, lead.target if lead and shows else None, {r.node for r in ranked})
+    if not second and SECOND_FROM_PLACES and lead and shows:
+        second = _second_place(case, said, out, lead.target)
     if second:  # a separate fault of its own: listed beside the named one, never in its place
         if f"service:{second[0]}" not in case.suspects:
             put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
@@ -121,6 +123,7 @@ def look(case: Case) -> tuple[Finding, list[str]]:
 
 HOARDS = re.compile(r"mem|heap|rss|disk|swap|inode|handle|(^|_)fd|thread|goroutine", re.I)  # resources a service takes for itself: more load alone rarely explains them
 PASSED_ON = re.compile(r"upstream|target|\bfrom\b|returned|answered|calling|call to|rpc error|connect|unavailable|refused by", re.I)
+TIME_NAMES = True  # a lone change just before, with nothing said against it, is named as the cause (False: listed as the first thing to check)
 TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began may be named by its time alone, when nothing contradicts it
 NEAR_CHANGE = 24 * 3600  # seconds before the trouble in which a change to the faulty service is a suspect; its time may be wrong
 LATE = 6 * 3600  # seconds after: a change recorded this late may still be the cause, if its clock or its record is off
@@ -171,7 +174,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
         strong = "its own error lines since the trouble began speak of the same thing as this change" if top >= 2 else "one word of its own new error lines is also in this change, a weak link"
         return best[0], f"{strong} ({errors[0][:80]})"
     near = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
-    if len(near) == 1:
+    if len(near) == 1 and TIME_NAMES:
         c = near[0]
         return c, f"made {max(0, onset - seconds(str(c['at']))) / 60:.0f} minutes before the trouble began there, the only change to it then; its own records state no other reason"
     return None, ""
@@ -199,6 +202,23 @@ def _changes_near(case: Case, node: str | None, started: float) -> tuple[list[di
         if touches and started - NEAR_CHANGE <= at <= started + LATE:
             near.append(c)
     return near, [c for c in changes if c not in near]
+
+
+SECOND_FROM_PLACES = True
+OWN_MANY = 10  # new error lines of its own that a second place needs before it is called a second cause
+
+
+def _second_place(case: Case, said: dict[str, Said], out: list[Reading], named: str) -> tuple[str, str] | None:
+    """When the evidence cannot choose between two places, the other one is a second cause of its own if it writes many new errors of its own,
+    few of them about the named one, and its readings did not move after the named one's on borrowed trouble alone."""
+    lead = next((r for r in out if r.node == named), None)
+    for n, _ in case.places:
+        if n == named:
+            continue
+        s, r = said.get(n, Said()), next((x for x in out if x.node == n), None)
+        if s.own >= OWN_MANY and s.blames.get(named, 0) * 2 <= s.own and r is not None and lead is not None and not _behind(r, lead):
+            return n, f"writes {s.own:.0f} new errors of its own, few of them about {named}, and its trouble did not start after {named}'s"
+    return None
 
 
 def _second_cause(spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str] | None:

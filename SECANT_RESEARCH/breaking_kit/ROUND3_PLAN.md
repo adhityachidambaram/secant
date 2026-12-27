@@ -59,3 +59,19 @@ current version was never sure and wrong on thin history in its fresh test, so t
 - A changed alert threshold on a healthy system is a new deploy version (`monitor`).
 - **Proved wrong if, on round3b:** sure-and-wrong answers across all versions are not at or below main's; right answers in the round 2 versions
   fall below round 2's; or the older tests count more MEDIUM-or-HIGH wrong answers than round 2 (8 of 2,352).
+
+## Round 3, second part (written before round 4's fresh recordings, seeds 30501 to 30503 and 36001 to 36011, were opened)
+
+### Hypothesis 13: two outages at once
+- **Change:** when the evidence cannot choose between two places, the other one is listed as a second cause if it writes at least ten new
+  errors of its own, no more than half as many about the named one, and its readings did not move after the named one's without resources of
+  its own.
+- **Proved wrong if:** two-cause cases do not gain complete answers; or the extra second names in one-cause outages rise by more than 2 in 100.
+
+### Hypothesis 14: a lone harmless deploy is a thing to check, not the cause
+- **Change (switch):** a change named only because it was the one change to the service in the half hour before, with nothing said for or
+  against it, is listed as the first thing to check, and the service is named.
+- **Judged both ways on round 4:** wrongly named harmless deploys in `near`; changes named in `on`; right answers; sure and wrong.
+
+### The fresh test
+- The round 3 deploy versions on new recordings, with and without each switch, against main and round 2.

@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CHANGES = ("late_alert", "busy_day", "callee_behind", "pod_names", "logs_only", "second_cause")
-ROUND2 = ("deploys_place", "change_cause", "pods_k8s")  # second_apart was tried and taken out (ROUND2_RESULT.md)  # round 2: find the place even with a deploy list; name a change made to it just before
+ROUND2 = ("deploys_place", "change_cause", "pods_k8s", "second_place", "time_names")  # second_apart was tried and taken out (ROUND2_RESULT.md)  # round 2: find the place even with a deploy list; name a change made to it just before
 
 
 def switch_off(keep: set[str], round_: int = 1) -> None:
@@ -31,6 +31,10 @@ def switch_off(keep: set[str], round_: int = 1) -> None:
             court.only_telemetry = where.only_telemetry
         if "change_cause" not in keep:
             where.TRIGGER = -1
+        if "second_place" not in keep:
+            where.SECOND_FROM_PLACES = False
+        if "time_names" not in keep:
+            where.TIME_NAMES = False
         if "pods_k8s" not in keep:  # round 1's rule: a pod is renamed only when the requests name its service
             def old_rule(names, services):
                 return {n: m.group(1) for n in set(names) - services if (m := spans._POD.match(n)) and m.group(1) in services}
