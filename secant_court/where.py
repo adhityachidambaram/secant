@@ -57,10 +57,14 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     if behind:
         if f"service:{behind[0]}" not in case.suspects:
             put(next(r for r in ranked if r.node == behind[0]), "OPEN")  # the named service fails on what it asks: the one it asks stood still or went quiet, so the fault sits there
+        case.suspects[f"service:{behind[1]}"].verdict, case.suspects[f"service:{behind[1]}"].explained_by = "SYMPTOM", f"service:{behind[0]}"
         lead = case.suspects[f"service:{behind[0]}"]
+        lead.verdict = "PLAUSIBLE"
     if shows and _busy_day(b.telemetry, started, ways, said):  # more of the same everywhere, and nothing failing or slowing: a busy hour, not a fault
         shows, asker = False, None
         case.places = []
+        for s in case.suspects.values():
+            s.verdict = "OPEN"
     second = _second_cause(b.spans, started, ways, lead.target if lead and shows else None, {r.node for r in ranked})
     if second:  # a separate fault of its own: listed beside the named one, never in its place
         if f"service:{second[0]}" not in case.suspects:
@@ -127,19 +131,34 @@ def _second_cause(spans, started: float, ways: dict[str, Path], named: str | Non
         return None
     def own(n: str, after: bool) -> tuple[float, float]:
         got = [s for s in spans if s.service == n and (s.start >= started) == after]
-        return (sum(s.failed for s in got) / len(got), sorted(s.seconds for s in got)[len(got) // 2]) if got else (0.0, 0.0)
+        return (sum(s.failed and not s.refused for s in got) / len(got), sorted(s.seconds for s in got)[len(got) // 2]) if got else (0.0, 0.0)
+    traces: dict[str, list] = {}
+    for s in spans:
+        traces.setdefault(s.trace, []).append(s)
+    with_named = lambda n: [x for x in traces.values() if any(s.service == n and s.failed and s.start >= started for s in x)]
+    on_named = lambda n: sum(1 for x in with_named(n) if any(s.service == named and s.failed for s in x))
     best = None
     for n, p in ways.items():
         if n == named or n not in known:
             continue
         work, fails = max(p.gained, p.stalls), p.begins
-        if max(work, fails) < 1 / 3 or (named in p.whom and work < 1 / 3):
+        if max(work, fails) < 1 / 3 or (work < 1 / 3 and (named in p.whom or on_named(n) >= len(with_named(n)) / 2)):  # it asks the named one, or fails with it: a symptom
+            continue
+        if named in p.whom and not _slow_without(n, named, traces, started):  # it asks the named one: only time lost where the named one answered well is its own
             continue
         (fb, tb), (fa, ta) = own(n, False), own(n, True)
-        new = (fails >= 1 / 3 and fa > 2 * fb + 0.02) or (work >= 1 / 3 and tb > 0 and ta >= 2 * tb)
+        new = (fails >= 1 / 3 and fa >= 0.1 and fa > 2 * fb + 0.02) or (work >= 1 / 3 and tb > 0 and ta >= 2 * tb)
         if new and (best is None or max(work, fails) > best[1]):
             best = (n, max(work, fails), "does most of the standing still" if work >= fails else "is where failures start")
     return (best[0], best[2]) if best else None
+
+
+def _slow_without(n: str, named: str, traces: dict[str, list], started: float) -> bool:
+    """Is n slow even in the requests where the named service answered well? Then its lost time is its own, not the named one's."""
+    before = sorted(s.seconds for x in traces.values() for s in x if s.service == n and s.start < started)
+    clean = sorted(s.seconds for x in traces.values() if any(c.service == named and not c.failed for c in x) and not any(c.service == named and c.failed for c in x)
+                   for s in x if s.service == n and s.start >= started)
+    return len(before) >= 5 and len(clean) >= 5 and clean[len(clean) // 2] >= 2 * before[len(before) // 2]
 
 
 BUSY, EVERYWHERE, EVENLY, CALM = log(1.3), 0.8, log(1.3), log(1.5)  # load up by 30% at four services in five, within 30% of each other, and no wait up by half
