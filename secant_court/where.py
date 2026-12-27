@@ -53,13 +53,6 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     asker = next(iter(again)) if len(again) == 1 and f"service:{next(iter(again))}" in case.suspects else None
     if asker:  # one service alone now asks a callee again after a good answer: the extra load starts there
         lead, shows = case.suspects[f"service:{asker}"], True
-    behind = _callee_behind(case, b.spans, started, ways, lead.target if lead and shows else None, {r.node for r in ranked})
-    if behind:
-        if f"service:{behind[0]}" not in case.suspects:
-            put(next(r for r in ranked if r.node == behind[0]), "OPEN")  # the named service fails on what it asks: the one it asks stood still or went quiet, so the fault sits there
-        case.suspects[f"service:{behind[1]}"].verdict, case.suspects[f"service:{behind[1]}"].explained_by = "SYMPTOM", f"service:{behind[0]}"
-        lead = case.suspects[f"service:{behind[0]}"]
-        lead.verdict = "PLAUSIBLE"
     if shows and _busy_day(b.telemetry, started, ways, said):  # more of the same everywhere, and nothing failing or slowing: a busy hour, not a fault
         shows, asker = False, None
         case.places = []
@@ -77,8 +70,6 @@ def look(case: Case) -> tuple[Finding, list[str]]:
                                     "so the extra load starts there; the readings alone would not name it, so it is not certain")
     if second:
         finding.open_reasons.append(f"a second, separate cause is likely as well: {second[0]} {second[1]}, which the named service does not explain; check both")
-    if behind:
-        finding.open_reasons.append(f"named {behind[0]} rather than {behind[1]}: {behind[1]}'s requests fail on calls to {behind[0]}, and {behind[0]} itself {behind[2]}")
     if lead and not shows and _busy_day(b.telemetry, started, ways, said):
         finding.open_reasons.append("more requests reached nearly every service, all by about the same share, and none failed, waited clearly longer or wrote new errors: a busy period, not a fault of one service")
     if lead and not shows:
@@ -87,40 +78,6 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
     finding.open_reasons.append("no recorded change, so the place is known and the reason is not")
     return finding, [r.node for r in order]
-
-
-QUIET = 0.2  # of its usual requests per second: a service that answers fewer than this while those who ask it go on has gone quiet
-
-
-def _callee_behind(case: Case, spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str, str] | None:
-    """The named service's requests fail, yet its own work is not what takes the time: the service it asks either does the standing still
-    (its own work holds most of the lost time) or has gone quiet (it answers far fewer requests than before while the named one goes on asking).
-    A dead or hanging database shows this way at the services that ask it; the fault is the database's."""
-    if not named or (p := ways.get(named)) is None or max(p.begins, p.cut, p.missing, p.late) < 1 / 3 or p.gained >= 1 / 3:
-        return None
-    rate = lambda n, after: sum(1 for s in spans if s.service == n and (s.start >= started) == after)
-    traces: dict[str, list] = {}
-    for s in spans:
-        traces.setdefault(s.trace, []).append(s)
-    failed = [x for x in traces.values() if any(s.service == named and s.failed and s.start >= started for s in x)]
-    first, last = min((s.start for s in spans), default=started), max((s.start for s in spans), default=started)
-    span_before, span_after = max(started - first, 1e-9), max(last - started, 1e-9)
-    for c in p.whom:
-        q = ways.get(c)
-        if c not in known or q is None or not failed:
-            continue
-        usual = sorted(s.seconds for s in spans if s.service == c and s.start < started) or [0.0]
-        long = 3 * usual[len(usual) // 2]
-        others = lambda x: any(s.failed for s in x if s.service in p.whom and s.service != c)  # failed on another service it asks: not this one
-        on_it = sum(1 for x in failed if ((got := [s for s in x if s.service == c]) and any(s.failed or s.seconds > long for s in got)) or (not got and not others(x)))
-        if on_it < len(failed) / 2:  # the named service's failing requests do not fail on this one
-            continue
-        if (q.stalls if p.asks else max(q.gained, q.stalls)) >= 1 / 2:  # where the named one also asks more, only standing still far beyond anything seen before counts, not the load it was sent
-            return c, named, "holds most of the time the failing requests lose"
-        was, now = rate(c, False) / span_before, rate(c, True) / span_after
-        if rate(c, False) >= 10 and now < QUIET * was and rate(named, True) / span_after >= 0.5 * rate(named, False) / span_before:
-            return c, named, f"answers {now / was:.0%} of its usual requests while {named} goes on asking"
-    return None
 
 
 def _second_cause(spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str] | None:
