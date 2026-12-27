@@ -51,17 +51,52 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     asker = next(iter(again)) if len(again) == 1 and f"service:{next(iter(again))}" in case.suspects else None
     if asker:  # one service alone now asks a callee again after a good answer: the extra load starts there
         lead, shows = case.suspects[f"service:{asker}"], True
+    if shows and _busy_day(b.telemetry, started, ways, said):  # more of the same everywhere, and nothing failing or slowing: a busy hour, not a fault
+        shows, asker = False, None
+        case.places = []
     finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
                       missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
     if asker:
         finding.open_reasons.append(f"named because {asker} alone now asks a callee again after a good answer in {again[asker]:.0%} of its requests, more than before, "
                                     "so the extra load starts there; the readings alone would not name it, so it is not certain")
+    if lead and not shows and _busy_day(b.telemetry, started, ways, said):
+        finding.open_reasons.append("more requests reached nearly every service, all by about the same share, and none failed, waited clearly longer or wrote new errors: a busy period, not a fault of one service")
     if lead and not shows:
         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
     if case.places:
         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
     finding.open_reasons.append("no recorded change, so the place is known and the reason is not")
     return finding, [r.node for r in order]
+
+
+BUSY, EVERYWHERE, EVENLY, CALM = log(1.3), 0.8, log(1.3), log(1.5)  # load up by 30% at four services in five, within 30% of each other, and no wait up by half
+
+
+def _busy_day(t, started: float, ways: dict[str, Path], said: dict[str, Said]) -> bool:
+    """More requests at nearly every service, all by about the same share, while no service fails more, waits clearly longer, or writes
+    new error lines: the load came from outside and every service carried it. No one service is the cause, so none is named."""
+    if t is None or any(max(p.gained, p.late, p.begins, p.missing, p.cut, p.stalls, p.spoils, p.refused) >= 1 / 3 or p.asks for p in ways.values()):
+        return False
+    if any(s.trouble or s.down for s in said.values()):
+        return False
+    cut = next((i for i, x in enumerate(t.times) if x >= started), len(t.times))
+    rises: dict[str, dict[str, float]] = {}
+    for column, values in t.series.items():
+        node, measure = split_name(column)
+        before, after = [v for v in values[:cut] if v is not None], [v for v in values[cut:] if v is not None]
+        if len(before) < 3 or len(after) < 3:
+            continue
+        b, a = sum(before) / len(before), sum(after) / len(after)
+        kind = "load" if "workload" in measure or "request" in measure else "error" if "error" in measure else "wait" if "latency" in measure or "duration" in measure else None
+        if kind == "error" and a > b + max(0.1 * b, 0.05):
+            return False
+        if kind in ("load", "wait") and b > 0:
+            rises.setdefault(node, {})[kind] = log(max(a, 1e-9) / b)
+    load = [r["load"] for r in rises.values() if "load" in r]
+    if len(load) < 3 or sum(x >= BUSY for x in load) < EVERYWHERE * len(rises) or any(r.get("wait", 0.0) >= CALM for r in rises.values()):
+        return False
+    up = [x for x in load if x >= BUSY]
+    return max(up) - min(up) <= EVENLY
 
 
 def _listen(case: Case, started: float) -> dict[str, Said]:
