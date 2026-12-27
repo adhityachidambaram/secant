@@ -4,7 +4,9 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 import json
+from typing import Any
 
+from agent.remediator import build_remediation_recommendation
 from agent.state import AgentState
 from guardrails.redactor import SemanticRedactor
 from schemas.approval_package import ApprovalPackage, DiagnosisResult, GateStatus
@@ -83,8 +85,31 @@ def build_approval_package(
         gate_status=GateStatus.PENDING_HUMAN_APPROVAL,
         observe=state.observe,
         diagnosis=diagnosis,
-        remediation_recommendation=None,
+        remediation_recommendation=build_remediation_recommendation(state, diagnosis),
         proposed_draft_playbook=draft_pb,
         redaction_summary=redactor.summary(),
         injection_flags=sorted(set(state.injection_flags)),
     )
+
+
+_VALID_DECISIONS = {"approve", "reject", "request_further_investigation"}
+
+
+def record_human_decision(
+    package: ApprovalPackage,
+    decision: str,
+    reviewer: str,
+    notes: str = "",
+) -> dict[str, Any]:
+    """Record a human reviewer's gate decision without executing any remediation."""
+    if decision not in _VALID_DECISIONS:
+        raise ValueError(f"Invalid decision {decision!r}; expected one of {sorted(_VALID_DECISIONS)}")
+    return {
+        "package_id": package.package_id,
+        "bundle_id": package.bundle_id,
+        "decision": decision,
+        "reviewer": reviewer,
+        "notes": notes,
+        "executed": False,
+        "recorded_at": datetime.now(timezone.utc).isoformat(),
+    }

@@ -1,0 +1,48 @@
+{
+  "dataset": "LEMMA-RCA (Product_Review_Preprocessed)",
+  "incidents": [
+    "20210517",
+    "20210524",
+    "20211203",
+    "20220606"
+  ],
+  "samples_evaluated": 200000,
+  "classes": [
+    "Book_Info_product",
+    "ratings",
+    "reviews-v3"
+  ],
+  "classification_models": {
+    "Logistic Regression": {
+      "accuracy": 0.4999,
+      "precision_macro": 0.1667,
+      "recall_macro": 0.3333,
+      "f1_macro": 0.2222,
+      "eval_time_ms": 15281.41
+    },
+    "Random Forest": {
+      "accuracy": 0.5,
+      "precision_macro": 0.1667,
+      "recall_macro": 0.3333,
+      "f1_macro": 0.2222,
+      "eval_time_ms": 7826.86
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.5,
+      "precision_macro": 0.1667,
+      "recall_macro": 0.3333,
+      "f1_macro": 0.2222,
+      "eval_time_ms": 145269.43
+    }
+  },
+  "anomaly_detection": {
+    "3-Sigma (Z-Score > 3)": {
+      "anomaly_rate_pct": 0.27,
+      "flagged_points": 550
+    },
+    "Isolation Forest (1%)": {
+      "anomaly_rate_pct": 1.0,
+      "flagged_points": 2000
+    }
+  }
+}
