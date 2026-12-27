@@ -26,6 +26,9 @@ def one(job: tuple[str, str]) -> dict:
     if os.environ.get("SWITCH_OFF") == "run_time":  # judge the run-time rule alone: put back the old timing test
         from secant_court import trial
         trial.Trial._after_its_run = lambda self, s, fired: None
+    if os.environ.get("SWITCH_OFF") == "ledger_doubt":
+        from secant_court import observe
+        observe.LEDGER_DOUBT = False
     e = json.loads((Path(case) / "expected.json").read_text())
     try:
         a = court.investigate(case)

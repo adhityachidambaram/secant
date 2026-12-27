@@ -75,3 +75,20 @@ current version was never sure and wrong on thin history in its fresh test, so t
 
 ### The fresh test
 - The round 3 deploy versions on new recordings, with and without each switch, against main and round 2.
+
+### Hypothesis 15: the ledger can be unfinished (written before seed 9402 was built)
+- **Change:** when every job ran, the report's number sits inside the range of its own past days, the ledger sits far outside that range,
+  and either the ledger is far from its own past or a log line says finance's number is not finished, the case closes at LOW as "the ledger
+  is in doubt", and nothing in the report is blamed.
+- **Shaped on seed 9401** (a first version doubted 16 of 168 real faults; the range test replaced a median test there). **Judged on 9402.**
+- **Proved wrong if:** real faults lose more than 1 in 100 right answers, or unfinished ledgers gain fewer than half.
+
+#### Result on seed 9402 (324 cases)
+| Version | Main | New |
+|---|--:|--:|
+| Unfinished ledger, a line says so (5 wordings, 2 of them outside Secant's words) | 0 of 24 | 11 of 24 |
+| Unfinished ledger, its own past only | 0 of 24 | 20 of 24 |
+| Unfinished ledger, both | 0 of 24 | 20 of 24 |
+| Real faults, three versions | 252 of 252 | 251 of 252 |
+- The two wordings that use none of Secant's words were never caught from the line alone (0 of 10). No answer was sure and wrong in any version.
+- The older 478-case warehouse mix (seed 9403): the same answers with and without the change.

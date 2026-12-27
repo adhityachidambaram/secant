@@ -1,6 +1,7 @@
 """Duty 1: is this a real incident, how bad is it, and which alerts belong together."""
 from __future__ import annotations
 
+import re
 import statistics
 from datetime import date, datetime, timedelta
 
@@ -9,7 +10,7 @@ from .case import CLEARED, Case, Suspect
 from .contract import SOURCE, independent_total
 from .health import speaks_of
 from .replay import FIDELITY, near
-from .say import listed, percent
+from .say import listed, num, percent
 from .tolerance import usual_gap
 
 _ISO_DAY = r"^\d{4}-\d{2}-\d{2}"
@@ -60,9 +61,46 @@ def _published_history(b: Bundle, table: str, day: str) -> list[float]:
 COMPARABLE = 0.05  # largest share by which report and ledger may differ and still be said to agree
 
 
+LEDGER_DOUBT = True
+_LEDGER_WORDS = re.compile(r"\b(ledger|settlement|finance|reconcil\w*|general books|close of books)\b", re.I)
+_UNFINISHED = re.compile(r"\b(partial\w*|incomplete|unfinished|still (closing|loading|running|open)|not (yet )?(closed|final\w*|complete\w*)|pending|provisional|preliminary|delayed|missing batch\w*)\b", re.I)
+
+
+def ledger_in_doubt(case: Case) -> str | None:
+    """The ledger is evidence too, and can be wrong. It is doubted when the report's own number sits where it always sits, no job failed, and
+    either the ledger moved far from its own past or a line says it is not finished. Then the mismatch says nothing about the report."""
+    b = case.b
+    day, ledger_today, now = case.day, b.ledger.get(case.day), case.current
+    if ledger_today is None or now is None or any(r["status"] != "SUCCESS" for r in case.day_runs):
+        return None
+    days = sorted({r["day"] for r in b.runs if r["day"] < day})[-14:]
+    mine = [v for d in days if (v := case.published(d)) is not None]
+    theirs = [b.ledger[d] for d in sorted(b.ledger) if d < day][-14:]
+    if len(mine) < 3 or now in mine:  # the same number as an earlier day may be an old copy, not a usual one
+        return None
+    lo, hi, mid = min(mine), max(mine), statistics.median(mine)
+    spread = max(hi - lo, 0.04 * abs(mid))  # how far the report's own days wander, never less than a few percent
+    off = lambda v: max(lo - v, v - hi, 0.0)
+    if off(now) > spread or off(ledger_today) < spread + 2 * off(now):  # the report is not where it usually sits, or the ledger is not far from it
+        return None
+    ledger_odd = len(theirs) >= 3 and abs(ledger_today - statistics.median(theirs)) > max(max(theirs) - min(theirs), 0.04 * abs(statistics.median(theirs)))
+    said = next((e["msg"] for e in b.logs if (e.get("ts") or "")[:10] >= day and _LEDGER_WORDS.search(e["msg"]) and _UNFINISHED.search(e["msg"])), None)
+    if not (ledger_odd or said):  # a reason to doubt it, beyond the mismatch itself
+        return None
+    m_mid = mid
+    reasons = [f"the report's {num(now)} is where it sits on other days (about {num(m_mid)})"]
+    if ledger_odd:
+        reasons.append(f"the ledger's {num(ledger_today)} is far from its own usual {num(statistics.median(theirs))}")
+    if said:
+        reasons.append(f"a log line says so: \"{said[:120]}\"")
+    return "; ".join(reasons) + ". Check that the ledger for the day is complete before anything in the report is changed"
+
+
 def false_alarm(case: Case) -> dict | None:
     """The number is right and nothing failed: unusual is not the same as wrong. Returns the closing fields, or None for a real incident."""
     a = case.alert
+    if LEDGER_DOUBT and (doubt := ledger_in_doubt(case)):
+        return dict(confidence=0.45, band="LOW", why=f"The ledger itself is in doubt, not the report: {doubt}")
     if not case.matches_reference:
         return None
     if case.allowed > COMPARABLE:  # agreeing within more than a few percent is not agreeing: the two numbers cannot be compared
