@@ -4,15 +4,20 @@ What is kept, and how the rest is thinned, depends on what the lines are:
   requests (one span a line)    whole requests: a request is kept or dropped with all its spans, by a hash of its trace id
   readings (Prometheus text)    whole scrapes: every series at a kept moment, by a hash of the moment
   rows (CSV, TSV)               every 2nd, 4th, 8th ... row, so the series keeps its shape
-  log lines and other records   every warning and error, then every 2nd, 4th ... of the other lines
-When the kept lines pass the ceiling, the share kept is halved and what no longer fits that share is dropped; so the result is the same as if
-the smaller share had been chosen from the start. Every line is still counted. An index of byte offsets, line numbers and times lets a later
-step read any range of the file again without reading the rest."""
+  log lines and other records   by kind of line, warnings and errors apart: the kind that takes the most room is thinned first, so what is rare
+                                (an alert, a change, a run among a million log lines) stays whole
+When the kept lines pass the ceiling, the share kept of the largest kind is halved and what no longer fits that share is dropped; so the result is
+the same as if the smaller share had been chosen from the start. Every line is still counted. An index of byte offsets, line numbers and times lets
+a later step read any range of the file again without reading the rest. One JSON document over many lines, or on one, can't be thinned by lines and
+is left to a person."""
 from __future__ import annotations
 
 import gzip
+import json
 import re
 import zlib
+from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import IO
@@ -23,6 +28,11 @@ from .times import STAMP, moment
 KEPT_BYTES = 24_000_000  # the ceiling for kept lines; the reader's own memory comes on top
 IMPORTANT_BYTES = 8_000_000  # of which warnings and errors may take this much before they are thinned too
 INDEX_EVERY = 8_000_000  # bytes between two entries of the index
+MOST_KINDS = 200  # kinds of line told apart in one file, and wordings of one kind
+_FIELD = re.compile(rb'"([A-Za-z_][\w.-]*)"\s*:')
+_TYPE = re.compile(rb'"(?:type|kind|event|event_?type|record_?type)"\s*:\s*"([^"]{1,80})"', re.I)
+_COUNTED = b"0123456789abcdefABCDEF"  # left out of a line, so that numbers, times and ids make no difference between two lines
+MOST_KNOWN = 10_000
 _IMPORTANT = re.compile(rb"\b(ERROR|ERR|FATAL|CRIT(?:ICAL)?|WARN(?:ING)?|PANIC|EXCEPTION|Traceback|failed|failure|timed? ?out|refused|denied)\b|\"status\"\s*:\s*5\d\d|\b5\d\d\b", re.I)
 _TRACE = re.compile(rb'"trace(?:_?id|Id|ID)?"\s*:\s*"([^"]+)"')
 _PROM_TIME = re.compile(rb"\s(-?\d{10,})\s*$")
@@ -30,29 +40,80 @@ _PROM_TIME = re.compile(rb"\s(-?\d{10,})\s*$")
 
 @dataclass
 class Thinned:
-    """Lines kept at one share: a line is kept while its key, hashed or counted, falls in the share."""
-    level: int = 0
-    lines: list[tuple[int, int, bytes]] = field(default_factory=list)  # (line number, key, line)
+    """Lines kept by kind, each kind at a share of its own: a line is kept while its key, hashed or counted, falls in the share."""
+    ceiling: int
+    level: dict[tuple, int] = field(default_factory=lambda: defaultdict(int))
+    lines: dict[tuple, list[tuple[int, int, bytes]]] = field(default_factory=lambda: defaultdict(list))  # (line number, key, line)
+    room: dict[tuple, int] = field(default_factory=lambda: defaultdict(int))
+    wordings: dict[bytes, int] = field(default_factory=lambda: defaultdict(int))
     size: int = 0
 
-    def keeps(self, key: int) -> bool:
-        return key % (1 << self.level) == 0
-
-    def add(self, number: int, key: int, line: bytes, ceiling: int) -> None:
-        if not self.keeps(key):
+    def add(self, number: int, key: int, line: bytes, shape: bytes = b"", wording: bytes = b"") -> None:
+        kind = self._known(shape, wording)
+        if key % (1 << self.level[kind]):
             return
-        self.lines.append((number, key, line))
+        self.lines[kind].append((number, key, line))
+        self.room[kind] += len(line)
         self.size += len(line)
-        while self.size > ceiling and self.lines:
-            self.level += 1
-            self.lines = [x for x in self.lines if self.keeps(x[1])]
-            self.size = sum(len(x[2]) for x in self.lines)
+        while self.size > self.ceiling:
+            largest = max(self.room, key=self.room.__getitem__)
+            self.level[largest] += 1
+            self.lines[largest] = [x for x in self.lines[largest] if x[1] % (1 << self.level[largest]) == 0]
+            self.size -= self.room[largest]
+            self.room[largest] = sum(len(x[2]) for x in self.lines[largest])
+            self.size += self.room[largest]
+
+    def _known(self, shape: bytes, wording: bytes) -> tuple:
+        """The kind of a line. Past MOST_KINDS, new wordings of one shape count as one kind, and so do new shapes, so the list of kinds stays short."""
+        if (shape, wording) in self.level:
+            return shape, wording
+        if shape not in self.wordings and len(self.wordings) >= MOST_KINDS:
+            shape, wording = b"other", b""
+        elif self.wordings[shape] >= MOST_KINDS:
+            wording = b"other"
+        if (shape, wording) not in self.level:
+            self.wordings[shape] += 1
+        return shape, wording
+
+    @property
+    def one_in(self) -> int:
+        """At least one in this many lines of every kind was kept."""
+        return 1 << max(self.level.values(), default=0)
+
+    def kept(self) -> list[tuple[int, int, bytes]]:
+        return [x for lines in self.lines.values() for x in lines]
 
 
 def _open(file: Path) -> IO[bytes]:
     with file.open("rb") as f:
         packed = f.read(2) == b"\x1f\x8b"
     return gzip.open(file, "rb") if packed else file.open("rb")
+
+
+def _pieces(f: IO[bytes]) -> Iterator[bytes]:
+    """The lines of a file. A line longer than all that may be kept comes in pieces, so it can't fill the memory."""
+    while line := f.readline(KEPT_BYTES):
+        yield line
+
+
+def _fields(line: bytes) -> bytes:
+    """What a record is made of: the names of its fields and the type it gives itself."""
+    if line.lstrip()[:1] != b"{":
+        return b"text"
+    named = _TYPE.search(line)
+    return b" ".join([*_FIELD.findall(line), named.group(1) if named else b""])
+
+
+def _one_document(file: Path) -> bool:
+    """Is this one JSON value written over many lines, or on a single one, and not one record a line?"""
+    with _open(file) as f:
+        first = next((x for x in _pieces(f) if x.strip()), b"").strip().removeprefix(b"\xef\xbb\xbf")
+    if not re.match(rb'\{|\[\s*(?:[\[{"]|$)', first):
+        return False
+    try:
+        return not isinstance(json.loads(first), dict)
+    except ValueError:
+        return True
 
 
 def _shape(head: bytes) -> str:
@@ -79,43 +140,48 @@ def _time_of(line: bytes) -> str | None:
     return None
 
 
-def read_large(file: Path) -> tuple[bytes, dict]:
-    """(the kept lines in their order, what was done). Memory stays near KEPT_BYTES whatever the size of the file."""
+def read_large(file: Path) -> tuple[bytes | None, dict]:
+    """(the kept lines in their order, what was done), or None for the lines when the file can't be read line by line. Memory stays near KEPT_BYTES
+    whatever the size of the file."""
+    if _one_document(file):
+        return None, dict(note="one JSON document too large to hold; export it with one record a line")
     with _open(file) as f:
         head = f.read(1 << 16)
     shape = _shape(head)
-    plain, important = Thinned(), Thinned()
+    mixed = shape in ("records", "lines")
+    plain, important = Thinned(KEPT_BYTES - IMPORTANT_BYTES if mixed else KEPT_BYTES), Thinned(IMPORTANT_BYTES)
     header, number, offset, next_index, index = b"", 0, 0, 0, []
+    shapes: dict[bytes, bytes] = {}
     with _open(file) as f:
-        for number, line in enumerate(f):
+        for number, line in enumerate(_pieces(f), 1):
             if offset >= next_index and len(index) < 2_000:
-                index.append(dict(offset=offset, line=number, time=_time_of(line)))
+                index.append(dict(offset=offset, line=number - 1, time=_time_of(line)))
                 next_index = offset + INDEX_EVERY
             offset += len(line)
-            if shape == "rows" and number == 0:
+            if shape == "rows" and number == 1:
                 header = line
-                continue
-            if shape == "requests":
-                trace = _TRACE.search(line)
-                plain.add(number, zlib.crc32(trace.group(1)) if trace else number, line, KEPT_BYTES)
-            elif shape == "readings":
-                if line.startswith(b"#"):
-                    if len(header) < 1_000_000:
-                        header += line
-                    continue
-                at = _PROM_TIME.search(line)
-                plain.add(number, zlib.crc32(at.group(1)) if at else number, line, KEPT_BYTES)
             elif shape == "rows":
-                plain.add(number, number, line, KEPT_BYTES)
-            elif _IMPORTANT.search(line):
-                important.add(number, number, line, IMPORTANT_BYTES)
+                plain.add(number, number, line)
+            elif shape == "readings" and line.startswith(b"#"):
+                if len(header) < 1_000_000:
+                    header += line
+            elif shape == "readings":
+                at = _PROM_TIME.search(line)
+                plain.add(number, zlib.crc32(at.group(1)) if at else number, line)
+            elif shape == "requests" and (trace := _TRACE.search(line)):
+                plain.add(number, zlib.crc32(trace.group(1)), line)
             else:
-                plain.add(number, number, line, KEPT_BYTES - IMPORTANT_BYTES)
-    kept = sorted(plain.lines + important.lines)
+                wording = line[:600].translate(None, _COUNTED)
+                if (fields := shapes.get(wording)) is None:
+                    fields = _fields(line)
+                    if len(shapes) < MOST_KNOWN:
+                        shapes[wording] = fields
+                (important if mixed and _IMPORTANT.search(line) else plain).add(number, number, line, fields, wording)
+    kept = sorted(plain.kept() + important.kept())
     body = header + b"".join(x[2] if x[2].endswith(b"\n") else x[2] + b"\n" for x in kept)
-    what = dict(shape=shape, lines_read=number + 1, lines_kept=len(kept) + (shape == "rows"), bytes_read=offset, kept_one_in=1 << plain.level, index=index)
-    if important.lines or important.level:
-        what["warnings_and_errors_kept_one_in"] = 1 << important.level
+    what = dict(shape=shape, lines_read=number, lines_kept=len(kept) + (shape == "rows"), bytes_read=offset, kept_one_in=plain.one_in, index=index)
+    if important.lines:
+        what["warnings_and_errors_kept_one_in"] = important.one_in
     return body, what
 
 
@@ -126,7 +192,7 @@ def read_range(file: Path, index: list[dict], start: str, end: str) -> bytes:
     out = []
     with _open(file) as f:
         f.seek(first)  # a packed file seeks by reading up to there
-        for line in f:
+        for line in _pieces(f):
             if after is not None and f.tell() > after + INDEX_EVERY:
                 break
             at = _time_of(line)

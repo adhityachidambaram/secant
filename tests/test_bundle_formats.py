@@ -200,6 +200,44 @@ def test_warnings_and_errors_are_kept_before_ordinary_lines(small_limits, tmp_pa
     assert any("connection refused by ledger" in text for text, _ in found.texts)
 
 
+def test_an_alert_a_change_and_the_runs_among_many_log_lines_are_all_kept(small_limits, tmp_path):
+    line = lambda i, kind, **data: dict(id=f"ev-{i:06d}", type=kind, time=f"2026-12-26T{i // 3600:02d}:{i // 60 % 60:02d}:{i % 60:02d}Z", data=data)
+    every = [line(i, "log.written", job="load", level="INFO", message=f"read part {i} of the file") for i in range(8000)]
+    rare = {i: line(i, "job.run.finished", job=f"job_{i % 7}", state="SUCCESS", rows=1000 + i) for i in range(5, 8000, 400)}
+    rare[4321] = line(4321, "change.merged", change="c1", author="someone", files=["load.sql"])
+    rare[7777] = line(7777, "alert.fired", title="the report is too low", node="report")
+    for i, record in rare.items():
+        every[i] = record
+    (tmp_path / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in every), encoding="utf-8")
+    from ingest.anything.stream import read_large
+    body, what = read_large(tmp_path / "events.jsonl")
+    kept = [json.loads(x) for x in body.splitlines()]
+    assert [e for e in kept if e["type"] != "log.written"] == [rare[i] for i in sorted(rare)]
+    assert what["kept_one_in"] > 1 and what["lines_read"] == 8000 and len(body) <= 20_000
+
+
+def test_the_reader_stays_small_when_every_line_is_of_another_kind(small_limits, tmp_path):
+    from ingest.anything.stream import read_large
+    word = lambda i: "".join(chr(97 + i // 26 ** k % 26) for k in range(4))
+    (tmp_path / "app.log").write_text("".join(f"{word(i)} met {word(i * 7)}\n" for i in range(20000)), encoding="utf-8")
+    body, what = read_large(tmp_path / "app.log")
+    assert 0 < len(body) <= 20_000 and what["lines_read"] == 20000
+
+
+@pytest.mark.parametrize("indent", [None, 1])
+def test_one_json_document_too_large_to_hold_is_left_to_a_person(small_limits, tmp_path, indent):
+    (tmp_path / "export.json").write_text(json.dumps({"data": [{"traceID": f"t{i}", "spans": [], "processes": {}} for i in range(9000)]}, indent=indent), encoding="utf-8")
+    entry = open_all(tmp_path).files["export.json"]
+    assert entry["status"] == "needs a person" and "one record a line" in entry["note"]
+
+
+def test_a_line_longer_than_all_that_may_be_kept_ends_the_reading_and_not_the_memory(small_limits, tmp_path):
+    from ingest.anything.stream import read_large
+    (tmp_path / "dump.log").write_bytes(b"x" * 300_000 + b"\n2026-12-26T18:00:00Z INFO shop started\n")
+    body, _ = read_large(tmp_path / "dump.log")
+    assert len(body) <= 20_100 and b"shop started" in body
+
+
 def test_a_time_range_is_read_again_in_full_from_the_index(small_limits, tmp_path):
     from ingest.anything.stream import read_large, read_range
     lines = [f"2026-12-26T{10 + i // 3600:02d}:{i // 60 % 60:02d}:{i % 60:02d}Z INFO  shop served /items/{i}" for i in range(20000)]

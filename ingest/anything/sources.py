@@ -125,6 +125,9 @@ def _one(name: str, file: Path, found: Found) -> Iterator[tuple[str, bytes, Path
             found.mark(name, UNSUPPORTED, "binary", "not text", bytes=size)
             return
         body, what = stream.read_large(file)
+        if body is None:
+            found.mark(name, MANUAL, "json", what["note"], bytes=size)
+            return
         found.streamed[name] = what
         yield name, body, file
     else:
@@ -241,7 +244,11 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
             found.mark(name, CORRUPTED, "gz", f"damaged: {exc}"[:160])
             return
         if len(content) > LARGEST and real is not None:  # small when packed, too large to hold once unpacked: read it as a stream
-            content, found.streamed[name] = stream.read_large(real)
+            content, what = stream.read_large(real)
+            if content is None:
+                found.mark(name, MANUAL, "json", what["note"])
+                return
+            found.streamed[name] = what
         elif len(content) > LARGEST:
             content = content[:LARGEST]
             found.mark(name, PARTIAL, "gz", f"only the first {LARGEST // 1_000_000} MB once unpacked were read")
@@ -271,8 +278,8 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
         return
     if name in found.streamed:
         what = found.streamed[name]
-        errors = f", 1 in {what['warnings_and_errors_kept_one_in']} of the warnings and errors" if what.get("warnings_and_errors_kept_one_in", 1) > 1 else ""
-        found.mark(name, PARTIAL, kind, f"too large to hold: {what['lines_read']:,} lines read, {what['lines_kept']:,} kept (1 in {what['kept_one_in']} of the ordinary lines{errors}); the index can read any time range again", **what)
+        errors = f", 1 in {what['warnings_and_errors_kept_one_in']} of every kind of warning and error" if what.get("warnings_and_errors_kept_one_in", 1) > 1 else ""
+        found.mark(name, PARTIAL, kind, f"too large to hold: {what['lines_read']:,} lines read, {what['lines_kept']:,} kept (at least 1 in {what['kept_one_in']} of every kind of ordinary line{errors}; rare kinds first); the index can read any time range again", **what)
         return
     broken = len(found.not_read) > before[4] and status == PROCESSED
     if damaged or broken:
