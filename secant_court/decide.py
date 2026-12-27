@@ -87,10 +87,10 @@ def _pick(case: Case) -> Finding:
 
 
 def _damaged(s: Suspect) -> bool:
-    """What it wrote looks different from healthy days. Seen damage outranks an undo that moves the total without telling fault from decision,
-    and it is all that is left when a later step stopped the undo from being tried."""
+    """No undo of it could be tried (a later step stopped the replay), but what it wrote looks different from healthy days. That seen damage is
+    then all there is to weigh, and it comes before a rival whose undo moves the total without telling fault from decision."""
     outcome, why = s.tests.get("T3", ("", ""))
-    return outcome == SUPPORTS and "feeds the mismatched metric" not in why
+    return outcome == SUPPORTS and "feeds the mismatched metric" not in why and "T5" not in s.tests and "T8" not in s.tests
 
 
 def _measured(case: Case) -> list[Suspect]:
