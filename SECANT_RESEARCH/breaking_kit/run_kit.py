@@ -47,7 +47,7 @@ def one(job: tuple[str, str]) -> dict:
         answer = dict(verdict="NOT_AN_INCIDENT")
     except Exception as why:  # a crash is a failure of its own
         return dict(case=folder.name, gap=exp["gap"], source=exp["source"], result="crashed", error=f"{type(why).__name__}: {why}"[:300], expected=e)
-    named = answer.get("verdict") == "LIKELY_CAUSE"
+    named = answer.get("verdict") in ("LIKELY_CAUSE", "ROOT_CAUSE")  # a confirmed cause is named too
     root = (answer.get("root") or "").rpartition(":")[2] if named else ""
     sure = named and str(answer.get("band", "")).upper() in SURE  # the examiner counts MEDIUM as sure as well as HIGH
     mentioned = {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_plausible") or []) + (answer.get("others_confirmed") or [])}
