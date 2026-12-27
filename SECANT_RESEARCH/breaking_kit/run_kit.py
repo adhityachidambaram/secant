@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import os
 import sys
 import tempfile
@@ -39,7 +40,9 @@ def one(job: tuple[str, str]) -> dict:
     e = exp["expect"]
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            answer = court.investigate(read_any(folder, Path(tmp) / "evidence"))
+            bundle = Path(tmp) / "bundle"  # the case without its answer key: Secant must never read expected.json
+            shutil.copytree(folder, bundle, ignore=shutil.ignore_patterns("expected.json"))
+            answer = court.investigate(read_any(bundle, Path(tmp) / "evidence"))
     except NotAnIncident:
         answer = dict(verdict="NOT_AN_INCIDENT")
     except Exception as why:  # a crash is a failure of its own
