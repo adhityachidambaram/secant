@@ -72,7 +72,7 @@ def _pick(case: Case) -> Finding:
         rivals = [o for o in confirmed if o.id not in proven] if s.id in proven else confirmed[1:]
         return Finding("ROOT_CAUSE", s, earned - (SECOND_CAUSE if rivals else 0), [o.id for o in confirmed[1:]])
     leads = sorted([*case.by_verdict("PLAUSIBLE"), *_measured(case)], key=lambda s: (
-        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, -s.moves_total, *_unannounced(case, s),
+        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, not _damaged(s), -s.moves_total, *_unannounced(case, s),
         s.cid not in proposed, "T7u" not in s.tests, -s.strong, -s.support))
     if leads:
         s = leads[0]
@@ -84,6 +84,13 @@ def _pick(case: Case) -> Finding:
     # words that turned out to be no link, such as a quoted error, are the weakest reason of all to be named
     alive = sorted(case.by_verdict("OPEN", "NOT_TESTABLE", "SYMPTOM"), key=lambda s: (s.says("LINK") == NOT_TESTABLE, -s.support, _closeness(case, s)))
     return Finding("INSUFFICIENT_EVIDENCE", alive[0] if alive else None, NO_LEAD)
+
+
+def _damaged(s: Suspect) -> bool:
+    """What it wrote looks different from healthy days. Seen damage outranks an undo that moves the total without telling fault from decision,
+    and it is all that is left when a later step stopped the undo from being tried."""
+    outcome, why = s.tests.get("T3", ("", ""))
+    return outcome == SUPPORTS and "feeds the mismatched metric" not in why
 
 
 def _measured(case: Case) -> list[Suspect]:

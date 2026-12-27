@@ -180,7 +180,7 @@ def _silent_edits(case: Case, job: str, chain: list[dict]) -> set[str]:
 
 
 def _same_total(case: Case, a: float | None, c: float | None) -> bool:
-    return a is c if a is None or c is None else abs(a - c) <= _SAME * abs(case.expected)
+    return False if a is None or c is None else abs(a - c) <= _SAME * abs(case.expected)  # a query that gives nothing proves nothing
 
 
 def _earlier_table(case: Case, s: Suspect, table: str, at: str) -> None:

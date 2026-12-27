@@ -16,6 +16,7 @@ CLOCK = {"now", "today", "current_date", "current_timestamp", "current_time", "g
          "transaction_timestamp", "current_localtimestamp", "current_localtime", "localtimestamp", "localtime"}
 UNREPEATABLE = {"random", "setseed", "uuid", "uuidv4", "uuidv7", "gen_random_uuid", "nextval", "currval", "txid_current",
                 "current_connection_id", "current_transaction_id", "current_query_id"}
+WHO = {"current_user", "session_user", "current_role", "current_setting"}  # the answer depends on who runs it, or on that session's settings
 SAFE_TABLE_FUNCTIONS = {"range", "generate_series", "unnest", "repeat"}
 _local = threading.local()
 
@@ -62,7 +63,7 @@ class _Found:
                 self.functions.add(str(node.get("function_name")).lower())
             elif node.get("class") == "COLUMN_REF":
                 name = str((node.get("column_names") or [""])[-1]).lower()
-                (self.functions if name in CLOCK else self.columns).add(name)
+                (self.functions if name in CLOCK | WHO else self.columns).add(name)
             elif node.get("class") == "STAR":
                 self.star = True
             self.columns |= {str(name).lower() for name in node.get("using_columns") or []}
@@ -103,6 +104,8 @@ def inspect(sql: str) -> Eligibility:
         return Eligibility("outside", f"reads outside the snapshot ({', '.join(outside)})", **parts)
     if drawn := sorted(found.functions & UNREPEATABLE):
         return Eligibility("unrepeatable", f"{', '.join(drawn)}() gives a new value on every run", **parts)
+    if who := sorted(found.functions & WHO):
+        return Eligibility("unrepeatable", f"{', '.join(who)} depends on who runs it, so the copy may not see the same rows", **parts)
     if clock := sorted(found.functions & CLOCK):
         return Eligibility("clock", f"reads the clock ({', '.join(clock)})", **parts)
     return Eligibility("replayable", **parts)

@@ -86,9 +86,13 @@ def replay(b: Bundle, day: str, sqls: dict[str, str] | None = None, views: dict[
             for table, body in views.items():
                 c.execute(f"CREATE OR REPLACE TEMP VIEW {quoted(table)} AS {body}")
             with time_limit(c, b.ctx.replay_seconds):
+                moved = set(views)  # tables this replay changes: a step that reads one and cannot run here leaves the experiment void
                 for job in _earlier_steps(b, last):
                     outputs = b.jobs[job]["outputs"]
+                    after_change = bool(moved & {t for t in b.jobs[job].get("inputs", [])})
                     if len(outputs) != 1 or outputs[0] in views or refused(b, use[job]) or (job not in changed and not repeatable(b, job)):
+                        if after_change and job not in changed:
+                            return None, f"did not run: {job} lies between the change and the report and cannot be run again here, so its stored table would hide the change"
                         continue
                     try:
                         c.execute(f"CREATE OR REPLACE TEMP VIEW {quoted(outputs[0])} AS {use[job].strip().rstrip(';')}")
@@ -97,7 +101,11 @@ def replay(b: Bundle, day: str, sqls: dict[str, str] | None = None, views: dict[
                     except duckdb.Error:
                         if job in changed or job in failed:
                             raise
-                        # a step that ran on the platform but not here (another SQL dialect) keeps its stored table
+                        if after_change:
+                            return None, f"did not run: {job} lies between the change and the report and does not run here, so its stored table would hide the change"
+                        continue  # a step that ran on the platform but not here (another SQL dialect), on no changed path, keeps its stored table
+                    if job in changed or after_change:
+                        moved.update(outputs)
                 return day_total(*_result(c, use[last]), day, b.alert.get("value_column")), None
         except duckdb.InterruptException:
             b.ctx.stopped += 1

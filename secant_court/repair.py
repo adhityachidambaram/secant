@@ -263,6 +263,8 @@ def acts_on(case: Case, s: Suspect) -> list[str]:
 def _verdict(case: Case, worlds: Worlds, key: str, direct: bool = False) -> tuple[str, str]:
     if key not in worlds.loud:
         return _barely_moves(case, worlds, key)
+    if worlds.total(((key, worlds.loud[key][0]),)) is None:  # the replay without it did not run to the end: nothing was compared
+        return NOT_TESTABLE, f"the report could not be rebuilt on the copy without the damage in {key}, so the experiment says nothing"
     belief, best, shift = worlds.support(key), worlds.best, _shift(case, worlds, key)
     if "SETS" in case.disable:
         return SUPPORTS, shift

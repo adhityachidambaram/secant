@@ -90,11 +90,27 @@ class Trial:
 
     def _timing(self, s: Suspect) -> tuple[str, str]:
         fired = self.case.alert["fired_at"]
+        if s.at <= fired and (late := self._after_its_run(s, fired)):
+            return CLEARED, late
         if s.at <= fired:
             return SUPPORTS, "happened before the alert"
         if seconds_between(s.at, fired) <= CLOCK_SKEW_S:
             return NOT_TESTABLE, f"within {CLOCK_SKEW_S} s after the alert: clocks may disagree"
         return CLEARED, "happened after the alert"
+
+    def _after_its_run(self, s: Suspect, fired: str) -> str | None:
+        """A cause comes before its effect. A change to a job's query or settings acts only when that job runs; if the job ran on the day before
+        the change and not again before the alert, the published number was made without it. Nothing is cleared when a run has no time."""
+        if s.kind != "change" or s.target not in self.b.jobs:
+            return None
+        runs = [r for r in self.case.day_runs if r["job"] == s.target and r["status"] in ("SUCCESS", "FAILED")]
+        if not runs or any(not r.get("start") for r in runs):
+            return None
+        before_alert = [r for r in runs if r["start"] <= fired]
+        if not before_alert or any(r["start"] >= s.at for r in before_alert):
+            return None
+        last = max(r["start"] for r in before_alert)
+        return f"made at {s.at}, after {s.target} last ran at {last}; it did not run again before the alert, so the number was made without it"
 
     def _lineage(self, s: Suspect, jobs: list[str], on_path: list[str], written: list[str]) -> tuple[tuple[str, str], list[str]]:
         if on_path:
