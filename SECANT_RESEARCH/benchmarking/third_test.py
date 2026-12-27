@@ -41,14 +41,17 @@ def _one(job: tuple) -> dict:
     TEST.update(test)
     sys.path[:0] = [code, str(Path(code) / "SECANT_RESEARCH/ingestion")]
     import formats
-    from ingest.anything.assemble import read_any
+    from ingest.anything.assemble import NotAnIncident, read_any
     from secant_court import court
     truth = json.loads((folder / "truth.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as tmp:
         made = formats.write_all(folder, Path(tmp) / "made")["otlp"]
         if not TEST["alert"]:
             (made / "alertmanager.json").unlink()
-        answer = court.investigate(read_any(made, Path(tmp) / "evidence"))
+        try:
+            answer = court.investigate(read_any(made, Path(tmp) / "evidence"))
+        except NotAnIncident:  # the product says that nothing happened, so nobody is named
+            answer = dict(verdict="NOT_AN_INCIDENT")
     root = (answer.get("root") or "").rpartition(":")[2]
     sure = answer.get("verdict") == "LIKELY_CAUSE" and str(answer.get("band", "")).upper() == "HIGH"
     return dict(case=folder.name, kind=truth["kind"], group=group(truth), right=bool(truth["node"]) and root in {truth["node"], *truth["also"]}, named=answer.get("verdict") == "LIKELY_CAUSE",
