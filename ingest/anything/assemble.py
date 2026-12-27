@@ -504,6 +504,9 @@ class _Reading:
                 measured.count(tables[0], day, rows)
         readings = measured.finish()
         if self.found.samples:
+            self.found.samples, renamed = spans.as_services(self.found.samples, {s["service"] for s in self.found.spans if s.get("service")})
+            if renamed:
+                self.assumed.append(f"readings named after pods were read as their services: {', '.join(f'{a} as {b}' for a, b in sorted(renamed.items())[:5])}" + (" and more" if len(renamed) > 5 else ""))
             readings = spans.readings_csv(self.found.samples, readings or "")
         jobs.setdefault(self.node, dict(inputs=[], outputs=[self.node], region=None, account=None, api=None))
         if not self.drawn:

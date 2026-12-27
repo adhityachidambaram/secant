@@ -192,6 +192,29 @@ def _measure(name: str, labels: dict[str, str]) -> str:
     return re.sub(r"[^A-Za-z0-9-]+", "-", base).strip("-") or "value"
 
 
+_POD = re.compile(r"^(.+?)-(?:[a-z0-9]{5,10}-)?[a-z0-9]{5,}$")
+
+
+def as_services(samples: list[tuple[float, str, float]], services: set[str]) -> tuple[list[tuple[float, str, float]], dict[str, str]]:
+    """Readings labelled with a pod or instance name (payments-7f9c6d-x2k4q) belong to the service the requests know (payments).
+    A name is changed only where what is left after the pod's own suffix is a service seen in the requests."""
+    renamed: dict[str, str] = {}
+    for _, column, _ in samples:
+        node = column.rpartition("_")[0]
+        if node in renamed or node in services:
+            continue
+        m = _POD.match(node)
+        if m and m.group(1) in services:
+            renamed[node] = m.group(1)
+    if not renamed:
+        return samples, {}
+    out = []
+    for at, column, value in samples:
+        node, _, measure = column.rpartition("_")
+        out.append((at, f"{renamed.get(node, node)}_{measure}", value))
+    return out, renamed
+
+
 def readings_csv(samples: Iterable[tuple[float, str, float]], also: str = "") -> str:
     """Rows on one clock, one column per reading, joined with readings already written as telemetry.csv text. Counters (names ending in _total)
     stay as written; the engine compares each column with itself."""
