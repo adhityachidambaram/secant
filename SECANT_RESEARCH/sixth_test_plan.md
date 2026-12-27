@@ -23,3 +23,11 @@
 
 ## Rule
 - The kinds above may not be changed after this file is committed.
+
+## What it judges (added before recording)
+- Two changes for failure kinds Secant has never seen, both in `secant_court/where.py`, used only where the learned signs name nothing:
+  - two separate checks agree: the Phase 3 detector's first reading out of range is at the service the evidence ranks first, around the incident
+  - one service alone now asks others clearly more per request than before (`secant_court/paths.py` `asks_more`, 1.5 times or more)
+- Either names the service as a likely cause that is never certain.
+- Frozen at the commit that adds this section. The code before the change is 6d16b5c.
+- On the learning recordings (seeds below 2000), with and without an alert, neither changed a single answer: 453 of 466 faults right and 4 of 82 healthy named with the alert, 418 of 466 and 0 of 82 without, before and after.

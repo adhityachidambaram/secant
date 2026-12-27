@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -53,7 +54,7 @@ def _one(job: tuple) -> dict:
 
 
 def product(code: str, out: Path) -> None:
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(int(os.environ.get("SCORE_WORKERS", 3))) as pool:
         found = list(pool.map(_one, [(str(Path(code).resolve()), f, dict(TEST)) for f in recordings()]))
     result = {}
     for g in ("A known kinds", "kinds studied after an earlier test", "C brand-new kinds", "healthy"):
@@ -103,13 +104,15 @@ def main() -> None:
     ask.add_argument("--code", default=".")
     ask.add_argument("--rows", type=Path)
     ask.add_argument("--out", type=Path, required=True)
-    ask.add_argument("--test", choices=("third", "fourth", "fifth", "sixth"), default="third")
+    ask.add_argument("--test", choices=("learning", "third", "fourth", "fifth", "sixth"), default="third")
     ask.add_argument("--no-alert", action="store_true", help="take the Alertmanager webhook out of every bundle")
     a = ask.parse_args()
     if a.test == "fourth":
         TEST.update(first=4000, last=4999, new=FOURTH, studied=("hangs_some",))
     if a.test == "fifth":
         TEST.update(first=5000, last=5999, new=FIFTH, studied=())
+    if a.test == "learning":  # the recordings a change may be designed on: seeds below 2000
+        TEST.update(first=0, last=1999, new=(), studied=())
     if a.test == "sixth":
         TEST.update(first=6000, last=6999, new=SIXTH, studied=FOURTH)
     TEST["alert"] = not a.no_alert
