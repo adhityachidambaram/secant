@@ -4,6 +4,7 @@ Every string is redacted as it is loaded. A malformed record is left out and rep
 The data snapshot is attached READ_ONLY with file and network access switched off."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import duckdb
@@ -350,7 +351,9 @@ class Bundle:
     def number_column(self, table: str, besides: str | None) -> str | None:
         """The column the alert is about when it names one, else the first number."""
         numbers = [n for n, t in self.columns(table) if is_number(t) and n != besides]
-        return next((n for n in numbers if n == self.alert.get("value_column")), next(iter(numbers), None))
+        if wanted := self.alert.get("value_column"):  # the alert names its column: another column is another number, never a stand-in
+            return next((n for n in numbers if n == wanted), None)
+        return next(iter(numbers), None)
 
     def key_columns(self, table: str, day: str) -> list[str]:
         """What makes a row one row: the first column that never repeats within an earlier day, else all columns together."""
@@ -373,5 +376,13 @@ class Bundle:
         if not number or not self.ctx.spend():
             return None
         with self.con() as c:
-            return c.execute(f"SELECT CAST(SUM({quoted(number)}) AS DOUBLE) FROM {quoted(table)} WHERE {day_of(day_col)} = ?", [day]).fetchone()[0]
+            total, rows = c.execute(f"SELECT CAST(SUM({quoted(number)}) AS DOUBLE), COUNT(*) FROM {quoted(table)} WHERE {day_of(day_col)} = ?", [day]).fetchone()
+        return None if rows > 1 and not_addable(number) else total
 
+
+_NOT_ADDED = re.compile(r"(^|_)(avg|average|mean|median|rate|ratio|pct|percent|percentage|share|per)(_|$)", re.I)
+
+
+def not_addable(column: str) -> bool:
+    """A mean, a rate or a share per row cannot be added up into the day's number: two regions' averages summed are no average."""
+    return bool(_NOT_ADDED.search(column))

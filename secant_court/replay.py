@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import duckdb
 
-from .bundle import Bundle, quoted
+from .bundle import Bundle, not_addable, quoted
 from .edits import undo_edit
 from .sqlguard import inspect
 
@@ -130,8 +130,10 @@ def day_total(names: list[str], rows: list[tuple], day: str, wanted: str | None 
         return None
     of_day = [r for r in rows if str(r[at])[:10] == day]
     numbers = [i for i in range(len(names)) if i != at and all(isinstance(r[i], (int, float, Decimal)) or r[i] is None for r in of_day) and any(r[i] is not None for r in of_day)]
-    number = next((i for i in numbers if names[i] == wanted), next(iter(numbers), None))
+    number = next((i for i in numbers if names[i] == wanted), None) if wanted else next(iter(numbers), None)  # a named column that is missing: no number
     if number is None:
+        return None
+    if len(of_day) > 1 and not_addable(names[number]):
         return None
     return float(of_day[0][number]) if len(of_day) == 1 else round(float(sum(r[number] or 0 for r in of_day)), 6)
 

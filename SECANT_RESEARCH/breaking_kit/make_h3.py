@@ -76,7 +76,7 @@ def main() -> None:
             if tag != "plain":
                 body = sql[step].strip().rstrip(";")
                 (out / "sql.json").write_text(json.dumps({**sql, step: WRAP[tag].format(sql=body)}, indent=1))
-            (out / "expected.json").write_text(json.dumps(dict(case=out.name, cause=cause, variant=tag, step=step, change_job=start, kind=k.get("class")), indent=1))
+            (out / "expected.json").write_text(json.dumps(dict(case=out.name, accepted=[x for x in (k.get("accept") or [k.get("cause"), k.get("also"), *k.get("located", [])]) if x], cause=cause, variant=tag, step=step, change_job=start, kind=k.get("class")), indent=1))
             made += 1
     print(made, "cases in", x.out)
 

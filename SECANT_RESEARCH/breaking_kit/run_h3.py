@@ -32,10 +32,16 @@ def one(job: tuple[str, str]) -> dict:
     except Exception as why:
         return dict(e, result="crashed", error=f"{type(why).__name__}: {why}"[:200])
     root, band = a.get("root"), str(a.get("band") or "").upper()
+    if e.get("variant") == "renamed" and a.get("verdict") == "FALSE_ALARM":  # nothing could be compared, yet all is said to be well
+        return dict(e, result="false comfort", named=root, band=band)
+    if e.get("false_alarm"):
+        result = "right" if a.get("verdict") == "FALSE_ALARM" else ("kept open" if not root or a.get("verdict") not in ("LIKELY_CAUSE", "ROOT_CAUSE") else
+                                                                    "sure and wrong" if band == "HIGH" else "unsure wrong")
+        return dict(e, result=result, named=root, band=band)
     verdict = ((a.get("suspects") or {}).get(e["cause"]) or {}).get("verdict")
-    if root == e["cause"]:
+    if root and root in (e.get("accepted") or [e["cause"]]):  # the cause, or another answer the incident's own key accepts
         result = "right"
-    elif root and a.get("verdict") == "LIKELY_CAUSE":
+    elif root and a.get("verdict") in ("LIKELY_CAUSE", "ROOT_CAUSE"):
         result = "sure and wrong" if band == "HIGH" else "unsure wrong"
     else:
         result = "cause cleared" if verdict == "CLEARED" else "kept open"

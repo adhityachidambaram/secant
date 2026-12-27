@@ -57,10 +57,15 @@ def _published_history(b: Bundle, table: str, day: str) -> list[float]:
     return [v for (v,) in rows if v is not None]
 
 
+COMPARABLE = 0.05  # largest share by which report and ledger may differ and still be said to agree
+
+
 def false_alarm(case: Case) -> dict | None:
     """The number is right and nothing failed: unusual is not the same as wrong. Returns the closing fields, or None for a real incident."""
     a = case.alert
     if not case.matches_reference:
+        return None
+    if case.allowed > COMPARABLE:  # agreeing within more than a few percent is not agreeing: the two numbers cannot be compared
         return None
     if not case.has_ledger:  # nobody confirms the number, so it is not dismissed before every change was tried on the copy: nothing_left() does that
         return None

@@ -61,7 +61,7 @@ def main() -> None:
         late = dict(id="late-edit", at=at.isoformat(timespec="seconds"), kind="sql", target=last, summary="Tidy the report query and drop the old currency factor",
                     before=before, after=sql)
         (out / "changes.json").write_text(json.dumps([*changes, late] if isinstance(changes, list) else {**changes, "changes": [*changes.get("changes", []), late]}, indent=1))
-        (out / "expected.json").write_text(json.dumps(dict(case=out.name, cause=cause, variant="late_edit", step=last, late_edit_at=late["at"], last_run=run_at), indent=1))
+        (out / "expected.json").write_text(json.dumps(dict(case=out.name, accepted=[x for x in (k.get("accept") or [k.get("cause"), k.get("also"), *k.get("located", [])]) if x], cause=cause, variant="late_edit", step=last, late_edit_at=late["at"], last_run=run_at), indent=1))
         made += 1
     print(made, "cases in", x.out)
 
