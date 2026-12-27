@@ -24,3 +24,33 @@
 ## What is not fresh
 - RCAEval is public data that shaped Secant (RE1 and part of RE2). Its RE3 part was never used, but its systems are the same. It is run only to check that a real format is read, never as proof.
 - The 11 published outages named in the examiner's report are not built on, tuned on or rebuilt.
+
+## Added at 19:15 UTC, after examiner report 2 and marks-lost.md, before the fresh recordings were opened
+
+Priya's target is now 100 on the examiner's exam, reached only by being better on unseen cases. The examiner prices the deploy-list problem at
+22.7 of 39.9 lost marks: 9.4 where the cause is not in the list, 13.2 where it is. So finding the place is half; picking the right change is the
+other half.
+
+### Hypothesis 1b (one more change, judged on its own)
+- **Change:** when one change touched the located service in the 30 minutes before its trouble began, that change is named as the cause, with
+  the service as the place it shows. Older changes to the service stay listed, not named.
+- **Fresh variant added:** `decoy` = the harmless list plus a harmless change to the faulty service four hours before the fault.
+- **Proved wrong if:** in `on` the change is named in fewer than 9 of 10 cases; or in `decoy` that change is ever named as the cause; or `plain`
+  or `else` lose a right answer.
+
+### Every fresh test from now on
+- Each case is scored in four versions: `plain` (no list), `else` (harmless list), `on` (cause is a change to the faulty service), `decoy`.
+  A fix counts only if it helps where a list is present.
+- run_kit also counts **extra cause named**: a second cause listed in a case with one cause (the examiner found 29 of 130 for round 1; my
+  round 1 test did not count it, which is why it missed this).
+
+### Hypothesis 5 (second cause), judged after 1 and 1b
+- **Change:** a second cause is listed only with a sign the first cannot explain: its trouble starts on its own (before the first's, or with
+  no request through the first), or its failures reach services the first never touches.
+- **Proved wrong if:** extra causes on single-cause cases stay above 3 in 100, or complete answers on two-cause cases fall below round 1's.
+
+### Hypothesis 4b (pod names without traces), judged after 1 and 1b
+- **Change:** a name shaped like a Kubernetes pod (service, a 8 to 10 character hash, a 5 character suffix) is read as its service even
+  when no trace names the service, if two or more pods share that service name or the alert or logs name it.
+- **Fresh variant:** pod names in measurements and logs, with traces removed.
+- **Proved wrong if:** those cases do not gain, or a service whose real name ends in a word like that is renamed.
