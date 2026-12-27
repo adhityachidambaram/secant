@@ -77,6 +77,8 @@ class Node(Service):
             with self.turn:
                 time.sleep(self.fault["one_at_a_time"])
                 found = self.work_on(path, trace, key)
+        if self.rng.random() < self.fault.get("cut", 0):  # the answer breaks off before its content
+            return {}
         if self.fault.get("pad") and found:
             found = {**found, "pad": "x" * self.fault["pad"]}
         return {} if self.fault.get("empty") else found
@@ -102,6 +104,11 @@ class Node(Service):
                 pass
         if self.rng.random() < f.get("spike_share", 0):  # now and then, a very slow request
             time.sleep(f["spike"])
+        if (copies := f.get("copies")) and self.rng.randrange(copies) == 0:  # this request went to the slow copy
+            time.sleep(f["replica"] * self.rng.uniform(0.7, 1.3))
+        if scan := f.get("scan"):  # the list grows with every request, and every request walks all of it
+            self.walked = getattr(self, "walked", 0) + scan
+            sum(i % 7 for i in range(self.walked))
         for _ in range(f.get("spam", 0)):
             self.note("WARN cache refresh slow, retrying")
         if warm := f.get("warm"):  # slow at first, a little faster each second, until back to normal
@@ -156,6 +163,9 @@ class Node(Service):
                     return {"ok": True, "rows": None}
             else:
                 time.sleep(self.fault.get("slow_writes", 0) * self.rng.uniform(0.7, 1.3))
+                if self.rng.random() < self.fault.get("deadlock", 0):  # two writes wait for each other until one is given up
+                    time.sleep(self.fault["held"])
+                    raise Refused(500, "database: deadlock detected, transaction rolled back")
                 self.sql("INSERT INTO orders (id, item) SELECT coalesce(max(id), 0) + 1, ? FROM orders", item % 200)
             return {"ok": True}
         except sqlite3.Error as why:
