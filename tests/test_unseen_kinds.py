@@ -43,11 +43,10 @@ def test_failures_after_an_answer_as_quick_as_ever_point_nowhere_new():
     assert ways["store"].spoiled == 0.0
 
 
-def test_signs_not_yet_trained_count_for_nothing_and_the_shipped_weights_stay_as_they_are():
+def test_every_quiet_sign_is_learned_and_none_of_them_alone_makes_an_answer_certain():
     learned = signs._learned()["weights"]
     w = dict(zip(signs.NAMES, signs.weights()))
-    assert all(name not in learned for name in signs.UNLEARNED)
-    assert all(w[name] == 0.0 for name in signs.UNLEARNED) and not set(signs.UNLEARNED) & set(signs.PLAIN)
+    assert set(signs.QUIET) <= set(learned) and set(signs.NAMES) == set(learned) and not set(signs.QUIET) & set(signs.PLAIN)
     assert all(w[name] == learned[name] for name in learned)
 
 

@@ -38,10 +38,10 @@ def _sha(path: Path) -> str:
 
 
 def _weights(path: Path) -> tuple[np.ndarray, float]:
-    from secant_court.signs import NAMES, UNLEARNED
+    from secant_court.signs import NAMES
     kept = json.loads(path.read_text(encoding="utf-8"))
     sure = max(kept["sure_from"], 0.98)
-    return np.array([kept["weights"].get(n, UNLEARNED.get(n, 0.0)) for n in NAMES]), sure
+    return np.array([kept["weights"].get(n, 0.0) for n in NAMES]), sure
 
 
 def group(row: dict) -> str:

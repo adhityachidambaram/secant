@@ -22,6 +22,8 @@ SLACK = 0.003  # seconds by which clocks and roundings may disagree
 USUAL = 0.9  # of a service's calls: whom it reaches this often is expected
 GRPC_REFUSED, HTTP_REFUSED = (7, 16), (401, 403)
 TOO_MANY = (8, 429)
+MORE_CALLS, BEYOND_CHANCE = log(1.4), 4.0  # a request asks this much more than before, and by this many standard errors
+STALL, STALLS = 3.0, 2  # times the longest own work ever seen before; this many of them, or it was chance
 
 
 @dataclass(slots=True)
@@ -64,6 +66,11 @@ class Path:
     slower: bool = False  # its own work takes clearly longer than usual
     repeats: float = 0.0  # how many times more often than usual it asks one service in one request, in logarithms, where it is at least three times
     spoiled: float = 0.0  # of the failures, those that begin at an asker just after this one answered, where its answers became far quicker than usual
+    asks: float = 0.0  # how many more calls one of its requests makes than before, in logarithms; a second try after a failure is no more asking
+    stalls: float = 0.0  # of the time lost in requests that stand still far longer than any did before, the part that is lost in its own work
+    spoils: float = 0.0  # of the failures, those that begin at one of several askers just after this one answered
+    after: tuple[tuple[str, str, float], ...] = ()  # the askers whose failures begin just after this one answered: asker, whom it did not get to ask any more, share of the failures
+    whom: tuple[str, ...] = ()  # the services it asks
 
 
 def span(record: dict) -> Span | None:
@@ -141,6 +148,39 @@ def _more(before: list[float], after: list[float]) -> float:
     return max(statistics.fmean(after) - statistics.fmean(before), 0.0) if now[2] > max(usual[2] * 4 / 3, usual[2] + SLACK) else 0.0
 
 
+def _asks_more(before: list[tuple[Span, list[Span]]], after: list[tuple[Span, list[Span]]]) -> dict[str, float]:
+    """Services whose requests ask others clearly more often than before."""
+    count: list[dict[str, list[int]]] = [defaultdict(list), defaultdict(list)]
+    for found, walked in zip(count, (before, after)):
+        for s, asked in walked:
+            again = sum(a.failed and a.service == b.service for a, b in zip(asked, asked[1:]))
+            found[s.service].append(len(asked) - again)
+    more = {}
+    for n, now in count[1].items():
+        usual = count[0].get(n, [])
+        if min(len(usual), len(now)) < ENOUGH or not any(usual):
+            continue
+        rise = statistics.fmean(now) - statistics.fmean(usual)
+        error = (statistics.pvariance(usual) / len(usual) + statistics.pvariance(now) / len(now)) ** 0.5
+        ratio = log(max(statistics.fmean(now), 1e-9) / statistics.fmean(usual))
+        if ratio >= MORE_CALLS and rise > BEYOND_CHANCE * error:
+            more[n] = ratio
+    return more
+
+
+def _stalled(own: dict[str, list[float]], after: list[tuple[Span, list[Span]]], expected: dict[str, list[tuple[float, str]]]) -> dict[str, float]:
+    """Seconds lost in requests that stood still at a service far longer than any did before. One that never reached somebody it usually asks may have waited for that one."""
+    lost, now = {}, _times([(s, asked) for s, asked in after if {n for _, n in expected[s.service]} <= {c.service for c in asked}])[0]
+    for n, found in now.items():
+        if len(own.get(n, [])) < ENOUGH:
+            continue
+        top = max(own[n])
+        long = [x - top for x in found if x > STALL * top + SLACK]
+        if len(long) >= STALLS:
+            lost[n] = sum(long)
+    return lost
+
+
 def follow(spans: Iterable[Span], since: float) -> dict[str, Path]:
     traces: dict[str, list[Span]] = defaultdict(list)
     for s in spans:
@@ -185,9 +225,17 @@ def follow(spans: Iterable[Span], since: float) -> dict[str, Path]:
     for s, asked in after:
         if s.failed and asked and not any(c.failed for c in asked) and asked[-1].service in quick and not (s.refused or s.status in TOO_MANY):
             spoiled[asked[-1].service] += 1
+    after_answer: dict[str, Counter] = defaultdict(Counter)
+    for s, asked in after:
+        if s.failed and asked and not any(c.failed for c in asked) and not (s.refused or s.status in TOO_MANY):
+            gone = next((n for _, n in sorted(expected[s.service]) if n not in {c.service for c in asked}), "")
+            after_answer[asked[-1].service][s.service, gone] += 1
+    spoils = {n: sum(found.values()) for n, found in after_answer.items() if len({asker for asker, _ in found}) > 1}
+    asks, stalled = _asks_more(before, after), _stalled(own, after, expected)
     repeats = {}
+    usual_per_request = _per_request(before)
     for asker, now in _per_request(after).items():
-        usual_counts = _per_request(before).get(asker, {})
+        usual_counts = usual_per_request.get(asker, {})
         rise = max((log(n / usual_counts[c]) for c, n in now.items() if usual_counts.get(c)), default=0.0)
         if rise >= log(3) and spans_of[asker] >= ENOUGH:
             repeats[asker] = rise
@@ -208,13 +256,15 @@ def follow(spans: Iterable[Span], since: float) -> dict[str, Path]:
         refused[asker] += n * (verdict != "failing")
     time, failures = sum(gained.values()) + sum(lost.values()), sum(begins.values()) + sum(missed.values())
     usual_time = statistics.fmean(max(s.end for s in t) - t[0].start for t in earlier) * len(later)
-    time = max(time, usual_time / 3)
+    time, standing = max(time, usual_time / 3), max(sum(stalled.values()), usual_time / 3)
     of = lambda amount, whole: amount / whole if whole else 0.0
     failures = failures if failures >= ENOUGH else 0
     names = {s.service for t in ordered for s in t}
     return {n: Path(of(gained.get(n, 0.0), time), of(lost.get(n, 0.0), time), of(begins[n], failures), of(missing[n], failures), of(refused[n], failures),
                     of(shut[n], failures), of(cut[n], failures), of(denied[n], failures), of(closed[n], failures),
-                    tuple((other, of(count, failures)) for other, count in in_vain[n].items()), gained.get(n, 0.0) > 0, repeats.get(n, 0.0), of(spoiled[n], failures)) for n in names}
+                    tuple((other, of(count, failures)) for other, count in in_vain[n].items()), gained.get(n, 0.0) > 0, repeats.get(n, 0.0), of(spoiled[n], failures),
+                    asks.get(n, 0.0), of(stalled.get(n, 0.0), standing), of(spoils.get(n, 0), failures),
+                    tuple((asker, gone, of(count, failures)) for (asker, gone), count in after_answer[n].items()), tuple(sorted(b for a, b in calls if a == n))) for n in names}
 
 
 def _per_request(walked: list[tuple[Span, list[Span]]]) -> dict[str, dict[str, float]]:
@@ -250,4 +300,4 @@ def calls_between(spans: Iterable[Span]) -> list[tuple[str, str, int]]:
 
 def tells(paths: dict[str, Path] | None) -> bool:
     """Is there anything in the requests that points somewhere?"""
-    return any(max(p.gained, p.late, p.begins, p.missing, p.cut) >= 1 / 3 for p in (paths or {}).values())
+    return any(max(p.gained, p.late, p.begins, p.missing, p.cut, p.stalls, p.spoils) >= 1 / 3 or p.asks for p in (paths or {}).values())

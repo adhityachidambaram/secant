@@ -1,0 +1,979 @@
+{
+ "own_systems": 1162,
+ "public_rows": 1108,
+ "before": {
+  "bad_release": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "bad_rows": {
+   "cases": 7,
+   "right": 2,
+   "named_and_wrong": 5,
+   "first": 2
+  },
+  "big_reply": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "bug": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "busy": {
+   "cases": 61,
+   "right": 0,
+   "named_and_wrong": 1,
+   "first": 0
+  },
+  "connection_churn": {
+   "cases": 14,
+   "right": 0,
+   "named_and_wrong": 2,
+   "first": 1
+  },
+  "cpu_burn": {
+   "cases": 47,
+   "right": 46,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "cpu_steal": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "crashes": {
+   "cases": 42,
+   "right": 41,
+   "named_and_wrong": 1,
+   "first": 41
+  },
+  "creeping_delay": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "disk_full": {
+   "cases": 13,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 8
+  },
+  "dropped_column": {
+   "cases": 47,
+   "right": 47,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "expired": {
+   "cases": 14,
+   "right": 7,
+   "named_and_wrong": 7,
+   "first": 7
+  },
+  "fan_out": {
+   "cases": 14,
+   "right": 6,
+   "named_and_wrong": 1,
+   "first": 10
+  },
+  "faults": {
+   "cases": 991,
+   "right": 797,
+   "named_and_wrong": 54,
+   "first": 895
+  },
+  "flapping": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "gc_pauses": {
+   "cases": 14,
+   "right": 4,
+   "named_and_wrong": 3,
+   "first": 7
+  },
+  "hangs_some": {
+   "cases": 14,
+   "right": 10,
+   "named_and_wrong": 1,
+   "first": 11
+  },
+  "healthy": {
+   "cases": 171,
+   "right": 0,
+   "named_and_wrong": 2,
+   "first": 0
+  },
+  "impatient": {
+   "cases": 14,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 12
+  },
+  "lock": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "log_spam": {
+   "cases": 7,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 1
+  },
+  "memory_leak": {
+   "cases": 75,
+   "right": 1,
+   "named_and_wrong": 1,
+   "first": 74
+  },
+  "msds, logs": {
+   "cases": 15,
+   "right": 14,
+   "named_and_wrong": 1,
+   "first": 14
+  },
+  "nothing": {
+   "cases": 110,
+   "right": 0,
+   "named_and_wrong": 1,
+   "first": 0
+  },
+  "number_limit": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "one_at_a_time": {
+   "cases": 13,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 12
+  },
+  "openstack, logs": {
+   "cases": 29,
+   "right": 26,
+   "named_and_wrong": 0,
+   "first": 26
+  },
+  "pool_shrink": {
+   "cases": 7,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 1
+  },
+  "re1-ob, readings": {
+   "cases": 125,
+   "right": 1,
+   "named_and_wrong": 0,
+   "first": 121
+  },
+  "re1-ss, readings": {
+   "cases": 125,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 121
+  },
+  "re1-tt, readings": {
+   "cases": 125,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 120
+  },
+  "re2-ss, readings": {
+   "cases": 90,
+   "right": 1,
+   "named_and_wrong": 0,
+   "first": 86
+  },
+  "re2ob, logs": {
+   "cases": 90,
+   "right": 5,
+   "named_and_wrong": 1,
+   "first": 85
+  },
+  "re2ob, readings": {
+   "cases": 90,
+   "right": 1,
+   "named_and_wrong": 0,
+   "first": 86
+  },
+  "re2tt, logs": {
+   "cases": 89,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 87
+  },
+  "re2tt, readings": {
+   "cases": 90,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 88
+  },
+  "re3ob, all": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3ob, logs": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3ob, readings": {
+   "cases": 30,
+   "right": 12,
+   "named_and_wrong": 2,
+   "first": 27
+  },
+  "re3ss, logs": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3ss, readings": {
+   "cases": 30,
+   "right": 4,
+   "named_and_wrong": 6,
+   "first": 10
+  },
+  "re3tt, all": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3tt, logs": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3tt, readings": {
+   "cases": 30,
+   "right": 19,
+   "named_and_wrong": 0,
+   "first": 29
+  },
+  "refuses": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "slots_held": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "slow": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "slow_lookup": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "slow_wire": {
+   "cases": 47,
+   "right": 46,
+   "named_and_wrong": 1,
+   "first": 46
+  },
+  "slow_writes": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "stopped": {
+   "cases": 75,
+   "right": 73,
+   "named_and_wrong": 2,
+   "first": 73
+  },
+  "storm": {
+   "cases": 13,
+   "right": 1,
+   "named_and_wrong": 9,
+   "first": 3
+  },
+  "tail_spikes": {
+   "cases": 7,
+   "right": 1,
+   "named_and_wrong": 1,
+   "first": 5
+  },
+  "thread_leak": {
+   "cases": 7,
+   "right": 1,
+   "named_and_wrong": 0,
+   "first": 6
+  },
+  "warm_up": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "wrong_address": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "wrong_key": {
+   "cases": 75,
+   "right": 65,
+   "named_and_wrong": 10,
+   "first": 65
+  },
+  "wrong_reply": {
+   "cases": 13,
+   "right": 4,
+   "named_and_wrong": 8,
+   "first": 4
+  }
+ },
+ "kind_known_system_left_out": {
+  "bad_release": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "bad_rows": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "big_reply": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "bug": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "busy": {
+   "cases": 61,
+   "right": 0,
+   "named_and_wrong": 1,
+   "first": 0
+  },
+  "connection_churn": {
+   "cases": 14,
+   "right": 0,
+   "named_and_wrong": 2,
+   "first": 1
+  },
+  "cpu_burn": {
+   "cases": 47,
+   "right": 46,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "cpu_steal": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "crashes": {
+   "cases": 42,
+   "right": 40,
+   "named_and_wrong": 2,
+   "first": 40
+  },
+  "creeping_delay": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "disk_full": {
+   "cases": 13,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 8
+  },
+  "dropped_column": {
+   "cases": 47,
+   "right": 47,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "expired": {
+   "cases": 14,
+   "right": 6,
+   "named_and_wrong": 8,
+   "first": 6
+  },
+  "fan_out": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "faults": {
+   "cases": 991,
+   "right": 850,
+   "named_and_wrong": 33,
+   "first": 935
+  },
+  "flapping": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "gc_pauses": {
+   "cases": 14,
+   "right": 13,
+   "named_and_wrong": 1,
+   "first": 13
+  },
+  "hangs_some": {
+   "cases": 14,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 13
+  },
+  "healthy": {
+   "cases": 171,
+   "right": 0,
+   "named_and_wrong": 3,
+   "first": 0
+  },
+  "impatient": {
+   "cases": 14,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 12
+  },
+  "lock": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "log_spam": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "memory_leak": {
+   "cases": 75,
+   "right": 2,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "nothing": {
+   "cases": 110,
+   "right": 0,
+   "named_and_wrong": 2,
+   "first": 0
+  },
+  "number_limit": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "one_at_a_time": {
+   "cases": 13,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 12
+  },
+  "pool_shrink": {
+   "cases": 7,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 1
+  },
+  "refuses": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "slots_held": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "slow": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "slow_lookup": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "slow_wire": {
+   "cases": 47,
+   "right": 47,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "slow_writes": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "stopped": {
+   "cases": 75,
+   "right": 73,
+   "named_and_wrong": 2,
+   "first": 73
+  },
+  "storm": {
+   "cases": 13,
+   "right": 10,
+   "named_and_wrong": 2,
+   "first": 11
+  },
+  "tail_spikes": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "thread_leak": {
+   "cases": 7,
+   "right": 3,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "warm_up": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "wrong_address": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "wrong_key": {
+   "cases": 75,
+   "right": 67,
+   "named_and_wrong": 8,
+   "first": 67
+  },
+  "wrong_reply": {
+   "cases": 13,
+   "right": 8,
+   "named_and_wrong": 5,
+   "first": 8
+  }
+ },
+ "kind_and_system_left_out": {
+  "bad_release": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "bad_rows": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "big_reply": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "bug": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "busy": {
+   "cases": 61,
+   "right": 0,
+   "named_and_wrong": 1,
+   "first": 0
+  },
+  "connection_churn": {
+   "cases": 14,
+   "right": 0,
+   "named_and_wrong": 2,
+   "first": 1
+  },
+  "cpu_burn": {
+   "cases": 47,
+   "right": 46,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "cpu_steal": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "crashes": {
+   "cases": 42,
+   "right": 40,
+   "named_and_wrong": 2,
+   "first": 40
+  },
+  "creeping_delay": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "disk_full": {
+   "cases": 13,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 8
+  },
+  "dropped_column": {
+   "cases": 47,
+   "right": 47,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "expired": {
+   "cases": 14,
+   "right": 6,
+   "named_and_wrong": 8,
+   "first": 6
+  },
+  "fan_out": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "faults": {
+   "cases": 991,
+   "right": 850,
+   "named_and_wrong": 33,
+   "first": 935
+  },
+  "flapping": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "gc_pauses": {
+   "cases": 14,
+   "right": 13,
+   "named_and_wrong": 1,
+   "first": 13
+  },
+  "hangs_some": {
+   "cases": 14,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 13
+  },
+  "healthy": {
+   "cases": 171,
+   "right": 0,
+   "named_and_wrong": 3,
+   "first": 0
+  },
+  "impatient": {
+   "cases": 14,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 12
+  },
+  "lock": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "log_spam": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "memory_leak": {
+   "cases": 75,
+   "right": 2,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "nothing": {
+   "cases": 110,
+   "right": 0,
+   "named_and_wrong": 2,
+   "first": 0
+  },
+  "number_limit": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "one_at_a_time": {
+   "cases": 13,
+   "right": 12,
+   "named_and_wrong": 1,
+   "first": 12
+  },
+  "pool_shrink": {
+   "cases": 7,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 1
+  },
+  "refuses": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "slots_held": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "slow": {
+   "cases": 75,
+   "right": 75,
+   "named_and_wrong": 0,
+   "first": 75
+  },
+  "slow_lookup": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "slow_wire": {
+   "cases": 47,
+   "right": 47,
+   "named_and_wrong": 0,
+   "first": 47
+  },
+  "slow_writes": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "stopped": {
+   "cases": 75,
+   "right": 73,
+   "named_and_wrong": 2,
+   "first": 73
+  },
+  "storm": {
+   "cases": 13,
+   "right": 10,
+   "named_and_wrong": 2,
+   "first": 11
+  },
+  "tail_spikes": {
+   "cases": 7,
+   "right": 6,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "thread_leak": {
+   "cases": 7,
+   "right": 3,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "warm_up": {
+   "cases": 7,
+   "right": 7,
+   "named_and_wrong": 0,
+   "first": 7
+  },
+  "wrong_address": {
+   "cases": 14,
+   "right": 14,
+   "named_and_wrong": 0,
+   "first": 14
+  },
+  "wrong_key": {
+   "cases": 75,
+   "right": 67,
+   "named_and_wrong": 8,
+   "first": 67
+  },
+  "wrong_reply": {
+   "cases": 13,
+   "right": 8,
+   "named_and_wrong": 5,
+   "first": 8
+  }
+ },
+ "public_source_left_out": {
+  "msds, logs": {
+   "cases": 15,
+   "right": 14,
+   "named_and_wrong": 1,
+   "first": 14
+  },
+  "openstack, logs": {
+   "cases": 29,
+   "right": 26,
+   "named_and_wrong": 0,
+   "first": 26
+  },
+  "re1-ob, readings": {
+   "cases": 125,
+   "right": 1,
+   "named_and_wrong": 0,
+   "first": 121
+  },
+  "re1-ss, readings": {
+   "cases": 125,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 121
+  },
+  "re1-tt, readings": {
+   "cases": 125,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 120
+  },
+  "re2-ss, readings": {
+   "cases": 90,
+   "right": 1,
+   "named_and_wrong": 0,
+   "first": 86
+  },
+  "re2ob, logs": {
+   "cases": 90,
+   "right": 5,
+   "named_and_wrong": 1,
+   "first": 85
+  },
+  "re2ob, readings": {
+   "cases": 90,
+   "right": 0,
+   "named_and_wrong": 1,
+   "first": 85
+  },
+  "re2tt, logs": {
+   "cases": 89,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 87
+  },
+  "re2tt, readings": {
+   "cases": 90,
+   "right": 0,
+   "named_and_wrong": 0,
+   "first": 88
+  },
+  "re3ob, all": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3ob, logs": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3ob, readings": {
+   "cases": 30,
+   "right": 14,
+   "named_and_wrong": 1,
+   "first": 29
+  },
+  "re3ss, logs": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3ss, readings": {
+   "cases": 30,
+   "right": 4,
+   "named_and_wrong": 5,
+   "first": 12
+  },
+  "re3tt, all": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3tt, logs": {
+   "cases": 30,
+   "right": 30,
+   "named_and_wrong": 0,
+   "first": 30
+  },
+  "re3tt, readings": {
+   "cases": 30,
+   "right": 19,
+   "named_and_wrong": 0,
+   "first": 29
+  }
+ },
+ "weights": {
+  "asks again and again": 2.9893,
+  "answers, then its asker fails": 3.0,
+  "a request asks more": 6.0513,
+  "stands still": 5.9933,
+  "several askers fail after its answers": 5.9645,
+  "writes more": 5.9469,
+  "memory keeps growing": 5.7737,
+  "works harder for one request": 3.0907,
+  "works harder to ask one whose memory grows": 5.8396,
+  "blamed by those that fail after its answers": 12.0525,
+  "asked by one that asks differently": -5.871
+ }
+}

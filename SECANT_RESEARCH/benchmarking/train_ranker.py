@@ -5,8 +5,8 @@
   test    scores the test runs that `look --final` has read, next to the order before this training, the rule and BARO
 
 Learning: RCAEval RE1, RE2 and RE3, the first test shop without the kinds kept for the test, the drawn systems with seeds below 2000, and the learning
-parts of OpenStack-RCA-Bench and MSDS. Test: the drawn systems with seeds from 2000 on, and the parts of those two that were kept. Seeds 1000 to 1999 were
-the first test, which stays in reports/trained_ranker_first_test.json. The plan is in model_evaluation_plan.md and was written before any score."""
+parts of OpenStack-RCA-Bench and MSDS. Test: the drawn systems with seeds from 7000 on (2000 to 6999 were tests that are opened), and the parts of those two that were kept. Seeds 1000 to 1999 were
+the first test, which stays in reports/trained_ranker_first_test.json. The quiet signs are left out here and learned by train_quiet_signs.py. The plan is in model_evaluation_plan.md and was written before any score."""
 from __future__ import annotations
 
 import argparse
@@ -29,13 +29,14 @@ from bench.stats import mcnemar, wilson  # noqa: E402
 from secant_court.paths import Span, follow, span  # noqa: E402
 from secant_court.said import listen  # noqa: E402
 from secant_court.stops import called  # noqa: E402
-from secant_court.signs import NAMES, STARTING, UNLEARNED, failing, may_be_certain, signs  # noqa: E402
+from secant_court.signs import NAMES, QUIET, failing, may_be_certain, signs  # noqa: E402
 from secant_court.telemetry import Telemetry, also_known, baro, levels, order_by_rule, read, speaks, split_name  # noqa: E402
 
 SHOP = ("cpu_burn", "dependency_slow", "rate_limit", "lock_wait", "cache_miss_storm", "schema_dropped_column", "traffic_surge", "memory_leak", "permission_revoked", "busy_day")
 KEPT = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
 STRENGTHS = (0.05, 0.02, 0.01, 0.005, 0.002, 0.001)
 OWN, OWN_WEIGHT = ("systems", "shop", "shop variations"), 3.0  # the recordings made here, against one of the public ones
+STARTING = {"asks again and again": 6.0, "answers, then its asker fails": 6.0}  # as the third test tried them
 MEANING = {"silent": 6.0, "no longer reached": 6.0, "late after answering": 6.0, "loses time": 6.0, "failures begin here": 6.0, "short jump, twice the next": 6.0, "asks and is refused": 12.0, "alone is refused": 6.0, "refuses everybody": 6.0, "reached by nobody": 6.0, "alone does not reach another": 12.0, "asks a living one in vain": 6.0,
            "went down": 6.0, "first to go down or come up": 6.0, "came up again": 3.0, **STARTING}
 WANTED, LEAST_WANTED = 0.98, 0.95  # of the services named with certainty have to be right: on average over the families, and in each of them, so that a large one cannot hide a small one
@@ -110,7 +111,7 @@ def look(outside: list[Path], out: Path, final: bool, together: int, part: str) 
             if not truth.get("answerable", True):
                 continue
             parents = {p.rsplit("_", 1)[0] for p in truth.get("setting", {}).get("together", [truth.get("parent", truth["run"])])}
-            test = truth["seed"] >= 2000 if source == "systems" else not parents <= set(SHOP)
+            test = truth["seed"] >= 7000 if source == "systems" else not parents <= set(SHOP)
             if test == final and (truth["node"] or source == "systems"):
                 fold = f"system {truth['seed'] % 5}" if source == "systems" else f"shop {truth['kind']}"
                 jobs.append(dict(source=source, case=folder.name, kind=truth["kind"], right=[n for n in (truth["node"], *truth["also"]) if n], fold=fold, folder=folder))
@@ -231,7 +232,7 @@ def judged(job: tuple) -> tuple:
 
 def train(rows: list[dict], out: Path) -> None:
     rows = [r for r in rows if r["right"]]
-    every, readings = np.ones(len(NAMES)), np.array([i < 16 for i in range(len(NAMES))], float)
+    every, readings = np.array([n not in QUIET for n in NAMES], float), np.array([i < 16 for i in range(len(NAMES))], float)
     begin = np.array([MEANING.get(n, 0.0) for n in NAMES])
     jobs = [(rows, s, use, start, name) for name, use, start in (("all signs", every, begin), ("without their meaning", every, 0 * begin), ("readings only", readings, 0 * begin)) for s in STRENGTHS]
     with ProcessPoolExecutor(9) as pool:
@@ -278,7 +279,7 @@ def main() -> None:
 
 def test(rows: list[dict], weights: Path, out: Path) -> None:
     kept = json.loads(weights.read_text(encoding="utf-8"))
-    w, groups = np.array([kept["weights"].get(n, UNLEARNED.get(n, 0.0)) for n in NAMES]), defaultdict(list)
+    w, groups = np.array([kept["weights"].get(n, 0.0) for n in NAMES]), defaultdict(list)
     for r in rows:
         names, belief = ranked(r, w)
         found = dict(case=r["case"], kind=r["kind"], has=r["has"], fault=bool(r["right"]), learned=place(names, r["right"]), belief=round(belief, 3), sure=certain(r, names, belief, kept["sure_from"]), before=place(earlier(r), r["right"]), rule=place(r["rule"], r["right"]), baro=place(r["baro"], r["right"]))

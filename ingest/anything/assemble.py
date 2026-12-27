@@ -59,6 +59,15 @@ def _numbered(text: str) -> str:
     return f"{m.group(1)}-{m.group(2)}" if m else ""
 
 
+_REPEATS = {"count", "repeat", "repeats", "repeated", "repeat_count", "occurrences", "times_seen"}
+
+
+def _repeated(s: Said) -> dict[str, int]:
+    """How often a line was written, where the log says so instead of writing it again and again."""
+    times = next((v for k, v in s.record.value.items() if k.rpartition(".")[2].lower() in _REPEATS and isinstance(v, int) and not isinstance(v, bool)), 1)
+    return dict(count=times) if times > 1 else {}
+
+
 class NotAnIncident(ValueError):
     """Nothing in the bundle can be investigated, with the reason in plain words."""
 
@@ -314,7 +323,7 @@ class _Reading:
             node = self._owner(s, text) or self._stated(s) or _first_name(text)
             if node in self.graph.parents:
                 self._describe(node, s)
-            out.append(dict(ts=s.when("time", "start", "fired") or "", node=node, level=level, msg=text))
+            out.append(dict(ts=s.when("time", "start", "fired") or "", node=node, level=level, msg=text) | _repeated(s))
         for s in self.of.get("health", []):
             out.append(dict(ts=s.when("start", "time") or self.fired, node=s.text("region") or s.text("service"), level="ERROR", msg=f"status page of the provider: {s.text('message', 'title')}"))
         return sorted((e for e in out if e["ts"] and e["msg"]), key=lambda e: e["ts"])
@@ -561,15 +570,21 @@ class _Reading:
         return file if file.is_file() else None
 
     def _detected(self, alert: dict, readings: str) -> None:
-        from secant_court.detect import from_csv
-        found = from_csv(readings)
+        from secant_court.detect import from_csv, quiet
+        from secant_court.paths import moment as seconds
+        from secant_court.paths import span
+        found, loud = from_csv(readings), True
+        if found is None:
+            lines = [(seconds(e["ts"]), e["node"], e["level"], e["msg"], e.get("count", 1)) for e in self.entries if e["ts"] and e["node"]]
+            found, loud = quiet(readings, [s for r in self.found.spans if (s := span(r))], lines), False
         if found is None:
             alert["summary"] = alert["description"] = "no alert, and no reading left its usual range"
             self.assumed.append("no alert was found, and no reading of any service left its usual range")
             return
         at = moment(found.at)
-        alert |= dict(fired_at=at, started_at=at, summary=f"{found.node}: {found.measure} left its usual range", description=f"{found.node}: {found.measure} left its usual range ({found.how_far:.0f} times its usual spread)")
-        self.assumed.append(f"no alert was found; the time of the incident is when {found.node}'s {found.measure} first left its usual range")
+        said = f"{found.node}: {found.measure} left its usual range" if loud else f"{found.node}: more {found.measure} than before"
+        alert |= dict(fired_at=at, started_at=at, summary=said, description=f"{said} ({found.how_far:.0f} times its usual spread)" if loud else said)
+        self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
 
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
         return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)

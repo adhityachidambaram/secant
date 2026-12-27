@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from math import log
+from math import exp, log
 
 from guardrails.injection_guard import is_injection
 
@@ -10,7 +10,7 @@ from .case import SUPPORTS, Case, Suspect
 from .decide import BELOW_MEDIUM, LEAD, Finding
 from .paths import Path, follow
 from .said import Said, listen
-from .telemetry import LEAD_SECONDS, Reading, rank, seconds, split_name
+from .telemetry import LEAD_SECONDS, Reading, grows, rank, seconds, split_name
 
 LISTED = 5
 SPEAKS, DOUBLED = 0.5, log(2)  # a cause is named only where the learned signs give one service more than half, or one of its measures at least doubled
@@ -28,12 +28,13 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     started = seconds(str(case.alert.get("started_at") or fired)) - (0 if case.alert.get("started_at") else LEAD_SECONDS)
     said, ways = _listen(case, started), follow(b.spans, started)
     ranked = rank(b.telemetry, started, said, ways)
+    grew = grows(b.telemetry, started) if b.telemetry else {}
     learned = bool(ranked) and ranked[0].belief is not None
     clear = learned and ranked[0].sure
     out = [r for i, r in enumerate(ranked) if r.out or r.rise or (r.belief or 0) >= WORTH_NAMING or (learned and not clear and i < 2)]
     for r in out[:LISTED]:
         sid, at = f"service:{r.node}", _clock(r.since) if r.since is not None else fired
-        facts = [f"{', '.join(r.out[:3])} left the usual range"] * bool(r.out) + [r.move.text] * bool(r.out or r.rise) + _heard(said, r.node) + _seen(ways, r.node)
+        facts = [f"{', '.join(r.out[:3])} left the usual range"] * bool(r.out) + [r.move.text] * bool(r.out or r.rise) + _held(grew, r.node) + _heard(said, r.node) + _seen(ways, r.node)
         what = "; ".join(facts) or "its readings are as usual"
         case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, log_lines=_heard(said, r.node), requests=_seen(ways, r.node), since=at)), family="telemetry",
                                      tests=dict(T1=(SUPPORTS, "happened before the alert"), T10=(SUPPORTS, what)), verdict="PLAUSIBLE" if r is out[0] else "SYMPTOM" if _behind(r, out[0]) else "OPEN",
@@ -66,7 +67,11 @@ def _listen(case: Case, started: float) -> dict[str, Said]:
 def _heard(said: dict[str, Said], node: str) -> list[str]:
     s = said.get(node, Said())
     own, by = s.own, sorted(n for n, s in said.items() if n != node and s.blames.get(node, 0) > 0)
-    return [f"{own:.0f} new errors of its own in the log"] * (own >= 1) + [f"blamed in the new errors of {len(by)} other{'s' * (len(by) > 1)}"] * bool(by) + ["was stopped, killed or cut off"] * bool(s.down) + ["was started"] * bool(s.up)
+    return [f"{own:.0f} new errors of its own in the log"] * (own >= 1) + [f"blamed in the new errors of {len(by)} other{'s' * (len(by) > 1)}"] * bool(by) + ["was stopped, killed or cut off"] * bool(s.down) + ["was started"] * bool(s.up) + [f"writes {exp(s.louder):.1f} times as many lines as before without reporting trouble"] * bool(s.louder)
+
+
+def _held(grew: dict[str, float], node: str) -> list[str]:
+    return [f"holds on to more and more: {exp(grew[node]):.1f} times its usual memory or disk at the end"] if node in grew else []
 
 
 def _seen(ways: dict[str, Path], node: str) -> list[str]:
@@ -74,8 +79,9 @@ def _seen(ways: dict[str, Path], node: str) -> list[str]:
     p = ways.get(node, Path())
     said = ((p.gained, "of the time that requests lose is lost in its own work"), (p.late, "of the time that requests lose passes after its answers"), (p.begins, "of the failed requests fail first here"),
             (p.missing, "of the failed requests fail where it should have been reached"), (p.refused, "of the failed requests fail where it asks and is refused"),
+            (p.stalls, "of the time in which requests stand still far longer than ever is lost in its own work"), (p.spoils, "of the failed requests fail at different askers right after it answered"),
             (p.cut, "of the failed requests fail because it alone does not reach a service that others reach"), (p.closed, "of the failed requests fail because it refuses everybody who asks"))
-    return [f"{share:.0%} {what}" for share, what in said if share >= 0.1]
+    return [f"each of its requests asks others {exp(p.asks):.1f} times as often as before"] * bool(p.asks) + [f"{share:.0%} {what}" for share, what in said if share >= 0.1]
 
 
 def _behind(r: Reading, lead: Reading) -> bool:

@@ -24,12 +24,13 @@ from bisect import bisect_left
 from dataclasses import dataclass, field, replace
 from math import exp, inf, isfinite, log
 from pathlib import Path
+from typing import Iterable
 
 from .paths import Path as Way
 from .paths import moment as seconds
 from .paths import tells
 from .said import Said
-from .signs import CLEAR, OWN, SILENT, WAITING, beliefs, certain, failing, jumped_alone, rose_clearly, signs
+from .signs import CLEAR, OWN, SILENT, WAITING, beliefs, certain, failing, grown, grows_at, jumped_alone, keeps, rose_clearly, signs
 
 FILE = "telemetry.csv"
 BEFORE, AFTER, IN_A_ROW = 10, 3, 3
@@ -40,6 +41,7 @@ CLEAR_RISE = CLEAR
 OWN_SHARE = 1 / 2  # of the largest rise, in logarithms: what a node's own resources have to show to explain it
 SMALL = 1 / 20  # of what the node with the most gained in the same measure: less is next to nothing, however large the ratio
 ALWAYS = 0.9  # of the readings before the incident: a node that skips more than the rest is not missed when it is silent
+PARTS, GROWN = 4, 3.0  # a growth is steady when each of so many parts stands above the one before; it counts from so many times what the measure grew by itself before
 LEAD_SECONDS = 1800  # readings are compared with the time before the half hour that led up to the first failure
 
 
@@ -61,6 +63,8 @@ class Move:
     since: float | None
     out: bool
     jump: float = 0.0  # logarithm of its highest reading since then against the highest one ever before, however short
+    shift: float = 0.0  # logarithm of its average since the incident against its average before
+    grows: float = 0.0  # logarithm of its last level against its usual one, where it went up steadily all the time and far more than it did before
 
     @property
     def text(self) -> str:
@@ -104,11 +108,15 @@ def _number(text: str | None) -> float | None:
 
 def read(file: Path) -> Telemetry:
     with file.open(encoding="utf-8", newline="") as f:
-        rows = csv.reader(f)
-        head = next(rows, [])
-        if "time" not in head:
-            raise ValueError(f"{file.name} has no column named time")
-        kept = [(seconds(r[head.index("time")]), r) for r in rows if len(r) == len(head) and r[head.index("time")]]
+        return parse(f, file.name)
+
+
+def parse(lines: Iterable[str], name: str = "the table of readings") -> Telemetry:
+    rows = csv.reader(lines)
+    head = next(rows, [])
+    if "time" not in head:
+        raise ValueError(f"{name} has no column named time")
+    kept = [(seconds(r[head.index("time")]), r) for r in rows if len(r) == len(head) and r[head.index("time")]]
     kept.sort(key=lambda x: x[0])
     return Telemetry([t for t, _ in kept], {name: [_number(r[i]) for _, r in kept] for i, name in enumerate(head) if "_" in name})
 
@@ -153,7 +161,35 @@ def _move(measure: str, values: list[float | None], cut: int, usual: tuple[float
     scale = usual[1] or max(_held(values[:cut]))
     rise = 0.0 if low <= usual[2] or scale < 0 or level <= _swing(_held(values[:cut]), len(held), usual[1]) else log(level / scale) if scale else inf
     top, before = max(_held(values[cut:])), max(_held(values[:cut]))
-    return Move(measure, usual[1], level, max(rise, 0.0), abs(level - usual[1]) / _spread(usual), start, out, max(log(top / before), 0.0) if top > 0 and before > 0 else 0.0)
+    return Move(measure, usual[1], level, max(rise, 0.0), abs(level - usual[1]) / _spread(usual), start, out, max(log(top / before), 0.0) if top > 0 and before > 0 else 0.0, _shift(_held(values[:cut]), _held(values[cut:])), _growth(_held(values[:cut]), _held(values[cut:])))
+
+
+def _shift(before: list[float], after: list[float]) -> float:
+    usual, now = statistics.fmean(before), statistics.fmean(after)
+    return log(now / usual) if usual > 0 and now > 0 else 0.0
+
+
+def _steps(values: list[float]) -> list[float]:
+    size = len(values) / PARTS
+    return [statistics.median(values[round(i * size):round((i + 1) * size)]) for i in range(PARTS)]
+
+
+def _growth(before: list[float], after: list[float]) -> float:
+    if min(len(before), len(after)) < 2 * PARTS or min(*before, *after) <= 0:
+        return 0.0
+    usual, now = _steps(before), _steps(after)
+    each, by_itself = [b - a for a, b in zip([usual[-1], *now], now)], max(abs(b - a) for a, b in zip(usual, usual[1:])) * len(after) / len(before)
+    return log(now[-1] / usual[-1]) if min(each[1:]) > 0 and statistics.fmean(each[1:]) > GROWN * by_itself else 0.0
+
+
+def grows(t: Telemetry, since: float) -> dict[str, float]:
+    """What each service holds on to more and more from `since` on, in logarithms: the same as in `levels`, without the other measures."""
+    cut, found = bisect_left(t.times, since), {}
+    for name, values in t.series.items():
+        node, measure = split_name(name)
+        if keeps(measure) and (more := _growth(_held(values[:cut]), _held(values[cut:]))) and _usual(values, cut):
+            found.setdefault(node, []).append(Move(measure, 0.0, 0.0, 0.0, 0.0, None, False, grows=more))
+    return {node: most for node, moves in found.items() if (most := grows_at(moves))}
 
 
 def _swing(before: list[float], length: int, usual: float) -> float:
@@ -218,11 +254,11 @@ def rank(t: Telemetry | None, since: float, said: dict[str, Said] | None = None,
 
 def speaks(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> bool:
     """Is there more to go by than waiting and resources? Failures, silence, requests that lose time or fail, and a service that was stopped or
-    started always are. New errors in the logs and a short jump are where the readings leave it open: a clear rise is not overruled by lines that many services write."""
+    started always are. New errors in the logs, a short jump, more lines than before and memory that is never given back are where the readings leave it open: a clear rise is not overruled by them."""
     if failing(moves) or any(m.measure == SILENT for found in moves.values() for m in found) or tells(ways) or any(s.down or s.up for s in (said or {}).values()):
         return True
     first = next(iter(order_by_rule(moves)), None)
-    return not (first and rose_clearly(moves[first.node])) and bool(any(s.trouble for s in (said or {}).values()) or jumped_alone(moves))
+    return not (first and rose_clearly(moves[first.node])) and bool(any(s.trouble or s.louder for s in (said or {}).values()) or jumped_alone(moves) or grown(moves))
 
 
 def order(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> list[Reading]:
@@ -241,7 +277,7 @@ def order(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, way
 def also_known(said: dict[str, Said] | None, ways: dict[str, Way] | None) -> list[str]:
     """Services with trouble in their log lines, those that went down or came up, those they blame, and those that requests pass through."""
     troubled = {n: s for n, s in (said or {}).items() if s.trouble}
-    return sorted({*troubled, *(n for n, s in (said or {}).items() if s.down or s.up), *(other for s in troubled.values() for other in s.blames), *(ways or {})})
+    return sorted({*troubled, *(n for n, s in (said or {}).items() if s.down or s.up or s.louder), *(other for s in troubled.values() for other in s.blames), *(ways or {})})
 
 
 def order_by_rule(moves: dict[str, list[Move]]) -> list[Reading]:

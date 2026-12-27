@@ -14,14 +14,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "benchmarking")]
 import train_ranker as tr  # noqa: E402
-from secant_court.signs import NAMES, STARTING, weights  # noqa: E402
+from secant_court.signs import NAMES, weights  # noqa: E402
 
 
 def main() -> None:
     rows = [r for r in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")) if r["source"] == "systems" and r["has"] == "all"]
     assert all(int(r["case"][1:5]) < 2000 for r in rows), "learning recordings only"
     without = np.array(weights())
-    with_new = np.array([STARTING.get(n, w) for n, w in zip(NAMES, without)])
+    with_new = np.array([tr.STARTING.get(n, w) for n, w in zip(NAMES, without)])
     sure = json.loads((ROOT.parent / "secant_court/signs.json").read_text(encoding="utf-8"))["sure_from"]
     out = {}
     for name, w in (("without the new signs", without), ("with them", with_new)):

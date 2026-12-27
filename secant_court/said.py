@@ -5,9 +5,11 @@ another service blames that service; one that names nobody is trouble of its own
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from collections import defaultdict
 from dataclasses import dataclass, field
-from math import inf
+from itertools import accumulate
+from math import inf, log
 from typing import Iterable
 
 from . import stops
@@ -15,6 +17,7 @@ from . import stops
 MORE = 3.0  # times as often as before: from here on a line is news
 SOON = 90.0  # seconds. A service that is stopped or started later was most likely restarted by a health check, which is what a fault leads to and not where it began
 LEAST = 3  # lines of trouble, or a service has only stumbled as every service does now and then
+LOUD, BEYOND_CHANCE = log(2), 5.0  # a service that reports no trouble and still writes twice as much as before, and more than chance explains, in standard errors
 STEPS = 12  # longer than any chain of calls
 _VARIES = re.compile(r"\"[^\"]*\"|'[^']*'|\S+@\S+|\b0x[0-9a-f]+\b|\b[0-9a-f]{6,}(?:-[0-9a-f]+)*\b|\d+(?:[.:,]\d+)*", re.I)
 _TROUBLE = re.compile(r"error|exception|fail|refused|timed? ?out|unavailable|unreachable|denied|panic|fatal|abort|cannot|could not|unable|traceback", re.I)
@@ -40,6 +43,7 @@ class Said:
     down: float = 0.0  # lines that say it was stopped, killed or cut off
     up: float = 0.0  # lines that say it was started
     changed: float = inf  # when the first of these lines was written
+    louder: float = 0.0  # how much more it writes than before without reporting trouble, in logarithms
 
     @property
     def trouble(self) -> float:
@@ -107,7 +111,11 @@ def listen(lines: Iterable[tuple[float, str, str, str, int]], since: float, name
     if not first < since <= last:
         return {}
     share, found = (last - since) / (since - first), {}
+    wrote: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
     for (node, serious, calm, _), (before, after, at, text) in seen.items():
+        if calm or not (serious or _TROUBLE.search(text)):
+            wrote[node][0] += before * share
+            wrote[node][1] += after
         if after <= MORE * before * share or not after:
             continue
         said, news = found.setdefault(node, Said()), after - before * share
@@ -126,10 +134,36 @@ def listen(lines: Iterable[tuple[float, str, str, str, int]], since: float, name
     for node, said in found.items():
         if said.trouble < LEAST:
             found[node] = Said(plain=said.plain)
+    for node, (usual, now) in wrote.items():
+        if more := _louder(usual, now):
+            found.setdefault(node, Said()).louder = more
     for (node, down, _), (before, after, at) in lives.items():
         if after > MORE * before * min(share, SOON / (since - first)):
             said = found.setdefault(node, Said())
             said.down, said.up, said.changed = said.down + after * down, said.up + after * (not down), min(said.changed, at)
+    return found
+
+
+def _louder(usual: float, now: float) -> float:
+    more = log(now / max(usual, 1.0)) if now - usual > BEYOND_CHANCE * (now + usual) ** 0.5 else 0.0
+    return more if more >= LOUD else 0.0
+
+
+def writes_more(lines: Iterable[tuple[float, str, str, str, int]], moments: Iterable[float], names: Iterable[str]) -> dict[str, dict[float, float]]:
+    """`louder` of every service, held against each of several moments. The lines are read once."""
+    names, counts, ends = set(names), defaultdict(list), [inf, -inf]
+    for at, node, level, text, times in lines:
+        ends = [min(ends[0], at), max(ends[1], at)]
+        if node in names and not reports_trouble(level, text):
+            counts[node].append((at, times))
+    found: dict[str, dict[float, float]] = {}
+    for node, wrote in counts.items():
+        wrote.sort()
+        when, total = [at for at, _ in wrote], [0, *accumulate(n for _, n in wrote)]
+        for m in moments:
+            if ends[0] < m <= ends[1]:
+                before = total[bisect_left(when, m)]
+                found.setdefault(node, {})[m] = _louder(before * (ends[1] - m) / (m - ends[0]), total[-1] - before)
     return found
 
 

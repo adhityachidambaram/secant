@@ -4,20 +4,31 @@ Every reading of every service is compared with its first readings (the usual): 
 where the spread is never taken smaller than half their standard deviation or a twentieth of their median, so that a reading that hardly moved is
 not judged by a spread of nothing. Each kind of reading (cpu, memory, errors, latency, workload, connections, pool) has a limit of its own,
 learned from healthy recordings so that at most one healthy system in twenty raises an alarm (detect.json, written by
-SECANT_RESEARCH/benchmarking/detect_services.py). An alarm needs two readings in a row beyond the limit. The first alarm names the moment."""
+SECANT_RESEARCH/benchmarking/detect_services.py). An alarm needs two readings in a row beyond the limit. The first alarm names the moment.
+
+Some faults move no reading far: a service that asks everything twice, writes without end, never gives memory back or stands still now and then. For
+these the recording is cut at several moments, and at each one the time after it is held against the time before: what one request asks, writes and
+waits, and what the service holds on to. A sign has to be seen from several moments, and the moment from which the signs are strongest is the one."""
 from __future__ import annotations
 
 import csv
 import io
 import json
+import zlib
+from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
+from math import exp
 from pathlib import Path
 
 import numpy as np
 
 FILE = Path(__file__).with_name("detect.json")
 USUAL, IN_A_ROW = 12, 2  # readings that set the usual; readings in a row that make an alarm
+MOMENTS, SEEN = 10, 4  # cuts that are tried; from so many of them a sign has to be seen
+FIRST_CUT, LAST_CUT = 0.3, 0.85  # of the readings: enough before and after
+HALF = 0.5  # of the time that requests lose by standing still, or it is no more than chance
+MOST_REQUESTS = 2_000
 
 
 @dataclass(frozen=True)
@@ -77,6 +88,38 @@ def first_alarm(times: list[float], columns: list[str], x: np.ndarray, known: di
             if best is None or times[i + 1] < best.at:
                 best = Alarm(times[i + 1], column.rpartition("_")[0], kind_of(column), float(held[i, j]))
     return best
+
+
+def quiet(text: str, spans: list, lines: list[tuple[float, str, str, str, int]]) -> Alarm | None:
+    """The moment from which a fault that moves no reading far is seen best, with the service and the sign that shows it."""
+    from . import paths, said, telemetry
+    t = telemetry.parse(io.StringIO(text))
+    if len(t.times) < USUAL + IN_A_ROW:
+        return None
+    names = {telemetry.split_name(c)[0] for c in t.series}
+    chosen = set(sorted({s.trace for s in spans}, key=lambda x: zlib.crc32(x.encode()))[:MOST_REQUESTS])
+    spans = [s for s in spans if s.trace in chosen]
+    first, last = (int(share * len(t.times)) for share in (FIRST_CUT, LAST_CUT))
+    seen: dict[tuple[str, str], dict[float, float]] = defaultdict(dict)
+    moments = sorted({t.times[first + (last - first) * i // (MOMENTS - 1)] for i in range(MOMENTS)})
+    for node, louder in said.writes_more(lines, moments, names).items():
+        seen[node, "log lines"] = louder
+    for at in moments:
+        for node, way in paths.follow(spans, at).items():
+            seen[node, "calls in one request"][at] = way.asks
+            seen[node, "time in which its requests stand still"][at] = way.stalls * (way.stalls >= HALF)
+        for node, more in telemetry.grows(t, at).items():
+            seen[node, "memory"][at] = more
+    held = {key: found for key, found in seen.items() if sum(v > 0 for v in found.values()) >= SEEN}
+    if not held:
+        return None
+    total: dict[float, float] = defaultdict(float)
+    for found in held.values():
+        for at, v in found.items():
+            total[at] += v
+    at = max(total, key=lambda m: (total[m], -m))
+    node, sign = max(held, key=lambda key: held[key].get(at, 0.0))
+    return Alarm(at, node, sign, exp(min(held[node, sign].get(at, 0.0), 10.0)))
 
 
 def from_csv(text: str) -> Alarm | None:

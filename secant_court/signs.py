@@ -32,12 +32,18 @@ NAMES = ("own rise", "own rise, bare", "typical wait", "slowest wait", "wait gai
          "short jump", "short jump, bare", "short jump, twice the next",
          "went down", "first to go down or come up", "went down, most", "came up again",
          "reached by nobody", "alone does not reach another", "alone is refused", "refuses everybody", "asks a living one in vain",
-         "asks again and again", "answers, then its asker fails")
+         "asks again and again", "answers, then its asker fails",
+         "a request asks more", "stands still", "several askers fail after its answers", "writes more", "memory keeps growing",
+         "works harder for one request", "works harder to ask one whose memory grows",
+         "blamed by those that fail after its answers", "asked by one that asks differently")
 SURE_AT_LEAST = 0.98  # chosen on the learning recordings with each kind of fault left out in turn: from 0.94, three of 365 named with certainty were wrong; from 0.98, one of 327
-STARTING = {"asks again and again": 6.0, "answers, then its asker fails": 6.0}  # where training starts for the two signs added after the last training
-UNLEARNED = {name: 0.0 for name in STARTING}  # until training gives them a weight they count for nothing: on the third test they gained no answer and lost one
+QUIET = ("asks again and again", "answers, then its asker fails", "a request asks more", "stands still", "several askers fail after its answers", "writes more", "memory keeps growing",
+         "works harder for one request", "works harder to ask one whose memory grows", "blamed by those that fail after its answers", "asked by one that asks differently")  # learned by train_quiet_signs.py, which leaves the others as they are; none of them alone makes an answer certain
 PLAIN = ("own rise, bare", "slowest wait, bare", "silent", "own errors", "blame ends here", "failures begin here", "loses time", "late after answering",
          "short jump, twice the next", "went down", "came up again", "reached by nobody", "alone does not reach another", "alone is refused", "refuses everybody")  # what shows at the service itself; without one of them it is named, but never with certainty
+KEPT = ("mem", "disk")  # what a service holds on to: where this grows and grows, something is never given back
+GROWS = 0.1  # by a tenth at least, or it is no more than a service that warms up
+HARDER, PUSHES, NEAR = 0.1, 6.0, 0.7  # a tenth more processor time for one request; what another holds on to is explained by it up to so many times that much, and only by one of the hardest working
 JUMPS = ("cpu",)  # a service that was just started again, with a new version or after a crash, works hard for a moment
 SILENT = "readings"  # the measure that stands for a service whose readings stopped; its level is the share that is missing
 
@@ -67,6 +73,28 @@ def _raw(moves: list) -> dict[str, float]:
                 since=min((m.since for m in moves if m.since is not None), default=inf), out=float(any(m.out for m in moves)), timed=bool(waits))
 
 
+def keeps(measure: str) -> bool:
+    """Is this something a service holds on to?"""
+    has = lambda words: any(w in measure.lower() for w in words)
+    return has(KEPT) and not has(WAITING) and not has(FAILING)
+
+
+def grows_at(moves: list) -> float:
+    most = max((min(m.grows, MOST) for m in moves if keeps(m.measure)), default=0.0)
+    return most if most >= GROWS else 0.0
+
+
+def _harder(moves: list) -> float:
+    """Processor time for one request against before, in logarithms, where both are measured."""
+    work, asked = (next((m.shift for m in moves if _of(words, m) and not _of(WAITING, m) and not _of(FAILING, m)), None) for words in (JUMPS, ASKED))
+    more = min(work - asked, MOST) if work and asked is not None else 0.0
+    return more if more >= HARDER else 0.0
+
+
+def grown(moves: dict[str, list]) -> bool:
+    return any(grows_at(found) for found in moves.values())
+
+
 def rose_clearly(moves: list) -> bool:
     """Its own resources or its waiting time stand a third above the usual."""
     r = _raw(moves)
@@ -89,6 +117,22 @@ def signs(moves: dict[str, list], first: str | None = None, said: dict[str, Said
     heard, nowhere = _heard(raw, silent, said or {}), Way()
     way = {node: (ways or {}).get(node, nowhere) for node in raw}
     living = {node for node, found in moves.items() if any(m.measure != SILENT for m in found) and not silent[node] and not (said and node in said and said[node].down)}
+    louder = {node: max(s.louder - raw[node]["more"], 0.0) for node, s in (said or {}).items() if node in raw and s.louder}
+    grows = {node: grows_at(found) for node, found in moves.items()}
+    harder = {node: _harder(found) for node, found in moves.items()}
+    flooded = {n for w in way.values() if w.asks for n in w.whom}
+    for node in flooded:  # what it shows is explained by the one that asks it so much more
+        grows[node], louder[node] = 0.0, 0.0
+    hardest = max((h for node, h in harder.items() if not grows[node]), default=0.0)
+    calm = {node for node in raw if harder[node] and harder[node] >= hardest * NEAR and not (grows[node] or raw[node]["failed"] or raw[node]["slowest"] >= CLEAR)}
+    pushed = {node: max((grows.get(n, 0.0) for n in way[node].whom if grows.get(n, 0.0) <= PUSHES * harder[node]), default=0.0) if node in calm else 0.0 for node in raw}
+    different = flooded | {n for node in raw if pushed[node] for n in way[node].whom if 0 < grows.get(n, 0.0) <= PUSHES * harder[node]}
+    spoiled = [(node, asker, gone, share) for node in raw for asker, gone, share in way[node].after if _blames(said, asker, node, gone)]
+    after = {node: sum(share for n, _, _, share in spoiled if n == node) for node in raw}
+    in_vain = {node: sum(share for n, asker, gone, share in spoiled if gone and asker == node) for node in raw}  # it did not get to ask the next one, because of the answer before
+    unasked = {node: sum(share for _, _, gone, share in spoiled if gone == node) for node in raw}
+    quiet = float(max(silent.values(), default=0.0) < 0.5)  # where a service fell silent, what others hold on to, write or wait for comes from that
+    asks, loud, large = (max(found, default=0.0) or 1.0 for found in ((w.asks for w in way.values()), louder.values(), grows.values()))
     alone, told = jumped_alone(moves), {node for node, s in (said or {}).items() if s.down or s.up}
     again = max((w.repeats for w in way.values()), default=0.0)
     if told and alone not in told:  # a jump stands for a start that nobody wrote about
@@ -97,10 +141,18 @@ def signs(moves: dict[str, list], first: str | None = None, said: dict[str, Said
                    float(r["since"] == began < inf), r["out"], log(1 + r["spreads"]) / log(1 + most["spreads"]) if most["spreads"] else 0.0,
                    float(r["failed"] > 0 and r["timed"] and r["slowest"] < CLEAR), float(r["slowest"] >= CLEAR > r["own"]), float(node == first), silent[node], *heard[node][:-6],
                    r["slowest"] / MOST, max(r["own"], r["slowest"]) / MOST if node == first else 0.0, *heard[node][-6:-4],
-                   way[node].gained, way[node].late, way[node].begins, way[node].missing, way[node].refused, float(way[node].slower),
+                   way[node].gained, way[node].late, way[node].begins, max(way[node].missing - unasked[node], 0.0), way[node].refused, float(way[node].slower),
                    part(r, "jumped"), r["jumped"] / MOST, float(node == alone), *heard[node][-4:],
-                   way[node].shut, way[node].cut, way[node].denied, way[node].closed, sum(share for other, share in way[node].in_vain if other in living),
-                   way[node].repeats / again if again else 0.0, way[node].spoiled] for node, r in raw.items()}
+                   way[node].shut, max(way[node].cut - in_vain[node], 0.0), way[node].denied, way[node].closed, max(sum(share for other, share in way[node].in_vain if other in living) - in_vain[node], 0.0),
+                   way[node].repeats / again if again else 0.0, way[node].spoiled,
+                   *(quiet * x for x in (way[node].asks / asks, way[node].stalls * (node not in flooded), way[node].spoils, louder.get(node, 0.0) / loud, grows[node] / large,
+                                         harder[node] / MOST, pushed[node] / large, after[node], float(node in different and not way[node].asks)))] for node, r in raw.items()}
+
+
+def _blames(said: dict[str, Said] | None, asker: str, node: str, gone: str) -> bool:
+    """Does the asker blame this one more than any other, and not the one it did not get to ask any more?"""
+    blames = said[asker].blames if said and asker in said else {}
+    return bool(blames) and blames.get(node, 0.0) == max(blames.values()) > 0 and not blames.get(gone)
 
 
 def _heard(raw: dict[str, dict], silent: dict[str, float], said: dict[str, Said]) -> dict[str, list[float]]:
@@ -131,7 +183,7 @@ def _learned() -> dict:
 
 
 def weights() -> list[float]:
-    return [_learned()["weights"].get(name, UNLEARNED.get(name, 0.0)) for name in NAMES]
+    return [_learned()["weights"].get(name, 0.0) for name in NAMES]
 
 
 def sure_from() -> float:

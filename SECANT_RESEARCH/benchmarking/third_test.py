@@ -74,7 +74,7 @@ def rows(file: Path, out: Path) -> None:
     sys.path[:0] = [str(HERE.parent), str(HERE / "benchmarking")]
     import numpy as np
     import train_ranker as tr
-    from secant_court.signs import NAMES, STARTING, weights
+    from secant_court.signs import NAMES, weights
     from strategies import GUARDS, familiar_patterns, guard, nearest, reach_of
     every = [r for r in json.loads(file.read_text(encoding="utf-8")) if r["source"] == "systems" and r["has"] == "all"]
     test = [r for r in every if int(r["case"][1:5]) >= 3000]
@@ -82,7 +82,7 @@ def rows(file: Path, out: Path) -> None:
     seen, cloud = familiar_patterns(learned), nearest(learned)
     reach = reach_of(cloud)
     shipped = np.array(weights())
-    variants = {"without the new signs": shipped, "with the new signs": np.array([STARTING.get(n, w) for n, w in zip(NAMES, shipped)])}
+    variants = {"without the new signs": shipped, "with the new signs": np.array([tr.STARTING.get(n, w) for n, w in zip(NAMES, shipped)])}
     result = {}
     for vname, w in variants.items():
         for gname in GUARDS:

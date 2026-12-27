@@ -21,3 +21,14 @@
 
 ## Rule
 - The kinds above may not be changed after this file is committed.
+
+## What it judges (added before recording)
+- One change: signs for faults that move no reading far, and a moment for them where there is no alert.
+  - From the requests: a request asks others more than before, requests stand still far longer than ever, requests fail at several askers right after one service answered (`secant_court/paths.py`).
+  - From the logs: a service writes far more without reporting trouble (`secant_court/said.py`). A line that says how often it was written keeps that number (`ingest/anything/assemble.py`).
+  - From the readings: memory or disk that is never given back, more processor time for one request (`secant_court/telemetry.py`, `signs.py`).
+  - What one service causes at another is counted for the first one. A clear rise of a reading is never overruled by these signs, and none of them alone makes an answer certain.
+  - Without an alert, the moment from which such a sign is seen best is taken as the start (`secant_court/detect.py`).
+- The older weights are unchanged. The new ones were learned by `SECANT_RESEARCH/benchmarking/train_quiet_signs.py` from the opened tests (seeds below 7000) and the public recordings: `SECANT_RESEARCH/reports/quiet_signs.json`.
+- The code before the change is 3ac9ccf. The change is frozen at the commit that adds this section.
+- **Known to the designer:** the four brand-new kinds were chosen, and their code read, before the change was made. No recording of them existed, and no limit was set with them in mind. So the test shows whether the signs carry over to faults they were not built on. It doesn't show how Secant does on faults its designer never heard of.
