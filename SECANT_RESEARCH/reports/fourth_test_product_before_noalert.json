@@ -1,0 +1,1265 @@
+{
+ "result": {
+  "A known kinds": {
+   "cases": 56,
+   "right": 0,
+   "named_and_wrong": 0,
+   "nothing_named": 56,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "kinds studied after an earlier test": {
+   "cases": 7,
+   "right": 0,
+   "named_and_wrong": 0,
+   "nothing_named": 7,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "C brand-new kinds": {
+   "cases": 28,
+   "right": 0,
+   "named_and_wrong": 0,
+   "nothing_named": 28,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "healthy": {
+   "cases": 14,
+   "right": 0,
+   "named_and_wrong": 0,
+   "nothing_named": 14,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "by kind": {
+   "bug": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "connection_churn": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "crashes": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "creeping_delay": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "fan_out": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "gc_pauses": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "hangs_some": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "lock": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "memory_leak": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "nothing": {
+    "cases": 14,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "refuses": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "slow": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "stopped": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "wrong_key": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   }
+  }
+ },
+ "cases": [
+  {
+   "case": "s4000_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4001_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4002_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4003_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4004_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4005_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4006_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4007_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4008_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4009_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4010_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4011_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4012_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4013_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4014_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4015_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4016_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4017_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4018_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4019_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4020_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4021_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4022_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4023_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4024_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4025_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4026_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4027_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4028_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4029_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4030_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4031_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4032_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4033_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4034_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4035_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4036_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4037_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4038_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4039_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4040_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4041_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4042_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4043_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4044_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4045_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4046_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4047_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4048_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4049_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4050_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4051_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4052_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4053_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4054_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4055_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4056_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4057_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4058_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4059_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4060_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4061_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4062_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4063_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4064_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4065_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4066_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4067_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4068_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4069_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4070_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4071_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4072_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4073_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4074_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4075_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4076_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4077_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4078_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4079_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4080_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4081_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4082_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4083_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4084_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4085_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4086_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4087_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4088_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4089_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4090_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4091_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4092_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4093_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4094_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4095_gc_pauses",
+   "kind": "gc_pauses",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4096_creeping_delay",
+   "kind": "creeping_delay",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4097_fan_out",
+   "kind": "fan_out",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4098_connection_churn",
+   "kind": "connection_churn",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4099_hangs_some",
+   "kind": "hangs_some",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4100_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4101_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4102_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4103_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  },
+  {
+   "case": "s4104_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "sure": false
+  }
+ ]
+}

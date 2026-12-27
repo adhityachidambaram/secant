@@ -123,10 +123,29 @@ def _hold_court(case: Case) -> dict:
     return pkg
 
 
+def along_the_calls(order: list[str], root: str | None, edges: list[tuple[str, str, int]]) -> list[str]:
+    """The chain from the named service out to those that wait on it: first its askers, then theirs, as the requests show who asks whom.
+    Services that moved but are no asker of anything before them keep their order by time, after the others. Without requests the order stays by time."""
+    if not root or not edges or root not in order:
+        return order
+    askers: dict[str, list[str]] = {}
+    for a, b, _ in edges:
+        askers.setdefault(b, []).append(a)
+    chain, todo, moved = [root], [root], set(order)
+    while todo:
+        for a in askers.get(todo.pop(0), []):
+            if a in moved and a not in chain:
+                chain.append(a)
+                todo.append(a)
+    return chain + [n for n in order if n not in chain]
+
+
 def _point_to_the_place(case: Case) -> dict:
     finding, order = look(case)
     pkg = _assemble(case, finding, {}, None)
-    graph = [dict(asker=a, asked=b, requests=n) for a, b, n in calls_between(case.b.spans)]
+    edges = calls_between(case.b.spans)
+    graph = [dict(asker=a, asked=b, requests=n) for a, b, n in edges]
+    order = along_the_calls(order, finding.root.target if finding.root else None, edges)
     return {**pkg, "causal_chain": order, "blast_radius": [n for n in order if finding.root and n != finding.root.target], "first_affected": order[0] if order else case.node, "dependency_graph": graph}
 
 
