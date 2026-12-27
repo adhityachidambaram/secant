@@ -1,0 +1,209 @@
+{
+ "run": "s18058_busy",
+ "kind": "busy",
+ "seed": 18058,
+ "part": "cloud test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "archive",
+   "billing",
+   "tariffs",
+   "mailer",
+   "planner",
+   "coupons",
+   "media",
+   "claims",
+   "fares",
+   "index"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "fares": [],
+   "index": []
+  },
+  "roles": {
+   "archive": "front",
+   "billing": "middle",
+   "tariffs": "middle",
+   "mailer": "middle",
+   "planner": "middle",
+   "coupons": "middle",
+   "media": "middle",
+   "claims": "middle",
+   "fares": "store",
+   "index": "store"
+  },
+  "says": {
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.09,
+ "fault_on": 1798360471.316,
+ "fault_off": 1798360487.316,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8058_busy"
+}

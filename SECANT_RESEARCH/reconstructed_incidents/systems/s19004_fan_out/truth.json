@@ -1,0 +1,166 @@
+{
+ "run": "s19004_fan_out",
+ "kind": "fan_out",
+ "seed": 19004,
+ "part": "cloud test 9",
+ "node": "meters",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "tax",
+   "meters",
+   "customs",
+   "fraud",
+   "session",
+   "calendar",
+   "checkin"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "checkin": []
+  },
+  "roles": {
+   "tax": "front",
+   "meters": "middle",
+   "customs": "middle",
+   "fraud": "middle",
+   "session": "middle",
+   "calendar": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.27,
+ "fault_on": 1798361922.454,
+ "fault_off": 1798361938.454,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9004_fan_out"
+}

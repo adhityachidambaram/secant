@@ -1,0 +1,236 @@
+{
+ "run": "s19090_bug",
+ "kind": "bug",
+ "seed": 19090,
+ "part": "cloud test 9",
+ "node": "readings",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7926773968761709,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "planner",
+   "luggage",
+   "seats",
+   "suggestions",
+   "customs",
+   "media",
+   "billing",
+   "readings",
+   "fares"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "billing": [],
+   "readings": [],
+   "fares": []
+  },
+  "roles": {
+   "fraud": "front",
+   "planner": "middle",
+   "luggage": "middle",
+   "seats": "middle",
+   "suggestions": "middle",
+   "customs": "middle",
+   "media": "middle",
+   "billing": "store",
+   "readings": "partner",
+   "fares": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.83,
+ "fault_on": 1798362518.322,
+ "fault_off": 1798362534.322,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9090_bug"
+}

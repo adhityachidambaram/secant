@@ -1,0 +1,136 @@
+{
+ "run": "s18110_bug",
+ "kind": "bug",
+ "seed": 18110,
+ "part": "cloud test 8",
+ "node": "meters",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.4155406690642347,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "returns",
+   "calendar",
+   "geo",
+   "tariffs",
+   "mailer",
+   "policies",
+   "meters"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "policies",
+     0.6,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "mailer": [],
+   "policies": [],
+   "meters": []
+  },
+  "roles": {
+   "returns": "front",
+   "calendar": "middle",
+   "geo": "middle",
+   "tariffs": "middle",
+   "mailer": "store",
+   "policies": "partner",
+   "meters": "store"
+  },
+  "says": {
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.92,
+ "fault_on": 1798360828.134,
+ "fault_off": 1798360844.134,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8110_bug"
+}

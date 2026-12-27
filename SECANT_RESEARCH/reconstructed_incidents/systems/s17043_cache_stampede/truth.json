@@ -1,0 +1,175 @@
+{
+ "run": "s17043_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 17043,
+ "part": "cloud test 7",
+ "node": "returns",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 4.0
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "returns",
+   "media",
+   "index",
+   "currency",
+   "planner",
+   "translate",
+   "calendar"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "translate": [],
+   "calendar": []
+  },
+  "roles": {
+   "ledger": "front",
+   "returns": "middle",
+   "media": "middle",
+   "index": "middle",
+   "currency": "middle",
+   "planner": "store",
+   "translate": "partner",
+   "calendar": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.24,
+ "fault_on": 1798358489.205,
+ "fault_off": 1798358505.205,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7043_cache_stampede"
+}

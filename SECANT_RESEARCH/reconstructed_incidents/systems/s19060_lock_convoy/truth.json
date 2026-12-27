@@ -1,0 +1,221 @@
+{
+ "run": "s19060_lock_convoy",
+ "kind": "lock_convoy",
+ "seed": 19060,
+ "part": "cloud test 9",
+ "node": "coupons",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "convoy": 0.45737968495508197,
+  "convoy_hold": 0.039989228801596
+ },
+ "system": {
+  "names": [
+   "documents",
+   "readings",
+   "returns",
+   "policies",
+   "settlement",
+   "ledger",
+   "courier",
+   "coupons",
+   "fraud",
+   "wishlist"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "fraud": [],
+   "wishlist": []
+  },
+  "roles": {
+   "documents": "front",
+   "readings": "middle",
+   "returns": "middle",
+   "policies": "middle",
+   "settlement": "middle",
+   "ledger": "middle",
+   "courier": "middle",
+   "coupons": "store",
+   "fraud": "partner",
+   "wishlist": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.69,
+ "fault_on": 1798362318.733,
+ "fault_off": 1798362334.733,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9060_lock_convoy"
+}

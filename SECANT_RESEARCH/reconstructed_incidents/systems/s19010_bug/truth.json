@@ -1,0 +1,222 @@
+{
+ "run": "s19010_bug",
+ "kind": "bug",
+ "seed": 19010,
+ "part": "cloud test 9",
+ "node": "reviews",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7895698574554391,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "identity",
+   "loyalty",
+   "reviews",
+   "index",
+   "translate",
+   "reports",
+   "ledger",
+   "billing",
+   "tokens"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "tokens": []
+  },
+  "roles": {
+   "coupons": "front",
+   "identity": "middle",
+   "loyalty": "middle",
+   "reviews": "middle",
+   "index": "middle",
+   "translate": "middle",
+   "reports": "middle",
+   "ledger": "middle",
+   "billing": "store",
+   "tokens": "store"
+  },
+  "says": {
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.07,
+ "fault_on": 1798361962.607,
+ "fault_off": 1798361978.607,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9010_bug"
+}

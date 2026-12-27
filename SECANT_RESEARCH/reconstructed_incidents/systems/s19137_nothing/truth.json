@@ -1,0 +1,244 @@
+{
+ "run": "s19137_nothing",
+ "kind": "nothing",
+ "seed": 19137,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "rates",
+   "fares",
+   "currency",
+   "mailer",
+   "luggage",
+   "customs",
+   "search",
+   "warehouse",
+   "reviews",
+   "documents",
+   "basket"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [],
+   "basket": []
+  },
+  "roles": {
+   "rates": "front",
+   "fares": "middle",
+   "currency": "middle",
+   "mailer": "middle",
+   "luggage": "middle",
+   "customs": "middle",
+   "search": "middle",
+   "warehouse": "middle",
+   "reviews": "middle",
+   "documents": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.49,
+ "fault_on": 1798362807.596,
+ "fault_off": 1798362823.596,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9137_nothing"
+}

@@ -1,0 +1,196 @@
+{
+ "run": "s17003_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 17003,
+ "part": "cloud test 7",
+ "node": "courier",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 3.0
+ },
+ "system": {
+  "names": [
+   "index",
+   "partner",
+   "archive",
+   "courier",
+   "billing",
+   "settlement",
+   "reviews",
+   "suggestions",
+   "audit"
+  ],
+  "calls": {
+   "index": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "audit": []
+  },
+  "roles": {
+   "index": "front",
+   "partner": "middle",
+   "archive": "middle",
+   "courier": "middle",
+   "billing": "middle",
+   "settlement": "middle",
+   "reviews": "middle",
+   "suggestions": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.88,
+ "fault_on": 1798358211.082,
+ "fault_off": 1798358227.082,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7003_cache_stampede"
+}

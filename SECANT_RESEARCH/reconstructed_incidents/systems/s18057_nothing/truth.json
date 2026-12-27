@@ -1,0 +1,203 @@
+{
+ "run": "s18057_nothing",
+ "kind": "nothing",
+ "seed": 18057,
+ "part": "cloud test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "calendar",
+   "translate",
+   "pricing",
+   "audit",
+   "ledger",
+   "identity",
+   "ranking",
+   "wishlist",
+   "claims",
+   "policies"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "claims": [],
+   "policies": []
+  },
+  "roles": {
+   "calendar": "front",
+   "translate": "middle",
+   "pricing": "middle",
+   "audit": "middle",
+   "ledger": "middle",
+   "identity": "middle",
+   "ranking": "middle",
+   "wishlist": "store",
+   "claims": "partner",
+   "policies": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.01,
+ "fault_on": 1798360469.234,
+ "fault_off": 1798360485.234,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8057_nothing"
+}

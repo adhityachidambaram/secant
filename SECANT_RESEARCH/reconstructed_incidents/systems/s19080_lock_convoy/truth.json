@@ -1,0 +1,221 @@
+{
+ "run": "s19080_lock_convoy",
+ "kind": "lock_convoy",
+ "seed": 19080,
+ "part": "cloud test 9",
+ "node": "warehouse",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "convoy": 0.531174221673231,
+  "convoy_hold": 0.020448255970192706
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "customs",
+   "billing",
+   "loyalty",
+   "calendar",
+   "tokens",
+   "warehouse",
+   "checkin",
+   "planner",
+   "returns",
+   "session"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     0.6,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "returns": [],
+   "session": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "customs": "middle",
+   "billing": "middle",
+   "loyalty": "middle",
+   "calendar": "middle",
+   "tokens": "middle",
+   "warehouse": "middle",
+   "checkin": "middle",
+   "planner": "store",
+   "returns": "partner",
+   "session": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.93,
+ "fault_on": 1798362441.364,
+ "fault_off": 1798362457.364,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9080_lock_convoy"
+}

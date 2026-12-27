@@ -1,0 +1,145 @@
+{
+ "run": "s19121_stale_config",
+ "kind": "stale_config",
+ "seed": 19121,
+ "part": "cloud test 9",
+ "node": "coupons",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "reparse": 60000
+ },
+ "system": {
+  "names": [
+   "profile",
+   "coupons",
+   "planner",
+   "mailer",
+   "currency",
+   "archive",
+   "feed"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "currency": [],
+   "archive": [],
+   "feed": []
+  },
+  "roles": {
+   "profile": "front",
+   "coupons": "middle",
+   "planner": "middle",
+   "mailer": "middle",
+   "currency": "store",
+   "archive": "partner",
+   "feed": "partner"
+  },
+  "says": {
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.93,
+ "fault_on": 1798362719.401,
+ "fault_off": 1798362735.401,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9121_stale_config"
+}

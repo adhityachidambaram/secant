@@ -1,0 +1,164 @@
+{
+ "run": "s17078_busy",
+ "kind": "busy",
+ "seed": 17078,
+ "part": "cloud test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "rates",
+   "suggestions",
+   "notify",
+   "mailer",
+   "reports",
+   "inventory",
+   "policies"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "policies",
+     0.6,
+     2
+    ]
+   ],
+   "inventory": [],
+   "policies": []
+  },
+  "roles": {
+   "rates": "front",
+   "suggestions": "middle",
+   "notify": "middle",
+   "mailer": "middle",
+   "reports": "middle",
+   "inventory": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.14,
+ "fault_on": 1798358727.139,
+ "fault_off": 1798358743.139,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7078_busy"
+}

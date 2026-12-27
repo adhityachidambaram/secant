@@ -1,0 +1,178 @@
+{
+ "run": "s19056_nothing",
+ "kind": "nothing",
+ "seed": 19056,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "suggestions",
+   "notify",
+   "coupons",
+   "wishlist",
+   "readings",
+   "shipping",
+   "profile",
+   "identity"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "shipping": [],
+   "profile": [],
+   "identity": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "notify": "middle",
+   "coupons": "middle",
+   "wishlist": "middle",
+   "readings": "middle",
+   "shipping": "store",
+   "profile": "partner",
+   "identity": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.11,
+ "fault_on": 1798362280.264,
+ "fault_off": 1798362296.264,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9056_nothing"
+}

@@ -1,0 +1,205 @@
+{
+ "run": "s19108_slow",
+ "kind": "slow",
+ "seed": 19108,
+ "part": "cloud test 9",
+ "node": "suggestions",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.19535987476341873
+ },
+ "system": {
+  "names": [
+   "search",
+   "suggestions",
+   "wishlist",
+   "reports",
+   "warehouse",
+   "readings",
+   "notify",
+   "documents",
+   "coupons"
+  ],
+  "calls": {
+   "search": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "documents": [],
+   "coupons": []
+  },
+  "roles": {
+   "search": "front",
+   "suggestions": "middle",
+   "wishlist": "middle",
+   "reports": "middle",
+   "warehouse": "middle",
+   "readings": "middle",
+   "notify": "store",
+   "documents": "partner",
+   "coupons": "store"
+  },
+  "says": {
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.94,
+ "fault_on": 1798362637.264,
+ "fault_off": 1798362653.264,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9108_slow"
+}

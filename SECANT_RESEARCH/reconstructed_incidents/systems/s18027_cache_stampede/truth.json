@@ -1,0 +1,161 @@
+{
+ "run": "s18027_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 18027,
+ "part": "cloud test 8",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 3.0
+ },
+ "system": {
+  "names": [
+   "identity",
+   "checkin",
+   "index",
+   "geo",
+   "invoice",
+   "reviews",
+   "session"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "session": []
+  },
+  "roles": {
+   "identity": "front",
+   "checkin": "middle",
+   "index": "middle",
+   "geo": "middle",
+   "invoice": "middle",
+   "reviews": "store",
+   "session": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.84,
+ "fault_on": 1798360268.461,
+ "fault_off": 1798360284.461,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8027_cache_stampede"
+}

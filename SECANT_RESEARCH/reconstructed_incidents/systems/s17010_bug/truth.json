@@ -1,0 +1,226 @@
+{
+ "run": "s17010_bug",
+ "kind": "bug",
+ "seed": 17010,
+ "part": "cloud test 7",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.5598596429446439,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "reports",
+   "luggage",
+   "notify",
+   "courier",
+   "meters",
+   "seats",
+   "billing",
+   "invoice",
+   "currency"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "notify",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [],
+   "invoice": [],
+   "currency": []
+  },
+  "roles": {
+   "ledger": "front",
+   "reports": "middle",
+   "luggage": "middle",
+   "notify": "middle",
+   "courier": "middle",
+   "meters": "middle",
+   "seats": "middle",
+   "billing": "store",
+   "invoice": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.62,
+ "fault_on": 1798358251.689,
+ "fault_off": 1798358267.689,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7010_bug"
+}

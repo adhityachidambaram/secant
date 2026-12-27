@@ -1,0 +1,225 @@
+{
+ "run": "s17132_crashes",
+ "kind": "crashes",
+ "seed": 17132,
+ "part": "cloud test 7",
+ "node": "readings",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.18782942229740462
+ },
+ "system": {
+  "names": [
+   "search",
+   "customs",
+   "media",
+   "loyalty",
+   "tokens",
+   "settlement",
+   "coupons",
+   "tickets",
+   "index",
+   "readings"
+  ],
+  "calls": {
+   "search": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [],
+   "index": [],
+   "readings": []
+  },
+  "roles": {
+   "search": "front",
+   "customs": "middle",
+   "media": "middle",
+   "loyalty": "middle",
+   "tokens": "middle",
+   "settlement": "middle",
+   "coupons": "middle",
+   "tickets": "store",
+   "index": "partner",
+   "readings": "store"
+  },
+  "says": {
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.96,
+ "fault_on": 1798359085.727,
+ "fault_off": 1798359101.727,
+ "surge": 1,
+ "restarts": 57,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7132_crashes"
+}

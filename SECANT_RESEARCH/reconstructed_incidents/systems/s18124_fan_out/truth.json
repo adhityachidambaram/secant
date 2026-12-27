@@ -1,0 +1,146 @@
+{
+ "run": "s18124_fan_out",
+ "kind": "fan_out",
+ "seed": 18124,
+ "part": "cloud test 8",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "stream",
+   "reviews",
+   "feed",
+   "courier",
+   "tokens",
+   "warehouse",
+   "policies"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [],
+   "policies": []
+  },
+  "roles": {
+   "stream": "front",
+   "reviews": "middle",
+   "feed": "middle",
+   "courier": "middle",
+   "tokens": "middle",
+   "warehouse": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.79,
+ "fault_on": 1798360909.665,
+ "fault_off": 1798360925.665,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8124_fan_out"
+}

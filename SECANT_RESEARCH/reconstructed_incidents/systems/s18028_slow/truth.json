@@ -1,0 +1,195 @@
+{
+ "run": "s18028_slow",
+ "kind": "slow",
+ "seed": 18028,
+ "part": "cloud test 8",
+ "node": "currency",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.38304368163696334
+ },
+ "system": {
+  "names": [
+   "feed",
+   "fraud",
+   "loyalty",
+   "reviews",
+   "seats",
+   "settlement",
+   "currency",
+   "tariffs",
+   "ranking"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [],
+   "tariffs": [],
+   "ranking": []
+  },
+  "roles": {
+   "feed": "front",
+   "fraud": "middle",
+   "loyalty": "middle",
+   "reviews": "middle",
+   "seats": "middle",
+   "settlement": "middle",
+   "currency": "store",
+   "tariffs": "partner",
+   "ranking": "store"
+  },
+  "says": {
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.85,
+ "fault_on": 1798360272.673,
+ "fault_off": 1798360288.673,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8028_slow"
+}

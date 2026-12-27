@@ -1,0 +1,200 @@
+{
+ "run": "s19125_connection_churn",
+ "kind": "connection_churn",
+ "seed": 19125,
+ "part": "cloud test 9",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "currency",
+   "mailer",
+   "feed",
+   "reports",
+   "planner",
+   "coupons",
+   "partner",
+   "media",
+   "billing",
+   "meters"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "media": [],
+   "billing": [],
+   "meters": []
+  },
+  "roles": {
+   "currency": "front",
+   "mailer": "middle",
+   "feed": "middle",
+   "reports": "middle",
+   "planner": "middle",
+   "coupons": "middle",
+   "partner": "middle",
+   "media": "store",
+   "billing": "store",
+   "meters": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.86,
+ "fault_on": 1798362727.41,
+ "fault_off": 1798362743.41,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9125_connection_churn"
+}

@@ -1,0 +1,262 @@
+{
+ "run": "s19070_bug",
+ "kind": "bug",
+ "seed": 19070,
+ "part": "cloud test 9",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7843513900516754,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "seats",
+   "fares",
+   "invoice",
+   "settlement",
+   "partner",
+   "documents",
+   "translate",
+   "inventory",
+   "calendar",
+   "identity",
+   "luggage"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "luggage": []
+  },
+  "roles": {
+   "seats": "front",
+   "fares": "middle",
+   "invoice": "middle",
+   "settlement": "middle",
+   "partner": "middle",
+   "documents": "middle",
+   "translate": "middle",
+   "inventory": "middle",
+   "calendar": "middle",
+   "identity": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.13,
+ "fault_on": 1798362366.277,
+ "fault_off": 1798362382.277,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9070_bug"
+}

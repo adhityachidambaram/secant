@@ -1,0 +1,244 @@
+{
+ "run": "s19077_nothing",
+ "kind": "nothing",
+ "seed": 19077,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "search",
+   "feed",
+   "tickets",
+   "rates",
+   "pricing",
+   "settlement",
+   "inventory",
+   "currency",
+   "stream",
+   "luggage",
+   "seats"
+  ],
+  "calls": {
+   "search": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "luggage": [],
+   "seats": []
+  },
+  "roles": {
+   "search": "front",
+   "feed": "middle",
+   "tickets": "middle",
+   "rates": "middle",
+   "pricing": "middle",
+   "settlement": "middle",
+   "inventory": "middle",
+   "currency": "middle",
+   "stream": "middle",
+   "luggage": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.74,
+ "fault_on": 1798362408.39,
+ "fault_off": 1798362424.39,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9077_nothing"
+}

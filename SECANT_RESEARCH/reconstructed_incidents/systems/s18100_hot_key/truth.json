@@ -1,0 +1,182 @@
+{
+ "run": "s18100_hot_key",
+ "kind": "hot_key",
+ "seed": 18100,
+ "part": "cloud test 8",
+ "node": "calendar",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hot": 6,
+  "hold": 0.35113708340735783
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "suggestions",
+   "notify",
+   "shipping",
+   "tokens",
+   "claims",
+   "calendar",
+   "reports"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "calendar",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [],
+   "reports": []
+  },
+  "roles": {
+   "settlement": "front",
+   "suggestions": "middle",
+   "notify": "middle",
+   "shipping": "middle",
+   "tokens": "middle",
+   "claims": "middle",
+   "calendar": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.05,
+ "fault_on": 1798360749.394,
+ "fault_off": 1798360765.394,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8100_hot_key"
+}

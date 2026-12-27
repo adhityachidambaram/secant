@@ -1,0 +1,199 @@
+{
+ "run": "s19057_nothing",
+ "kind": "nothing",
+ "seed": 19057,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tokens",
+   "partner",
+   "archive",
+   "coupons",
+   "shipping",
+   "warehouse",
+   "billing",
+   "reviews",
+   "customs"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "reviews": [],
+   "customs": []
+  },
+  "roles": {
+   "tokens": "front",
+   "partner": "middle",
+   "archive": "middle",
+   "coupons": "middle",
+   "shipping": "middle",
+   "warehouse": "middle",
+   "billing": "middle",
+   "reviews": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.19,
+ "fault_on": 1798362285.127,
+ "fault_off": 1798362301.127,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9057_nothing"
+}

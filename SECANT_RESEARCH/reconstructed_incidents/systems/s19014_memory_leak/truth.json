@@ -1,0 +1,170 @@
+{
+ "run": "s19014_memory_leak",
+ "kind": "memory_leak",
+ "seed": 19014,
+ "part": "cloud test 9",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "documents",
+   "policies",
+   "audit",
+   "planner",
+   "coupons",
+   "mailer",
+   "readings"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "coupons": [],
+   "mailer": [],
+   "readings": []
+  },
+  "roles": {
+   "invoice": "front",
+   "documents": "middle",
+   "policies": "middle",
+   "audit": "middle",
+   "planner": "middle",
+   "coupons": "store",
+   "mailer": "partner",
+   "readings": "store"
+  },
+  "says": {
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.73,
+ "fault_on": 1798362002.082,
+ "fault_off": 1798362018.082,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9014_memory_leak"
+}

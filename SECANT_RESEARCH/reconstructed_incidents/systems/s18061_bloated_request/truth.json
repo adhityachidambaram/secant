@@ -1,0 +1,236 @@
+{
+ "run": "s18061_bloated_request",
+ "kind": "bloated_request",
+ "seed": 18061,
+ "part": "cloud test 8",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bloat": 4000000
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "pricing",
+   "returns",
+   "identity",
+   "feed",
+   "planner",
+   "ranking",
+   "seats",
+   "search",
+   "translate",
+   "documents"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "documents": []
+  },
+  "roles": {
+   "fraud": "front",
+   "pricing": "middle",
+   "returns": "middle",
+   "identity": "middle",
+   "feed": "middle",
+   "planner": "middle",
+   "ranking": "middle",
+   "seats": "middle",
+   "search": "middle",
+   "translate": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.53,
+ "fault_on": 1798360505.25,
+ "fault_off": 1798360521.25,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8061_bloated_request"
+}

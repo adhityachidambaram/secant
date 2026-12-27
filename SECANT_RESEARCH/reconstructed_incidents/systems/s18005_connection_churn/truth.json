@@ -1,0 +1,201 @@
+{
+ "run": "s18005_connection_churn",
+ "kind": "connection_churn",
+ "seed": 18005,
+ "part": "cloud test 8",
+ "node": "rates",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "ranking",
+   "loyalty",
+   "rates",
+   "basket",
+   "session",
+   "tokens",
+   "customs",
+   "tickets"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "customs": [],
+   "tickets": []
+  },
+  "roles": {
+   "checkin": "front",
+   "ranking": "middle",
+   "loyalty": "middle",
+   "rates": "middle",
+   "basket": "middle",
+   "session": "middle",
+   "tokens": "middle",
+   "customs": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.89,
+ "fault_on": 1798360107.615,
+ "fault_off": 1798360123.615,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8005_connection_churn"
+}

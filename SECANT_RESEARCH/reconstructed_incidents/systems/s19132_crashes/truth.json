@@ -1,0 +1,155 @@
+{
+ "run": "s19132_crashes",
+ "kind": "crashes",
+ "seed": 19132,
+ "part": "cloud test 9",
+ "node": "identity",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.29712404145575916
+ },
+ "system": {
+  "names": [
+   "rates",
+   "stream",
+   "fraud",
+   "identity",
+   "currency",
+   "ranking",
+   "claims"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [],
+   "ranking": [],
+   "claims": []
+  },
+  "roles": {
+   "rates": "front",
+   "stream": "middle",
+   "fraud": "middle",
+   "identity": "middle",
+   "currency": "store",
+   "ranking": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.17,
+ "fault_on": 1798362795.805,
+ "fault_off": 1798362811.805,
+ "surge": 1,
+ "restarts": 59,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9132_crashes"
+}

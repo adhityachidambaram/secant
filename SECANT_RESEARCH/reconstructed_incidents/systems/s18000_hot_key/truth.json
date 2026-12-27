@@ -1,0 +1,247 @@
+{
+ "run": "s18000_hot_key",
+ "kind": "hot_key",
+ "seed": 18000,
+ "part": "cloud test 8",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hot": 8,
+  "hold": 0.39833903299193285
+ },
+ "system": {
+  "names": [
+   "session",
+   "reports",
+   "meters",
+   "billing",
+   "planner",
+   "audit",
+   "index",
+   "reviews",
+   "currency",
+   "feed",
+   "wishlist"
+  ],
+  "calls": {
+   "session": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [],
+   "wishlist": []
+  },
+  "roles": {
+   "session": "front",
+   "reports": "middle",
+   "meters": "middle",
+   "billing": "middle",
+   "planner": "middle",
+   "audit": "middle",
+   "index": "middle",
+   "reviews": "middle",
+   "currency": "middle",
+   "feed": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.51,
+ "fault_on": 1798360107.6,
+ "fault_off": 1798360123.6,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8000_hot_key"
+}

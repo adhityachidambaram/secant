@@ -1,0 +1,211 @@
+{
+ "run": "s19092_crashes",
+ "kind": "crashes",
+ "seed": 19092,
+ "part": "cloud test 9",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.28847759270043777
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "shipping",
+   "ledger",
+   "settlement",
+   "fraud",
+   "session",
+   "invoice",
+   "mailer",
+   "geo"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "mailer": [],
+   "geo": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "shipping": "middle",
+   "ledger": "middle",
+   "settlement": "middle",
+   "fraud": "middle",
+   "session": "middle",
+   "invoice": "middle",
+   "mailer": "store",
+   "geo": "store"
+  },
+  "says": {
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.82,
+ "fault_on": 1798362520.725,
+ "fault_off": 1798362536.725,
+ "surge": 1,
+ "restarts": 53,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9092_crashes"
+}

@@ -1,0 +1,183 @@
+{
+ "run": "s19136_nothing",
+ "kind": "nothing",
+ "seed": 19136,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "feed",
+   "rates",
+   "fares",
+   "meters",
+   "session",
+   "checkin",
+   "calendar",
+   "tax",
+   "tokens"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "tax": [],
+   "tokens": []
+  },
+  "roles": {
+   "feed": "front",
+   "rates": "middle",
+   "fares": "middle",
+   "meters": "middle",
+   "session": "middle",
+   "checkin": "middle",
+   "calendar": "store",
+   "tax": "partner",
+   "tokens": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.04,
+ "fault_on": 1798362805.235,
+ "fault_off": 1798362821.235,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9136_nothing"
+}

@@ -1,0 +1,201 @@
+{
+ "run": "s17083_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 17083,
+ "part": "cloud test 7",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 3.0
+ },
+ "system": {
+  "names": [
+   "search",
+   "fares",
+   "invoice",
+   "readings",
+   "currency",
+   "fraud",
+   "reviews",
+   "claims",
+   "identity",
+   "courier"
+  ],
+  "calls": {
+   "search": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "identity": [],
+   "courier": []
+  },
+  "roles": {
+   "search": "front",
+   "fares": "middle",
+   "invoice": "middle",
+   "readings": "middle",
+   "currency": "middle",
+   "fraud": "middle",
+   "reviews": "middle",
+   "claims": "middle",
+   "identity": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.82,
+ "fault_on": 1798358738.677,
+ "fault_off": 1798358754.677,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7083_cache_stampede"
+}

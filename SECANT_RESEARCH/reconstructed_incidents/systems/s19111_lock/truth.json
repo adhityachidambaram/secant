@@ -1,0 +1,171 @@
+{
+ "run": "s19111_lock",
+ "kind": "lock",
+ "seed": 19111,
+ "part": "cloud test 9",
+ "node": "stream",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.395837725673486
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "tariffs",
+   "loyalty",
+   "courier",
+   "returns",
+   "mailer",
+   "stream",
+   "ranking"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "ranking": []
+  },
+  "roles": {
+   "fraud": "front",
+   "tariffs": "middle",
+   "loyalty": "middle",
+   "courier": "middle",
+   "returns": "middle",
+   "mailer": "middle",
+   "stream": "store",
+   "ranking": "store"
+  },
+  "says": {
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.31,
+ "fault_on": 1798362643.15,
+ "fault_off": 1798362659.15,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9111_lock"
+}

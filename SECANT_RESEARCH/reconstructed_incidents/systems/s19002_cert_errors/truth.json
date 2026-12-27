@@ -1,0 +1,240 @@
+{
+ "run": "s19002_cert_errors",
+ "kind": "cert_errors",
+ "seed": 19002,
+ "part": "cloud test 9",
+ "node": "shipping",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cert": 0.24814872060333443
+ },
+ "system": {
+  "names": [
+   "fares",
+   "geo",
+   "returns",
+   "identity",
+   "inventory",
+   "basket",
+   "reviews",
+   "tickets",
+   "ranking",
+   "suggestions",
+   "shipping"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "ranking": [],
+   "suggestions": [],
+   "shipping": []
+  },
+  "roles": {
+   "fares": "front",
+   "geo": "middle",
+   "returns": "middle",
+   "identity": "middle",
+   "inventory": "middle",
+   "basket": "middle",
+   "reviews": "middle",
+   "tickets": "middle",
+   "ranking": "store",
+   "suggestions": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.0,
+ "fault_on": 1798361922.37,
+ "fault_off": 1798361938.37,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9002_cert_errors"
+}

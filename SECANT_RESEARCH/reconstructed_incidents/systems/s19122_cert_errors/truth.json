@@ -1,0 +1,186 @@
+{
+ "run": "s19122_cert_errors",
+ "kind": "cert_errors",
+ "seed": 19122,
+ "part": "cloud test 9",
+ "node": "policies",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cert": 0.20001010769718489
+ },
+ "system": {
+  "names": [
+   "media",
+   "search",
+   "luggage",
+   "partner",
+   "customs",
+   "mailer",
+   "coupons",
+   "policies",
+   "tokens"
+  ],
+  "calls": {
+   "media": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [],
+   "tokens": []
+  },
+  "roles": {
+   "media": "front",
+   "search": "middle",
+   "luggage": "middle",
+   "partner": "middle",
+   "customs": "middle",
+   "mailer": "middle",
+   "coupons": "middle",
+   "policies": "store",
+   "tokens": "store"
+  },
+  "says": {
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.85,
+ "fault_on": 1798362721.391,
+ "fault_off": 1798362737.391,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9122_cert_errors"
+}

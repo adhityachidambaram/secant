@@ -1,0 +1,212 @@
+{
+ "run": "s18080_hot_key",
+ "kind": "hot_key",
+ "seed": 18080,
+ "part": "cloud test 8",
+ "node": "ledger",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hot": 6,
+  "hold": 0.2589691828391965
+ },
+ "system": {
+  "names": [
+   "seats",
+   "claims",
+   "reviews",
+   "currency",
+   "suggestions",
+   "warehouse",
+   "tariffs",
+   "planner",
+   "ledger",
+   "partner"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "ledger": [],
+   "partner": []
+  },
+  "roles": {
+   "seats": "front",
+   "claims": "middle",
+   "reviews": "middle",
+   "currency": "middle",
+   "suggestions": "middle",
+   "warehouse": "middle",
+   "tariffs": "middle",
+   "planner": "middle",
+   "ledger": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.88,
+ "fault_on": 1798360625.713,
+ "fault_off": 1798360641.713,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8080_hot_key"
+}

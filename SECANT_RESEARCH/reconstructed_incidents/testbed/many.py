@@ -9,7 +9,11 @@ What may be learned from and what is kept for the test is decided by the seed an
   seeds 5000 to 5999      the four of FIFTH, eight known kinds and healthy systems, for the fifth final test
   seeds 6000 to 6999      the four of SIXTH, the four of FOURTH, eight known kinds and healthy systems, for the sixth final test, opened on 27 December 2026
   seeds 7000 to 7999      the four of SEVENTH, the four of FOURTH, eight known kinds and healthy systems, for the seventh final test, opened on 27 December 2026
-  seeds from 8000 on      the four of EIGHTH, the four of SEVENTH, eight known kinds and healthy systems, for the eighth final test, opened on 27 December 2026
+  seeds 8000 to 8999      the four of EIGHTH, the four of SEVENTH, eight known kinds and healthy systems, for the eighth final test, opened on 27 December 2026
+  seeds 17000 to 17999    the cloud session's seventh test: the four of SEVENTH, the four of FOURTH, eight known kinds and healthy systems, opened on 27 December 2026
+  seeds 18000 to 18999    the cloud session's eighth test: the four of CLOUD_EIGHTH, four kinds missed by earlier tests, eight known kinds and healthy systems, opened on 27 December 2026
+  seeds 19000 to 19999    the cloud session's ninth test: the four of CLOUD_NINTH, the same four missed kinds, eight known kinds and healthy systems, opened on 27 December 2026
+  (the cloud session recorded its three tests as seeds 7000 to 9139 before this machine's seventh and eighth tests took those numbers; they are kept here as 17000 to 19139)
 
 python SECANT_RESEARCH/reconstructed_incidents/testbed/many.py --seeds 1-150 [--together 6]"""
 from __future__ import annotations
@@ -108,6 +112,19 @@ EIGHTH = {  # recorded from seed 8000 on for the eighth final test, as SECANT_RE
     "deadlocks": (STORE, 9, lambda r: dict(deadlock=r.uniform(0.2, 0.5), held=r.uniform(0.2, 0.5))),  # some writes block each other, wait and fail
     "cut_answers": (ANY, 9, lambda r: dict(cut=r.uniform(0.15, 0.4))),  # some answers break off before the content
 }
+CLOUD_EIGHTH = {  # the cloud session's eighth test, as SECANT_RESEARCH/cloud_eighth_test_plan.md wrote them down on 27 December 2026
+    "hot_key": (STORE, 9, lambda r: dict(hot=r.randrange(10), hold=r.uniform(0.2, 0.5))),  # one item in ten waits on a held row
+    "bloated_request": (CALLER, 9, lambda r: dict(bloat=r.choice([1, 2, 4]) * 1_000_000)),  # megabytes of request built for every call
+    "oom_restart": (ANY, 9, lambda r: dict(grow=r.choice([2, 3, 4]), limit=r.choice([60, 90]))),  # memory climbs until the service is killed, again and again
+    "write_errors": (STORE, 9, lambda r: dict(write_errors=r.uniform(0.3, 0.7))),  # some writes fail, reads work
+}
+CLOUD_NINTH = {  # the cloud session's ninth test, as SECANT_RESEARCH/cloud_ninth_test_plan.md wrote them down on 27 December 2026
+    "lock_convoy": (ANY, 9, lambda r: dict(convoy=r.uniform(0.3, 0.6), convoy_hold=r.uniform(0.02, 0.05))),  # requests queue on one shared lock
+    "stale_config": (ANY, 9, lambda r: dict(reparse=r.choice([20000, 40000, 60000]))),  # a large settings file parsed again on every request
+    "cert_errors": (ANY, 9, lambda r: dict(cert=r.uniform(0.2, 0.5))),  # some requests fail on an expired certificate
+    "queue_overflow": (ANY, 9, lambda r: dict(queue=2)),  # requests turned away when more than two are in progress
+}
+MISSED_EARLIER = ("fan_out", "connection_churn", "bad_rows", "cache_stampede")  # studied after the fourth, fifth and seventh tests opened
 SEEN_IN_TEST_3 = ("hangs_some",)
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")  # studied after the second test opened: on the third they are not new to the design
 KNOWN_IN_TEST_3 = ("slow", "refuses", "bug", "lock", "crashes", "stopped", "memory_leak", "wrong_key")
@@ -228,7 +245,7 @@ def sample(lab: Lab, name: str, seen: dict) -> tuple[dict, dict]:
 
 def one(kind: str, seed: int, base: int) -> str:
     rng = random.Random(f"system {seed} {kind}")
-    about, (where, klass, make) = draw(rng), (KINDS | NEW | THIRD | FOURTH | FIFTH | SIXTH | SEVENTH | EIGHTH)[kind]
+    about, (where, klass, make) = draw(rng), (KINDS | NEW | THIRD | FOURTH | FIFTH | SIXTH | SEVENTH | EIGHTH | CLOUD_EIGHTH | CLOUD_NINTH)[kind]
     names, roles, calls = about["names"], about["roles"], about["calls"]
     stores = [n for n in names if roles[n] == "store"]
     callers = [n for n in names if any(c[0] in stores for c in calls[n])] if kind == "wrong_key" else [n for n in names[1:] if calls[n]] or [names[0]]
@@ -289,7 +306,7 @@ def one(kind: str, seed: int, base: int) -> str:
         table.writerows(rows)
     for file, found in (("logs.jsonl", logs), ("traces.jsonl", spans)):
         (out / file).write_text("".join(json.dumps(x) + "\n" for x in found), encoding="utf-8", newline="\n")
-    truth = dict(run=out.name, kind=kind, seed=seed, part="test 8" if seed >= 8000 else "test 7" if seed >= 7000 else "test 6" if seed >= 6000 else "test 5" if seed >= 5000 else "test 4" if seed >= 4000 else "test 3" if seed >= 3000 else "test" if seed >= 2000 else "learn", node=node, role=roles.get(node), also=[], failure_class=klass, fault=shown, system={k: about[k] for k in ("names", "calls", "roles", "says")}, requests_per_second=round(usual, 2), fault_on=round(on, 3), fault_off=rows[-1]["time"] + 1,
+    truth = dict(run=out.name, kind=kind, seed=seed, part="cloud test 9" if seed >= 19000 else "cloud test 8" if seed >= 18000 else "cloud test 7" if seed >= 17000 else "test 8" if seed >= 8000 else "test 7" if seed >= 7000 else "test 6" if seed >= 6000 else "test 5" if seed >= 5000 else "test 4" if seed >= 4000 else "test 3" if seed >= 3000 else "test" if seed >= 2000 else "learn", node=node, role=roles.get(node), also=[], failure_class=klass, fault=shown, system={k: about[k] for k in ("names", "calls", "roles", "says")}, requests_per_second=round(usual, 2), fault_on=round(on, 3), fault_off=rows[-1]["time"] + 1,
                  surge=1.3 if kind == "busy" else 1, restarts=lab.restarts, samples=len(rows), measured=True, telemetry_provenance="measured on a drawn test system", evidence_level=5)
     (out / "truth.json").write_text(json.dumps(truth, indent=1), encoding="utf-8", newline="\n")
     return out.name
@@ -307,7 +324,7 @@ def main() -> None:
     first, last = map(int, a.seeds.split("-"))
     jobs: queue.Queue = queue.Queue()
     for s in range(first, last + 1):
-        kinds = (*EIGHTH, *SEVENTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 8000 else (*SEVENTH, *FOURTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 7000 else (*SIXTH, *FOURTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 6000 else (*FIFTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy") if s >= 5000 else (*FOURTH, *SEEN_IN_TEST_3, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 4000 else (*THIRD, *SEEN_IN_TEST_2, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 3000 else (*KINDS, *NEW) if s >= 2000 else tuple(KINDS) if s >= 1000 else LEARN
+        kinds = (*CLOUD_NINTH, *MISSED_EARLIER, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 19000 else (*CLOUD_EIGHTH, *MISSED_EARLIER, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 18000 else (*SEVENTH, *FOURTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 17000 else (*EIGHTH, *SEVENTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 8000 else (*SEVENTH, *FOURTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 7000 else (*SIXTH, *FOURTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy", "nothing") if s >= 6000 else (*FIFTH, *KNOWN_IN_TEST_3, "nothing", "nothing", "busy") if s >= 5000 else (*FOURTH, *SEEN_IN_TEST_3, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 4000 else (*THIRD, *SEEN_IN_TEST_2, *KNOWN_IN_TEST_3, "nothing", "nothing") if s >= 3000 else (*KINDS, *NEW) if s >= 2000 else tuple(KINDS) if s >= 1000 else LEARN
         if not (OUT / f"s{s:04d}_{kinds[s % len(kinds)]}" / "truth.json").exists():
             jobs.put((kinds[s % len(kinds)], s))
 

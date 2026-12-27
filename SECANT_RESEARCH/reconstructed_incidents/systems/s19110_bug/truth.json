@@ -1,0 +1,181 @@
+{
+ "run": "s19110_bug",
+ "kind": "bug",
+ "seed": 19110,
+ "part": "cloud test 9",
+ "node": "coupons",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7528304331860736,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "fares",
+   "meters",
+   "translate",
+   "courier",
+   "profile",
+   "tariffs",
+   "documents",
+   "coupons",
+   "tax"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "documents": [],
+   "coupons": [],
+   "tax": []
+  },
+  "roles": {
+   "fares": "front",
+   "meters": "middle",
+   "translate": "middle",
+   "courier": "middle",
+   "profile": "middle",
+   "tariffs": "middle",
+   "documents": "store",
+   "coupons": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.05,
+ "fault_on": 1798362642.086,
+ "fault_off": 1798362658.086,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9110_bug"
+}

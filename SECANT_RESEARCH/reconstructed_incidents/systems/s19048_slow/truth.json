@@ -1,0 +1,145 @@
+{
+ "run": "s19048_slow",
+ "kind": "slow",
+ "seed": 19048,
+ "part": "cloud test 9",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.28146265401896586
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "ledger",
+   "profile",
+   "tickets",
+   "planner",
+   "seats",
+   "feed"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "seats": [],
+   "feed": []
+  },
+  "roles": {
+   "ranking": "front",
+   "ledger": "middle",
+   "profile": "middle",
+   "tickets": "middle",
+   "planner": "store",
+   "seats": "partner",
+   "feed": "store"
+  },
+  "says": {
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.38,
+ "fault_on": 1798362239.323,
+ "fault_off": 1798362255.323,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9048_slow"
+}

@@ -1,0 +1,225 @@
+{
+ "run": "s19055_wrong_key",
+ "kind": "wrong_key",
+ "seed": 19055,
+ "part": "cloud test 9",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "tax",
+   "documents",
+   "ledger",
+   "checkin",
+   "shipping",
+   "archive",
+   "invoice",
+   "session",
+   "identity",
+   "tickets"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "session": [],
+   "identity": [],
+   "tickets": []
+  },
+  "roles": {
+   "tax": "front",
+   "documents": "middle",
+   "ledger": "middle",
+   "checkin": "middle",
+   "shipping": "middle",
+   "archive": "middle",
+   "invoice": "middle",
+   "session": "store",
+   "identity": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.1,
+ "fault_on": 1798362280.12,
+ "fault_off": 1798362296.12,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9055_wrong_key"
+}

@@ -1,0 +1,178 @@
+{
+ "run": "s19113_stopped",
+ "kind": "stopped",
+ "seed": 19113,
+ "part": "cloud test 9",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "identity",
+   "translate",
+   "tickets",
+   "feed",
+   "billing",
+   "seats",
+   "geo",
+   "shipping"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "seats": [],
+   "geo": [],
+   "shipping": []
+  },
+  "roles": {
+   "identity": "front",
+   "translate": "middle",
+   "tickets": "middle",
+   "feed": "middle",
+   "billing": "middle",
+   "seats": "store",
+   "geo": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.37,
+ "fault_on": 1798362648.123,
+ "fault_off": 1798362664.124,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9113_stopped"
+}

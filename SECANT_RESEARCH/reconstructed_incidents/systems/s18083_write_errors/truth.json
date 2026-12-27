@@ -1,0 +1,145 @@
+{
+ "run": "s18083_write_errors",
+ "kind": "write_errors",
+ "seed": 18083,
+ "part": "cloud test 8",
+ "node": "settlement",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "write_errors": 0.5343877929369201
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "fares",
+   "coupons",
+   "session",
+   "settlement",
+   "shipping",
+   "inventory"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "settlement": [],
+   "shipping": [],
+   "inventory": []
+  },
+  "roles": {
+   "reviews": "front",
+   "fares": "middle",
+   "coupons": "middle",
+   "session": "middle",
+   "settlement": "store",
+   "shipping": "partner",
+   "inventory": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.85,
+ "fault_on": 1798360631.66,
+ "fault_off": 1798360647.66,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8083_write_errors"
+}

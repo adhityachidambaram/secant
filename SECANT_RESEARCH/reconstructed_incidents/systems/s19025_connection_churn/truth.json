@@ -1,0 +1,181 @@
+{
+ "run": "s19025_connection_churn",
+ "kind": "connection_churn",
+ "seed": 19025,
+ "part": "cloud test 9",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "tickets",
+   "session",
+   "reports",
+   "documents",
+   "geo",
+   "tokens",
+   "customs"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "geo": [
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     3
+    ]
+   ],
+   "tokens": [],
+   "customs": []
+  },
+  "roles": {
+   "reviews": "front",
+   "tickets": "middle",
+   "session": "middle",
+   "reports": "middle",
+   "documents": "middle",
+   "geo": "middle",
+   "tokens": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.38,
+ "fault_on": 1798362081.272,
+ "fault_off": 1798362097.272,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9025_connection_churn"
+}

@@ -1,0 +1,208 @@
+{
+ "run": "s18093_stopped",
+ "kind": "stopped",
+ "seed": 18093,
+ "part": "cloud test 8",
+ "node": "geo",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "basket",
+   "customs",
+   "returns",
+   "documents",
+   "geo",
+   "planner",
+   "wishlist",
+   "profile",
+   "seats"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "profile": [],
+   "seats": []
+  },
+  "roles": {
+   "basket": "front",
+   "customs": "middle",
+   "returns": "middle",
+   "documents": "middle",
+   "geo": "middle",
+   "planner": "middle",
+   "wishlist": "store",
+   "profile": "partner",
+   "seats": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.69,
+ "fault_on": 1798360709.356,
+ "fault_off": 1798360725.356,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8093_stopped"
+}

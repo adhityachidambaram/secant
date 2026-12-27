@@ -1,0 +1,261 @@
+{
+ "run": "s17002_disk_slow",
+ "kind": "disk_slow",
+ "seed": 17002,
+ "part": "cloud test 7",
+ "node": "shipping",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.05743261738374884
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "mailer",
+   "invoice",
+   "tokens",
+   "index",
+   "feed",
+   "archive",
+   "checkin",
+   "planner",
+   "shipping",
+   "pricing"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [],
+   "pricing": []
+  },
+  "roles": {
+   "calendar": "front",
+   "mailer": "middle",
+   "invoice": "middle",
+   "tokens": "middle",
+   "index": "middle",
+   "feed": "middle",
+   "archive": "middle",
+   "checkin": "middle",
+   "planner": "middle",
+   "shipping": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.49,
+ "fault_on": 1798358211.286,
+ "fault_off": 1798358227.286,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7002_disk_slow"
+}

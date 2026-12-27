@@ -1,0 +1,181 @@
+{
+ "run": "s18024_fan_out",
+ "kind": "fan_out",
+ "seed": 18024,
+ "part": "cloud test 8",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "loyalty",
+   "invoice",
+   "customs",
+   "pricing",
+   "rates",
+   "seats",
+   "coupons",
+   "basket"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "coupons": [],
+   "basket": []
+  },
+  "roles": {
+   "ranking": "front",
+   "loyalty": "middle",
+   "invoice": "middle",
+   "customs": "middle",
+   "pricing": "middle",
+   "rates": "middle",
+   "seats": "middle",
+   "coupons": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.15,
+ "fault_on": 1798360266.486,
+ "fault_off": 1798360282.485,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8024_fan_out"
+}

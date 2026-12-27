@@ -1,0 +1,211 @@
+{
+ "run": "s18051_lock",
+ "kind": "lock",
+ "seed": 18051,
+ "part": "cloud test 8",
+ "node": "audit",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.45922452138567627
+ },
+ "system": {
+  "names": [
+   "meters",
+   "wishlist",
+   "profile",
+   "billing",
+   "ledger",
+   "partner",
+   "currency",
+   "audit",
+   "geo"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "audit": [],
+   "geo": []
+  },
+  "roles": {
+   "meters": "front",
+   "wishlist": "middle",
+   "profile": "middle",
+   "billing": "middle",
+   "ledger": "middle",
+   "partner": "middle",
+   "currency": "middle",
+   "audit": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.6,
+ "fault_on": 1798360427.422,
+ "fault_off": 1798360443.422,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8051_lock"
+}

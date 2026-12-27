@@ -1,0 +1,224 @@
+{
+ "run": "s17137_nothing",
+ "kind": "nothing",
+ "seed": 17137,
+ "part": "cloud test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "policies",
+   "calendar",
+   "profile",
+   "planner",
+   "session",
+   "invoice",
+   "media",
+   "tickets",
+   "billing",
+   "currency"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "currency": []
+  },
+  "roles": {
+   "policies": "front",
+   "calendar": "middle",
+   "profile": "middle",
+   "planner": "middle",
+   "session": "middle",
+   "invoice": "middle",
+   "media": "middle",
+   "tickets": "middle",
+   "billing": "store",
+   "currency": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.84,
+ "fault_on": 1798359101.144,
+ "fault_off": 1798359117.144,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7137_nothing"
+}

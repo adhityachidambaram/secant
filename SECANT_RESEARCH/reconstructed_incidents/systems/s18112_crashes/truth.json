@@ -1,0 +1,246 @@
+{
+ "run": "s18112_crashes",
+ "kind": "crashes",
+ "seed": 18112,
+ "part": "cloud test 8",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.06840552750738361
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "returns",
+   "rates",
+   "billing",
+   "invoice",
+   "search",
+   "calendar",
+   "coupons",
+   "inventory",
+   "tokens",
+   "warehouse"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "warehouse": []
+  },
+  "roles": {
+   "settlement": "front",
+   "returns": "middle",
+   "rates": "middle",
+   "billing": "middle",
+   "invoice": "middle",
+   "search": "middle",
+   "calendar": "middle",
+   "coupons": "middle",
+   "inventory": "middle",
+   "tokens": "store",
+   "warehouse": "store"
+  },
+  "says": {
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.23,
+ "fault_on": 1798360830.412,
+ "fault_off": 1798360846.412,
+ "surge": 1,
+ "restarts": 10,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8112_crashes"
+}

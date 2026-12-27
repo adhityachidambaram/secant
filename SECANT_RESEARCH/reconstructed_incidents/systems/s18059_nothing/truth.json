@@ -1,0 +1,234 @@
+{
+ "run": "s18059_nothing",
+ "kind": "nothing",
+ "seed": 18059,
+ "part": "cloud test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "rates",
+   "customs",
+   "returns",
+   "geo",
+   "profile",
+   "readings",
+   "stream",
+   "fares",
+   "wishlist",
+   "archive"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "geo": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [],
+   "archive": []
+  },
+  "roles": {
+   "rates": "front",
+   "customs": "middle",
+   "returns": "middle",
+   "geo": "middle",
+   "profile": "middle",
+   "readings": "middle",
+   "stream": "middle",
+   "fares": "middle",
+   "wishlist": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.16,
+ "fault_on": 1798360472.418,
+ "fault_off": 1798360488.418,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8059_nothing"
+}

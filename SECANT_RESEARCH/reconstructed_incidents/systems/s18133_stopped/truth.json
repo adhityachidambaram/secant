@@ -1,0 +1,169 @@
+{
+ "run": "s18133_stopped",
+ "kind": "stopped",
+ "seed": 18133,
+ "part": "cloud test 8",
+ "node": "warehouse",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "media",
+   "reports",
+   "feed",
+   "fraud",
+   "warehouse",
+   "seats",
+   "rates",
+   "mailer"
+  ],
+  "calls": {
+   "media": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "mailer": []
+  },
+  "roles": {
+   "media": "front",
+   "reports": "middle",
+   "feed": "middle",
+   "fraud": "middle",
+   "warehouse": "middle",
+   "seats": "middle",
+   "rates": "store",
+   "mailer": "store"
+  },
+  "says": {
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.63,
+ "fault_on": 1798360985.518,
+ "fault_off": 1798361001.518,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8133_stopped"
+}

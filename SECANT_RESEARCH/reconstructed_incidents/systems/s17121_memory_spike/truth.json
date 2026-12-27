@@ -1,0 +1,226 @@
+{
+ "run": "s17121_memory_spike",
+ "kind": "memory_spike",
+ "seed": 17121,
+ "part": "cloud test 7",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 31
+ },
+ "system": {
+  "names": [
+   "archive",
+   "media",
+   "warehouse",
+   "ranking",
+   "meters",
+   "checkin",
+   "claims",
+   "luggage",
+   "ledger",
+   "translate"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "ledger": [],
+   "translate": []
+  },
+  "roles": {
+   "archive": "front",
+   "media": "middle",
+   "warehouse": "middle",
+   "ranking": "middle",
+   "meters": "middle",
+   "checkin": "middle",
+   "claims": "middle",
+   "luggage": "middle",
+   "ledger": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.09,
+ "fault_on": 1798359008.002,
+ "fault_off": 1798359024.002,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7121_memory_spike"
+}

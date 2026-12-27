@@ -1,0 +1,209 @@
+{
+ "run": "s17098_busy",
+ "kind": "busy",
+ "seed": 17098,
+ "part": "cloud test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "loyalty",
+   "coupons",
+   "readings",
+   "fraud",
+   "audit",
+   "translate",
+   "courier",
+   "geo",
+   "documents"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "geo": [],
+   "documents": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "coupons": "middle",
+   "readings": "middle",
+   "fraud": "middle",
+   "audit": "middle",
+   "translate": "middle",
+   "courier": "middle",
+   "geo": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.84,
+ "fault_on": 1798358849.455,
+ "fault_off": 1798358865.455,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7098_busy"
+}

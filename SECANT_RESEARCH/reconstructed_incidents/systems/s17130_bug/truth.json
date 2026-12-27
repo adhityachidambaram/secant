@@ -1,0 +1,152 @@
+{
+ "run": "s17130_bug",
+ "kind": "bug",
+ "seed": 17130,
+ "part": "cloud test 7",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.7126594068021417,
+  "which": 0
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "planner",
+   "tax",
+   "meters",
+   "session",
+   "tariffs",
+   "documents"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [],
+   "documents": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "planner": "middle",
+   "tax": "middle",
+   "meters": "middle",
+   "session": "middle",
+   "tariffs": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.18,
+ "fault_on": 1798359054.342,
+ "fault_off": 1798359070.342,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7130_bug"
+}

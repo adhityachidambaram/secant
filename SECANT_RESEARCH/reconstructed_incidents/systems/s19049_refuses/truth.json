@@ -1,0 +1,160 @@
+{
+ "run": "s19049_refuses",
+ "kind": "refuses",
+ "seed": 19049,
+ "part": "cloud test 9",
+ "node": "policies",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6905547286949603
+ },
+ "system": {
+  "names": [
+   "profile",
+   "notify",
+   "calendar",
+   "customs",
+   "feed",
+   "policies",
+   "courier",
+   "translate"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "courier": [],
+   "translate": []
+  },
+  "roles": {
+   "profile": "front",
+   "notify": "middle",
+   "calendar": "middle",
+   "customs": "middle",
+   "feed": "middle",
+   "policies": "store",
+   "courier": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.39,
+ "fault_on": 1798362240.439,
+ "fault_off": 1798362256.439,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9049_refuses"
+}

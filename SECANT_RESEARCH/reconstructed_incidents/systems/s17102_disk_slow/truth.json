@@ -1,0 +1,201 @@
+{
+ "run": "s17102_disk_slow",
+ "kind": "disk_slow",
+ "seed": 17102,
+ "part": "cloud test 7",
+ "node": "pricing",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.08894607768793358
+ },
+ "system": {
+  "names": [
+   "billing",
+   "tickets",
+   "planner",
+   "inventory",
+   "fraud",
+   "profile",
+   "wishlist",
+   "pricing",
+   "reports"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [],
+   "reports": []
+  },
+  "roles": {
+   "billing": "front",
+   "tickets": "middle",
+   "planner": "middle",
+   "inventory": "middle",
+   "fraud": "middle",
+   "profile": "middle",
+   "wishlist": "middle",
+   "pricing": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.04,
+ "fault_on": 1798358885.742,
+ "fault_off": 1798358901.742,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7102_disk_slow"
+}

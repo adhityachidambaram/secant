@@ -1,0 +1,145 @@
+{
+ "run": "s18071_lock",
+ "kind": "lock",
+ "seed": 18071,
+ "part": "cloud test 8",
+ "node": "tokens",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.3327407565242879
+ },
+ "system": {
+  "names": [
+   "courier",
+   "pricing",
+   "planner",
+   "invoice",
+   "tokens",
+   "claims",
+   "wishlist"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "claims",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "tokens": [],
+   "claims": [],
+   "wishlist": []
+  },
+  "roles": {
+   "courier": "front",
+   "pricing": "middle",
+   "planner": "middle",
+   "invoice": "middle",
+   "tokens": "store",
+   "claims": "partner",
+   "wishlist": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.31,
+ "fault_on": 1798360551.628,
+ "fault_off": 1798360567.628,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8071_lock"
+}

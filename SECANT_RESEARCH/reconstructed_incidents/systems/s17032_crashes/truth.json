@@ -1,0 +1,205 @@
+{
+ "run": "s17032_crashes",
+ "kind": "crashes",
+ "seed": 17032,
+ "part": "cloud test 7",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.08377511025667535
+ },
+ "system": {
+  "names": [
+   "search",
+   "currency",
+   "stream",
+   "geo",
+   "planner",
+   "reports",
+   "inventory",
+   "wishlist",
+   "session",
+   "tokens"
+  ],
+  "calls": {
+   "search": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [],
+   "session": [],
+   "tokens": []
+  },
+  "roles": {
+   "search": "front",
+   "currency": "middle",
+   "stream": "middle",
+   "geo": "middle",
+   "planner": "middle",
+   "reports": "middle",
+   "inventory": "middle",
+   "wishlist": "store",
+   "session": "partner",
+   "tokens": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.73,
+ "fault_on": 1798358409.996,
+ "fault_off": 1798358425.996,
+ "surge": 1,
+ "restarts": 31,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7032_crashes"
+}

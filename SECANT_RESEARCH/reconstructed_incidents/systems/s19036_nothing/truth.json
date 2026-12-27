@@ -1,0 +1,179 @@
+{
+ "run": "s19036_nothing",
+ "kind": "nothing",
+ "seed": 19036,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "identity",
+   "tokens",
+   "billing",
+   "warehouse",
+   "seats",
+   "settlement",
+   "returns",
+   "inventory"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "returns": [],
+   "inventory": []
+  },
+  "roles": {
+   "identity": "front",
+   "tokens": "middle",
+   "billing": "middle",
+   "warehouse": "middle",
+   "seats": "middle",
+   "settlement": "middle",
+   "returns": "store",
+   "inventory": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.14,
+ "fault_on": 1798362160.098,
+ "fault_off": 1798362176.098,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9036_nothing"
+}

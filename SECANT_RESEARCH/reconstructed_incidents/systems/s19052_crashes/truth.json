@@ -1,0 +1,201 @@
+{
+ "run": "s19052_crashes",
+ "kind": "crashes",
+ "seed": 19052,
+ "part": "cloud test 9",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.058503835979668836
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "inventory",
+   "translate",
+   "archive",
+   "readings",
+   "invoice",
+   "geo",
+   "rates",
+   "documents"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [],
+   "documents": []
+  },
+  "roles": {
+   "checkin": "front",
+   "inventory": "middle",
+   "translate": "middle",
+   "archive": "middle",
+   "readings": "middle",
+   "invoice": "middle",
+   "geo": "middle",
+   "rates": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.25,
+ "fault_on": 1798362245.463,
+ "fault_off": 1798362261.463,
+ "surge": 1,
+ "restarts": 9,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9052_crashes"
+}

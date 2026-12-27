@@ -1,0 +1,191 @@
+{
+ "run": "s18070_bug",
+ "kind": "bug",
+ "seed": 18070,
+ "part": "cloud test 8",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.8443084824493492,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "index",
+   "session",
+   "settlement",
+   "customs",
+   "geo",
+   "profile",
+   "rates",
+   "tokens"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "rates": [],
+   "tokens": []
+  },
+  "roles": {
+   "ledger": "front",
+   "index": "middle",
+   "session": "middle",
+   "settlement": "middle",
+   "customs": "middle",
+   "geo": "middle",
+   "profile": "store",
+   "rates": "partner",
+   "tokens": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.95,
+ "fault_on": 1798360550.437,
+ "fault_off": 1798360566.437,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8070_bug"
+}

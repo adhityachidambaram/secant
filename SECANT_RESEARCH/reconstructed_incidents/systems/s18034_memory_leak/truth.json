@@ -1,0 +1,180 @@
+{
+ "run": "s18034_memory_leak",
+ "kind": "memory_leak",
+ "seed": 18034,
+ "part": "cloud test 8",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "reports",
+   "courier",
+   "documents",
+   "audit",
+   "notify",
+   "currency",
+   "coupons"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "notify": [],
+   "currency": [],
+   "coupons": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "reports": "middle",
+   "courier": "middle",
+   "documents": "middle",
+   "audit": "middle",
+   "notify": "store",
+   "currency": "store",
+   "coupons": "store"
+  },
+  "says": {
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.9,
+ "fault_on": 1798360312.584,
+ "fault_off": 1798360328.584,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8034_memory_leak"
+}

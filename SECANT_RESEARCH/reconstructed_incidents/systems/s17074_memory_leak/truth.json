@@ -1,0 +1,165 @@
+{
+ "run": "s17074_memory_leak",
+ "kind": "memory_leak",
+ "seed": 17074,
+ "part": "cloud test 7",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "suggestions",
+   "identity",
+   "profile",
+   "mailer",
+   "wishlist",
+   "ledger",
+   "basket"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "ledger": [],
+   "basket": []
+  },
+  "roles": {
+   "reviews": "front",
+   "suggestions": "middle",
+   "identity": "middle",
+   "profile": "middle",
+   "mailer": "middle",
+   "wishlist": "store",
+   "ledger": "partner",
+   "basket": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.72,
+ "fault_on": 1798358690.499,
+ "fault_off": 1798358706.499,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7074_memory_leak"
+}

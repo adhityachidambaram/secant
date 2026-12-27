@@ -1,0 +1,226 @@
+{
+ "run": "s17089_refuses",
+ "kind": "refuses",
+ "seed": 17089,
+ "part": "cloud test 7",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.4515705340296374
+ },
+ "system": {
+  "names": [
+   "seats",
+   "customs",
+   "geo",
+   "session",
+   "invoice",
+   "documents",
+   "index",
+   "planner",
+   "feed",
+   "courier"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "planner",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     0.6,
+     2
+    ]
+   ],
+   "feed": [],
+   "courier": []
+  },
+  "roles": {
+   "seats": "front",
+   "customs": "middle",
+   "geo": "middle",
+   "session": "middle",
+   "invoice": "middle",
+   "documents": "middle",
+   "index": "middle",
+   "planner": "middle",
+   "feed": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.71,
+ "fault_on": 1798358778.373,
+ "fault_off": 1798358794.373,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7089_refuses"
+}

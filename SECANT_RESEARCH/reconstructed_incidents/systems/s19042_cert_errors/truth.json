@@ -1,0 +1,245 @@
+{
+ "run": "s19042_cert_errors",
+ "kind": "cert_errors",
+ "seed": 19042,
+ "part": "cloud test 9",
+ "node": "meters",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cert": 0.42978704340045515
+ },
+ "system": {
+  "names": [
+   "documents",
+   "feed",
+   "calendar",
+   "reports",
+   "index",
+   "customs",
+   "tax",
+   "ranking",
+   "meters",
+   "tickets",
+   "audit"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "tickets": [],
+   "audit": []
+  },
+  "roles": {
+   "documents": "front",
+   "feed": "middle",
+   "calendar": "middle",
+   "reports": "middle",
+   "index": "middle",
+   "customs": "middle",
+   "tax": "middle",
+   "ranking": "middle",
+   "meters": "store",
+   "tickets": "partner",
+   "audit": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.0,
+ "fault_on": 1798362199.747,
+ "fault_off": 1798362215.747,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9042_cert_errors"
+}

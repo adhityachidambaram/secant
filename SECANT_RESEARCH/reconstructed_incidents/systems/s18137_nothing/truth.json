@@ -1,0 +1,199 @@
+{
+ "run": "s18137_nothing",
+ "kind": "nothing",
+ "seed": 18137,
+ "part": "cloud test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "feed",
+   "audit",
+   "translate",
+   "checkin",
+   "fares",
+   "billing",
+   "mailer",
+   "policies",
+   "invoice"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "invoice": []
+  },
+  "roles": {
+   "feed": "front",
+   "audit": "middle",
+   "translate": "middle",
+   "checkin": "middle",
+   "fares": "middle",
+   "billing": "middle",
+   "mailer": "middle",
+   "policies": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.45,
+ "fault_on": 1798360994.07,
+ "fault_off": 1798361010.07,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8137_nothing"
+}

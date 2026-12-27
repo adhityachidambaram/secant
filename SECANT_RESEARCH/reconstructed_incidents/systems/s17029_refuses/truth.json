@@ -1,0 +1,221 @@
+{
+ "run": "s17029_refuses",
+ "kind": "refuses",
+ "seed": 17029,
+ "part": "cloud test 7",
+ "node": "ranking",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5358875928795801
+ },
+ "system": {
+  "names": [
+   "tax",
+   "stream",
+   "rates",
+   "tickets",
+   "seats",
+   "search",
+   "fraud",
+   "tariffs",
+   "claims",
+   "ranking"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "claims": [],
+   "ranking": []
+  },
+  "roles": {
+   "tax": "front",
+   "stream": "middle",
+   "rates": "middle",
+   "tickets": "middle",
+   "seats": "middle",
+   "search": "middle",
+   "fraud": "middle",
+   "tariffs": "middle",
+   "claims": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.78,
+ "fault_on": 1798358376.673,
+ "fault_off": 1798358392.673,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7029_refuses"
+}

@@ -1,0 +1,146 @@
+{
+ "run": "s18045_connection_churn",
+ "kind": "connection_churn",
+ "seed": 18045,
+ "part": "cloud test 8",
+ "node": "audit",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "archive",
+   "fares",
+   "audit",
+   "basket",
+   "suggestions",
+   "shipping",
+   "ledger"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "shipping": [],
+   "ledger": []
+  },
+  "roles": {
+   "archive": "front",
+   "fares": "middle",
+   "audit": "middle",
+   "basket": "middle",
+   "suggestions": "middle",
+   "shipping": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.47,
+ "fault_on": 1798360387.831,
+ "fault_off": 1798360403.831,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8045_connection_churn"
+}

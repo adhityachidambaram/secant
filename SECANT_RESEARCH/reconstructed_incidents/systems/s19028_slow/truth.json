@@ -1,0 +1,231 @@
+{
+ "run": "s19028_slow",
+ "kind": "slow",
+ "seed": 19028,
+ "part": "cloud test 9",
+ "node": "tickets",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.22324852501077397
+ },
+ "system": {
+  "names": [
+   "geo",
+   "tickets",
+   "pricing",
+   "loyalty",
+   "mailer",
+   "notify",
+   "meters",
+   "documents",
+   "invoice",
+   "billing",
+   "profile"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "profile": []
+  },
+  "roles": {
+   "geo": "front",
+   "tickets": "middle",
+   "pricing": "middle",
+   "loyalty": "middle",
+   "mailer": "middle",
+   "notify": "middle",
+   "meters": "middle",
+   "documents": "middle",
+   "invoice": "middle",
+   "billing": "store",
+   "profile": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.34,
+ "fault_on": 1798362082.406,
+ "fault_off": 1798362098.41,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9028_slow"
+}

@@ -1,0 +1,225 @@
+{
+ "run": "s19112_crashes",
+ "kind": "crashes",
+ "seed": 19112,
+ "part": "cloud test 9",
+ "node": "claims",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.092544318674205
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "invoice",
+   "policies",
+   "claims",
+   "pricing",
+   "audit",
+   "profile",
+   "ranking",
+   "documents",
+   "luggage",
+   "fraud"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "documents": [],
+   "luggage": [],
+   "fraud": []
+  },
+  "roles": {
+   "inventory": "front",
+   "invoice": "middle",
+   "policies": "middle",
+   "claims": "middle",
+   "pricing": "middle",
+   "audit": "middle",
+   "profile": "middle",
+   "ranking": "middle",
+   "documents": "store",
+   "luggage": "partner",
+   "fraud": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.11,
+ "fault_on": 1798362646.598,
+ "fault_off": 1798362662.598,
+ "surge": 1,
+ "restarts": 41,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9112_crashes"
+}

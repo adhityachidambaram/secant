@@ -1,0 +1,230 @@
+{
+ "run": "s19008_slow",
+ "kind": "slow",
+ "seed": 19008,
+ "part": "cloud test 9",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.467030636871518
+ },
+ "system": {
+  "names": [
+   "identity",
+   "mailer",
+   "feed",
+   "settlement",
+   "coupons",
+   "translate",
+   "warehouse",
+   "loyalty",
+   "suggestions",
+   "basket"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "loyalty",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [],
+   "suggestions": [],
+   "basket": []
+  },
+  "roles": {
+   "identity": "front",
+   "mailer": "middle",
+   "feed": "middle",
+   "settlement": "middle",
+   "coupons": "middle",
+   "translate": "middle",
+   "warehouse": "middle",
+   "loyalty": "store",
+   "suggestions": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.44,
+ "fault_on": 1798361962.462,
+ "fault_off": 1798361978.462,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9008_slow"
+}

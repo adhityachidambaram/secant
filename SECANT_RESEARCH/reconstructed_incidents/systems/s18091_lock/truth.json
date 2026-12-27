@@ -1,0 +1,251 @@
+{
+ "run": "s18091_lock",
+ "kind": "lock",
+ "seed": 18091,
+ "part": "cloud test 8",
+ "node": "readings",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.37067544376127914
+ },
+ "system": {
+  "names": [
+   "courier",
+   "loyalty",
+   "stream",
+   "policies",
+   "tickets",
+   "coupons",
+   "ranking",
+   "wishlist",
+   "media",
+   "readings",
+   "returns"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "stream",
+     0.6,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "returns": []
+  },
+  "roles": {
+   "courier": "front",
+   "loyalty": "middle",
+   "stream": "middle",
+   "policies": "middle",
+   "tickets": "middle",
+   "coupons": "middle",
+   "ranking": "middle",
+   "wishlist": "middle",
+   "media": "middle",
+   "readings": "store",
+   "returns": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.74,
+ "fault_on": 1798360704.894,
+ "fault_off": 1798360720.894,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8091_lock"
+}

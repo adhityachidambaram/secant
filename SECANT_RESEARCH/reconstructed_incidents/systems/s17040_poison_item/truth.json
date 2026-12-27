@@ -1,0 +1,235 @@
+{
+ "run": "s17040_poison_item",
+ "kind": "poison_item",
+ "seed": 17040,
+ "part": "cloud test 7",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 21
+ },
+ "system": {
+  "names": [
+   "planner",
+   "mailer",
+   "claims",
+   "customs",
+   "meters",
+   "notify",
+   "checkin",
+   "suggestions",
+   "returns",
+   "invoice"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "returns": [],
+   "invoice": []
+  },
+  "roles": {
+   "planner": "front",
+   "mailer": "middle",
+   "claims": "middle",
+   "customs": "middle",
+   "meters": "middle",
+   "notify": "middle",
+   "checkin": "middle",
+   "suggestions": "store",
+   "returns": "partner",
+   "invoice": "store"
+  },
+  "says": {
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.94,
+ "fault_on": 1798358451.912,
+ "fault_off": 1798358467.912,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7040_poison_item"
+}

@@ -1,0 +1,160 @@
+{
+ "run": "s19081_stale_config",
+ "kind": "stale_config",
+ "seed": 19081,
+ "part": "cloud test 9",
+ "node": "stream",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "reparse": 20000
+ },
+ "system": {
+  "names": [
+   "courier",
+   "ledger",
+   "geo",
+   "suggestions",
+   "media",
+   "billing",
+   "wishlist",
+   "stream"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "billing": [],
+   "wishlist": [],
+   "stream": []
+  },
+  "roles": {
+   "courier": "front",
+   "ledger": "middle",
+   "geo": "middle",
+   "suggestions": "middle",
+   "media": "middle",
+   "billing": "store",
+   "wishlist": "partner",
+   "stream": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.92,
+ "fault_on": 1798362443.639,
+ "fault_off": 1798362459.639,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9081_stale_config"
+}

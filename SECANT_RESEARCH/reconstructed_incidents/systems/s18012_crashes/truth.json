@@ -1,0 +1,160 @@
+{
+ "run": "s18012_crashes",
+ "kind": "crashes",
+ "seed": 18012,
+ "part": "cloud test 8",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.12902157261746755
+ },
+ "system": {
+  "names": [
+   "rates",
+   "archive",
+   "basket",
+   "reviews",
+   "wishlist",
+   "suggestions",
+   "ranking"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "suggestions": [],
+   "ranking": []
+  },
+  "roles": {
+   "rates": "front",
+   "archive": "middle",
+   "basket": "middle",
+   "reviews": "middle",
+   "wishlist": "store",
+   "suggestions": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.96,
+ "fault_on": 1798360187.118,
+ "fault_off": 1798360203.118,
+ "surge": 1,
+ "restarts": 56,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8012_crashes"
+}

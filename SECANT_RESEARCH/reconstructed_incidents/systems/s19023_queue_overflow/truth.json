@@ -1,0 +1,220 @@
+{
+ "run": "s19023_queue_overflow",
+ "kind": "queue_overflow",
+ "seed": 19023,
+ "part": "cloud test 9",
+ "node": "seats",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "queue": 2
+ },
+ "system": {
+  "names": [
+   "customs",
+   "identity",
+   "reports",
+   "tickets",
+   "reviews",
+   "pricing",
+   "audit",
+   "feed",
+   "meters",
+   "suggestions",
+   "seats"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "suggestions": [],
+   "seats": []
+  },
+  "roles": {
+   "customs": "front",
+   "identity": "middle",
+   "reports": "middle",
+   "tickets": "middle",
+   "reviews": "middle",
+   "pricing": "middle",
+   "audit": "middle",
+   "feed": "middle",
+   "meters": "store",
+   "suggestions": "partner",
+   "seats": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.85,
+ "fault_on": 1798362046.908,
+ "fault_off": 1798362062.908,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9023_queue_overflow"
+}

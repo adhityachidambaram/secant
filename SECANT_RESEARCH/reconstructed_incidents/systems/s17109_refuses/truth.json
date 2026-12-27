@@ -1,0 +1,225 @@
+{
+ "run": "s17109_refuses",
+ "kind": "refuses",
+ "seed": 17109,
+ "part": "cloud test 7",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6411241710513792
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "search",
+   "mailer",
+   "billing",
+   "customs",
+   "geo",
+   "policies",
+   "translate",
+   "ranking",
+   "reports"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "translate",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "translate": [],
+   "ranking": [],
+   "reports": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "search": "middle",
+   "mailer": "middle",
+   "billing": "middle",
+   "customs": "middle",
+   "geo": "middle",
+   "policies": "middle",
+   "translate": "store",
+   "ranking": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.91,
+ "fault_on": 1798358928.467,
+ "fault_off": 1798358944.467,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7109_refuses"
+}

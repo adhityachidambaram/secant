@@ -1,0 +1,231 @@
+{
+ "run": "s18046_bad_rows",
+ "kind": "bad_rows",
+ "seed": 18046,
+ "part": "cloud test 8",
+ "node": "tokens",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.49036230043003254
+ },
+ "system": {
+  "names": [
+   "rates",
+   "partner",
+   "translate",
+   "shipping",
+   "seats",
+   "tax",
+   "ledger",
+   "fraud",
+   "customs",
+   "tokens",
+   "tariffs"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "tariffs": []
+  },
+  "roles": {
+   "rates": "front",
+   "partner": "middle",
+   "translate": "middle",
+   "shipping": "middle",
+   "seats": "middle",
+   "tax": "middle",
+   "ledger": "middle",
+   "fraud": "middle",
+   "customs": "middle",
+   "tokens": "store",
+   "tariffs": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.14,
+ "fault_on": 1798360391.869,
+ "fault_off": 1798360407.869,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8046_bad_rows"
+}

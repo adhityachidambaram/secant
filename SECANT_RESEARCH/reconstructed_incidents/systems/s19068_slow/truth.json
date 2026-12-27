@@ -1,0 +1,181 @@
+{
+ "run": "s19068_slow",
+ "kind": "slow",
+ "seed": 19068,
+ "part": "cloud test 9",
+ "node": "identity",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.2636278010122461
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "archive",
+   "checkin",
+   "currency",
+   "readings",
+   "invoice",
+   "identity",
+   "basket"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "basket": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "archive": "middle",
+   "checkin": "middle",
+   "currency": "middle",
+   "readings": "middle",
+   "invoice": "middle",
+   "identity": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.02,
+ "fault_on": 1798362360.69,
+ "fault_off": 1798362376.69,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9068_slow"
+}

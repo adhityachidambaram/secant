@@ -1,0 +1,213 @@
+{
+ "run": "s19133_stopped",
+ "kind": "stopped",
+ "seed": 19133,
+ "part": "cloud test 9",
+ "node": "coupons",
+ "role": "partner",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "feed",
+   "archive",
+   "tickets",
+   "translate",
+   "basket",
+   "planner",
+   "courier",
+   "customs",
+   "fraud",
+   "coupons"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "customs": [],
+   "fraud": [],
+   "coupons": []
+  },
+  "roles": {
+   "feed": "front",
+   "archive": "middle",
+   "tickets": "middle",
+   "translate": "middle",
+   "basket": "middle",
+   "planner": "middle",
+   "courier": "middle",
+   "customs": "store",
+   "fraud": "partner",
+   "coupons": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.83,
+ "fault_on": 1798362799.082,
+ "fault_off": 1798362815.082,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9133_stopped"
+}

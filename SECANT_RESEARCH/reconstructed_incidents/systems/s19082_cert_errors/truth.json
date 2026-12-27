@@ -1,0 +1,170 @@
+{
+ "run": "s19082_cert_errors",
+ "kind": "cert_errors",
+ "seed": 19082,
+ "part": "cloud test 9",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cert": 0.24847399735390707
+ },
+ "system": {
+  "names": [
+   "partner",
+   "tax",
+   "session",
+   "luggage",
+   "feed",
+   "reviews",
+   "index",
+   "wishlist"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "index": [],
+   "wishlist": []
+  },
+  "roles": {
+   "partner": "front",
+   "tax": "middle",
+   "session": "middle",
+   "luggage": "middle",
+   "feed": "middle",
+   "reviews": "store",
+   "index": "partner",
+   "wishlist": "store"
+  },
+  "says": {
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.98,
+ "fault_on": 1798362445.72,
+ "fault_off": 1798362461.72,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9082_cert_errors"
+}

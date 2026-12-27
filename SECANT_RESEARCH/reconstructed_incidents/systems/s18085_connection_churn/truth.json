@@ -1,0 +1,240 @@
+{
+ "run": "s18085_connection_churn",
+ "kind": "connection_churn",
+ "seed": 18085,
+ "part": "cloud test 8",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "partner",
+   "seats",
+   "geo",
+   "inventory",
+   "search",
+   "returns",
+   "index",
+   "identity",
+   "settlement",
+   "warehouse"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "settlement": [],
+   "warehouse": []
+  },
+  "roles": {
+   "coupons": "front",
+   "partner": "middle",
+   "seats": "middle",
+   "geo": "middle",
+   "inventory": "middle",
+   "search": "middle",
+   "returns": "middle",
+   "index": "middle",
+   "identity": "store",
+   "settlement": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.13,
+ "fault_on": 1798360665.196,
+ "fault_off": 1798360681.196,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8085_connection_churn"
+}

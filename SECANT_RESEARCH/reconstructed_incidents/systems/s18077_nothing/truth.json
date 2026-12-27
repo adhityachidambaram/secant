@@ -1,0 +1,209 @@
+{
+ "run": "s18077_nothing",
+ "kind": "nothing",
+ "seed": 18077,
+ "part": "cloud test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "identity",
+   "planner",
+   "fares",
+   "customs",
+   "translate",
+   "courier",
+   "geo",
+   "checkin",
+   "tariffs",
+   "rates"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "rates": []
+  },
+  "roles": {
+   "identity": "front",
+   "planner": "middle",
+   "fares": "middle",
+   "customs": "middle",
+   "translate": "middle",
+   "courier": "middle",
+   "geo": "middle",
+   "checkin": "middle",
+   "tariffs": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.1,
+ "fault_on": 1798360592.071,
+ "fault_off": 1798360608.071,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8077_nothing"
+}

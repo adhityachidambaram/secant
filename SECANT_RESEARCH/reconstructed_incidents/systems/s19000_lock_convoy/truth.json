@@ -1,0 +1,206 @@
+{
+ "run": "s19000_lock_convoy",
+ "kind": "lock_convoy",
+ "seed": 19000,
+ "part": "cloud test 9",
+ "node": "inventory",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "convoy": 0.44064299176031013,
+  "convoy_hold": 0.02495931095049784
+ },
+ "system": {
+  "names": [
+   "fares",
+   "customs",
+   "tariffs",
+   "courier",
+   "audit",
+   "stream",
+   "inventory",
+   "invoice",
+   "media"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "invoice": [],
+   "media": []
+  },
+  "roles": {
+   "fares": "front",
+   "customs": "middle",
+   "tariffs": "middle",
+   "courier": "middle",
+   "audit": "middle",
+   "stream": "middle",
+   "inventory": "store",
+   "invoice": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.28,
+ "fault_on": 1798361922.279,
+ "fault_off": 1798361938.279,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9000_lock_convoy"
+}

@@ -1,0 +1,231 @@
+{
+ "run": "s19021_stale_config",
+ "kind": "stale_config",
+ "seed": 19021,
+ "part": "cloud test 9",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "reparse": 40000
+ },
+ "system": {
+  "names": [
+   "tax",
+   "inventory",
+   "calendar",
+   "media",
+   "tariffs",
+   "notify",
+   "ledger",
+   "basket",
+   "pricing",
+   "wishlist",
+   "shipping"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [],
+   "shipping": []
+  },
+  "roles": {
+   "tax": "front",
+   "inventory": "middle",
+   "calendar": "middle",
+   "media": "middle",
+   "tariffs": "middle",
+   "notify": "middle",
+   "ledger": "middle",
+   "basket": "middle",
+   "pricing": "middle",
+   "wishlist": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.3,
+ "fault_on": 1798362042.06,
+ "fault_off": 1798362058.06,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9021_stale_config"
+}

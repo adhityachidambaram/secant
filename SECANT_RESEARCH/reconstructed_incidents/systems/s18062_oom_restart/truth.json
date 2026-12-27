@@ -1,0 +1,151 @@
+{
+ "run": "s18062_oom_restart",
+ "kind": "oom_restart",
+ "seed": 18062,
+ "part": "cloud test 8",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "grow": 4,
+  "limit": 60
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "planner",
+   "identity",
+   "geo",
+   "profile",
+   "suggestions",
+   "documents"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [],
+   "suggestions": [],
+   "documents": []
+  },
+  "roles": {
+   "fraud": "front",
+   "planner": "middle",
+   "identity": "middle",
+   "geo": "middle",
+   "profile": "store",
+   "suggestions": "partner",
+   "documents": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.24,
+ "fault_on": 1798360506.155,
+ "fault_off": 1798360522.155,
+ "surge": 1,
+ "restarts": 1,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8062_oom_restart"
+}

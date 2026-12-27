@@ -1,0 +1,201 @@
+{
+ "run": "s19072_crashes",
+ "kind": "crashes",
+ "seed": 19072,
+ "part": "cloud test 9",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.2276869676968834
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "partner",
+   "returns",
+   "archive",
+   "reports",
+   "inventory",
+   "documents",
+   "policies",
+   "calendar"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "calendar": []
+  },
+  "roles": {
+   "mailer": "front",
+   "partner": "middle",
+   "returns": "middle",
+   "archive": "middle",
+   "reports": "middle",
+   "inventory": "middle",
+   "documents": "middle",
+   "policies": "store",
+   "calendar": "store"
+  },
+  "says": {
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.48,
+ "fault_on": 1798362399.44,
+ "fault_off": 1798362415.44,
+ "surge": 1,
+ "restarts": 59,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9072_crashes"
+}

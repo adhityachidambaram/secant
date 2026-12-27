@@ -1,0 +1,183 @@
+{
+ "run": "s17099_nothing",
+ "kind": "nothing",
+ "seed": 17099,
+ "part": "cloud test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "geo",
+   "meters",
+   "calendar",
+   "courier",
+   "warehouse",
+   "checkin",
+   "notify",
+   "luggage",
+   "tokens"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [],
+   "luggage": [],
+   "tokens": []
+  },
+  "roles": {
+   "geo": "front",
+   "meters": "middle",
+   "calendar": "middle",
+   "courier": "middle",
+   "warehouse": "middle",
+   "checkin": "middle",
+   "notify": "store",
+   "luggage": "partner",
+   "tokens": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.16,
+ "fault_on": 1798358850.054,
+ "fault_off": 1798358866.054,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7099_nothing"
+}

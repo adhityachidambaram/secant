@@ -1,0 +1,255 @@
+{
+ "run": "s18127_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 18127,
+ "part": "cloud test 8",
+ "node": "courier",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 4.0
+ },
+ "system": {
+  "names": [
+   "basket",
+   "session",
+   "reviews",
+   "courier",
+   "audit",
+   "suggestions",
+   "luggage",
+   "partner",
+   "customs",
+   "billing",
+   "shipping"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [],
+   "billing": [],
+   "shipping": []
+  },
+  "roles": {
+   "basket": "front",
+   "session": "middle",
+   "reviews": "middle",
+   "courier": "middle",
+   "audit": "middle",
+   "suggestions": "middle",
+   "luggage": "middle",
+   "partner": "middle",
+   "customs": "store",
+   "billing": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.81,
+ "fault_on": 1798360945.87,
+ "fault_off": 1798360961.87,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8127_cache_stampede"
+}

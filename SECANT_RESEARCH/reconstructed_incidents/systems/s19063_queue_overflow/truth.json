@@ -1,0 +1,211 @@
+{
+ "run": "s19063_queue_overflow",
+ "kind": "queue_overflow",
+ "seed": 19063,
+ "part": "cloud test 9",
+ "node": "reviews",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "queue": 2
+ },
+ "system": {
+  "names": [
+   "partner",
+   "checkin",
+   "tariffs",
+   "identity",
+   "suggestions",
+   "ranking",
+   "documents",
+   "readings",
+   "reviews"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "readings": [],
+   "reviews": []
+  },
+  "roles": {
+   "partner": "front",
+   "checkin": "middle",
+   "tariffs": "middle",
+   "identity": "middle",
+   "suggestions": "middle",
+   "ranking": "middle",
+   "documents": "middle",
+   "readings": "store",
+   "reviews": "partner"
+  },
+  "says": {
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.9,
+ "fault_on": 1798362324.891,
+ "fault_off": 1798362340.891,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9063_queue_overflow"
+}

@@ -1,0 +1,181 @@
+{
+ "run": "s17094_memory_leak",
+ "kind": "memory_leak",
+ "seed": 17094,
+ "part": "cloud test 7",
+ "node": "ledger",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "partner",
+   "ledger",
+   "documents",
+   "checkin",
+   "notify",
+   "shipping",
+   "geo",
+   "luggage"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "geo",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [],
+   "luggage": []
+  },
+  "roles": {
+   "partner": "front",
+   "ledger": "middle",
+   "documents": "middle",
+   "checkin": "middle",
+   "notify": "middle",
+   "shipping": "middle",
+   "geo": "store",
+   "luggage": "store"
+  },
+  "says": {
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.75,
+ "fault_on": 1798358811.434,
+ "fault_off": 1798358827.434,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7094_memory_leak"
+}

@@ -1,0 +1,266 @@
+{
+ "run": "s19101_stale_config",
+ "kind": "stale_config",
+ "seed": 19101,
+ "part": "cloud test 9",
+ "node": "readings",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "reparse": 20000
+ },
+ "system": {
+  "names": [
+   "calendar",
+   "ledger",
+   "meters",
+   "tariffs",
+   "readings",
+   "claims",
+   "coupons",
+   "loyalty",
+   "suggestions",
+   "fraud",
+   "tax"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "tax": []
+  },
+  "roles": {
+   "calendar": "front",
+   "ledger": "middle",
+   "meters": "middle",
+   "tariffs": "middle",
+   "readings": "middle",
+   "claims": "middle",
+   "coupons": "middle",
+   "loyalty": "middle",
+   "suggestions": "middle",
+   "fraud": "store",
+   "tax": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.1,
+ "fault_on": 1798362567.321,
+ "fault_off": 1798362583.321,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9101_stale_config"
+}

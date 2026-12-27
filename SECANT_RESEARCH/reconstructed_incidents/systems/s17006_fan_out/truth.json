@@ -1,0 +1,245 @@
+{
+ "run": "s17006_fan_out",
+ "kind": "fan_out",
+ "seed": 17006,
+ "part": "cloud test 7",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "policies",
+   "courier",
+   "shipping",
+   "invoice",
+   "stream",
+   "translate",
+   "index",
+   "notify",
+   "currency",
+   "seats"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "notify": [],
+   "currency": [],
+   "seats": []
+  },
+  "roles": {
+   "checkin": "front",
+   "policies": "middle",
+   "courier": "middle",
+   "shipping": "middle",
+   "invoice": "middle",
+   "stream": "middle",
+   "translate": "middle",
+   "index": "middle",
+   "notify": "store",
+   "currency": "partner",
+   "seats": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.88,
+ "fault_on": 1798358250.777,
+ "fault_off": 1798358266.777,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7006_fan_out"
+}

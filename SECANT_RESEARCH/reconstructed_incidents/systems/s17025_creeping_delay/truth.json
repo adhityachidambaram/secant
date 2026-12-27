@@ -1,0 +1,195 @@
+{
+ "run": "s17025_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 17025,
+ "part": "cloud test 7",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.02504886941498881
+ },
+ "system": {
+  "names": [
+   "readings",
+   "checkin",
+   "profile",
+   "notify",
+   "wishlist",
+   "documents",
+   "inventory",
+   "fares",
+   "currency"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "documents",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "currency",
+     0.6,
+     3
+    ]
+   ],
+   "inventory": [],
+   "fares": [],
+   "currency": []
+  },
+  "roles": {
+   "readings": "front",
+   "checkin": "middle",
+   "profile": "middle",
+   "notify": "middle",
+   "wishlist": "middle",
+   "documents": "middle",
+   "inventory": "store",
+   "fares": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.9,
+ "fault_on": 1798358369.974,
+ "fault_off": 1798358385.974,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7025_creeping_delay"
+}

@@ -1,0 +1,206 @@
+{
+ "run": "s19035_wrong_key",
+ "kind": "wrong_key",
+ "seed": 19035,
+ "part": "cloud test 9",
+ "node": "index",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "session",
+   "index",
+   "courier",
+   "media",
+   "warehouse",
+   "policies",
+   "identity",
+   "fares",
+   "feed"
+  ],
+  "calls": {
+   "session": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "feed": []
+  },
+  "roles": {
+   "session": "front",
+   "index": "middle",
+   "courier": "middle",
+   "media": "middle",
+   "warehouse": "middle",
+   "policies": "middle",
+   "identity": "middle",
+   "fares": "store",
+   "feed": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.53,
+ "fault_on": 1798362126.467,
+ "fault_off": 1798362142.467,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9035_wrong_key"
+}

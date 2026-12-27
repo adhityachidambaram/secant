@@ -1,0 +1,246 @@
+{
+ "run": "s19051_lock",
+ "kind": "lock",
+ "seed": 19051,
+ "part": "cloud test 9",
+ "node": "reviews",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.3858631911481921
+ },
+ "system": {
+  "names": [
+   "customs",
+   "courier",
+   "translate",
+   "coupons",
+   "basket",
+   "mailer",
+   "inventory",
+   "seats",
+   "index",
+   "reviews",
+   "identity"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "reviews": [],
+   "identity": []
+  },
+  "roles": {
+   "customs": "front",
+   "courier": "middle",
+   "translate": "middle",
+   "coupons": "middle",
+   "basket": "middle",
+   "mailer": "middle",
+   "inventory": "middle",
+   "seats": "middle",
+   "index": "middle",
+   "reviews": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.48,
+ "fault_on": 1798362241.583,
+ "fault_off": 1798362257.583,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9051_lock"
+}

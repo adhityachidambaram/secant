@@ -1,0 +1,236 @@
+{
+ "run": "s18021_bloated_request",
+ "kind": "bloated_request",
+ "seed": 18021,
+ "part": "cloud test 8",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bloat": 1000000
+ },
+ "system": {
+  "names": [
+   "readings",
+   "billing",
+   "shipping",
+   "fares",
+   "currency",
+   "customs",
+   "seats",
+   "reviews",
+   "geo",
+   "documents",
+   "tokens"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "geo",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "documents": [],
+   "tokens": []
+  },
+  "roles": {
+   "readings": "front",
+   "billing": "middle",
+   "shipping": "middle",
+   "fares": "middle",
+   "currency": "middle",
+   "customs": "middle",
+   "seats": "middle",
+   "reviews": "middle",
+   "geo": "middle",
+   "documents": "store",
+   "tokens": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.48,
+ "fault_on": 1798360227.401,
+ "fault_off": 1798360243.401,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8021_bloated_request"
+}

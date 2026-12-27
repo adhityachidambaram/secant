@@ -1,0 +1,243 @@
+{
+ "run": "s19053_stopped",
+ "kind": "stopped",
+ "seed": 19053,
+ "part": "cloud test 9",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "loyalty",
+   "customs",
+   "billing",
+   "ledger",
+   "stream",
+   "identity",
+   "index",
+   "geo",
+   "calendar",
+   "tax",
+   "planner"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [],
+   "tax": [],
+   "planner": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "customs": "middle",
+   "billing": "middle",
+   "ledger": "middle",
+   "stream": "middle",
+   "identity": "middle",
+   "index": "middle",
+   "geo": "middle",
+   "calendar": "store",
+   "tax": "partner",
+   "planner": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.29,
+ "fault_on": 1798362248.218,
+ "fault_off": 1798362264.218,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9053_stopped"
+}

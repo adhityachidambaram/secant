@@ -1,0 +1,157 @@
+{
+ "run": "s19030_bug",
+ "kind": "bug",
+ "seed": 19030,
+ "part": "cloud test 9",
+ "node": "stream",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.8772690008665154,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "billing",
+   "invoice",
+   "ledger",
+   "calendar",
+   "geo",
+   "luggage",
+   "stream"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [],
+   "stream": []
+  },
+  "roles": {
+   "billing": "front",
+   "invoice": "middle",
+   "ledger": "middle",
+   "calendar": "middle",
+   "geo": "middle",
+   "luggage": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.21,
+ "fault_on": 1798362120.459,
+ "fault_off": 1798362136.459,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9030_bug"
+}

@@ -1,0 +1,229 @@
+{
+ "run": "s19117_nothing",
+ "kind": "nothing",
+ "seed": 19117,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "profile",
+   "customs",
+   "meters",
+   "seats",
+   "mailer",
+   "shipping",
+   "wishlist",
+   "fraud",
+   "reports",
+   "rates"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "reports": [],
+   "rates": []
+  },
+  "roles": {
+   "profile": "front",
+   "customs": "middle",
+   "meters": "middle",
+   "seats": "middle",
+   "mailer": "middle",
+   "shipping": "middle",
+   "wishlist": "middle",
+   "fraud": "middle",
+   "reports": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.39,
+ "fault_on": 1798362684.397,
+ "fault_off": 1798362700.397,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9117_nothing"
+}

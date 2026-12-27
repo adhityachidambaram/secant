@@ -1,0 +1,176 @@
+{
+ "run": "s18026_bad_rows",
+ "kind": "bad_rows",
+ "seed": 18026,
+ "part": "cloud test 8",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.32591624452325535
+ },
+ "system": {
+  "names": [
+   "media",
+   "settlement",
+   "search",
+   "mailer",
+   "wishlist",
+   "warehouse",
+   "loyalty",
+   "claims"
+  ],
+  "calls": {
+   "media": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "claims",
+     0.6,
+     2
+    ]
+   ],
+   "loyalty": [],
+   "claims": []
+  },
+  "roles": {
+   "media": "front",
+   "settlement": "middle",
+   "search": "middle",
+   "mailer": "middle",
+   "wishlist": "middle",
+   "warehouse": "middle",
+   "loyalty": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.15,
+ "fault_on": 1798360267.033,
+ "fault_off": 1798360283.033,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8026_bad_rows"
+}

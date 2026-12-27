@@ -1,0 +1,151 @@
+{
+ "run": "s19061_stale_config",
+ "kind": "stale_config",
+ "seed": 19061,
+ "part": "cloud test 9",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "reparse": 40000
+ },
+ "system": {
+  "names": [
+   "geo",
+   "feed",
+   "checkin",
+   "mailer",
+   "fraud",
+   "notify",
+   "claims"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "claims": []
+  },
+  "roles": {
+   "geo": "front",
+   "feed": "middle",
+   "checkin": "middle",
+   "mailer": "middle",
+   "fraud": "middle",
+   "notify": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.68,
+ "fault_on": 1798362320.134,
+ "fault_off": 1798362336.134,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9061_stale_config"
+}

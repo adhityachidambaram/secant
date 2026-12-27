@@ -1,0 +1,240 @@
+{
+ "run": "s17061_memory_spike",
+ "kind": "memory_spike",
+ "seed": 17061,
+ "part": "cloud test 7",
+ "node": "tariffs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 26
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "policies",
+   "tax",
+   "tariffs",
+   "claims",
+   "inventory",
+   "coupons",
+   "audit",
+   "search",
+   "basket",
+   "wishlist"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "search": [],
+   "basket": [],
+   "wishlist": []
+  },
+  "roles": {
+   "luggage": "front",
+   "policies": "middle",
+   "tax": "middle",
+   "tariffs": "middle",
+   "claims": "middle",
+   "inventory": "middle",
+   "coupons": "middle",
+   "audit": "middle",
+   "search": "store",
+   "basket": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.59,
+ "fault_on": 1798358608.549,
+ "fault_off": 1798358624.549,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7061_memory_spike"
+}

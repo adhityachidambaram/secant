@@ -1,0 +1,148 @@
+{
+ "run": "s19079_nothing",
+ "kind": "nothing",
+ "seed": 19079,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "policies",
+   "calendar",
+   "profile",
+   "loyalty",
+   "readings",
+   "returns",
+   "documents"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "returns": [],
+   "documents": []
+  },
+  "roles": {
+   "policies": "front",
+   "calendar": "middle",
+   "profile": "middle",
+   "loyalty": "middle",
+   "readings": "store",
+   "returns": "partner",
+   "documents": "store"
+  },
+  "says": {
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.81,
+ "fault_on": 1798362439.224,
+ "fault_off": 1798362455.224,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9079_nothing"
+}

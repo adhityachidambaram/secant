@@ -1,0 +1,245 @@
+{
+ "run": "s19043_queue_overflow",
+ "kind": "queue_overflow",
+ "seed": 19043,
+ "part": "cloud test 9",
+ "node": "mailer",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "queue": 2
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "identity",
+   "luggage",
+   "archive",
+   "suggestions",
+   "mailer",
+   "audit",
+   "warehouse",
+   "settlement",
+   "returns",
+   "customs"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "settlement": [],
+   "returns": [],
+   "customs": []
+  },
+  "roles": {
+   "inventory": "front",
+   "identity": "middle",
+   "luggage": "middle",
+   "archive": "middle",
+   "suggestions": "middle",
+   "mailer": "middle",
+   "audit": "middle",
+   "warehouse": "middle",
+   "settlement": "store",
+   "returns": "store",
+   "customs": "store"
+  },
+  "says": {
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.92,
+ "fault_on": 1798362200.738,
+ "fault_off": 1798362216.738,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9043_queue_overflow"
+}

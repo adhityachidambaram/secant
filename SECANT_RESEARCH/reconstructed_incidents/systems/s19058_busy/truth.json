@@ -1,0 +1,173 @@
+{
+ "run": "s19058_busy",
+ "kind": "busy",
+ "seed": 19058,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "calendar",
+   "shipping",
+   "luggage",
+   "index",
+   "loyalty",
+   "archive",
+   "basket",
+   "notify"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "archive": [],
+   "basket": [],
+   "notify": []
+  },
+  "roles": {
+   "calendar": "front",
+   "shipping": "middle",
+   "luggage": "middle",
+   "index": "middle",
+   "loyalty": "middle",
+   "archive": "store",
+   "basket": "partner",
+   "notify": "partner"
+  },
+  "says": {
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.24,
+ "fault_on": 1798362287.022,
+ "fault_off": 1798362303.022,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9058_busy"
+}

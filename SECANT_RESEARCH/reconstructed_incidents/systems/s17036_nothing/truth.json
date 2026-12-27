@@ -1,0 +1,199 @@
+{
+ "run": "s17036_nothing",
+ "kind": "nothing",
+ "seed": 17036,
+ "part": "cloud test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "planner",
+   "stream",
+   "readings",
+   "luggage",
+   "reports",
+   "settlement",
+   "identity",
+   "fraud",
+   "policies"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "fraud": [],
+   "policies": []
+  },
+  "roles": {
+   "planner": "front",
+   "stream": "middle",
+   "readings": "middle",
+   "luggage": "middle",
+   "reports": "middle",
+   "settlement": "middle",
+   "identity": "middle",
+   "fraud": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.42,
+ "fault_on": 1798358448.884,
+ "fault_off": 1798358464.884,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7036_nothing"
+}

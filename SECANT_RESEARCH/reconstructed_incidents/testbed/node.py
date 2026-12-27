@@ -39,6 +39,8 @@ class Node(Service):
         if other in self.fault.get("impatient", ()):
             time.sleep(0.004)
             raise Refused(504, self.words(other, 504, "TimeoutError"))
+        if bloat := self.fault.get("bloat"):  # megabytes of request built for every call
+            json.dumps({"items": "x" * bloat})
         if lookup := self.fault.get("lookup"):  # waits before every call, as a slow name lookup makes it wait
             time.sleep(lookup * self.rng.uniform(0.7, 1.3))
         try:
@@ -71,6 +73,17 @@ class Node(Service):
         return self.says["error"].format(other=other, status=status, what=what[:100] if self.says["quotes"] else "see trace")
 
     def answer(self, path: str, trace: str, key: str) -> dict:
+        if limit := self.fault.get("queue"):  # turned away when more than `limit` are already in progress
+            gate = self.__dict__.setdefault("queue_gate", threading.BoundedSemaphore(limit))
+            if not gate.acquire(blocking=False):
+                raise Refused(503, "server busy, request queue full")
+            try:
+                return self._answer(path, trace, key)
+            finally:
+                gate.release()
+        return self._answer(path, trace, key)
+
+    def _answer(self, path: str, trace: str, key: str) -> dict:
         if not self.fault.get("one_at_a_time"):
             found = self.work_on(path, trace, key)
         else:
@@ -92,8 +105,20 @@ class Node(Service):
             raise Refused(503, "service unavailable")
         if (every := f.get("every")) and (into := time.time() % every) < f["pause"]:  # everything waits while the pause lasts
             time.sleep(f["pause"] - into)
+        if f.get("convoy") and self.rng.random() < f["convoy"]:  # one shared lock, held for a moment
+            with self.__dict__.setdefault("convoy_lock", threading.Lock()):
+                time.sleep(f["convoy_hold"])
+        if size := f.get("reparse"):  # the settings file, read and parsed again
+            json.loads(json.dumps({"settings": list(range(size))}))
+        if f.get("cert") and self.rng.random() < f["cert"]:
+            raise Refused(502, "TLS handshake failed: certificate has expired")
         if (poison := f.get("poison")) is not None and path.rpartition("/")[2].isdigit() and int(path.rpartition("/")[2]) % 50 == poison:
             raise Refused(500, "ValueError: malformed record")
+        if grow := f.get("grow"):  # memory climbs until the service is killed, then it starts again
+            self.leaked.append(bytearray(grow << 20))
+            self.leaked[-1][::4096] = b"x" * len(range(0, grow << 20, 4096))
+            if len(self.leaked) * grow >= f["limit"]:
+                os._exit(9)
         if size := f.get("spike_mb"):  # tens of megabytes, touched page by page, then given back
             taken = bytearray(size << 20)
             taken[::4096] = b"x" * len(range(0, len(taken), 4096))
@@ -157,6 +182,8 @@ class Node(Service):
         if key != "good":
             raise Refused(403, "permission denied for this key")
         try:
+            if (hot := self.fault.get("hot")) is not None and item % 10 == hot:  # a held row
+                time.sleep(self.fault["hold"] * self.rng.uniform(0.7, 1.3))
             if item % 2:
                 self.sql("SELECT price, left_over FROM items WHERE id = ?", item % 200)
                 if self.rng.random() < self.fault.get("bad_rows", 0):
@@ -166,6 +193,8 @@ class Node(Service):
                 if self.rng.random() < self.fault.get("deadlock", 0):  # two writes wait for each other until one is given up
                     time.sleep(self.fault["held"])
                     raise Refused(500, "database: deadlock detected, transaction rolled back")
+                if self.fault.get("write_errors") and self.rng.random() < self.fault["write_errors"]:  # drawn only for this kind, so other kinds keep their draws
+                    raise sqlite3.OperationalError("disk I/O error")
                 self.sql("INSERT INTO orders (id, item) SELECT coalesce(max(id), 0) + 1, ? FROM orders", item % 200)
             return {"ok": True}
         except sqlite3.Error as why:

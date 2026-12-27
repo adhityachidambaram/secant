@@ -1,0 +1,187 @@
+{
+ "run": "s18020_hot_key",
+ "kind": "hot_key",
+ "seed": 18020,
+ "part": "cloud test 8",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hot": 1,
+  "hold": 0.3957944675984819
+ },
+ "system": {
+  "names": [
+   "media",
+   "index",
+   "tickets",
+   "seats",
+   "warehouse",
+   "translate",
+   "invoice",
+   "pricing",
+   "rates"
+  ],
+  "calls": {
+   "media": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [],
+   "rates": []
+  },
+  "roles": {
+   "media": "front",
+   "index": "middle",
+   "tickets": "middle",
+   "seats": "middle",
+   "warehouse": "middle",
+   "translate": "middle",
+   "invoice": "middle",
+   "pricing": "store",
+   "rates": "store"
+  },
+  "says": {
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.56,
+ "fault_on": 1798360227.205,
+ "fault_off": 1798360243.205,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8020_hot_key"
+}

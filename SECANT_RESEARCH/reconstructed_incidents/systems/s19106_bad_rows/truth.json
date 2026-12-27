@@ -1,0 +1,241 @@
+{
+ "run": "s19106_bad_rows",
+ "kind": "bad_rows",
+ "seed": 19106,
+ "part": "cloud test 9",
+ "node": "ranking",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.7728770925016613
+ },
+ "system": {
+  "names": [
+   "readings",
+   "ledger",
+   "feed",
+   "fraud",
+   "claims",
+   "courier",
+   "session",
+   "currency",
+   "customs",
+   "ranking",
+   "meters"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "ranking": [],
+   "meters": []
+  },
+  "roles": {
+   "readings": "front",
+   "ledger": "middle",
+   "feed": "middle",
+   "fraud": "middle",
+   "claims": "middle",
+   "courier": "middle",
+   "session": "middle",
+   "currency": "middle",
+   "customs": "middle",
+   "ranking": "store",
+   "meters": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.75,
+ "fault_on": 1798362606.899,
+ "fault_off": 1798362622.899,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9106_bad_rows"
+}

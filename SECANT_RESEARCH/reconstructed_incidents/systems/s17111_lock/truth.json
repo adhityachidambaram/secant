@@ -1,0 +1,241 @@
+{
+ "run": "s17111_lock",
+ "kind": "lock",
+ "seed": 17111,
+ "part": "cloud test 7",
+ "node": "rates",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5330688137083941
+ },
+ "system": {
+  "names": [
+   "planner",
+   "search",
+   "translate",
+   "reports",
+   "luggage",
+   "checkin",
+   "claims",
+   "policies",
+   "rates",
+   "shipping"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "rates": [],
+   "shipping": []
+  },
+  "roles": {
+   "planner": "front",
+   "search": "middle",
+   "translate": "middle",
+   "reports": "middle",
+   "luggage": "middle",
+   "checkin": "middle",
+   "claims": "middle",
+   "policies": "middle",
+   "rates": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.87,
+ "fault_on": 1798358930.385,
+ "fault_off": 1798358946.385,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7111_lock"
+}

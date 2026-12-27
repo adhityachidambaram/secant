@@ -1,0 +1,236 @@
+{
+ "run": "s19006_bad_rows",
+ "kind": "bad_rows",
+ "seed": 19006,
+ "part": "cloud test 9",
+ "node": "translate",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.4869269433359801
+ },
+ "system": {
+  "names": [
+   "index",
+   "settlement",
+   "media",
+   "rates",
+   "reviews",
+   "tokens",
+   "claims",
+   "reports",
+   "readings",
+   "translate",
+   "fraud"
+  ],
+  "calls": {
+   "index": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "fraud": []
+  },
+  "roles": {
+   "index": "front",
+   "settlement": "middle",
+   "media": "middle",
+   "rates": "middle",
+   "reviews": "middle",
+   "tokens": "middle",
+   "claims": "middle",
+   "reports": "middle",
+   "readings": "middle",
+   "translate": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.06,
+ "fault_on": 1798361962.156,
+ "fault_off": 1798361978.156,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9006_bad_rows"
+}

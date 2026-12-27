@@ -1,0 +1,147 @@
+{
+ "run": "s17124_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 17124,
+ "part": "cloud test 7",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.7979062071005923,
+  "every": 3.0
+ },
+ "system": {
+  "names": [
+   "translate",
+   "archive",
+   "billing",
+   "loyalty",
+   "documents",
+   "customs",
+   "ledger"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [],
+   "ledger": []
+  },
+  "roles": {
+   "translate": "front",
+   "archive": "middle",
+   "billing": "middle",
+   "loyalty": "middle",
+   "documents": "middle",
+   "customs": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.75,
+ "fault_on": 1798359014.377,
+ "fault_off": 1798359030.377,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7124_gc_pauses"
+}

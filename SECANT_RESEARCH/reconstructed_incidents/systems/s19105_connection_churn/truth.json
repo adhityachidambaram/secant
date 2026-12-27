@@ -1,0 +1,191 @@
+{
+ "run": "s19105_connection_churn",
+ "kind": "connection_churn",
+ "seed": 19105,
+ "part": "cloud test 9",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "fares",
+   "seats",
+   "tokens",
+   "partner",
+   "settlement",
+   "ranking",
+   "index",
+   "mailer"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "index": [],
+   "mailer": []
+  },
+  "roles": {
+   "fares": "front",
+   "seats": "middle",
+   "tokens": "middle",
+   "partner": "middle",
+   "settlement": "middle",
+   "ranking": "middle",
+   "index": "store",
+   "mailer": "store"
+  },
+  "says": {
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.22,
+ "fault_on": 1798362603.567,
+ "fault_off": 1798362619.567,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9105_connection_churn"
+}

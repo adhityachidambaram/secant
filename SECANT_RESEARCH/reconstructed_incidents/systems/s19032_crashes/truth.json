@@ -1,0 +1,151 @@
+{
+ "run": "s19032_crashes",
+ "kind": "crashes",
+ "seed": 19032,
+ "part": "cloud test 9",
+ "node": "wishlist",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.2779099602748196
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "mailer",
+   "shipping",
+   "policies",
+   "profile",
+   "calendar",
+   "wishlist"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "wishlist": []
+  },
+  "roles": {
+   "checkin": "front",
+   "mailer": "middle",
+   "shipping": "middle",
+   "policies": "middle",
+   "profile": "middle",
+   "calendar": "store",
+   "wishlist": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.95,
+ "fault_on": 1798362121.214,
+ "fault_off": 1798362137.214,
+ "surge": 1,
+ "restarts": 50,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9032_crashes"
+}

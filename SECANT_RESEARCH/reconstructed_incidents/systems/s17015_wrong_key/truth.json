@@ -1,0 +1,201 @@
+{
+ "run": "s17015_wrong_key",
+ "kind": "wrong_key",
+ "seed": 17015,
+ "part": "cloud test 7",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "translate",
+   "notify",
+   "wishlist",
+   "readings",
+   "settlement",
+   "profile",
+   "warehouse",
+   "ranking",
+   "seats",
+   "geo"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "warehouse",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "seats": [],
+   "geo": []
+  },
+  "roles": {
+   "translate": "front",
+   "notify": "middle",
+   "wishlist": "middle",
+   "readings": "middle",
+   "settlement": "middle",
+   "profile": "middle",
+   "warehouse": "middle",
+   "ranking": "middle",
+   "seats": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.41,
+ "fault_on": 1798358290.942,
+ "fault_off": 1798358306.942,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7015_wrong_key"
+}

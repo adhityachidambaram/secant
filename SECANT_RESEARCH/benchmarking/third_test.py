@@ -23,6 +23,9 @@ FIFTH = ("warm_up", "slow_lookup", "bad_rows", "thread_leak")
 SIXTH = ("cpu_steal", "pool_shrink", "tail_spikes", "log_spam")
 SEVENTH = ("poison_item", "memory_spike", "disk_slow", "cache_stampede")
 EIGHTH = ("slow_replica", "growing_scan", "deadlocks", "cut_answers")
+CLOUD_EIGHTH = ("hot_key", "bloated_request", "oom_restart", "write_errors")  # the cloud session's eighth test, recorded as seeds 8000 to 8139 and kept as 18000 to 18139
+CLOUD_NINTH = ("lock_convoy", "stale_config", "cert_errors", "queue_overflow")  # the cloud session's ninth test, recorded as seeds 9000 to 9139 and kept as 19000 to 19139
+MISSED_EARLIER = ("fan_out", "connection_churn", "bad_rows", "cache_stampede")
 TEST = dict(first=3000, last=3999, new=THIRD, studied=("disk_full", "one_at_a_time", "storm", "wrong_reply"), alert=True)
 LEARNED = HERE.parent.parent / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
@@ -109,7 +112,7 @@ def main() -> None:
     ask.add_argument("--code", default=".")
     ask.add_argument("--rows", type=Path)
     ask.add_argument("--out", type=Path, required=True)
-    ask.add_argument("--test", choices=("learning", "third", "fourth", "fifth", "sixth", "seventh", "eighth"), default="third")
+    ask.add_argument("--test", choices=("learning", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "cloud_seventh", "cloud_eighth", "cloud_ninth"), default="third")
     ask.add_argument("--no-alert", action="store_true", help="take the Alertmanager webhook out of every bundle")
     a = ask.parse_args()
     if a.test == "fourth":
@@ -118,6 +121,12 @@ def main() -> None:
         TEST.update(first=5000, last=5999, new=FIFTH, studied=())
     if a.test == "learning":  # the recordings a change may be designed on: seeds below 2000
         TEST.update(first=0, last=1999, new=(), studied=())
+    if a.test == "cloud_seventh":  # the cloud session's seventh test, recorded as seeds 7000 to 7139 and kept as 17000 to 17139
+        TEST.update(first=17000, last=17999, new=SEVENTH, studied=FOURTH)
+    if a.test == "cloud_eighth":
+        TEST.update(first=18000, last=18999, new=CLOUD_EIGHTH, studied=MISSED_EARLIER)
+    if a.test == "cloud_ninth":
+        TEST.update(first=19000, last=19999, new=CLOUD_NINTH, studied=MISSED_EARLIER)
     if a.test == "eighth":
         TEST.update(first=8000, last=8999, new=EIGHTH, studied=SEVENTH)
     if a.test == "seventh":

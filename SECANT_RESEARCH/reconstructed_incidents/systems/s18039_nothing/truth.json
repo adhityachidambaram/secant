@@ -1,0 +1,149 @@
+{
+ "run": "s18039_nothing",
+ "kind": "nothing",
+ "seed": 18039,
+ "part": "cloud test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "inventory",
+   "documents",
+   "search",
+   "fraud",
+   "tax",
+   "policies",
+   "tickets"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [],
+   "tickets": []
+  },
+  "roles": {
+   "inventory": "front",
+   "documents": "middle",
+   "search": "middle",
+   "fraud": "middle",
+   "tax": "middle",
+   "policies": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.65,
+ "fault_on": 1798360348.306,
+ "fault_off": 1798360364.306,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8039_nothing"
+}

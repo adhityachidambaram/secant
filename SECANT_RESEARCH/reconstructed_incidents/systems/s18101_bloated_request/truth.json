@@ -1,0 +1,221 @@
+{
+ "run": "s18101_bloated_request",
+ "kind": "bloated_request",
+ "seed": 18101,
+ "part": "cloud test 8",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bloat": 2000000
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "archive",
+   "loyalty",
+   "invoice",
+   "courier",
+   "translate",
+   "notify",
+   "reviews",
+   "rates",
+   "index"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "index": []
+  },
+  "roles": {
+   "settlement": "front",
+   "archive": "middle",
+   "loyalty": "middle",
+   "invoice": "middle",
+   "courier": "middle",
+   "translate": "middle",
+   "notify": "middle",
+   "reviews": "middle",
+   "rates": "store",
+   "index": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.19,
+ "fault_on": 1798360751.061,
+ "fault_off": 1798360767.061,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8101_bloated_request"
+}

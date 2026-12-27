@@ -1,0 +1,226 @@
+{
+ "run": "s19065_connection_churn",
+ "kind": "connection_churn",
+ "seed": 19065,
+ "part": "cloud test 9",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "tax",
+   "feed",
+   "documents",
+   "readings",
+   "seats",
+   "tokens",
+   "planner",
+   "profile",
+   "index",
+   "ledger"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ]
+   ],
+   "index": [],
+   "ledger": []
+  },
+  "roles": {
+   "tax": "front",
+   "feed": "middle",
+   "documents": "middle",
+   "readings": "middle",
+   "seats": "middle",
+   "tokens": "middle",
+   "planner": "middle",
+   "profile": "middle",
+   "index": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.78,
+ "fault_on": 1798362327.332,
+ "fault_off": 1798362343.332,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9065_connection_churn"
+}

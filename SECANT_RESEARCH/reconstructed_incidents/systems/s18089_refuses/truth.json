@@ -1,0 +1,241 @@
+{
+ "run": "s18089_refuses",
+ "kind": "refuses",
+ "seed": 18089,
+ "part": "cloud test 8",
+ "node": "notify",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.4894473670516911
+ },
+ "system": {
+  "names": [
+   "meters",
+   "rates",
+   "ranking",
+   "partner",
+   "pricing",
+   "claims",
+   "planner",
+   "fares",
+   "shipping",
+   "seats",
+   "notify"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [],
+   "notify": []
+  },
+  "roles": {
+   "meters": "front",
+   "rates": "middle",
+   "ranking": "middle",
+   "partner": "middle",
+   "pricing": "middle",
+   "claims": "middle",
+   "planner": "middle",
+   "fares": "middle",
+   "shipping": "middle",
+   "seats": "store",
+   "notify": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.32,
+ "fault_on": 1798360671.659,
+ "fault_off": 1798360687.666,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s8089_refuses"
+}

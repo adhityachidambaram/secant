@@ -1,0 +1,210 @@
+{
+ "run": "s17088_slow",
+ "kind": "slow",
+ "seed": 17088,
+ "part": "cloud test 7",
+ "node": "stream",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.16910598655220188
+ },
+ "system": {
+  "names": [
+   "readings",
+   "policies",
+   "media",
+   "stream",
+   "identity",
+   "mailer",
+   "archive",
+   "luggage",
+   "checkin",
+   "fraud"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [],
+   "checkin": [],
+   "fraud": []
+  },
+  "roles": {
+   "readings": "front",
+   "policies": "middle",
+   "media": "middle",
+   "stream": "middle",
+   "identity": "middle",
+   "mailer": "middle",
+   "archive": "middle",
+   "luggage": "store",
+   "checkin": "partner",
+   "fraud": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.76,
+ "fault_on": 1798358771.698,
+ "fault_off": 1798358787.701,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7088_slow"
+}

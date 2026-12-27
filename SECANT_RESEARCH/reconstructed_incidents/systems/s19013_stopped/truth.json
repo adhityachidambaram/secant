@@ -1,0 +1,193 @@
+{
+ "run": "s19013_stopped",
+ "kind": "stopped",
+ "seed": 19013,
+ "part": "cloud test 9",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "mailer",
+   "tax",
+   "rates",
+   "index",
+   "identity",
+   "notify",
+   "tickets",
+   "media",
+   "fares"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tickets": [],
+   "media": [],
+   "fares": []
+  },
+  "roles": {
+   "mailer": "front",
+   "tax": "middle",
+   "rates": "middle",
+   "index": "middle",
+   "identity": "middle",
+   "notify": "middle",
+   "tickets": "store",
+   "media": "partner",
+   "fares": "store"
+  },
+  "says": {
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.98,
+ "fault_on": 1798362002.026,
+ "fault_off": 1798362018.026,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9013_stopped"
+}

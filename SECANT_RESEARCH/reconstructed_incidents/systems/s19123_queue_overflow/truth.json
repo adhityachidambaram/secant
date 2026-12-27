@@ -1,0 +1,225 @@
+{
+ "run": "s19123_queue_overflow",
+ "kind": "queue_overflow",
+ "seed": 19123,
+ "part": "cloud test 9",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "queue": 2
+ },
+ "system": {
+  "names": [
+   "translate",
+   "session",
+   "seats",
+   "index",
+   "tariffs",
+   "policies",
+   "returns",
+   "reviews",
+   "customs",
+   "claims"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "customs": [],
+   "claims": []
+  },
+  "roles": {
+   "translate": "front",
+   "session": "middle",
+   "seats": "middle",
+   "index": "middle",
+   "tariffs": "middle",
+   "policies": "middle",
+   "returns": "middle",
+   "reviews": "store",
+   "customs": "partner",
+   "claims": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.18,
+ "fault_on": 1798362724.14,
+ "fault_off": 1798362740.14,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9123_queue_overflow"
+}

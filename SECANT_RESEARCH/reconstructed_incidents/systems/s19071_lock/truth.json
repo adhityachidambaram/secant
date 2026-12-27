@@ -1,0 +1,165 @@
+{
+ "run": "s19071_lock",
+ "kind": "lock",
+ "seed": 19071,
+ "part": "cloud test 9",
+ "node": "ranking",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6045416203610484
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "index",
+   "fraud",
+   "warehouse",
+   "session",
+   "inventory",
+   "courier",
+   "ranking"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "courier",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "courier": [],
+   "ranking": []
+  },
+  "roles": {
+   "settlement": "front",
+   "index": "middle",
+   "fraud": "middle",
+   "warehouse": "middle",
+   "session": "middle",
+   "inventory": "store",
+   "courier": "partner",
+   "ranking": "store"
+  },
+  "says": {
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.77,
+ "fault_on": 1798362366.854,
+ "fault_off": 1798362382.854,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9071_lock"
+}

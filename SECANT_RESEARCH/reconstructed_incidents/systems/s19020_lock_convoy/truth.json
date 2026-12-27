@@ -1,0 +1,232 @@
+{
+ "run": "s19020_lock_convoy",
+ "kind": "lock_convoy",
+ "seed": 19020,
+ "part": "cloud test 9",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "convoy": 0.40946226143794373,
+  "convoy_hold": 0.032788609302015194
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "geo",
+   "identity",
+   "wishlist",
+   "suggestions",
+   "fares",
+   "readings",
+   "inventory",
+   "pricing",
+   "reports"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "pricing": [],
+   "reports": []
+  },
+  "roles": {
+   "mailer": "front",
+   "geo": "middle",
+   "identity": "middle",
+   "wishlist": "middle",
+   "suggestions": "middle",
+   "fares": "middle",
+   "readings": "middle",
+   "inventory": "middle",
+   "pricing": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.06,
+ "fault_on": 1798362041.915,
+ "fault_off": 1798362057.915,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9020_lock_convoy"
+}

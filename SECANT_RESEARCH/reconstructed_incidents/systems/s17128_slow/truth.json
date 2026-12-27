@@ -1,0 +1,140 @@
+{
+ "run": "s17128_slow",
+ "kind": "slow",
+ "seed": 17128,
+ "part": "cloud test 7",
+ "node": "tokens",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.16727461105032687
+ },
+ "system": {
+  "names": [
+   "basket",
+   "billing",
+   "ledger",
+   "coupons",
+   "media",
+   "tokens",
+   "tariffs"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "media": [],
+   "tokens": [],
+   "tariffs": []
+  },
+  "roles": {
+   "basket": "front",
+   "billing": "middle",
+   "ledger": "middle",
+   "coupons": "middle",
+   "media": "store",
+   "tokens": "partner",
+   "tariffs": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.03,
+ "fault_on": 1798359049.145,
+ "fault_off": 1798359065.145,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7128_slow"
+}

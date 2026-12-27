@@ -1,0 +1,217 @@
+{
+ "run": "s17070_bug",
+ "kind": "bug",
+ "seed": 17070,
+ "part": "cloud test 7",
+ "node": "session",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.47825675542657287,
+  "which": 2
+ },
+ "system": {
+  "names": [
+   "fares",
+   "warehouse",
+   "feed",
+   "planner",
+   "coupons",
+   "profile",
+   "basket",
+   "index",
+   "session",
+   "wishlist"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "session": [],
+   "wishlist": []
+  },
+  "roles": {
+   "fares": "front",
+   "warehouse": "middle",
+   "feed": "middle",
+   "planner": "middle",
+   "coupons": "middle",
+   "profile": "middle",
+   "basket": "middle",
+   "index": "middle",
+   "session": "store",
+   "wishlist": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.37,
+ "fault_on": 1798358652.665,
+ "fault_off": 1798358668.665,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7070_bug"
+}

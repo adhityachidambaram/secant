@@ -1,0 +1,161 @@
+{
+ "run": "s19026_bad_rows",
+ "kind": "bad_rows",
+ "seed": 19026,
+ "part": "cloud test 9",
+ "node": "partner",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bad_rows": 0.5254260600035285
+ },
+ "system": {
+  "names": [
+   "stream",
+   "meters",
+   "archive",
+   "courier",
+   "notify",
+   "partner",
+   "pricing"
+  ],
+  "calls": {
+   "stream": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "partner": [],
+   "pricing": []
+  },
+  "roles": {
+   "stream": "front",
+   "meters": "middle",
+   "archive": "middle",
+   "courier": "middle",
+   "notify": "middle",
+   "partner": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.52,
+ "fault_on": 1798362081.576,
+ "fault_off": 1798362097.576,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9026_bad_rows"
+}

@@ -1,0 +1,186 @@
+{
+ "run": "s17068_slow",
+ "kind": "slow",
+ "seed": 17068,
+ "part": "cloud test 7",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5116648855371059
+ },
+ "system": {
+  "names": [
+   "currency",
+   "tariffs",
+   "inventory",
+   "notify",
+   "settlement",
+   "tokens",
+   "checkin",
+   "coupons"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "checkin": [],
+   "coupons": []
+  },
+  "roles": {
+   "currency": "front",
+   "tariffs": "middle",
+   "inventory": "middle",
+   "notify": "middle",
+   "settlement": "middle",
+   "tokens": "middle",
+   "checkin": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.86,
+ "fault_on": 1798358650.742,
+ "fault_off": 1798358666.742,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7068_slow"
+}

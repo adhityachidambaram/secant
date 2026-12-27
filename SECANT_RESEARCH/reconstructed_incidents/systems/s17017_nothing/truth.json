@@ -1,0 +1,234 @@
+{
+ "run": "s17017_nothing",
+ "kind": "nothing",
+ "seed": 17017,
+ "part": "cloud test 7",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "ledger",
+   "calendar",
+   "seats",
+   "ranking",
+   "feed",
+   "tokens",
+   "fraud",
+   "archive",
+   "fares",
+   "mailer",
+   "billing"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "billing": []
+  },
+  "roles": {
+   "ledger": "front",
+   "calendar": "middle",
+   "seats": "middle",
+   "ranking": "middle",
+   "feed": "middle",
+   "tokens": "middle",
+   "fraud": "middle",
+   "archive": "middle",
+   "fares": "middle",
+   "mailer": "store",
+   "billing": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.11,
+ "fault_on": 1798358297.328,
+ "fault_off": 1798358313.328,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s7017_nothing"
+}

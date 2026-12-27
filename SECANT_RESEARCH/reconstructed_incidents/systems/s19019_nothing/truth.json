@@ -1,0 +1,229 @@
+{
+ "run": "s19019_nothing",
+ "kind": "nothing",
+ "seed": 19019,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "rates",
+   "suggestions",
+   "loyalty",
+   "session",
+   "index",
+   "coupons",
+   "checkin",
+   "archive",
+   "wishlist",
+   "invoice",
+   "partner"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "loyalty",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "invoice": [],
+   "partner": []
+  },
+  "roles": {
+   "rates": "front",
+   "suggestions": "middle",
+   "loyalty": "middle",
+   "session": "middle",
+   "index": "middle",
+   "coupons": "middle",
+   "checkin": "middle",
+   "archive": "middle",
+   "wishlist": "middle",
+   "invoice": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.7,
+ "fault_on": 1798362041.594,
+ "fault_off": 1798362057.594,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9019_nothing"
+}

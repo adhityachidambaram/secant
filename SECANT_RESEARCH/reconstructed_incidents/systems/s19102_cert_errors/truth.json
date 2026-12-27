@@ -1,0 +1,155 @@
+{
+ "run": "s19102_cert_errors",
+ "kind": "cert_errors",
+ "seed": 19102,
+ "part": "cloud test 9",
+ "node": "claims",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cert": 0.24274258008607952
+ },
+ "system": {
+  "names": [
+   "archive",
+   "seats",
+   "ranking",
+   "basket",
+   "notify",
+   "claims",
+   "currency"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "claims": [],
+   "currency": []
+  },
+  "roles": {
+   "archive": "front",
+   "seats": "middle",
+   "ranking": "middle",
+   "basket": "middle",
+   "notify": "store",
+   "claims": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.67,
+ "fault_on": 1798362597.586,
+ "fault_off": 1798362613.586,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5,
+ "recorded_as": "s9102_cert_errors"
+}
