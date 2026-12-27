@@ -92,3 +92,13 @@ current version was never sure and wrong on thin history in its fresh test, so t
 | Real faults, three versions | 252 of 252 | 251 of 252 |
 - The two wordings that use none of Secant's words were never caught from the line alone (0 of 10). No answer was sure and wrong in any version.
 - The older 478-case warehouse mix (seed 9403): the same answers with and without the change.
+
+### Hypothesis 16: a rebuild counts only when today's data still gives the published number (examiner report 4, weakness 2)
+- **Change:** a change recorded after its job's last run is judged by the data only when one version of the query still gives the published
+  number from today's data. When neither does, the data has changed since the run (a repair, late rows), and the recorded time stands: ruled out.
+- **Test (make_h16.py, seed 9403):** an edit recorded after the run, with the report's input rows repaired since, so that undoing the edit seems
+  to fix the number. Guard: make_h11.py's late-recorded guilty edits (the data unchanged).
+- **Result:** late edit named 3 of 145 before, 0 after; late-recorded guilty edits 101 of 101 before and after; plain 101 of 101.
+- My repair is only an imitation (it scales one input table), so it did not reproduce the examiner's 6 of 6. A third trap showed: when the
+  export holds a query fixed after the run, the rebuild uses the fixed query (late_fix: 24 of 36 sure and wrong, in every version). Noted, not
+  fixed yet.

@@ -16,6 +16,9 @@ CLOCK_SKEW_S = 120
 _WRITES = re.compile(r"\b(truncate|delete from|drop table|overwrote|overwrite|insert into|reloaded|replaced)\b", re.I)
 
 
+TIME_WHEN_CHANGED = True  # report 4: when today's data no longer gives the published number, the recorded time is not overruled
+
+
 class Trial:
     def __init__(self, case: Case) -> None:
         self.case, self.b = case, case.b
@@ -118,9 +121,11 @@ class Trial:
             return CLEARED, f"{said}; with it undone the query gives the published number, so it was not in place when the number was made"
         if in_place is True:
             return SUPPORTS, f"{said}; but only the query with it in place gives the published number, so it was in place and its recorded time is wrong"
+        if in_place == "changed" and TIME_WHEN_CHANGED:  # neither version gives the published number: the data is not as it was at the run, so a rebuild proves nothing and the recorded time stands
+            return CLEARED, f"{said}; neither version of the query gives the published number from today's data, so the data has changed since the run and cannot overrule the recorded time"
         return None  # the data cannot tell which record is wrong: the recorded time alone decides nothing
 
-    def _in_place(self, s: Suspect) -> bool | None:
+    def _in_place(self, s: Suspect) -> bool | str | None:
         """Which version of the query made the published number: True with the edit, False without it, None when the data cannot tell."""
         from .edits import undo_edit
         from .replay import FIDELITY, near, run_sql
@@ -138,6 +143,8 @@ class Trial:
         if err1 or err2 or with_it is None or without is None:
             return None
         made_with, made_without = near(with_it, observed, FIDELITY), near(without, observed, FIDELITY)
+        if not made_with and not made_without:
+            return "changed"
         return True if made_with and not made_without else False if made_without and not made_with else None
 
     def _lineage(self, s: Suspect, jobs: list[str], on_path: list[str], written: list[str]) -> tuple[tuple[str, str], list[str]]:
