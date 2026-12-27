@@ -7,7 +7,7 @@
 | Brief's module | Where it is now | Missing |
 |---|---|---|
 | /secant | `secant_court/` (the investigation), `agent/` (the orchestrated run), `service/` (API), `frontend/` | – |
-| /ingestion | `ingest/anything/` (any bundle), `ingest/` (a project's warehouse, Git and SQL) | streaming reads of files over 50 MB |
+| /ingestion | `ingest/anything/` (any bundle), `ingest/` (a project's warehouse, Git and SQL), `ingest/anything/stream.py` (files too large to hold) | – |
 | /parsers | `ingest/anything/sources.py` (by content: JSON, JSONL, YAML, CSV/TSV, SQL, diffs, settings, text logs, ZIP, TAR, GZIP), `ingest/anything/spans.py` (OpenTelemetry, Jaeger, Zipkin, Prometheus text and API), `ingest/anything/lines.py` (log lines) | Avro (needs the `fastavro` package), ORC, XML, syslog headers |
 | /profiling | `ingest/anything/sources.py` `manifest()` (every file, its kind and one of six statuses), `ingest/anything/columns.py`, `ingest/anything/measurements.py` | per-column profiles in the manifest |
 | /indexing | `ingest/anything/entities.py` (names), `secant_court/bundle.py` (one DuckDB copy of the rows) | a text index for large log sets |
@@ -24,10 +24,10 @@
 | /research_agent | `SECANT_RESEARCH/acquisition_scripts/`, `extraction_scripts/` | scheduled cycles (designed, set up from the main chat) |
 | /dataset_registry | `SECANT_RESEARCH/dataset_inventory.csv`, `SECANT_RESEARCH/dataset_provenance.json`, `SECANT_RESEARCH/download_manifest.csv` | – |
 | /reconstruction | `SECANT_RESEARCH/reconstructed_incidents/` (testbed, systems), `synthetic_scenarios/`, `SECANT_RESEARCH/ingestion/formats.py` (any recording as OTLP, Jaeger, Zipkin, Prometheus, or an untidy bundle) | – |
-| /learning_pipeline | `SECANT_RESEARCH/benchmarking/train_ranker.py`, `bench/train_belief.py` | a champion and candidate gate as code |
+| /learning_pipeline | `SECANT_RESEARCH/benchmarking/train_ranker.py`, `bench/train_belief.py`, `SECANT_RESEARCH/benchmarking/promote.py` (the gate and the way back) | – |
 | /benchmarking | `SECANT_RESEARCH/benchmarking/`, `bench/` (suite, publish, stats with Wilson intervals and McNemar), `SECANT_RESEARCH/ingestion/measure.py` | Brier and calibration error reported per track |
 | /security | `guardrails/` (injection, redaction, citations), `service/security.py` (sealed audit log), `secant_court/sqlguard.py`, `ingest/anything/sources.py` (archives read in memory only, no path outside the bundle, no links, nesting and size limits, code never run) | – |
 | /level2_remediation | `secant_court/remedy.py`, `repair.py`, `mend.py`, `agent/gate.py` | – |
-| /approval_package | `secant_court/package.py`, `schemas/` | `initial_signal`, `justification` and evidence status fields |
+| /approval_package | `secant_court/package.py`, `schemas/` | – |
 
 - Tool calls are counted in `telemetry/usage_tracker.py` (`total_tool_calls`, `blocked_tool_calls`).

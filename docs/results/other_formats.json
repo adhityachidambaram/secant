@@ -3,7 +3,7 @@
  "every": 4,
  "engine": {
   "version": "1.0.0",
-  "code_config_sha256": "51c8cea12a8ab8c9",
+  "code_config_sha256": "3a6bdb7685151033",
   "playbooks": 9,
   "model": "none (deterministic); a model, if added, is declared in usage.json",
   "seed": "not used (no randomness)",
@@ -652,13 +652,13 @@
   },
   "events": {
    "incidents": 166,
-   "not_read": 1,
-   "right": 154,
-   "settled_right": 89,
+   "not_read": 0,
+   "right": 155,
+   "settled_right": 90,
    "settled_wrong": 0,
    "right_95": [
-    0.8779057748762292,
-    0.9581673662152347
+    0.8852493869105107,
+    0.9625994322244948
    ],
    "different": [
     {
@@ -723,13 +723,6 @@
      "case": "no_metrics",
      "native": "ROOT_CAUSE change:c1-403 LOW",
      "foreign": "ROOT_CAUSE change:c1-403 MEDIUM"
-    },
-    {
-     "id": "0432_hostile",
-     "group": "hostile",
-     "case": "huge_logs",
-     "native": "ROOT_CAUSE change:c1-934 HIGH",
-     "foreign": "NotAnIncident: nothing in 0432_hostile says when something happened: no alert, run, log line or change with a time was found"
     },
     {
      "id": "0516_real_project",

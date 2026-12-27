@@ -3,6 +3,7 @@
 ## What was fixed before the first look
 
 - **Seed 20270227**, never used before, built on 27 December 2026 at 00:49 with engine `51c8cea12a8ab8c9`, frozen before. Three incidents per failure family, all groups of `bench/suite.py`. The 72 incidents of the group *reworded by model* have the same texts in every seed.
+- **The engine has changed since that first look** (services are named more carefully, more formats are read, and the start of an incident can be found without an alert). All of these incidents were run again with the engine named below, and every answer came out the same. For that engine this is a repetition and not a first look.
 - **Both versions read the same folders.** The first version is the untouched code from `archive/original_2026-12-24.zip`. What is scored is the approval package a person reads, not an inner result.
 - **Twice:** with the independent ledger, and with every trace of it removed.
 - **Right** means: the named cause is the one that was planted, or the package says false alarm when nothing was planted.
@@ -27,7 +28,7 @@ The tables are written by `python -m bench.publish tables` from `docs/results/*.
 
 <!-- table engine -->
 
-Seed 20270227, 663 incidents. Engine `51c8cea12a8ab8c9`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
+Seed 20270227, 663 incidents. Engine `3a6bdb7685151033`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
 
 <!-- end -->
 
@@ -246,7 +247,7 @@ Judges and other teams won't use our evidence folder. So a quarter of the incide
 
 <!-- table formats -->
 
-Every 4th incident of seed 20270227. Engine `51c8cea12a8ab8c9`.
+Every 4th incident of seed 20270227. Engine `3a6bdb7685151033`.
 
 | The same incidents as | Read | Right | Settled, right | Settled, wrong |
 |---|---|---|---|---|
@@ -255,12 +256,13 @@ Every 4th incident of seed 20270227. Engine `51c8cea12a8ab8c9`.
 | A tree by service, times as seconds since 1970 | 166 of 166 | 155 | 90 | 0 |
 | A folder of CSV files | 166 of 166 | 155 | 90 | 0 |
 | Notes, log files and the output of `git log` | 166 of 166 | 151 | 85 | 0 |
-| A stream of CloudEvents | 165 of 166 | 154 | 89 | 0 |
+| A stream of CloudEvents | 166 of 166 | 155 | 90 | 0 |
 | dbt files, GitHub's commit list, a PagerDuty alert, Elastic logs | 166 of 166 | 147 | 67 | 0 |
 
 <!-- end -->
 
 - **No settled answer was wrong** in any of the seven formats.
+- **One incident is no longer a test here.** Incident 0432 as CloudEvents is a file of 54 MB, which the first look refused as too large. Files of that size are now read line by line and thinned. The first way of thinning lost the alert and one of two changes in this very incident, so it was corrected: what is rare in a file is now kept whole.
 - **What the formats have in common with ours:** the facts. Names of files and fields, the nesting, the way times are written and how a dependency is said are different in each.
 - **The first look at the last format was bad, and that is the honest number for a format nobody prepared for.** It was written when the reader was thought to be finished. That reader got 5 of 148 right, and 5 answers were settled and wrong ([the file](results/other_formats_first_look.json) counts 2 right, because it compares names more strictly). It didn't know dbt's qualified table names, took a GitHub commit apart into two records, and lost settings that stand in a group of their own.
 - **What changed after it:** those faults were corrected, so the table above is no longer a test on something unseen. Two rules were added for formats that still surprise us. When more than a quarter of the records can't be read, or a suspect's output was never measured, an answer stays LOW unless a replay proves it.
@@ -274,7 +276,7 @@ Eight faults, written as Google Cloud exports them: Cloud Logging, audit logs, B
 
 <!-- table google -->
 
-Seed 20270227. Engine `51c8cea12a8ab8c9`.
+Seed 20270227. Engine `3a6bdb7685151033`.
 
 | Fault | Incidents | Right | Settled, wrong |
 |---|---|---|---|

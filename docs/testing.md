@@ -69,5 +69,5 @@ On every push GitHub installs the packages on Linux, runs all tests and a small 
 ## The last full run
 
 <!-- results -->
-27 December 2026, 01:08, Windows 11, Python 3.13: **738 passed, 0 failed**. Counted from the log of the run ([tests.json](results/tests.json)).
+27 December 2026, 14:34, Windows 11, Python 3.13: **793 passed, 0 failed**. Counted from the log of the run ([tests.json](results/tests.json)).
 <!-- end -->

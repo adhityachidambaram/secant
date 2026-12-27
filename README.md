@@ -131,7 +131,7 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 | Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
 | Faulty service named first | **362 of 375** (96.5%) | Public failures in three systems, from RCAEval, measurements only. The ranking rule was developed on them |
 | Faulty service named first, blind | **86 of 90** (95.6%) | More public failures in one of these systems, with the rule frozen before they were downloaded |
-| Automatic tests passed | **738 of 738** | Run again by GitHub on every push |
+| Automatic tests passed | **793 of 793** | Run again by GitHub on every push |
 
 <!-- end -->
 
@@ -168,13 +168,14 @@ Sources and data: [research](docs/research.md).
 |---|---|---|
 | Language | Python 3.13, Pydantic v2 | Typed evidence, checked at every border |
 | Replay engine | DuckDB | Runs the real queries on a copy, and its parser guards them |
+| Finding the start | NumPy | Sees from the readings alone when a service left its usual range |
 | Service | FastAPI, Uvicorn | Typed API with a machine-readable description |
 | Storage | SQLite with WAL and FTS5 | One file, and ranked search over past incidents |
 | Console | React, TypeScript, Tailwind CSS, React Flow, Recharts | Typed against the API; built once, nothing loaded from other sites |
 | Approval page | Jinja2 | One file that opens without a server |
 | Playbooks and settings | YAML | A new failure class needs no code |
 | Language model, optional | Gemini, or a local model through Ollama | Never needed for a verdict |
-| Benchmark | NumPy, scikit-learn, our own statistics | Not part of a running Secant |
+| Benchmark | scikit-learn, our own statistics | Not part of a running Secant |
 | Delivery | Docker, GitHub Actions | Read-only container; every push runs all tests on Linux |
 | Quality | pytest, Ruff, Vitest, Playwright | Tests also compare the documents with the code |
 
