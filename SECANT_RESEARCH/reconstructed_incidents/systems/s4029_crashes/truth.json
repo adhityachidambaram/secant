@@ -1,0 +1,194 @@
+{
+ "run": "s4029_crashes",
+ "kind": "crashes",
+ "seed": 4029,
+ "part": "test 4",
+ "node": "archive",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.19344749448446763
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "geo",
+   "session",
+   "returns",
+   "invoice",
+   "mailer",
+   "translate",
+   "audit",
+   "archive"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "translate": [],
+   "audit": [],
+   "archive": []
+  },
+  "roles": {
+   "coupons": "front",
+   "geo": "middle",
+   "session": "middle",
+   "returns": "middle",
+   "invoice": "middle",
+   "mailer": "middle",
+   "translate": "store",
+   "audit": "partner",
+   "archive": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.84,
+ "fault_on": 1798352391.526,
+ "fault_off": 1798352407.526,
+ "surge": 1,
+ "restarts": 57,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

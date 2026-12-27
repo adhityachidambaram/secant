@@ -1,0 +1,229 @@
+{
+ "run": "s4091_memory_leak",
+ "kind": "memory_leak",
+ "seed": 4091,
+ "part": "test 4",
+ "node": "geo",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "courier",
+   "tokens",
+   "geo",
+   "billing",
+   "search",
+   "coupons",
+   "wishlist",
+   "customs",
+   "archive",
+   "inventory",
+   "index"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [],
+   "inventory": [],
+   "index": []
+  },
+  "roles": {
+   "courier": "front",
+   "tokens": "middle",
+   "geo": "middle",
+   "billing": "middle",
+   "search": "middle",
+   "coupons": "middle",
+   "wishlist": "middle",
+   "customs": "middle",
+   "archive": "store",
+   "inventory": "partner",
+   "index": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.36,
+ "fault_on": 1798352996.4,
+ "fault_off": 1798353012.4,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

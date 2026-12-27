@@ -1,0 +1,225 @@
+{
+ "run": "s4074_crashes",
+ "kind": "crashes",
+ "seed": 4074,
+ "part": "test 4",
+ "node": "reviews",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.17861827468596742
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "stream",
+   "media",
+   "shipping",
+   "claims",
+   "identity",
+   "customs",
+   "settlement",
+   "documents",
+   "reviews"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "reviews": []
+  },
+  "roles": {
+   "ledger": "front",
+   "stream": "middle",
+   "media": "middle",
+   "shipping": "middle",
+   "claims": "middle",
+   "identity": "middle",
+   "customs": "middle",
+   "settlement": "middle",
+   "documents": "store",
+   "reviews": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.93,
+ "fault_on": 1798352837.009,
+ "fault_off": 1798352853.009,
+ "surge": 1,
+ "restarts": 58,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

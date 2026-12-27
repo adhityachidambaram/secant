@@ -1,0 +1,200 @@
+{
+ "run": "s4054_hangs_some",
+ "kind": "hangs_some",
+ "seed": 4054,
+ "part": "test 4",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hang": 0.10693792505110628
+ },
+ "system": {
+  "names": [
+   "planner",
+   "ledger",
+   "tax",
+   "partner",
+   "settlement",
+   "claims",
+   "policies",
+   "wishlist",
+   "fraud"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "partner",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "fraud": []
+  },
+  "roles": {
+   "planner": "front",
+   "ledger": "middle",
+   "tax": "middle",
+   "partner": "middle",
+   "settlement": "middle",
+   "claims": "middle",
+   "policies": "middle",
+   "wishlist": "store",
+   "fraud": "store"
+  },
+  "says": {
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.92,
+ "fault_on": 1798352633.124,
+ "fault_off": 1798352649.124,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

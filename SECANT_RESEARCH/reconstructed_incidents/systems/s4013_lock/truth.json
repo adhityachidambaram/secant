@@ -1,0 +1,249 @@
+{
+ "run": "s4013_lock",
+ "kind": "lock",
+ "seed": 4013,
+ "part": "test 4",
+ "node": "checkin",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.39575430030631026
+ },
+ "system": {
+  "names": [
+   "documents",
+   "notify",
+   "mailer",
+   "identity",
+   "audit",
+   "profile",
+   "media",
+   "returns",
+   "checkin",
+   "pricing",
+   "currency"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "checkin": [],
+   "pricing": [],
+   "currency": []
+  },
+  "roles": {
+   "documents": "front",
+   "notify": "middle",
+   "mailer": "middle",
+   "identity": "middle",
+   "audit": "middle",
+   "profile": "middle",
+   "media": "middle",
+   "returns": "middle",
+   "checkin": "store",
+   "pricing": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.59,
+ "fault_on": 1798352231.866,
+ "fault_off": 1798352247.866,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

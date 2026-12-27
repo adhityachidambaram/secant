@@ -1,0 +1,204 @@
+{
+ "run": "s4031_memory_leak",
+ "kind": "memory_leak",
+ "seed": 4031,
+ "part": "test 4",
+ "node": "luggage",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "luggage",
+   "fraud",
+   "tariffs",
+   "geo",
+   "partner",
+   "settlement",
+   "inventory",
+   "policies"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "inventory": [],
+   "policies": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "luggage": "middle",
+   "fraud": "middle",
+   "tariffs": "middle",
+   "geo": "middle",
+   "partner": "middle",
+   "settlement": "store",
+   "inventory": "partner",
+   "policies": "store"
+  },
+  "says": {
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.81,
+ "fault_on": 1798352395.702,
+ "fault_off": 1798352411.702,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

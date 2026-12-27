@@ -1,0 +1,188 @@
+{
+ "run": "s4060_stopped",
+ "kind": "stopped",
+ "seed": 4060,
+ "part": "test 4",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "identity",
+   "fraud",
+   "seats",
+   "session",
+   "warehouse",
+   "meters",
+   "feed",
+   "tariffs",
+   "inventory"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "inventory": []
+  },
+  "roles": {
+   "identity": "front",
+   "fraud": "middle",
+   "seats": "middle",
+   "session": "middle",
+   "warehouse": "middle",
+   "meters": "middle",
+   "feed": "middle",
+   "tariffs": "store",
+   "inventory": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.89,
+ "fault_on": 1798352709.774,
+ "fault_off": 1798352725.774,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

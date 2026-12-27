@@ -1,0 +1,173 @@
+{
+ "run": "s4075_stopped",
+ "kind": "stopped",
+ "seed": 4075,
+ "part": "test 4",
+ "node": "pricing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "notify",
+   "stream",
+   "mailer",
+   "coupons",
+   "pricing",
+   "invoice",
+   "tariffs",
+   "loyalty"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "loyalty",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "loyalty": []
+  },
+  "roles": {
+   "notify": "front",
+   "stream": "middle",
+   "mailer": "middle",
+   "coupons": "middle",
+   "pricing": "middle",
+   "invoice": "middle",
+   "tariffs": "store",
+   "loyalty": "store"
+  },
+  "says": {
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.39,
+ "fault_on": 1798352837.672,
+ "fault_off": 1798352853.678,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

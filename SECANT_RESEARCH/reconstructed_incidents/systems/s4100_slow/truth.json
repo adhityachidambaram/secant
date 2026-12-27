@@ -1,0 +1,254 @@
+{
+ "run": "s4100_slow",
+ "kind": "slow",
+ "seed": 4100,
+ "part": "test 4",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.17536505325795643
+ },
+ "system": {
+  "names": [
+   "billing",
+   "loyalty",
+   "planner",
+   "luggage",
+   "stream",
+   "ledger",
+   "shipping",
+   "audit",
+   "readings",
+   "tax",
+   "seats"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "tax": [],
+   "seats": []
+  },
+  "roles": {
+   "billing": "front",
+   "loyalty": "middle",
+   "planner": "middle",
+   "luggage": "middle",
+   "stream": "middle",
+   "ledger": "middle",
+   "shipping": "middle",
+   "audit": "middle",
+   "readings": "store",
+   "tax": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.04,
+ "fault_on": 1798353109.082,
+ "fault_off": 1798353125.082,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

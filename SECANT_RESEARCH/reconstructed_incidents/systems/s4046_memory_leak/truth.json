@@ -1,0 +1,209 @@
+{
+ "run": "s4046_memory_leak",
+ "kind": "memory_leak",
+ "seed": 4046,
+ "part": "test 4",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "rates",
+   "customs",
+   "documents",
+   "inventory",
+   "identity",
+   "luggage",
+   "archive",
+   "reviews",
+   "reports",
+   "warehouse"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "identity",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "reviews": [],
+   "reports": [],
+   "warehouse": []
+  },
+  "roles": {
+   "rates": "front",
+   "customs": "middle",
+   "documents": "middle",
+   "inventory": "middle",
+   "identity": "middle",
+   "luggage": "middle",
+   "archive": "middle",
+   "reviews": "store",
+   "reports": "partner",
+   "warehouse": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.52,
+ "fault_on": 1798352553.871,
+ "fault_off": 1798352569.871,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

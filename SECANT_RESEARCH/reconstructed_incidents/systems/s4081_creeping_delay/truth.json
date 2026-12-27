@@ -1,0 +1,210 @@
+{
+ "run": "s4081_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 4081,
+ "part": "test 4",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.029250690509346373
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "partner",
+   "claims",
+   "session",
+   "settlement",
+   "mailer",
+   "tokens",
+   "tariffs",
+   "rates"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "rates": []
+  },
+  "roles": {
+   "inventory": "front",
+   "partner": "middle",
+   "claims": "middle",
+   "session": "middle",
+   "settlement": "middle",
+   "mailer": "middle",
+   "tokens": "middle",
+   "tariffs": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.96,
+ "fault_on": 1798352915.703,
+ "fault_off": 1798352931.703,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

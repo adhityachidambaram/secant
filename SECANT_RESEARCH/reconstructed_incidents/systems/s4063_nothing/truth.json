@@ -1,0 +1,157 @@
+{
+ "run": "s4063_nothing",
+ "kind": "nothing",
+ "seed": 4063,
+ "part": "test 4",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "checkin",
+   "audit",
+   "claims",
+   "session",
+   "documents",
+   "tariffs",
+   "tickets",
+   "inventory"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [],
+   "tickets": [],
+   "inventory": []
+  },
+  "roles": {
+   "checkin": "front",
+   "audit": "middle",
+   "claims": "middle",
+   "session": "middle",
+   "documents": "middle",
+   "tariffs": "store",
+   "tickets": "partner",
+   "inventory": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.31,
+ "fault_on": 1798352717.669,
+ "fault_off": 1798352733.669,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

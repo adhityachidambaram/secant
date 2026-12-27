@@ -1,0 +1,233 @@
+{
+ "run": "s4019_nothing",
+ "kind": "nothing",
+ "seed": 4019,
+ "part": "test 4",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "media",
+   "rates",
+   "loyalty",
+   "tickets",
+   "partner",
+   "calendar",
+   "meters",
+   "mailer",
+   "readings",
+   "shipping",
+   "inventory"
+  ],
+  "calls": {
+   "media": [
+    [
+     "readings",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "shipping": [],
+   "inventory": []
+  },
+  "roles": {
+   "media": "front",
+   "rates": "middle",
+   "loyalty": "middle",
+   "tickets": "middle",
+   "partner": "middle",
+   "calendar": "middle",
+   "meters": "middle",
+   "mailer": "middle",
+   "readings": "middle",
+   "shipping": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.31,
+ "fault_on": 1798352276.462,
+ "fault_off": 1798352292.462,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

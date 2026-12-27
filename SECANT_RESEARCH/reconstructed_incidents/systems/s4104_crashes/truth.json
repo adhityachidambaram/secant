@@ -1,0 +1,159 @@
+{
+ "run": "s4104_crashes",
+ "kind": "crashes",
+ "seed": 4104,
+ "part": "test 4",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.09067802392352255
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "mailer",
+   "tax",
+   "luggage",
+   "tokens",
+   "translate",
+   "tickets"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "translate": [],
+   "tickets": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "mailer": "middle",
+   "tax": "middle",
+   "luggage": "middle",
+   "tokens": "store",
+   "translate": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.59,
+ "fault_on": 1798353148.78,
+ "fault_off": 1798353164.78,
+ "surge": 1,
+ "restarts": 21,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

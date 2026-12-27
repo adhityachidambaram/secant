@@ -1,0 +1,236 @@
+{
+ "run": "s4065_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 4065,
+ "part": "test 4",
+ "node": "ranking",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.482628606041944,
+  "every": 2.0
+ },
+ "system": {
+  "names": [
+   "feed",
+   "claims",
+   "ranking",
+   "luggage",
+   "reviews",
+   "settlement",
+   "media",
+   "rates",
+   "courier",
+   "notify",
+   "coupons"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "coupons": []
+  },
+  "roles": {
+   "feed": "front",
+   "claims": "middle",
+   "ranking": "middle",
+   "luggage": "middle",
+   "reviews": "middle",
+   "settlement": "middle",
+   "media": "middle",
+   "rates": "middle",
+   "courier": "middle",
+   "notify": "store",
+   "coupons": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.85,
+ "fault_on": 1798352750.076,
+ "fault_off": 1798352766.076,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

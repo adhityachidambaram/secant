@@ -1,0 +1,144 @@
+{
+ "run": "s4032_wrong_key",
+ "kind": "wrong_key",
+ "seed": 4032,
+ "part": "test 4",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "claims",
+   "fraud",
+   "tariffs",
+   "loyalty",
+   "courier",
+   "settlement",
+   "policies"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "courier": [],
+   "settlement": [],
+   "policies": []
+  },
+  "roles": {
+   "claims": "front",
+   "fraud": "middle",
+   "tariffs": "middle",
+   "loyalty": "middle",
+   "courier": "store",
+   "settlement": "partner",
+   "policies": "store"
+  },
+  "says": {
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.35,
+ "fault_on": 1798352431.463,
+ "fault_off": 1798352447.463,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

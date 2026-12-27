@@ -1,0 +1,229 @@
+{
+ "run": "s4021_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 4021,
+ "part": "test 4",
+ "node": "pricing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.02895515500292757
+ },
+ "system": {
+  "names": [
+   "rates",
+   "pricing",
+   "geo",
+   "translate",
+   "documents",
+   "tokens",
+   "notify",
+   "audit",
+   "meters",
+   "tickets"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "tokens",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "audit": [],
+   "meters": [],
+   "tickets": []
+  },
+  "roles": {
+   "rates": "front",
+   "pricing": "middle",
+   "geo": "middle",
+   "translate": "middle",
+   "documents": "middle",
+   "tokens": "middle",
+   "notify": "middle",
+   "audit": "store",
+   "meters": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.4,
+ "fault_on": 1798352311.399,
+ "fault_off": 1798352327.399,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

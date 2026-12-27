@@ -1,0 +1,225 @@
+{
+ "run": "s4051_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 4051,
+ "part": "test 4",
+ "node": "index",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.015693031347610017
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "planner",
+   "feed",
+   "checkin",
+   "currency",
+   "index",
+   "rates",
+   "identity",
+   "media"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "identity": [],
+   "media": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "planner": "middle",
+   "feed": "middle",
+   "checkin": "middle",
+   "currency": "middle",
+   "index": "middle",
+   "rates": "middle",
+   "identity": "store",
+   "media": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.12,
+ "fault_on": 1798352597.698,
+ "fault_off": 1798352613.698,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

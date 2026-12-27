@@ -1,0 +1,209 @@
+{
+ "run": "s4055_slow",
+ "kind": "slow",
+ "seed": 4055,
+ "part": "test 4",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.31060244951010973
+ },
+ "system": {
+  "names": [
+   "currency",
+   "identity",
+   "archive",
+   "policies",
+   "fraud",
+   "tickets",
+   "index",
+   "ranking",
+   "meters",
+   "invoice"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "invoice",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "ranking": [],
+   "meters": [],
+   "invoice": []
+  },
+  "roles": {
+   "currency": "front",
+   "identity": "middle",
+   "archive": "middle",
+   "policies": "middle",
+   "fraud": "middle",
+   "tickets": "middle",
+   "index": "middle",
+   "ranking": "store",
+   "meters": "partner",
+   "invoice": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.6,
+ "fault_on": 1798352637.62,
+ "fault_off": 1798352653.62,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

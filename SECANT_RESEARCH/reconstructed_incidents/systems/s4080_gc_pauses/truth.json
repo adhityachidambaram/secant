@@ -1,0 +1,150 @@
+{
+ "run": "s4080_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 4080,
+ "part": "test 4",
+ "node": "inventory",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.5470506991875883,
+  "every": 2.0
+ },
+ "system": {
+  "names": [
+   "currency",
+   "inventory",
+   "ranking",
+   "readings",
+   "luggage",
+   "session",
+   "planner"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "luggage": [],
+   "session": [],
+   "planner": []
+  },
+  "roles": {
+   "currency": "front",
+   "inventory": "middle",
+   "ranking": "middle",
+   "readings": "middle",
+   "luggage": "store",
+   "session": "partner",
+   "planner": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.9,
+ "fault_on": 1798352907.775,
+ "fault_off": 1798352923.775,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

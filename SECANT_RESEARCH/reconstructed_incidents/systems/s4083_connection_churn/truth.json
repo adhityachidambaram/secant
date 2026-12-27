@@ -1,0 +1,224 @@
+{
+ "run": "s4083_connection_churn",
+ "kind": "connection_churn",
+ "seed": 4083,
+ "part": "test 4",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "tax",
+   "returns",
+   "inventory",
+   "audit",
+   "index",
+   "feed",
+   "luggage",
+   "policies",
+   "meters",
+   "reviews"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "policies": [],
+   "meters": [],
+   "reviews": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "tax": "middle",
+   "returns": "middle",
+   "inventory": "middle",
+   "audit": "middle",
+   "index": "middle",
+   "feed": "middle",
+   "luggage": "middle",
+   "policies": "store",
+   "meters": "partner",
+   "reviews": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.13,
+ "fault_on": 1798352917.111,
+ "fault_off": 1798352933.111,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

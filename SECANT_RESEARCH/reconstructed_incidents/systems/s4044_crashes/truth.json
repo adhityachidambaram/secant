@@ -1,0 +1,164 @@
+{
+ "run": "s4044_crashes",
+ "kind": "crashes",
+ "seed": 4044,
+ "part": "test 4",
+ "node": "currency",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.20046610929159148
+ },
+ "system": {
+  "names": [
+   "basket",
+   "identity",
+   "currency",
+   "checkin",
+   "mailer",
+   "archive",
+   "search",
+   "rates"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "archive": [],
+   "search": [],
+   "rates": []
+  },
+  "roles": {
+   "basket": "front",
+   "identity": "middle",
+   "currency": "middle",
+   "checkin": "middle",
+   "mailer": "middle",
+   "archive": "store",
+   "search": "partner",
+   "rates": "store"
+  },
+  "says": {
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.22,
+ "fault_on": 1798352551.079,
+ "fault_off": 1798352567.079,
+ "surge": 1,
+ "restarts": 57,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

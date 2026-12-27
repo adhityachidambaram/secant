@@ -1,0 +1,224 @@
+{
+ "run": "s4092_wrong_key",
+ "kind": "wrong_key",
+ "seed": 4092,
+ "part": "test 4",
+ "node": "tariffs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "index",
+   "meters",
+   "tickets",
+   "tariffs",
+   "feed",
+   "readings",
+   "mailer",
+   "checkin",
+   "reports"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "checkin": [],
+   "reports": []
+  },
+  "roles": {
+   "coupons": "front",
+   "index": "middle",
+   "meters": "middle",
+   "tickets": "middle",
+   "tariffs": "middle",
+   "feed": "middle",
+   "readings": "middle",
+   "mailer": "store",
+   "checkin": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.47,
+ "fault_on": 1798353029.696,
+ "fault_off": 1798353045.696,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

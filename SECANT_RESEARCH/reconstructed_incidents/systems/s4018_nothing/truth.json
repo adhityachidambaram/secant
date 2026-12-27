@@ -1,0 +1,187 @@
+{
+ "run": "s4018_nothing",
+ "kind": "nothing",
+ "seed": 4018,
+ "part": "test 4",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "identity",
+   "readings",
+   "index",
+   "stream",
+   "basket",
+   "profile",
+   "session",
+   "currency",
+   "coupons"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "session": [],
+   "currency": [],
+   "coupons": []
+  },
+  "roles": {
+   "identity": "front",
+   "readings": "middle",
+   "index": "middle",
+   "stream": "middle",
+   "basket": "middle",
+   "profile": "middle",
+   "session": "store",
+   "currency": "partner",
+   "coupons": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.69,
+ "fault_on": 1798352273.947,
+ "fault_off": 1798352289.947,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

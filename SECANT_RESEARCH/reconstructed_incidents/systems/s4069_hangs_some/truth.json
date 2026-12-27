@@ -1,0 +1,145 @@
+{
+ "run": "s4069_hangs_some",
+ "kind": "hangs_some",
+ "seed": 4069,
+ "part": "test 4",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "hang": 0.29663624271120126
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "rates",
+   "index",
+   "shipping",
+   "customs",
+   "coupons",
+   "courier"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "coupons": [],
+   "courier": []
+  },
+  "roles": {
+   "mailer": "front",
+   "rates": "middle",
+   "index": "middle",
+   "shipping": "middle",
+   "customs": "middle",
+   "coupons": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.3,
+ "fault_on": 1798352790.016,
+ "fault_off": 1798352806.016,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

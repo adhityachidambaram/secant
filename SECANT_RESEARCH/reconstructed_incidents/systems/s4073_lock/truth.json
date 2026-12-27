@@ -1,0 +1,230 @@
+{
+ "run": "s4073_lock",
+ "kind": "lock",
+ "seed": 4073,
+ "part": "test 4",
+ "node": "stream",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6463685003200513
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "archive",
+   "tokens",
+   "warehouse",
+   "planner",
+   "billing",
+   "seats",
+   "inventory",
+   "stream",
+   "invoice"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "planner",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [],
+   "invoice": []
+  },
+  "roles": {
+   "coupons": "front",
+   "archive": "middle",
+   "tokens": "middle",
+   "warehouse": "middle",
+   "planner": "middle",
+   "billing": "middle",
+   "seats": "middle",
+   "inventory": "middle",
+   "stream": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.56,
+ "fault_on": 1798352833.384,
+ "fault_off": 1798352849.384,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

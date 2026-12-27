@@ -1,0 +1,155 @@
+{
+ "run": "s4038_connection_churn",
+ "kind": "connection_churn",
+ "seed": 4038,
+ "part": "test 4",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "readings",
+   "fares",
+   "suggestions",
+   "settlement",
+   "index",
+   "policies"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "index": [],
+   "policies": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "readings": "middle",
+   "fares": "middle",
+   "suggestions": "middle",
+   "settlement": "middle",
+   "index": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.81,
+ "fault_on": 1798352474.507,
+ "fault_off": 1798352490.507,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,231 @@
+{
+ "run": "s4095_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 4095,
+ "part": "test 4",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.7986952778312104,
+  "every": 3.0
+ },
+ "system": {
+  "names": [
+   "tickets",
+   "reviews",
+   "identity",
+   "documents",
+   "policies",
+   "fares",
+   "loyalty",
+   "media",
+   "checkin",
+   "fraud",
+   "basket"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "media": [
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reviews",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "basket": []
+  },
+  "roles": {
+   "tickets": "front",
+   "reviews": "middle",
+   "identity": "middle",
+   "documents": "middle",
+   "policies": "middle",
+   "fares": "middle",
+   "loyalty": "middle",
+   "media": "middle",
+   "checkin": "middle",
+   "fraud": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.17,
+ "fault_on": 1798353036.014,
+ "fault_off": 1798353052.014,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

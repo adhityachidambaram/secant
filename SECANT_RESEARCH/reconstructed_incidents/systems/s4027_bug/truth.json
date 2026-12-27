@@ -1,0 +1,180 @@
+{
+ "run": "s4027_bug",
+ "kind": "bug",
+ "seed": 4027,
+ "part": "test 4",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.8026190287476402,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "feed",
+   "notify",
+   "audit",
+   "tickets",
+   "shipping",
+   "documents",
+   "warehouse",
+   "settlement",
+   "reports"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [],
+   "settlement": [],
+   "reports": []
+  },
+  "roles": {
+   "feed": "front",
+   "notify": "middle",
+   "audit": "middle",
+   "tickets": "middle",
+   "shipping": "middle",
+   "documents": "middle",
+   "warehouse": "store",
+   "settlement": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.62,
+ "fault_on": 1798352355.93,
+ "fault_off": 1798352371.93,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

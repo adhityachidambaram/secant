@@ -1,0 +1,239 @@
+{
+ "run": "s4058_lock",
+ "kind": "lock",
+ "seed": 4058,
+ "part": "test 4",
+ "node": "checkin",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.44466508155000467
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "currency",
+   "readings",
+   "basket",
+   "tickets",
+   "translate",
+   "luggage",
+   "audit",
+   "courier",
+   "reports",
+   "checkin"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [],
+   "reports": [],
+   "checkin": []
+  },
+  "roles": {
+   "inventory": "front",
+   "currency": "middle",
+   "readings": "middle",
+   "basket": "middle",
+   "tickets": "middle",
+   "translate": "middle",
+   "luggage": "middle",
+   "audit": "middle",
+   "courier": "store",
+   "reports": "partner",
+   "checkin": "store"
+  },
+  "says": {
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.21,
+ "fault_on": 1798352675.529,
+ "fault_off": 1798352691.529,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,150 @@
+{
+ "run": "s4057_bug",
+ "kind": "bug",
+ "seed": 4057,
+ "part": "test 4",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.9473803506594003,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "fares",
+   "reports",
+   "invoice",
+   "fraud",
+   "pricing",
+   "luggage",
+   "geo"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [],
+   "luggage": [],
+   "geo": []
+  },
+  "roles": {
+   "fares": "front",
+   "reports": "middle",
+   "invoice": "middle",
+   "fraud": "middle",
+   "pricing": "store",
+   "luggage": "partner",
+   "geo": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.05,
+ "fault_on": 1798352670.084,
+ "fault_off": 1798352686.084,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

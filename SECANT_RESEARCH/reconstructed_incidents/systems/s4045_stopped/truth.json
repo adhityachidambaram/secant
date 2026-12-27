@@ -1,0 +1,142 @@
+{
+ "run": "s4045_stopped",
+ "kind": "stopped",
+ "seed": 4045,
+ "part": "test 4",
+ "node": "seats",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "checkin",
+   "meters",
+   "billing",
+   "seats",
+   "fraud",
+   "tax",
+   "ledger"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "tax": [],
+   "ledger": []
+  },
+  "roles": {
+   "checkin": "front",
+   "meters": "middle",
+   "billing": "middle",
+   "seats": "middle",
+   "fraud": "store",
+   "tax": "partner",
+   "ledger": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.75,
+ "fault_on": 1798352551.232,
+ "fault_off": 1798352567.232,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

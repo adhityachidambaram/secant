@@ -1,0 +1,200 @@
+{
+ "run": "s4097_fan_out",
+ "kind": "fan_out",
+ "seed": 4097,
+ "part": "test 4",
+ "node": "planner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "coupons",
+   "ledger",
+   "search",
+   "pricing",
+   "invoice",
+   "media",
+   "translate",
+   "planner",
+   "suggestions",
+   "wishlist"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [],
+   "wishlist": []
+  },
+  "roles": {
+   "coupons": "front",
+   "ledger": "middle",
+   "search": "middle",
+   "pricing": "middle",
+   "invoice": "middle",
+   "media": "middle",
+   "translate": "middle",
+   "planner": "middle",
+   "suggestions": "store",
+   "wishlist": "store"
+  },
+  "says": {
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.19,
+ "fault_on": 1798353074.917,
+ "fault_off": 1798353090.917,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

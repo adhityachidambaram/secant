@@ -1,0 +1,148 @@
+{
+ "run": "s4015_stopped",
+ "kind": "stopped",
+ "seed": 4015,
+ "part": "test 4",
+ "node": "fares",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "tariffs",
+   "fares",
+   "translate",
+   "checkin",
+   "settlement",
+   "seats",
+   "geo"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [],
+   "geo": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "fares": "middle",
+   "translate": "middle",
+   "checkin": "middle",
+   "settlement": "middle",
+   "seats": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.39,
+ "fault_on": 1798352236.776,
+ "fault_off": 1798352252.776,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

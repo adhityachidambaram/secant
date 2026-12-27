@@ -1,0 +1,197 @@
+{
+ "run": "s4049_nothing",
+ "kind": "nothing",
+ "seed": 4049,
+ "part": "test 4",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "policies",
+   "luggage",
+   "checkin",
+   "audit",
+   "fraud",
+   "reports",
+   "partner",
+   "search",
+   "tickets"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "partner",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "search": [],
+   "tickets": []
+  },
+  "roles": {
+   "policies": "front",
+   "luggage": "middle",
+   "checkin": "middle",
+   "audit": "middle",
+   "fraud": "middle",
+   "reports": "middle",
+   "partner": "store",
+   "search": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.57,
+ "fault_on": 1798352590.786,
+ "fault_off": 1798352606.786,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

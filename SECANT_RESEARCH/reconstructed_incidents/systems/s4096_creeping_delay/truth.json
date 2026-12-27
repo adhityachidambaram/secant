@@ -1,0 +1,175 @@
+{
+ "run": "s4096_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 4096,
+ "part": "test 4",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.014071804706018933
+ },
+ "system": {
+  "names": [
+   "reports",
+   "luggage",
+   "invoice",
+   "ranking",
+   "returns",
+   "index",
+   "session",
+   "fraud"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "session": [],
+   "fraud": []
+  },
+  "roles": {
+   "reports": "front",
+   "luggage": "middle",
+   "invoice": "middle",
+   "ranking": "middle",
+   "returns": "middle",
+   "index": "middle",
+   "session": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.31,
+ "fault_on": 1798353069.226,
+ "fault_off": 1798353085.226,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,190 @@
+{
+ "run": "s4025_slow",
+ "kind": "slow",
+ "seed": 4025,
+ "part": "test 4",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.46127550111632865
+ },
+ "system": {
+  "names": [
+   "tax",
+   "notify",
+   "tickets",
+   "pricing",
+   "policies",
+   "currency",
+   "loyalty",
+   "ledger",
+   "search"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "search",
+     0.6,
+     3
+    ]
+   ],
+   "ledger": [],
+   "search": []
+  },
+  "roles": {
+   "tax": "front",
+   "notify": "middle",
+   "tickets": "middle",
+   "pricing": "middle",
+   "policies": "middle",
+   "currency": "middle",
+   "loyalty": "middle",
+   "ledger": "store",
+   "search": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.48,
+ "fault_on": 1798352351.408,
+ "fault_off": 1798352367.408,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

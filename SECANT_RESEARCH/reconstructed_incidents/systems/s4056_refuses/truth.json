@@ -1,0 +1,249 @@
+{
+ "run": "s4056_refuses",
+ "kind": "refuses",
+ "seed": 4056,
+ "part": "test 4",
+ "node": "inventory",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.7822952978115333
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "profile",
+   "meters",
+   "translate",
+   "courier",
+   "search",
+   "index",
+   "shipping",
+   "notify",
+   "inventory",
+   "tariffs"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "search",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "notify",
+     1,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "inventory": [],
+   "tariffs": []
+  },
+  "roles": {
+   "luggage": "front",
+   "profile": "middle",
+   "meters": "middle",
+   "translate": "middle",
+   "courier": "middle",
+   "search": "middle",
+   "index": "middle",
+   "shipping": "middle",
+   "notify": "store",
+   "inventory": "partner",
+   "tariffs": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.64,
+ "fault_on": 1798352670.052,
+ "fault_off": 1798352686.052,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
