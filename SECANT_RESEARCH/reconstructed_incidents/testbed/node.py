@@ -39,6 +39,8 @@ class Node(Service):
         if other in self.fault.get("impatient", ()):
             time.sleep(0.004)
             raise Refused(504, self.words(other, 504, "TimeoutError"))
+        if lookup := self.fault.get("lookup"):  # waits before every call, as a slow name lookup makes it wait
+            time.sleep(lookup * self.rng.uniform(0.7, 1.3))
         try:
             for _ in range(self.fault.get("repeat", 1)):
                 reply = super().call(other, path, trace)
@@ -47,6 +49,8 @@ class Node(Service):
             raise Refused(why.status, self.words(other, why.status, found[1] if found else str(why))) from why
         if "ok" not in reply:
             raise Refused(500, self.words(other, 500, "KeyError: 'ok'"))
+        if "rows" in reply and reply["rows"] is None:  # the store answered, with nothing to read
+            raise Refused(500, self.words(other, 500, "TypeError: 'NoneType' object is not iterable"))
         return reply
 
     def sql(self, text: str, *values) -> list:
@@ -81,6 +85,12 @@ class Node(Service):
             raise Refused(503, "service unavailable")
         if (every := f.get("every")) and (into := time.time() % every) < f["pause"]:  # everything waits while the pause lasts
             time.sleep(f["pause"] - into)
+        if warm := f.get("warm"):  # slow at first, a little faster each second, until back to normal
+            self.warm_from = getattr(self, "warm_from", None) or time.time()
+            if (left := 1 - (time.time() - self.warm_from) / f["warm_for"]) > 0:
+                time.sleep(warm * left)
+        for _ in range(f.get("threads", 0)):  # a thread left behind that never ends
+            threading.Thread(target=time.sleep, args=(3600,), daemon=True).start()
         if creep := f.get("creep"):
             self.creep_from = getattr(self, "creep_from", None) or time.time()
             time.sleep(creep * (time.time() - self.creep_from))
@@ -122,6 +132,8 @@ class Node(Service):
         try:
             if item % 2:
                 self.sql("SELECT price, left_over FROM items WHERE id = ?", item % 200)
+                if self.rng.random() < self.fault.get("bad_rows", 0):
+                    return {"ok": True, "rows": None}
             else:
                 time.sleep(self.fault.get("slow_writes", 0) * self.rng.uniform(0.7, 1.3))
                 self.sql("INSERT INTO orders (id, item) SELECT coalesce(max(id), 0) + 1, ? FROM orders", item % 200)

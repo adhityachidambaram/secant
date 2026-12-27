@@ -223,15 +223,17 @@ def main() -> None:
         rows = list(pool.map(one, folders, chunksize=8))
     learn = [r for r in rows if r["seed"] < 2000]
     limits = choose(learn)
-    second, third = [r for r in rows if 2000 <= r["seed"] < 3000], [r for r in rows if r["seed"] >= 3000]
+    second, third = [r for r in rows if 2000 <= r["seed"] < 3000], [r for r in rows if 3000 <= r["seed"] < 4000]
+    fourth, fifth = [r for r in rows if 4000 <= r["seed"] < 5000], [r for r in rows if r["seed"] >= 5000]
     result = dict(thresholds_from="learning recordings, seeds below 2000: at most 1 healthy system in 20 with an alarm", limits=limits,
                   learning=judge(learn, limits), second_test_check=judge(second, limits), third_test_check=judge(third, limits),
+                  fourth_test_check=judge(fourth, limits) if fourth else {}, fifth_test_check=judge(fifth, limits) if fifth else {},
                   learning_by_kind=by(learn, limits, lambda r: r["kind"]), third_test_by_kind=by(third, limits, lambda r: r["kind"]))
     a.out.write_text(json.dumps(result, indent=1), encoding="utf-8")
     if a.write:
         detect.FILE.write_text(json.dumps(dict(learned_from=f"{sum(r['healthy'] for r in learn)} healthy and {sum(not r['healthy'] for r in learn)} faulty learning recordings (seeds below 2000)",
                                                most_false_alarms=MOST_FALSE, limits={k: round(v, 4) for k, v in limits.items() if k.startswith("robust ")}), indent=1) + "\n", encoding="utf-8")
-    for part in ("learning", "second_test_check", "third_test_check"):
+    for part in ("learning", "second_test_check", "third_test_check", "fourth_test_check", "fifth_test_check"):
         print(part)
         for name, v in result[part].items():
             print(f"  {name:12}", {k: v[k] for k in ("detected", "faults", "healthy_with_alarm", "healthy", "alarm_before_the_fault", "precision", "recall", "f1", "pr_auc", "median_delay_seconds")})
