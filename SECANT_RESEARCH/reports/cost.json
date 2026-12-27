@@ -1,0 +1,469 @@
+{
+ "result": {
+  "seeds": "1-1999",
+  "every": 10,
+  "recordings": 55,
+  "failed": 0,
+  "bundle_kb": {
+   "median": 362.4,
+   "largest": 585.2
+  },
+  "read_seconds": {
+   "median": 0.047,
+   "p95": 0.059,
+   "slowest": 0.063
+  },
+  "investigate_seconds": {
+   "median": 0.051,
+   "p95": 0.11,
+   "slowest": 0.141
+  },
+  "peak_mb": {
+   "median": 68.9,
+   "p95": 80.1,
+   "largest": 80.3
+  }
+ },
+ "rows": [
+  {
+   "case": "s0001_memory_leak",
+   "bytes": 210105,
+   "read_seconds": 0.037,
+   "investigate_seconds": 0.037,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0011_nothing",
+   "bytes": 320969,
+   "read_seconds": 0.046,
+   "investigate_seconds": 0.141,
+   "peak_mb": 79.5,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0021_dropped_column",
+   "bytes": 226394,
+   "read_seconds": 0.037,
+   "investigate_seconds": 0.039,
+   "peak_mb": 68.1,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0031_slow_wire",
+   "bytes": 507204,
+   "read_seconds": 0.055,
+   "investigate_seconds": 0.059,
+   "peak_mb": 70.1,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0041_wrong_key",
+   "bytes": 418509,
+   "read_seconds": 0.047,
+   "investigate_seconds": 0.055,
+   "peak_mb": 68.9,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0051_refuses",
+   "bytes": 465277,
+   "read_seconds": 0.063,
+   "investigate_seconds": 0.062,
+   "peak_mb": 69.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0061_memory_leak",
+   "bytes": 305463,
+   "read_seconds": 0.044,
+   "investigate_seconds": 0.043,
+   "peak_mb": 68.3,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0071_nothing",
+   "bytes": 543686,
+   "read_seconds": 0.048,
+   "investigate_seconds": 0.11,
+   "peak_mb": 80.1,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0081_dropped_column",
+   "bytes": 407516,
+   "read_seconds": 0.05,
+   "investigate_seconds": 0.054,
+   "peak_mb": 68.8,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0091_slow_wire",
+   "bytes": 317047,
+   "read_seconds": 0.044,
+   "investigate_seconds": 0.044,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0101_wrong_key",
+   "bytes": 316533,
+   "read_seconds": 0.046,
+   "investigate_seconds": 0.046,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0111_refuses",
+   "bytes": 569510,
+   "read_seconds": 0.059,
+   "investigate_seconds": 0.068,
+   "peak_mb": 70.3,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0121_memory_leak",
+   "bytes": 378530,
+   "read_seconds": 0.042,
+   "investigate_seconds": 0.048,
+   "peak_mb": 68.9,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0131_nothing",
+   "bytes": 568791,
+   "read_seconds": 0.055,
+   "investigate_seconds": 0.112,
+   "peak_mb": 80.3,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0141_dropped_column",
+   "bytes": 279857,
+   "read_seconds": 0.041,
+   "investigate_seconds": 0.042,
+   "peak_mb": 68.4,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0151_slow_wire",
+   "bytes": 353986,
+   "read_seconds": 0.043,
+   "investigate_seconds": 0.048,
+   "peak_mb": 68.7,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0161_wrong_key",
+   "bytes": 365698,
+   "read_seconds": 0.048,
+   "investigate_seconds": 0.05,
+   "peak_mb": 68.9,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0171_refuses",
+   "bytes": 380331,
+   "read_seconds": 0.056,
+   "investigate_seconds": 0.053,
+   "peak_mb": 69.2,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0181_memory_leak",
+   "bytes": 453108,
+   "read_seconds": 0.047,
+   "investigate_seconds": 0.055,
+   "peak_mb": 69.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0191_nothing",
+   "bytes": 407244,
+   "read_seconds": 0.04,
+   "investigate_seconds": 0.049,
+   "peak_mb": 69.4,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0201_dropped_column",
+   "bytes": 498187,
+   "read_seconds": 0.055,
+   "investigate_seconds": 0.062,
+   "peak_mb": 69.9,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0211_slow_wire",
+   "bytes": 503083,
+   "read_seconds": 0.053,
+   "investigate_seconds": 0.064,
+   "peak_mb": 70.0,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0221_wrong_key",
+   "bytes": 349637,
+   "read_seconds": 0.049,
+   "investigate_seconds": 0.052,
+   "peak_mb": 69.0,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0231_refuses",
+   "bytes": 469525,
+   "read_seconds": 0.061,
+   "investigate_seconds": 0.061,
+   "peak_mb": 69.7,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0241_memory_leak",
+   "bytes": 379265,
+   "read_seconds": 0.047,
+   "investigate_seconds": 0.048,
+   "peak_mb": 69.1,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0251_nothing",
+   "bytes": 523741,
+   "read_seconds": 0.057,
+   "investigate_seconds": 0.107,
+   "peak_mb": 80.1,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0261_dropped_column",
+   "bytes": 304617,
+   "read_seconds": 0.047,
+   "investigate_seconds": 0.046,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0271_slow_wire",
+   "bytes": 477213,
+   "read_seconds": 0.05,
+   "investigate_seconds": 0.058,
+   "peak_mb": 69.9,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0281_wrong_key",
+   "bytes": 347823,
+   "read_seconds": 0.053,
+   "investigate_seconds": 0.051,
+   "peak_mb": 68.7,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0291_refuses",
+   "bytes": 293645,
+   "read_seconds": 0.041,
+   "investigate_seconds": 0.043,
+   "peak_mb": 68.4,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0301_memory_leak",
+   "bytes": 393385,
+   "read_seconds": 0.043,
+   "investigate_seconds": 0.049,
+   "peak_mb": 68.7,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0311_nothing",
+   "bytes": 487957,
+   "read_seconds": 0.056,
+   "investigate_seconds": 0.104,
+   "peak_mb": 80.0,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0321_dropped_column",
+   "bytes": 310810,
+   "read_seconds": 0.045,
+   "investigate_seconds": 0.045,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0331_slow_wire",
+   "bytes": 406272,
+   "read_seconds": 0.043,
+   "investigate_seconds": 0.052,
+   "peak_mb": 69.2,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0341_wrong_key",
+   "bytes": 429716,
+   "read_seconds": 0.05,
+   "investigate_seconds": 0.055,
+   "peak_mb": 69.2,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0351_refuses",
+   "bytes": 441494,
+   "read_seconds": 0.054,
+   "investigate_seconds": 0.061,
+   "peak_mb": 69.3,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0361_memory_leak",
+   "bytes": 599242,
+   "read_seconds": 0.052,
+   "investigate_seconds": 0.067,
+   "peak_mb": 70.8,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0371_nothing",
+   "bytes": 305302,
+   "read_seconds": 0.042,
+   "investigate_seconds": 0.084,
+   "peak_mb": 79.6,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s0381_dropped_column",
+   "bytes": 288283,
+   "read_seconds": 0.046,
+   "investigate_seconds": 0.045,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s0391_slow_wire",
+   "bytes": 241150,
+   "read_seconds": 0.038,
+   "investigate_seconds": 0.04,
+   "peak_mb": 68.2,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1004_bad_release",
+   "bytes": 524537,
+   "read_seconds": 0.059,
+   "investigate_seconds": 0.065,
+   "peak_mb": 70.1,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1014_slow_wire",
+   "bytes": 313029,
+   "read_seconds": 0.042,
+   "investigate_seconds": 0.045,
+   "peak_mb": 68.6,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1024_busy",
+   "bytes": 266932,
+   "read_seconds": 0.039,
+   "investigate_seconds": 0.079,
+   "peak_mb": 79.6,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s1034_lock",
+   "bytes": 271898,
+   "read_seconds": 0.046,
+   "investigate_seconds": 0.043,
+   "peak_mb": 68.4,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1044_nothing",
+   "bytes": 371140,
+   "read_seconds": 0.046,
+   "investigate_seconds": 0.098,
+   "peak_mb": 79.8,
+   "verdict": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "case": "s1054_dropped_column",
+   "bytes": 391888,
+   "read_seconds": 0.044,
+   "investigate_seconds": 0.05,
+   "peak_mb": 68.9,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1064_cpu_burn",
+   "bytes": 294642,
+   "read_seconds": 0.041,
+   "investigate_seconds": 0.043,
+   "peak_mb": 68.4,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1074_expired",
+   "bytes": 360176,
+   "read_seconds": 0.053,
+   "investigate_seconds": 0.051,
+   "peak_mb": 68.7,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1084_memory_leak",
+   "bytes": 279440,
+   "read_seconds": 0.039,
+   "investigate_seconds": 0.04,
+   "peak_mb": 68.5,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1094_crashes",
+   "bytes": 318159,
+   "read_seconds": 0.048,
+   "investigate_seconds": 0.048,
+   "peak_mb": 68.6,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1104_slow",
+   "bytes": 384370,
+   "read_seconds": 0.047,
+   "investigate_seconds": 0.051,
+   "peak_mb": 68.8,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1114_wrong_address",
+   "bytes": 259407,
+   "read_seconds": 0.04,
+   "investigate_seconds": 0.043,
+   "peak_mb": 68.3,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1124_refuses",
+   "bytes": 267645,
+   "read_seconds": 0.047,
+   "investigate_seconds": 0.047,
+   "peak_mb": 68.4,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1134_impatient",
+   "bytes": 467496,
+   "read_seconds": 0.05,
+   "investigate_seconds": 0.057,
+   "peak_mb": 69.2,
+   "verdict": "LIKELY_CAUSE"
+  },
+  {
+   "case": "s1144_bug",
+   "bytes": 326199,
+   "read_seconds": 0.046,
+   "investigate_seconds": 0.046,
+   "peak_mb": 68.4,
+   "verdict": "LIKELY_CAUSE"
+  }
+ ]
+}
