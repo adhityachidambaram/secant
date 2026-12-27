@@ -113,6 +113,13 @@ def _one(name: str, file: Path, found: Found) -> Iterator[tuple[str, bytes, Path
         found.mark(name, PROCESSED, "database", bytes=size)
     elif size > 4 * LARGEST and (kind := kind_of(name, _head(file))) in ("zip", "tar", "tar.gz"):  # an archive may be as large as what it may unpack to
         found.mark(name, MANUAL, kind, f"an archive larger than {4 * LARGEST // 1_000_000} MB", bytes=size)
+    elif size > LARGEST and _head(file).startswith(b"Obj\x01"):  # Avro too large to hold: its records are read one by one, and thinned
+        records, what = stream.read_avro(file)
+        if records is None:
+            found.mark(name, UNSUPPORTED if what.get("missing") else CORRUPTED, "avro", what["note"], bytes=size)
+            return
+        found.mark(name, PARTIAL, "avro", f"too large to hold: {what['records_read']:,} records read, {len(records):,} kept (1 in {what['kept_one_in']})", bytes=size, **what)
+        _parsed(records, (*PurePosixPath(name).parent.parts, PurePosixPath(name).stem), found)
     elif size > LARGEST and not kind_of(name, _head(file)) in ("zip", "tar", "tar.gz"):
         if b"\0" in _head(file)[:4096] and not _head(file).startswith(b"\x1f\x8b"):
             found.mark(name, UNSUPPORTED, "binary", "not text", bytes=size)
@@ -240,8 +247,8 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
             found.mark(name, PARTIAL, "gz", f"only the first {LARGEST // 1_000_000} MB once unpacked were read")
         place = place.with_suffix("") if place.suffix.lower() in (".gz", ".gzip") else place
     suffix, where = place.suffix.lower(), (*place.parent.parts, place.stem)
-    if content.startswith((b"Obj\x01",)):
-        found.mark(name, UNSUPPORTED, "avro", "Avro needs the fastavro package, which is not installed")
+    if content.startswith(b"Obj\x01"):
+        _avro(name, content, where, found)
         return
     if content.startswith(b"PAR1"):
         found.mark(name, UNSUPPORTED, "parquet", "a Parquet file under another name; rename it .parquet to have it read")
@@ -272,6 +279,24 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
         found.mark(name, PARTIAL, kind, "some of it could not be read" if broken else "some characters were not valid text and were replaced")
     else:
         found.mark(name, status, kind, found.files[name].get("note", ""))
+
+
+def _avro(name: str, content: bytes, where: tuple[str, ...], found: Found) -> None:
+    """An Avro container file: its schema travels with it, so its records come out as named fields."""
+    try:
+        import fastavro
+    except ImportError:
+        found.mark(name, UNSUPPORTED, "avro", "Avro needs the fastavro package, which is not installed")
+        return
+    try:
+        records = [stream.plain(r) for r in fastavro.reader(io.BytesIO(content))]
+    except Exception as exc:  # fastavro raises many kinds of error on a damaged file  # noqa: BLE001
+        found.mark(name, CORRUPTED, "avro", f"damaged Avro: {type(exc).__name__}")
+        return
+    if not records:
+        found.mark(name, IRRELEVANT, "avro", "an Avro file with no records")
+        return
+    found.mark(name, PROCESSED, f"avro, {_parsed(records, where, found)}")
 
 
 def _decoded(content: bytes) -> tuple[str, bool]:

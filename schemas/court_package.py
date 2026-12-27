@@ -155,6 +155,7 @@ class CourtPackage(_Exact):
     severity: dict[str, Any] | None = None
     causal_chain: list[str] = []
     blast_radius: list[str] = []
+    dependency_graph: list[dict[str, Any]] = Field([], description="who asks whom in a service incident, read from the requests, with how many requests")
     rebuild: list[str] = []
     causes: list[str] = Field([], description="the named cause first, then every other suspect the repair cannot do without")
     first_affected: str | None = None

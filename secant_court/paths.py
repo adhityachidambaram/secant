@@ -235,6 +235,19 @@ def _others(asker: str, asked: str, served: Counter, bad: Counter) -> str:
     return "nobody" if fine + hurt < ENOUGH else "served" if hurt / (fine + hurt) <= mine / 3 else "failing"
 
 
+def calls_between(spans: Iterable[Span]) -> list[tuple[str, str, int]]:
+    """Who asks whom, read from the requests, with how many times: the services' dependency map. Where spans carry no parent, a call is inferred
+    as in follow(): first from time alone, then again with the pairs seen often enough."""
+    traces: dict[str, list[Span]] = defaultdict(list)
+    for s in spans:
+        traces[s.trace].append(s)
+    ordered = [sorted(found, key=lambda s: (s.start, -s.seconds)) for found in traces.values()]
+    first = Counter((s.service, c.service) for s, asked in _walk(ordered, Counter()) for c in asked)
+    known = Counter({pair: n for pair, n in first.items() if n >= ENOUGH})
+    found = Counter((s.service, c.service) for s, asked in _walk(ordered, known) for c in asked)
+    return sorted(((a, b, n) for (a, b), n in found.items() if n >= ENOUGH and a != b), key=lambda x: (-x[2], x[0], x[1]))
+
+
 def tells(paths: dict[str, Path] | None) -> bool:
     """Is there anything in the requests that points somewhere?"""
     return any(max(p.gained, p.late, p.begins, p.missing, p.cut) >= 1 / 3 for p in (paths or {}).values())

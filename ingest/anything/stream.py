@@ -133,3 +133,42 @@ def read_range(file: Path, index: list[dict], start: str, end: str) -> bytes:
             if at and start <= at <= end:
                 out.append(line)
     return b"".join(out)
+
+
+MOST_RECORDS = 200_000
+
+
+def plain(value):
+    """An Avro value as JSON would hold it: times as ISO text, bytes and fixed values left out."""
+    from datetime import date, datetime
+    from decimal import Decimal
+    if isinstance(value, dict):
+        return {str(k): plain(v) for k, v in value.items() if not isinstance(v, (bytes, bytearray))}
+    if isinstance(value, list):
+        return [plain(v) for v in value if not isinstance(v, (bytes, bytearray))]
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    if isinstance(value, Decimal):
+        return float(value)
+    return value
+
+
+def read_avro(file: Path) -> tuple[list[dict] | None, dict]:
+    """The records of an Avro file too large to hold, every 2nd, 4th ... once there are more than MOST_RECORDS, as read_large thins lines."""
+    try:
+        import fastavro
+    except ImportError:
+        return None, dict(missing=True, note="Avro needs the fastavro package, which is not installed")
+    kept, level, count = [], 0, 0
+    try:
+        with file.open("rb") as f:
+            for count, record in enumerate(fastavro.reader(f), 1):
+                if (count - 1) % (1 << level) == 0:
+                    kept.append((count - 1, plain(record)))
+                if len(kept) > MOST_RECORDS:
+                    level += 1
+                    kept = [x for x in kept if x[0] % (1 << level) == 0]
+    except Exception as exc:  # noqa: BLE001
+        if not kept:
+            return None, dict(note=f"damaged Avro: {type(exc).__name__}")
+    return [r for _, r in kept], dict(records_read=count, kept_one_in=1 << level)

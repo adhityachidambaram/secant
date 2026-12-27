@@ -1,0 +1,195 @@
+{
+ "run": "s4010_slow",
+ "kind": "slow",
+ "seed": 4010,
+ "part": "test 4",
+ "node": "claims",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.3113911366505352
+ },
+ "system": {
+  "names": [
+   "courier",
+   "rates",
+   "identity",
+   "wishlist",
+   "claims",
+   "reviews",
+   "search",
+   "notify",
+   "loyalty"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "reviews": [
+    [
+     "loyalty",
+     0.6,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     2
+    ]
+   ],
+   "notify": [],
+   "loyalty": []
+  },
+  "roles": {
+   "courier": "front",
+   "rates": "middle",
+   "identity": "middle",
+   "wishlist": "middle",
+   "claims": "middle",
+   "reviews": "middle",
+   "search": "middle",
+   "notify": "store",
+   "loyalty": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.66,
+ "fault_on": 1798352191.952,
+ "fault_off": 1798352207.952,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

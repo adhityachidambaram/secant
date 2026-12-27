@@ -28,6 +28,7 @@ from .repair import attribute, taken_out
 from .say import name
 from .trial import Trial
 from .verify import plan_checks
+from .paths import calls_between
 from .where import look, only_telemetry
 
 VERSION = "1.0.0"
@@ -125,7 +126,8 @@ def _hold_court(case: Case) -> dict:
 def _point_to_the_place(case: Case) -> dict:
     finding, order = look(case)
     pkg = _assemble(case, finding, {}, None)
-    return {**pkg, "causal_chain": order, "blast_radius": [n for n in order if finding.root and n != finding.root.target], "first_affected": order[0] if order else case.node}
+    graph = [dict(asker=a, asked=b, requests=n) for a, b, n in calls_between(case.b.spans)]
+    return {**pkg, "causal_chain": order, "blast_radius": [n for n in order if finding.root and n != finding.root.target], "first_affected": order[0] if order else case.node, "dependency_graph": graph}
 
 
 def _assemble(case: Case, finding: Finding, reach: dict, attribution: dict | None) -> dict:

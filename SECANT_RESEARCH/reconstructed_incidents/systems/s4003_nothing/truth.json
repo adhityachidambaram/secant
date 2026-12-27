@@ -1,0 +1,147 @@
+{
+ "run": "s4003_nothing",
+ "kind": "nothing",
+ "seed": 4003,
+ "part": "test 4",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "identity",
+   "basket",
+   "index",
+   "notify",
+   "documents",
+   "loyalty",
+   "fraud"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "loyalty": [],
+   "fraud": []
+  },
+  "roles": {
+   "identity": "front",
+   "basket": "middle",
+   "index": "middle",
+   "notify": "middle",
+   "documents": "store",
+   "loyalty": "partner",
+   "fraud": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.72,
+ "fault_on": 1798352112.194,
+ "fault_off": 1798352128.194,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

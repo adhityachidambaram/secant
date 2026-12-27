@@ -1,0 +1,202 @@
+{
+ "run": "s4000_stopped",
+ "kind": "stopped",
+ "seed": 4000,
+ "part": "test 4",
+ "node": "warehouse",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "fraud",
+   "stream",
+   "translate",
+   "inventory",
+   "warehouse",
+   "fares",
+   "calendar",
+   "ranking",
+   "checkin",
+   "rates"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "ranking": [],
+   "checkin": [],
+   "rates": []
+  },
+  "roles": {
+   "fraud": "front",
+   "stream": "middle",
+   "translate": "middle",
+   "inventory": "middle",
+   "warehouse": "middle",
+   "fares": "middle",
+   "calendar": "middle",
+   "ranking": "store",
+   "checkin": "partner",
+   "rates": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.35,
+ "fault_on": 1798352112.17,
+ "fault_off": 1798352128.17,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

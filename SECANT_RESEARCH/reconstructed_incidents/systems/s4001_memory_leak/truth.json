@@ -1,0 +1,210 @@
+{
+ "run": "s4001_memory_leak",
+ "kind": "memory_leak",
+ "seed": 4001,
+ "part": "test 4",
+ "node": "documents",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "stream",
+   "coupons",
+   "pricing",
+   "reviews",
+   "fares",
+   "session",
+   "documents",
+   "index",
+   "claims"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "index": [],
+   "claims": []
+  },
+  "roles": {
+   "inventory": "front",
+   "stream": "middle",
+   "coupons": "middle",
+   "pricing": "middle",
+   "reviews": "middle",
+   "fares": "middle",
+   "session": "middle",
+   "documents": "middle",
+   "index": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.2,
+ "fault_on": 1798352112.179,
+ "fault_off": 1798352128.179,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

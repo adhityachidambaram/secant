@@ -1,0 +1,154 @@
+{
+ "run": "s4008_connection_churn",
+ "kind": "connection_churn",
+ "seed": 4008,
+ "part": "test 4",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "translate",
+   "index",
+   "fraud",
+   "coupons",
+   "session",
+   "billing",
+   "stream",
+   "tokens"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "stream": [],
+   "tokens": []
+  },
+  "roles": {
+   "translate": "front",
+   "index": "middle",
+   "fraud": "middle",
+   "coupons": "middle",
+   "session": "middle",
+   "billing": "store",
+   "stream": "partner",
+   "tokens": "store"
+  },
+  "says": {
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.16,
+ "fault_on": 1798352191.383,
+ "fault_off": 1798352207.383,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

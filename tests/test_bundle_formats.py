@@ -105,7 +105,7 @@ def test_damaged_binary_unknown_empty_and_code_files_each_have_their_own_status(
     _, found = messy
     assert _status(found, "traces_partial.json") == CORRUPTED
     assert _status(found, "core.dump") == UNSUPPORTED
-    assert _status(found, "events.avro") == UNSUPPORTED and "fastavro" in found.files["events.avro"]["note"]
+    assert _status(found, "events.avro") == CORRUPTED and "Avro" in found.files["events.avro"]["note"]  # a header and nothing after it
     assert _status(found, "empty.log") == IRRELEVANT
     assert _status(found, "restart.sh") == MANUAL
 
@@ -216,3 +216,27 @@ def test_a_small_archive_that_unpacks_past_the_limit_is_streamed_when_it_is_one_
     assert (tmp_path / "app.log.gz").stat().st_size < 200_000
     found = open_all(tmp_path)
     assert found.files["app.log.gz"]["status"] == "partially processed" and found.files["app.log.gz"]["lines_read"] == 30000
+
+
+def test_requests_and_records_written_as_avro_are_read_with_their_own_schema(tmp_path):
+    import fastavro
+    want = [json.loads(x) for x in (ONE / "traces.jsonl").read_text(encoding="utf-8").splitlines()]
+    schema = fastavro.parse_schema(dict(type="record", name="Span", fields=[dict(name="trace", type="string"), dict(name="service", type="string"), dict(name="start", type="double"),
+                                                                           dict(name="seconds", type="double"), dict(name="status", type="int")]))
+    with (tmp_path / "export.bin").open("wb") as f:  # a misleading name: the content says Avro
+        fastavro.writer(f, schema, want)
+    found = open_all(tmp_path)
+    assert found.files["export.bin"]["status"] == PROCESSED and _requests(found.spans) == _requests(want)
+
+
+def test_an_avro_file_too_large_to_hold_is_read_record_by_record_and_thinned(small_limits, tmp_path, monkeypatch):
+    import fastavro
+    from ingest.anything import stream
+    monkeypatch.setattr(stream, "MOST_RECORDS", 1000)
+    schema = fastavro.parse_schema(dict(type="record", name="Line", fields=[dict(name="time", type="string"), dict(name="service", type="string"), dict(name="level", type="string"), dict(name="message", type="string")]))
+    rows = ({"time": f"2026-12-26T18:{i // 60 % 60:02d}:{i % 60:02d}Z", "service": "shop", "level": "INFO", "message": f"served /items/{i}"} for i in range(20000))
+    with (tmp_path / "logs.avro").open("wb") as f:
+        fastavro.writer(f, schema, rows)
+    found = open_all(tmp_path)
+    entry = found.files["logs.avro"]
+    assert entry["status"] == "partially processed" and entry["records_read"] == 20000 and entry["kept_one_in"] > 1

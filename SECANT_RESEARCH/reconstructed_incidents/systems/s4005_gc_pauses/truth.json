@@ -1,0 +1,166 @@
+{
+ "run": "s4005_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 4005,
+ "part": "test 4",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.7520157877777653,
+  "every": 3.0
+ },
+ "system": {
+  "names": [
+   "identity",
+   "invoice",
+   "readings",
+   "pricing",
+   "customs",
+   "rates",
+   "fares"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [],
+   "fares": []
+  },
+  "roles": {
+   "identity": "front",
+   "invoice": "middle",
+   "readings": "middle",
+   "pricing": "middle",
+   "customs": "middle",
+   "rates": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.58,
+ "fault_on": 1798352152.163,
+ "fault_off": 1798352168.163,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
