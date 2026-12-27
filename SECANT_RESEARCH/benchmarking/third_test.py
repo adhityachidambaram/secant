@@ -1,6 +1,6 @@
 """Scores the third final test (seeds 3000 on). Run once, after SECANT_RESEARCH/third_test_plan.md was written and the recording made.
 
-  product  --code <repo> [--test fourth|fifth] [--no-alert]   each recording as a raw bundle through read_any and investigate, with the code of <repo> (this one, or the one before the change)
+  product  --code <repo> [--test fourth|fifth|sixth] [--no-alert]   each recording as a raw bundle through read_any and investigate, with the code of <repo> (this one, or the one before the change)
   rows     --rows <file>   the learned ranking alone, from `train_ranker.py look --final` rows, for every strategy of the plan
 
 python SECANT_RESEARCH/benchmarking/third_test.py product --code . --out SECANT_RESEARCH/reports/third_test_product_chosen.json"""
@@ -19,6 +19,7 @@ SYSTEMS = HERE / "reconstructed_incidents/systems"
 THIRD = ("hangs_some", "big_reply", "slow_writes", "flapping")
 FOURTH = ("gc_pauses", "creeping_delay", "fan_out", "connection_churn")
 FIFTH = ("warm_up", "slow_lookup", "bad_rows", "thread_leak")
+SIXTH = ("cpu_steal", "pool_shrink", "tail_spikes", "log_spam")
 TEST = dict(first=3000, last=3999, new=THIRD, studied=("disk_full", "one_at_a_time", "storm", "wrong_reply"), alert=True)
 LEARNED = HERE.parent.parent / "rows7/own_learn_v2.json"  # learning rows with the 55 signs, from `train_ranker.py look --part own`
 SEEN_IN_TEST_2 = ("disk_full", "one_at_a_time", "storm", "wrong_reply")
@@ -102,13 +103,15 @@ def main() -> None:
     ask.add_argument("--code", default=".")
     ask.add_argument("--rows", type=Path)
     ask.add_argument("--out", type=Path, required=True)
-    ask.add_argument("--test", choices=("third", "fourth", "fifth"), default="third")
+    ask.add_argument("--test", choices=("third", "fourth", "fifth", "sixth"), default="third")
     ask.add_argument("--no-alert", action="store_true", help="take the Alertmanager webhook out of every bundle")
     a = ask.parse_args()
     if a.test == "fourth":
         TEST.update(first=4000, last=4999, new=FOURTH, studied=("hangs_some",))
     if a.test == "fifth":
         TEST.update(first=5000, last=5999, new=FIFTH, studied=())
+    if a.test == "sixth":
+        TEST.update(first=6000, last=6999, new=SIXTH, studied=FOURTH)
     TEST["alert"] = not a.no_alert
     product(a.code, a.out) if a.step == "product" else rows(a.rows, a.out)
 

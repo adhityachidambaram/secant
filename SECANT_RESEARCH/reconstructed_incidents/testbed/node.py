@@ -42,7 +42,10 @@ class Node(Service):
         if lookup := self.fault.get("lookup"):  # waits before every call, as a slow name lookup makes it wait
             time.sleep(lookup * self.rng.uniform(0.7, 1.3))
         try:
-            for _ in range(self.fault.get("repeat", 1)):
+            if self.fault.get("one_conn"):  # one call at a time to each callee; the rest wait in line
+                with self.__dict__.setdefault("one_conn_locks", {}).setdefault(other, threading.Lock()):
+                    reply = super().call(other, path, trace)
+            for _ in range(0 if self.fault.get("one_conn") else self.fault.get("repeat", 1)):
                 reply = super().call(other, path, trace)
         except Refused as why:
             found = re.search(rf"^{re.escape(other)} (?:answered \d+: |gave no answer: )(.*)", str(why))
@@ -85,6 +88,14 @@ class Node(Service):
             raise Refused(503, "service unavailable")
         if (every := f.get("every")) and (into := time.time() % every) < f["pause"]:  # everything waits while the pause lasts
             time.sleep(f["pause"] - into)
+        if spin := f.get("spin"):  # the processor kept busy, for nothing
+            end = time.perf_counter() + spin
+            while time.perf_counter() < end:
+                pass
+        if self.rng.random() < f.get("spike_share", 0):  # now and then, a very slow request
+            time.sleep(f["spike"])
+        for _ in range(f.get("spam", 0)):
+            self.note("WARN cache refresh slow, retrying")
         if warm := f.get("warm"):  # slow at first, a little faster each second, until back to normal
             self.warm_from = getattr(self, "warm_from", None) or time.time()
             if (left := 1 - (time.time() - self.warm_from) / f["warm_for"]) > 0:
