@@ -1,0 +1,1670 @@
+{
+ "result": {
+  "A known kinds": {
+   "cases": 56,
+   "right": 56,
+   "named_and_wrong": 0,
+   "nothing_named": 0,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "kinds studied after an earlier test": {
+   "cases": 28,
+   "right": 15,
+   "named_and_wrong": 1,
+   "nothing_named": 12,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "C brand-new kinds": {
+   "cases": 28,
+   "right": 27,
+   "named_and_wrong": 0,
+   "nothing_named": 1,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "healthy": {
+   "cases": 28,
+   "right": 0,
+   "named_and_wrong": 1,
+   "nothing_named": 27,
+   "sure": 0,
+   "sure_and_wrong": 0
+  },
+  "by kind": {
+   "bad_rows": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "bloated_request": {
+    "cases": 7,
+    "right": 6,
+    "named_and_wrong": 0
+   },
+   "bug": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "busy": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 0
+   },
+   "cache_stampede": {
+    "cases": 7,
+    "right": 1,
+    "named_and_wrong": 0
+   },
+   "connection_churn": {
+    "cases": 7,
+    "right": 0,
+    "named_and_wrong": 1
+   },
+   "crashes": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "fan_out": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "hot_key": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "lock": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "memory_leak": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "nothing": {
+    "cases": 21,
+    "right": 0,
+    "named_and_wrong": 1
+   },
+   "oom_restart": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "refuses": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "slow": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "stopped": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "write_errors": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   },
+   "wrong_key": {
+    "cases": 7,
+    "right": 7,
+    "named_and_wrong": 0
+   }
+  }
+ },
+ "cases": [
+  {
+   "case": "s18000_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18001_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "fraud",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18002_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18003_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "coupons",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18004_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "coupons",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18005_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18006_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "documents",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18007_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18008_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "fraud",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18009_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "profile",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18010_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "settlement",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18011_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "session",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18012_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "wishlist",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18013_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18014_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "geo",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18015_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18016_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18017_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18018_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18019_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18020_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "rates",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18021_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "customs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18022_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "readings",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18023_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "geo",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18024_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18025_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": true,
+   "root": "audit",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18026_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18027_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18028_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "currency",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18029_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "readings",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18030_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tokens",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18031_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tariffs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18032_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "reviews",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18033_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "mailer",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18034_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "audit",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18035_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "fares",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18036_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18037_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18038_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18039_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18040_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "stream",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18041_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "checkin",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18042_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "session",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18043_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "luggage",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18044_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18045_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18046_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "tokens",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18047_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "calendar",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18048_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18049_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "reviews",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18050_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "geo",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18051_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "audit",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18052_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "index",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18053_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "audit",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18054_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "billing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18055_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "wishlist",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18056_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18057_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18058_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18059_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18060_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18061_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "seats",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18062_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18063_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "policies",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18064_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "basket",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18065_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18066_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "index",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18067_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18068_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "pricing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18069_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18070_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "customs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18071_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tokens",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18072_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "reviews",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18073_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "readings",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18074_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "archive",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18075_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "tokens",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18076_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18077_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18078_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18079_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18080_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "ledger",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18081_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18082_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "mailer",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18083_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "settlement",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18084_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "fares",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18085_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18086_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "search",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18087_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18088_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "search",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18089_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "notify",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18090_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18091_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "readings",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18092_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "basket",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18093_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "geo",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18094_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "currency",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18095_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "archive",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18096_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": true,
+   "root": "archive",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18097_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18098_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18099_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18100_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "calendar",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18101_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "invoice",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18102_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "profile",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18103_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "planner",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18104_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "archive",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18105_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18106_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "media",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18107_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18108_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "mailer",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18109_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "ranking",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18110_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "meters",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18111_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "pricing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18112_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "invoice",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18113_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "meters",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18114_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "claims",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18115_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "inventory",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18116_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18117_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18118_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18119_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18120_hot_key",
+   "kind": "hot_key",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "wishlist",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18121_bloated_request",
+   "kind": "bloated_request",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "tickets",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18122_oom_restart",
+   "kind": "oom_restart",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "index",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18123_write_errors",
+   "kind": "write_errors",
+   "group": "C brand-new kinds",
+   "right": true,
+   "named": true,
+   "root": "fares",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18124_fan_out",
+   "kind": "fan_out",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18125_connection_churn",
+   "kind": "connection_churn",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18126_bad_rows",
+   "kind": "bad_rows",
+   "group": "kinds studied after an earlier test",
+   "right": true,
+   "named": true,
+   "root": "feed",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18127_cache_stampede",
+   "kind": "cache_stampede",
+   "group": "kinds studied after an earlier test",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18128_slow",
+   "kind": "slow",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "mailer",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18129_refuses",
+   "kind": "refuses",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "loyalty",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18130_bug",
+   "kind": "bug",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "translate",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18131_lock",
+   "kind": "lock",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "pricing",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18132_crashes",
+   "kind": "crashes",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "fraud",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18133_stopped",
+   "kind": "stopped",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "warehouse",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "sure": false
+  },
+  {
+   "case": "s18134_memory_leak",
+   "kind": "memory_leak",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "customs",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18135_wrong_key",
+   "kind": "wrong_key",
+   "group": "A known kinds",
+   "right": true,
+   "named": true,
+   "root": "rates",
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18136_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18137_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18138_busy",
+   "kind": "busy",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  },
+  {
+   "case": "s18139_nothing",
+   "kind": "nothing",
+   "group": "healthy",
+   "right": false,
+   "named": false,
+   "root": "",
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "sure": false
+  }
+ ]
+}

@@ -69,6 +69,7 @@ Without any alert (the moment found by the Phase 3 detector):
 - Up to the seventh test the rows show the version without the quiet signs. On the eighth test that version had 22 of 28 brand-new kinds right with the alert and 15 of 28 without, against 25 of 28 and 22 of 28 with them.
 - Brand-new kinds swing from test to test, depending on whether the fault moves a reading at the faulty service itself.
 - When Secant is unsure it names nothing rather than something wrong: most misses on brand-new kinds are "nothing named".
+- The cloud session's three tests (140 systems each, `cloud_seventh_test.md` to `cloud_ninth_test.md`) were scored again on this main (`cloud_tests_on_main.md`). Main alone: 56 of 56 known kinds on each with the alert, brand-new kinds 20, 27 and 26 of 28. One change from them is added: a service that alone asks a callee again after a good answer is named, never certain. Over these ten runs it gets 24 more `cache_stampede` systems right (main alone: 1 of 70) and makes no answer worse; 9 of the 24 are on this machine's seventh and eighth tests, which it never saw.
 
 By brand-new kind, with the alert (right of 7):
 | Test | Kinds |
@@ -113,7 +114,10 @@ Large inputs (Phase 2, `ingestion.json`):
 
 Every format (OpenTelemetry, Jaeger, Zipkin) gave the engine the same input for 686 of 686 recordings.
 
-## 8. What is not measured
+## 8. Limits found
+- A service that opens a new connection for every call (`connection_churn`) moves no reading a bundle holds (cpu, memory, errors, latency, workload, connections, pool), and its requests take as long as before on the testbed. Secant names it right in 0 of 7 on the fourth test and 1 of 28 over the cloud eighth and ninth tests, with and without an alert. A bundle with a count of connections opened per second would be needed; none of ours has one.
+
+## 9. What is not measured
 - Judges' own bundles, and real production systems beyond the public datasets above.
 - RCAEval and the other public datasets could not be downloaded here, so sections 1 and 2 were not re-run after Phase 2.
 - Retraining the learned signs with the outside data: not done here.
