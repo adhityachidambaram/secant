@@ -110,6 +110,8 @@ One line per finished and checked piece of work. Anything not in "Done" is not d
 | 84 | **The order of services learns from more kinds of evidence.** 53 signs now, from readings, log lines and recorded requests. The weights come from public failures, the test shop and 548 small systems drawn at random. Where two services fit equally well, both are named | `secant_court/signs.py`, `said.py`, `paths.py`, `SECANT_RESEARCH/benchmarking/train_ranker.py` | `test_telemetry`, `test_said`, `test_paths`; [benchmarks.md](benchmarks.md#the-learned-order-of-services) |
 | 85 | Lines that say a service was stopped, killed or started count for that service, also when systemd, Podman, Docker, Kubernetes, Pacemaker or HAProxy wrote them | `secant_court/stops.py` | `test_stops` |
 | 86 | The callers of a service are held against each other: one that alone is refused or no longer gets through is the suspect, not the service it calls | `secant_court/paths.py` | `test_paths` |
+| 87 | **Faults that move no reading far.** Eleven quiet signs: more questions in one request, more lines written, memory never given back, requests that stand still again and again, answers that make the askers fail. What another service explains doesn't count, and a quiet sign never adds to certainty | `secant_court/signs.py`, `paths.py`, `said.py`, `telemetry.py`, `SECANT_RESEARCH/benchmarking/train_quiet_signs.py` | `test_quiet_faults`; [eighth_test.md](../SECANT_RESEARCH/reports/eighth_test.md) |
+| 88 | **A moment for them without an alert.** Where no reading leaves its usual range, the same signs are looked for at several moments, and one that lasts gives the time of the fault | `secant_court/detect.py`, `ingest/anything/assemble.py` | `test_quiet_faults` |
 
 ## Removed or moved
 

@@ -24,7 +24,7 @@
 | /research_agent | `SECANT_RESEARCH/acquisition_scripts/`, `extraction_scripts/` | scheduled cycles (designed, set up from the main chat) |
 | /dataset_registry | `SECANT_RESEARCH/dataset_inventory.csv`, `SECANT_RESEARCH/dataset_provenance.json`, `SECANT_RESEARCH/download_manifest.csv` | – |
 | /reconstruction | `SECANT_RESEARCH/reconstructed_incidents/` (testbed, systems), `synthetic_scenarios/`, `SECANT_RESEARCH/ingestion/formats.py` (any recording as OTLP, Jaeger, Zipkin, Prometheus, or an untidy bundle) | – |
-| /learning_pipeline | `SECANT_RESEARCH/benchmarking/train_ranker.py`, `bench/train_belief.py`, `SECANT_RESEARCH/benchmarking/promote.py` (the gate and the way back) | – |
+| /learning_pipeline | `SECANT_RESEARCH/benchmarking/train_ranker.py`, `SECANT_RESEARCH/benchmarking/train_quiet_signs.py`, `bench/train_belief.py`, `SECANT_RESEARCH/benchmarking/promote.py` (the gate and the way back) | – |
 | /benchmarking | `SECANT_RESEARCH/benchmarking/`, `bench/` (suite, publish, stats with Wilson intervals and McNemar), `SECANT_RESEARCH/ingestion/measure.py` | Brier and calibration error reported per track |
 | /security | `guardrails/` (injection, redaction, citations), `service/security.py` (sealed audit log), `secant_court/sqlguard.py`, `ingest/anything/sources.py` (archives read in memory only, no path outside the bundle, no links, nesting and size limits, code never run) | – |
 | /level2_remediation | `secant_court/remedy.py`, `repair.py`, `mend.py`, `agent/gate.py` | – |

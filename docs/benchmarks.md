@@ -28,7 +28,7 @@ The tables are written by `python -m bench.publish tables` from `docs/results/*.
 
 <!-- table engine -->
 
-Seed 20270227, 663 incidents. Engine `3a6bdb7685151033`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
+Seed 20270227, 663 incidents. Engine `696451f451a682c9`, Python 3.13.5, DuckDB 1.5.6. The same mark stands in every approval package (`court.run.code_config_sha256`), so it can be seen which engine wrote it.
 
 <!-- end -->
 
@@ -247,7 +247,7 @@ Judges and other teams won't use our evidence folder. So a quarter of the incide
 
 <!-- table formats -->
 
-Every 4th incident of seed 20270227. Engine `3a6bdb7685151033`.
+Every 4th incident of seed 20270227. Engine `696451f451a682c9`.
 
 | The same incidents as | Read | Right | Settled, right | Settled, wrong |
 |---|---|---|---|---|
@@ -276,7 +276,7 @@ Eight faults, written as Google Cloud exports them: Cloud Logging, audit logs, B
 
 <!-- table google -->
 
-Seed 20270227. Engine `3a6bdb7685151033`.
+Seed 20270227. Engine `696451f451a682c9`.
 
 | Fault | Incidents | Right | Settled, wrong |
 |---|---|---|---|
@@ -365,7 +365,7 @@ The improved rule was frozen as engine `afaf21314e8f3030`, which was public on G
 
 ### The learned order of services
 
-Where services report failures, write logs or record requests, the order of services is learned (`secant_court/signs.py`, 53 signs, weights in `signs.json`). It learned from 548 small systems, each drawn at random, run and broken on purpose, from our own [test shop](../SECANT_RESEARCH/README.md), from RCAEval and from two public sources with logs.
+Where services report failures, write logs or record requests, the order of services is learned (`secant_court/signs.py`, 64 signs, weights in `signs.json`). It learned from 548 small systems, each drawn at random, run and broken on purpose, from our own [test shop](../SECANT_RESEARCH/README.md), from RCAEval and from two public sources with logs.
 
 Two tests were written down before their systems were recorded, and opened once each. A cell is the share with the faulty service first, with readings, logs and requests:
 
@@ -380,6 +380,14 @@ Two tests were written down before their systems were recorded, and opened once 
 - **BARO reads measurements only,** so it can't use the logs and requests. With measurements only, Secant had 55.6% first in the second test and BARO 51.6%.
 - **After the first test** three rules were added and its systems moved to the learning set. The second test measures that version.
 - **Logs of OpenStack** ([OpenStack-RCA-Bench](https://zenodo.org/records/20136820), half kept for the test): 31 of 35. **Restarted containers** ([MSDS](https://zenodo.org/records/3549604), 16 of 31 kept): 16 of 16.
+- **Eleven quiet signs came later,** for faults that move no reading far: a service that asks more, writes more, never gives memory back, stands still again and again, or answers in a way its askers fail on. Their weights come from 1,302 small systems of tests already opened and 1,108 public cases. They were judged on an eighth test, whose kinds were written down first and which was opened once ([report](../SECANT_RESEARCH/reports/eighth_test.md)). Right answers of the whole program, before and after:
+
+| Eighth test | Systems | With an alert | Without any alert |
+|---|--:|--:|--:|
+| Kinds it had learned | 56 | 56 → 56 | 52 → 52 |
+| Four kinds never seen before | 28 | 22 → 25 | 15 → 22 |
+| Four kinds of the test before | 28 | 19 → 19 | 15 → 15 |
+
 - Plans, rules and every miss: [model_evaluation_plan.md](../SECANT_RESEARCH/model_evaluation_plan.md). All groups: [findings.md](../SECANT_RESEARCH/reports/findings.md).
 
 ### How much the limits matter

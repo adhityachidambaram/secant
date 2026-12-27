@@ -131,7 +131,8 @@ g(c) \;=\; \sum_{W \ni c} b(W)
 | Cause named from cloud logs | **40 of 40** | Faults of 8 kinds, written by us in Google Cloud's formats |
 | Faulty service named first | **362 of 375** (96.5%) | Public failures in three systems, from RCAEval, measurements only. The ranking rule was developed on them |
 | Faulty service named first, blind | **86 of 90** (95.6%) | More public failures in one of these systems, with the rule frozen before they were downloaded |
-| Automatic tests passed | **793 of 793** | Run again by GitHub on every push |
+| Faulty service named, new kinds of failure | **25 of 28** (89.3%) | Small systems recorded by us, with four kinds of failure Secant had never met. Without any alert: 22 of 28 |
+| Automatic tests passed | **806 of 806** | Run again by GitHub on every push |
 
 <!-- end -->
 

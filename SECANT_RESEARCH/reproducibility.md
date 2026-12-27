@@ -13,6 +13,8 @@ Python 3.13 with the packages of the project, plus `pandas`, `pyarrow`, `scikit-
 | Small systems drawn at random | `python SECANT_RESEARCH/reconstructed_incidents/testbed/many.py --seeds 1-396 --together 6`, then `1000-1151` and `2000-2137` | 7 seconds for each system |
 | Logs of OpenStack-RCA-Bench and MSDS, cut into failures | `python -I SECANT_RESEARCH/extraction_scripts/logs_with_causes.py learn`, then `test` | under a minute |
 | Training and its test | `python SECANT_RESEARCH/benchmarking/train_ranker.py look`, `train`, `look --final`, `test` | about ten minutes |
+| The quiet signs | `python SECANT_RESEARCH/benchmarking/train_ranker.py look --part own --signs <file>`, then `train_quiet_signs.py --own <file> --outside <files of signs> --out <file>` | about a minute |
+| The eighth test | `many.py --seeds 8000-8139 --together 6`, then `python SECANT_RESEARCH/benchmarking/third_test.py product --code . --test eighth --out <file>`, and again with `--no-alert` | 16 minutes to record, under a minute to score |
 | RCAEval, a whole system left out at a time | `python SECANT_RESEARCH/benchmarking/left_out_by_system.py <files of signs>` | seconds |
 | Reading of log lines | `python SECANT_RESEARCH/benchmarking/log_reading.py learn`, then `test` | minutes |
 | Variations | `python SECANT_RESEARCH/synthetic_scenarios/vary.py` | seconds |

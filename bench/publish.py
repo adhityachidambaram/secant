@@ -363,6 +363,7 @@ def _glance() -> str:
     cloud, tests, outside, blind = _read("google_cloud"), _read("tests"), _together(public()), second_look()
     part = lambda hits, n: f"**{hits} of {n}** ({100 * hits / n:.1f}%)" if hits < n else f"**{hits} of {n}**"
     sure = now["settled_right"] + now["settled_wrong"]
+    new = {way: json.loads((ROOT / f"SECANT_RESEARCH/reports/eighth_test_product_after{way}.json").read_text(encoding="utf-8"))["result"]["C brand-new kinds"] for way in ("", "_noalert")}
     return _rows(["Measured", "Result", "On"], [
         ["Cause named", part(now["right"], now["n"]), "New incidents, built by us from a seed never used before"],
         ["Cause named without a ledger", part(bare["right"], bare["n"]), "The same incidents, with the ledger taken away"],
@@ -371,6 +372,7 @@ def _glance() -> str:
         ["Cause named from cloud logs", part(cloud["right"], cloud["incidents"]), f"Faults of {len(cloud['cases'])} kinds, written by us in Google Cloud's formats"],
         ["Faulty service named first", part(named(outside, "secant"), len(outside)), f"Public failures in {_COUNT[len(public())]} systems, from RCAEval, measurements only. The ranking rule was developed on them"],
         ["Faulty service named first, blind", part(named(blind, "secant"), len(blind)), "More public failures in one of these systems, with the rule frozen before they were downloaded"],
+        ["Faulty service named, new kinds of failure", part(new[""]["right"], new[""]["cases"]), f"Small systems recorded by us, with four kinds of failure Secant had never met. Without any alert: {new['_noalert']['right']} of {new['_noalert']['cases']}"],
         ["Automatic tests passed", f"**{tests['passed']} of {tests['passed'] + tests['failed']}**", "Run again by GitHub on every push"]])
 
 

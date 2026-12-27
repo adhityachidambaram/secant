@@ -9,7 +9,7 @@ What may be learned from and what is kept for the test is decided by the seed an
   seeds 5000 to 5999      the four of FIFTH, eight known kinds and healthy systems, for the fifth final test
   seeds 6000 to 6999      the four of SIXTH, the four of FOURTH, eight known kinds and healthy systems, for the sixth final test, opened on 27 December 2026
   seeds 7000 to 7999      the four of SEVENTH, the four of FOURTH, eight known kinds and healthy systems, for the seventh final test, opened on 27 December 2026
-  seeds from 8000 on      the four of EIGHTH, the four of SEVENTH, eight known kinds and healthy systems, for the eighth final test
+  seeds from 8000 on      the four of EIGHTH, the four of SEVENTH, eight known kinds and healthy systems, for the eighth final test, opened on 27 December 2026
 
 python SECANT_RESEARCH/reconstructed_incidents/testbed/many.py --seeds 1-150 [--together 6]"""
 from __future__ import annotations

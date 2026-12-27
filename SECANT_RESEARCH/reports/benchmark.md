@@ -54,6 +54,8 @@ With the alert:
 | Fourth (105) | 52 of 56 | 10 of 28 | 0 of 14 | 1 of 54 certain |
 | Fifth (105) | 54 of 56 | 17 of 28 | 0 of 21 | 4 of 61 certain |
 | Sixth (140) | 54 of 56 | 11 of 28 | 1 of 28 | 1 of 60 certain |
+| Seventh (140) | 54 of 56 | 20 of 28 | 3 of 28 | 2 of 62 certain |
+| Eighth (140), with the quiet signs | 56 of 56 | 25 of 28 | 2 of 28 | 0 of 74 certain |
 
 Without any alert (the moment found by the Phase 3 detector):
 | Test | Known kinds right | Brand-new kinds right | Healthy named |
@@ -61,8 +63,11 @@ Without any alert (the moment found by the Phase 3 detector):
 | Fourth | 53 of 56 | 4 of 28 | 0 of 14 |
 | Fifth | 53 of 56 | 12 of 28 | 0 of 21 |
 | Sixth | 52 of 56 | 10 of 28 | 0 of 28 |
+| Seventh | 51 of 56 | 17 of 28 | 0 of 28 |
+| Eighth, with the quiet signs | 52 of 56 | 22 of 28 | 0 of 28 |
 
-- Known kinds are steady at 52 to 54 of 56. Brand-new kinds swing from 10 to 24 of 28, depending on whether the fault moves a reading at the faulty service itself.
+- Up to the seventh test the rows show the version without the quiet signs. On the eighth test that version had 22 of 28 brand-new kinds right with the alert and 15 of 28 without, against 25 of 28 and 22 of 28 with them.
+- Brand-new kinds swing from test to test, depending on whether the fault moves a reading at the faulty service itself.
 - When Secant is unsure it names nothing rather than something wrong: most misses on brand-new kinds are "nothing named".
 
 By brand-new kind, with the alert (right of 7):
@@ -71,6 +76,8 @@ By brand-new kind, with the alert (right of 7):
 | Fourth | `creeping_delay` 7, `gc_pauses` 3, `fan_out` 0, `connection_churn` 0 |
 | Fifth | `warm_up` 7, `slow_lookup` 7, `bad_rows` 2 (5 named wrong), `thread_leak` 1 |
 | Sixth | `cpu_steal` 7, `tail_spikes` 4, `pool_shrink` 0, `log_spam` 0 |
+| Seventh | `poison_item` 6, `memory_spike` 7, `disk_slow` 7, `cache_stampede` 0 |
+| Eighth, with the quiet signs | `slow_replica` 7, `growing_scan` 7, `deadlocks` 7, `cut_answers` 4 |
 
 ## 5. Calibration (Part L)
 `calibration.py`: how well the belief in the first service matches how often it is right.
