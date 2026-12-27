@@ -28,6 +28,7 @@ _ENDED_WELL = re.compile(r"\b(succeeded|success|successfully|completed|finished|
 _STATED = re.compile(r"\b(expected|should be|ledger|reference|usually|normally|baseline|observed|actual|got|found|reported|shows?|received|is only|now)\b\D{0,24}?(?<![\d\-/:])(\d[\d,]*(?:\.\d+)?)(?![\d\-/:]|\.\d)", re.I)
 _SHOULD = {"expected", "should be", "ledger", "reference", "usually", "normally", "baseline"}
 _LINES_KEPT = 5_000
+EARLIER = 1800  # seconds: how far before an alert's own start the readings may show the same trouble beginning
 
 
 def plain(text: str) -> list[str]:
@@ -527,6 +528,8 @@ class _Reading:
             alert |= dict(kind="service", lineage="assumed")
             if self.alert and (began := self.alert.when("start", "fired")) and began <= alert["fired_at"]:  # an alert that says when it began (Alertmanager's startsAt): the readings from then on are the incident
                 alert["started_at"] = began
+                if readings:  # alerts fire late: where the readings show the same trouble starting earlier, the incident starts there
+                    self._earlier(alert, readings, began)
             elif not self.alert and readings:  # no alert: the moment comes from the readings themselves, where one left its usual range
                 self._detected(alert, readings)
             self.assumed.append("the bundle holds requests and readings of services and no runs, tables or changes: it is read as a service incident")
@@ -588,6 +591,18 @@ class _Reading:
         said = f"{found.node}: {found.measure} left its usual range" if loud else f"{found.node}: more {found.measure} than before"
         alert |= dict(fired_at=at, started_at=at, summary=said, description=f"{said} ({found.how_far:.0f} times its usual spread)" if loud else said)
         self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
+
+    def _earlier(self, alert: dict, readings: str, began: str) -> None:
+        """An alert fires after its rule has seen trouble for a while, so its start can be late. If the readings show a service leaving its
+        usual range up to half an hour before the alert's start, and still out of it at the alert, that earlier moment is the start."""
+        from secant_court.detect import from_csv
+        found = from_csv(readings)
+        if found is None:
+            return
+        at, then = moment(found.at), datetime.fromisoformat(began).replace(tzinfo=timezone.utc).timestamp()
+        if moment(then - EARLIER) <= at < began:
+            alert["started_at"] = at
+            self.assumed.append(f"the alert says it began at {began}, but {found.node}'s {found.measure} left its usual range earlier, at {at}: the incident is taken to start then")
 
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
         """Requests or service readings, and no job, table or change. Log lines alone count too where several services write them: a bundle of
