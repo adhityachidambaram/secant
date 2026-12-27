@@ -49,3 +49,13 @@ current version was never sure and wrong on thin history in its fresh test, so t
 - **Judged against main (eca814e) and round 2.** "Sure" means MEDIUM or HIGH, as the examiner counts it.
 - **Proved wrong if:** sure-and-wrong answers across all versions are not below round 2's and main's; or right answers fall below round 2's
   in the round 2 versions; or the older outage tests or the warehouse guards get worse.
+
+## Added after the first round 3 set was opened (judged only on a second fresh set, round3b: seeds 30401 to 30403 and 35001 to 35011)
+- The first set showed a flaw in my kit: Secant could read each case's answer file. Fixed in run_kit.py; every kit number is measured again.
+- On that set the new version was sure and wrong 14 times (main 4, round 2 69), all from one shared word between a harmless deploy and the
+  service's error lines. Change: one shared word makes only a weak lead (LOW); MEDIUM needs two.
+- A service's own error lines now include lines that are at least three times as frequent as before, and a line naming another service counts as
+  passed on only when it reads like a call to it (upstream, returned, rpc error and the like).
+- A changed alert threshold on a healthy system is a new deploy version (`monitor`).
+- **Proved wrong if, on round3b:** sure-and-wrong answers across all versions are not at or below main's; right answers in the round 2 versions
+  fall below round 2's; or the older tests count more MEDIUM-or-HIGH wrong answers than round 2 (8 of 2,352).

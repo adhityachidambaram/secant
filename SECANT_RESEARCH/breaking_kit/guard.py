@@ -34,9 +34,10 @@ def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--keep", nargs="+", required=True)
     a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--code", default=None, help="another checkout to test (main, an earlier round); the kit stays this one")
     x = a.parse_args()
     keep = set(ablate.CHANGES) if x.keep == ["all"] else set() if x.keep == ["none"] else set(x.keep)
-    code = str(HERE.parents[1])
+    code = x.code or str(HERE.parents[1])
     jobs = []
     for name, (first, last, new, studied) in TESTS.items():
         for alert in (True, False):
@@ -51,7 +52,9 @@ def main() -> None:
                  other_right=sum(r["right"] for r in found if r["group"] in ("C brand-new kinds", "kinds studied after an earlier test")),
                  other=sum(r["group"] in ("C brand-new kinds", "kinds studied after an earlier test") for r in found),
                  healthy_named=sum(r["named"] for r in found if r["group"] == "healthy"), healthy=sum(r["group"] == "healthy" for r in found),
-                 sure_and_wrong=sum(r["sure"] and not r["right"] for r in found), named_and_wrong=sum(r["named"] and not r["right"] for r in found if r["group"] != "healthy"))
+                 sure_and_wrong=sum(r["sure"] and not r["right"] for r in found),
+                 medium_or_high_and_wrong=sum(r["named"] and (r.get("confidence") or 0) >= 0.5 and not r["right"] for r in found),  # as the examiner counts sure
+                 named_and_wrong=sum(r["named"] and not r["right"] for r in found if r["group"] != "healthy"))
     x.out.write_text(json.dumps(dict(keep=sorted(keep), total=total, cases=found), indent=1), encoding="utf-8")
     print(sorted(keep) or "none", total)
 

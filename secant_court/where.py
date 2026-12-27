@@ -64,20 +64,37 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         if f"service:{second[0]}" not in case.suspects:
             put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
         case.suspects[f"service:{second[0]}"].verdict = "PLAUSIBLE"
-    touching, elsewhere = _changes_near(case, lead.target if lead and shows else None, started)
-    for ch in touching:  # a change to the place the evidence points to, shortly before the trouble: the likeliest trigger, listed beside the place
+    node = lead.target if lead and shows else None
+    touching, elsewhere = _changes_near(case, node, started)
+    for ch in touching:  # a change to the place the evidence points to: a suspect, listed beside the place
         sid = f"change:{ch['id']}"
         case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
-                                     tests=dict(T1=(SUPPORTS, "made before the trouble began"), T10=(SUPPORTS, f"it changed {ch['target']}, where the evidence points")))
+                                     tests=dict(T10=(SUPPORTS, f"it changed {ch['target']}, where the evidence points")))
     onset = seconds(lead.at) if lead and shows and lead.at else started
-    trigger = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
+    errors = _own_errors(case, node, started) if node else []
+    trigger, how = _the_change(touching, errors, onset)
     root = lead if shows else None
-    if len(trigger) == 1:  # one change to that service just before its trouble began: the change is the cause, the service is where it shows
-        root = case.suspects[f"change:{trigger[0]['id']}"]
-        root.tests["T1"] = (SUPPORTS, f"made {max(0, onset - seconds(str(trigger[0]['at']))) / 60:.0f} minutes before {lead.target} left its usual range")
+    lead_reading = next((r for r in out if r.node == node), None)
+    hoards = bool(lead_reading) and any(HOARDS.search(m) for m in lead_reading.out)
+    reason_of_its_own = bool(node) and (said.get(node, Said()).own >= 1 or bool(errors) or node in grew or hoards)  # its own new error lines, or memory, disk or handles it takes
+    sure = clear and not asker and reason_of_its_own
+    if trigger:  # the change to that service that its own words or its timing single out: the change is the cause, the service is where it shows
+        root = case.suspects[f"change:{trigger['id']}"]
+        root.tests["T1"] = (SUPPORTS, how)
         lead.explained_by = root.id
-    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", root, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
+        sure = clear and not asker and how.startswith("its own error lines")
+    monitor = None if shows else _monitor_change(case, started)
+    if monitor:  # nothing is wrong at any service, and the alerting itself was changed just before: the alert, not the system, is the likely fault
+        sid = f"change:{monitor['id']}"
+        root = case.suspects[sid] = Suspect(sid, "change", monitor["target"], monitor["at"], monitor["summary"], b.cite("change", monitor), sub=monitor.get("kind"), cid=monitor["id"],
+                                            verdict="PLAUSIBLE", strong=0, support=1, tests=dict(T1=(SUPPORTS, "made shortly before the alert"),
+                                                                                                 T10=(SUPPORTS, "it changed the alerting or monitoring, and no service shows trouble")))
+    finding = Finding("LIKELY_CAUSE" if (lead and shows) or monitor else "INSUFFICIENT_EVIDENCE", root, LEAD if sure else BELOW_MEDIUM - 0.05 * (not out),
                       missing=[] if touching else ["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
+    if root is not None and not sure and not monitor:
+        finding.open_reasons.append(f"{node} is where the trouble shows; nothing in its own records says why it started there, so it may be felt there and caused elsewhere")
+    if monitor:
+        finding.open_reasons.append(f"no service shows trouble, and the change {monitor['id']} ({str(monitor.get('summary') or '')[:80]}) altered the alerting itself shortly before the alert fired: the alert may be wrong, not the system")
     if asker:
         finding.open_reasons.append(f"named because {asker} alone now asks a callee again after a good answer in {again[asker]:.0%} of its requests, more than before, "
                                     "so the extra load starts there; the readings alone would not name it, so it is not certain")
@@ -87,13 +104,12 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         finding.open_reasons.append("more requests reached nearly every service, all by about the same share, and none failed, waited clearly longer or wrote new errors: a busy period, not a fault of one service")
     if lead and not shows:
         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
-    if len(trigger) == 1:
-        c = trigger[0]
-        finding.open_reasons.append(f"the change {c['id']} to {c['target']} ({str(c.get('summary') or '')[:80]}) came {max(0, onset - seconds(str(c['at']))) / 60:.0f} minutes before {lead.target} "
-                                    "left its usual range, and no other change touched it: named as the cause by place and time; nothing could be undone on a copy to prove it")
-    elif touching:
-        said = "; ".join(f"the change {c['id']} to {c['target']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in touching)
-        finding.open_reasons.append(f"{said} came before the trouble at the service the evidence points to, but not just before it: listed, not named")
+    if trigger:
+        finding.open_reasons.append(f"the change {trigger['id']} to {trigger['target']} ({str(trigger.get('summary') or '')[:80]}) is named as the cause: {how}; nothing could be undone on a copy to prove it")
+    if [c for c in touching if c is not trigger]:
+        listed = "; ".join(f"the change {c['id']} to {c['target']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in touching if c is not trigger)
+        finding.open_reasons.append(f"{listed} also touched the service the evidence points to; "
+                                    f"{'its own error lines state another reason' if errors and not trigger else 'neither its words nor its time single it out'}: listed, not named")
     if elsewhere:
         finding.open_reasons.append(f"{len(elsewhere)} recorded change{'s' * (len(elsewhere) > 1)} ({', '.join(c['id'] for c in elsewhere[:5])}) touch other services than the one the evidence points to, or came too early; none is taken as the cause")
     if case.places:
@@ -103,8 +119,70 @@ def look(case: Case) -> tuple[Finding, list[str]]:
     return finding, [r.node for r in order]
 
 
-TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began is named as the cause
-NEAR_CHANGE = 6 * 3600  # seconds before the trouble: a change older than this is not taken as its trigger
+HOARDS = re.compile(r"mem|heap|rss|disk|swap|inode|handle|(^|_)fd|thread|goroutine", re.I)  # resources a service takes for itself: more load alone rarely explains them
+PASSED_ON = re.compile(r"upstream|target|\bfrom\b|returned|answered|calling|call to|rpc error|connect|unavailable|refused by", re.I)
+TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began may be named by its time alone, when nothing contradicts it
+NEAR_CHANGE = 24 * 3600  # seconds before the trouble in which a change to the faulty service is a suspect; its time may be wrong
+LATE = 6 * 3600  # seconds after: a change recorded this late may still be the cause, if its clock or its record is off
+MONITORING = re.compile(r"\b(alert\w*|monitor\w*|threshold\w*|probe\w*|scrape\w*|exporter\w*|dashboard\w*|paging|pager|slo|sli|synthetic\w*|health ?check\w*)\b", re.I)
+
+
+def _own_errors(case: Case, node: str, started: float) -> list[str]:
+    """The service's own error and warning lines since the trouble began that are new, or at least three times as frequent as before, and that
+    name no other service: what the service itself says went wrong."""
+    others = {s.service for s in case.b.spans} | {e["node"] for e in case.b.logs if e["node"]}
+    others.discard(node)
+    before: dict[str, float] = {}
+    after: dict[str, float] = {}
+    text: dict[str, str] = {}
+    first = last = None
+    for e in case.b.logs:
+        if not e["ts"]:
+            continue
+        at = seconds(e["ts"])
+        first, last = min(first or at, at), max(last or at, at)
+        if e["node"] != node or str(e.get("level") or "").upper() not in ("ERROR", "WARN", "WARNING", "FATAL", "CRITICAL") or is_injection(e["msg"]):
+            continue
+        shape = re.sub(r"\d+", "#", e["msg"][:200])
+        n = e["count"] if isinstance(e.get("count"), int) and e["count"] > 0 else 1
+        if at < started:
+            before[shape] = before.get(shape, 0) + n
+        elif not (PASSED_ON.search(e["msg"]) and any(re.search(rf"\b{re.escape(o)}\b", e["msg"]) for o in others if o)):  # a failure passed on from another service is not its own
+            after[shape] = after.get(shape, 0) + n
+            text.setdefault(shape, e["msg"])
+    if first is None:
+        return []
+    span_before, span_after = max(started - first, 1.0), max(last - started, 1.0)
+    rose = [s for s, n in after.items() if s not in before or n / span_after >= 3 * before[s] / span_before]
+    return [text[s] for s in sorted(rose, key=lambda s: -after[s])][:20]
+
+
+def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
+    """Which change to the service is the cause. Words first: a change that speaks of what the service's own new errors say. Time second, and only
+    when the service states no reason of its own: one change in the half hour before. Nearness in time alone never outweighs what the service says."""
+    from .words import bond
+    if errors:
+        scored = [(max(bond(str(c.get("summary") or ""), e) for e in errors), c) for c in touching]
+        agree = [(s, c) for s, c in scored if s >= 1]
+        if not agree:
+            return None, ""
+        top = max(s for s, _ in agree)
+        best = sorted((c for s, c in agree if s == top), key=lambda c: abs(seconds(str(c["at"])) - onset))
+        strong = "its own error lines since the trouble began speak of the same thing as this change" if top >= 2 else "one word of its own new error lines is also in this change, a weak link"
+        return best[0], f"{strong} ({errors[0][:80]})"
+    near = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
+    if len(near) == 1:
+        c = near[0]
+        return c, f"made {max(0, onset - seconds(str(c['at']))) / 60:.0f} minutes before the trouble began there, the only change to it then; its own records state no other reason"
+    return None, ""
+
+
+def _monitor_change(case: Case, started: float) -> dict | None:
+    """A change to alerting or monitoring itself in the two hours before the alert, when it is the only such change."""
+    fired = seconds(str(case.alert["fired_at"]))
+    found = [c for c in case.b.changes or [] if MONITORING.search(f"{c.get('summary') or ''} {c.get('target') or ''} {c.get('file') or ''}")
+             and fired - 2 * 3600 <= seconds(str(c["at"])) <= fired]
+    return found[0] if len(found) == 1 else None
 
 
 def _changes_near(case: Case, node: str | None, started: float) -> tuple[list[dict], list[dict]]:
@@ -118,7 +196,7 @@ def _changes_near(case: Case, node: str | None, started: float) -> tuple[list[di
         at = seconds(str(c["at"]))
         names = {str(c.get("target") or "").lower(), *(str(r).lower() for r in c.get("reaches") or [])}
         touches = node is not None and (node.lower() in names or re.search(rf"\b{re.escape(node.lower())}\b", str(c.get("summary") or "").lower()) is not None)
-        if touches and started - NEAR_CHANGE <= at <= started + 60:
+        if touches and started - NEAR_CHANGE <= at <= started + LATE:
             near.append(c)
     return near, [c for c in changes if c not in near]
 
