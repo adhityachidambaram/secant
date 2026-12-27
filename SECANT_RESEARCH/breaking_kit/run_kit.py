@@ -35,6 +35,9 @@ def one(job: tuple[str, str]) -> dict:
     sys.path[:0] = [code]
     from ingest.anything.assemble import NotAnIncident, read_any
     from secant_court import court
+    for name in filter(None, os.environ.get("SWITCH_OFF", "").split(",")):  # one rule switched off, to judge it alone: where.NAME = False
+        from secant_court import where
+        setattr(where, name, False)
     folder = Path(case)
     exp = json.loads((folder / "expected.json").read_text(encoding="utf-8"))
     e = exp["expect"]

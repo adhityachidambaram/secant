@@ -123,7 +123,9 @@ def look(case: Case) -> tuple[Finding, list[str]]:
 
 HOARDS = re.compile(r"mem|heap|rss|disk|swap|inode|handle|(^|_)fd|thread|goroutine", re.I)  # resources a service takes for itself: more load alone rarely explains them
 PASSED_ON = re.compile(r"upstream|target|\bfrom\b|returned|answered|calling|call to|rpc error|connect|unavailable|refused by", re.I)
-TIME_NAMES = True  # a lone change just before, with nothing said against it, is named as the cause (False: listed as the first thing to check)
+MONITOR_FIRES = True  # report 4: name a monitoring change only when it could have made this alert fire
+BY_MECHANISM = True  # report 4: what a change did, not the words in its title, decides whether it is the cause
+TIME_NAMES = False  # a lone change just before, with nothing said against it, is named as the cause (False: listed as the first thing to check)
 TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began may be named by its time alone, when nothing contradicts it
 NEAR_CHANGE = 24 * 3600  # seconds before the trouble in which a change to the faulty service is a suspect; its time may be wrong
 LATE = 6 * 3600  # seconds after: a change recorded this late may still be the cause, if its clock or its record is off
@@ -161,18 +163,31 @@ def _own_errors(case: Case, node: str, started: float) -> list[str]:
 
 
 def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
-    """Which change to the service is the cause. Words first: a change that speaks of what the service's own new errors say. Time second, and only
-    when the service states no reason of its own: one change in the half hour before. Nearness in time alone never outweighs what the service says."""
+    """Which change to the service is the cause. What a change did comes first: it must be able to produce the kind of failure that the service's
+    own new errors show, and be the only change near the trouble that is. Shared words only add to that, never decide alone (report 4: a harmless
+    deploy sharing the error's words was blamed, a guilty one in other words was missed). Time alone names nothing when NAME_BY_TIME is off."""
+    from .mechanism import failures, fit
     from .words import bond
     if errors:
-        scored = [(max(bond(str(c.get("summary") or ""), e) for e in errors), c) for c in touching]
-        agree = [(s, c) for s, c in scored if s >= 1]
-        if not agree:
+        if not BY_MECHANISM:
+            return _by_words(touching, errors)
+        kinds = failures(errors)
+        if not kinds:
             return None, ""
-        top = max(s for s, _ in agree)
-        best = sorted((c for s, c in agree if s == top), key=lambda c: abs(seconds(str(c["at"])) - onset))
-        strong = "its own error lines since the trouble began speak of the same thing as this change" if top >= 2 else "one word of its own new error lines is also in this change, a weak link"
-        return best[0], f"{strong} ({errors[0][:80]})"
+        scored = [(fit(c, kinds), c) for c in touching]
+        able = [c for f, c in scored if f == 2]
+        if len(able) > 1:  # two changes that could both do it: the place is named, the changes are listed to check
+            near = [c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE]
+            able = near if len(near) == 1 else []
+        if len(able) != 1:
+            return None, ""
+        c = able[0]
+        words = max(bond(str(c.get("summary") or ""), e) for e in errors)
+        if not (onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE) and words < 1:  # long before, and nothing but its kind ties it to the errors
+            return None, ""
+        how = (f"its own error lines since the trouble began show {', '.join(sorted(kinds))} failures, and this change, the only one to it that could cause such failures, "
+               f"{'also speaks of the same thing' if words >= 1 else 'is the one near the trouble'} ({errors[0][:80]})")
+        return c, how if words >= 1 else "what it did can cause " + how.split("and this change, ", 1)[1]
     near = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
     if len(near) == 1 and TIME_NAMES:
         c = near[0]
@@ -180,12 +195,43 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
     return None, ""
 
 
+def _by_words(touching: list[dict], errors: list[str]) -> tuple[dict | None, str]:
+    """Round 3's rule, kept to compare: the change whose title shares most words with the service's own new errors."""
+    from .words import bond
+    scored = [(max(bond(str(c.get("summary") or ""), e) for e in errors), c) for c in touching]
+    agree = [(s, c) for s, c in scored if s >= 1]
+    if not agree:
+        return None, ""
+    top = max(s for s, _ in agree)
+    best = [c for s, c in agree if s == top]
+    strong = "its own error lines since the trouble began speak of the same thing as this change" if top >= 2 else "one word of its own new error lines is also in this change, a weak link"
+    return best[0], f"{strong} ({errors[0][:80]})"
+
+
 def _monitor_change(case: Case, started: float) -> dict | None:
     """A change to alerting or monitoring itself in the two hours before the alert, when it is the only such change."""
     fired = seconds(str(case.alert["fired_at"]))
     found = [c for c in case.b.changes or [] if MONITORING.search(f"{c.get('summary') or ''} {c.get('target') or ''} {c.get('file') or ''}")
              and fired - 2 * 3600 <= seconds(str(c["at"])) <= fired]
+    if MONITOR_FIRES:  # report 4: a change that only mentions monitoring is not one that made this alert fire
+        found = [c for c in found if _could_fire(c, case.alert)]
     return found[0] if len(found) == 1 else None
+
+
+ALERT_EDIT = re.compile(r"\b(threshold\w*|alert(ing)? rule\w*|rule\w*|condition\w*|sensitiv\w*|evaluation\w*|window\w*|for \d+ ?(s|m|min|minutes|seconds)\b|"
+                        r"severit\w*|percent\w*|percentile|p9\d|budget|burn rate|baseline|limit\w*|trigger\w*|fire\w*|page\w* when)\b", re.I)
+ALERT_ACT = re.compile(r"\b(lower\w*|rais\w*|tighten\w*|loosen\w*|chang\w*|set\w*|add\w*|new|enabl\w*|turn\w* on|reduc\w*|increas\w*|decreas\w*|shorten\w*|replac\w*|switch\w*)\b", re.I)
+
+
+def _could_fire(change: dict, alert: dict) -> bool:
+    """Whether a change to monitoring could have made this alert fire: it changes when an alert fires (a threshold, a rule, a window), and what it
+    changes is about this alert (its words or its name), or it names no other alert."""
+    from .words import bond
+    text = str(change.get("summary") or "")
+    if not (ALERT_EDIT.search(text) and ALERT_ACT.search(text)):
+        return False
+    about = " ".join(str(alert.get(k) or "") for k in ("name", "summary", "description", "metric", "title", "labels"))
+    return not about.strip() or bond(text, about) >= 1 or str(alert.get("name") or "~").lower() in text.lower()
 
 
 def _changes_near(case: Case, node: str | None, started: float) -> tuple[list[dict], list[dict]]:

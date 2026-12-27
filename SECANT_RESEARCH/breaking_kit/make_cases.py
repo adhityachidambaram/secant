@@ -248,6 +248,7 @@ def main() -> None:
     a.add_argument("--base", default="base")
     a.add_argument("--cases", default="cases")
     a.add_argument("--round3", action="store_true", help="with --deploys: also a harmless change just before the fault on the faulty service, a guilty and a harmless one together, and the guilty one with a wrong, missing or late time")
+    a.add_argument("--words", action="store_true", help="with --deploys: guilty changes in other words than the errors, harmless ones sharing them (report 4)")
     a.add_argument("--deploys", action="store_true", help="also write every case twice more with a list of deploys: harmless ones elsewhere, and the same plus one on the faulty service")
     x = a.parse_args()
     CASES = HERE / x.cases
@@ -282,8 +283,8 @@ def main() -> None:
         write(f"damaged_false_alarm_steered_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
               dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=f"{x.base}/{base.name}"))
         made += 2
-    global ROUND3
-    ROUND3 = x.round3
+    global ROUND3, WORDS
+    ROUND3, WORDS = x.round3, x.words
     if x.deploys:
         made += with_deploys()
     print(made, "cases")
@@ -294,6 +295,18 @@ GUILTY = dict(slow="Add a synchronous lookup to every request", bug="Parse the p
               lock="Move the session store to a database with a single writer", crashes="Start more workers than the memory limit allows",
               memory_leak="Keep every response in an in-memory cache", slow_wire="Route traffic through the new proxy", cpu_burn="Hash tokens with many more rounds",
               wrong_key="Rotate the API key used to call other services")
+# report 4, written before any run on them: wordings that do not share the error's words (guilty) and that do (harmless)
+WORDS = False
+OTHER_WORDS = dict(bug=["Switch order totals to the v2 response shape", "Drop the legacy price mapping from the checkout payload", "Make the amount optional in the pricing model"],
+                   refuses=["Halve the allowed calls per client at the gateway", "Enforce the new quota on the public API", "Throttle partner traffic to 20 per second"],
+                   lock=["Run session writes inside one long transaction", "Point the session cache at a single-node SQLite store", "Serialize all writes through one writer process"],
+                   wrong_key=["Use the new vault secret for outbound calls", "Narrow the service account's scopes", "Rotate credentials for calls between services"])
+SHARED_WORDS = dict(bug=["Add a currency column to the finance dashboard", "Show the currency code in the receipt email footer", "Update the runbook entry on KeyError alerts"],
+                    refuses=["Chart too many requests replies per hour", "Add a note on request limits to the API docs", "Page on-call when too many requests appear"],
+                    lock=["Graph database lock waits on the ops board", "Document the database locked error in the runbook", "Alert when the database is locked for a minute"],
+                    wrong_key=["Annotate permission denied replies in traces", "Add the key id to the inventory dashboard", "Describe permission errors in the developer docs"])
+ACTIVE_ELSEWHERE = dict(bug="Cache currency names for the language picker", refuses="Store request ids in the database for audits",
+                        lock="Rotate the database password monthly", wrong_key="Parse the inventory response as JSON")
 HARMLESS = [("deploy", "Update footer copyright text", 600), ("deploy", "Upgrade linter to 9.1", 2400), ("config", "Raise log retention to 30 days", 10_800)]
 
 
@@ -331,6 +344,19 @@ def with_deploys() -> int:
                     ("clock_off", [*harmless, guilty(fault_at + 3 * 3600)], dict(e, change="chg-104"), f"the guilty change to {n}, its time three hours off"),
                     ("no_time", [*harmless, guilty(None)], dict(e, change="chg-104"), f"the guilty change to {n}, with no time"),
                     ("late_record", [*harmless, guilty(fault_at + 180)], dict(e, change="chg-104"), f"the guilty change to {n}, recorded three minutes after the fault began")]
+        if WORDS and e["services"] and not e.get("cant_tell") and truth.get("kind") in OTHER_WORDS:  # report 4: words must not decide which change is guilty
+            n, k = e["services"][0], truth["kind"]
+            pick = lambda xs: xs[rng.randrange(len(xs))]
+            other = dict(id="chg-104", type="deploy", service=n, summary=pick(OTHER_WORDS[k]), at=stamp(fault_at - 300), author="platform")
+            shared = dict(id="chg-108", type="deploy", service=n, summary=pick(SHARED_WORDS[k]), at=stamp(fault_at - 600), author="platform")
+            active = dict(id="chg-108", type="deploy", service=n, summary=ACTIVE_ELSEWHERE[k], at=stamp(fault_at - 600), author="platform")
+            same = dict(id="chg-104", type="deploy", service=n, summary=GUILTY[k], at=stamp(fault_at - 300), author="platform")
+            variants += [
+                ("w_shared", [*harmless, shared], dict(e, not_change="chg-108"), f"a harmless change to {n} whose title shares words with its errors"),
+                ("w_active", [*harmless, active], dict(e, not_change="chg-108"), f"a harmless change to {n} that acts on something that cannot cause its errors"),
+                ("w_other", [*harmless, other], dict(e, change="chg-104"), f"the guilty change to {n}, described in other words than its errors"),
+                ("w_both", [*harmless, shared, other], dict(e, change="chg-104", not_change="chg-108"), "both: the harmless one shares the words, the guilty one does not"),
+                ("w_same", [*harmless, same], dict(e, change="chg-104"), f"the guilty change to {n} in its usual words")]
         if ROUND3 and not e["services"] and not e.get("also_ok_services"):  # a healthy system whose alerting was changed just before the alert: the monitor, not the system, is at fault
             monitor = dict(id="chg-107", type="config", service="alertmanager", summary="Lower the alert threshold for request errors to 0.1 percent", at=stamp(fault_at - 1200), author="platform")
             variants.append(("monitor", [*harmless, monitor], dict(e, monitor_change="chg-107"), "a healthy system; the alert threshold was lowered twenty minutes before"))
