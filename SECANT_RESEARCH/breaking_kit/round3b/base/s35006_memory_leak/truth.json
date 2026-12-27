@@ -1,0 +1,235 @@
+{
+ "run": "s35006_memory_leak",
+ "kind": "memory_leak",
+ "seed": 35006,
+ "part": "cloud test 9",
+ "node": "stream",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "notify",
+   "loyalty",
+   "basket",
+   "planner",
+   "customs",
+   "checkin",
+   "meters",
+   "luggage",
+   "identity",
+   "audit",
+   "stream"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [],
+   "stream": []
+  },
+  "roles": {
+   "notify": "front",
+   "loyalty": "middle",
+   "basket": "middle",
+   "planner": "middle",
+   "customs": "middle",
+   "checkin": "middle",
+   "meters": "middle",
+   "luggage": "middle",
+   "identity": "middle",
+   "audit": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.37,
+ "fault_on": 1798405903.23,
+ "fault_off": 1798405919.23,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,202 @@
+{
+ "run": "k30402_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30402,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "stream"
+  ],
+  "store": [
+   "coupons"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "coupons",
+   "stream"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "planner",
+   "meters",
+   "courier",
+   "rates",
+   "stream",
+   "coupons",
+   "pricing"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "pricing": []
+  },
+  "roles": {
+   "planner": "front",
+   "meters": "middle",
+   "courier": "middle",
+   "rates": "middle",
+   "stream": "middle",
+   "coupons": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.81,
+ "fault_on": 1798406716.773,
+ "fault_off": 1798406746.773,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

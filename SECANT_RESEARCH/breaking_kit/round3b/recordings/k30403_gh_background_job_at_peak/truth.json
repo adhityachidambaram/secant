@@ -1,0 +1,266 @@
+{
+ "run": "k30403_gh_background_job_at_peak",
+ "scenario": "gh_background_job_at_peak",
+ "seed": 30403,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+ "gap": "cause outside the bundle",
+ "story": "A background job, not traced, runs far too often and loads the repository store during peak traffic: the store is slow, everything above it is slow.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "slow": 0.25,
+    "spin": 0.004
+   }
+  ],
+  [
+   0,
+   "_",
+   [
+    "surge",
+    1.4
+   ]
+  ]
+ ],
+ "places": {
+  "store": [
+   "tariffs"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "tariffs"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's own work is what slowed; the job that loads it is outside the bundle, so the store is the deepest visible cause.",
+ "system": {
+  "names": [
+   "fraud",
+   "documents",
+   "mailer",
+   "settlement",
+   "suggestions",
+   "reports",
+   "search",
+   "claims",
+   "tariffs",
+   "identity",
+   "tax"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "identity",
+     0.6,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "identity": [],
+   "tax": []
+  },
+  "roles": {
+   "fraud": "front",
+   "documents": "middle",
+   "mailer": "middle",
+   "settlement": "middle",
+   "suggestions": "middle",
+   "reports": "middle",
+   "search": "middle",
+   "claims": "middle",
+   "tariffs": "store",
+   "identity": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.26,
+ "fault_on": 1798406357.8,
+ "fault_off": 1798406387.8,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_background_job_at_peak"
+}

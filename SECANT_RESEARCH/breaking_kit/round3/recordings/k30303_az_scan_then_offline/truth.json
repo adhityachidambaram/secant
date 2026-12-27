@@ -1,0 +1,258 @@
+{
+ "run": "k30303_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30303,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "tokens"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "tokens"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "documents",
+   "suggestions",
+   "luggage",
+   "inventory",
+   "session",
+   "reports",
+   "index",
+   "readings",
+   "tickets",
+   "tokens",
+   "seats"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "seats": []
+  },
+  "roles": {
+   "documents": "front",
+   "suggestions": "middle",
+   "luggage": "middle",
+   "inventory": "middle",
+   "session": "middle",
+   "reports": "middle",
+   "index": "middle",
+   "readings": "middle",
+   "tickets": "middle",
+   "tokens": "store",
+   "seats": "store"
+  },
+  "says": {
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.06,
+ "fault_on": 1798404714.008,
+ "fault_off": 1798404744.008,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

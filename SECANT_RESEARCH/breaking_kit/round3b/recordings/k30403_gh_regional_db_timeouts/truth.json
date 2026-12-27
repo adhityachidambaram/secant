@@ -1,0 +1,243 @@
+{
+ "run": "k30403_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30403,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "courier"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "courier"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "partner",
+   "wishlist",
+   "checkin",
+   "currency",
+   "tickets",
+   "planner",
+   "meters",
+   "media",
+   "courier",
+   "rates"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "courier": [],
+   "rates": []
+  },
+  "roles": {
+   "partner": "front",
+   "wishlist": "middle",
+   "checkin": "middle",
+   "currency": "middle",
+   "tickets": "middle",
+   "planner": "middle",
+   "meters": "middle",
+   "media": "middle",
+   "courier": "store",
+   "rates": "store"
+  },
+  "says": {
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.41,
+ "fault_on": 1798406417.628,
+ "fault_off": 1798406447.628,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

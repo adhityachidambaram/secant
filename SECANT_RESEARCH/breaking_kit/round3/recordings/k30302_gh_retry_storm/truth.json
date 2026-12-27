@@ -1,0 +1,272 @@
+{
+ "run": "k30302_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30302,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "checkin",
+   "returns",
+   "mailer",
+   "partner"
+  ],
+  "store": [
+   "currency"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "currency"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "checkin",
+   "fares",
+   "index",
+   "returns",
+   "ledger",
+   "mailer",
+   "tax",
+   "partner",
+   "wishlist",
+   "currency",
+   "notify"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "tax": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "currency": [],
+   "notify": []
+  },
+  "roles": {
+   "checkin": "front",
+   "fares": "middle",
+   "index": "middle",
+   "returns": "middle",
+   "ledger": "middle",
+   "mailer": "middle",
+   "tax": "middle",
+   "partner": "middle",
+   "wishlist": "middle",
+   "currency": "store",
+   "notify": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.82,
+ "fault_on": 1798404414.605,
+ "fault_off": 1798404444.605,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

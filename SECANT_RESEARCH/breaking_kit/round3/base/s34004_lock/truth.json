@@ -1,0 +1,219 @@
+{
+ "run": "s34004_lock",
+ "kind": "lock",
+ "seed": 34004,
+ "part": "cloud test 9",
+ "node": "policies",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5245310296784368
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "mailer",
+   "readings",
+   "search",
+   "warehouse",
+   "seats",
+   "basket",
+   "policies",
+   "reports",
+   "customs"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "reports",
+     0.6,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "customs",
+     0.6,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [],
+   "reports": [],
+   "customs": []
+  },
+  "roles": {
+   "tokens": "front",
+   "mailer": "middle",
+   "readings": "middle",
+   "search": "middle",
+   "warehouse": "middle",
+   "seats": "middle",
+   "basket": "middle",
+   "policies": "store",
+   "reports": "partner",
+   "customs": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.93,
+ "fault_on": 1798404087.195,
+ "fault_off": 1798404103.195,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,203 @@
+{
+ "run": "s34011_nothing",
+ "kind": "nothing",
+ "seed": 34011,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "settlement",
+   "readings",
+   "meters",
+   "partner",
+   "ranking",
+   "luggage",
+   "seats",
+   "notify",
+   "reviews",
+   "rates"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [],
+   "rates": []
+  },
+  "roles": {
+   "settlement": "front",
+   "readings": "middle",
+   "meters": "middle",
+   "partner": "middle",
+   "ranking": "middle",
+   "luggage": "middle",
+   "seats": "middle",
+   "notify": "middle",
+   "reviews": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.5,
+ "fault_on": 1798404369.695,
+ "fault_off": 1798404385.695,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

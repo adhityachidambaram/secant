@@ -1,0 +1,210 @@
+{
+ "run": "s35008_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 35008,
+ "part": "cloud test 9",
+ "node": "tokens",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 19
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "customs",
+   "search",
+   "tokens",
+   "returns",
+   "fraud",
+   "meters",
+   "audit",
+   "policies"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "meters": [],
+   "audit": [],
+   "policies": []
+  },
+  "roles": {
+   "luggage": "front",
+   "customs": "middle",
+   "search": "middle",
+   "tokens": "middle",
+   "returns": "middle",
+   "fraud": "middle",
+   "meters": "store",
+   "audit": "partner",
+   "policies": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.27,
+ "fault_on": 1798406134.082,
+ "fault_off": 1798406150.082,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

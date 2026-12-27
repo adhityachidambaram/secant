@@ -1,0 +1,240 @@
+{
+ "run": "s34009_wrong_key",
+ "kind": "wrong_key",
+ "seed": 34009,
+ "part": "cloud test 9",
+ "node": "shipping",
+ "role": "front",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "claims",
+   "invoice",
+   "customs",
+   "coupons",
+   "stream",
+   "suggestions",
+   "currency",
+   "luggage",
+   "media"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [],
+   "media": []
+  },
+  "roles": {
+   "shipping": "front",
+   "claims": "middle",
+   "invoice": "middle",
+   "customs": "middle",
+   "coupons": "middle",
+   "stream": "middle",
+   "suggestions": "middle",
+   "currency": "middle",
+   "luggage": "store",
+   "media": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.86,
+ "fault_on": 1798404290.331,
+ "fault_off": 1798404306.331,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

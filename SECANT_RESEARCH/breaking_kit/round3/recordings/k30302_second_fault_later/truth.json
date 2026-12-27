@@ -1,0 +1,236 @@
+{
+ "run": "k30302_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30302,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "coupons"
+  ],
+  "store": [
+   "stream"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "coupons",
+   "stream"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "translate",
+   "rates",
+   "invoice",
+   "basket",
+   "feed",
+   "coupons",
+   "stream",
+   "audit",
+   "checkin"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "stream",
+     0.6,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "checkin",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "audit": [],
+   "checkin": []
+  },
+  "roles": {
+   "translate": "front",
+   "rates": "middle",
+   "invoice": "middle",
+   "basket": "middle",
+   "feed": "middle",
+   "coupons": "middle",
+   "stream": "store",
+   "audit": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.55,
+ "fault_on": 1798404830.383,
+ "fault_off": 1798404860.383,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

@@ -1,0 +1,195 @@
+{
+ "run": "s35003_refuses",
+ "kind": "refuses",
+ "seed": 35003,
+ "part": "cloud test 9",
+ "node": "warehouse",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.4460096042244643
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "documents",
+   "claims",
+   "meters",
+   "basket",
+   "settlement",
+   "suggestions",
+   "warehouse",
+   "returns"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "warehouse": [],
+   "returns": []
+  },
+  "roles": {
+   "shipping": "front",
+   "documents": "middle",
+   "claims": "middle",
+   "meters": "middle",
+   "basket": "middle",
+   "settlement": "middle",
+   "suggestions": "middle",
+   "warehouse": "store",
+   "returns": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.47,
+ "fault_on": 1798405778.518,
+ "fault_off": 1798405794.518,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,253 @@
+{
+ "run": "k30302_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30302,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "checkin"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "checkin"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "feed",
+   "checkin",
+   "pricing",
+   "tariffs",
+   "courier",
+   "inventory",
+   "stream",
+   "tax",
+   "media",
+   "warehouse",
+   "profile"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [],
+   "profile": []
+  },
+  "roles": {
+   "feed": "front",
+   "checkin": "middle",
+   "pricing": "middle",
+   "tariffs": "middle",
+   "courier": "middle",
+   "inventory": "middle",
+   "stream": "middle",
+   "tax": "middle",
+   "media": "middle",
+   "warehouse": "store",
+   "profile": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.51,
+ "fault_on": 1798404892.768,
+ "fault_off": 1798404952.768,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

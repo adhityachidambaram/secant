@@ -1,0 +1,229 @@
+{
+ "run": "k30403_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30403,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "tariffs",
+   "translate"
+  ],
+  "store": [
+   "calendar"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "calendar"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "meters",
+   "identity",
+   "warehouse",
+   "documents",
+   "tariffs",
+   "media",
+   "translate",
+   "calendar",
+   "settlement",
+   "reports"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     3
+    ]
+   ],
+   "calendar": [],
+   "settlement": [],
+   "reports": []
+  },
+  "roles": {
+   "meters": "front",
+   "identity": "middle",
+   "warehouse": "middle",
+   "documents": "middle",
+   "tariffs": "middle",
+   "media": "middle",
+   "translate": "middle",
+   "calendar": "store",
+   "settlement": "store",
+   "reports": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.37,
+ "fault_on": 1798406298.805,
+ "fault_off": 1798406328.805,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

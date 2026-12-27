@@ -1,0 +1,244 @@
+{
+ "run": "k30403_fault_before_the_data",
+ "scenario": "fault_before_the_data",
+ "seed": 30403,
+ "source": "invented",
+ "gap": "missing baseline",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "timeline": [
+  [
+   -999,
+   "middle",
+   {
+    "bug": 0.5,
+    "which": 3
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "billing"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "billing"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "system": {
+  "names": [
+   "translate",
+   "billing",
+   "rates",
+   "session",
+   "checkin",
+   "stream",
+   "shipping",
+   "seats",
+   "fraud",
+   "ranking"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "ranking": []
+  },
+  "roles": {
+   "translate": "front",
+   "billing": "middle",
+   "rates": "middle",
+   "session": "middle",
+   "checkin": "middle",
+   "stream": "middle",
+   "shipping": "middle",
+   "seats": "middle",
+   "fraud": "store",
+   "ranking": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.61,
+ "fault_on": 1798407107.569,
+ "fault_off": 1798407137.569,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "fault_before_the_data"
+}

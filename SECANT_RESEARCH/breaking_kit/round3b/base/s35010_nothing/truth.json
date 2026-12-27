@@ -1,0 +1,223 @@
+{
+ "run": "s35010_nothing",
+ "kind": "nothing",
+ "seed": 35010,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "readings",
+   "tax",
+   "ledger",
+   "warehouse",
+   "notify",
+   "loyalty",
+   "policies",
+   "geo",
+   "inventory",
+   "meters"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "meters": []
+  },
+  "roles": {
+   "readings": "front",
+   "tax": "middle",
+   "ledger": "middle",
+   "warehouse": "middle",
+   "notify": "middle",
+   "loyalty": "middle",
+   "policies": "middle",
+   "geo": "middle",
+   "inventory": "store",
+   "meters": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.28,
+ "fault_on": 1798406213.677,
+ "fault_off": 1798406229.677,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

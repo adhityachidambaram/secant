@@ -1,0 +1,177 @@
+{
+ "run": "k30401_flapping_partner",
+ "scenario": "flapping_partner",
+ "seed": 30401,
+ "source": "invented",
+ "gap": "intermittent",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "flap": 3.0
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "profile"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "profile"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there.",
+ "system": {
+  "names": [
+   "search",
+   "tokens",
+   "checkin",
+   "index",
+   "luggage",
+   "rates",
+   "profile",
+   "seats"
+  ],
+  "calls": {
+   "search": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "rates": [],
+   "profile": [],
+   "seats": []
+  },
+  "roles": {
+   "search": "front",
+   "tokens": "middle",
+   "checkin": "middle",
+   "index": "middle",
+   "luggage": "middle",
+   "rates": "store",
+   "profile": "partner",
+   "seats": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.32,
+ "fault_on": 1798407162.578,
+ "fault_off": 1798407192.578,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "flapping_partner"
+}

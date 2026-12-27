@@ -1,0 +1,180 @@
+{
+ "run": "s35002_bug",
+ "kind": "bug",
+ "seed": 35002,
+ "part": "cloud test 9",
+ "node": "readings",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.6572122078133723,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "policies",
+   "feed",
+   "pricing",
+   "coupons",
+   "settlement",
+   "luggage",
+   "readings"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "luggage": [],
+   "readings": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "policies": "middle",
+   "feed": "middle",
+   "pricing": "middle",
+   "coupons": "middle",
+   "settlement": "store",
+   "luggage": "partner",
+   "readings": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.31,
+ "fault_on": 1798405738.766,
+ "fault_off": 1798405754.766,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

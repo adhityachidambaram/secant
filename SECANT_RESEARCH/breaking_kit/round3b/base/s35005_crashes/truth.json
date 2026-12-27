@@ -1,0 +1,240 @@
+{
+ "run": "s35005_crashes",
+ "kind": "crashes",
+ "seed": 35005,
+ "part": "cloud test 9",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.09850474721753867
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "seats",
+   "archive",
+   "session",
+   "coupons",
+   "invoice",
+   "feed",
+   "returns",
+   "basket",
+   "settlement",
+   "reviews"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "settlement",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "basket",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [],
+   "reviews": []
+  },
+  "roles": {
+   "ledger": "front",
+   "seats": "middle",
+   "archive": "middle",
+   "session": "middle",
+   "coupons": "middle",
+   "invoice": "middle",
+   "feed": "middle",
+   "returns": "middle",
+   "basket": "middle",
+   "settlement": "store",
+   "reviews": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.86,
+ "fault_on": 1798405863.518,
+ "fault_off": 1798405879.518,
+ "surge": 1,
+ "restarts": 8,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

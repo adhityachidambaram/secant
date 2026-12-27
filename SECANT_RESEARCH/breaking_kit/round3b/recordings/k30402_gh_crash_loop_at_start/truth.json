@@ -1,0 +1,211 @@
+{
+ "run": "k30402_gh_crash_loop_at_start",
+ "scenario": "gh_crash_loop_at_start",
+ "seed": 30402,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "gap": "cause outside the bundle",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "crash_loop"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "session"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "session"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "system": {
+  "names": [
+   "luggage",
+   "session",
+   "geo",
+   "currency",
+   "reviews",
+   "fares",
+   "tickets",
+   "tax",
+   "meters"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "meters",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [],
+   "meters": []
+  },
+  "roles": {
+   "luggage": "front",
+   "session": "middle",
+   "geo": "middle",
+   "currency": "middle",
+   "reviews": "middle",
+   "fares": "middle",
+   "tickets": "middle",
+   "tax": "store",
+   "meters": "store"
+  },
+  "says": {
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.03,
+ "fault_on": 1798406481.808,
+ "fault_off": 1798406511.808,
+ "restarts": 85,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_crash_loop_at_start"
+}

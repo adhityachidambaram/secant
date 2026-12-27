@@ -1,0 +1,207 @@
+{
+ "run": "k30402_retry_storm_from_front",
+ "scenario": "retry_storm_from_front",
+ "seed": 30402,
+ "source": "invented",
+ "gap": "retry storm",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.35
+   }
+  ],
+  [
+   0,
+   "askers_of_partner",
+   {
+    "tries": 10,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers_of_partner": [
+   "returns",
+   "checkin",
+   "planner",
+   "rates"
+  ],
+  "partner": [
+   "notify"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "system": {
+  "names": [
+   "coupons",
+   "returns",
+   "identity",
+   "checkin",
+   "planner",
+   "rates",
+   "feed",
+   "notify"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "notify",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "feed": [],
+   "notify": []
+  },
+  "roles": {
+   "coupons": "front",
+   "returns": "middle",
+   "identity": "middle",
+   "checkin": "middle",
+   "planner": "middle",
+   "rates": "middle",
+   "feed": "store",
+   "notify": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.88,
+ "fault_on": 1798407222.725,
+ "fault_off": 1798407252.725,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "retry_storm_from_front"
+}

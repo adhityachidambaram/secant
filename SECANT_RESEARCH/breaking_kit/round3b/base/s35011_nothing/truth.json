@@ -1,0 +1,228 @@
+{
+ "run": "s35011_nothing",
+ "kind": "nothing",
+ "seed": 35011,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "session",
+   "pricing",
+   "index",
+   "mailer",
+   "claims",
+   "partner",
+   "shipping",
+   "profile",
+   "notify",
+   "invoice",
+   "archive"
+  ],
+  "calls": {
+   "session": [
+    [
+     "archive",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "invoice": [],
+   "archive": []
+  },
+  "roles": {
+   "session": "front",
+   "pricing": "middle",
+   "index": "middle",
+   "mailer": "middle",
+   "claims": "middle",
+   "partner": "middle",
+   "shipping": "middle",
+   "profile": "middle",
+   "notify": "middle",
+   "invoice": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.61,
+ "fault_on": 1798406253.598,
+ "fault_off": 1798406269.598,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

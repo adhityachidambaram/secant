@@ -92,7 +92,7 @@ def summarize(got: list[dict]) -> dict:
         for g in ("ALL", f"ALL, deploys: {variant}"):
             by[g]["extra cause named"] += bool(r.get("extra_cause"))
             by[g]["one cause, named"] += "extra_cause" in r
-            by[g]["change named as the cause"] += bool(r["expected"].get("change") or r["expected"].get("monitor_change")) and r.get("named") in (r["expected"].get("change"), r["expected"].get("monitor_change"))
+            by[g]["change named as the cause"] += bool(r.get("named")) and r.get("named") in (r["expected"].get("change"), r["expected"].get("monitor_change"))
     summary = {g: dict(cases=sum(n for k, n in c.items() if k not in ("extra cause named", "one cause, named", "change named as the cause")), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed", "extra cause named", "one cause, named", "change named as the cause")}) for g, c in sorted(by.items())}
     return summary
 

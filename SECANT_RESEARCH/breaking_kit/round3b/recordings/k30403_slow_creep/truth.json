@@ -1,0 +1,193 @@
+{
+ "run": "k30403_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30403,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "customs"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "customs"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "pricing",
+   "customs",
+   "feed",
+   "ranking",
+   "seats",
+   "session",
+   "meters",
+   "mailer"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     3
+    ]
+   ],
+   "meters": [],
+   "mailer": []
+  },
+  "roles": {
+   "pricing": "front",
+   "customs": "middle",
+   "feed": "middle",
+   "ranking": "middle",
+   "seats": "middle",
+   "session": "middle",
+   "meters": "store",
+   "mailer": "partner"
+  },
+  "says": {
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.91,
+ "fault_on": 1798406778.993,
+ "fault_off": 1798406838.993,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

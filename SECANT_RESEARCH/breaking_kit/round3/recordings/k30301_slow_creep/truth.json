@@ -1,0 +1,183 @@
+{
+ "run": "k30301_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30301,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "coupons"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "coupons"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "seats",
+   "coupons",
+   "session",
+   "tokens",
+   "wishlist",
+   "fraud",
+   "partner"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "coupons",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "partner": []
+  },
+  "roles": {
+   "seats": "front",
+   "coupons": "middle",
+   "session": "middle",
+   "tokens": "middle",
+   "wishlist": "middle",
+   "fraud": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.88,
+ "fault_on": 1798404890.957,
+ "fault_off": 1798404950.957,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

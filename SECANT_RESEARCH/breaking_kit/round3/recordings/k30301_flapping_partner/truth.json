@@ -1,0 +1,238 @@
+{
+ "run": "k30301_flapping_partner",
+ "scenario": "flapping_partner",
+ "seed": 30301,
+ "source": "invented",
+ "gap": "intermittent",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "flap": 3.0
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "tariffs"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "tariffs"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there.",
+ "system": {
+  "names": [
+   "translate",
+   "reviews",
+   "partner",
+   "profile",
+   "identity",
+   "audit",
+   "inventory",
+   "basket",
+   "search",
+   "tariffs"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [],
+   "tariffs": []
+  },
+  "roles": {
+   "translate": "front",
+   "reviews": "middle",
+   "partner": "middle",
+   "profile": "middle",
+   "identity": "middle",
+   "audit": "middle",
+   "inventory": "middle",
+   "basket": "middle",
+   "search": "store",
+   "tariffs": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.51,
+ "fault_on": 1798405275.195,
+ "fault_off": 1798405305.195,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "flapping_partner"
+}

@@ -1,0 +1,163 @@
+{
+ "run": "k30302_fault_before_the_data",
+ "scenario": "fault_before_the_data",
+ "seed": 30302,
+ "source": "invented",
+ "gap": "missing baseline",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "timeline": [
+  [
+   -999,
+   "middle",
+   {
+    "bug": 0.5,
+    "which": 3
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "reviews"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "reviews"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "system": {
+  "names": [
+   "fraud",
+   "reviews",
+   "luggage",
+   "rates",
+   "seats",
+   "audit",
+   "inventory"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [],
+   "audit": [],
+   "inventory": []
+  },
+  "roles": {
+   "fraud": "front",
+   "reviews": "middle",
+   "luggage": "middle",
+   "rates": "middle",
+   "seats": "store",
+   "audit": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.5,
+ "fault_on": 1798405217.272,
+ "fault_off": 1798405247.272,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "fault_before_the_data"
+}

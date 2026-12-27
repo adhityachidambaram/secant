@@ -1,0 +1,275 @@
+{
+ "run": "k30301_two_faults_at_once",
+ "scenario": "two_faults_at_once",
+ "seed": 30301,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "slow": 0.4
+   }
+  ],
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "shipping"
+  ],
+  "partner": [
+   "tax"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle",
+   "partner"
+  ],
+  "both": true,
+  "services": [
+   "shipping",
+   "tax"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "system": {
+  "names": [
+   "loyalty",
+   "shipping",
+   "invoice",
+   "currency",
+   "geo",
+   "pricing",
+   "calendar",
+   "partner",
+   "meters",
+   "tax",
+   "checkin"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "meters": [],
+   "tax": [],
+   "checkin": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "shipping": "middle",
+   "invoice": "middle",
+   "currency": "middle",
+   "geo": "middle",
+   "pricing": "middle",
+   "calendar": "middle",
+   "partner": "middle",
+   "meters": "store",
+   "tax": "partner",
+   "checkin": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.08,
+ "fault_on": 1798404770.902,
+ "fault_off": 1798404800.902,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "two_faults_at_once"
+}

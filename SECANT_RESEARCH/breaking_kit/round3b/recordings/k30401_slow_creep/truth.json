@@ -1,0 +1,178 @@
+{
+ "run": "k30401_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30401,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "notify"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "invoice",
+   "notify",
+   "archive",
+   "shipping",
+   "coupons",
+   "translate",
+   "profile"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [],
+   "profile": []
+  },
+  "roles": {
+   "invoice": "front",
+   "notify": "middle",
+   "archive": "middle",
+   "shipping": "middle",
+   "coupons": "middle",
+   "translate": "store",
+   "profile": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.91,
+ "fault_on": 1798406776.939,
+ "fault_off": 1798406836.939,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}
