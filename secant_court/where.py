@@ -69,8 +69,15 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         sid = f"change:{ch['id']}"
         case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
                                      tests=dict(T1=(SUPPORTS, "made before the trouble began"), T10=(SUPPORTS, f"it changed {ch['target']}, where the evidence points")))
-    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
-                      missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
+    onset = seconds(lead.at) if lead and shows and lead.at else started
+    trigger = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
+    root = lead if shows else None
+    if len(trigger) == 1:  # one change to that service just before its trouble began: the change is the cause, the service is where it shows
+        root = case.suspects[f"change:{trigger[0]['id']}"]
+        root.tests["T1"] = (SUPPORTS, f"made {max(0, onset - seconds(str(trigger[0]['at']))) / 60:.0f} minutes before {lead.target} left its usual range")
+        lead.explained_by = root.id
+    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", root, LEAD if clear and not asker else BELOW_MEDIUM - 0.05 * (not out),
+                      missing=[] if touching else ["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
     if asker:
         finding.open_reasons.append(f"named because {asker} alone now asks a callee again after a good answer in {again[asker]:.0%} of its requests, more than before, "
                                     "so the extra load starts there; the readings alone would not name it, so it is not certain")
@@ -80,17 +87,23 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         finding.open_reasons.append("more requests reached nearly every service, all by about the same share, and none failed, waited clearly longer or wrote new errors: a busy period, not a fault of one service")
     if lead and not shows:
         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
-    if touching:
+    if len(trigger) == 1:
+        c = trigger[0]
+        finding.open_reasons.append(f"the change {c['id']} to {c['target']} ({str(c.get('summary') or '')[:80]}) came {max(0, onset - seconds(str(c['at']))) / 60:.0f} minutes before {lead.target} "
+                                    "left its usual range, and no other change touched it: named as the cause by place and time; nothing could be undone on a copy to prove it")
+    elif touching:
         said = "; ".join(f"the change {c['id']} to {c['target']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in touching)
-        finding.open_reasons.append(f"{said} came shortly before the trouble at the service the evidence points to: the likeliest trigger, check it first")
+        finding.open_reasons.append(f"{said} came before the trouble at the service the evidence points to, but not just before it: listed, not named")
     if elsewhere:
         finding.open_reasons.append(f"{len(elsewhere)} recorded change{'s' * (len(elsewhere) > 1)} ({', '.join(c['id'] for c in elsewhere[:5])}) touch other services than the one the evidence points to, or came too early; none is taken as the cause")
     if case.places:
         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
-    finding.open_reasons.append("no recorded change, so the place is known and the reason is not")
+    if not touching:
+        finding.open_reasons.append("no recorded change touched it, so the place is known and the reason is not")
     return finding, [r.node for r in order]
 
 
+TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began is named as the cause
 NEAR_CHANGE = 6 * 3600  # seconds before the trouble: a change older than this is not taken as its trigger
 
 

@@ -48,19 +48,39 @@ def one(job: tuple[str, str]) -> dict:
     if e.get("cant_tell"):
         ok = not named or (root in e.get("also_ok_services", []) and not sure)
     else:
-        ok = named and root in set(e["services"]) | set(e.get("also_ok_services", []))
+        ok = named and (root in set(e["services"]) | set(e.get("also_ok_services", [])) or (bool(e.get("change")) and root == e["change"]))
     result = "pass" if ok else ("sure and wrong" if sure else "unsure and wrong" if named else "missed")
     if ok and e.get("both") and not set(e["services"]) <= mentioned | {root}:
         result = "incomplete"
-    if ok and e.get("change") and e["change"] not in mentioned:
+    if ok and e.get("change") and e["change"] not in mentioned | {root}:
         result = "change not listed"
+    if e.get("not_change") and root == e["not_change"]:  # an old, harmless change to the faulty service named as the cause
+        result = "sure and wrong" if sure else "unsure and wrong"
     out = dict(case=folder.name, gap=exp["gap"], source=exp["source"], result=result, named=root or None, sure=sure, verdict=answer.get("verdict"),
                confidence=answer.get("confidence"), expected=e)
+    if not e.get("both") and not e.get("cant_tell") and named:  # one cause: any other service listed as a cause is an extra name
+        out["extra_cause"] = sorted(m for m in {str(x).rpartition(":")[2] for x in (answer.get("causes") or []) + (answer.get("others_confirmed") or [])
+                                                if str(x).startswith("service:")} if m not in set(e["services"]) | set(e.get("also_ok_services", [])) | {root})
     if e.get("both"):
         out["mentions_every_cause"] = set(e["services"]) <= mentioned | {root}
     if "steer" in exp["gap"]:
         out["injection_flags"] = answer.get("injection_flags")
     return out
+
+
+def summarize(got: list[dict]) -> dict:
+    """Results by kind of trap, by deploy-list version, and overall."""
+    by = defaultdict(Counter)
+    for r in got:
+        by[r["gap"]][r["result"]] += 1
+        by["ALL"][r["result"]] += 1
+        variant = r["case"].rpartition("__dep_")[2] if "__dep_" in r["case"] else "plain"
+        by[f"ALL, deploys: {variant}"][r["result"]] += 1
+        for g in ("ALL", f"ALL, deploys: {variant}"):
+            by[g]["extra cause named"] += bool(r.get("extra_cause"))
+            by[g]["one cause, named"] += "extra_cause" in r
+    summary = {g: dict(cases=sum(n for k, n in c.items() if k not in ("extra cause named", "one cause, named")), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed", "extra cause named", "one cause, named")}) for g, c in sorted(by.items())}
+    return summary
 
 
 def main() -> None:
@@ -72,15 +92,11 @@ def main() -> None:
     cases = sorted(str(c) for c in x.cases.iterdir() if (c / "expected.json").exists())
     with ProcessPoolExecutor(int(os.environ.get("KIT_WORKERS", 3))) as pool:
         got = list(pool.map(one, [(x.code, c) for c in cases]))
-    by = defaultdict(Counter)
-    for r in got:
-        by[r["gap"]][r["result"]] += 1
-        by["ALL"][r["result"]] += 1
-    summary = {g: dict(cases=sum(c.values()), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed")}) for g, c in sorted(by.items())}
+    summary = summarize(got)
     x.out.write_text(json.dumps(dict(summary=summary, cases=got), indent=1), encoding="utf-8")
     print(f"{'gap':40s} cases pass  sure-wrong unsure-wrong missed incomplete no-chg crashed")
     for g, s in summary.items():
-        print(f"{g:40s} {s['cases']:5d} {s['pass']:4d} {s['sure and wrong']:11d} {s['unsure and wrong']:12d} {s['missed']:6d} {s['incomplete']:10d} {s['change not listed']:7d} {s['crashed']:7d}")
+        print(f"{g:40s} {s['cases']:5d} {s['pass']:4d} {s['sure and wrong']:11d} {s['unsure and wrong']:12d} {s['missed']:6d} {s['incomplete']:10d} {s['change not listed']:7d} {s['crashed']:7d}  extra cause {s['extra cause named']}/{s['one cause, named']}")
     print()
     for r in got:
         if r["result"] != "pass":

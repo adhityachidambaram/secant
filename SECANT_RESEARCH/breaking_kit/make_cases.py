@@ -271,6 +271,8 @@ def with_deploys() -> int:
         if e["services"] and not e.get("cant_tell"):
             on = dict(id="chg-104", type="config", service=e["services"][0], summary="Lower the request timeout and the pool size", at=stamp(fault_at - 300), author="platform")
             variants.append(("on", [*harmless, on], dict(e, change="chg-104"), f"the same, plus a change to {e['services'][0]} five minutes before the fault"))
+            old = dict(id="chg-105", type="deploy", service=e["services"][0], summary="Add a field to the health check response", at=stamp(fault_at - 14_400), author="platform")
+            variants.append(("decoy", [*harmless, old], dict(e, not_change="chg-105"), f"the same, plus a harmless change to {e['services'][0]} four hours before the fault"))
         for tag, changes, expect, what in variants:
             out = CASES / f"{folder.name}__dep_{tag}"
             shutil.rmtree(out, ignore_errors=True)
