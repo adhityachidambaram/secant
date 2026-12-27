@@ -132,8 +132,9 @@ def evidence_status(diagnosis: DiagnosisResult) -> dict:
 
 
 def justification(diagnosis: DiagnosisResult, remedy) -> str | None:
-    """Why the remedy is proposed: the cause it answers and the evidence ids that support the cause. Only the ids, so the sentence can be checked."""
-    if remedy is None:
+    """Why the remedy is proposed: the cause it answers and the evidence ids that support the cause. Only the ids, so the sentence can be checked.
+    None when nothing is proposed, including the Court's escalation (no step and no target: "no fix is proposed")."""
+    if remedy is None or (not remedy.steps and not remedy.target_file):
         return None
     ids = sorted({v for c in diagnosis.verified_claims for k, v in c.items() if k.endswith("evidence_id") and isinstance(v, str) and v})[:8]
     cause = diagnosis.root_cause_summary.strip().rstrip(".")

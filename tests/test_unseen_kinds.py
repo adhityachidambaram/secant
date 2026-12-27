@@ -88,3 +88,13 @@ def test_the_approval_package_carries_the_initial_signal_the_evidence_status_the
     assert package.evidence_status["status"] in ("supported", "partly supported", "unsupported")
     assert package.tool_calls["total"] >= 0 and "blocked" in package.tool_calls
     assert package.justification is None if package.remediation_recommendation is None else package.justification.startswith("Proposed because")
+
+
+def test_no_justification_when_the_court_only_escalates():
+    from agent.gate import justification
+    from schemas.approval_package import DiagnosisResult, RemediationRecommendation
+    d = DiagnosisResult.model_construct(verified_claims=[{"evidence_id": "ev-1"}], root_cause_summary="Court: job x failed.")
+    escalate = RemediationRecommendation(proposed_change="The evidence does not settle the cause, so no fix is proposed.", blast_radius="none", rollback_plan="Nothing applied.")
+    fix = RemediationRecommendation(proposed_change="Pin the schema.", target_file="models/x.sql", blast_radius="x", rollback_plan="Revert.")
+    assert justification(d, None) is None and justification(d, escalate) is None
+    assert justification(d, fix) == "Proposed because Court: job x failed; supported by evidence ev-1."
