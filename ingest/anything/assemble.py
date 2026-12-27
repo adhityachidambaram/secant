@@ -590,10 +590,7 @@ class _Reading:
         self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
 
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
-        """Requests or service readings, and no job, table or change. Log lines alone count too where several services write them: a bundle of
-        service logs and an alert is still about services, and its error lines are the evidence."""
-        services_logged = len({e["node"] for e in self.entries if e["node"]}) >= 2
-        return bool(self.found.spans or self.found.samples or services_logged) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)
+        return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)
 
     def _masked(self, value: Any) -> Any:
         return self.mask.redact_text(value) if isinstance(value, str) else self.mask.redact_payload(value)
