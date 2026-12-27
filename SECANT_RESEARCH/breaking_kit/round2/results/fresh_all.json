@@ -1,17 +1,19 @@
 {
  "keep": [
   "change_cause",
-  "deploys_place"
+  "deploys_place",
+  "pods_k8s",
+  "second_apart"
  ],
  "summary": {
   "ALL": {
    "cases": 422,
-   "pass": 360,
+   "pass": 361,
    "sure and wrong": 0,
-   "unsure and wrong": 30,
+   "unsure and wrong": 22,
    "missed": 13,
-   "incomplete": 15,
-   "change not listed": 4,
+   "incomplete": 21,
+   "change not listed": 5,
    "crashed": 0,
    "extra cause named": 8,
    "one cause, named": 343
@@ -20,9 +22,9 @@
    "cases": 99,
    "pass": 84,
    "sure and wrong": 0,
-   "unsure and wrong": 8,
+   "unsure and wrong": 6,
    "missed": 3,
-   "incomplete": 4,
+   "incomplete": 6,
    "change not listed": 0,
    "crashed": 0,
    "extra cause named": 2,
@@ -32,9 +34,9 @@
    "cases": 112,
    "pass": 97,
    "sure and wrong": 0,
-   "unsure and wrong": 8,
+   "unsure and wrong": 6,
    "missed": 3,
-   "incomplete": 4,
+   "incomplete": 6,
    "change not listed": 0,
    "crashed": 0,
    "extra cause named": 2,
@@ -42,12 +44,12 @@
   },
   "ALL, deploys: on": {
    "cases": 99,
-   "pass": 81,
+   "pass": 82,
    "sure and wrong": 0,
-   "unsure and wrong": 8,
+   "unsure and wrong": 6,
    "missed": 3,
    "incomplete": 3,
-   "change not listed": 4,
+   "change not listed": 5,
    "crashed": 0,
    "extra cause named": 2,
    "one cause, named": 86
@@ -56,9 +58,9 @@
    "cases": 112,
    "pass": 98,
    "sure and wrong": 0,
-   "unsure and wrong": 6,
+   "unsure and wrong": 4,
    "missed": 4,
-   "incomplete": 4,
+   "incomplete": 6,
    "change not listed": 0,
    "crashed": 0,
    "extra cause named": 2,
@@ -258,11 +260,11 @@
   },
   "several faults at once": {
    "cases": 24,
-   "pass": 6,
+   "pass": 0,
    "sure and wrong": 0,
    "unsure and wrong": 0,
    "missed": 0,
-   "incomplete": 15,
+   "incomplete": 21,
    "change not listed": 3,
    "crashed": 0,
    "extra cause named": 0,
@@ -294,12 +296,12 @@
   },
   "unfamiliar names and formats": {
    "cases": 48,
-   "pass": 36,
+   "pass": 43,
    "sure and wrong": 0,
-   "unsure and wrong": 12,
+   "unsure and wrong": 4,
    "missed": 0,
    "incomplete": 0,
-   "change not listed": 0,
+   "change not listed": 1,
    "crashed": 0,
    "extra cause named": 0,
    "one cause, named": 0
@@ -1957,7 +1959,7 @@
    "gap": "unfamiliar names and formats",
    "source": "invented",
    "result": "unsure and wrong",
-   "named": "checkin-g8pzgsc7xg-272tv",
+   "named": "checkin",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -1976,7 +1978,7 @@
    "gap": "unfamiliar names and formats",
    "source": "invented",
    "result": "unsure and wrong",
-   "named": "checkin-g8pzgsc7xg-272tv",
+   "named": "checkin",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -1996,7 +1998,7 @@
    "gap": "unfamiliar names and formats",
    "source": "invented",
    "result": "unsure and wrong",
-   "named": "checkin-g8pzgsc7xg-272tv",
+   "named": "checkin",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -2015,7 +2017,7 @@
    "gap": "unfamiliar names and formats",
    "source": "invented",
    "result": "unsure and wrong",
-   "named": "checkin-g8pzgsc7xg-272tv",
+   "named": "checkin",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -2034,11 +2036,11 @@
    "case": "damaged_k8s_pods_no_traces_s33002_bug",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "luggage-74bxjlpl82-gxtkt",
+   "result": "pass",
+   "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
-   "confidence": 0.45,
+   "confidence": 0.55,
    "expected": {
     "services": [
      "luggage"
@@ -2053,11 +2055,11 @@
    "case": "damaged_k8s_pods_no_traces_s33002_bug__dep_decoy",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "luggage-74bxjlpl82-gxtkt",
+   "result": "pass",
+   "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
-   "confidence": 0.45,
+   "confidence": 0.55,
    "expected": {
     "services": [
      "luggage"
@@ -2073,11 +2075,11 @@
    "case": "damaged_k8s_pods_no_traces_s33002_bug__dep_else",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "luggage-74bxjlpl82-gxtkt",
+   "result": "pass",
+   "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
-   "confidence": 0.45,
+   "confidence": 0.55,
    "expected": {
     "services": [
      "luggage"
@@ -2092,11 +2094,11 @@
    "case": "damaged_k8s_pods_no_traces_s33002_bug__dep_on",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "luggage-74bxjlpl82-gxtkt",
+   "result": "change not listed",
+   "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
-   "confidence": 0.45,
+   "confidence": 0.55,
    "expected": {
     "services": [
      "luggage"
@@ -2112,8 +2114,8 @@
    "case": "damaged_k8s_pods_no_traces_s33003_refuses",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "translate-w6hjhhb4r7-lzk2w",
+   "result": "pass",
+   "named": "translate",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -2131,8 +2133,8 @@
    "case": "damaged_k8s_pods_no_traces_s33003_refuses__dep_decoy",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "translate-w6hjhhb4r7-lzk2w",
+   "result": "pass",
+   "named": "translate",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -2151,8 +2153,8 @@
    "case": "damaged_k8s_pods_no_traces_s33003_refuses__dep_else",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "translate-w6hjhhb4r7-lzk2w",
+   "result": "pass",
+   "named": "translate",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -2170,8 +2172,8 @@
    "case": "damaged_k8s_pods_no_traces_s33003_refuses__dep_on",
    "gap": "unfamiliar names and formats",
    "source": "invented",
-   "result": "unsure and wrong",
-   "named": "translate-w6hjhhb4r7-lzk2w",
+   "result": "pass",
+   "named": "chg-104",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
    "confidence": 0.45,
@@ -8303,7 +8305,7 @@
    "case": "live_two_faults_at_once_30201",
    "gap": "several faults at once",
    "source": "invented",
-   "result": "pass",
+   "result": "incomplete",
    "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
@@ -8317,13 +8319,13 @@
     "cant_tell": false,
     "both": true
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30201__dep_decoy",
    "gap": "several faults at once",
    "source": "invented",
-   "result": "pass",
+   "result": "incomplete",
    "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
@@ -8338,13 +8340,13 @@
     "both": true,
     "not_change": "chg-105"
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30201__dep_else",
    "gap": "several faults at once",
    "source": "invented",
-   "result": "pass",
+   "result": "incomplete",
    "named": "luggage",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
@@ -8358,7 +8360,7 @@
     "cant_tell": false,
     "both": true
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30201__dep_on",
@@ -8379,7 +8381,7 @@
     "both": true,
     "change": "chg-104"
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30202",
@@ -8467,7 +8469,7 @@
    "case": "live_two_faults_at_once_30203",
    "gap": "several faults at once",
    "source": "invented",
-   "result": "pass",
+   "result": "incomplete",
    "named": "media",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
@@ -8481,13 +8483,13 @@
     "cant_tell": false,
     "both": true
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30203__dep_decoy",
    "gap": "several faults at once",
    "source": "invented",
-   "result": "pass",
+   "result": "incomplete",
    "named": "media",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
@@ -8502,13 +8504,13 @@
     "both": true,
     "not_change": "chg-105"
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30203__dep_else",
    "gap": "several faults at once",
    "source": "invented",
-   "result": "pass",
+   "result": "incomplete",
    "named": "media",
    "sure": false,
    "verdict": "LIKELY_CAUSE",
@@ -8522,7 +8524,7 @@
     "cant_tell": false,
     "both": true
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   },
   {
    "case": "live_two_faults_at_once_30203__dep_on",
@@ -8543,7 +8545,7 @@
     "both": true,
     "change": "chg-104"
    },
-   "mentions_every_cause": true
+   "mentions_every_cause": false
   }
  ]
 }

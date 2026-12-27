@@ -328,7 +328,17 @@ class _Reading:
             out.append(dict(ts=s.when("time", "start", "fired") or "", node=node, level=level, msg=text) | _repeated(s))
         for s in self.of.get("health", []):
             out.append(dict(ts=s.when("start", "time") or self.fired, node=s.text("region") or s.text("service"), level="ERROR", msg=f"status page of the provider: {s.text('message', 'title')}"))
+        pods = self.pods
+        for e in out:  # a line written by a pod is a line of its service
+            e["node"] = pods.get(e["node"], e["node"])
         return sorted((e for e in out if e["ts"] and e["msg"]), key=lambda e: e["ts"])
+
+    @cached_property
+    def pods(self) -> dict[str, str]:
+        """Pod names in readings and log lines, and the service each is a copy of."""
+        names = {c.rpartition("_")[0] for _, c, _ in self.found.samples} | {x.node for x in self.log if x.node}
+        names |= {str(v) for s in self.of.get("log", []) for v in s.all("service", "pod", "container", "host", "name") if isinstance(v, str)}
+        return spans.pod_names(names, {s["service"] for s in self.found.spans if s.get("service")})
 
     def _describe(self, job: str, s: Said) -> None:
         """Where a job runs and as whom, from any record about it."""
@@ -506,7 +516,7 @@ class _Reading:
                 measured.count(tables[0], day, rows)
         readings = measured.finish()
         if self.found.samples:
-            self.found.samples, renamed = spans.as_services(self.found.samples, {s["service"] for s in self.found.spans if s.get("service")})
+            self.found.samples, renamed = spans.as_services(self.found.samples, {s["service"] for s in self.found.spans if s.get("service")}, self.pods)
             if renamed:
                 self.assumed.append(f"readings named after pods were read as their services: {', '.join(f'{a} as {b}' for a, b in sorted(renamed.items())[:5])}" + (" and more" if len(renamed) > 5 else ""))
             readings = spans.readings_csv(self.found.samples, readings or "")

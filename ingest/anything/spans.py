@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 from decimal import Decimal
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Any, Iterable
 
 from .times import moment
@@ -195,24 +195,38 @@ def _measure(name: str, labels: dict[str, str]) -> str:
 _POD = re.compile(r"^(.+?)-(?:[a-z0-9]{5,10}-)?[a-z0-9]{5,}$")
 
 
-def as_services(samples: list[tuple[float, str, float]], services: set[str]) -> tuple[list[tuple[float, str, float]], dict[str, str]]:
-    """Readings labelled with a pod or instance name (payments-7f9c6d-x2k4q) belong to the service the requests know (payments).
-    A name is changed only where what is left after the pod's own suffix is a service seen in the requests."""
-    renamed: dict[str, str] = {}
-    for _, column, _ in samples:
-        node = column.rpartition("_")[0]
-        if node in renamed or node in services:
-            continue
-        m = _POD.match(node)
+_K8S = "[bcdfghjklmnpqrstvwxz2456789]"  # the letters Kubernetes uses in the hash and suffix of a pod's name: no vowels, so words rarely fit
+_K8S_POD = re.compile(rf"^(.+?)-{_K8S}{{6,10}}-{_K8S}{{5}}$")
+
+
+def pod_names(names: Iterable[str], services: set[str]) -> dict[str, str]:
+    """Which names are pods of a service, and of which. A name is read as a pod when what is left after its suffix is a service the requests
+    know, or when it has the exact shape Kubernetes gives a pod (checkout-7c9d8f6b5c-x2k9p) and a second pod of the same service is seen too."""
+    names = set(names)
+    shaped = {n: m.group(1) for n in names if (m := _K8S_POD.match(n))}
+    copies = Counter(shaped.values())
+    out: dict[str, str] = {}
+    for n in names - services:
+        m = _POD.match(n)
         if m and m.group(1) in services:
-            renamed[node] = m.group(1)
+            out[n] = m.group(1)
+        elif n in shaped and (shaped[n] in services or copies[shaped[n]] >= 2):
+            out[n] = shaped[n]
+    return out
+
+
+def as_services(samples: list[tuple[float, str, float]], services: set[str], pods: dict[str, str] | None = None) -> tuple[list[tuple[float, str, float]], dict[str, str]]:
+    """Readings labelled with a pod or instance name (payments-7f9c6d-x2k4q) belong to the service (payments). Two pods of one service at one
+    moment are averaged into one reading."""
+    nodes = {c.rpartition("_")[0] for _, c, _ in samples}
+    renamed = {n: s for n, s in (pods if pods is not None else pod_names(nodes, services)).items() if n in nodes}
     if not renamed:
         return samples, {}
-    out = []
+    together: dict[tuple[float, str], list[float]] = defaultdict(list)
     for at, column, value in samples:
         node, _, measure = column.rpartition("_")
-        out.append((at, f"{renamed.get(node, node)}_{measure}", value))
-    return out, renamed
+        together[(at, f"{renamed.get(node, node)}_{measure}")].append(value)
+    return [(at, column, sum(v) / len(v)) for (at, column), v in together.items()], renamed
 
 
 def readings_csv(samples: Iterable[tuple[float, str, float]], also: str = "") -> str:
