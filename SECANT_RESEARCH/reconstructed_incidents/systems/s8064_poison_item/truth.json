@@ -1,0 +1,204 @@
+{
+ "run": "s8064_poison_item",
+ "kind": "poison_item",
+ "seed": 8064,
+ "part": "test 8",
+ "node": "returns",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 28
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "invoice",
+   "currency",
+   "fraud",
+   "settlement",
+   "returns",
+   "planner",
+   "courier",
+   "suggestions"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "courier",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "planner": [],
+   "courier": [],
+   "suggestions": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "invoice": "middle",
+   "currency": "middle",
+   "fraud": "middle",
+   "settlement": "middle",
+   "returns": "middle",
+   "planner": "store",
+   "courier": "partner",
+   "suggestions": "store"
+  },
+  "says": {
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.77,
+ "fault_on": 1798368426.564,
+ "fault_off": 1798368442.564,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

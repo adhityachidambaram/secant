@@ -1,0 +1,144 @@
+{
+ "run": "s8066_disk_slow",
+ "kind": "disk_slow",
+ "seed": 8066,
+ "part": "test 8",
+ "node": "calendar",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.07269665200422354
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "fares",
+   "notify",
+   "suggestions",
+   "calendar",
+   "search",
+   "currency"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "search": [],
+   "currency": []
+  },
+  "roles": {
+   "luggage": "front",
+   "fares": "middle",
+   "notify": "middle",
+   "suggestions": "middle",
+   "calendar": "store",
+   "search": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.68,
+ "fault_on": 1798368460.288,
+ "fault_off": 1798368476.289,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

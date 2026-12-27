@@ -1,0 +1,219 @@
+{
+ "run": "s8104_poison_item",
+ "kind": "poison_item",
+ "seed": 8104,
+ "part": "test 8",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 5
+ },
+ "system": {
+  "names": [
+   "currency",
+   "shipping",
+   "tariffs",
+   "readings",
+   "settlement",
+   "profile",
+   "tickets",
+   "rates",
+   "wishlist",
+   "reports"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [],
+   "wishlist": [],
+   "reports": []
+  },
+  "roles": {
+   "currency": "front",
+   "shipping": "middle",
+   "tariffs": "middle",
+   "readings": "middle",
+   "settlement": "middle",
+   "profile": "middle",
+   "tickets": "middle",
+   "rates": "store",
+   "wishlist": "partner",
+   "reports": "store"
+  },
+  "says": {
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.41,
+ "fault_on": 1798368712.453,
+ "fault_off": 1798368728.453,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

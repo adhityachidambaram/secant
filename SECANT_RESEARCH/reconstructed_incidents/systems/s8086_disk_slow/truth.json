@@ -1,0 +1,189 @@
+{
+ "run": "s8086_disk_slow",
+ "kind": "disk_slow",
+ "seed": 8086,
+ "part": "test 8",
+ "node": "customs",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.14582576668349306
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "seats",
+   "calendar",
+   "tickets",
+   "policies",
+   "ledger",
+   "customs",
+   "identity",
+   "session"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "customs": [],
+   "identity": [],
+   "session": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "seats": "middle",
+   "calendar": "middle",
+   "tickets": "middle",
+   "policies": "middle",
+   "ledger": "middle",
+   "customs": "store",
+   "identity": "partner",
+   "session": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.46,
+ "fault_on": 1798368589.248,
+ "fault_off": 1798368605.249,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

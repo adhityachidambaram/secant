@@ -1,0 +1,145 @@
+{
+ "run": "s8102_deadlocks",
+ "kind": "deadlocks",
+ "seed": 8102,
+ "part": "test 8",
+ "node": "identity",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "deadlock": 0.3304921162078618,
+  "held": 0.3661838339881692
+ },
+ "system": {
+  "names": [
+   "audit",
+   "claims",
+   "coupons",
+   "rates",
+   "identity",
+   "meters",
+   "seats"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "meters": [],
+   "seats": []
+  },
+  "roles": {
+   "audit": "front",
+   "claims": "middle",
+   "coupons": "middle",
+   "rates": "middle",
+   "identity": "store",
+   "meters": "partner",
+   "seats": "partner"
+  },
+  "says": {
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.74,
+ "fault_on": 1798368706.348,
+ "fault_off": 1798368722.347,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

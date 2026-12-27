@@ -1,0 +1,144 @@
+{
+ "run": "s8085_memory_spike",
+ "kind": "memory_spike",
+ "seed": 8085,
+ "part": "test 8",
+ "node": "fraud",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 33
+ },
+ "system": {
+  "names": [
+   "media",
+   "courier",
+   "claims",
+   "billing",
+   "customs",
+   "fraud",
+   "reports"
+  ],
+  "calls": {
+   "media": [
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "customs": [],
+   "fraud": [],
+   "reports": []
+  },
+  "roles": {
+   "media": "front",
+   "courier": "middle",
+   "claims": "middle",
+   "billing": "middle",
+   "customs": "store",
+   "fraud": "partner",
+   "reports": "store"
+  },
+  "says": {
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.07,
+ "fault_on": 1798368587.521,
+ "fault_off": 1798368603.52,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

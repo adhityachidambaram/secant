@@ -1,0 +1,205 @@
+{
+ "run": "s8067_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 8067,
+ "part": "test 8",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 3.0
+ },
+ "system": {
+  "names": [
+   "currency",
+   "basket",
+   "customs",
+   "stream",
+   "audit",
+   "search",
+   "readings",
+   "geo",
+   "shipping",
+   "fraud"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "search",
+     0.6,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "shipping": [],
+   "fraud": []
+  },
+  "roles": {
+   "currency": "front",
+   "basket": "middle",
+   "customs": "middle",
+   "stream": "middle",
+   "audit": "middle",
+   "search": "middle",
+   "readings": "middle",
+   "geo": "middle",
+   "shipping": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.24,
+ "fault_on": 1798368463.765,
+ "fault_off": 1798368479.765,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

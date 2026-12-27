@@ -1,0 +1,245 @@
+{
+ "run": "s8008_slow",
+ "kind": "slow",
+ "seed": 8008,
+ "part": "test 8",
+ "node": "fraud",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.5673959622817586
+ },
+ "system": {
+  "names": [
+   "suggestions",
+   "geo",
+   "policies",
+   "media",
+   "planner",
+   "stream",
+   "warehouse",
+   "courier",
+   "audit",
+   "fraud",
+   "seats"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "planner": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "media",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "fraud": [],
+   "seats": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "geo": "middle",
+   "policies": "middle",
+   "media": "middle",
+   "planner": "middle",
+   "stream": "middle",
+   "warehouse": "middle",
+   "courier": "middle",
+   "audit": "middle",
+   "fraud": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.13,
+ "fault_on": 1798368052.439,
+ "fault_off": 1798368068.439,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

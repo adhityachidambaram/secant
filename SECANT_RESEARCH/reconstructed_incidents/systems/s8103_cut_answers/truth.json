@@ -1,0 +1,144 @@
+{
+ "run": "s8103_cut_answers",
+ "kind": "cut_answers",
+ "seed": 8103,
+ "part": "test 8",
+ "node": "tariffs",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cut": 0.38149870441818934
+ },
+ "system": {
+  "names": [
+   "partner",
+   "invoice",
+   "fares",
+   "suggestions",
+   "tariffs",
+   "meters",
+   "readings"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     0.6,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [],
+   "meters": [],
+   "readings": []
+  },
+  "roles": {
+   "partner": "front",
+   "invoice": "middle",
+   "fares": "middle",
+   "suggestions": "middle",
+   "tariffs": "store",
+   "meters": "partner",
+   "readings": "partner"
+  },
+  "says": {
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.4,
+ "fault_on": 1798368711.518,
+ "fault_off": 1798368727.518,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

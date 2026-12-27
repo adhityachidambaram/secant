@@ -1,0 +1,155 @@
+{
+ "run": "s8068_slow",
+ "kind": "slow",
+ "seed": 8068,
+ "part": "test 8",
+ "node": "pricing",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.29746721021116274
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "translate",
+   "shipping",
+   "loyalty",
+   "warehouse",
+   "calendar",
+   "pricing"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "pricing": []
+  },
+  "roles": {
+   "checkin": "front",
+   "translate": "middle",
+   "shipping": "middle",
+   "loyalty": "middle",
+   "warehouse": "middle",
+   "calendar": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.93,
+ "fault_on": 1798368464.995,
+ "fault_off": 1798368480.995,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

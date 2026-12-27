@@ -1,0 +1,229 @@
+{
+ "run": "s8041_growing_scan",
+ "kind": "growing_scan",
+ "seed": 8041,
+ "part": "test 8",
+ "node": "notify",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "scan": 3281
+ },
+ "system": {
+  "names": [
+   "returns",
+   "audit",
+   "claims",
+   "billing",
+   "partner",
+   "fares",
+   "wishlist",
+   "index",
+   "notify",
+   "stream"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "wishlist": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "index": [],
+   "notify": [],
+   "stream": []
+  },
+  "roles": {
+   "returns": "front",
+   "audit": "middle",
+   "claims": "middle",
+   "billing": "middle",
+   "partner": "middle",
+   "fares": "middle",
+   "wishlist": "middle",
+   "index": "store",
+   "notify": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.6,
+ "fault_on": 1798368264.332,
+ "fault_off": 1798368280.332,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

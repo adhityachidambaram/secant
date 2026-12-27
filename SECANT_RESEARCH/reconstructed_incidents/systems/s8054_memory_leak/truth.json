@@ -1,0 +1,195 @@
+{
+ "run": "s8054_memory_leak",
+ "kind": "memory_leak",
+ "seed": 8054,
+ "part": "test 8",
+ "node": "billing",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "reviews",
+   "meters",
+   "tariffs",
+   "luggage",
+   "search",
+   "coupons",
+   "rates",
+   "translate",
+   "billing"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "billing",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "billing": []
+  },
+  "roles": {
+   "reviews": "front",
+   "meters": "middle",
+   "tariffs": "middle",
+   "luggage": "middle",
+   "search": "middle",
+   "coupons": "middle",
+   "rates": "middle",
+   "translate": "store",
+   "billing": "store"
+  },
+  "says": {
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.77,
+ "fault_on": 1798368378.844,
+ "fault_off": 1798368394.843,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

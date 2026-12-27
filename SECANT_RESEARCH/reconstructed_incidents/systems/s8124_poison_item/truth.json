@@ -1,0 +1,215 @@
+{
+ "run": "s8124_poison_item",
+ "kind": "poison_item",
+ "seed": 8124,
+ "part": "test 8",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 4
+ },
+ "system": {
+  "names": [
+   "billing",
+   "readings",
+   "notify",
+   "audit",
+   "media",
+   "profile",
+   "returns",
+   "loyalty",
+   "calendar",
+   "search"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "calendar",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "search",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "search": []
+  },
+  "roles": {
+   "billing": "front",
+   "readings": "middle",
+   "notify": "middle",
+   "audit": "middle",
+   "media": "middle",
+   "profile": "middle",
+   "returns": "middle",
+   "loyalty": "middle",
+   "calendar": "store",
+   "search": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.37,
+ "fault_on": 1798368838.503,
+ "fault_off": 1798368854.503,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

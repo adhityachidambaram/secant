@@ -1,0 +1,235 @@
+{
+ "run": "s8122_deadlocks",
+ "kind": "deadlocks",
+ "seed": 8122,
+ "part": "test 8",
+ "node": "reports",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "deadlock": 0.3315800188757725,
+  "held": 0.4159613666873254
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "media",
+   "rates",
+   "fares",
+   "profile",
+   "meters",
+   "calendar",
+   "basket",
+   "tariffs",
+   "invoice",
+   "reports"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "tariffs": [],
+   "invoice": [],
+   "reports": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "media": "middle",
+   "rates": "middle",
+   "fares": "middle",
+   "profile": "middle",
+   "meters": "middle",
+   "calendar": "middle",
+   "basket": "middle",
+   "tariffs": "store",
+   "invoice": "partner",
+   "reports": "store"
+  },
+  "says": {
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.57,
+ "fault_on": 1798368834.76,
+ "fault_off": 1798368850.76,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

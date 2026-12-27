@@ -1,0 +1,249 @@
+{
+ "run": "s8126_disk_slow",
+ "kind": "disk_slow",
+ "seed": 8126,
+ "part": "test 8",
+ "node": "claims",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.19349918764576013
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "courier",
+   "policies",
+   "archive",
+   "seats",
+   "shipping",
+   "partner",
+   "coupons",
+   "claims",
+   "settlement",
+   "meters"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "claims": [],
+   "settlement": [],
+   "meters": []
+  },
+  "roles": {
+   "inventory": "front",
+   "courier": "middle",
+   "policies": "middle",
+   "archive": "middle",
+   "seats": "middle",
+   "shipping": "middle",
+   "partner": "middle",
+   "coupons": "middle",
+   "claims": "store",
+   "settlement": "partner",
+   "meters": "store"
+  },
+  "says": {
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.1,
+ "fault_on": 1798368871.143,
+ "fault_off": 1798368887.143,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

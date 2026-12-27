@@ -1,0 +1,227 @@
+{
+ "run": "s8078_busy",
+ "kind": "busy",
+ "seed": 8078,
+ "part": "test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tickets",
+   "reviews",
+   "claims",
+   "loyalty",
+   "warehouse",
+   "readings",
+   "ranking",
+   "inventory",
+   "tax",
+   "fares"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "warehouse": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "tax": [],
+   "fares": []
+  },
+  "roles": {
+   "tickets": "front",
+   "reviews": "middle",
+   "claims": "middle",
+   "loyalty": "middle",
+   "warehouse": "middle",
+   "readings": "middle",
+   "ranking": "middle",
+   "inventory": "store",
+   "tax": "partner",
+   "fares": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.74,
+ "fault_on": 1798368542.169,
+ "fault_off": 1798368558.169,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

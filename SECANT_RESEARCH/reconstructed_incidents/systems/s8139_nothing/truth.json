@@ -1,0 +1,148 @@
+{
+ "run": "s8139_nothing",
+ "kind": "nothing",
+ "seed": 8139,
+ "part": "test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "suggestions",
+   "billing",
+   "customs",
+   "claims",
+   "fraud",
+   "policies",
+   "pricing"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "pricing": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "billing": "middle",
+   "customs": "middle",
+   "claims": "middle",
+   "fraud": "middle",
+   "policies": "store",
+   "pricing": "store"
+  },
+  "says": {
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.73,
+ "fault_on": 1798368958.055,
+ "fault_off": 1798368974.055,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

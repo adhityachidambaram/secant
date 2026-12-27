@@ -1,0 +1,184 @@
+{
+ "run": "s8014_memory_leak",
+ "kind": "memory_leak",
+ "seed": 8014,
+ "part": "test 8",
+ "node": "geo",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "partner",
+   "currency",
+   "archive",
+   "mailer",
+   "ledger",
+   "geo",
+   "meters",
+   "coupons",
+   "profile"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "currency",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "coupons": [],
+   "profile": []
+  },
+  "roles": {
+   "partner": "front",
+   "currency": "middle",
+   "archive": "middle",
+   "mailer": "middle",
+   "ledger": "middle",
+   "geo": "middle",
+   "meters": "store",
+   "coupons": "store",
+   "profile": "store"
+  },
+  "says": {
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.53,
+ "fault_on": 1798368094.294,
+ "fault_off": 1798368110.295,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

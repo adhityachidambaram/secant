@@ -1,0 +1,160 @@
+{
+ "run": "s8130_bug",
+ "kind": "bug",
+ "seed": 8130,
+ "part": "test 8",
+ "node": "translate",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.9593239603502586,
+  "which": 0
+ },
+ "system": {
+  "names": [
+   "settlement",
+   "translate",
+   "identity",
+   "profile",
+   "inventory",
+   "shipping",
+   "documents",
+   "tax"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "profile": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "shipping": [],
+   "documents": [],
+   "tax": []
+  },
+  "roles": {
+   "settlement": "front",
+   "translate": "middle",
+   "identity": "middle",
+   "profile": "middle",
+   "inventory": "middle",
+   "shipping": "store",
+   "documents": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.33,
+ "fault_on": 1798368879.418,
+ "fault_off": 1798368895.417,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

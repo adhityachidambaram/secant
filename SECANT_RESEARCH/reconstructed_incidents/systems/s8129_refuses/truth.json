@@ -1,0 +1,154 @@
+{
+ "run": "s8129_refuses",
+ "kind": "refuses",
+ "seed": 8129,
+ "part": "test 8",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.7976331242038184
+ },
+ "system": {
+  "names": [
+   "geo",
+   "currency",
+   "stream",
+   "seats",
+   "calendar",
+   "loyalty",
+   "courier"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "courier",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     3
+    ]
+   ],
+   "calendar": [],
+   "loyalty": [],
+   "courier": []
+  },
+  "roles": {
+   "geo": "front",
+   "currency": "middle",
+   "stream": "middle",
+   "seats": "middle",
+   "calendar": "store",
+   "loyalty": "store",
+   "courier": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.43,
+ "fault_on": 1798368878.925,
+ "fault_off": 1798368894.925,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

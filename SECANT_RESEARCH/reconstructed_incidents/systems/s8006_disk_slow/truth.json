@@ -1,0 +1,229 @@
+{
+ "run": "s8006_disk_slow",
+ "kind": "disk_slow",
+ "seed": 8006,
+ "part": "test 8",
+ "node": "fraud",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.1975320151360171
+ },
+ "system": {
+  "names": [
+   "basket",
+   "partner",
+   "search",
+   "profile",
+   "inventory",
+   "seats",
+   "calendar",
+   "fraud",
+   "tax",
+   "invoice"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "fraud": [],
+   "tax": [],
+   "invoice": []
+  },
+  "roles": {
+   "basket": "front",
+   "partner": "middle",
+   "search": "middle",
+   "profile": "middle",
+   "inventory": "middle",
+   "seats": "middle",
+   "calendar": "middle",
+   "fraud": "store",
+   "tax": "partner",
+   "invoice": "store"
+  },
+  "says": {
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.26,
+ "fault_on": 1798368052.227,
+ "fault_off": 1798368068.227,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

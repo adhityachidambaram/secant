@@ -1,0 +1,144 @@
+{
+ "run": "s8045_memory_spike",
+ "kind": "memory_spike",
+ "seed": 8045,
+ "part": "test 8",
+ "node": "fares",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 27
+ },
+ "system": {
+  "names": [
+   "policies",
+   "wishlist",
+   "geo",
+   "tickets",
+   "seats",
+   "tariffs",
+   "fares"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ]
+   ],
+   "seats": [],
+   "tariffs": [],
+   "fares": []
+  },
+  "roles": {
+   "policies": "front",
+   "wishlist": "middle",
+   "geo": "middle",
+   "tickets": "middle",
+   "seats": "store",
+   "tariffs": "partner",
+   "fares": "store"
+  },
+  "says": {
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.47,
+ "fault_on": 1798368301.321,
+ "fault_off": 1798368317.321,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

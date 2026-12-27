@@ -1,0 +1,139 @@
+{
+ "run": "s8132_crashes",
+ "kind": "crashes",
+ "seed": 8132,
+ "part": "test 8",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.14970110550330462
+ },
+ "system": {
+  "names": [
+   "feed",
+   "checkin",
+   "fraud",
+   "ranking",
+   "courier",
+   "currency",
+   "tickets"
+  ],
+  "calls": {
+   "feed": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ]
+   ],
+   "courier": [],
+   "currency": [],
+   "tickets": []
+  },
+  "roles": {
+   "feed": "front",
+   "checkin": "middle",
+   "fraud": "middle",
+   "ranking": "middle",
+   "courier": "store",
+   "currency": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.28,
+ "fault_on": 1798368914.465,
+ "fault_off": 1798368930.465,
+ "surge": 1,
+ "restarts": 21,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

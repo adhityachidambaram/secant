@@ -1,0 +1,264 @@
+{
+ "run": "s8095_wrong_key",
+ "kind": "wrong_key",
+ "seed": 8095,
+ "part": "test 8",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "archive",
+   "coupons",
+   "tickets",
+   "warehouse",
+   "mailer",
+   "wishlist",
+   "settlement",
+   "ledger",
+   "courier",
+   "feed"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "feed",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [
+    [
+     "warehouse",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "feed",
+     0.6,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "ledger": [],
+   "courier": [],
+   "feed": []
+  },
+  "roles": {
+   "shipping": "front",
+   "archive": "middle",
+   "coupons": "middle",
+   "tickets": "middle",
+   "warehouse": "middle",
+   "mailer": "middle",
+   "wishlist": "middle",
+   "settlement": "middle",
+   "ledger": "store",
+   "courier": "partner",
+   "feed": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.33,
+ "fault_on": 1798368641.619,
+ "fault_off": 1798368657.619,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

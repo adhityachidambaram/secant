@@ -1,0 +1,160 @@
+{
+ "run": "s8047_cache_stampede",
+ "kind": "cache_stampede",
+ "seed": 8047,
+ "part": "test 8",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "stampede": 3.0
+ },
+ "system": {
+  "names": [
+   "billing",
+   "seats",
+   "reports",
+   "calendar",
+   "reviews",
+   "translate",
+   "audit"
+  ],
+  "calls": {
+   "billing": [
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "translate": [],
+   "audit": []
+  },
+  "roles": {
+   "billing": "front",
+   "seats": "middle",
+   "reports": "middle",
+   "calendar": "middle",
+   "reviews": "middle",
+   "translate": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.32,
+ "fault_on": 1798368306.783,
+ "fault_off": 1798368322.783,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

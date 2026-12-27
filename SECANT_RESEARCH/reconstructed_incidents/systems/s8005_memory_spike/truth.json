@@ -1,0 +1,200 @@
+{
+ "run": "s8005_memory_spike",
+ "kind": "memory_spike",
+ "seed": 8005,
+ "part": "test 8",
+ "node": "session",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 34
+ },
+ "system": {
+  "names": [
+   "fraud",
+   "inventory",
+   "suggestions",
+   "ranking",
+   "invoice",
+   "media",
+   "session",
+   "stream",
+   "notify"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "stream",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "notify",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     3
+    ]
+   ],
+   "ranking": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "notify": []
+  },
+  "roles": {
+   "fraud": "front",
+   "inventory": "middle",
+   "suggestions": "middle",
+   "ranking": "middle",
+   "invoice": "middle",
+   "media": "middle",
+   "session": "middle",
+   "stream": "store",
+   "notify": "store"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.25,
+ "fault_on": 1798368011.929,
+ "fault_off": 1798368027.93,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

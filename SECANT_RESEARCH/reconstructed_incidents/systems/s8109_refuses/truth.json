@@ -1,0 +1,155 @@
+{
+ "run": "s8109_refuses",
+ "kind": "refuses",
+ "seed": 8109,
+ "part": "test 8",
+ "node": "ranking",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8620973804968034
+ },
+ "system": {
+  "names": [
+   "notify",
+   "identity",
+   "meters",
+   "loyalty",
+   "suggestions",
+   "ranking",
+   "warehouse"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "warehouse",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     3
+    ]
+   ],
+   "ranking": [],
+   "warehouse": []
+  },
+  "roles": {
+   "notify": "front",
+   "identity": "middle",
+   "meters": "middle",
+   "loyalty": "middle",
+   "suggestions": "middle",
+   "ranking": "store",
+   "warehouse": "store"
+  },
+  "says": {
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.86,
+ "fault_on": 1798368752.111,
+ "fault_off": 1798368768.111,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

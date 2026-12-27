@@ -1,0 +1,205 @@
+{
+ "run": "s8040_slow_replica",
+ "kind": "slow_replica",
+ "seed": 8040,
+ "part": "test 8",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "replica": 0.14870692600361074,
+  "copies": 4
+ },
+ "system": {
+  "names": [
+   "currency",
+   "billing",
+   "documents",
+   "fares",
+   "search",
+   "suggestions",
+   "policies",
+   "warehouse",
+   "returns",
+   "tokens"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     0.6,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "warehouse": [],
+   "returns": [],
+   "tokens": []
+  },
+  "roles": {
+   "currency": "front",
+   "billing": "middle",
+   "documents": "middle",
+   "fares": "middle",
+   "search": "middle",
+   "suggestions": "middle",
+   "policies": "middle",
+   "warehouse": "store",
+   "returns": "store",
+   "tokens": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.99,
+ "fault_on": 1798368263.245,
+ "fault_off": 1798368279.245,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

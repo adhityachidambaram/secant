@@ -1,0 +1,202 @@
+{
+ "run": "s8113_stopped",
+ "kind": "stopped",
+ "seed": 8113,
+ "part": "test 8",
+ "node": "meters",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "fares",
+   "ledger",
+   "reports",
+   "courier",
+   "seats",
+   "meters",
+   "inventory",
+   "rates",
+   "audit",
+   "shipping"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "audit",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "shipping",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "audit": [],
+   "shipping": []
+  },
+  "roles": {
+   "fares": "front",
+   "ledger": "middle",
+   "reports": "middle",
+   "courier": "middle",
+   "seats": "middle",
+   "meters": "middle",
+   "inventory": "middle",
+   "rates": "store",
+   "audit": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.71,
+ "fault_on": 1798368765.176,
+ "fault_off": 1798368781.352,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

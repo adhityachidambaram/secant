@@ -1,0 +1,144 @@
+{
+ "run": "s8044_poison_item",
+ "kind": "poison_item",
+ "seed": 8044,
+ "part": "test 8",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "poison": 33
+ },
+ "system": {
+  "names": [
+   "readings",
+   "tickets",
+   "wishlist",
+   "luggage",
+   "currency",
+   "notify",
+   "rates"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "notify",
+     1,
+     3
+    ],
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "notify",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "currency": [],
+   "notify": [],
+   "rates": []
+  },
+  "roles": {
+   "readings": "front",
+   "tickets": "middle",
+   "wishlist": "middle",
+   "luggage": "middle",
+   "currency": "store",
+   "notify": "partner",
+   "rates": "store"
+  },
+  "says": {
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.84,
+ "fault_on": 1798368301.042,
+ "fault_off": 1798368317.042,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

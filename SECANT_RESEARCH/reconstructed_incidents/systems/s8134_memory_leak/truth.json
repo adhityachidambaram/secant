@@ -1,0 +1,175 @@
+{
+ "run": "s8134_memory_leak",
+ "kind": "memory_leak",
+ "seed": 8134,
+ "part": "test 8",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "meters",
+   "pricing",
+   "policies",
+   "claims",
+   "customs",
+   "readings",
+   "reports",
+   "courier"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "courier",
+     1,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "reports",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "courier": []
+  },
+  "roles": {
+   "meters": "front",
+   "pricing": "middle",
+   "policies": "middle",
+   "claims": "middle",
+   "customs": "middle",
+   "readings": "middle",
+   "reports": "store",
+   "courier": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.27,
+ "fault_on": 1798368917.607,
+ "fault_off": 1798368933.608,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

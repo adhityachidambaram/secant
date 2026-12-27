@@ -1,0 +1,164 @@
+{
+ "run": "s8131_lock",
+ "kind": "lock",
+ "seed": 8131,
+ "part": "test 8",
+ "node": "pricing",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.31306119015061756
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "warehouse",
+   "stream",
+   "meters",
+   "identity",
+   "pricing",
+   "policies",
+   "partner"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "policies",
+     0.6,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "warehouse",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [],
+   "policies": [],
+   "partner": []
+  },
+  "roles": {
+   "checkin": "front",
+   "warehouse": "middle",
+   "stream": "middle",
+   "meters": "middle",
+   "identity": "middle",
+   "pricing": "store",
+   "policies": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.47,
+ "fault_on": 1798368889.081,
+ "fault_off": 1798368905.081,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,162 @@
+{
+ "run": "s8118_busy",
+ "kind": "busy",
+ "seed": 8118,
+ "part": "test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "reports",
+   "reviews",
+   "notify",
+   "currency",
+   "ranking",
+   "checkin",
+   "ledger",
+   "readings"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "checkin": [],
+   "ledger": [],
+   "readings": []
+  },
+  "roles": {
+   "reports": "front",
+   "reviews": "middle",
+   "notify": "middle",
+   "currency": "middle",
+   "ranking": "middle",
+   "checkin": "store",
+   "ledger": "partner",
+   "readings": "store"
+  },
+  "says": {
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.78,
+ "fault_on": 1798368797.845,
+ "fault_off": 1798368813.845,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

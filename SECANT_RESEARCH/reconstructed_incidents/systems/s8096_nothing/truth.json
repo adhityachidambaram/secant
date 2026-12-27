@@ -1,0 +1,137 @@
+{
+ "run": "s8096_nothing",
+ "kind": "nothing",
+ "seed": 8096,
+ "part": "test 8",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "search",
+   "archive",
+   "audit",
+   "readings",
+   "partner",
+   "checkin",
+   "documents"
+  ],
+  "calls": {
+   "search": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "checkin",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "partner",
+     1,
+     2
+    ]
+   ],
+   "partner": [],
+   "checkin": [],
+   "documents": []
+  },
+  "roles": {
+   "search": "front",
+   "archive": "middle",
+   "audit": "middle",
+   "readings": "middle",
+   "partner": "store",
+   "checkin": "partner",
+   "documents": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.84,
+ "fault_on": 1798368665.451,
+ "fault_off": 1798368681.451,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

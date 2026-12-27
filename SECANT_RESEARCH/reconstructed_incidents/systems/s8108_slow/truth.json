@@ -1,0 +1,150 @@
+{
+ "run": "s8108_slow",
+ "kind": "slow",
+ "seed": 8108,
+ "part": "test 8",
+ "node": "mailer",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.428517709874186
+ },
+ "system": {
+  "names": [
+   "planner",
+   "tickets",
+   "mailer",
+   "courier",
+   "shipping",
+   "invoice",
+   "archive"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [],
+   "archive": []
+  },
+  "roles": {
+   "planner": "front",
+   "tickets": "middle",
+   "mailer": "middle",
+   "courier": "middle",
+   "shipping": "middle",
+   "invoice": "store",
+   "archive": "store"
+  },
+  "says": {
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.09,
+ "fault_on": 1798368747.165,
+ "fault_off": 1798368763.166,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

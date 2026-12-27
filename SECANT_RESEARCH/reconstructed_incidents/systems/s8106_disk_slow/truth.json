@@ -1,0 +1,249 @@
+{
+ "run": "s8106_disk_slow",
+ "kind": "disk_slow",
+ "seed": 8106,
+ "part": "test 8",
+ "node": "coupons",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.1336400334309546
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "geo",
+   "translate",
+   "shipping",
+   "checkin",
+   "notify",
+   "documents",
+   "media",
+   "coupons",
+   "reviews",
+   "invoice"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "reviews": [],
+   "invoice": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "geo": "middle",
+   "translate": "middle",
+   "shipping": "middle",
+   "checkin": "middle",
+   "notify": "middle",
+   "documents": "middle",
+   "media": "middle",
+   "coupons": "store",
+   "reviews": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.27,
+ "fault_on": 1798368714.309,
+ "fault_off": 1798368730.309,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

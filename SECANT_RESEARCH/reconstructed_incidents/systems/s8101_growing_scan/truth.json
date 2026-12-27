@@ -1,0 +1,220 @@
+{
+ "run": "s8101_growing_scan",
+ "kind": "growing_scan",
+ "seed": 8101,
+ "part": "test 8",
+ "node": "suggestions",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "scan": 5759
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "feed",
+   "identity",
+   "warehouse",
+   "loyalty",
+   "suggestions",
+   "wishlist",
+   "billing",
+   "policies",
+   "reviews"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "reviews",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "reviews": []
+  },
+  "roles": {
+   "shipping": "front",
+   "feed": "middle",
+   "identity": "middle",
+   "warehouse": "middle",
+   "loyalty": "middle",
+   "suggestions": "middle",
+   "wishlist": "middle",
+   "billing": "middle",
+   "policies": "store",
+   "reviews": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.38,
+ "fault_on": 1798368682.251,
+ "fault_off": 1798368698.25,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

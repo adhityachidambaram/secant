@@ -1,0 +1,210 @@
+{
+ "run": "s8046_disk_slow",
+ "kind": "disk_slow",
+ "seed": 8046,
+ "part": "test 8",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "disk": 0.12661704523570955
+ },
+ "system": {
+  "names": [
+   "reports",
+   "feed",
+   "suggestions",
+   "documents",
+   "luggage",
+   "meters",
+   "inventory",
+   "calendar",
+   "loyalty",
+   "basket"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "inventory",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "meters": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [],
+   "basket": []
+  },
+  "roles": {
+   "reports": "front",
+   "feed": "middle",
+   "suggestions": "middle",
+   "documents": "middle",
+   "luggage": "middle",
+   "meters": "middle",
+   "inventory": "middle",
+   "calendar": "middle",
+   "loyalty": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.87,
+ "fault_on": 1798368303.814,
+ "fault_off": 1798368319.813,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

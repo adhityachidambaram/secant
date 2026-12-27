@@ -1,0 +1,240 @@
+{
+ "run": "s8074_memory_leak",
+ "kind": "memory_leak",
+ "seed": 8074,
+ "part": "test 8",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "policies",
+   "mailer",
+   "returns",
+   "fares",
+   "loyalty",
+   "archive",
+   "profile",
+   "reports",
+   "tax",
+   "documents",
+   "luggage"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "documents",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "luggage": []
+  },
+  "roles": {
+   "policies": "front",
+   "mailer": "middle",
+   "returns": "middle",
+   "fares": "middle",
+   "loyalty": "middle",
+   "archive": "middle",
+   "profile": "middle",
+   "reports": "middle",
+   "tax": "middle",
+   "documents": "store",
+   "luggage": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.3,
+ "fault_on": 1798368506.32,
+ "fault_off": 1798368522.32,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

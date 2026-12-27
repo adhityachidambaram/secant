@@ -1,0 +1,210 @@
+{
+ "run": "s8022_deadlocks",
+ "kind": "deadlocks",
+ "seed": 8022,
+ "part": "test 8",
+ "node": "tax",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "deadlock": 0.3072432830925603,
+  "held": 0.21771390846752392
+ },
+ "system": {
+  "names": [
+   "documents",
+   "inventory",
+   "ranking",
+   "customs",
+   "reviews",
+   "tariffs",
+   "loyalty",
+   "tax",
+   "archive",
+   "ledger"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "archive",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "tax": [],
+   "archive": [],
+   "ledger": []
+  },
+  "roles": {
+   "documents": "front",
+   "inventory": "middle",
+   "ranking": "middle",
+   "customs": "middle",
+   "reviews": "middle",
+   "tariffs": "middle",
+   "loyalty": "middle",
+   "tax": "store",
+   "archive": "partner",
+   "ledger": "store"
+  },
+  "says": {
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.78,
+ "fault_on": 1798368137.294,
+ "fault_off": 1798368153.298,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

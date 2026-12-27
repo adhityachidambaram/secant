@@ -1,0 +1,194 @@
+{
+ "run": "s8065_memory_spike",
+ "kind": "memory_spike",
+ "seed": 8065,
+ "part": "test 8",
+ "node": "tickets",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike_mb": 41
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "invoice",
+   "stream",
+   "basket",
+   "checkin",
+   "claims",
+   "tickets",
+   "shipping",
+   "fraud"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "fraud",
+     0.6,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "fraud",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "tickets": [],
+   "shipping": [],
+   "fraud": []
+  },
+  "roles": {
+   "ranking": "front",
+   "invoice": "middle",
+   "stream": "middle",
+   "basket": "middle",
+   "checkin": "middle",
+   "claims": "middle",
+   "tickets": "store",
+   "shipping": "store",
+   "fraud": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.97,
+ "fault_on": 1798368435.732,
+ "fault_off": 1798368451.731,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

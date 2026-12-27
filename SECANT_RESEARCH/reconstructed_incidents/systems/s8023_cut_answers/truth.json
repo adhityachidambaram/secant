@@ -1,0 +1,205 @@
+{
+ "run": "s8023_cut_answers",
+ "kind": "cut_answers",
+ "seed": 8023,
+ "part": "test 8",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "cut": 0.3396533816006426
+ },
+ "system": {
+  "names": [
+   "index",
+   "customs",
+   "feed",
+   "meters",
+   "checkin",
+   "settlement",
+   "translate",
+   "shipping",
+   "rates",
+   "tax"
+  ],
+  "calls": {
+   "index": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "rates": [],
+   "tax": []
+  },
+  "roles": {
+   "index": "front",
+   "customs": "middle",
+   "feed": "middle",
+   "meters": "middle",
+   "checkin": "middle",
+   "settlement": "middle",
+   "translate": "middle",
+   "shipping": "middle",
+   "rates": "store",
+   "tax": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.16,
+ "fault_on": 1798368141.154,
+ "fault_off": 1798368157.154,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

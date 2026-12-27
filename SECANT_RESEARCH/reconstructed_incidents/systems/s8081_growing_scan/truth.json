@@ -1,0 +1,209 @@
+{
+ "run": "s8081_growing_scan",
+ "kind": "growing_scan",
+ "seed": 8081,
+ "part": "test 8",
+ "node": "shipping",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "scan": 3509
+ },
+ "system": {
+  "names": [
+   "session",
+   "calendar",
+   "shipping",
+   "reports",
+   "ranking",
+   "tickets",
+   "fraud",
+   "settlement",
+   "identity",
+   "stream",
+   "coupons"
+  ],
+  "calls": {
+   "session": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "reports": [
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "identity",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "identity": [],
+   "stream": [],
+   "coupons": []
+  },
+  "roles": {
+   "session": "front",
+   "calendar": "middle",
+   "shipping": "middle",
+   "reports": "middle",
+   "ranking": "middle",
+   "tickets": "middle",
+   "fraud": "middle",
+   "settlement": "middle",
+   "identity": "store",
+   "stream": "partner",
+   "coupons": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.2,
+ "fault_on": 1798368548.656,
+ "fault_off": 1798368564.657,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,211 @@
+{
+ "run": "s8050_bug",
+ "kind": "bug",
+ "seed": 8050,
+ "part": "test 8",
+ "node": "geo",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.3982355764398321,
+  "which": 1
+ },
+ "system": {
+  "names": [
+   "inventory",
+   "profile",
+   "policies",
+   "audit",
+   "translate",
+   "geo",
+   "shipping",
+   "ranking",
+   "archive"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "ranking": [],
+   "archive": []
+  },
+  "roles": {
+   "inventory": "front",
+   "profile": "middle",
+   "policies": "middle",
+   "audit": "middle",
+   "translate": "middle",
+   "geo": "middle",
+   "shipping": "middle",
+   "ranking": "store",
+   "archive": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.07,
+ "fault_on": 1798368341.654,
+ "fault_off": 1798368357.654,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
