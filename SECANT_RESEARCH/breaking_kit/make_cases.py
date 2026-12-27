@@ -305,6 +305,8 @@ SHARED_WORDS = dict(bug=["Add a currency column to the finance dashboard", "Show
                     refuses=["Chart too many requests replies per hour", "Add a note on request limits to the API docs", "Page on-call when too many requests appear"],
                     lock=["Graph database lock waits on the ops board", "Document the database locked error in the runbook", "Alert when the database is locked for a minute"],
                     wrong_key=["Annotate permission denied replies in traces", "Add the key id to the inventory dashboard", "Describe permission errors in the developer docs"])
+MENTIONS = ["Add a monitoring dashboard for request errors", "Move the alert manager to a new node pool", "Rename the on-call rotation for alerts",
+            "Document the request error alert in the runbook", "Send alert notifications to the new chat channel"]
 ACTIVE_ELSEWHERE = dict(bug="Cache currency names for the language picker", refuses="Store request ids in the database for audits",
                         lock="Rotate the database password monthly", wrong_key="Parse the inventory response as JSON")
 HARMLESS = [("deploy", "Update footer copyright text", 600), ("deploy", "Upgrade linter to 9.1", 2400), ("config", "Raise log retention to 30 days", 10_800)]
@@ -360,6 +362,10 @@ def with_deploys() -> int:
         if ROUND3 and not e["services"] and not e.get("also_ok_services"):  # a healthy system whose alerting was changed just before the alert: the monitor, not the system, is at fault
             monitor = dict(id="chg-107", type="config", service="alertmanager", summary="Lower the alert threshold for request errors to 0.1 percent", at=stamp(fault_at - 1200), author="platform")
             variants.append(("monitor", [*harmless, monitor], dict(e, monitor_change="chg-107"), "a healthy system; the alert threshold was lowered twenty minutes before"))
+            if WORDS:  # its opposite: a change that only mentions monitoring cannot have made the alert fire
+                rng2 = random.Random(folder.name + "m")
+                mention = dict(monitor, id="chg-109", summary=rng2.choice(MENTIONS))
+                variants.append(("monitor_mention", [*harmless, mention], dict(e, not_change="chg-109"), "a healthy system; a change that only mentions monitoring, twenty minutes before"))
         for tag, changes, expect, what in variants:
             out = CASES / f"{folder.name}__dep_{tag}"
             shutil.rmtree(out, ignore_errors=True)

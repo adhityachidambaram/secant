@@ -102,3 +102,24 @@ current version was never sure and wrong on thin history in its fresh test, so t
 - My repair is only an imitation (it scales one input table), so it did not reproduce the examiner's 6 of 6. A third trap showed: when the
   export holds a query fixed after the run, the rebuild uses the fixed query (late_fix: 24 of 36 sure and wrong, in every version). Noted, not
   fixed yet.
+
+### Hypothesis 17: what a change did decides, not shared words (examiner report 4, weakness 1; written before round 4's recordings were opened)
+- **Change:** the service's own new errors are read as kinds of failure (bad data, refused, contention, access, slow, connection, resources).
+  A change's title is read as what it did. A change is named only when what it did can produce those kinds, it is the only such change near
+  the trouble, and it falls within two hours (or its words agree too). A change about looks, records or checks (a dashboard, docs, a log level,
+  an alert) cannot make a service fail. Words alone never name a change. MEDIUM needs both the mechanism and the words.
+- **Wordings:** make_cases.py --words: guilty changes in other words than the errors, harmless ones that share them, harmless ones that act on
+  something else. Written before any run on them.
+- **Proved wrong if, on round 4:** guilty changes in other words are named in fewer than 2 of 3, or harmless ones sharing words are named at all
+  when sure, or the plain deploy versions lose right answers.
+
+### Hypothesis 14, decided: a lone deploy with silent logs is listed, not named
+- On round 3's seen cases (1,054): right answers 876 to 927; guilty changes named fell 64 to 19 in `on`, harmless ones named 54 to 9 in `near`.
+  By the examiner's marks (listing earns half when the deploy is guilty, all when harmless) listing is worth more. Judged again on round 4.
+
+### Hypothesis 18: a monitoring change only if it could make this alert fire (examiner report 4, weakness 3)
+- **Change:** a monitoring change is named on a healthy system only when it changes when an alert fires (a threshold, a rule, a window) and what
+  it changes is about this alert. Opposite added: `monitor_mention`, a change that only mentions monitoring.
+
+### Standing guard set (guard_all.py)
+- Every fault fixed so far, each with its opposite; run before every zip; a group that gets worse stops the zip. Baseline: round 3's zip.
