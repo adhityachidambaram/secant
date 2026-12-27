@@ -1,0 +1,157 @@
+{
+ "run": "s6039_nothing",
+ "kind": "nothing",
+ "seed": 6039,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "documents",
+   "coupons",
+   "ledger",
+   "rates",
+   "archive",
+   "billing",
+   "fraud",
+   "loyalty"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "coupons",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [],
+   "fraud": [],
+   "loyalty": []
+  },
+  "roles": {
+   "documents": "front",
+   "coupons": "middle",
+   "ledger": "middle",
+   "rates": "middle",
+   "archive": "middle",
+   "billing": "store",
+   "fraud": "partner",
+   "loyalty": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.63,
+ "fault_on": 1798356751.301,
+ "fault_off": 1798356767.301,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

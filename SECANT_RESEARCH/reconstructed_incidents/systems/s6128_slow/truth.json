@@ -1,0 +1,144 @@
+{
+ "run": "s6128_slow",
+ "kind": "slow",
+ "seed": 6128,
+ "part": "test 6",
+ "node": "suggestions",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.293380881007072
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "tokens",
+   "shipping",
+   "session",
+   "basket",
+   "suggestions",
+   "returns"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "basket": [],
+   "suggestions": [],
+   "returns": []
+  },
+  "roles": {
+   "ranking": "front",
+   "tokens": "middle",
+   "shipping": "middle",
+   "session": "middle",
+   "basket": "store",
+   "suggestions": "store",
+   "returns": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.17,
+ "fault_on": 1798357349.395,
+ "fault_off": 1798357365.395,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

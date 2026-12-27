@@ -1,0 +1,208 @@
+{
+ "run": "s6073_stopped",
+ "kind": "stopped",
+ "seed": 6073,
+ "part": "test 6",
+ "node": "loyalty",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "courier",
+   "fares",
+   "archive",
+   "rates",
+   "loyalty",
+   "tickets",
+   "media",
+   "coupons",
+   "reviews",
+   "stream"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "media": [
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "stream": []
+  },
+  "roles": {
+   "courier": "front",
+   "fares": "middle",
+   "archive": "middle",
+   "rates": "middle",
+   "loyalty": "middle",
+   "tickets": "middle",
+   "media": "middle",
+   "coupons": "middle",
+   "reviews": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.74,
+ "fault_on": 1798356988.794,
+ "fault_off": 1798357004.794,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,245 @@
+{
+ "run": "s6047_connection_churn",
+ "kind": "connection_churn",
+ "seed": 6047,
+ "part": "test 6",
+ "node": "luggage",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "translate",
+   "shipping",
+   "archive",
+   "audit",
+   "claims",
+   "invoice",
+   "luggage",
+   "basket",
+   "inventory",
+   "courier",
+   "customs"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "invoice",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "audit": [
+    [
+     "invoice",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "courier",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "courier",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "courier": [],
+   "customs": []
+  },
+  "roles": {
+   "translate": "front",
+   "shipping": "middle",
+   "archive": "middle",
+   "audit": "middle",
+   "claims": "middle",
+   "invoice": "middle",
+   "luggage": "middle",
+   "basket": "middle",
+   "inventory": "middle",
+   "courier": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.41,
+ "fault_on": 1798356794.419,
+ "fault_off": 1798356810.419,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

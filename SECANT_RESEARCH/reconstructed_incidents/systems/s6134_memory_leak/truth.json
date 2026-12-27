@@ -1,0 +1,155 @@
+{
+ "run": "s6134_memory_leak",
+ "kind": "memory_leak",
+ "seed": 6134,
+ "part": "test 6",
+ "node": "audit",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "stream",
+   "seats",
+   "customs",
+   "settlement",
+   "geo",
+   "audit"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "geo": [],
+   "audit": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "stream": "middle",
+   "seats": "middle",
+   "customs": "middle",
+   "settlement": "middle",
+   "geo": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.62,
+ "fault_on": 1798357389.212,
+ "fault_off": 1798357405.212,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

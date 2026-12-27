@@ -1,0 +1,174 @@
+{
+ "run": "s6107_connection_churn",
+ "kind": "connection_churn",
+ "seed": 6107,
+ "part": "test 6",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "notify",
+   "policies",
+   "shipping",
+   "profile",
+   "documents",
+   "mailer",
+   "coupons",
+   "seats"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "policies",
+     0.6,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "policies",
+     0.6,
+     1
+    ]
+   ],
+   "mailer": [],
+   "coupons": [],
+   "seats": []
+  },
+  "roles": {
+   "notify": "front",
+   "policies": "middle",
+   "shipping": "middle",
+   "profile": "middle",
+   "documents": "middle",
+   "mailer": "store",
+   "coupons": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.66,
+ "fault_on": 1798357194.21,
+ "fault_off": 1798357210.21,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

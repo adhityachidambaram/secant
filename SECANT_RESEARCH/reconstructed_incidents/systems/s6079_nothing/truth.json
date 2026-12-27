@@ -1,0 +1,193 @@
+{
+ "run": "s6079_nothing",
+ "kind": "nothing",
+ "seed": 6079,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "seats",
+   "identity",
+   "checkin",
+   "ranking",
+   "coupons",
+   "reviews",
+   "calendar",
+   "documents",
+   "basket"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "documents",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "documents": [],
+   "basket": []
+  },
+  "roles": {
+   "seats": "front",
+   "identity": "middle",
+   "checkin": "middle",
+   "ranking": "middle",
+   "coupons": "middle",
+   "reviews": "middle",
+   "calendar": "middle",
+   "documents": "store",
+   "basket": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.91,
+ "fault_on": 1798357028.343,
+ "fault_off": 1798357044.343,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,205 @@
+{
+ "run": "s6104_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 6104,
+ "part": "test 6",
+ "node": "profile",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.3940707387011758,
+  "every": 2.0
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "settlement",
+   "partner",
+   "invoice",
+   "profile",
+   "tokens",
+   "returns",
+   "fares",
+   "readings",
+   "basket"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "readings",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "fares": [],
+   "readings": [],
+   "basket": []
+  },
+  "roles": {
+   "checkin": "front",
+   "settlement": "middle",
+   "partner": "middle",
+   "invoice": "middle",
+   "profile": "middle",
+   "tokens": "middle",
+   "returns": "middle",
+   "fares": "store",
+   "readings": "partner",
+   "basket": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.1,
+ "fault_on": 1798357189.848,
+ "fault_off": 1798357205.848,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

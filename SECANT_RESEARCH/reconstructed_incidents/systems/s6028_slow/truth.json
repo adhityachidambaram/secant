@@ -1,0 +1,189 @@
+{
+ "run": "s6028_slow",
+ "kind": "slow",
+ "seed": 6028,
+ "part": "test 6",
+ "node": "settlement",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.17204771465198354
+ },
+ "system": {
+  "names": [
+   "documents",
+   "settlement",
+   "shipping",
+   "planner",
+   "seats",
+   "geo",
+   "luggage",
+   "readings",
+   "calendar"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "planner": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "luggage": [],
+   "readings": [],
+   "calendar": []
+  },
+  "roles": {
+   "documents": "front",
+   "settlement": "middle",
+   "shipping": "middle",
+   "planner": "middle",
+   "seats": "middle",
+   "geo": "middle",
+   "luggage": "store",
+   "readings": "store",
+   "calendar": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.84,
+ "fault_on": 1798356672.05,
+ "fault_off": 1798356688.05,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

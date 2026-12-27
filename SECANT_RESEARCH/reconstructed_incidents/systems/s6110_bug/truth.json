@@ -1,0 +1,200 @@
+{
+ "run": "s6110_bug",
+ "kind": "bug",
+ "seed": 6110,
+ "part": "test 6",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.46946208750061247,
+  "which": 3
+ },
+ "system": {
+  "names": [
+   "media",
+   "invoice",
+   "returns",
+   "profile",
+   "stream",
+   "feed",
+   "policies",
+   "search",
+   "rates",
+   "mailer"
+  ],
+  "calls": {
+   "media": [
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "search",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     0.6,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "stream",
+     0.6,
+     3
+    ]
+   ],
+   "search": [],
+   "rates": [],
+   "mailer": []
+  },
+  "roles": {
+   "media": "front",
+   "invoice": "middle",
+   "returns": "middle",
+   "profile": "middle",
+   "stream": "middle",
+   "feed": "middle",
+   "policies": "middle",
+   "search": "store",
+   "rates": "partner",
+   "mailer": "store"
+  },
+  "says": {
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.56,
+ "fault_on": 1798357229.566,
+ "fault_off": 1798357245.566,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

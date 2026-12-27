@@ -1,0 +1,165 @@
+{
+ "run": "s6003_log_spam",
+ "kind": "log_spam",
+ "seed": 6003,
+ "part": "test 6",
+ "node": "ranking",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spam": 66
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "policies",
+   "seats",
+   "notify",
+   "fares",
+   "reports",
+   "ranking",
+   "feed"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "fares": [
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "ranking": [],
+   "feed": []
+  },
+  "roles": {
+   "tokens": "front",
+   "policies": "middle",
+   "seats": "middle",
+   "notify": "middle",
+   "fares": "middle",
+   "reports": "middle",
+   "ranking": "store",
+   "feed": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.76,
+ "fault_on": 1798356512.009,
+ "fault_off": 1798356528.009,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

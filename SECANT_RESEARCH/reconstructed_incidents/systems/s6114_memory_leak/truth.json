@@ -1,0 +1,219 @@
+{
+ "run": "s6114_memory_leak",
+ "kind": "memory_leak",
+ "seed": 6114,
+ "part": "test 6",
+ "node": "courier",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "customs",
+   "luggage",
+   "index",
+   "rates",
+   "reviews",
+   "archive",
+   "readings",
+   "courier",
+   "shipping"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "courier",
+     0.6,
+     3
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "shipping",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "courier": [],
+   "shipping": []
+  },
+  "roles": {
+   "invoice": "front",
+   "customs": "middle",
+   "luggage": "middle",
+   "index": "middle",
+   "rates": "middle",
+   "reviews": "middle",
+   "archive": "middle",
+   "readings": "store",
+   "courier": "partner",
+   "shipping": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.54,
+ "fault_on": 1798357267.856,
+ "fault_off": 1798357283.856,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

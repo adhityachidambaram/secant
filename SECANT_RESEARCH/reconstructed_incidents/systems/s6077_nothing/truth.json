@@ -1,0 +1,242 @@
+{
+ "run": "s6077_nothing",
+ "kind": "nothing",
+ "seed": 6077,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "translate",
+   "ranking",
+   "courier",
+   "search",
+   "tax",
+   "planner",
+   "suggestions",
+   "meters",
+   "tokens",
+   "shipping",
+   "identity"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     0.6,
+     2
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "shipping",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tokens": [],
+   "shipping": [],
+   "identity": []
+  },
+  "roles": {
+   "translate": "front",
+   "ranking": "middle",
+   "courier": "middle",
+   "search": "middle",
+   "tax": "middle",
+   "planner": "middle",
+   "suggestions": "middle",
+   "meters": "middle",
+   "tokens": "store",
+   "shipping": "partner",
+   "identity": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.92,
+ "fault_on": 1798356995.322,
+ "fault_off": 1798357011.322,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

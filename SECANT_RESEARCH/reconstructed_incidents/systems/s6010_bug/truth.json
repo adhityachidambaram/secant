@@ -1,0 +1,221 @@
+{
+ "run": "s6010_bug",
+ "kind": "bug",
+ "seed": 6010,
+ "part": "test 6",
+ "node": "fraud",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.8202874798110502,
+  "which": 4
+ },
+ "system": {
+  "names": [
+   "customs",
+   "courier",
+   "fraud",
+   "warehouse",
+   "documents",
+   "ranking",
+   "fares",
+   "translate",
+   "audit",
+   "rates"
+  ],
+  "calls": {
+   "customs": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "fares": [
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "audit": [],
+   "rates": []
+  },
+  "roles": {
+   "customs": "front",
+   "courier": "middle",
+   "fraud": "middle",
+   "warehouse": "middle",
+   "documents": "middle",
+   "ranking": "middle",
+   "fares": "middle",
+   "translate": "middle",
+   "audit": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.64,
+ "fault_on": 1798356552.135,
+ "fault_off": 1798356568.135,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

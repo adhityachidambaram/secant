@@ -1,0 +1,232 @@
+{
+ "run": "s6058_busy",
+ "kind": "busy",
+ "seed": 6058,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "luggage",
+   "coupons",
+   "claims",
+   "checkin",
+   "shipping",
+   "feed",
+   "geo",
+   "warehouse",
+   "reviews",
+   "billing",
+   "tax"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     0.6,
+     3
+    ],
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "billing": [],
+   "tax": []
+  },
+  "roles": {
+   "luggage": "front",
+   "coupons": "middle",
+   "claims": "middle",
+   "checkin": "middle",
+   "shipping": "middle",
+   "feed": "middle",
+   "geo": "middle",
+   "warehouse": "middle",
+   "reviews": "store",
+   "billing": "partner",
+   "tax": "store"
+  },
+  "says": {
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.5,
+ "fault_on": 1798356873.76,
+ "fault_off": 1798356889.766,
+ "surge": 1.3,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

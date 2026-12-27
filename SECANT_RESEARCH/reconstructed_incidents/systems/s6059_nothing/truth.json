@@ -1,0 +1,192 @@
+{
+ "run": "s6059_nothing",
+ "kind": "nothing",
+ "seed": 6059,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "seats",
+   "basket",
+   "customs",
+   "checkin",
+   "ranking",
+   "rates",
+   "media",
+   "pricing",
+   "policies"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "media",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "pricing",
+     0.6,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "media": [],
+   "pricing": [],
+   "policies": []
+  },
+  "roles": {
+   "seats": "front",
+   "basket": "middle",
+   "customs": "middle",
+   "checkin": "middle",
+   "ranking": "middle",
+   "rates": "middle",
+   "media": "store",
+   "pricing": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.68,
+ "fault_on": 1798356873.963,
+ "fault_off": 1798356889.963,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

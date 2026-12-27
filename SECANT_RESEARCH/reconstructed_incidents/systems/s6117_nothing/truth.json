@@ -1,0 +1,163 @@
+{
+ "run": "s6117_nothing",
+ "kind": "nothing",
+ "seed": 6117,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "calendar",
+   "search",
+   "profile",
+   "luggage",
+   "notify",
+   "fares",
+   "warehouse"
+  ],
+  "calls": {
+   "calendar": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "warehouse",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "search",
+     0.6,
+     2
+    ]
+   ],
+   "notify": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "warehouse": []
+  },
+  "roles": {
+   "calendar": "front",
+   "search": "middle",
+   "profile": "middle",
+   "luggage": "middle",
+   "notify": "middle",
+   "fares": "store",
+   "warehouse": "store"
+  },
+  "says": {
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.45,
+ "fault_on": 1798357271.913,
+ "fault_off": 1798357287.913,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

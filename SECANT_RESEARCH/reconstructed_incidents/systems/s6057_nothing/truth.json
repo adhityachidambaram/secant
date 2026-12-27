@@ -1,0 +1,237 @@
+{
+ "run": "s6057_nothing",
+ "kind": "nothing",
+ "seed": 6057,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "index",
+   "notify",
+   "tokens",
+   "customs",
+   "tariffs",
+   "reports",
+   "inventory",
+   "search",
+   "suggestions",
+   "calendar",
+   "tickets"
+  ],
+  "calls": {
+   "index": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "calendar": [],
+   "tickets": []
+  },
+  "roles": {
+   "index": "front",
+   "notify": "middle",
+   "tokens": "middle",
+   "customs": "middle",
+   "tariffs": "middle",
+   "reports": "middle",
+   "inventory": "middle",
+   "search": "middle",
+   "suggestions": "store",
+   "calendar": "store",
+   "tickets": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.26,
+ "fault_on": 1798356872.2,
+ "fault_off": 1798356888.2,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

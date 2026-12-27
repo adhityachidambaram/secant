@@ -1,0 +1,216 @@
+{
+ "run": "s6022_tail_spikes",
+ "kind": "tail_spikes",
+ "seed": 6022,
+ "part": "test 6",
+ "node": "stream",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike": 0.8802950781822483,
+  "spike_share": 0.12583532109506382
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "basket",
+   "index",
+   "currency",
+   "suggestions",
+   "translate",
+   "stream",
+   "meters",
+   "luggage"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "meters",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "suggestions": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "currency",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "meters": [],
+   "luggage": []
+  },
+  "roles": {
+   "checkin": "front",
+   "basket": "middle",
+   "index": "middle",
+   "currency": "middle",
+   "suggestions": "middle",
+   "translate": "middle",
+   "stream": "middle",
+   "meters": "store",
+   "luggage": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.05,
+ "fault_on": 1798356632.031,
+ "fault_off": 1798356648.031,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,148 @@
+{
+ "run": "s6139_nothing",
+ "kind": "nothing",
+ "seed": 6139,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "pricing",
+   "invoice",
+   "warehouse",
+   "tickets",
+   "feed",
+   "wishlist",
+   "settlement"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "wishlist": [],
+   "settlement": []
+  },
+  "roles": {
+   "pricing": "front",
+   "invoice": "middle",
+   "warehouse": "middle",
+   "tickets": "middle",
+   "feed": "middle",
+   "wishlist": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.85,
+ "fault_on": 1798357427.047,
+ "fault_off": 1798357443.047,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

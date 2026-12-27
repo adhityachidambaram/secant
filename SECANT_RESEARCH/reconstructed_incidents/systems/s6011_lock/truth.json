@@ -1,0 +1,214 @@
+{
+ "run": "s6011_lock",
+ "kind": "lock",
+ "seed": 6011,
+ "part": "test 6",
+ "node": "search",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5919184718176824
+ },
+ "system": {
+  "names": [
+   "rates",
+   "customs",
+   "feed",
+   "geo",
+   "documents",
+   "fraud",
+   "identity",
+   "luggage",
+   "search",
+   "checkin"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "documents": [
+    [
+     "checkin",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "search",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "luggage": [],
+   "search": [],
+   "checkin": []
+  },
+  "roles": {
+   "rates": "front",
+   "customs": "middle",
+   "feed": "middle",
+   "geo": "middle",
+   "documents": "middle",
+   "fraud": "middle",
+   "identity": "middle",
+   "luggage": "store",
+   "search": "store",
+   "checkin": "partner"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.6,
+ "fault_on": 1798356552.156,
+ "fault_off": 1798356568.156,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

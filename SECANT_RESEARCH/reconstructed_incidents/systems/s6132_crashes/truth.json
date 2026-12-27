@@ -1,0 +1,129 @@
+{
+ "run": "s6132_crashes",
+ "kind": "crashes",
+ "seed": 6132,
+ "part": "test 6",
+ "node": "settlement",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.20318540063999924
+ },
+ "system": {
+  "names": [
+   "invoice",
+   "returns",
+   "archive",
+   "policies",
+   "tariffs",
+   "geo",
+   "settlement"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "geo",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "policies": [
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "geo": [],
+   "settlement": []
+  },
+  "roles": {
+   "invoice": "front",
+   "returns": "middle",
+   "archive": "middle",
+   "policies": "middle",
+   "tariffs": "store",
+   "geo": "partner",
+   "settlement": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.47,
+ "fault_on": 1798357386.817,
+ "fault_off": 1798357402.817,
+ "surge": 1,
+ "restarts": 43,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

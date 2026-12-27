@@ -1,0 +1,219 @@
+{
+ "run": "s6049_refuses",
+ "kind": "refuses",
+ "seed": 6049,
+ "part": "test 6",
+ "node": "warehouse",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5098977374726302
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "tariffs",
+   "search",
+   "stream",
+   "settlement",
+   "tokens",
+   "media",
+   "warehouse",
+   "fraud",
+   "geo"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [],
+   "fraud": [],
+   "geo": []
+  },
+  "roles": {
+   "ranking": "front",
+   "tariffs": "middle",
+   "search": "middle",
+   "stream": "middle",
+   "settlement": "middle",
+   "tokens": "middle",
+   "media": "middle",
+   "warehouse": "store",
+   "fraud": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.26,
+ "fault_on": 1798356829.929,
+ "fault_off": 1798356845.929,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

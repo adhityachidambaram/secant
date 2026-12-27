@@ -1,0 +1,190 @@
+{
+ "run": "s6055_wrong_key",
+ "kind": "wrong_key",
+ "seed": 6055,
+ "part": "test 6",
+ "node": "ledger",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "index",
+   "ranking",
+   "warehouse",
+   "checkin",
+   "ledger",
+   "identity",
+   "feed",
+   "policies",
+   "translate"
+  ],
+  "calls": {
+   "index": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "translate": []
+  },
+  "roles": {
+   "index": "front",
+   "ranking": "middle",
+   "warehouse": "middle",
+   "checkin": "middle",
+   "ledger": "middle",
+   "identity": "middle",
+   "feed": "middle",
+   "policies": "store",
+   "translate": "store"
+  },
+  "says": {
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.1,
+ "fault_on": 1798356869.71,
+ "fault_off": 1798356885.71,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

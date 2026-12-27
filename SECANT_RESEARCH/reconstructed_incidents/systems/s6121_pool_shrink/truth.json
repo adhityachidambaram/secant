@@ -1,0 +1,150 @@
+{
+ "run": "s6121_pool_shrink",
+ "kind": "pool_shrink",
+ "seed": 6121,
+ "part": "test 6",
+ "node": "tokens",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "one_conn": true
+ },
+ "system": {
+  "names": [
+   "basket",
+   "invoice",
+   "ranking",
+   "tokens",
+   "tickets",
+   "tax",
+   "rates"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "tax": [],
+   "rates": []
+  },
+  "roles": {
+   "basket": "front",
+   "invoice": "middle",
+   "ranking": "middle",
+   "tokens": "middle",
+   "tickets": "middle",
+   "tax": "store",
+   "rates": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.81,
+ "fault_on": 1798357308.208,
+ "fault_off": 1798357324.208,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

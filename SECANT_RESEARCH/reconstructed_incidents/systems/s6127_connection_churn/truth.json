@@ -1,0 +1,175 @@
+{
+ "run": "s6127_connection_churn",
+ "kind": "connection_churn",
+ "seed": 6127,
+ "part": "test 6",
+ "node": "wishlist",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "churn": true
+ },
+ "system": {
+  "names": [
+   "basket",
+   "ranking",
+   "wishlist",
+   "stream",
+   "tickets",
+   "mailer",
+   "session",
+   "tax"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "tax",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "ranking",
+     0.6,
+     2
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "tax",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "session": [],
+   "tax": []
+  },
+  "roles": {
+   "basket": "front",
+   "ranking": "middle",
+   "wishlist": "middle",
+   "stream": "middle",
+   "tickets": "middle",
+   "mailer": "middle",
+   "session": "store",
+   "tax": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.66,
+ "fault_on": 1798357347.733,
+ "fault_off": 1798357363.733,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

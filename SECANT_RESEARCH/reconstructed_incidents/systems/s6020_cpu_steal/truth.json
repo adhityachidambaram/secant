@@ -1,0 +1,165 @@
+{
+ "run": "s6020_cpu_steal",
+ "kind": "cpu_steal",
+ "seed": 6020,
+ "part": "test 6",
+ "node": "invoice",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spin": 0.04696305001038588
+ },
+ "system": {
+  "names": [
+   "ledger",
+   "tax",
+   "search",
+   "translate",
+   "fares",
+   "customs",
+   "invoice"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "fares",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [],
+   "invoice": []
+  },
+  "roles": {
+   "ledger": "front",
+   "tax": "middle",
+   "search": "middle",
+   "translate": "middle",
+   "fares": "middle",
+   "customs": "store",
+   "invoice": "partner"
+  },
+  "says": {
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.0,
+ "fault_on": 1798356631.328,
+ "fault_off": 1798356647.328,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,164 @@
+{
+ "run": "s6109_refuses",
+ "kind": "refuses",
+ "seed": 6109,
+ "part": "test 6",
+ "node": "media",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.8778839129230261
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "customs",
+   "session",
+   "feed",
+   "audit",
+   "stream",
+   "media"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ]
+   ],
+   "audit": [],
+   "stream": [],
+   "media": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "customs": "middle",
+   "session": "middle",
+   "feed": "middle",
+   "audit": "store",
+   "stream": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.08,
+ "fault_on": 1798357228.825,
+ "fault_off": 1798357244.825,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

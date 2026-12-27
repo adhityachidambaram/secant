@@ -1,0 +1,245 @@
+{
+ "run": "s6008_slow",
+ "kind": "slow",
+ "seed": 6008,
+ "part": "test 6",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.4093569124450618
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "courier",
+   "calendar",
+   "reports",
+   "coupons",
+   "partner",
+   "billing",
+   "planner",
+   "notify",
+   "currency",
+   "inventory"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "currency",
+     1,
+     3
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "courier",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [],
+   "inventory": []
+  },
+  "roles": {
+   "ranking": "front",
+   "courier": "middle",
+   "calendar": "middle",
+   "reports": "middle",
+   "coupons": "middle",
+   "partner": "middle",
+   "billing": "middle",
+   "planner": "middle",
+   "notify": "middle",
+   "currency": "store",
+   "inventory": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.85,
+ "fault_on": 1798356552.172,
+ "fault_off": 1798356568.172,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

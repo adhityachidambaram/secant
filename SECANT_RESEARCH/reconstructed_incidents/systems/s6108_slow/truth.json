@@ -1,0 +1,204 @@
+{
+ "run": "s6108_slow",
+ "kind": "slow",
+ "seed": 6108,
+ "part": "test 6",
+ "node": "luggage",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.2434228637089445
+ },
+ "system": {
+  "names": [
+   "checkin",
+   "luggage",
+   "stream",
+   "settlement",
+   "ledger",
+   "suggestions",
+   "claims",
+   "mailer",
+   "index",
+   "billing"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "settlement",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "index": [],
+   "billing": []
+  },
+  "roles": {
+   "checkin": "front",
+   "luggage": "middle",
+   "stream": "middle",
+   "settlement": "middle",
+   "ledger": "middle",
+   "suggestions": "middle",
+   "claims": "middle",
+   "mailer": "store",
+   "index": "partner",
+   "billing": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.63,
+ "fault_on": 1798357227.441,
+ "fault_off": 1798357243.441,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

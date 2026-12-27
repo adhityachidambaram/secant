@@ -1,0 +1,145 @@
+{
+ "run": "s6088_slow",
+ "kind": "slow",
+ "seed": 6088,
+ "part": "test 6",
+ "node": "stream",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.2562373268569398
+ },
+ "system": {
+  "names": [
+   "translate",
+   "tariffs",
+   "currency",
+   "stream",
+   "notify",
+   "partner",
+   "settlement"
+  ],
+  "calls": {
+   "translate": [
+    [
+     "stream",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "partner": [],
+   "settlement": []
+  },
+  "roles": {
+   "translate": "front",
+   "tariffs": "middle",
+   "currency": "middle",
+   "stream": "middle",
+   "notify": "middle",
+   "partner": "store",
+   "settlement": "partner"
+  },
+  "says": {
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.74,
+ "fault_on": 1798357072.406,
+ "fault_off": 1798357088.406,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

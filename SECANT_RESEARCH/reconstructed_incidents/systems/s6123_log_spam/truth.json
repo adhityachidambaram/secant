@@ -1,0 +1,250 @@
+{
+ "run": "s6123_log_spam",
+ "kind": "log_spam",
+ "seed": 6123,
+ "part": "test 6",
+ "node": "warehouse",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spam": 51
+ },
+ "system": {
+  "names": [
+   "returns",
+   "stream",
+   "tokens",
+   "seats",
+   "rates",
+   "basket",
+   "audit",
+   "warehouse",
+   "planner",
+   "luggage",
+   "loyalty"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "loyalty",
+     1,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "warehouse",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "loyalty",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     2
+    ]
+   ],
+   "luggage": [],
+   "loyalty": []
+  },
+  "roles": {
+   "returns": "front",
+   "stream": "middle",
+   "tokens": "middle",
+   "seats": "middle",
+   "rates": "middle",
+   "basket": "middle",
+   "audit": "middle",
+   "warehouse": "middle",
+   "planner": "middle",
+   "luggage": "store",
+   "loyalty": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.17,
+ "fault_on": 1798357311.666,
+ "fault_off": 1798357327.666,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

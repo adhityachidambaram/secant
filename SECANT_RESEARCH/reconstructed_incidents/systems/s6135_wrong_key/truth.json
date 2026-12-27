@@ -1,0 +1,209 @@
+{
+ "run": "s6135_wrong_key",
+ "kind": "wrong_key",
+ "seed": 6135,
+ "part": "test 6",
+ "node": "currency",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "meters",
+   "pricing",
+   "currency",
+   "identity",
+   "stream",
+   "policies",
+   "planner",
+   "rates",
+   "audit"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "policies",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "rates": [],
+   "audit": []
+  },
+  "roles": {
+   "meters": "front",
+   "pricing": "middle",
+   "currency": "middle",
+   "identity": "middle",
+   "stream": "middle",
+   "policies": "middle",
+   "planner": "store",
+   "rates": "partner",
+   "audit": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.05,
+ "fault_on": 1798357391.051,
+ "fault_off": 1798357407.051,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

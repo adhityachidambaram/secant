@@ -1,0 +1,251 @@
+{
+ "run": "s6002_tail_spikes",
+ "kind": "tail_spikes",
+ "seed": 6002,
+ "part": "test 6",
+ "node": "feed",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike": 0.6279940346290847,
+  "spike_share": 0.1025658042878331
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "reports",
+   "tariffs",
+   "luggage",
+   "ledger",
+   "translate",
+   "fares",
+   "feed",
+   "mailer",
+   "billing",
+   "index"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "reports",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "index",
+     1,
+     3
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "feed": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "index",
+     1,
+     2
+    ]
+   ],
+   "billing": [],
+   "index": []
+  },
+  "roles": {
+   "tokens": "front",
+   "reports": "middle",
+   "tariffs": "middle",
+   "luggage": "middle",
+   "ledger": "middle",
+   "translate": "middle",
+   "fares": "middle",
+   "feed": "middle",
+   "mailer": "middle",
+   "billing": "store",
+   "index": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.06,
+ "fault_on": 1798356512.013,
+ "fault_off": 1798356528.013,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

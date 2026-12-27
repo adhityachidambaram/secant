@@ -1,0 +1,150 @@
+{
+ "run": "s6029_refuses",
+ "kind": "refuses",
+ "seed": 6029,
+ "part": "test 6",
+ "node": "fraud",
+ "role": "store",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.6318893199486979
+ },
+ "system": {
+  "names": [
+   "mailer",
+   "planner",
+   "settlement",
+   "translate",
+   "ledger",
+   "fraud",
+   "seats"
+  ],
+  "calls": {
+   "mailer": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "fraud",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "fraud",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "fraud": [],
+   "seats": []
+  },
+  "roles": {
+   "mailer": "front",
+   "planner": "middle",
+   "settlement": "middle",
+   "translate": "middle",
+   "ledger": "middle",
+   "fraud": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.05,
+ "fault_on": 1798356674.966,
+ "fault_off": 1798356690.966,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

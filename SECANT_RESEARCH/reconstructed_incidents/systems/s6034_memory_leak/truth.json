@@ -1,0 +1,164 @@
+{
+ "run": "s6034_memory_leak",
+ "kind": "memory_leak",
+ "seed": 6034,
+ "part": "test 6",
+ "node": "checkin",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 300
+ },
+ "system": {
+  "names": [
+   "tariffs",
+   "checkin",
+   "policies",
+   "customs",
+   "shipping",
+   "identity",
+   "readings",
+   "archive"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "customs": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     0.6,
+     1
+    ]
+   ],
+   "identity": [],
+   "readings": [],
+   "archive": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "checkin": "middle",
+   "policies": "middle",
+   "customs": "middle",
+   "shipping": "middle",
+   "identity": "store",
+   "readings": "store",
+   "archive": "store"
+  },
+  "says": {
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.17,
+ "fault_on": 1798356711.761,
+ "fault_off": 1798356727.761,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

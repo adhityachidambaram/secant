@@ -1,0 +1,249 @@
+{
+ "run": "s6105_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 6105,
+ "part": "test 6",
+ "node": "translate",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.02857105544347774
+ },
+ "system": {
+  "names": [
+   "tax",
+   "search",
+   "loyalty",
+   "shipping",
+   "inventory",
+   "policies",
+   "rates",
+   "claims",
+   "stream",
+   "pricing",
+   "translate"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "search",
+     1,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "rates",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "stream": [],
+   "pricing": [],
+   "translate": []
+  },
+  "roles": {
+   "tax": "front",
+   "search": "middle",
+   "loyalty": "middle",
+   "shipping": "middle",
+   "inventory": "middle",
+   "policies": "middle",
+   "rates": "middle",
+   "claims": "middle",
+   "stream": "store",
+   "pricing": "partner",
+   "translate": "partner"
+  },
+  "says": {
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.41,
+ "fault_on": 1798357190.315,
+ "fault_off": 1798357206.315,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,170 @@
+{
+ "run": "s6111_lock",
+ "kind": "lock",
+ "seed": 6111,
+ "part": "test 6",
+ "node": "reviews",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5591226057972205
+ },
+ "system": {
+  "names": [
+   "search",
+   "customs",
+   "translate",
+   "partner",
+   "basket",
+   "courier",
+   "reviews",
+   "tariffs"
+  ],
+  "calls": {
+   "search": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "reviews": [],
+   "tariffs": []
+  },
+  "roles": {
+   "search": "front",
+   "customs": "middle",
+   "translate": "middle",
+   "partner": "middle",
+   "basket": "middle",
+   "courier": "middle",
+   "reviews": "store",
+   "tariffs": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.36,
+ "fault_on": 1798357231.37,
+ "fault_off": 1798357247.37,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

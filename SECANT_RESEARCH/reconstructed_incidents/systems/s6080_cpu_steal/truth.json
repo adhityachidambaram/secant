@@ -1,0 +1,240 @@
+{
+ "run": "s6080_cpu_steal",
+ "kind": "cpu_steal",
+ "seed": 6080,
+ "part": "test 6",
+ "node": "calendar",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spin": 0.05047417060445312
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "reviews",
+   "session",
+   "fraud",
+   "invoice",
+   "calendar",
+   "documents",
+   "tokens",
+   "planner",
+   "media",
+   "customs"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     3
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "tokens",
+     1,
+     3
+    ]
+   ],
+   "calendar": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "media",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "fraud",
+     1,
+     3
+    ]
+   ],
+   "tokens": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "media": [],
+   "customs": []
+  },
+  "roles": {
+   "luggage": "front",
+   "reviews": "middle",
+   "session": "middle",
+   "fraud": "middle",
+   "invoice": "middle",
+   "calendar": "middle",
+   "documents": "middle",
+   "tokens": "middle",
+   "planner": "middle",
+   "media": "store",
+   "customs": "store"
+  },
+  "says": {
+   "luggage": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.34,
+ "fault_on": 1798357029.163,
+ "fault_off": 1798357045.163,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

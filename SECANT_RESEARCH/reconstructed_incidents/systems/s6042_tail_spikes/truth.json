@@ -1,0 +1,165 @@
+{
+ "run": "s6042_tail_spikes",
+ "kind": "tail_spikes",
+ "seed": 6042,
+ "part": "test 6",
+ "node": "tariffs",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike": 0.7087699510910808,
+  "spike_share": 0.10344192889712422
+ },
+ "system": {
+  "names": [
+   "warehouse",
+   "seats",
+   "profile",
+   "geo",
+   "tariffs",
+   "media",
+   "currency"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "geo": [
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     2
+    ]
+   ],
+   "tariffs": [],
+   "media": [],
+   "currency": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "seats": "middle",
+   "profile": "middle",
+   "geo": "middle",
+   "tariffs": "store",
+   "media": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.68,
+ "fault_on": 1798356789.007,
+ "fault_off": 1798356805.007,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

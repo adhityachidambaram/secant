@@ -1,0 +1,197 @@
+{
+ "run": "s6097_nothing",
+ "kind": "nothing",
+ "seed": 6097,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "reviews",
+   "session",
+   "courier",
+   "shipping",
+   "translate",
+   "rates",
+   "documents",
+   "feed",
+   "currency"
+  ],
+  "calls": {
+   "reviews": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     3
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "feed",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [],
+   "feed": [],
+   "currency": []
+  },
+  "roles": {
+   "reviews": "front",
+   "session": "middle",
+   "courier": "middle",
+   "shipping": "middle",
+   "translate": "middle",
+   "rates": "middle",
+   "documents": "store",
+   "feed": "store",
+   "currency": "partner"
+  },
+  "says": {
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.13,
+ "fault_on": 1798357149.448,
+ "fault_off": 1798357165.448,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

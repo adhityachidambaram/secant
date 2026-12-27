@@ -1,0 +1,144 @@
+{
+ "run": "s6071_lock",
+ "kind": "lock",
+ "seed": 6071,
+ "part": "test 6",
+ "node": "geo",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.6218877797718496
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "tickets",
+   "courier",
+   "notify",
+   "luggage",
+   "partner",
+   "geo"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "partner",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [],
+   "partner": [],
+   "geo": []
+  },
+  "roles": {
+   "tokens": "front",
+   "tickets": "middle",
+   "courier": "middle",
+   "notify": "middle",
+   "luggage": "store",
+   "partner": "partner",
+   "geo": "store"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.06,
+ "fault_on": 1798356953.742,
+ "fault_off": 1798356969.742,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

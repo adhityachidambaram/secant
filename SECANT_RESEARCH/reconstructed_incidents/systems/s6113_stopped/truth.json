@@ -1,0 +1,233 @@
+{
+ "run": "s6113_stopped",
+ "kind": "stopped",
+ "seed": 6113,
+ "part": "test 6",
+ "node": "partner",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "readings",
+   "tax",
+   "reviews",
+   "inventory",
+   "partner",
+   "basket",
+   "suggestions",
+   "fares",
+   "ledger",
+   "settlement",
+   "customs"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "customs",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "ledger": [
+    [
+     "customs",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "settlement": [],
+   "customs": []
+  },
+  "roles": {
+   "readings": "front",
+   "tax": "middle",
+   "reviews": "middle",
+   "inventory": "middle",
+   "partner": "middle",
+   "basket": "middle",
+   "suggestions": "middle",
+   "fares": "middle",
+   "ledger": "middle",
+   "settlement": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.02,
+ "fault_on": 1798357234.0,
+ "fault_off": 1798357250.0,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

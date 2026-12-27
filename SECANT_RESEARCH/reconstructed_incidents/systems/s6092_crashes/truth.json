@@ -1,0 +1,230 @@
+{
+ "run": "s6092_crashes",
+ "kind": "crashes",
+ "seed": 6092,
+ "part": "test 6",
+ "node": "invoice",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.2284689704698577
+ },
+ "system": {
+  "names": [
+   "luggage",
+   "loyalty",
+   "settlement",
+   "mailer",
+   "courier",
+   "checkin",
+   "claims",
+   "tokens",
+   "invoice",
+   "translate"
+  ],
+  "calls": {
+   "luggage": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "courier": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "claims": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "settlement",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "invoice": [],
+   "translate": []
+  },
+  "roles": {
+   "luggage": "front",
+   "loyalty": "middle",
+   "settlement": "middle",
+   "mailer": "middle",
+   "courier": "middle",
+   "checkin": "middle",
+   "claims": "middle",
+   "tokens": "middle",
+   "invoice": "store",
+   "translate": "store"
+  },
+  "says": {
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.07,
+ "fault_on": 1798357110.406,
+ "fault_off": 1798357126.406,
+ "surge": 1,
+ "restarts": 60,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

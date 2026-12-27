@@ -1,0 +1,217 @@
+{
+ "run": "s6096_nothing",
+ "kind": "nothing",
+ "seed": 6096,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "meters",
+   "fares",
+   "currency",
+   "shipping",
+   "planner",
+   "session",
+   "coupons",
+   "calendar",
+   "audit",
+   "tax"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "calendar",
+     1,
+     3
+    ],
+    [
+     "session",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "audit",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [],
+   "audit": [],
+   "tax": []
+  },
+  "roles": {
+   "meters": "front",
+   "fares": "middle",
+   "currency": "middle",
+   "shipping": "middle",
+   "planner": "middle",
+   "session": "middle",
+   "coupons": "middle",
+   "calendar": "store",
+   "audit": "partner",
+   "tax": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.1,
+ "fault_on": 1798357147.074,
+ "fault_off": 1798357163.074,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

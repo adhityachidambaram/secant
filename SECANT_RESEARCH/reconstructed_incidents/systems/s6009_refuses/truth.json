@@ -1,0 +1,150 @@
+{
+ "run": "s6009_refuses",
+ "kind": "refuses",
+ "seed": 6009,
+ "part": "test 6",
+ "node": "claims",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5150055367296028
+ },
+ "system": {
+  "names": [
+   "notify",
+   "ranking",
+   "documents",
+   "rates",
+   "meters",
+   "inventory",
+   "claims"
+  ],
+  "calls": {
+   "notify": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "inventory",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "claims": []
+  },
+  "roles": {
+   "notify": "front",
+   "ranking": "middle",
+   "documents": "middle",
+   "rates": "middle",
+   "meters": "middle",
+   "inventory": "store",
+   "claims": "partner"
+  },
+  "says": {
+   "notify": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.03,
+ "fault_on": 1798356551.913,
+ "fault_off": 1798356567.913,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

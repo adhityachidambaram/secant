@@ -1,0 +1,204 @@
+{
+ "run": "s6052_crashes",
+ "kind": "crashes",
+ "seed": 6052,
+ "part": "test 6",
+ "node": "invoice",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.1257856970916179
+ },
+ "system": {
+  "names": [
+   "loyalty",
+   "tariffs",
+   "session",
+   "reviews",
+   "billing",
+   "currency",
+   "customs",
+   "invoice",
+   "rates",
+   "search"
+  ],
+  "calls": {
+   "loyalty": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "search",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "currency": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [],
+   "rates": [],
+   "search": []
+  },
+  "roles": {
+   "loyalty": "front",
+   "tariffs": "middle",
+   "session": "middle",
+   "reviews": "middle",
+   "billing": "middle",
+   "currency": "middle",
+   "customs": "middle",
+   "invoice": "store",
+   "rates": "partner",
+   "search": "partner"
+  },
+  "says": {
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.21,
+ "fault_on": 1798356834.039,
+ "fault_off": 1798356850.046,
+ "surge": 1,
+ "restarts": 37,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

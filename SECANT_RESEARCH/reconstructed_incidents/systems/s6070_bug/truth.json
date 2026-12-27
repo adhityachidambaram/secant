@@ -1,0 +1,160 @@
+{
+ "run": "s6070_bug",
+ "kind": "bug",
+ "seed": 6070,
+ "part": "test 6",
+ "node": "suggestions",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "bug": 0.536673851916292,
+  "which": 0
+ },
+ "system": {
+  "names": [
+   "readings",
+   "geo",
+   "notify",
+   "suggestions",
+   "translate",
+   "mailer",
+   "archive",
+   "fares"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ],
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "notify": [
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "mailer": [],
+   "archive": [],
+   "fares": []
+  },
+  "roles": {
+   "readings": "front",
+   "geo": "middle",
+   "notify": "middle",
+   "suggestions": "middle",
+   "translate": "middle",
+   "mailer": "store",
+   "archive": "store",
+   "fares": "store"
+  },
+  "says": {
+   "readings": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 15.59,
+ "fault_on": 1798356953.004,
+ "fault_off": 1798356969.004,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

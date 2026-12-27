@@ -1,0 +1,161 @@
+{
+ "run": "s6024_gc_pauses",
+ "kind": "gc_pauses",
+ "seed": 6024,
+ "part": "test 6",
+ "node": "policies",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pause": 0.7799089755872226,
+  "every": 3.0
+ },
+ "system": {
+  "names": [
+   "returns",
+   "audit",
+   "luggage",
+   "policies",
+   "readings",
+   "ledger",
+   "fares"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "policies",
+     1,
+     3
+    ],
+    [
+     "audit",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "ledger": [],
+   "fares": []
+  },
+  "roles": {
+   "returns": "front",
+   "audit": "middle",
+   "luggage": "middle",
+   "policies": "middle",
+   "readings": "middle",
+   "ledger": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.45,
+ "fault_on": 1798356670.203,
+ "fault_off": 1798356686.203,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,155 @@
+{
+ "run": "s6000_cpu_steal",
+ "kind": "cpu_steal",
+ "seed": 6000,
+ "part": "test 6",
+ "node": "stream",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spin": 0.055658436151114654
+ },
+ "system": {
+  "names": [
+   "session",
+   "suggestions",
+   "index",
+   "stream",
+   "customs",
+   "currency",
+   "documents"
+  ],
+  "calls": {
+   "session": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "stream",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "documents",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ]
+   ],
+   "currency": [],
+   "documents": []
+  },
+  "roles": {
+   "session": "front",
+   "suggestions": "middle",
+   "index": "middle",
+   "stream": "middle",
+   "customs": "middle",
+   "currency": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "currency": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.03,
+ "fault_on": 1798356511.89,
+ "fault_off": 1798356527.89,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,194 @@
+{
+ "run": "s6065_creeping_delay",
+ "kind": "creeping_delay",
+ "seed": 6065,
+ "part": "test 6",
+ "node": "tax",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "creep": 0.029650108482247
+ },
+ "system": {
+  "names": [
+   "partner",
+   "tokens",
+   "tax",
+   "stream",
+   "loyalty",
+   "identity",
+   "claims",
+   "settlement",
+   "geo",
+   "ranking"
+  ],
+  "calls": {
+   "partner": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "claims",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "settlement": [],
+   "geo": [],
+   "ranking": []
+  },
+  "roles": {
+   "partner": "front",
+   "tokens": "middle",
+   "tax": "middle",
+   "stream": "middle",
+   "loyalty": "middle",
+   "identity": "middle",
+   "claims": "middle",
+   "settlement": "store",
+   "geo": "partner",
+   "ranking": "partner"
+  },
+  "says": {
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.89,
+ "fault_on": 1798356913.676,
+ "fault_off": 1798356929.676,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

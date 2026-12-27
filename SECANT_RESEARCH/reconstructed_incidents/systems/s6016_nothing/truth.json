@@ -1,0 +1,222 @@
+{
+ "run": "s6016_nothing",
+ "kind": "nothing",
+ "seed": 6016,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "tickets",
+   "ledger",
+   "notify",
+   "planner",
+   "pricing",
+   "policies",
+   "meters",
+   "ranking",
+   "reviews",
+   "returns"
+  ],
+  "calls": {
+   "tickets": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "policies": [
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "returns",
+     1,
+     3
+    ],
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [],
+   "reviews": [],
+   "returns": []
+  },
+  "roles": {
+   "tickets": "front",
+   "ledger": "middle",
+   "notify": "middle",
+   "planner": "middle",
+   "pricing": "middle",
+   "policies": "middle",
+   "meters": "middle",
+   "ranking": "store",
+   "reviews": "store",
+   "returns": "partner"
+  },
+  "says": {
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.42,
+ "fault_on": 1798356592.188,
+ "fault_off": 1798356608.188,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

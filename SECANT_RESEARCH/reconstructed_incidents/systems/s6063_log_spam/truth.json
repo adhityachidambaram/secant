@@ -1,0 +1,215 @@
+{
+ "run": "s6063_log_spam",
+ "kind": "log_spam",
+ "seed": 6063,
+ "part": "test 6",
+ "node": "pricing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spam": 35
+ },
+ "system": {
+  "names": [
+   "rates",
+   "pricing",
+   "media",
+   "session",
+   "meters",
+   "reviews",
+   "luggage",
+   "basket",
+   "mailer",
+   "shipping"
+  ],
+  "calls": {
+   "rates": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "shipping",
+     1,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "media",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "meters",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     0.6,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "mailer": [],
+   "shipping": []
+  },
+  "roles": {
+   "rates": "front",
+   "pricing": "middle",
+   "media": "middle",
+   "session": "middle",
+   "meters": "middle",
+   "reviews": "middle",
+   "luggage": "middle",
+   "basket": "middle",
+   "mailer": "store",
+   "shipping": "store"
+  },
+  "says": {
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "session": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.4,
+ "fault_on": 1798356911.908,
+ "fault_off": 1798356927.908,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,148 @@
+{
+ "run": "s6056_nothing",
+ "kind": "nothing",
+ "seed": 6056,
+ "part": "test 6",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "claims",
+   "index",
+   "ledger",
+   "luggage",
+   "profile",
+   "fares",
+   "shipping"
+  ],
+  "calls": {
+   "claims": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "shipping",
+     0.6,
+     3
+    ]
+   ],
+   "luggage": [
+    [
+     "ledger",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "fares": [],
+   "shipping": []
+  },
+  "roles": {
+   "claims": "front",
+   "index": "middle",
+   "ledger": "middle",
+   "luggage": "middle",
+   "profile": "middle",
+   "fares": "store",
+   "shipping": "partner"
+  },
+  "says": {
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 10.58,
+ "fault_on": 1798356869.768,
+ "fault_off": 1798356885.768,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

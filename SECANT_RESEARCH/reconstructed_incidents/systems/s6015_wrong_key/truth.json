@@ -1,0 +1,175 @@
+{
+ "run": "s6015_wrong_key",
+ "kind": "wrong_key",
+ "seed": 6015,
+ "part": "test 6",
+ "node": "media",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "policies",
+   "partner",
+   "readings",
+   "identity",
+   "media",
+   "loyalty",
+   "seats",
+   "profile"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "seats",
+     0.6,
+     2
+    ]
+   ],
+   "seats": [],
+   "profile": []
+  },
+  "roles": {
+   "policies": "front",
+   "partner": "middle",
+   "readings": "middle",
+   "identity": "middle",
+   "media": "middle",
+   "loyalty": "middle",
+   "seats": "store",
+   "profile": "partner"
+  },
+  "says": {
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.22,
+ "fault_on": 1798356591.846,
+ "fault_off": 1798356607.846,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

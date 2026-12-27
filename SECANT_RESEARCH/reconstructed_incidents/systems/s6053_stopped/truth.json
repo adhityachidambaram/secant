@@ -1,0 +1,222 @@
+{
+ "run": "s6053_stopped",
+ "kind": "stopped",
+ "seed": 6053,
+ "part": "test 6",
+ "node": "loyalty",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {},
+ "system": {
+  "names": [
+   "suggestions",
+   "media",
+   "meters",
+   "ranking",
+   "notify",
+   "settlement",
+   "stream",
+   "loyalty",
+   "tariffs",
+   "tickets"
+  ],
+  "calls": {
+   "suggestions": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "tickets",
+     0.6,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     3
+    ]
+   ],
+   "stream": [
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [],
+   "tariffs": [],
+   "tickets": []
+  },
+  "roles": {
+   "suggestions": "front",
+   "media": "middle",
+   "meters": "middle",
+   "ranking": "middle",
+   "notify": "middle",
+   "settlement": "middle",
+   "stream": "middle",
+   "loyalty": "store",
+   "tariffs": "partner",
+   "tickets": "partner"
+  },
+  "says": {
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 11.34,
+ "fault_on": 1798356834.177,
+ "fault_off": 1798356850.177,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

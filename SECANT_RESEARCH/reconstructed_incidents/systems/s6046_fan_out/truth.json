@@ -1,0 +1,254 @@
+{
+ "run": "s6046_fan_out",
+ "kind": "fan_out",
+ "seed": 6046,
+ "part": "test 6",
+ "node": "rates",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "fan_out": 2
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "pricing",
+   "invoice",
+   "rates",
+   "readings",
+   "identity",
+   "media",
+   "documents",
+   "archive",
+   "stream",
+   "fares"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "identity",
+     1,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     0.6,
+     2
+    ]
+   ],
+   "rates": [
+    [
+     "archive",
+     0.6,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "pricing",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "archive": [],
+   "stream": [],
+   "fares": []
+  },
+  "roles": {
+   "tokens": "front",
+   "pricing": "middle",
+   "invoice": "middle",
+   "rates": "middle",
+   "readings": "middle",
+   "identity": "middle",
+   "media": "middle",
+   "documents": "middle",
+   "archive": "store",
+   "stream": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.93,
+ "fault_on": 1798356794.283,
+ "fault_off": 1798356810.283,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

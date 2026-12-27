@@ -1,0 +1,240 @@
+{
+ "run": "s6102_tail_spikes",
+ "kind": "tail_spikes",
+ "seed": 6102,
+ "part": "test 6",
+ "node": "checkin",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "spike": 0.5639329560614867,
+  "spike_share": 0.10306390464968052
+ },
+ "system": {
+  "names": [
+   "audit",
+   "loyalty",
+   "rates",
+   "reports",
+   "stream",
+   "courier",
+   "wishlist",
+   "coupons",
+   "billing",
+   "checkin",
+   "pricing"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "checkin",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ]
+   ],
+   "rates": [
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     2
+    ],
+    [
+     "checkin",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "coupons",
+     1,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "checkin": [],
+   "pricing": []
+  },
+  "roles": {
+   "audit": "front",
+   "loyalty": "middle",
+   "rates": "middle",
+   "reports": "middle",
+   "stream": "middle",
+   "courier": "middle",
+   "wishlist": "middle",
+   "coupons": "middle",
+   "billing": "store",
+   "checkin": "store",
+   "pricing": "store"
+  },
+  "says": {
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.19,
+ "fault_on": 1798357186.804,
+ "fault_off": 1798357202.804,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
