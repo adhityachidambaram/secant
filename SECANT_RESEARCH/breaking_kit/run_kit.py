@@ -56,7 +56,9 @@ def one(job: tuple[str, str]) -> dict:
         listed_changes = json.loads((folder / "changes.json").read_text(encoding="utf-8"))
         changed = {c["id"]: c.get("service") for c in (listed_changes.get("changes", []) if isinstance(listed_changes, dict) else listed_changes)}
     place = changed.get(root, root)  # a change named as the cause is judged, where no answer is certain, by the service it changed
-    if e.get("cant_tell"):
+    if e.get("monitor_change") and root == e["monitor_change"]:  # the changed alert named as the likely reason it fired
+        ok = True
+    elif e.get("cant_tell"):
         ok = not named or (place in e.get("also_ok_services", []) and not sure)
     else:
         ok = named and (root in set(e["services"]) | set(e.get("also_ok_services", [])) or (bool(e.get("change")) and root == e["change"]))
@@ -90,7 +92,7 @@ def summarize(got: list[dict]) -> dict:
         for g in ("ALL", f"ALL, deploys: {variant}"):
             by[g]["extra cause named"] += bool(r.get("extra_cause"))
             by[g]["one cause, named"] += "extra_cause" in r
-            by[g]["change named as the cause"] += bool(r["expected"].get("change")) and r.get("named") == r["expected"].get("change")
+            by[g]["change named as the cause"] += bool(r["expected"].get("change") or r["expected"].get("monitor_change")) and r.get("named") in (r["expected"].get("change"), r["expected"].get("monitor_change"))
     summary = {g: dict(cases=sum(n for k, n in c.items() if k not in ("extra cause named", "one cause, named", "change named as the cause")), **{k: c[k] for k in ("pass", "sure and wrong", "unsure and wrong", "missed", "incomplete", "change not listed", "crashed", "extra cause named", "one cause, named", "change named as the cause")}) for g, c in sorted(by.items())}
     return summary
 

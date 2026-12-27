@@ -331,6 +331,9 @@ def with_deploys() -> int:
                     ("clock_off", [*harmless, guilty(fault_at + 3 * 3600)], dict(e, change="chg-104"), f"the guilty change to {n}, its time three hours off"),
                     ("no_time", [*harmless, guilty(None)], dict(e, change="chg-104"), f"the guilty change to {n}, with no time"),
                     ("late_record", [*harmless, guilty(fault_at + 180)], dict(e, change="chg-104"), f"the guilty change to {n}, recorded three minutes after the fault began")]
+        if ROUND3 and not e["services"] and not e.get("also_ok_services"):  # a healthy system whose alerting was changed just before the alert: the monitor, not the system, is at fault
+            monitor = dict(id="chg-107", type="config", service="alertmanager", summary="Lower the alert threshold for request errors to 0.1 percent", at=stamp(fault_at - 1200), author="platform")
+            variants.append(("monitor", [*harmless, monitor], dict(e, monitor_change="chg-107"), "a healthy system; the alert threshold was lowered twenty minutes before"))
         for tag, changes, expect, what in variants:
             out = CASES / f"{folder.name}__dep_{tag}"
             shutil.rmtree(out, ignore_errors=True)
