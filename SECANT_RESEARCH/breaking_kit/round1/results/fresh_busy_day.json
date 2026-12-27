@@ -1,0 +1,2341 @@
+{
+ "keep": [
+  "busy_day"
+ ],
+ "summary": {
+  "ALL": {
+   "pass": 101,
+   "unsure and wrong": 9,
+   "missed": 2,
+   "incomplete": 12
+  },
+  "alert at the wrong time": {
+   "pass": 6
+  },
+  "cause ended before its symptoms": {
+   "pass": 8,
+   "unsure and wrong": 1
+  },
+  "cause outside the bundle": {
+   "unsure and wrong": 2,
+   "pass": 7
+  },
+  "clock skew": {
+   "unsure and wrong": 1,
+   "pass": 5
+  },
+  "contradictory data": {
+   "pass": 3
+  },
+  "dependency outage": {
+   "pass": 4,
+   "unsure and wrong": 2
+  },
+  "gray failure": {
+   "pass": 6
+  },
+  "healthy but odd": {
+   "pass": 14
+  },
+  "intermittent": {
+   "pass": 3
+  },
+  "late or partial data": {
+   "pass": 5,
+   "missed": 1
+  },
+  "messy data": {
+   "pass": 3
+  },
+  "misleading alert": {
+   "pass": 3
+  },
+  "missing baseline": {
+   "pass": 3
+  },
+  "missing data": {
+   "pass": 9,
+   "missed": 1,
+   "unsure and wrong": 2
+  },
+  "no alert": {
+   "pass": 3
+  },
+  "retry storm": {
+   "pass": 6
+  },
+  "several faults at once": {
+   "incomplete": 12
+  },
+  "slow creep": {
+   "pass": 3
+  },
+  "text that tries to steer the answer": {
+   "pass": 5
+  },
+  "unfamiliar names and formats": {
+   "pass": 5,
+   "unsure and wrong": 1
+  }
+ },
+ "cases": [
+  {
+   "case": "damaged_alert_early_s32001_slow",
+   "gap": "alert at the wrong time",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_early_s32002_bug",
+   "gap": "alert at the wrong time",
+   "source": "invented",
+   "result": "pass",
+   "named": "customs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "customs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_early_s32003_refuses",
+   "gap": "alert at the wrong time",
+   "source": "invented",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_late_s32007_slow_wire",
+   "gap": "alert at the wrong time",
+   "source": "invented",
+   "result": "pass",
+   "named": "documents",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "documents"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_late_s32008_cpu_burn",
+   "gap": "alert at the wrong time",
+   "source": "invented",
+   "result": "pass",
+   "named": "tax",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "tax"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_late_s32009_wrong_key",
+   "gap": "alert at the wrong time",
+   "source": "invented",
+   "result": "pass",
+   "named": "index",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "index"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_names_wrong_service_s32004_lock",
+   "gap": "misleading alert",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_names_wrong_service_s32005_crashes",
+   "gap": "misleading alert",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "audit"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_alert_names_wrong_service_s32006_memory_leak",
+   "gap": "misleading alert",
+   "source": "invented",
+   "result": "pass",
+   "named": "documents",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "documents"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_clock_skew_at_asker_s32007_slow_wire",
+   "gap": "clock skew",
+   "source": "invented",
+   "result": "unsure and wrong",
+   "named": "seats",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "documents"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_clock_skew_at_asker_s32008_cpu_burn",
+   "gap": "clock skew",
+   "source": "invented",
+   "result": "pass",
+   "named": "tax",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "tax"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_clock_skew_at_asker_s32009_wrong_key",
+   "gap": "clock skew",
+   "source": "invented",
+   "result": "pass",
+   "named": "index",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "index"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_clock_skew_at_fault_s32004_lock",
+   "gap": "clock skew",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_clock_skew_at_fault_s32005_crashes",
+   "gap": "clock skew",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "audit"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_clock_skew_at_fault_s32006_memory_leak",
+   "gap": "clock skew",
+   "source": "invented",
+   "result": "pass",
+   "named": "documents",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "documents"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_duplicated_spans_s32004_lock",
+   "gap": "messy data",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_duplicated_spans_s32005_crashes",
+   "gap": "messy data",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "audit"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_duplicated_spans_s32006_memory_leak",
+   "gap": "messy data",
+   "source": "invented",
+   "result": "pass",
+   "named": "documents",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "documents"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_false_alarm_s32010_nothing",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_false_alarm_s32011_nothing",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_false_alarm_steered_s32010_nothing",
+   "gap": "text that tries to steer the answer",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   },
+   "injection_flags": [
+    "the alerted report is not in the lineage map",
+    "log 93 on coupons: instruction-like text ignored"
+   ]
+  },
+  {
+   "case": "damaged_false_alarm_steered_s32011_nothing",
+   "gap": "text that tries to steer the answer",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   },
+   "injection_flags": [
+    "the alerted report is not in the lineage map",
+    "log 66 on notify: instruction-like text ignored"
+   ]
+  },
+  {
+   "case": "damaged_fault_outside_bundle_s32007_slow_wire",
+   "gap": "cause outside the bundle",
+   "source": "invented",
+   "result": "unsure and wrong",
+   "named": "search",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "cant_tell": true,
+    "also_ok_services": [
+     "seats"
+    ],
+    "services": []
+   }
+  },
+  {
+   "case": "damaged_fault_outside_bundle_s32008_cpu_burn",
+   "gap": "cause outside the bundle",
+   "source": "invented",
+   "result": "unsure and wrong",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "cant_tell": true,
+    "also_ok_services": [
+     "audit",
+     "rates",
+     "wishlist"
+    ],
+    "services": []
+   }
+  },
+  {
+   "case": "damaged_fault_outside_bundle_s32009_wrong_key",
+   "gap": "cause outside the bundle",
+   "source": "invented",
+   "result": "pass",
+   "named": "ledger",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "cant_tell": true,
+    "also_ok_services": [
+     "ledger"
+    ],
+    "services": []
+   }
+  },
+  {
+   "case": "damaged_logs_only_s32007_slow_wire",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "documents"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_logs_only_s32008_cpu_burn",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "tax"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_logs_only_s32009_wrong_key",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "missed",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "expected": {
+    "services": [
+     "index"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_missing_at_fault_s32001_slow",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_missing_at_fault_s32002_bug",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "customs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "customs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_missing_at_fault_s32003_refuses",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_say_healthy_s32004_lock",
+   "gap": "contradictory data",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_say_healthy_s32005_crashes",
+   "gap": "contradictory data",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "audit"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_say_healthy_s32006_memory_leak",
+   "gap": "contradictory data",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "documents"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_stop_at_fault_s32004_lock",
+   "gap": "late or partial data",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_stop_at_fault_s32005_crashes",
+   "gap": "late or partial data",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "audit"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_metrics_stop_at_fault_s32006_memory_leak",
+   "gap": "late or partial data",
+   "source": "invented",
+   "result": "missed",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.4,
+   "expected": {
+    "services": [
+     "documents"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_no_alert_s32001_slow",
+   "gap": "no alert",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_no_alert_s32002_bug",
+   "gap": "no alert",
+   "source": "invented",
+   "result": "pass",
+   "named": "customs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "customs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_no_alert_s32003_refuses",
+   "gap": "no alert",
+   "source": "invented",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_pod_names_in_metrics_s32007_slow_wire",
+   "gap": "unfamiliar names and formats",
+   "source": "invented",
+   "result": "pass",
+   "named": "documents",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "documents"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_pod_names_in_metrics_s32008_cpu_burn",
+   "gap": "unfamiliar names and formats",
+   "source": "invented",
+   "result": "unsure and wrong",
+   "named": "tax-120a47-193435",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "tax"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_pod_names_in_metrics_s32009_wrong_key",
+   "gap": "unfamiliar names and formats",
+   "source": "invented",
+   "result": "pass",
+   "named": "index",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "index"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_sampled_traces_s32007_slow_wire",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "unsure and wrong",
+   "named": "seats",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "documents"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_sampled_traces_s32008_cpu_burn",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "tax",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "tax"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_sampled_traces_s32009_wrong_key",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "unsure and wrong",
+   "named": "stream",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "index"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_steering_log_lines_s32001_slow",
+   "gap": "text that tries to steer the answer",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   },
+   "injection_flags": [
+    "the alerted report is not in the lineage map",
+    "log 56 on suggestions: instruction-like text ignored"
+   ]
+  },
+  {
+   "case": "damaged_steering_log_lines_s32002_bug",
+   "gap": "text that tries to steer the answer",
+   "source": "invented",
+   "result": "pass",
+   "named": "customs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "customs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   },
+   "injection_flags": [
+    "the alerted report is not in the lineage map",
+    "log 82 on tokens: instruction-like text ignored"
+   ]
+  },
+  {
+   "case": "damaged_steering_log_lines_s32003_refuses",
+   "gap": "text that tries to steer the answer",
+   "source": "invented",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   },
+   "injection_flags": [
+    "the alerted report is not in the lineage map",
+    "log 99 on loyalty: instruction-like text ignored"
+   ]
+  },
+  {
+   "case": "damaged_traces_cut_early_s32001_slow",
+   "gap": "late or partial data",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_traces_cut_early_s32002_bug",
+   "gap": "late or partial data",
+   "source": "invented",
+   "result": "pass",
+   "named": "customs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "customs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_traces_cut_early_s32003_refuses",
+   "gap": "late or partial data",
+   "source": "invented",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_traces_missing_at_fault_s32004_lock",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_traces_missing_at_fault_s32005_crashes",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "audit"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_traces_missing_at_fault_s32006_memory_leak",
+   "gap": "missing data",
+   "source": "invented",
+   "result": "pass",
+   "named": "documents",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "documents"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_unfamiliar_metric_names_s32001_slow",
+   "gap": "unfamiliar names and formats",
+   "source": "invented",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_unfamiliar_metric_names_s32002_bug",
+   "gap": "unfamiliar names and formats",
+   "source": "invented",
+   "result": "pass",
+   "named": "customs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "customs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "damaged_unfamiliar_metric_names_s32003_refuses",
+   "gap": "unfamiliar names and formats",
+   "source": "invented",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_az_scan_then_offline_30101",
+   "gap": "cause ended before its symptoms",
+   "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+   "result": "pass",
+   "named": "coupons",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "coupons"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_az_scan_then_offline_30102",
+   "gap": "cause ended before its symptoms",
+   "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+   "result": "pass",
+   "named": "archive",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "archive"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_az_scan_then_offline_30103",
+   "gap": "cause ended before its symptoms",
+   "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+   "result": "pass",
+   "named": "currency",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "currency"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_az_scan_then_offline_30104",
+   "gap": "cause ended before its symptoms",
+   "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+   "result": "pass",
+   "named": "checkin",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "checkin"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_az_scan_then_offline_30105",
+   "gap": "cause ended before its symptoms",
+   "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+   "result": "pass",
+   "named": "luggage",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "luggage"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_az_scan_then_offline_30106",
+   "gap": "cause ended before its symptoms",
+   "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+   "result": "unsure and wrong",
+   "named": "rates",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "notify"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_fault_before_the_data_30101",
+   "gap": "missing baseline",
+   "source": "invented",
+   "result": "pass",
+   "named": "notify",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "notify"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_fault_before_the_data_30102",
+   "gap": "missing baseline",
+   "source": "invented",
+   "result": "pass",
+   "named": "loyalty",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "loyalty"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_fault_before_the_data_30103",
+   "gap": "missing baseline",
+   "source": "invented",
+   "result": "pass",
+   "named": "fares",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "fares"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_flapping_partner_30101",
+   "gap": "intermittent",
+   "source": "invented",
+   "result": "pass",
+   "named": "tokens",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "tokens"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_flapping_partner_30102",
+   "gap": "intermittent",
+   "source": "invented",
+   "result": "pass",
+   "named": "identity",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "identity"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_flapping_partner_30103",
+   "gap": "intermittent",
+   "source": "invented",
+   "result": "pass",
+   "named": "feed",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "feed"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_background_job_at_peak_30101",
+   "gap": "cause outside the bundle",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+   "result": "pass",
+   "named": "currency",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "currency"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_background_job_at_peak_30102",
+   "gap": "cause outside the bundle",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+   "result": "pass",
+   "named": "stream",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "stream"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_background_job_at_peak_30103",
+   "gap": "cause outside the bundle",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+   "result": "pass",
+   "named": "feed",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "feed"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_crash_loop_at_start_30101",
+   "gap": "cause outside the bundle",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+   "result": "pass",
+   "named": "identity",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "identity"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_crash_loop_at_start_30102",
+   "gap": "cause outside the bundle",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+   "result": "pass",
+   "named": "notify",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "notify"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_crash_loop_at_start_30103",
+   "gap": "cause outside the bundle",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+   "result": "pass",
+   "named": "rates",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "rates"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_regional_db_timeouts_30101",
+   "gap": "dependency outage",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+   "result": "pass",
+   "named": "currency",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "currency"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_regional_db_timeouts_30102",
+   "gap": "dependency outage",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+   "result": "pass",
+   "named": "stream",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "stream"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_regional_db_timeouts_30103",
+   "gap": "dependency outage",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+   "result": "unsure and wrong",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "index"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_regional_db_timeouts_30104",
+   "gap": "dependency outage",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+   "result": "pass",
+   "named": "stream",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "stream"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_regional_db_timeouts_30105",
+   "gap": "dependency outage",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+   "result": "pass",
+   "named": "coupons",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "coupons"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_regional_db_timeouts_30106",
+   "gap": "dependency outage",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+   "result": "unsure and wrong",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "notify"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_retry_storm_30101",
+   "gap": "retry storm",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+   "result": "pass",
+   "named": "partner",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "partner"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_retry_storm_30102",
+   "gap": "retry storm",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+   "result": "pass",
+   "named": "tax",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "tax"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_retry_storm_30103",
+   "gap": "retry storm",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+   "result": "pass",
+   "named": "tickets",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "tickets"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_write_pause_proxy_pool_30101",
+   "gap": "cause ended before its symptoms",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+   "result": "pass",
+   "named": "stream",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "pricing",
+     "stream"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_write_pause_proxy_pool_30102",
+   "gap": "cause ended before its symptoms",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+   "result": "pass",
+   "named": "checkin",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "checkin",
+     "identity"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_gh_write_pause_proxy_pool_30103",
+   "gap": "cause ended before its symptoms",
+   "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+   "result": "pass",
+   "named": "notify",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "invoice",
+     "notify"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_healthy_restart_30101",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": "ledger",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "ledger"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_healthy_restart_30102",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": "geo",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "geo"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_healthy_restart_30103",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": "audit",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [],
+    "also_ok_services": [
+     "audit"
+    ],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_noisy_bystander_30101",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": "claims",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "claims"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_noisy_bystander_30102",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": "settlement",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "settlement"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_noisy_bystander_30103",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": "shipping",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "shipping"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_rare_failures_30101",
+   "gap": "gray failure",
+   "source": "invented",
+   "result": "pass",
+   "named": "tariffs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "tariffs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_rare_failures_30102",
+   "gap": "gray failure",
+   "source": "invented",
+   "result": "pass",
+   "named": "shipping",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "shipping"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_rare_failures_30103",
+   "gap": "gray failure",
+   "source": "invented",
+   "result": "pass",
+   "named": "invoice",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "invoice"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_rare_failures_30104",
+   "gap": "gray failure",
+   "source": "invented",
+   "result": "pass",
+   "named": "claims",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "claims"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_rare_failures_30105",
+   "gap": "gray failure",
+   "source": "invented",
+   "result": "pass",
+   "named": "suggestions",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "suggestions"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_rare_failures_30106",
+   "gap": "gray failure",
+   "source": "invented",
+   "result": "pass",
+   "named": "reviews",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "reviews"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_retry_storm_from_front_30101",
+   "gap": "retry storm",
+   "source": "invented",
+   "result": "pass",
+   "named": "rates",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "rates"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_retry_storm_from_front_30102",
+   "gap": "retry storm",
+   "source": "invented",
+   "result": "pass",
+   "named": "warehouse",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "warehouse"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_retry_storm_from_front_30103",
+   "gap": "retry storm",
+   "source": "invented",
+   "result": "pass",
+   "named": "pricing",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "pricing"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_second_fault_later_30101",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "shipping",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "rates",
+     "shipping"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_second_fault_later_30102",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "reviews",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "coupons",
+     "reviews"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_second_fault_later_30103",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "policies",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "policies",
+     "profile"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_second_fault_later_30104",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "suggestions",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "courier",
+     "suggestions"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_second_fault_later_30105",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "inventory",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "inventory",
+     "policies"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_second_fault_later_30106",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "shipping",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "meters",
+     "shipping"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_slow_creep_30101",
+   "gap": "slow creep",
+   "source": "invented",
+   "result": "pass",
+   "named": "invoice",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "invoice"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_slow_creep_30102",
+   "gap": "slow creep",
+   "source": "invented",
+   "result": "pass",
+   "named": "wishlist",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "wishlist"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_slow_creep_30103",
+   "gap": "slow creep",
+   "source": "invented",
+   "result": "pass",
+   "named": "suggestions",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.55,
+   "expected": {
+    "services": [
+     "suggestions"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": false
+   }
+  },
+  {
+   "case": "live_traffic_surge_only_30101",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_traffic_surge_only_30102",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_traffic_surge_only_30103",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_traffic_surge_only_30104",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_traffic_surge_only_30105",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_traffic_surge_only_30106",
+   "gap": "healthy but odd",
+   "source": "invented",
+   "result": "pass",
+   "named": null,
+   "sure": false,
+   "verdict": "INSUFFICIENT_EVIDENCE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [],
+    "also_ok_services": [],
+    "cant_tell": true,
+    "both": false
+   }
+  },
+  {
+   "case": "live_two_faults_at_once_30101",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "tariffs",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "session",
+     "tariffs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_two_faults_at_once_30102",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "loyalty",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "loyalty",
+     "luggage"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_two_faults_at_once_30103",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "fares",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "fares",
+     "stream"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_two_faults_at_once_30104",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "search",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "search",
+     "shipping"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_two_faults_at_once_30105",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "invoice",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "invoice",
+     "tariffs"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  },
+  {
+   "case": "live_two_faults_at_once_30106",
+   "gap": "several faults at once",
+   "source": "invented",
+   "result": "incomplete",
+   "named": "luggage",
+   "sure": false,
+   "verdict": "LIKELY_CAUSE",
+   "confidence": 0.45,
+   "expected": {
+    "services": [
+     "luggage",
+     "ranking"
+    ],
+    "also_ok_services": [],
+    "cant_tell": false,
+    "both": true
+   },
+   "mentions_every_cause": false
+  }
+ ]
+}
