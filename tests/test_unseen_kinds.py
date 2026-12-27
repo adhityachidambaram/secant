@@ -112,15 +112,3 @@ def test_secant_s_own_fix_first_and_the_team_s_template_only_where_the_court_has
     used = chosen_remedy(escalate, template)
     assert used.proposed_change == template.proposed_change and used.only_if.startswith("The evidence does not settle") and "logs" in used.only_if
     assert chosen_remedy(escalate, None) is None
-
-
-def test_a_service_that_asks_others_more_per_request_than_before_is_found():
-    from secant_court.paths import Span, asks_more
-    spans = []
-    for i in range(40):
-        t, twice = float(i), i >= 20  # from the 20th request on, front asks its callee twice
-        spans.append(Span(f"t{i}", "front", t, 0.05, id=f"a{i}"))
-        for k in range(2 if twice else 1):
-            spans.append(Span(f"t{i}", "store", t + 0.01 + 0.015 * k, 0.01, id=f"b{i}{k}", parent=f"a{i}"))
-    assert asks_more(spans, 20.0) == {"front": 2.0}
-    assert asks_more([s for s in spans if s.start < 20 or s.service == "front" or s.id.endswith("0")], 20.0) == {}

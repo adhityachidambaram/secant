@@ -248,31 +248,6 @@ def calls_between(spans: Iterable[Span]) -> list[tuple[str, str, int]]:
     return sorted(((a, b, n) for (a, b), n in found.items() if n >= ENOUGH and a != b), key=lambda x: (-x[2], x[0], x[1]))
 
 
-ASKS_MORE = 1.5  # calls to others per request: half as many again as before
-
-
-def asks_more(spans: Iterable[Span], since: float) -> dict[str, float]:
-    """The services that, for each request they serve, now ask others clearly more often than before (a retry loop, a change that asks everybody):
-    the extra load on their callees starts with them. Each with how many times more."""
-    traces: dict[str, list[Span]] = defaultdict(list)
-    for s in spans:
-        traces[s.trace].append(s)
-    ordered = [sorted(found, key=lambda s: (s.start, -s.seconds)) for found in traces.values()]
-    earlier, later = [t for t in ordered if t[0].start < since], [t for t in ordered if t[0].start >= since]
-    if len(earlier) < ENOUGH or len(later) < ENOUGH:
-        return {}
-    calls = Counter((s.service, c.service) for s, asked in _walk(earlier, Counter()) for c in asked)
-    calls = Counter({pair: n for pair, n in calls.items() if n >= ENOUGH})
-    per = lambda walked: {n: [len(asked) for s, asked in walked if s.service == n] for n in {s.service for s, _ in walked}}
-    before, after = per(_walk(earlier, calls)), per(_walk(later, calls))
-    found = {}
-    for n, now in after.items():
-        was = before.get(n, [])
-        if len(was) >= ENOUGH and len(now) >= ENOUGH and (b := sum(was) / len(was)) > 0 and (a := sum(now) / len(now)) >= ASKS_MORE * b:
-            found[n] = round(a / b, 2)
-    return found
-
-
 def tells(paths: dict[str, Path] | None) -> bool:
     """Is there anything in the requests that points somewhere?"""
     return any(max(p.gained, p.late, p.begins, p.missing, p.cut) >= 1 / 3 for p in (paths or {}).values())

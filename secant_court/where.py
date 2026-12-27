@@ -8,7 +8,7 @@ from guardrails.injection_guard import is_injection
 
 from .case import SUPPORTS, Case, Suspect
 from .decide import BELOW_MEDIUM, LEAD, Finding
-from .paths import Path, asks_more, follow
+from .paths import Path, follow
 from .said import Said, listen
 from .telemetry import LEAD_SECONDS, Reading, rank, seconds, split_name
 
@@ -46,43 +46,14 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
     shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
-    agree = None if shows or not out else _agrees(case, out[0].node, started, seconds(str(fired)))
-    more = {} if shows or agree or not out else asks_more(b.spans, started)
-    asker = next(iter(more)) if len(more) == 1 and f"service:{next(iter(more))}" in case.suspects else None
-    if asker:  # one service alone now asks others more per request than before: the extra load starts there
-        lead = case.suspects[f"service:{asker}"]
-    shows = shows or agree is not None or asker is not None
-    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear and not agree and not asker else BELOW_MEDIUM - 0.05 * (not out),
+    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear else BELOW_MEDIUM - 0.05 * (not out),
                       missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
-    if asker:
-        finding.open_reasons.append(f"named because {asker} alone now asks others {more[asker]} times as often per request as before, so the extra load starts there; "
-                                    "the readings alone would not name it, so it is not certain")
-    if agree:
-        finding.open_reasons.append(f"named because two separate checks agree: {agree.node}'s {agree.measure} was the first reading of any service to leave its usual range, "
-                                    f"and the evidence ranks {agree.node} first; neither alone would name it, so it is not certain")
     if lead and not shows:
         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
     if case.places:
         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
     finding.open_reasons.append("no recorded change, so the place is known and the reason is not")
     return finding, [r.node for r in order]
-
-
-AGREE_WITHIN = 30  # seconds: the first reading out of range counts only around the incident, not from an older trouble earlier in the file
-
-
-def _agrees(case: Case, node: str, started: float, fired: float):
-    """The Phase 3 detector's first alarm, when it is at the service the evidence ranks first, around the time of the incident.
-    Two separate checks pointing at one service: the detector reads only the readings, with limits learned from healthy systems, the ranking weighs every sign."""
-    from .detect import from_csv
-    file = case.b.path / "telemetry.csv"
-    try:
-        alarm = from_csv(file.read_text(encoding="utf-8")) if file.exists() else None
-    except (OSError, ValueError):
-        return None
-    if alarm is None or alarm.node != node or not started - AGREE_WITHIN <= alarm.at <= fired + AGREE_WITHIN:
-        return None
-    return alarm
 
 
 def _listen(case: Case, started: float) -> dict[str, Said]:
