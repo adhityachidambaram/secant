@@ -463,7 +463,18 @@ export interface AuditLine {
 
 export interface AuditPage {
   first_broken_line: number | null;
+  found: number;
+  people: string[];
+  actions: string[];
   lines: AuditLine[];
+}
+
+export interface AuditAsked {
+  words?: string;
+  who?: string;
+  action?: string;
+  since?: string;
+  until?: string;
 }
 
 export interface Health {

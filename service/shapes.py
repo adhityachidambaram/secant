@@ -460,6 +460,9 @@ class AuditLine(BaseModel):
 
 class AuditPage(BaseModel):
     first_broken_line: int | None = Field(description="the first line whose seal does not fit; null when the log is whole")
+    found: int = Field(description="how many lines of the whole log fit what was asked")
+    people: list[str] = Field(description="everybody who is named as the one who did something")
+    actions: list[str] = Field(description="every kind of thing the log holds")
     lines: list[AuditLine]
 
 

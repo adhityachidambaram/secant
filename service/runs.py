@@ -41,6 +41,7 @@ log = logging.getLogger("secant.service")
 ITSELF = "secant"
 CUT_OFF = "the service stopped while this was running; start it again"
 TRIES = 3
+MOST_WAITING = 50  # more than this would make everybody wait for an hour and hide that something floods the service
 _CHECKABLE_AFTER = ("approved", "fixed", "not_fixed")
 _AFTER = {FIXED: "fixed", NOT_FIXED: "not_fixed"}
 
@@ -91,6 +92,8 @@ class Runner:
                 project = con.execute("SELECT name FROM projects WHERE id = ?", [project_id]).fetchone()
                 if project is None:
                     raise Refused(404, "no such project")
+                if con.execute("SELECT COUNT(*) FROM runs WHERE state = 'queued'").fetchone()[0] >= MOST_WAITING:
+                    raise Refused(429, f"{MOST_WAITING} investigations are waiting already; try again when some have ended")
                 run_id = con.execute("INSERT INTO runs (kind, project_id, incident_id, day, started_by, created_at) VALUES (?, ?, ?, ?, ?, ?)",
                                      [kind, project_id, incident, day, person and person.id, now()]).lastrowid
                 self.audit.add(con, person.name if person else ITSELF, f"{kind} started", incident or project["name"], run=run_id, day=day)

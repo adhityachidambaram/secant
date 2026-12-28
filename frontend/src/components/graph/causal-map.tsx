@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { type CausalGraph, TALL, WIDE, reach } from "@/lib/graph";
 import { Box, type BoxNode, Path, type PathEdge, Tips } from "./nodes";
 
-const nodeTypes = { box: Box }, edgeTypes = { path: Path }, FIT = { padding: "22px", maxZoom: 1.1 } as const;
+const nodeTypes = { box: Box }, edgeTypes = { path: Path }, SPOKEN = { "node.a11yDescription.default": "Press enter to see what is known about this box. Nothing here can be moved or removed.", "edge.a11yDescription.default": "What one box hands to another." }, FIT = { padding: "22px", maxZoom: 1.1 } as const;
 interface Props { graph: CausalGraph; selected: string | null; onSelect: (id: string | null) => void; children: ReactNode }
 
 export function CausalMap({ graph, selected, onSelect, children }: Props) {
@@ -35,11 +35,11 @@ function Canvas({ graph, selected, onSelect }: Omit<Props, "children">) {
     const fit = () => void flow.fitView(FIT), late = setTimeout(fit, 40);
     window.addEventListener("resize", fit);
     return () => { clearTimeout(late); window.removeEventListener("resize", fit); };
-  }, [flow, graph]);
+  }, [flow, graph.width, graph.height]); // a step in time leaves the view where it is
   return (
     <>
       <Tips />
-      <ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodeClick={(_, n) => onSelect(n.id === selected ? null : n.id)} onPaneClick={() => onSelect(null)} onNodesChange={(changes) => { for (const c of changes) if (c.type === "select" && c.selected && c.id !== selected) onSelect(c.id); }}
+      <ReactFlow ariaLabelConfig={SPOKEN} nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onNodeClick={(_, n) => onSelect(n.id === selected ? null : n.id)} onPaneClick={() => onSelect(null)} onNodesChange={(changes) => { for (const c of changes) if (c.type === "select" && c.selected && c.id !== selected) onSelect(c.id); }}
         nodesDraggable={false} nodesConnectable={false} edgesFocusable={false} zoomOnScroll={false} panOnScroll={false} preventScrolling={false} minZoom={0.3} maxZoom={1.8} fitView fitViewOptions={FIT} />
     </>
   );

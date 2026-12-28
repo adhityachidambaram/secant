@@ -1,5 +1,5 @@
 // Every request the console makes to the service. tests/test_web.py compares this list with the API itself.
-import type { Asset, AssetKind, AuditPage, Benchmarks, Breakdown, Courses, Decided, DecisionKind, Desk, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, LinkKind, Me, MoreBenchmarks, NewKey, Notes, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, ServerSignal, Status, TakenFile, User, Without } from "../types/api.ts";
+import type { Asset, AssetKind, AuditAsked, AuditPage, Benchmarks, Breakdown, Courses, Decided, DecisionKind, Desk, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, LinkKind, Me, MoreBenchmarks, NewKey, Notes, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, ServerSignal, Status, TakenFile, User, Without } from "../types/api.ts";
 
 let csrf = "";
 let onSignedOut: () => void = () => {};
@@ -97,7 +97,7 @@ export const api = {
   askWithout: (id: string, version: number) => send<Without>("POST", `/api/incidents/${safe(id)}/without?version=${version}`, {}),
   moreBenchmarks: () => get<MoreBenchmarks>("/api/benchmarks/more"),
   benchmarks: () => get<Benchmarks>("/api/benchmarks"),
-  audit: (before?: number) => get<AuditPage>("/api/audit", { before, limit: 100 }),
+  audit: (asked: AuditAsked, before?: number) => get<AuditPage>("/api/audit", { ...asked, before, limit: 100 }),
   health: () => get<Health>("/api/health"),
 };
 

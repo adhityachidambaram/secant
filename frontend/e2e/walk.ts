@@ -155,6 +155,12 @@ async function story(): Promise<void> {
     await page.waitForTimeout(250);
     must((await place()) !== before, "zooming in changes nothing");
     await button(page, "Show the whole graph").click();
+    const time = page.getByLabel("Step through time");
+    await time.press("Home");
+    await sees(page, "A box counts once its step has ended");
+    must((await boxes.count()) > 0 && (await page.locator(".react-flow__node", { hasText: "Had not run yet" }).count()) > 0, "at the first moment every step has run already");
+    await time.press("End");
+    await sees(page, "The whole picture, with everything that is known today.");
     await sound(page, "Causal Graph");
     await walk.picture(page, "causal-graph", true);
   });
@@ -517,6 +523,13 @@ async function people(): Promise<void> {
     await link(p, "Audit log").click();
     await sees(p, "Every line is sealed with the one before it, and all seals fit.");
     await sees(p, "walk guest");
+    await p.getByLabel("Words").fill("no such words anywhere");
+    await button(p, "Search").click();
+    await sees(p, "No line fits");
+    await button(p, "Show the whole log").click();
+    await p.getByLabel("What", { exact: true }).selectOption("account created");
+    await sees(p, "found.");
+    await button(p, "Clear").click();
     await sound(p, "Audit log");
     await walk.picture(p, "audit");
     await button(p, "Show older lines").click({ timeout: 1500 }).catch(() => undefined);

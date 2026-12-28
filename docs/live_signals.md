@@ -57,3 +57,36 @@ Measured on made-up servers: busy days, quiet nights, noise, short spikes, and a
 - **Not measured:** real servers over days, and people's opinion of the signals.
 
 Again: `python -m bench.signals --seed 20270418 --servers 60`, then `python -m bench.signals --write`
+
+## How many servers one service carries
+
+Every server sends its 13 measures every 10 seconds, five people have the pages open, and one incident is investigated meanwhile. Nothing was refused.
+
+<!-- measured load -->
+
+| Servers | Readings a second | A collector waits | A page waits | Investigation meanwhile | Processor | Memory |
+|---|---|---|---|---|---|---|
+| 5 | 6 | 7 ms, 95 in 100 under 9, slowest 12 | 6 ms, 95 in 100 under 17, slowest 78 | 3.2 s | 18% of one core | 124 MB |
+| 20 | 26 | 8 ms, 95 in 100 under 11, slowest 15 | 5 ms, 95 in 100 under 20, slowest 196 | 3.3 s | 27% of one core | 133 MB |
+| 50 | 65 | 8 ms, 95 in 100 under 31, slowest 1,343 | 6 ms, 95 in 100 under 82, slowest 651 | 3.7 s | 60% of one core | 152 MB |
+
+<!-- end -->
+
+Then the service was killed without a warning and started again, and every collector sent its last five minutes in the same moment:
+
+<!-- measured load-killed -->
+
+| Servers | Answers again after | Readings it had said were safe | Everybody catches up at once |
+|---|---|---|---|
+| 5 | 0.7 s | 5 of 5 still there | 1,950 of 1,950 readings in 0.1 s |
+| 20 | 0.7 s | 20 of 20 still there | 7,800 of 7,800 readings in 0.2 s |
+| 50 | 0.9 s | 50 of 50 still there | 19,500 of 19,500 readings in 0.7 s |
+
+<!-- end -->
+
+- **On one computer:** the service, the servers it was sent readings by and the people all ran on the same 4 cores. Over a real network it takes longer.
+- **A day of readings** was there at the start. The questions the pages ask don't get slower with more days: they go straight to one server and one measure.
+- **A power cut** wasn't tried. It can cost the last moments before it, a killed program can't.
+- **Not measured:** more than 50 servers, and more than a few minutes.
+
+Again: `python -m bench.load`, then `python -m bench.load --write`

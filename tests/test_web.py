@@ -38,7 +38,7 @@ console.log(JSON.stringify({ seen, names: Object.keys(api) }));
 """
 ARGS = dict(me=[], signIn=["ann", "secret"], signOut=[], changePassword=["old", "new"], users=[], addUser=[dict(name="ann", role="viewer", password="x")], changeUser=[3, dict(active=False)], projects=[], runs=["incident", 20], benchmarks=[],
             addProject=["shop/secant.yaml"], check=[1, "2026-12-21"], run=[1], incidents=["waiting"], incident=["shop-1", 2], evidence=["shop-1", "E1", 2, "ticket"], trace=["shop-1", 2],
-            startReview=["shop-1"], decide=["shop-1", dict(ticket="t", decision="approve", reason="fits", plan_hash="h")], verify=["shop-1"], search=["late file"], audit=[5], health=[],
+            startReview=["shop-1"], decide=["shop-1", dict(ticket="t", decision="approve", reason="fits", plan_hash="h")], verify=["shop-1"], search=["late file"], audit=[dict(words="shop", who="ida", action="owner set", since="2026-12-28T00:00:00Z", until="2026-12-29T00:00:00Z"), 5], health=[],
             examples=[], runExample=["full_03_sql_error"], upload=[[dict(path="alert.json", content="e30=")]],
             openIntake=[], handIn=["a1", "logs/app.log", "{}"], takeBack=["a1", "logs/app.log"], startIntake=["a1", "Orders stopped at 9."], breakdown=[1],
             assets=[], addAsset=[dict(name="web-1", kind="server", note="")], renewKey=[1], linkAsset=[1, [2]], retireAsset=[1], courses=[1, 6], serverSignals=[20], investigateSignal=[1], without=["a", 1], askWithout=["a", 1], moreBenchmarks=[],

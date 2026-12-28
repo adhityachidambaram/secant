@@ -36,6 +36,14 @@ def about(name: str) -> Measure:
     return MEASURES.get(name) or Measure(name.replace("-", " ").capitalize(), "", 0)
 
 
+# A week of one server is close to a million lines. These two jump from one name to the next instead of reading every line, and everything else asks
+# for one server and one measure at a time, so that no question gets slower as the days go by.
+_ASSETS = """WITH RECURSIVE a(id) AS (SELECT MIN(asset) FROM raw UNION ALL SELECT (SELECT MIN(asset) FROM raw WHERE asset > a.id) FROM a WHERE a.id IS NOT NULL)
+             SELECT id FROM a WHERE id IS NOT NULL"""
+_MEASURES = """WITH RECURSIVE m(name) AS (SELECT MIN(measure) FROM raw WHERE asset = :asset UNION ALL SELECT (SELECT MIN(measure) FROM raw WHERE asset = :asset AND measure > m.name) FROM m WHERE m.name IS NOT NULL)
+               SELECT name FROM m WHERE name IS NOT NULL"""
+
+
 class Readings:
     def __init__(self, file: Path) -> None:
         self.file = file
@@ -61,7 +69,7 @@ class Readings:
         rows = [(asset, m, at, v) for m, at, v in given if isfinite(at) and isfinite(v)]
         with self.open() as con:
             con.execute("BEGIN IMMEDIATE")
-            known = {r[0] for r in con.execute("SELECT DISTINCT measure FROM raw WHERE asset = ?", [asset])}
+            known = set(self._measures(con, asset))
             for m in dict.fromkeys(r[1] for r in rows):
                 if m not in known and len(known) < MOST_MEASURES:
                     known.add(m)
@@ -70,22 +78,27 @@ class Readings:
             con.execute("COMMIT")
         return len(rows)
 
+    @staticmethod
+    def _measures(con: sqlite3.Connection, asset: int) -> list[str]:
+        return [r[0] for r in con.execute(_MEASURES, dict(asset=asset))]
+
+    def _all(self, con: sqlite3.Connection) -> list[tuple[int, str]]:
+        return [(r[0], m) for r in con.execute(_ASSETS).fetchall() for m in self._measures(con, r[0])]
+
     def since(self, asset: int, start: float, end: float) -> dict[str, list[tuple[float, float]]]:
-        out: dict[str, list[tuple[float, float]]] = {}
         with self.open() as con:
-            for m, at, v in con.execute("SELECT measure, at, value FROM raw WHERE asset = ? AND at BETWEEN ? AND ? ORDER BY measure, at", [asset, start, end]):
-                out.setdefault(m, []).append((at, v))
-        return out
+            found = {m: con.execute("SELECT at, value FROM raw WHERE asset = ? AND measure = ? AND at BETWEEN ? AND ? ORDER BY at", [asset, m, start, end]).fetchall() for m in self._measures(con, asset)}
+        return {m: points for m, points in found.items() if points}
 
     def last(self, asset: int) -> float | None:
         with self.open() as con:
-            return con.execute("SELECT MAX(at) FROM raw WHERE asset = ?", [asset]).fetchone()[0]
+            return max((con.execute("SELECT MAX(at) FROM raw WHERE asset = ? AND measure = ?", [asset, m]).fetchone()[0] for m in self._measures(con, asset)), default=None)
 
     def latest(self) -> dict[int, dict[str, tuple[float, float]]]:
         """The newest reading of every measure of every server."""
         out: dict[int, dict[str, tuple[float, float]]] = {}
         with self.open() as con:
-            for asset, measure in con.execute("SELECT DISTINCT asset, measure FROM raw").fetchall():
+            for asset, measure in self._all(con):
                 out.setdefault(asset, {})[measure] = con.execute("SELECT at, value FROM raw WHERE asset = ? AND measure = ? ORDER BY at DESC LIMIT 1", [asset, measure]).fetchone()
         return out
 
@@ -102,10 +115,11 @@ class Readings:
         with self.open() as con:
             con.execute("BEGIN IMMEDIATE")
             held: dict[tuple, list[float]] = {}
-            for asset, m, hour, v in con.execute("SELECT asset, measure, CAST(at / 3600 AS INTEGER), value FROM raw WHERE at >= ? AND at < ?", [(this_hour - 3) * HOUR, this_hour * HOUR]):
-                held.setdefault((asset, m, hour), []).append(v)
+            for asset, m in self._all(con):
+                for hour, v in con.execute("SELECT CAST(at / 3600 AS INTEGER), value FROM raw WHERE asset = ? AND measure = ? AND at >= ? AND at < ?", [asset, m, (this_hour - 3) * HOUR, this_hour * HOUR]):
+                    held.setdefault((asset, m, hour), []).append(v)
+                con.execute("DELETE FROM raw WHERE asset = ? AND measure = ? AND at < ?", [asset, m, now - RAW_SECONDS])
             con.executemany("INSERT OR REPLACE INTO hourly VALUES (?, ?, ?, ?, ?, ?, ?)", [(*key, len(vs), nine_in_ten(vs)[0], statistics.fmean(vs), nine_in_ten(vs)[1]) for key, vs in held.items()])
-            con.execute("DELETE FROM raw WHERE at < ?", [now - RAW_SECONDS])
             con.execute("DELETE FROM hourly WHERE hour < ?", [int((now - HOURLY_SECONDS) // HOUR)])
             con.execute("COMMIT")
 

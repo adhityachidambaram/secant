@@ -9,7 +9,7 @@ import os
 import secrets
 import sqlite3
 from dataclasses import dataclass
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from .database import now
@@ -117,3 +117,25 @@ class AuditLog:
                 return number
             previous = row["seal"]
         return None
+
+
+def find_lines(con: sqlite3.Connection, before: int | None = None, limit: int = 100, words: str = "", who: str = "", action: str = "", since: datetime | None = None, until: datetime | None = None) -> dict:
+    """The lines that hold every word asked for, by this person, of this kind, in this time, the newest first. The words are looked for as they are, never as a pattern."""
+    fits, given = ["1 = 1"], []
+    for word in words.split()[:8]:
+        fits.append("(instr(lower(actor || ' ' || action || ' ' || object || ' ' || detail), lower(?)) OR instr(detail, ?))")
+        given += [word, json.dumps(word)[1:-1]]  # details are kept as JSON, where é is written \u00e9
+    for column, value in (("actor = ?", who), ("action = ?", action), ("at >= ?", since and _stamp(since)), ("at < ?", until and _stamp(until))):
+        if value:
+            fits.append(column)
+            given.append(value)
+    where = " AND ".join(fits)
+    rows = con.execute(f"SELECT id, at, actor, action, object, detail FROM audit WHERE {where} AND (? IS NULL OR id < ?) ORDER BY id DESC LIMIT ?", [*given, before, before, limit]).fetchall()
+    return dict(found=con.execute(f"SELECT COUNT(*) FROM audit WHERE {where}", given).fetchone()[0], people=[r[0] for r in con.execute("SELECT DISTINCT actor FROM audit ORDER BY actor COLLATE NOCASE")],
+                actions=[r[0] for r in con.execute("SELECT DISTINCT action FROM audit ORDER BY action COLLATE NOCASE")],
+                lines=[dict(r, detail=json.loads(r["detail"])) for r in rows])
+
+
+def _stamp(at: datetime) -> str:
+    """As the log writes its times: UTC, to the millisecond. A time without a zone is taken as UTC."""
+    return (at.replace(tzinfo=timezone.utc) if at.tzinfo is None else at.astimezone(timezone.utc)).isoformat(timespec="milliseconds")

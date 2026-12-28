@@ -83,7 +83,7 @@ An admin hands out rights and so can't use the strongest one.
 | GET | `/api/knowledge` | read | Search playbooks and decided incidents. `q`, `limit` |
 | GET | `/api/benchmarks` | read | What was measured, from `docs/results/summary.json` |
 | GET | `/api/benchmarks/more` | read | Versions of the engine, ways to notice, speed, language models and the live detector, from the other files in `docs/results/` |
-| GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `before`, `limit` |
+| GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `words` (all of them must be in the line), `who`, `action`, `since`, `until`, `before`, `limit` |
 | GET | `/api/health` | nothing | Is it up, database version, scope level, runs waiting |
 
 ## Handing in large files

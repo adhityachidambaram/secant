@@ -142,7 +142,11 @@ def tables(found: dict) -> dict[str, str]:
 
 
 def filled(page: str, found: dict) -> str:
-    for name, table in tables(found).items():
+    return put(page, tables(found))
+
+
+def put(page: str, made: dict[str, str]) -> str:
+    for name, table in made.items():
         page = re.sub(rf"(<!-- measured {name} -->\n).*?(<!-- end -->)", lambda m, table=table: f"{m.group(1)}\n{table}\n\n{m.group(2)}", page, count=1, flags=re.S)
     return page
 

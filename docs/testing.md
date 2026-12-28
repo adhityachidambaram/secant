@@ -49,6 +49,8 @@ npm run e2e                         # a browser walks through every page against
 | Learned part | `test_bench.py`; held-out families in `bench/train_belief.py` |
 | Security | `test_readonly.py`, `test_injection.py`, `test_service.py`; group `hostile` in the benchmark |
 | Broken parts on purpose | `test_agent_safety.py`, `test_evidence_removal.py`, `test_no_ledger.py` |
+| Every page with real answers | `test_pages.py`: a service runs, one incident is investigated, and each page of the console is drawn with its answers in Node. A page that breaks is found; one that only looks wrong needs a browser |
+| Load and recovery | `test_load.py`: many at once, a service that is killed, odd requests to every route; `bench/load.py` with more servers, results in [live_signals.md](live_signals.md#how-many-servers-one-service-carries) |
 | End to end | `test_service.py`: from a broken night to a checked fix |
 | Speed | `bench/scale.py`; results in [benchmarks.md](benchmarks.md#large-platforms) |
 

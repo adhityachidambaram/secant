@@ -10,6 +10,7 @@ import sqlite3
 import time
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 from typing import Annotated
 from urllib.parse import urlsplit
@@ -32,7 +33,7 @@ from .database import Database, now
 from .intake import LARGEST_FILE, MOST_BYTES, Intakes
 from .readings import Readings
 from .runs import Runner
-from .security import MAY, AuditLog, Denied, Person, digest, hash_password, password_fits, person_of, sign_in, too_many_failures
+from .security import MAY, AuditLog, Denied, Person, digest, find_lines, hash_password, password_fits, person_of, sign_in, too_many_failures
 from .settings import Settings
 from .watching import Watch
 from .without import Without
@@ -504,10 +505,10 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
         return measured.more()
 
     @app.get("/api/audit", response_model=shapes.AuditPage, tags=["audit"], summary="Who did what, and whether the log is whole")
-    def read_audit(_: Manager, before: Annotated[int | None, Query(ge=1)] = None, limit: Annotated[int, Query(ge=1, le=500)] = 100) -> dict:
+    def read_audit(_: Manager, before: Annotated[int | None, Query(ge=1)] = None, limit: Annotated[int, Query(ge=1, le=500)] = 100, words: Annotated[str, Query(max_length=100)] = "",
+                   who: Annotated[str, Query(max_length=80)] = "", action: Annotated[str, Query(max_length=80)] = "", since: datetime | None = None, until: datetime | None = None) -> dict:
         with db.read() as con:
-            rows = con.execute("SELECT * FROM audit WHERE ? IS NULL OR id < ? ORDER BY id DESC LIMIT ?", [before, before, limit]).fetchall()
-            return dict(first_broken_line=audit.first_broken_line(con), lines=[dict(r, detail=json.loads(r["detail"])) for r in rows])
+            return dict(first_broken_line=audit.first_broken_line(con), **find_lines(con, before, limit, words, who, action, since, until))
 
     @app.get("/api/health", response_model=shapes.Health, tags=["audit"], summary="Is the service up")
     def health() -> dict:
@@ -566,3 +567,4 @@ def _name_problems(app: FastAPI) -> None:
     app.add_exception_handler(ProjectError, lambda r, e: answer(422, str(e), r))
     app.add_exception_handler(HTTPException, lambda r, e: answer(e.status_code, str(e.detail), r))
     app.add_exception_handler(RequestValidationError, lambda r, e: answer(422, "; ".join(f"{'.'.join(map(str, x['loc'][1:])) or 'body'}: {x['msg']}" for x in e.errors()), r))
+    app.add_exception_handler(OverflowError, lambda r, e: answer(422, "a number in this request is larger than anything here", r))  # SQLite counts to 2**63
