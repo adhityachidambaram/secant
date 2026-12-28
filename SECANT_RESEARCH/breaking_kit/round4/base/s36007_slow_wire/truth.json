@@ -1,0 +1,171 @@
+{
+ "run": "s36007_slow_wire",
+ "kind": "slow_wire",
+ "seed": 36007,
+ "part": "cloud test 9",
+ "node": "archive",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.1388577506111882,
+  "lost": 0.11813598179838247
+ },
+ "system": {
+  "names": [
+   "seats",
+   "returns",
+   "archive",
+   "currency",
+   "settlement",
+   "pricing",
+   "tariffs",
+   "meters"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     3
+    ]
+   ],
+   "archive": [
+    [
+     "meters",
+     0.6,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "meters",
+     0.6,
+     2
+    ]
+   ],
+   "settlement": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [],
+   "meters": []
+  },
+  "roles": {
+   "seats": "front",
+   "returns": "middle",
+   "archive": "middle",
+   "currency": "middle",
+   "settlement": "middle",
+   "pricing": "middle",
+   "tariffs": "store",
+   "meters": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.32,
+ "fault_on": 1798407781.187,
+ "fault_off": 1798407797.187,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

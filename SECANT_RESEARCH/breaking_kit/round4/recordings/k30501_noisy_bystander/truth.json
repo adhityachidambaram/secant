@@ -1,0 +1,202 @@
+{
+ "run": "k30501_noisy_bystander",
+ "scenario": "noisy_bystander",
+ "seed": 30501,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service has always failed a fifth of its requests to a partner; then a real fault starts at the store.",
+ "timeline": [
+  [
+   -999,
+   "partner",
+   {
+    "refuse": 0.2
+   }
+  ],
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "suggestions"
+  ],
+  "store": [
+   "identity"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "identity"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The partner's errors were the same before; only the store changed.",
+ "system": {
+  "names": [
+   "currency",
+   "policies",
+   "search",
+   "tax",
+   "loyalty",
+   "identity",
+   "inventory",
+   "suggestions"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "inventory",
+     0.6,
+     2
+    ]
+   ],
+   "tax": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "identity",
+     0.6,
+     2
+    ]
+   ],
+   "loyalty": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "inventory": [],
+   "suggestions": []
+  },
+  "roles": {
+   "currency": "front",
+   "policies": "middle",
+   "search": "middle",
+   "tax": "middle",
+   "loyalty": "middle",
+   "identity": "store",
+   "inventory": "store",
+   "suggestions": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.07,
+ "fault_on": 1798408697.971,
+ "fault_off": 1798408727.971,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "noisy_bystander"
+}

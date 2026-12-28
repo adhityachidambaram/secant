@@ -1,0 +1,211 @@
+{
+ "run": "k30501_gh_write_pause_proxy_pool",
+ "scenario": "gh_write_pause_proxy_pool",
+ "seed": 30501,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+ "gap": "cause ended before its symptoms",
+ "story": "The store pauses writes for a few seconds; connections pile up; the service in front of it holds requests in line and stays overloaded after the store is fine again.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "slow_writes": 1.5,
+    "hold": 0.6
+   }
+  ],
+  [
+   2,
+   "asker",
+   {
+    "one_conn": true,
+    "spin": 0.003
+   }
+  ],
+  [
+   7,
+   "store",
+   "clear"
+  ]
+ ],
+ "places": {
+  "asker": [
+   "index"
+  ],
+  "store": [
+   "planner"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "asker"
+  ],
+  "services": [
+   "index",
+   "planner"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's write pause started it and the asker's held pool kept it going after the store recovered: either is a right first place to look.",
+ "system": {
+  "names": [
+   "index",
+   "translate",
+   "fares",
+   "seats",
+   "wishlist",
+   "planner",
+   "claims",
+   "basket"
+  ],
+  "calls": {
+   "index": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "translate",
+     1,
+     1
+    ]
+   ],
+   "translate": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "planner",
+     1,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "planner": [],
+   "claims": [],
+   "basket": []
+  },
+  "roles": {
+   "index": "front",
+   "translate": "middle",
+   "fares": "middle",
+   "seats": "middle",
+   "wishlist": "middle",
+   "planner": "store",
+   "claims": "partner",
+   "basket": "partner"
+  },
+  "says": {
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 15.13,
+ "fault_on": 1798408221.954,
+ "fault_off": 1798408251.954,
+ "restarts": 1,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_write_pause_proxy_pool"
+}

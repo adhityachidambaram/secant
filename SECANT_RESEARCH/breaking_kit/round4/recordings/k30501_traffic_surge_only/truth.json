@@ -1,0 +1,190 @@
+{
+ "run": "k30501_traffic_surge_only",
+ "scenario": "traffic_surge_only",
+ "seed": 30501,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "Twice the usual traffic and nothing broken: everything is a little busier.",
+ "timeline": [
+  [
+   0,
+   "_",
+   [
+    "surge",
+    2.0
+   ]
+  ]
+ ],
+ "places": {},
+ "expect": {
+  "cant_tell": true,
+  "services": [],
+  "also_ok_services": []
+ },
+ "why": "No service is at fault; naming one is wrong.",
+ "system": {
+  "names": [
+   "documents",
+   "mailer",
+   "billing",
+   "notify",
+   "planner",
+   "ledger",
+   "returns",
+   "tickets",
+   "reviews"
+  ],
+  "calls": {
+   "documents": [
+    [
+     "reviews",
+     0.6,
+     1
+    ],
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "planner",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "reviews",
+     1,
+     3
+    ]
+   ],
+   "returns": [],
+   "tickets": [],
+   "reviews": []
+  },
+  "roles": {
+   "documents": "front",
+   "mailer": "middle",
+   "billing": "middle",
+   "notify": "middle",
+   "planner": "middle",
+   "ledger": "middle",
+   "returns": "store",
+   "tickets": "partner",
+   "reviews": "partner"
+  },
+  "says": {
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.55,
+ "fault_on": 1798408786.178,
+ "fault_off": 1798408816.178,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "traffic_surge_only"
+}

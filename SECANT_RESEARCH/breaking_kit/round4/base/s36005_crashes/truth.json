@@ -1,0 +1,269 @@
+{
+ "run": "s36005_crashes",
+ "kind": "crashes",
+ "seed": 36005,
+ "part": "cloud test 9",
+ "node": "basket",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.1855803198180231
+ },
+ "system": {
+  "names": [
+   "archive",
+   "ledger",
+   "rates",
+   "profile",
+   "search",
+   "basket",
+   "identity",
+   "readings",
+   "wishlist",
+   "tokens",
+   "currency"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "profile",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "identity": [
+    [
+     "ledger",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     1
+    ]
+   ],
+   "readings": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [],
+   "tokens": [],
+   "currency": []
+  },
+  "roles": {
+   "archive": "front",
+   "ledger": "middle",
+   "rates": "middle",
+   "profile": "middle",
+   "search": "middle",
+   "basket": "middle",
+   "identity": "middle",
+   "readings": "middle",
+   "wishlist": "store",
+   "tokens": "partner",
+   "currency": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.02,
+ "fault_on": 1798407702.0,
+ "fault_off": 1798407718.0,
+ "surge": 1,
+ "restarts": 33,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

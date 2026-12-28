@@ -1,0 +1,212 @@
+{
+ "run": "k30502_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30502,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "ranking"
+  ],
+  "store": [
+   "loyalty"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "loyalty",
+   "ranking"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "session",
+   "fares",
+   "tax",
+   "documents",
+   "luggage",
+   "ranking",
+   "loyalty",
+   "partner"
+  ],
+  "calls": {
+   "session": [
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "fares",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "fares",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     2
+    ],
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [],
+   "partner": []
+  },
+  "roles": {
+   "session": "front",
+   "fares": "middle",
+   "tax": "middle",
+   "documents": "middle",
+   "luggage": "middle",
+   "ranking": "middle",
+   "loyalty": "store",
+   "partner": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.99,
+ "fault_on": 1798408398.341,
+ "fault_off": 1798408428.341,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

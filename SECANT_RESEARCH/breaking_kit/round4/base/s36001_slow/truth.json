@@ -1,0 +1,204 @@
+{
+ "run": "s36001_slow",
+ "kind": "slow",
+ "seed": 36001,
+ "part": "cloud test 9",
+ "node": "billing",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.2771250231424869
+ },
+ "system": {
+  "names": [
+   "seats",
+   "session",
+   "billing",
+   "archive",
+   "courier",
+   "currency",
+   "profile",
+   "tariffs",
+   "ledger"
+  ],
+  "calls": {
+   "seats": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     3
+    ]
+   ],
+   "courier": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     3
+    ]
+   ],
+   "profile": [],
+   "tariffs": [],
+   "ledger": []
+  },
+  "roles": {
+   "seats": "front",
+   "session": "middle",
+   "billing": "middle",
+   "archive": "middle",
+   "courier": "middle",
+   "currency": "middle",
+   "profile": "store",
+   "tariffs": "partner",
+   "ledger": "partner"
+  },
+  "says": {
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.15,
+ "fault_on": 1798407540.808,
+ "fault_off": 1798407556.808,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

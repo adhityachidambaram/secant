@@ -1,0 +1,243 @@
+{
+ "run": "k30502_fault_before_the_data",
+ "scenario": "fault_before_the_data",
+ "seed": 30502,
+ "source": "invented",
+ "gap": "missing baseline",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "timeline": [
+  [
+   -999,
+   "middle",
+   {
+    "bug": 0.5,
+    "which": 3
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "claims"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "claims"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "system": {
+  "names": [
+   "tax",
+   "claims",
+   "billing",
+   "basket",
+   "seats",
+   "inventory",
+   "reports",
+   "coupons",
+   "profile",
+   "luggage"
+  ],
+  "calls": {
+   "tax": [
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "billing": [
+    [
+     "basket",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "profile",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "coupons": [],
+   "profile": [],
+   "luggage": []
+  },
+  "roles": {
+   "tax": "front",
+   "claims": "middle",
+   "billing": "middle",
+   "basket": "middle",
+   "seats": "middle",
+   "inventory": "middle",
+   "reports": "middle",
+   "coupons": "store",
+   "profile": "partner",
+   "luggage": "store"
+  },
+  "says": {
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "claims": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.29,
+ "fault_on": 1798409195.861,
+ "fault_off": 1798409225.861,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "fault_before_the_data"
+}

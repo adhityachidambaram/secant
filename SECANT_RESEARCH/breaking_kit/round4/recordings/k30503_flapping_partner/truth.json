@@ -1,0 +1,147 @@
+{
+ "run": "k30503_flapping_partner",
+ "scenario": "flapping_partner",
+ "seed": 30503,
+ "source": "invented",
+ "gap": "intermittent",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "flap": 3.0
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "calendar"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "calendar"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there.",
+ "system": {
+  "names": [
+   "settlement",
+   "planner",
+   "stream",
+   "identity",
+   "mailer",
+   "partner",
+   "calendar"
+  ],
+  "calls": {
+   "settlement": [
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "stream": [
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "partner": [],
+   "calendar": []
+  },
+  "roles": {
+   "settlement": "front",
+   "planner": "middle",
+   "stream": "middle",
+   "identity": "middle",
+   "mailer": "store",
+   "partner": "store",
+   "calendar": "store"
+  },
+  "says": {
+   "settlement": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 16.85,
+ "fault_on": 1798409430.132,
+ "fault_off": 1798409460.132,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "flapping_partner"
+}

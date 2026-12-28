@@ -1,0 +1,150 @@
+{
+ "run": "s36006_memory_leak",
+ "kind": "memory_leak",
+ "seed": 36006,
+ "part": "cloud test 9",
+ "node": "tickets",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 500
+ },
+ "system": {
+  "names": [
+   "search",
+   "partner",
+   "reviews",
+   "inventory",
+   "tickets",
+   "geo",
+   "translate"
+  ],
+  "calls": {
+   "search": [
+    [
+     "inventory",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "geo",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "translate",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "geo": [],
+   "translate": []
+  },
+  "roles": {
+   "search": "front",
+   "partner": "middle",
+   "reviews": "middle",
+   "inventory": "middle",
+   "tickets": "middle",
+   "geo": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.71,
+ "fault_on": 1798407741.63,
+ "fault_off": 1798407757.63,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

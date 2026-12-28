@@ -1,0 +1,154 @@
+{
+ "run": "s36009_wrong_key",
+ "kind": "wrong_key",
+ "seed": 36009,
+ "part": "cloud test 9",
+ "node": "notify",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "geo",
+   "settlement",
+   "warehouse",
+   "notify",
+   "planner",
+   "inventory",
+   "wishlist"
+  ],
+  "calls": {
+   "geo": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     0.6,
+     3
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "planner": [],
+   "inventory": [],
+   "wishlist": []
+  },
+  "roles": {
+   "geo": "front",
+   "settlement": "middle",
+   "warehouse": "middle",
+   "notify": "middle",
+   "planner": "store",
+   "inventory": "store",
+   "wishlist": "store"
+  },
+  "says": {
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.84,
+ "fault_on": 1798407860.808,
+ "fault_off": 1798407876.808,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

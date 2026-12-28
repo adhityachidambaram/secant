@@ -1,0 +1,223 @@
+{
+ "run": "k30502_flapping_partner",
+ "scenario": "flapping_partner",
+ "seed": 30502,
+ "source": "invented",
+ "gap": "intermittent",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "flap": 3.0
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "stream"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "stream"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there.",
+ "system": {
+  "names": [
+   "invoice",
+   "fares",
+   "shipping",
+   "session",
+   "ranking",
+   "fraud",
+   "search",
+   "mailer",
+   "stream"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "mailer",
+     0.6,
+     3
+    ]
+   ],
+   "shipping": [
+    [
+     "stream",
+     0.6,
+     3
+    ]
+   ],
+   "session": [
+    [
+     "shipping",
+     1,
+     2
+    ],
+    [
+     "stream",
+     0.6,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "shipping",
+     0.6,
+     2
+    ],
+    [
+     "stream",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "mailer",
+     0.6,
+     2
+    ],
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "stream": []
+  },
+  "roles": {
+   "invoice": "front",
+   "fares": "middle",
+   "shipping": "middle",
+   "session": "middle",
+   "ranking": "middle",
+   "fraud": "middle",
+   "search": "middle",
+   "mailer": "store",
+   "stream": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.7,
+ "fault_on": 1798409371.404,
+ "fault_off": 1798409401.404,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "flapping_partner"
+}

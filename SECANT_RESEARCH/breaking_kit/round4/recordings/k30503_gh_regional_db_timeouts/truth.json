@@ -1,0 +1,263 @@
+{
+ "run": "k30503_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30503,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "inventory"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "inventory"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "currency",
+   "invoice",
+   "basket",
+   "tokens",
+   "geo",
+   "identity",
+   "mailer",
+   "search",
+   "fraud",
+   "inventory",
+   "customs"
+  ],
+  "calls": {
+   "currency": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "mailer",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "inventory",
+     0.6,
+     2
+    ],
+    [
+     "fraud",
+     0.6,
+     1
+    ],
+    [
+     "tokens",
+     0.6,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "fraud",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ]
+   ],
+   "identity": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "customs",
+     1,
+     3
+    ]
+   ],
+   "fraud": [
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "customs": []
+  },
+  "roles": {
+   "currency": "front",
+   "invoice": "middle",
+   "basket": "middle",
+   "tokens": "middle",
+   "geo": "middle",
+   "identity": "middle",
+   "mailer": "middle",
+   "search": "middle",
+   "fraud": "middle",
+   "inventory": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fraud": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.77,
+ "fault_on": 1798408103.491,
+ "fault_off": 1798408133.491,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

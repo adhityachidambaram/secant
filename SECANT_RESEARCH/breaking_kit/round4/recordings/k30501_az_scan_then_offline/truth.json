@@ -1,0 +1,187 @@
+{
+ "run": "k30501_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30501,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "suggestions"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "suggestions"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "inventory",
+   "currency",
+   "returns",
+   "policies",
+   "partner",
+   "suggestions",
+   "tickets",
+   "translate"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "partner",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "translate",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "tickets": [],
+   "translate": []
+  },
+  "roles": {
+   "inventory": "front",
+   "currency": "middle",
+   "returns": "middle",
+   "policies": "middle",
+   "partner": "middle",
+   "suggestions": "store",
+   "tickets": "partner",
+   "translate": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "policies": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 14.23,
+ "fault_on": 1798408280.679,
+ "fault_off": 1798408310.679,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

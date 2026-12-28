@@ -1,0 +1,162 @@
+{
+ "run": "k30502_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30502,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "mailer"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "mailer"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "invoice",
+   "mailer",
+   "audit",
+   "coupons",
+   "reports",
+   "rates",
+   "media"
+  ],
+  "calls": {
+   "invoice": [
+    [
+     "audit",
+     1,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "coupons": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "reports": [],
+   "rates": [],
+   "media": []
+  },
+  "roles": {
+   "invoice": "front",
+   "mailer": "middle",
+   "audit": "middle",
+   "coupons": "middle",
+   "reports": "store",
+   "rates": "partner",
+   "media": "partner"
+  },
+  "says": {
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "mailer": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 12.55,
+ "fault_on": 1798408518.865,
+ "fault_off": 1798408578.865,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

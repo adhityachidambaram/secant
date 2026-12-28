@@ -1,0 +1,211 @@
+{
+ "run": "k30503_traffic_surge_only",
+ "scenario": "traffic_surge_only",
+ "seed": 30503,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "Twice the usual traffic and nothing broken: everything is a little busier.",
+ "timeline": [
+  [
+   0,
+   "_",
+   [
+    "surge",
+    2.0
+   ]
+  ]
+ ],
+ "places": {},
+ "expect": {
+  "cant_tell": true,
+  "services": [],
+  "also_ok_services": []
+ },
+ "why": "No service is at fault; naming one is wrong.",
+ "system": {
+  "names": [
+   "basket",
+   "profile",
+   "translate",
+   "currency",
+   "pricing",
+   "tickets",
+   "reports",
+   "calendar",
+   "geo"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "geo",
+     0.6,
+     2
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "currency": [
+    [
+     "geo",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "tickets",
+     1,
+     3
+    ],
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "tickets": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "reports": [
+    [
+     "translate",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "calendar": [],
+   "geo": []
+  },
+  "roles": {
+   "basket": "front",
+   "profile": "middle",
+   "translate": "middle",
+   "currency": "middle",
+   "pricing": "middle",
+   "tickets": "middle",
+   "reports": "middle",
+   "calendar": "store",
+   "geo": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.78,
+ "fault_on": 1798408903.147,
+ "fault_off": 1798408933.147,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "traffic_surge_only"
+}
