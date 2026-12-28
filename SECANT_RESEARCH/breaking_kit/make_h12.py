@@ -80,6 +80,9 @@ def main() -> None:
                         "work_left": dict(base, logs=[*clean_logs, note(i), work(i)], ledger={**history, day: part})}
         else:
             variants = {"plain": {}, "history": dict(ledger={**history, day: alert["expected"]}), "fault_note": dict(logs=[*logs, note(i)])}
+            if right is not None:  # report 8: a real fault on a day when the ledger is also unfinished and a line says so (the ledger short of the report)
+                low = round(right * rng.uniform(0.55, 0.85), 2)
+                variants["fault_both"] = dict(logs=[*logs, note(i)], ledger={**history, day: low}, alert=dict(alert, expected=low))
         for tag, v in variants.items():
             out = x.out / f"{folder.name}__{tag}"
             shutil.copytree(folder, out)

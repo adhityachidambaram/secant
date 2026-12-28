@@ -142,7 +142,8 @@ def _nothing_to_compare(case: Case, pkg: dict) -> None:
     claims.taint(case.b.evidence)
     pkg.update(no_cause(), outcome="NOTHING_TO_COMPARE", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.3,
                severity=dict(level="UNKNOWN", reason="no ledger to hold the number against"),
-               next_checks=[f"compare the page that {lead} writes with the table it reads", "find an independent total for the day (a ledger, a count at the source)"],
+               next_checks=[_check(f"Compare the page that {lead} writes with the table it reads.", "the page is where the number went wrong", "the page shows its table as it is"),
+                            _check("Find an independent total for the day: a ledger, or a count at the source.", "the number can be judged against it", "the day can't be judged")],
                why=f"Nothing to compare with: there is no ledger, the number is within its own usual range ({case.reference}), and nothing failed. "
                    f"The page that shows it looks unusual, which alone doesn't show a fault.")
     pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
@@ -157,7 +158,8 @@ def _total_alone(case: Case, pkg: dict) -> None:
     pkg.update(no_cause(), outcome="TOTAL_AGREES_PARTS_DO_NOT" if case.parts else "LEDGER_MAY_REPEAT_THE_REPORT", band="LOW", confidence=0.35 if root else 0.3,
                verdict="LIKELY_CAUSE" if root else "INSUFFICIENT_EVIDENCE", root=root,
                severity=dict(level="SEV2" if case.parts else "UNKNOWN", reason=found),
-               next_checks=[f"check the rows that came into {case.parts_table} today" if case.parts_table else "check where the ledger's number comes from"],
+               next_checks=[_check(f"Check the rows that came into {case.parts_table} today." if case.parts_table else "Check where the ledger's number comes from.",
+                                   "the fault is found there", "the report may be right after all")],
                why=("The total agrees with the ledger, but its parts don't: " if case.parts else "The ledger agrees, but that doesn't settle it: ") + found)
     pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
 
@@ -165,11 +167,16 @@ def _total_alone(case: Case, pkg: dict) -> None:
 NOTHING_TO_COMPARE = True
 
 
+def _check(check: str, yes: str, no: str) -> dict:
+    """A next check in the shape every reader of the package expects (report 8: a bare sentence stopped the approval page)."""
+    return dict(check=check, if_yes=yes, if_no=no, bits=1.0)
+
+
 def _cannot_tell(case: Case, pkg: dict) -> None:
     """Report and ledger disagree and the evidence does not settle which is wrong. Not "no incident", and no cause."""
     claims.taint(case.b.evidence)
     pkg.update(no_cause(), outcome="REPORT_AND_LEDGER_DISAGREE", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.3,
-               severity=dict(level="UNKNOWN", reason=case.ledger_doubt), next_checks=["check that the ledger for the day is complete; then run this again"],
+               severity=dict(level="UNKNOWN", reason=case.ledger_doubt), next_checks=[_check("Check that the ledger for the day is complete; then run this again.", "the report can be judged against it", "the report is the one to check")],
                why=f"Report and ledger disagree, and I can't tell which is wrong: {case.ledger_doubt}")
     pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
 
