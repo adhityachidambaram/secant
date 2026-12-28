@@ -50,6 +50,8 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
     shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
+    if not (b.spans or b.logs or (b.telemetry is not None and b.telemetry.series)):  # report 6: an alert and a map name nothing; the answer is "not enough evidence"
+        shows = False
     again = {} if shows or not out else asks_again(b.spans, started)
     asker = next(iter(again)) if len(again) == 1 and f"service:{next(iter(again))}" in case.suspects else None
     if asker:  # one service alone now asks a callee again after a good answer: the extra load starts there
@@ -229,6 +231,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
 
 
 RIVAL_UPGRADE = True
+LONE_UPGRADE = True
 AFTER_ONSET = True
 AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
 REMEDY = re.compile(r"\b(fix\w*|hotfix\w*|revert\w*|roll ?back\w*|restor\w*|mitigat\w*|workaround|undo\w*|recover\w*|patch\w*|"
@@ -257,6 +260,9 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
         if len(able) > 1:  # two changes that could both do it: the place is named, the changes are listed to check
             near = [c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE]
             able = near if len(near) == 1 else []
+        if not able and len(broad) == 1 and LONE_UPGRADE and onset - TRIGGER <= seconds(str(broad[0]["at"])) <= onset + AFTER_SKEW:
+            c = broad[0]  # report 6: an upgrade, migration or rewrite, the only change near the trouble, can produce any failure: named, never sure
+            return c, f"the only change to it in the half hour before, an upgrade or rewrite that can produce any failure, though nothing ties it to these errors ({errors[0][:80]})"
         if len(able) != 1:
             return None, ""
         c = able[0]

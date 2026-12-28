@@ -253,6 +253,25 @@ def _answers(content: bytes) -> bool:
     return not timed and (bool(keys & strong) or (bool(keys & _ANSWER_KEYS) and len(keys & _ANSWER_KEYS) * 3 >= len(keys)))
 
 
+WIDEST = 2_000  # columns
+
+
+def _keep(found: Found) -> tuple:
+    return tuple(len(getattr(found, f)) if isinstance(getattr(found, f), list) else dict(getattr(found, f)) if isinstance(getattr(found, f), dict) else None
+                 for f in ("records", "texts", "spans", "samples", "tables", "queries", "settings"))
+
+
+def _restore(found: Found, saved: tuple) -> None:
+    """Take back what a file that failed halfway had added."""
+    for f, was in zip(("records", "texts", "spans", "samples", "tables", "queries", "settings"), saved):
+        now = getattr(found, f)
+        if isinstance(now, list) and isinstance(was, int):
+            del now[was:]
+        elif isinstance(now, dict) and isinstance(was, dict):
+            for k in [k for k in now if k not in was]:
+                del now[k]
+
+
 def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
     """Read one file by what it holds, and say in the manifest what became of it."""
     place, size = PurePosixPath(_inner(name)), len(content)
@@ -298,7 +317,13 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
         found.mark(name, IRRELEVANT, "empty", "empty")
         return
     before = (len(found.records), len(found.texts), len(found.spans), len(found.samples), len(found.not_read))
-    kind = _read_text(name, text, suffix, place, where, found)
+    saved = _keep(found)
+    try:
+        kind = _read_text(name, text, suffix, place, where, found)
+    except (RecursionError, MemoryError, Exception) as why:  # report 6: one file that can't be read is named and set aside; the rest is still judged
+        _restore(found, saved)
+        found.mark(name, CORRUPTED, suffix.lstrip(".") or "file", f"could not be read ({type(why).__name__}): set aside, the rest is judged without it")
+        return
     if kind is None:
         return
     status = found.files[name]["status"]
@@ -376,10 +401,17 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
             found.mark(name, CORRUPTED, "yaml", "not valid YAML")
             return None
     if suffix in (".csv", ".tsv", ".psv"):
+        head = text.split("\n", 1)[0]
+        if head.count(",") + head.count("\t") + head.count("|") >= WIDEST:  # report 6: a table with tens of thousands of columns is set aside before it is read
+            found.mark(name, MANUAL, "table", f"a table with more than {WIDEST:,} columns: set aside, the rest is judged without it")
+            return None
         try:
             rows = table_rows(text)
         except csv.Error as exc:
             found.mark(name, CORRUPTED, "table", f"not a readable table: {exc}"[:160])
+            return None
+        if not rows:  # only a heading line: nothing in it
+            found.mark(name, IRRELEVANT, "table", "only a heading line, no rows")
             return None
         found.records += [Record({meaning.spelled(k): v for k, v in r.items() if k and v not in (None, "")}, where) for r in rows]
         found.tables["/".join(where)] = rows

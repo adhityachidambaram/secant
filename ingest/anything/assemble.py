@@ -514,7 +514,7 @@ class _Reading:
         for job, day, rows in self.wrote_rows:
             if len(tables := jobs.get(job, {}).get("outputs", [])) == 1:
                 measured.count(tables[0], day, rows)
-        readings = measured.finish()
+        readings = self._set_aside_unplaced(measured.finish())
         if self.found.samples:
             self.found.samples, renamed = spans.as_services(self.found.samples, {s["service"] for s in self.found.spans if s.get("service")}, self.pods)
             if renamed:
@@ -601,6 +601,36 @@ class _Reading:
         alert |= dict(fired_at=at, started_at=at, summary=said, description=f"{said} ({found.how_far:.0f} times its usual spread)" if loud else said)
         self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
 
+    def _set_aside_unplaced(self, readings: str | None) -> str | None:
+        """Report 6: an extra file can add evidence, never take away what the others say. Beside requests of services, a table of readings over
+        time (a time column and numbers) is not data that a job wrote, and readings of a name that no request, log line or alert knows can't be
+        placed: both are listed as unused instead of changing what kind of incident this is or who is named."""
+        known = {s["service"] for s in self.found.spans if s.get("service")}
+        if not known:
+            return readings
+        known |= {e["node"] for e in self.entries if e.get("node") and str(e.get("msg") or "").strip() and e.get("level") in ("WARN", "ERROR")} | ({self.node} if self.node else set())  # a log line that says something, not a row of numbers read as one
+        for name, rows in list(self.found.tables.items()):
+            if _readings_shaped(rows):
+                del self.found.tables[name]
+                self.found.not_read.append(f"{name}: readings in another layout that could not be placed beside the others: not used")
+        if self.found.samples:
+            from secant_court.telemetry import split_name
+            unplaced = sorted({split_name(n)[0] for _, n, _ in self.found.samples} - known - set(self.pods))
+            if unplaced and len(unplaced) < len({split_name(n)[0] for _, n, _ in self.found.samples}):
+                self.found.samples = [x for x in self.found.samples if split_name(x[1])[0] not in unplaced]
+                self.found.not_read.append(f"readings of {', '.join(unplaced[:5])}: no request, log line or alert names {'them' if len(unplaced) > 1 else 'it'}, so they can't be placed: not used")
+        if readings:
+            from secant_court.telemetry import split_name
+            head, *body = readings.splitlines()
+            cols = head.split(",")
+            keep = [i for i, c in enumerate(cols) if i == 0 or split_name(c)[0] in known or split_name(c)[0] in self.pods]
+            if len(keep) < len(cols):
+                gone = sorted({split_name(cols[i])[0] for i in range(1, len(cols)) if i not in keep})
+                self.found.not_read.append(f"readings of {', '.join(gone[:5])}: no request, log line or alert names {'them' if len(gone) > 1 else 'it'}, so they can't be placed: not used")
+                pick = lambda line: ",".join(v for i, v in enumerate(line.split(",")) if i in keep)
+                readings = "\n".join([pick(head), *(pick(x) for x in body)]) + "\n" if len(keep) > 1 else None
+        return readings
+
     def _about_services(self, changes: list[dict], rows: dict) -> bool:
         """Requests or service readings, and no job run, table or copy of data. A list of changes (deploys, settings) does not make it a data
         incident: every company has one. The changes are kept and weighed against the place the evidence points to."""
@@ -674,3 +704,21 @@ class _Reading:
             record["value_column"] = column_with(snapshot, tables, self.day, observed)
         return {k: v for k, v in record.items() if v not in (None, "")}
 
+
+def _readings_shaped(rows: list[dict]) -> bool:
+    """A table whose rows are moments: one column of times, the rest numbers (or one name column and numbers)."""
+    if len(rows) < 3 or not isinstance(rows[0], dict):
+        return False
+    cols = list(rows[0])
+    timeish = [c for c in cols if re.search(r"time|^ts$|date|^at$|stamp|epoch", str(c), re.I)]
+    numeric = [c for c in cols if c not in timeish and all(_number(r.get(c)) for r in rows[:20] if r.get(c) not in (None, ""))]
+    named = [c for c in cols if c not in timeish and c not in numeric]
+    return bool(timeish) and len(numeric) >= 1 and len(named) <= 1
+
+
+def _number(value: Any) -> bool:
+    try:
+        float(str(value))
+        return True
+    except ValueError:
+        return False
