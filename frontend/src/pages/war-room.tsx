@@ -7,6 +7,7 @@ import { Failed, Skeleton } from "@/components/ui/states";
 import { ActionPanel } from "@/components/warroom/action";
 import { AfterPanel, canCheck } from "@/components/warroom/after";
 import { ChainPanel } from "@/components/warroom/chain";
+import { DeskPanel } from "@/components/warroom/desk";
 import { ExperimentPanel } from "@/components/warroom/experiment";
 import { Opening } from "@/components/warroom/opening";
 import { QuestionsPanel } from "@/components/warroom/questions";
@@ -33,7 +34,7 @@ function Room({ incident, onVersion }: { incident: Incident; onVersion: (version
   const court = courtOf(incident), suspects = suspectsOf(incident), after = canCheck(incident) || incident.checks_after.length > 0, id = encodeURIComponent(incident.id), at = "scroll-mt-26";
   const sections = [
     { id: "experiment", label: "Experiment" }, { id: "verdict", label: "Verdict and action" }, ...(after ? [{ id: "after", label: "After the repair" }] : []), ...(suspects.length ? [{ id: "suspects", label: "Suspects" }] : []),
-    { id: "timeline", label: "Timeline" }, { id: "questions", label: "Open questions" }, { id: "records", label: "Records" },
+    { id: "timeline", label: "Timeline" }, { id: "questions", label: "Open questions" }, { id: "desk", label: "People and links" }, { id: "records", label: "Records" },
   ];
   return (
     <article className="space-y-5">
@@ -60,6 +61,7 @@ function Room({ incident, onVersion }: { incident: Incident; onVersion: (version
         <EventsPanel incident={incident} />
       </div>
       <div id="questions" className={at}><QuestionsPanel incident={incident} /></div>
+      <div id="desk" className={at}><DeskPanel incident={incident} /></div>
       <div id="records" className={at}><RecordsPanel incident={incident} /></div>
     </article>
   );

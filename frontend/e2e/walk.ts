@@ -352,6 +352,25 @@ async function rest(): Promise<void> {
     await sees(page, /20 December 2026/);
   }, REFUSED(404));
 
+  await walk.step("An incident gets an owner, a comment and a link, and the other side sees the link", visitor, async () => {
+    const [first, second] = await askFor<IncidentLine[]>(page, "/api/incidents");
+    must(first && second, "two incidents are needed");
+    await at(page, `/incidents/${encodeURIComponent(first.id)}`);
+    await button(page, "Take it on").click();
+    await sees(page, /took it on/);
+    await page.getByLabel("Write a comment").fill("The rate table looks odd. token=abcdef0123456789abcdef");
+    await button(page, "Add the comment").click();
+    await sees(page, "The rate table looks odd.");
+    must(!(await page.content()).includes("abcdef0123456789abcdef"), "a key in a comment is shown");
+    await page.getByLabel("Link another one").fill(second.number);
+    await button(page, /^Link$/).click();
+    await button(page, `Take off the link to ${second.number}`).waitFor();
+    await sound(page, "War Room, people and links");
+    await walk.picture(page, "desk", true);
+    await at(page, `/incidents/${encodeURIComponent(second.id)}`);
+    await button(page, `Take off the link to ${first.number}`).waitFor();
+  }, REFUSED(404));
+
   await walk.step("The incident list searches, filters and sorts", visitor, async () => {
     await link(page, "Incidents").click();
     await heading(page, "Incidents");

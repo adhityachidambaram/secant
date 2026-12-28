@@ -183,6 +183,63 @@ export interface ServerSignal {
   incident_id: string | null;
 }
 
+export type LinkKind = "same cause" | "came from" | "related";
+
+export interface HandOver {
+  owner: string | null;
+  by: string;
+  at: string;
+}
+
+export interface Comment {
+  id: number;
+  who: string;
+  text: string;
+  version: number;
+  at: string;
+}
+
+export interface Alike {
+  incident_id: string;
+  number: string;
+  headline: string;
+  day: string;
+  status: Status;
+}
+
+export interface LinkedIncident extends Alike {
+  id: number;
+  kind: LinkKind;
+  back: boolean;
+  by: string;
+  at: string;
+}
+
+export interface Desk {
+  number: string;
+  owner: string | null;
+  people: string[];
+  history: HandOver[];
+  comments: Comment[];
+  links: LinkedIncident[];
+  alike: Alike[];
+}
+
+export interface Note {
+  id: number;
+  incident_id: string;
+  number: string;
+  headline: string;
+  text: string;
+  at: string;
+  read_at: string | null;
+}
+
+export interface Notes {
+  unread: number;
+  notes: Note[];
+}
+
 export type LessOutcome = "same" | "weaker" | "stronger" | "none" | "place" | "other" | "misled";
 
 export interface LessKnown {
@@ -308,6 +365,9 @@ export interface Example {
 
 export interface IncidentLine {
   id: string;
+  number: string;
+  owner: string | null;
+  comments: number;
   project: string;
   day: string;
   status: Status;

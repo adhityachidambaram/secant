@@ -13,6 +13,7 @@ from service import measured, without
 from service.app import create_app, new_user
 from service.settings import Settings
 
+pytestmark = pytest.mark.slow
 PASSWORD = "a-long-test-password"
 
 

@@ -53,6 +53,8 @@ export const useBreakdown = (run: number | null, running = false) =>
 export const useAssets = () => useQuery({ queryKey: ["assets"], queryFn: api.assets, refetchInterval: 5000 });
 export const useServerSignals = () => useQuery({ queryKey: ["server-signals"], queryFn: () => api.serverSignals(), refetchInterval: 5000 });
 export const useCourses = (asset: number | null, hours: number) => useQuery({ queryKey: ["courses", asset, hours], queryFn: () => api.courses(asset ?? 0, hours), enabled: asset !== null, refetchInterval: hours > 6 ? 60000 : 10000, placeholderData: (before, query) => (query?.queryKey[1] === asset ? before : undefined) });
+export const useDesk = (id: string) => useQuery({ queryKey: ["desk", id], queryFn: () => api.desk(id), refetchInterval: 15000 });
+export const useNotes = () => useQuery({ queryKey: ["notes"], queryFn: api.notes, refetchInterval: 30000 });
 export const useMoreBenchmarks = () => useQuery({ queryKey: ["benchmarks", "more"], queryFn: api.moreBenchmarks, staleTime: Infinity });
 export const useWithout = (id: string, version: number) => useQuery({ queryKey: ["without", id, version], queryFn: () => api.without(id, version), refetchInterval: (query) => (query.state.data?.state === "running" ? 1000 : false) });
 export const useProjects = () => useQuery({ queryKey: ["projects"], queryFn: api.projects, refetchInterval: LIVE });

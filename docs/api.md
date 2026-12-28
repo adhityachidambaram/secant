@@ -59,6 +59,13 @@ An admin hands out rights and so can't use the strongest one.
 | GET | `/api/incidents/{incident_id}/evidence/{evidence_id}` | read | One piece of evidence, word for word. With `X-Review-Ticket` it counts as opened for that review |
 | GET | `/api/incidents/{incident_id}/trace` | read | Every step of the investigation, hash-chained |
 | GET | `/api/incidents/{incident_id}/report.{form}` | read | The package as one file, `json` or `html` |
+| GET | `/api/incidents/{incident_id}/desk` | read | Number, owner and who could be it, hand-overs, comments, linked incidents, others with the same cause |
+| PUT | `/api/incidents/{incident_id}/owner` | check | Give it to `owner`, or to nobody with `null` |
+| POST | `/api/incidents/{incident_id}/comments` | check | Write a comment. It is never changed or deleted |
+| POST | `/api/incidents/{incident_id}/links` | check | Link the incident `other`, by its number: `same cause`, `came from` or `related` |
+| DELETE | `/api/incidents/{incident_id}/links/{link_id}` | check | Take a link off |
+| GET | `/api/notifications` | read | What happened to incidents one owns or wrote about |
+| POST | `/api/notifications/read` | read | Mark one's own as read, up to the id `upto` |
 | GET | `/api/incidents/{incident_id}/without` | read | What Secant would have said if one source had been missing. `version`. `state` is `none` until somebody asked |
 | POST | `/api/incidents/{incident_id}/without` | check | Ask the engine again on copies of the evidence, each time with one source left out. Changes nothing about the incident. Answers 202 |
 | POST | `/api/incidents/{incident_id}/review` | decide | Start a review: a ticket that works once |

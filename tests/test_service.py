@@ -262,11 +262,14 @@ def test_the_measured_results_come_from_the_results_folder(office, monkeypatch, 
 
 # people -------------------------------------------------------------------------------------------------------------------------------------
 _BODIES = {"/api/session/password": dict(old=PASSWORD, new=PASSWORD), "/api/users": dict(name="somebody new", role="viewer", password=PASSWORD), "/api/users/{user_id}": {},
-           "/api/projects": dict(file="nowhere"), "/api/projects/{project_id}/check": {}, "/api/intake/{intake_id}/start": {}, "/api/assets": dict(name="none"), "/api/assets/{asset_id}/uses": dict(uses=[]), "/api/incidents/{incident_id}/decision": dict(ticket="t" * 32, decision="reject", reason="x", plan_hash="0" * 64)}
+           "/api/projects": dict(file="nowhere"), "/api/projects/{project_id}/check": {}, "/api/intake/{intake_id}/start": {}, "/api/assets": dict(name="none"), "/api/incidents/{incident_id}/owner": dict(owner=None), "/api/incidents/{incident_id}/comments": dict(text="x"),
+           "/api/incidents/{incident_id}/links": dict(other="none", kind="related"), "/api/notifications/read": dict(upto=0), "/api/assets/{asset_id}/uses": dict(uses=[]), "/api/incidents/{incident_id}/decision": dict(ticket="t" * 32, decision="reject", reason="x", plan_hash="0" * 64)}
 _NEEDS = {("GET", "/api/users"): "manage", ("POST", "/api/users"): "manage", ("PATCH", "/api/users/{user_id}"): "manage", ("POST", "/api/projects"): "manage", ("GET", "/api/audit"): "manage",
           ("POST", "/api/assets"): "manage", ("POST", "/api/assets/{asset_id}/key"): "manage", ("PUT", "/api/assets/{asset_id}/uses"): "manage", ("DELETE", "/api/assets/{asset_id}"): "manage",
           ("POST", "/api/signals/{signal_id}/investigate"): "check",
           ("POST", "/api/projects/{project_id}/check"): "check", ("POST", "/api/incidents/{incident_id}/verify"): "check", ("POST", "/api/incidents/{incident_id}/without"): "check",
+          ("PUT", "/api/incidents/{incident_id}/owner"): "check", ("POST", "/api/incidents/{incident_id}/comments"): "check", ("POST", "/api/incidents/{incident_id}/links"): "check",
+          ("DELETE", "/api/incidents/{incident_id}/links/{link_id}"): "check",
           ("POST", "/api/examples/{name}"): "check", ("POST", "/api/uploads"): "check",
           ("POST", "/api/intake"): "check", ("PUT", "/api/intake/{intake_id}/files"): "check", ("DELETE", "/api/intake/{intake_id}/files"): "check", ("POST", "/api/intake/{intake_id}/start"): "check",
           ("POST", "/api/incidents/{incident_id}/review"): "decide", ("POST", "/api/incidents/{incident_id}/decision"): "decide"}
@@ -277,7 +280,7 @@ _COLLECTOR = ("POST", "/api/collect")  # asks for the key of a server, never for
 def _requests(office):
     for path, methods in office.app.openapi()["paths"].items():
         for method in (m.upper() for m in methods):
-            url = path.format(user_id=99, project_id=99, run_id=99, incident_id="none", evidence_id="E1", form="json", name="none", intake_id="none", asset_id=99, signal_id=99)
+            url = path.format(user_id=99, project_id=99, run_id=99, incident_id="none", evidence_id="E1", form="json", name="none", intake_id="none", asset_id=99, signal_id=99, link_id=99)
             yield method, path, url + ("?q=discount" if path == "/api/knowledge" else "")
 
 

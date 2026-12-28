@@ -270,6 +270,9 @@ class Breakdown(BaseModel):
 
 class IncidentLine(BaseModel):
     id: str
+    number: str = Field(description="INC, the year it was opened, and a count")
+    owner: str | None
+    comments: int
     project: str
     day: str
     status: Status
@@ -319,6 +322,82 @@ class Incident(IncidentLine):
     decisions: list[PastDecision]
     checks_after: list[PastCheck]
     similar: list[Found]
+
+
+LinkKind = Literal["same cause", "came from", "related"]
+
+
+class NewOwner(_In):
+    owner: str | None = Field(max_length=60, description="the name of an account, or null for nobody")
+
+
+class NewComment(_In):
+    text: str = Field(min_length=1, max_length=4000, pattern=r"\S")
+
+
+class NewLink(_In):
+    other: str = Field(min_length=1, max_length=200, description="the number of the other incident, such as INC-2026-000001")
+    kind: LinkKind
+
+
+class SeenNotes(_In):
+    upto: int = Field(ge=0)
+
+
+class HandOver(BaseModel):
+    owner: str | None
+    by: str
+    at: str
+
+
+class Comment(BaseModel):
+    id: int
+    who: str
+    text: str
+    version: int = Field(description="the version of the answer it was written about")
+    at: str
+
+
+class Alike(BaseModel):
+    incident_id: str
+    number: str
+    headline: str
+    day: str
+    status: Status
+
+
+class LinkedIncident(Alike):
+    id: int
+    kind: LinkKind
+    back: bool = Field(description="the link was made on the other incident")
+    by: str
+    at: str
+
+
+class Desk(BaseModel):
+    """Everything people added to an incident. None of it is evidence."""
+    number: str
+    owner: str | None
+    people: list[str] = Field(description="who could own it: everybody with the right to investigate")
+    history: list[HandOver]
+    comments: list[Comment]
+    links: list[LinkedIncident]
+    alike: list[Alike] = Field(description="other incidents of the same project where Secant named the same cause, not linked yet")
+
+
+class Note(BaseModel):
+    id: int
+    incident_id: str
+    number: str
+    headline: str
+    text: str
+    at: str
+    read_at: str | None
+
+
+class Notes(BaseModel):
+    unread: int
+    notes: list[Note]
 
 
 class LessKnown(BaseModel):

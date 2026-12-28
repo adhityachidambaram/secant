@@ -6,6 +6,7 @@ import { useDemo, useMeNow } from "@/hooks/queries";
 import { useConsole } from "@/stores/console";
 import { AccountMenu } from "./account-menu";
 import { ConnectionStatus } from "./connection-status";
+import { NotesMenu } from "./notes-menu";
 import { IncidentSwitcher } from "./incident-switcher";
 
 export function TopBar({ onMenu }: { onMenu: () => void }) {
@@ -18,6 +19,7 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
         {demo && <Tip side="bottom" tip={`${demo.company} is a made-up company with synthetic data. The investigations on it are real runs of the engine.`}><Chip tone="violet" tabIndex={0} className="h-6.5 max-xl:hidden"><FlaskConical aria-hidden />Demo environment, synthetic data</Chip></Tip>}
         <ConnectionStatus />
         {me.may.includes("check") && <Button variant="primary" onClick={() => start(true)}><Plus /><span className="max-sm:sr-only">New investigation</span></Button>}
+        <NotesMenu />
         <AccountMenu />
       </div>
     </header>

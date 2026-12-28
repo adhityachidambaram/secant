@@ -41,7 +41,7 @@ export function Opening({ incident, stages, onVersion, decideAt }: { incident: I
       <div className="flex flex-wrap items-center gap-2">
         <SeverityChip severity={incident.package.observe.severity} />
         <StatusChip status={incident.status} />
-        <span className="font-mono text-xs text-soft">{incident.id}</span>
+        <span className="font-mono text-xs"><strong className="font-semibold">{incident.number}</strong><span className="ml-2 text-soft">{incident.id}</span></span>
         {incident.versions.length > 1 && <Choice aria-label="Version of the answer" value={incident.shown_version} onChange={(e) => onVersion(Number(e.target.value))} className="h-6.5 w-auto text-sm">{incident.versions.map((v) => <option key={v} value={v}>Version {v}{v === incident.version ? " (newest)" : ""}</option>)}</Choice>}
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <Button asChild><Link to={`/runs/${incident.run_id}`}><Play />Watch the run</Link></Button>

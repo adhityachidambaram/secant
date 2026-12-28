@@ -27,7 +27,7 @@ from report.html_renderer import render_approval_html
 from schemas.evidence import EvidenceRecord
 from schemas.reasoning_trace import ReasoningTrace
 
-from . import assets, breakdown, handed_in, knowledge, measured, review, shapes
+from . import assets, breakdown, desk, handed_in, knowledge, measured, review, shapes
 from .database import Database, now
 from .intake import LARGEST_FILE, MOST_BYTES, Intakes
 from .readings import Readings
@@ -53,7 +53,8 @@ _HEADERS = {
     "x-content-type-options": "nosniff", "x-frame-options": "DENY", "referrer-policy": "no-referrer", "cross-origin-opener-policy": "same-origin",
     "cross-origin-resource-policy": "same-origin", "permissions-policy": "camera=(), geolocation=(), microphone=()"}
 _RUN = "SELECT r.*, p.name AS project FROM runs r JOIN projects p ON p.id = r.project_id"
-_INCIDENT = "SELECT i.*, p.name AS project FROM incidents i JOIN projects p ON p.id = i.project_id"
+_INCIDENT = (f"SELECT i.*, p.name AS project, {desk.NUMBER} AS number, ({desk.OWNER}) AS owner, (SELECT COUNT(*) FROM comments c WHERE c.incident_id = i.id) AS comments "
+             "FROM incidents i JOIN projects p ON p.id = i.project_id JOIN incident_numbers n ON n.incident_id = i.id")
 
 
 def _problem(status: int, why: str, reference: str) -> JSONResponse:
@@ -392,6 +393,50 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
                 audit.add(con, who.name, "evidence opened", incident_id, evidence=evidence_id)
         return record
 
+    @app.get("/api/incidents/{incident_id}/desk", response_model=shapes.Desk, tags=["desk"], summary="Who looks after an incident, what people say about it, and what belongs to it")
+    def read_desk(incident_id: str, _: Reader) -> dict:
+        with db.read() as con:
+            return desk.read(con, incident_id)
+
+    @app.put("/api/incidents/{incident_id}/owner", response_model=shapes.Desk, tags=["desk"], summary="Give the incident to somebody, or to nobody")
+    def give(incident_id: str, body: shapes.NewOwner, who: Checker) -> dict:
+        with db.write() as con:
+            if desk.hand_over(con, who, incident_id, body.owner):
+                audit.add(con, who.name, "owner set", incident_id, owner=body.owner)
+            return desk.read(con, incident_id)
+
+    @app.post("/api/incidents/{incident_id}/comments", response_model=shapes.Desk, status_code=201, tags=["desk"], summary="Write a comment. It stays as it was written")
+    def write_comment(incident_id: str, body: shapes.NewComment, who: Checker) -> dict:
+        with db.write() as con:
+            desk.comment(con, who, incident_id, body.text)
+            audit.add(con, who.name, "comment written", incident_id)
+            return desk.read(con, incident_id)
+
+    @app.post("/api/incidents/{incident_id}/links", response_model=shapes.Desk, status_code=201, tags=["desk"], summary="Link another incident, by its number")
+    def link_incident(incident_id: str, body: shapes.NewLink, who: Checker) -> dict:
+        with db.write() as con:
+            desk.link(con, who, incident_id, body.other, body.kind)
+            audit.add(con, who.name, "incidents linked", incident_id, other=body.other, kind=body.kind)
+            return desk.read(con, incident_id)
+
+    @app.delete("/api/incidents/{incident_id}/links/{link_id}", response_model=shapes.Desk, tags=["desk"], summary="Take a link off")
+    def unlink_incident(incident_id: str, link_id: int, who: Checker) -> dict:
+        with db.write() as con:
+            desk.unlink(con, incident_id, link_id)
+            audit.add(con, who.name, "link taken off", incident_id, link=link_id)
+            return desk.read(con, incident_id)
+
+    @app.get("/api/notifications", response_model=shapes.Notes, tags=["desk"], summary="What happened to incidents one owns or wrote about")
+    def read_notes(who: Reader, limit: Annotated[int, Query(ge=1, le=100)] = 20) -> dict:
+        with db.read() as con:
+            return desk.notes(con, who, limit)
+
+    @app.post("/api/notifications/read", response_model=shapes.Notes, tags=["desk"], summary="Mark them as read, up to the one named")
+    def notes_seen(body: shapes.SeenNotes, who: Reader) -> dict:
+        with db.write() as con:
+            desk.seen(con, who, body.upto)
+            return desk.notes(con, who, 20)
+
     @app.get("/api/incidents/{incident_id}/without", response_model=shapes.Without, tags=["incidents"], summary="What Secant would have said if one source had been missing")
     def read_without(incident_id: str, _: Reader, version: Annotated[int | None, Query(ge=1)] = None) -> dict:
         return less.read(incident_id, version)
@@ -432,6 +477,7 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
             with db.write() as con:
                 record = review.decide(con, who, incident_id, body.ticket, body.decision, body.reason, body.plan_hash)
                 audit.add(con, who.name, f"decided: {body.decision}", incident_id, plan_hash=body.plan_hash, reason=record["reason"])
+                desk.tell(con, incident_id, f"{who.name} decided: {review.STATUS[body.decision].replace('_', ' ')}.", who.id)
                 knowledge.remember(con, incident_id, review.package_of(con, incident_id)[1], f"Decision: {review.STATUS[body.decision].replace('_', ' ')}. {record['reason']}")
         except sqlite3.IntegrityError as exc:
             raise review.Refused(409, "somebody else decided on this version a moment ago") from exc

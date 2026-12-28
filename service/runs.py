@@ -28,7 +28,7 @@ from secant_court.files import read_json
 from secant_court.verify import FIXED, NOT_FIXED, verify
 from tools.evidence_folder import load_bundle
 
-from . import breakdown
+from . import breakdown, desk
 from .database import Database, now
 from .handed_in import EXAMPLES, is_live
 from .knowledge import remember
@@ -167,10 +167,13 @@ class Runner:
         else:
             about |= dict(id=incident, project_id=run["project_id"], day=day, opened_at=now())
             con.execute(f"INSERT INTO incidents ({', '.join(about)}) VALUES ({', '.join('?' * len(about))})", list(about.values()))
+            desk.number(con, incident)
             con.execute("UPDATE runs SET incident_id = ? WHERE id = ?", [incident, run["id"]])
         con.execute("INSERT INTO packages VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     [incident, version, run["id"], package.plan_hash, package.model_dump_json(), evidence, trace.model_dump_json(), picture, now()])
         self.audit.add(con, ITSELF, "package stored", incident, version=version, plan_hash=package.plan_hash)
+        if last:
+            desk.tell(con, incident, f"A new investigation gave another answer, version {version}.")
         return incident, version, True
 
     @staticmethod
@@ -190,6 +193,7 @@ class Runner:
             con.execute("INSERT INTO verifications VALUES (?, ?, ?, ?, ?)", [run["id"], run["incident_id"], report["status"], json.dumps(report), now()])
             if status := _AFTER.get(report["status"]):
                 con.execute("UPDATE incidents SET status = ?, updated_at = ? WHERE id = ?", [status, now(), run["incident_id"]])
+            desk.tell(con, run["incident_id"], f"Checked after the repair: {report['status'].replace('_', ' ').lower()}.")
             remember(con, run["incident_id"], package, f"Checked after the fix: {report['status'].replace('_', ' ').lower()}.")
         return "verified", {FIXED: "every planned check passed", NOT_FIXED: f"{len(report['failed'])} of {len(report['checks'])} planned checks failed"}.get(
             report["status"], "some planned checks could not be read from the new export"), False

@@ -20,6 +20,11 @@ erDiagram
   packages ||--o| decisions : "gets one"
   reviews ||--o{ opened : records
   assets ||--o{ collector_keys : has
+  incidents ||--|| incident_numbers : has
+  incidents ||--o{ assignments : "is given in"
+  incidents ||--o{ comments : has
+  incidents ||--o{ incident_links : "belongs to others by"
+  users ||--o{ notifications : gets
   assets ||--o{ asset_links : needs
   assets ||--o{ signals : "is noticed in"
   runs |o--o| signals : "looks into"
@@ -44,6 +49,11 @@ erDiagram
 | `asset_links` | "This server needs that one" | Never to itself |
 | `collector_keys` | A key of a collector | Only its hash is kept; at most one in use per server |
 | `signals` | Something unusual about a server, from when to when, and the run it led to | One open per server and measure |
+| `incident_numbers` | INC, a year and a count for one incident | One per incident, no number twice; **never changed** |
+| `assignments` | "This incident now belongs to" somebody or nobody | **Append-only**; the newest line counts |
+| `comments` | What a person wrote about an incident | Not empty; **never changed, never deleted** |
+| `incident_links` | Two incidents that belong together, says a person | Never to itself; one per pair |
+| `notifications` | A note for one person | The newest 200 are kept |
 | `knowledge` | A playbook or a decided incident, as searchable text | FTS5, ranked by BM25 |
 
 All tables are `STRICT`, so a column holds only its own type. Foreign keys are on.

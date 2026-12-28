@@ -1,5 +1,5 @@
 // Every request the console makes to the service. tests/test_web.py compares this list with the API itself.
-import type { Asset, AssetKind, AuditPage, Benchmarks, Breakdown, Courses, Decided, DecisionKind, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, Me, MoreBenchmarks, NewKey, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, ServerSignal, Status, TakenFile, User, Without } from "../types/api.ts";
+import type { Asset, AssetKind, AuditPage, Benchmarks, Breakdown, Courses, Decided, DecisionKind, Desk, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, LinkKind, Me, MoreBenchmarks, NewKey, Notes, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, ServerSignal, Status, TakenFile, User, Without } from "../types/api.ts";
 
 let csrf = "";
 let onSignedOut: () => void = () => {};
@@ -86,6 +86,13 @@ export const api = {
   courses: (asset: number, hours: number) => get<Courses>(`/api/assets/${asset}/readings`, { hours }),
   serverSignals: (limit = 60) => get<ServerSignal[]>("/api/signals", { limit }),
   investigateSignal: (id: number) => send<Run>("POST", `/api/signals/${id}/investigate`, {}),
+  desk: (id: string) => get<Desk>(`/api/incidents/${safe(id)}/desk`),
+  giveTo: (id: string, owner: string | null) => send<Desk>("PUT", `/api/incidents/${safe(id)}/owner`, { owner }),
+  comment: (id: string, text: string) => send<Desk>("POST", `/api/incidents/${safe(id)}/comments`, { text }),
+  linkIncident: (id: string, other: string, kind: LinkKind) => send<Desk>("POST", `/api/incidents/${safe(id)}/links`, { other, kind }),
+  unlinkIncident: (id: string, link: number) => send<Desk>("DELETE", `/api/incidents/${safe(id)}/links/${link}`),
+  notes: () => get<Notes>("/api/notifications"),
+  notesSeen: (upto: number) => send<Notes>("POST", "/api/notifications/read", { upto }),
   without: (id: string, version: number) => get<Without>(`/api/incidents/${safe(id)}/without`, { version }),
   askWithout: (id: string, version: number) => send<Without>("POST", `/api/incidents/${safe(id)}/without?version=${version}`, {}),
   moreBenchmarks: () => get<MoreBenchmarks>("/api/benchmarks/more"),
