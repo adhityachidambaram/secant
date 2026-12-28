@@ -194,6 +194,11 @@ async function story(): Promise<void> {
     must(n > 1, `only ${n} experiments to choose`);
     for (let i = 0; i < Math.min(n, 5); i++) await experiments.nth(i).click();
     await sound(page, "Replay Lab");
+    await button(page, "Leave sources out").click();
+    await page.getByText(/^Asked again with everything, it gives the same plan/).waitFor({ timeout: 90_000 });
+    await sees(page, "The list of changes");
+    await sound(page, "Replay Lab, less evidence");
+    await walk.picture(page, "replay-less", true);
     await walk.picture(page, "replay-lab", true);
   });
 
@@ -387,6 +392,14 @@ async function rest(): Promise<void> {
     await sees(page, "External data");
     await sound(page, "Benchmark Lab, others");
     await walk.picture(page, "benchmarks-others", true);
+    await radio(page, "Compare").click();
+    await sees(page, "Two versions, the same incidents");
+    await sound(page, "Benchmark Lab, compare");
+    await walk.picture(page, "benchmarks-compare", true);
+    await radio(page, "Alarms and speed").click();
+    await sees(page, "How long it takes on a larger platform");
+    await sound(page, "Benchmark Lab, alarms and speed");
+    await walk.picture(page, "benchmarks-watch", true);
   });
 
   await walk.step("Playbooks and past incidents are searched", visitor, async () => {

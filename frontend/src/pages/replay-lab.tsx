@@ -4,6 +4,7 @@ import { IncidentHead } from "@/components/incident-head";
 import { EvidenceProvider } from "@/components/investigation/evidence-context";
 import { Environment } from "@/components/replay/environment";
 import { ExperimentDetail } from "@/components/replay/experiment-detail";
+import { LessKnown } from "@/components/replay/less-known";
 import { Worlds } from "@/components/replay/worlds";
 import { Panel } from "@/components/ui/panel";
 import { Failed, Skeleton } from "@/components/ui/states";
@@ -32,6 +33,7 @@ function Lab({ incident, onVersion }: { incident: Incident; onVersion: (v: numbe
           <Worlds incident={incident} />
         </>
       )}
+      <LessKnown incident={incident} />
     </article>
   );
 }

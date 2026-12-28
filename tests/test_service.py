@@ -266,7 +266,7 @@ _BODIES = {"/api/session/password": dict(old=PASSWORD, new=PASSWORD), "/api/user
 _NEEDS = {("GET", "/api/users"): "manage", ("POST", "/api/users"): "manage", ("PATCH", "/api/users/{user_id}"): "manage", ("POST", "/api/projects"): "manage", ("GET", "/api/audit"): "manage",
           ("POST", "/api/assets"): "manage", ("POST", "/api/assets/{asset_id}/key"): "manage", ("PUT", "/api/assets/{asset_id}/uses"): "manage", ("DELETE", "/api/assets/{asset_id}"): "manage",
           ("POST", "/api/signals/{signal_id}/investigate"): "check",
-          ("POST", "/api/projects/{project_id}/check"): "check", ("POST", "/api/incidents/{incident_id}/verify"): "check",
+          ("POST", "/api/projects/{project_id}/check"): "check", ("POST", "/api/incidents/{incident_id}/verify"): "check", ("POST", "/api/incidents/{incident_id}/without"): "check",
           ("POST", "/api/examples/{name}"): "check", ("POST", "/api/uploads"): "check",
           ("POST", "/api/intake"): "check", ("PUT", "/api/intake/{intake_id}/files"): "check", ("DELETE", "/api/intake/{intake_id}/files"): "check", ("POST", "/api/intake/{intake_id}/start"): "check",
           ("POST", "/api/incidents/{incident_id}/review"): "decide", ("POST", "/api/incidents/{incident_id}/decision"): "decide"}

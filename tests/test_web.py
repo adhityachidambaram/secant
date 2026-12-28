@@ -41,7 +41,7 @@ ARGS = dict(me=[], signIn=["ann", "secret"], signOut=[], changePassword=["old", 
             startReview=["shop-1"], decide=["shop-1", dict(ticket="t", decision="approve", reason="fits", plan_hash="h")], verify=["shop-1"], search=["late file"], audit=[5], health=[],
             examples=[], runExample=["full_03_sql_error"], upload=[[dict(path="alert.json", content="e30=")]],
             openIntake=[], handIn=["a1", "logs/app.log", "{}"], takeBack=["a1", "logs/app.log"], startIntake=["a1", "Orders stopped at 9."], breakdown=[1],
-            assets=[], addAsset=[dict(name="web-1", kind="server", note="")], renewKey=[1], linkAsset=[1, [2]], retireAsset=[1], courses=[1, 6], serverSignals=[20], investigateSignal=[1])
+            assets=[], addAsset=[dict(name="web-1", kind="server", note="")], renewKey=[1], linkAsset=[1, [2]], retireAsset=[1], courses=[1, 6], serverSignals=[20], investigateSignal=[1], without=["a", 1], askWithout=["a", 1], moreBenchmarks=[])
 NOT_FOR_PEOPLE = {("post", "/api/collect")}  # only the collectors on the servers call it
 
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BandsPanel, GroupsPanel, LedgerPanel, PartsPanel, TestsPanel } from "@/components/benchmarks/built";
+import { ComparePanels, WatchPanels } from "@/components/benchmarks/more";
 import { PublicPanels } from "@/components/benchmarks/public";
 import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
@@ -25,11 +26,11 @@ export default function BenchmarkLab() {
 }
 
 function Lab({ data }: { data: Benchmarks }) {
-  const [part, setPart] = useState<"built" | "public">("built");
+  const [part, setPart] = useState<"built" | "public" | "compare" | "watch">("built");
   return (
     <article className="space-y-5">
       <PageHead shape="steps" title="Benchmark Lab" about="How often Secant is right when the cause is known. Every number is read from the result files that come with this copy."
-        aside={<Segmented label="Which incidents" value={part} onChange={setPart} options={[{ value: "built", label: "Incidents we built" }, { value: "public", label: "Failures from others" }]} />} />
+        aside={<Segmented label="What was measured" value={part} onChange={setPart} options={[{ value: "built", label: "Incidents we built" }, { value: "public", label: "Failures from others" }, { value: "compare", label: "Compare" }, { value: "watch", label: "Alarms and speed" }]} />} />
       <dl className="panel grid gap-px overflow-hidden bg-line sm:grid-cols-3 *:bg-panel *:px-4 *:py-2.5">
         <div><dt className="text-xs text-faint">Seed of the built incidents</dt><dd className="num font-medium">{data.seed}</dd></div>
         <div><dt className="text-xs text-faint">Engine that was measured</dt><dd className="font-mono text-sm">{data.engine}</dd></div>
@@ -41,7 +42,7 @@ function Lab({ data }: { data: Benchmarks }) {
           <div className="grid items-start gap-5 xl:grid-cols-2"><GroupsPanel data={data} /><TestsPanel data={data} /></div>
           <div className="grid items-start gap-5 xl:grid-cols-2"><PartsPanel title="Google Cloud failures, rebuilt" about="Five incidents of each kind, in the shapes of Google Cloud's own logs." rows={data.cloud} /><PartsPanel title="The same incidents in other formats" about="What changes when only the files look different." rows={data.formats} /></div>
         </>
-      ) : <PublicPanels data={data} />}
+      ) : part === "public" ? <PublicPanels data={data} /> : part === "compare" ? <ComparePanels /> : <WatchPanels />}
       <Panel title="How to read these numbers"><ul className="grid gap-x-8 gap-y-2 md:grid-cols-2">{NOTES.map((n) => <li key={n} className="border-l-2 border-edge pl-3 text-soft">{n}</li>)}</ul></Panel>
     </article>
   );

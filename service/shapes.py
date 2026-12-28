@@ -321,6 +321,29 @@ class Incident(IncidentLine):
     similar: list[Found]
 
 
+class LessKnown(BaseModel):
+    """The answer of the same engine when one source is left out."""
+    key: str
+    what: str
+    outcome: Literal["same", "weaker", "stronger", "none", "place", "other", "misled"]
+    verdict: str
+    root: str | None
+    band: Literal["HIGH", "MEDIUM", "LOW"]
+    says: str
+
+
+class Without(BaseModel):
+    """What would have been said if less had been known. The first row leaves nothing out."""
+    state: Literal["none", "running", "done", "failed"]
+    version: int
+    planned: int
+    at: str | None = None
+    engine: str | None = None
+    repeated: bool | None = Field(None, description="the same plan came out again, to the last character")
+    engine_changed: bool | None = Field(None, description="the stored answer was made by another version of the engine")
+    rows: list[LessKnown]
+
+
 class Review(BaseModel):
     ticket: str = Field(description="works once, for this person, this incident and this version")
     version: int
@@ -448,6 +471,98 @@ class Benchmarks(BaseModel):
     tests_at: str
     tests_passed: int
     tests_failed: int
+
+
+class VersionGroup(BaseModel):
+    name: str
+    n: int
+    right: int
+    settled_right: int
+    settled_wrong: int
+    innocent_blamed: int
+    median_seconds: float
+    slowest_seconds: float
+
+
+class VersionScore(BaseModel):
+    """One version of the engine on one set of incidents, with or without a ledger. The group `all` is all of them."""
+    key: str
+    name: str
+    ledger: bool
+    seed: int
+    engine: str
+    groups: list[VersionGroup]
+
+
+class DetectorScore(BaseModel):
+    """One way to notice an odd day, on series that were made up. Without a fault, what counts is how often it raised an alarm for nothing."""
+    series: str
+    fault: str | None
+    detector: str
+    n: int
+    false_alarms_per_100_days: float | None
+    seen: float | None
+    median_day: float | None
+
+
+class Seconds(BaseModel):
+    middle: float
+    slowest: float
+
+
+class SpeedRow(BaseModel):
+    shipments_a_day: int
+    rows_copied: int
+    models: int
+    suspects: int
+    replays: int
+    read_seconds: Seconds
+    investigate_seconds: Seconds
+    right: bool
+
+
+class MethodScore(BaseModel):
+    way: str
+    model: str | None
+    n: int
+    right: int
+    confidently_wrong: int
+    seconds: float
+    tokens: int
+
+
+class HealthyServers(BaseModel):
+    detector: str
+    first_days: float = Field(description="signals a day on one healthy server while it is being learned")
+    later: float
+
+
+class FaultSeen(BaseModel):
+    fault: str
+    detector: str
+    n: int
+    seen: int
+    within_minutes: int
+    median_minutes: float | None
+
+
+class LiveScore(BaseModel):
+    """The live detector on made-up servers, see docs/live_signals.md."""
+    seed: int
+    servers: int
+    learning_days: int
+    healthy: list[HealthyServers]
+    faults: list[FaultSeen]
+
+
+class MoreBenchmarks(BaseModel):
+    """Versions side by side, ways to notice, speed, and language models on the same incidents. From the files in docs/results/."""
+    versions: list[VersionScore]
+    healthy_days: int
+    detection: list[DetectorScore]
+    speed: list[SpeedRow]
+    methods: list[MethodScore]
+    live: LiveScore | None
 
 
 class Problem(BaseModel):

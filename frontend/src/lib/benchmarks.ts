@@ -1,4 +1,4 @@
-import type { Benchmarks, PartScore, Ranked, WithoutTest } from "../types/api.ts";
+import type { Benchmarks, PartScore, Ranked, VersionGroup, WithoutTest } from "../types/api.ts";
 import { TESTS } from "./words.ts";
 
 // What each group of built incidents holds, in the words of docs/benchmarks.md.
@@ -29,3 +29,9 @@ export const together = (rows: Ranked[]): Ranked => rows.reduce((a, r) => ({ nam
 
 // Settled means the answer came with medium or high confidence.
 export const settled = (b: Benchmarks, ledger: boolean): { n: number; right: number } => { const s = ledger ? b.with_ledger : b.without_ledger; return { n: s.settled_right + s.settled_wrong, right: s.settled_right }; };
+
+export const DETECTOR: Record<string, string> = { secant: "Secant", three_sigma: "Three times the spread", isolation_forest: "Isolation Forest", fixed_limit: "A limit of 90%" };
+export const detectorName = (name: string): string => DETECTOR[name] ?? name;
+// Two versions group by group, the biggest difference first. A group that only one of them has is left out, because nothing can be compared.
+export const besides = <T extends VersionGroup>(a: { groups: T[] }, b: { groups: T[] }): { name: string; a: T; b: T; more: number }[] =>
+  a.groups.flatMap((g) => { const other = b.groups.find((o) => o.name === g.name); return other && g.name !== "all" ? [{ name: g.name, a: g, b: other, more: share(other) - share(g) }] : []; }).sort((x, y) => Math.abs(y.more) - Math.abs(x.more));

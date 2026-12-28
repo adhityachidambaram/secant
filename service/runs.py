@@ -61,6 +61,10 @@ class Runner:
         if self.settings.watch_seconds:
             threading.Thread(target=self._watch, name="secant-watch", daemon=True).start()
 
+    def aside(self, what: Callable, *given: object) -> None:
+        """Something slow that is no run of its own takes its turn among them."""
+        self._pool.submit(what, *given)
+
     def stop(self) -> None:
         self._stopping.set()
         self._pool.shutdown(wait=True, cancel_futures=True)

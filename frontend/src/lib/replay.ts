@@ -1,6 +1,6 @@
-import type { Explanation, Incident, Outcome } from "../types/api.ts";
+import type { Explanation, Incident, LessOutcome, Outcome, Without } from "../types/api.ts";
 import { type Experiment, courtOf, speaker } from "./incident.ts";
-import { list, nameOf, percent } from "./words.ts";
+import { count, list, nameOf, percent } from "./words.ts";
 
 export interface QueryPair { job: string; without: string; withIt: string; kept: boolean }
 
@@ -38,3 +38,16 @@ const asOne = (members: string[]): string => members.toSorted().join("+");
 export const beliefIn = (incident: Incident, one: Experiment, members: string[]): Explanation | null => courtOf(incident).repair?.explanations.find((e) => asOne(e.undone) === asOne(one.kind === "together" ? members : [one.key]) && e.total === one.total) ?? null;
 export const nameWorld = (incident: Incident, undone: string[]): string => (undone.length ? list(undone.map((u) => (u.includes(":") ? `${nameOf(u, incident.picture.changes)} undone` : `rows of ${u} repaired`))) : "nothing undone");
 export const believed = (belief: number): string => (belief >= 0.995 ? "over 99%" : belief < 0.005 ? "under 1%" : percent(Math.round(belief * 100) / 100));
+
+// What became of the answer when one source was left out. Less sure with less evidence is how it should be; only the last one is a fault.
+export const LESS: Record<LessOutcome, [words: string, tone: "green" | "cyan" | "neutral" | "amber" | "red"]> = {
+  same: ["The same answer", "green"], weaker: ["Same cause, less sure", "cyan"], stronger: ["Same cause, more sure", "cyan"], none: ["Names no cause", "neutral"],
+  place: ["Only where it broke", "neutral"], other: ["Another lead", "amber"], misled: ["Another cause, stated firmly", "red"],
+};
+export function lessSaid({ rows, repeated, engine_changed: changed }: Without): string {
+  const [all, ...less] = rows, held = less.filter((r) => r.outcome === "same" || r.outcome === "stronger").length, wrong = less.filter((r) => r.outcome === "misled").length;
+  if (!all) return "Nothing came back.";
+  const again = repeated ? "Asked again with everything, it gives the same plan to the last character." : changed ? `The stored answer was made by another version of Secant. This one says: ${LESS[all.outcome][0].toLowerCase()}.` : "Asked again with everything, it does not give the same plan. That should not happen.";
+  if (!less.length) return again;
+  return `${again} ${held} of ${count(less.length, "source")} could be missing without a change. ${wrong ? `Without ${wrong} of them it would firmly blame something else.` : "Whatever is left out, it never firmly blames something else."}`;
+}

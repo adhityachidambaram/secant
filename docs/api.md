@@ -59,6 +59,8 @@ An admin hands out rights and so can't use the strongest one.
 | GET | `/api/incidents/{incident_id}/evidence/{evidence_id}` | read | One piece of evidence, word for word. With `X-Review-Ticket` it counts as opened for that review |
 | GET | `/api/incidents/{incident_id}/trace` | read | Every step of the investigation, hash-chained |
 | GET | `/api/incidents/{incident_id}/report.{form}` | read | The package as one file, `json` or `html` |
+| GET | `/api/incidents/{incident_id}/without` | read | What Secant would have said if one source had been missing. `version`. `state` is `none` until somebody asked |
+| POST | `/api/incidents/{incident_id}/without` | check | Ask the engine again on copies of the evidence, each time with one source left out. Changes nothing about the incident. Answers 202 |
 | POST | `/api/incidents/{incident_id}/review` | decide | Start a review: a ticket that works once |
 | POST | `/api/incidents/{incident_id}/decision` | decide | `approve`, `reject` or `send_back`, with a reason |
 | POST | `/api/incidents/{incident_id}/verify` | check | After the fix: run the planned checks on the day again. Answers 202 with a run |
@@ -73,6 +75,7 @@ An admin hands out rights and so can't use the strongest one.
 | POST | `/api/collect` | collector key | Readings of one server: `measure`, `at` in seconds since 1970, `value`. At most 2,000 a call and 60 calls a minute |
 | GET | `/api/knowledge` | read | Search playbooks and decided incidents. `q`, `limit` |
 | GET | `/api/benchmarks` | read | What was measured, from `docs/results/summary.json` |
+| GET | `/api/benchmarks/more` | read | Versions of the engine, ways to notice, speed, language models and the live detector, from the other files in `docs/results/` |
 | GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `before`, `limit` |
 | GET | `/api/health` | nothing | Is it up, database version, scope level, runs waiting |
 

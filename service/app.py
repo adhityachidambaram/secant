@@ -27,7 +27,7 @@ from report.html_renderer import render_approval_html
 from schemas.evidence import EvidenceRecord
 from schemas.reasoning_trace import ReasoningTrace
 
-from . import assets, breakdown, handed_in, knowledge, review, shapes
+from . import assets, breakdown, handed_in, knowledge, measured, review, shapes
 from .database import Database, now
 from .intake import LARGEST_FILE, MOST_BYTES, Intakes
 from .readings import Readings
@@ -35,6 +35,7 @@ from .runs import Runner
 from .security import MAY, AuditLog, Denied, Person, digest, hash_password, password_fits, person_of, sign_in, too_many_failures
 from .settings import Settings
 from .watching import Watch
+from .without import Without
 
 log = logging.getLogger("secant.service")
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -111,7 +112,8 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
     settings = settings or Settings.from_environment()
     db, cookie = Database(settings.data / "secant.db"), "__Host-secant" if settings.https else "secant"
     audit = AuditLog(settings.data / "audit.key")
-    runner, intakes, readings = Runner(db, settings, audit), Intakes(settings.data), Readings(settings.data / "readings.db")
+    runner = Runner(db, settings, audit)
+    intakes, readings, less = Intakes(settings.data), Readings(settings.data / "readings.db"), Without(db, settings.data, settings.level, runner.aside)
     watch = Watch(db, readings, runner, audit, settings.data)
 
     @asynccontextmanager
@@ -390,6 +392,17 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
                 audit.add(con, who.name, "evidence opened", incident_id, evidence=evidence_id)
         return record
 
+    @app.get("/api/incidents/{incident_id}/without", response_model=shapes.Without, tags=["incidents"], summary="What Secant would have said if one source had been missing")
+    def read_without(incident_id: str, _: Reader, version: Annotated[int | None, Query(ge=1)] = None) -> dict:
+        return less.read(incident_id, version)
+
+    @app.post("/api/incidents/{incident_id}/without", response_model=shapes.Without, status_code=202, tags=["incidents"], summary="Ask the engine again on copies of the evidence, each time with one source left out")
+    def start_without(incident_id: str, who: Checker, version: Annotated[int | None, Query(ge=1)] = None) -> dict:
+        begun = less.start(incident_id, version)
+        with db.write() as con:
+            audit.add(con, who.name, "asked again with less evidence", incident_id, version=begun["version"])
+        return begun
+
     @app.get("/api/incidents/{incident_id}/trace", response_model=ReasoningTrace, tags=["incidents"], summary="Every step of the investigation, hash-chained")
     def read_trace(incident_id: str, _: Reader, version: Annotated[int | None, Query(ge=1)] = None) -> ReasoningTrace:
         with db.read() as con:
@@ -439,6 +452,10 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
         if not MEASURED.is_file():
             raise review.Refused(404, "this copy of Secant comes without its measured results")
         return json.loads(MEASURED.read_text(encoding="utf-8"))
+
+    @app.get("/api/benchmarks/more", response_model=shapes.MoreBenchmarks, tags=["knowledge"], summary="Versions, ways to notice, speed and language models, side by side")
+    def read_more_benchmarks(_: Reader) -> dict:
+        return measured.more()
 
     @app.get("/api/audit", response_model=shapes.AuditPage, tags=["audit"], summary="Who did what, and whether the log is whole")
     def read_audit(_: Manager, before: Annotated[int | None, Query(ge=1)] = None, limit: Annotated[int, Query(ge=1, le=500)] = 100) -> dict:

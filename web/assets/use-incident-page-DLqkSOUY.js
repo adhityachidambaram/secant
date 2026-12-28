@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{H as t,ei as n,gn as e,vn as i}from"./index-Ds2Qfcgb.js";var a=r(n(),1);function o(r){let{id:n=``}=i(),[o,s]=e(),c=Number(o.get(`version`))||null,l=t(n,c);return a.useEffect(()=>{document.title=`${r}, ${n} | Secant`},[r,n]),{id:n,query:l,setVersion:r=>s(r===l.data?.version?{}:{version:String(r)})}}export{o as t};

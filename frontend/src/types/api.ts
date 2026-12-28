@@ -183,6 +183,117 @@ export interface ServerSignal {
   incident_id: string | null;
 }
 
+export type LessOutcome = "same" | "weaker" | "stronger" | "none" | "place" | "other" | "misled";
+
+export interface LessKnown {
+  key: string;
+  what: string;
+  outcome: LessOutcome;
+  verdict: string;
+  root: string | null;
+  band: "HIGH" | "MEDIUM" | "LOW";
+  says: string;
+}
+
+export interface Without {
+  state: "none" | "running" | "done" | "failed";
+  version: number;
+  planned: number;
+  at: string | null;
+  engine: string | null;
+  repeated: boolean | null;
+  engine_changed: boolean | null;
+  rows: LessKnown[];
+}
+
+export interface VersionGroup {
+  name: string;
+  n: number;
+  right: number;
+  settled_right: number;
+  settled_wrong: number;
+  innocent_blamed: number;
+  median_seconds: number;
+  slowest_seconds: number;
+}
+
+export interface VersionScore {
+  key: string;
+  name: string;
+  ledger: boolean;
+  seed: number;
+  engine: string;
+  groups: VersionGroup[];
+}
+
+export interface DetectorScore {
+  series: string;
+  fault: string | null;
+  detector: string;
+  n: number;
+  false_alarms_per_100_days: number | null;
+  seen: number | null;
+  median_day: number | null;
+}
+
+export interface Seconds {
+  middle: number;
+  slowest: number;
+}
+
+export interface SpeedRow {
+  shipments_a_day: number;
+  rows_copied: number;
+  models: number;
+  suspects: number;
+  replays: number;
+  read_seconds: Seconds;
+  investigate_seconds: Seconds;
+  right: boolean;
+}
+
+export interface MethodScore {
+  way: string;
+  model: string | null;
+  n: number;
+  right: number;
+  confidently_wrong: number;
+  seconds: number;
+  tokens: number;
+}
+
+export interface HealthyServers {
+  detector: string;
+  first_days: number;
+  later: number;
+}
+
+export interface FaultSeen {
+  fault: string;
+  detector: string;
+  n: number;
+  seen: number;
+  within_minutes: number;
+  median_minutes: number | null;
+}
+
+export interface LiveScore {
+  seed: number;
+  servers: number;
+  learning_days: number;
+  healthy: HealthyServers[];
+  faults: FaultSeen[];
+}
+
+export interface MoreBenchmarks {
+  versions: VersionScore[];
+  healthy_days: number;
+  detection: DetectorScore[];
+  speed: SpeedRow[];
+  methods: MethodScore[];
+  live: LiveScore | null;
+}
+
 export interface Project {
   id: number;
   name: string;
