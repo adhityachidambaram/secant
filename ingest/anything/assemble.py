@@ -514,7 +514,7 @@ class _Reading:
         for job, day, rows in self.wrote_rows:
             if len(tables := jobs.get(job, {}).get("outputs", [])) == 1:
                 measured.count(tables[0], day, rows)
-        readings = self._set_aside_unplaced(measured.finish())
+        readings = self._set_aside_unplaced(measured.finish(), measured.files)
         if self.found.samples:
             self.found.samples, renamed = spans.as_services(self.found.samples, {s["service"] for s in self.found.spans if s.get("service")}, self.pods)
             if renamed:
@@ -601,21 +601,26 @@ class _Reading:
         alert |= dict(fired_at=at, started_at=at, summary=said, description=f"{said} ({found.how_far:.0f} times its usual spread)" if loud else said)
         self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
 
-    def _set_aside_unplaced(self, readings: str | None) -> str | None:
+    def _set_aside_unplaced(self, readings: str | None, files: dict[str, set[str]] | None = None) -> str | None:
         """Report 6: an extra file can add evidence, never take away what the others say. Beside requests of services, a table of readings over
         time (a time column and numbers) is not data that a job wrote, and readings of a name that no request, log line or alert knows can't be
         placed: both are listed as unused instead of changing what kind of incident this is or who is named."""
         known = {s["service"] for s in self.found.spans if s.get("service")}
         if not known:
             return readings
-        known |= {e["node"] for e in self.entries if e.get("node") and str(e.get("msg") or "").strip() and e.get("level") in ("WARN", "ERROR")} | ({self.node} if self.node else set())  # a log line that says something, not a row of numbers read as one
+        known |= {e["node"] for e in self.entries if e.get("node") and (e.get("level") in ("WARN", "ERROR") and str(e.get("msg") or "").strip() or _words(e.get("msg")))} | ({self.node} if self.node else set())
+        # a log line that says something, at any level (review R2: a service without traces still writes its own lines), not a row of numbers read as one
         for name, rows in list(self.found.tables.items()):
             if _readings_shaped(rows):
                 del self.found.tables[name]
                 self.found.not_read.append(f"{name}: readings in another layout that could not be placed beside the others: not used")
         if self.found.samples:
             from secant_court.telemetry import split_name
-            unplaced = sorted({split_name(n)[0] for _, n, _ in self.found.samples} - known - set(self.pods))
+            owner_files: dict[str, set[str]] = {}
+            for n, where in self.found.sample_files.items():
+                owner_files.setdefault(split_name(n)[0], set()).update(where)
+            beside = {f for o, fs in owner_files.items() if o in known for f in fs}  # review R2: files that also hold a known service
+            unplaced = sorted({split_name(n)[0] for _, n, _ in self.found.samples} - known - set(self.pods) - {o for o, fs in owner_files.items() if fs & beside})
             if unplaced and len(unplaced) < len({split_name(n)[0] for _, n, _ in self.found.samples}):
                 self.found.samples = [x for x in self.found.samples if split_name(x[1])[0] not in unplaced]
                 self.found.not_read.append(f"readings of {', '.join(unplaced[:5])}: no request, log line or alert names {'them' if len(unplaced) > 1 else 'it'}, so they can't be placed: not used")
@@ -623,7 +628,9 @@ class _Reading:
             from secant_court.telemetry import split_name
             head, *body = readings.splitlines()
             cols = head.split(",")
-            keep = [i for i, c in enumerate(cols) if i == 0 or split_name(c)[0] in known or split_name(c)[0] in self.pods]
+            files = files or {}
+            beside = {f for o, fs in files.items() if o in known for f in fs}  # review R2: a service without traces, read in the same file as known ones, stays
+            keep = [i for i, c in enumerate(cols) if i == 0 or split_name(c)[0] in known or split_name(c)[0] in self.pods or files.get(split_name(c)[0], set()) & beside]
             if len(keep) < len(cols):
                 gone = sorted({split_name(cols[i])[0] for i in range(1, len(cols)) if i not in keep})
                 self.found.not_read.append(f"readings of {', '.join(gone[:5])}: no request, log line or alert names {'them' if len(gone) > 1 else 'it'}, so they can't be placed: not used")
@@ -703,6 +710,11 @@ class _Reading:
         if observed and snapshot.exists():
             record["value_column"] = column_with(snapshot, tables, self.day, observed)
         return {k: v for k, v in record.items() if v not in (None, "")}
+
+
+def _words(msg) -> bool:
+    """A log line in words: three words of letters, not a row of numbers and names."""
+    return len(re.findall(r"\b[A-Za-z]{3,}\b", str(msg or ""))) >= 3
 
 
 def _readings_shaped(rows: list[dict]) -> bool:

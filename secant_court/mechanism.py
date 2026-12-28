@@ -91,13 +91,26 @@ def keys(change: dict) -> str:
     return " ".join(dict.fromkeys(n.replace("_", " ").replace(".", " ").replace("-", " ") for n in names))
 
 
+_COMMENT = re.compile(r"(#|//|--\s).*$|/\*.*?\*/", re.M | re.S)
+_QUOTED = re.compile(r"[\"'`]([^\"'`\n]{2,80})[\"'`]")
+
+
+def _particular(w: str, quoted: set[str]) -> bool:
+    """Review R1: a value counts only when it is particular: a number, an id, a path or a name with its own marks, or a quoted setting.
+    An everyday word ("requests", "database") ties nothing: errors are full of them."""
+    w = w.strip()
+    return bool(re.search(r"\d", w) or re.search(r"\w[_./:\\-]\w", w) or re.search(r"[a-z][A-Z]", w) or w.lower() in quoted)
+
+
 def echoed(change: dict, errors: list[str]) -> str | None:
-    """A value the change brought in (in its new side, not its old) that the errors repeat: the strongest tie between a change and errors."""
-    old, new = recorded(change)
-    if not new:
+    """A value the change brought in (in its new side, not its old, and not in a comment) that the errors repeat: the strongest tie between a
+    change and errors, when the value is particular."""
+    old, new = (_COMMENT.sub(" ", side) for side in recorded(change))
+    if not new.strip():
         return None
+    quoted = {q.strip().lower() for q in _QUOTED.findall(new)}
     was = {w.lower() for w in _TOKEN.findall(old)}
-    brought = [w for w in dict.fromkeys(_TOKEN.findall(new)) if w.lower() not in was and w.lower() not in _COMMON and len(w.strip()) >= 2]
+    brought = [w for w in dict.fromkeys(_TOKEN.findall(new)) if w.lower() not in was and w.lower() not in _COMMON and len(w.strip()) >= 2 and _particular(w, quoted)]
     text = "\n".join(errors).lower()
     for w in brought:
         if re.search(rf"(?<![\w.]){re.escape(w.strip().lower())}(?![\w])", text):

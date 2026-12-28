@@ -53,6 +53,7 @@ class Found:
     notes: set[str] = field(default_factory=set)  # names of files a person wrote; they are no job
     spans: list[dict] = field(default_factory=list)  # requests, in the shape secant_court/paths.py reads
     samples: list[tuple[float, str, float]] = field(default_factory=list)  # readings: (time, <service>_<measure>, value)
+    sample_files: dict[str, set[str]] = field(default_factory=dict)  # review R2: for each reading's name, the files it came from
     files: dict[str, dict] = field(default_factory=dict)  # the ingestion manifest: one entry per file, with what became of it
     seen: dict[str, str] = field(default_factory=dict)  # checksum of content: the first file that held it
     repeated_spans: int = 0  # requests found more than once and kept once
@@ -379,6 +380,7 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
     if spans.is_prometheus_text(text) and suffix not in (".csv", ".tsv", ".psv", ".yaml", ".yml"):
         got = spans.prometheus_text(text, _scraped_at(text, place))
         found.samples += got
+        _from(found, got, name)
         if not got:
             found.mark(name, MANUAL, "prometheus", "readings with no time and no service label")
             return None
@@ -502,6 +504,11 @@ def _json(text: str, where: tuple[str, ...], found: Found) -> str | None:
     return _parsed(lines, where, found)
 
 
+def _from(found: Found, readings: list, file: str) -> None:
+    for _, name, _ in readings:
+        found.sample_files.setdefault(name, set()).add(str(file))
+
+
 def _parsed(value: Any, where: tuple[str, ...], found: Found) -> str:
     if got := spans.spans_in(value):
         kind, requests = got
@@ -509,6 +516,7 @@ def _parsed(value: Any, where: tuple[str, ...], found: Found) -> str:
         return kind
     if (readings := spans.prometheus_json(value)) is not None:
         found.samples += readings
+        _from(found, readings, where[0] if where else "")
         return "prometheus"
     walk(value, where, found)
     return "json"

@@ -23,6 +23,8 @@ class Measured:
         self.tables: dict[str, dict[str, dict[str, Any]]] = {}
         self.usual: dict[str, dict[str, float]] = {}
         self.readings: dict[tuple[str, str], list[tuple[str, float]]] = {}
+        self.files: dict[str, set[str]] = {}
+        self.file = ""  # review R2: the files each owner's readings came from
         self.assumed: list[str] = []
         self.counted: dict[str, dict[str, int]] = {}
 
@@ -38,6 +40,7 @@ class Measured:
                 self.tables[table] = {d: dict(rows=n) for d, n in sorted(days.items())}
 
     def read(self, s: Said) -> None:
+        self.file = str(s.where[0]) if s.where else ""
         said = s.text("metric") or ("" if s.has("job", "table") else s.text("name"))
         owner = self._owner(s, said)
         at = s.when("day") or s.when("time", "start", "end")
@@ -90,6 +93,7 @@ class Measured:
         if isinstance(value, float) and value.is_integer():
             value = int(value)
         self.readings.setdefault((owner, name), []).append((at, value))
+        self.files.setdefault(owner, set()).add(self.file)
 
     def finish(self) -> str | None:
         """Several readings a day are telemetry and are returned as the text of telemetry.csv; one a day describes the table's day."""

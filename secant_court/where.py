@@ -231,12 +231,15 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
     if AFTER_ONSET:  # review F1: a repair made after the trouble began is the answer to it, not its cause; it is listed, never named
         touching = [c for c in touching if not (after(c) and REMEDY.search(str(c.get("summary") or "")))]
     found, how = _which_change(touching, errors, onset)
-    if found is not None and AFTER_ONSET and after(found):  # recorded after the start: its clock may be off, but that is not shown, so never sure
+    repair_after = lambda c: seconds(str(c["at"])) > onset and REMEDY.search(str(c.get("summary") or ""))  # review R3: a fix logged in the first minutes is never sure
+    if found is not None and AFTER_ONSET and (after(found) or repair_after(found)):  # recorded after the start: its clock may be off, but that is not shown, so never sure
         how = f"recorded {(seconds(str(found['at'])) - onset) / 60:.0f} minutes after the trouble began there, so only if its recorded time is wrong; {how}"
     return found, how
 
 
 RIVAL_UPGRADE = True
+SILENT_RIVAL = True
+RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a rival; a runtime's fault can wait for the right request
 LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
 AFTER_ONSET = True
 AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
@@ -250,18 +253,21 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
     if errors:
         if not BY_MECHANISM:
             return _by_words(touching, errors)
-        if BY_VALUE:  # report 5: a value the change brought in, repeated by the errors, outweighs any title
-            echo = [(c, v) for c in touching if (v := echoed(c, errors))]
-            if len(echo) == 1:
-                c, v = echo[0]
-                return c, f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
         kinds = failures(errors)
+        scored = [(fit(c, kinds), c) for c in touching] if kinds else [(None, c) for c in touching]
+        broad = [c for f, c in scored if f == 1 and onset - RIVAL_WINDOW <= seconds(str(c["at"])) <= onset + AFTER_SKEW]
+        if SILENT_RIVAL:  # review R1: a change just before the start whose record says nothing of what it did ("Release 4.2.0") could have done anything too
+            broad += [c for f, c in scored if f is None and onset - TRIGGER <= seconds(str(c["at"])) <= onset + AFTER_SKEW]
+        echo = [(c, v) for c in touching if (v := echoed(c, errors))] if BY_VALUE else []
+        if len(echo) == 1:  # report 5: a particular value the change brought in, repeated by the errors, outweighs any title
+            c, v = echo[0]
+            if RIVAL_UPGRADE and any(r is not c for r in broad):  # review R1: the rival comes first, for a value too
+                return None, ""
+            return c, f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
         if not kinds:
             return None, ""
-        scored = [(fit(c, kinds), c) for c in touching]
         able = [c for f, c in scored if f == 2]
-        broad = [c for f, c in scored if f == 1 and onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + AFTER_SKEW]
-        if able and broad and RIVAL_UPGRADE:  # review F2: an upgrade or migration near the trouble could do anything: a rival, so both are listed
+        if able and any(r not in able for r in broad) and RIVAL_UPGRADE:  # review F2: an upgrade or migration near the trouble could do anything: a rival, so both are listed
             return None, ""
         if len(able) > 1:  # two changes that could both do it: the place is named, the changes are listed to check
             near = [c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE]

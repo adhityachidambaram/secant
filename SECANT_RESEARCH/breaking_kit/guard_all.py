@@ -2,7 +2,7 @@
 
 A fix that makes any group worse than the stored baseline does not go in. Groups, one per principle, each paired with its opposite:
 
-  outages, from round 3's fresh recordings with deploy lists (make_cases.py --deploys --round3 --words):
+  outages, from round 3's fresh recordings with deploy lists (make_cases.py --deploys --round3 --words --values --everyday):
     near deploy harmless (near, decoy, w_shared, w_active)      against  a guilty change named (on, two_near, w_other, w_same)
     wrong or missing time (clock_off, no_time, late_record)      against  plain and else
     a monitoring change made the alert fire (monitor)            against  one only mentions monitoring (monitor_mention)
@@ -39,7 +39,7 @@ def sh(*cmd: str, env: dict | None = None) -> None:
 def kit(code: str) -> dict:
     cases = TMP / "kit"
     shutil.rmtree(cases, ignore_errors=True)
-    sh(sys.executable, str(HERE / "make_cases.py"), "--recordings", "round3b/recordings", "--base", "round3b/base", "--cases", str(cases), "--deploys", "--round3", "--words")
+    sh(sys.executable, str(HERE / "make_cases.py"), "--recordings", "round3b/recordings", "--base", "round3b/base", "--cases", str(cases), "--deploys", "--round3", "--words", "--values", "--everyday")
     out = TMP / "kit.json"
     sh(sys.executable, str(HERE / "run_kit.py"), "--code", code, "--cases", str(cases), "--out", str(out))
     s = json.loads(out.read_text())["summary"]

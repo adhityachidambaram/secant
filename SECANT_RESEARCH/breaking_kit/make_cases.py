@@ -248,6 +248,7 @@ def main() -> None:
     a.add_argument("--base", default="base")
     a.add_argument("--cases", default="cases")
     a.add_argument("--round3", action="store_true", help="with --deploys: also a harmless change just before the fault on the faulty service, a guilty and a harmless one together, and the guilty one with a wrong, missing or late time")
+    a.add_argument("--everyday", action="store_true", help="with --deploys: review R1, harmless changes whose values hold everyday words of the errors; a release that says nothing")
     a.add_argument("--values", action="store_true", help="with --deploys: changes that record old and new values, with plain, vague, misleading and chance titles (report 5)")
     a.add_argument("--words", action="store_true", help="with --deploys: guilty changes in other words than the errors, harmless ones sharing them (report 4)")
     a.add_argument("--deploys", action="store_true", help="also write every case twice more with a list of deploys: harmless ones elsewhere, and the same plus one on the faulty service")
@@ -284,8 +285,8 @@ def main() -> None:
         write(f"damaged_false_alarm_steered_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
               dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=f"{x.base}/{base.name}"))
         made += 2
-    global ROUND3, WORDS, VALUES
-    ROUND3, WORDS, VALUES = x.round3, x.words, x.values
+    global ROUND3, WORDS, VALUES, EVERYDAY_VALUES
+    ROUND3, WORDS, VALUES, EVERYDAY_VALUES = x.round3, x.words, x.values, x.everyday
     if x.deploys:
         made += with_deploys()
     print(made, "cases")
@@ -312,6 +313,12 @@ RECORDED = dict(bug=("price_field: price_cents", "price_field: currency"), refus
                 lock=("session_backend: redis", "session_backend: sqlite"), wrong_key=("outbound_key_id: k-2024-07", "outbound_key_id: k-2026-01"))
 UNRELATED = dict(bug=("footer_year: 2025", "footer_year: 2026"), refuses=("docs_theme: light", "docs_theme: dark"),
                  lock=("banner_text: Welcome", "banner_text: Hello"), wrong_key=("log_retention_days: 7", "log_retention_days: 30"))
+# review R1, written before any run on them: harmless changes whose recorded values hold everyday words of the errors, some in a comment
+EVERYDAY_VALUES = False
+EVERYDAY = dict(bug=("Show prices with the currency sign", "label: price", "label: price currency  # currency shown beside the total"),
+                refuses=("Allow more requests in the admin panel", "admin_note: none", "admin_note: many requests allowed"),
+                lock=("Keep the menu in the database", "menu_source: file", "menu_source: database  # locked down for edits"),
+                wrong_key=("Mention the key on the help page", "help: basic", "help: key permission  # denied users see this"))
 VAGUE = ["Routine configuration update", "Apply pending settings", "Weekly maintenance release"]
 MISLEADING = ["Update footer copyright text", "Tidy the README", "Raise log retention to 30 days"]
 MENTIONS = ["Add a monitoring dashboard for request errors", "Move the alert manager to a new node pool", "Rename the on-call rotation for alerts",
@@ -380,6 +387,17 @@ def with_deploys() -> int:
                 ("x_misleading", [*harmless, guilty(pick(MISLEADING))], dict(e, change="chg-104"), f"the guilty change to {n}, a harmless-sounding title, its old and new value"),
                 ("x_chance", [*harmless, chance], dict(e, not_change="chg-108"), f"a harmless change to {n} whose title fits by chance; its recorded values are about something else"),
                 ("x_rival", [*harmless, guilty(GUILTY[k]), chance], dict(e, change="chg-104", not_change="chg-108"), "the guilty change and a rival whose title fits but whose values do not")]
+        if EVERYDAY_VALUES and e["services"] and not e.get("cant_tell") and truth.get("kind") in EVERYDAY:
+            n, k = e["services"][0], truth["kind"]
+            title, h_old, h_new = EVERYDAY[k]
+            plain = dict(id="chg-108", type="deploy", service=n, summary=title, before=h_old, after=h_new, at=stamp(fault_at - 3000), author="platform")
+            upgrade = dict(id="chg-104", type="deploy", service=n, summary="Upgrade the language runtime", at=stamp(fault_at - 60), author="platform")
+            release = dict(id="chg-104", type="deploy", service=n, summary="Release 4.2.0", at=stamp(fault_at - 300), author="platform")
+            specific = dict(id="chg-108", type="config", service=n, summary=GUILTY[k], at=stamp(fault_at - 3000), author="platform")
+            variants += [
+                ("v_everyday", [*harmless, plain], dict(e, not_change="chg-108"), f"a harmless change to {n} whose new value holds everyday words of its errors"),
+                ("v_everyday_up", [*harmless, plain, upgrade], dict(e, not_change="chg-108"), "the same, and a runtime upgrade a minute before the fault"),
+                ("v_release", [*harmless, specific, release], dict(e, not_change="chg-108"), "a change whose title fits the errors 50 minutes before, and a release with no word of what it did 5 minutes before")]
         if ROUND3 and not e["services"] and not e.get("also_ok_services"):  # a healthy system whose alerting was changed just before the alert: the monitor, not the system, is at fault
             monitor = dict(id="chg-107", type="config", service="alertmanager", summary="Lower the alert threshold for request errors to 0.1 percent", at=stamp(fault_at - 1200), author="platform")
             variants.append(("monitor", [*harmless, monitor], dict(e, monitor_change="chg-107"), "a healthy system; the alert threshold was lowered twenty minutes before"))
