@@ -1,15 +1,19 @@
 import { ArrowRight, Eye, FileSearch, FlaskConical, Hand, Wrench } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
+import { Backdrop } from "@/components/scene/backdrop";
+import { Paths } from "@/components/scene/folded";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { Wrong } from "@/components/ui/states";
 import { client, keys, useDemo } from "@/hooks/queries";
+import { ball } from "@/lib/lowpoly";
 import { count, sentence } from "@/lib/words";
 import { api } from "@/services/api";
 import { demo } from "@/services/demo";
 import type { Me } from "@/types/api";
 import { Logo } from "./logo";
 
+const CORE = ball(1);
 const STAGES = [
   [Eye, "Observe", "Finds what is out of the ordinary in the day's report."],
   [FileSearch, "Investigate", "Collects evidence and lists everything that could have caused it."],
@@ -32,8 +36,10 @@ export function SignIn({ note }: { note: string | null }) {
     void enter(() => api.signIn(String(given.get("name")), String(given.get("password"))));
   };
   return (
-    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1.25fr)_minmax(24rem,1fr)]">
-      <section className="flex flex-col justify-center gap-10 border-line bg-sunk px-6 py-10 max-lg:border-b md:px-14 lg:border-r">
+    <main className="relative grid min-h-dvh lg:grid-cols-[minmax(0,1.25fr)_minmax(24rem,1fr)]">
+      <Backdrop />
+      <section className="relative flex flex-col justify-center gap-10 overflow-hidden border-line px-6 py-10 max-lg:border-b md:px-14 lg:border-r">
+        <svg viewBox="-100 -100 200 200" className="absolute -top-10 -right-16 -z-1 size-[min(34rem,70%)] opacity-90 max-lg:hidden" aria-hidden><line x1={-96} y1={74} x2={96} y2={-74} strokeWidth={2.5} strokeLinecap="round" className="stroke-cyan" /><g opacity={0.9}><Paths mesh={CORE} scale={58} /></g></svg>
         <p className="flex items-center gap-2.5"><Logo className="size-7" /><span className="wide text-xl font-semibold">Secant</span></p>
         <div>
           <h1 className="max-w-[16ch] text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.04] font-semibold">Root cause by experiment, not by suspicion.</h1>

@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation, useNavigation, useParams } from "react-router";
+import { Backdrop } from "@/components/scene/backdrop";
 import { Overlay } from "@/components/ui/overlay";
 import { Working } from "@/components/ui/states";
 import { Toaster } from "@/components/ui/toaster";
@@ -19,8 +20,9 @@ export function Shell() {
   useEffect(() => { main.current?.focus({ preventScroll: true }); }, [pathname]);
   return (
     <div className="flex min-h-dvh">
+      <Backdrop />
       <a href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className="fixed top-2 left-2 z-60 -translate-y-16 rounded-md bg-cyan px-3 py-1.5 text-on-cyan focus:translate-y-0">Skip to the page</a>
-      <aside className={cn("sticky top-0 hidden h-dvh shrink-0 border-r border-line bg-sunk md:block", narrow ? "w-16" : "w-58")}><Sidebar /></aside>
+      <aside className={cn("sticky top-0 glass hidden h-dvh shrink-0 border-r border-line md:block", narrow ? "w-16" : "w-58")}><Sidebar /></aside>
       <Overlay side open={menu} onClose={() => setMenu(false)} title="Menu" className="w-[min(18rem,88vw)]"><div className="-m-5"><Sidebar wide onGo={() => setMenu(false)} /></div></Overlay>
       <div className="min-w-0 flex-1">
         <TopBar onMenu={() => setMenu(true)} />

@@ -11,7 +11,7 @@ import { IncidentSwitcher } from "./incident-switcher";
 export function TopBar({ onMenu }: { onMenu: () => void }) {
   const me = useMeNow(), { data: demo } = useDemo(), start = useConsole((s) => s.setStarting);
   return (
-    <header className="sticky top-0 z-30 flex h-13 items-center gap-3 border-b border-line bg-bg/92 px-4 backdrop-blur-sm md:px-6">
+    <header className="sticky top-0 z-30 flex h-13 items-center gap-3 glass border-b border-line px-4 md:px-6">
       <Button variant="ghost" size="icon" aria-label="Open the menu" className="md:hidden" onClick={onMenu}><Menu /></Button>
       <IncidentSwitcher />
       <div className="ml-auto flex items-center gap-2">

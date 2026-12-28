@@ -1,5 +1,7 @@
 import { CircleAlert, CircleCheck, FileUp, FolderUp, LoaderCircle, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { type DragEvent, useEffect, useRef, useState } from "react";
+import { PageHead } from "@/components/scene/page-head";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Area, Field } from "@/components/ui/field";
@@ -17,7 +19,7 @@ const chosen = (files: FileList | null): Given[] => [...(files ?? [])].map((file
 function Line({ row, first, onRemove }: { row: Row; first: string | null; onRemove: () => void }) {
   const { taken } = row, bad = row.state === "refused" || taken?.readable === false;
   return (
-    <li className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-2.5">
+    <motion.li layout="position" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 24 }} transition={{ duration: 0.18 }} className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-start gap-x-3 px-4 py-2.5">
       <span className={cn("mt-0.5 [&_svg]:size-4", bad ? "text-amber" : "text-green")}>{row.state === "goes" ? <LoaderCircle className="turns text-violet" aria-label="On its way" /> : row.state === "waits" ? <span aria-label="Waits" className="mx-auto mt-1.5 block size-1.5 rounded-full bg-edge" /> : bad ? <CircleAlert aria-hidden /> : <CircleCheck aria-hidden />}</span>
       <div className="min-w-0">
         <p className="font-mono text-sm break-all">{row.path}</p>
@@ -32,7 +34,7 @@ function Line({ row, first, onRemove }: { row: Row; first: string | null; onRemo
         {(row.why ?? taken?.note) && <p className={cn("mt-1 max-w-[90ch] text-sm", bad ? "text-amber" : "text-soft")}>{sentence(row.why ?? taken?.note)}</p>}
       </div>
       {row.state !== "goes" && row.state !== "waits" && <Button variant="ghost" size="icon" aria-label={`Take ${row.path} out`} onClick={onRemove}><X /></Button>}
-    </li>
+    </motion.li>
   );
 }
 
@@ -44,10 +46,7 @@ export default function IntakePage() {
   const out = (row: Row) => { setProblem(null); remove(row).catch((why: unknown) => setProblem(sentence((why as Error).message))); };
   return (
     <article className="space-y-5">
-      <header>
-        <h1 className="text-2xl">Universal Intake</h1>
-        <p className="mt-1 max-w-[100ch] text-soft">Hand in whatever you have about one incident, tidy or not, and say in your own words what happened. Secant sorts it, investigates it on its own copy, and stops before any repair.</p>
-      </header>
+      <PageHead shape="plane" title="Universal Intake" about="Hand in whatever you have about one incident, tidy or not, and say in your own words what happened. Secant sorts it, investigates it on its own copy, and stops before any repair." />
       {!me.may.includes("check") ? <Panel><Empty title="Your role can't start an investigation" className="p-0">You can read every incident. Ask an admin for the investigator role to hand in files.</Empty></Panel> : (
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <Panel flush title="Files" about="Alerts, logs, run history, code changes, configuration, pipeline maps, readings, requests, tables. JSON, CSV, Parquet, YAML, SQL, plain text and ZIP are read. Anything else is kept and listed, never guessed at." aside={taken.length > 0 && <span className="num text-sm text-soft">{count(taken.length, "file")}, {sizeOf(size)}</span>}>
@@ -58,7 +57,7 @@ export default function IntakePage() {
               <input ref={some} type="file" multiple className="sr-only" tabIndex={-1} aria-label="Files to hand in" onChange={(e) => { add(chosen(e.target.files)); e.target.value = ""; }} />
               <input ref={folder} type="file" {...{ webkitdirectory: "" }} className="sr-only" tabIndex={-1} aria-label="Folder to hand in" onChange={(e) => { add(chosen(e.target.files)); e.target.value = ""; }} />
             </div>
-            {rows.length > 0 && <ul aria-label="Files handed in" aria-live="polite" className="scroll-thin max-h-128 divide-y divide-line overflow-y-auto border-t border-line">{rows.map((r) => <Line key={r.path} row={r} first={r.taken?.same_as && rows.some((x) => x.taken?.path === r.taken?.same_as) ? r.taken.same_as : null} onRemove={() => out(r)} />)}</ul>}
+            {rows.length > 0 && <ul aria-label="Files handed in" aria-live="polite" className="scroll-thin max-h-128 divide-y divide-line overflow-y-auto border-t border-line"><AnimatePresence initial={false}>{rows.map((r) => <Line key={r.path} row={r} first={r.taken?.same_as && rows.some((x) => x.taken?.path === r.taken?.same_as) ? r.taken.same_as : null} onRemove={() => out(r)} />)}</AnimatePresence></ul>}
           </Panel>
           <Panel title="What happened" about="Not needed when the files say it. Alone it is enough if it says what went wrong, where and when.">
             <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void start("intake", () => hand(said)); }}>

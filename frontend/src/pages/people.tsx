@@ -4,6 +4,7 @@ import { type FormEvent, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Choice, Field, Input } from "@/components/ui/field";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Failed, Skeleton, Wrong } from "@/components/ui/states";
 import { useMeNow } from "@/hooks/queries";
@@ -26,7 +27,7 @@ export default function People() {
   };
   return (
     <article className="space-y-5">
-      <header><h1 className="text-2xl">People</h1><p className="mt-1 max-w-[95ch] text-soft">Whoever manages accounts can't sign decisions, so nobody can approve their own way in.</p></header>
+      <PageHead shape="people" title="People" about="Whoever manages accounts can't sign decisions, so nobody can approve their own way in." />
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Panel flush title="Accounts">
           {isPending ? <Skeleton rows={4} /> : !data ? <Failed problem={error} retry={() => void refetch()} /> : (

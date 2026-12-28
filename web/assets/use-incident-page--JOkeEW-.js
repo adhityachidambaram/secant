@@ -1,1 +1,0 @@
-import{$t as e,A as t,Cn as n,En as r,en as i}from"./index-CB4KY4gZ.js";var a=r(n(),1);function o(n){let{id:r=``}=i(),[o,s]=e(),c=Number(o.get(`version`))||null,l=t(r,c);return a.useEffect(()=>{document.title=`${n}, ${r} | Secant`},[n,r]),{id:r,query:l,setVersion:e=>s(e===l.data?.version?{}:{version:String(e)})}}export{o as t};

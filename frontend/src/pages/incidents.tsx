@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useSearchParams } from "react-router";
 import { IncidentTable } from "@/components/incident-table";
 import { Choice, Input } from "@/components/ui/field";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
 import { Empty, Failed, Skeleton } from "@/components/ui/states";
@@ -26,7 +27,7 @@ export default function Incidents() {
   if (query.isError) return <Failed problem={query.error} retry={() => void query.refetch()} />;
   return (
     <article className="space-y-5">
-      <header><h1 className="text-2xl">Incidents</h1><p className="mt-1 text-soft">Everything Secant has found, the newest first.</p></header>
+      <PageHead shape="crystal" title="Incidents" about="Everything Secant has found, the newest first." />
       {!all.length ? <Panel flush><Empty title="No incident yet" action={<Button variant="primary" size="md" onClick={() => start(true)}>Start an investigation</Button>}>Incidents appear here by themselves as soon as an investigation finds one.</Empty></Panel> : (
         <Panel flush>
           <div className="flex flex-wrap items-center gap-3 border-b border-line p-3">

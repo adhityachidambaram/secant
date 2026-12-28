@@ -14,8 +14,8 @@ export function StatusStrip({ incidents, runs }: { incidents: IncidentLine[]; ru
     { to: "/incidents?show=done", icon: CheckCheck, n: incidents.filter((i) => i.status === "fixed").length, label: "repaired and checked", color: "text-green" },
   ];
   return (
-    <ul className="panel grid grid-cols-2 divide-line max-lg:gap-px lg:grid-cols-4 lg:divide-x">
-      {cells.map((c) => <li key={c.label}><Link to={c.to} className="flex h-full items-center gap-3 px-4 py-3 hover:bg-raised/50"><c.icon className={cn("size-4.5 shrink-0", c.n ? c.color : "text-faint")} aria-hidden /><span className={cn("num wide text-2xl font-semibold", !c.n && "text-faint")}>{c.n}</span><span className="text-sm leading-tight text-soft">{c.label}</span></Link></li>)}
+    <ul className="grid border-t border-line bg-sunk/70 grid-cols-2 divide-line max-lg:gap-px lg:grid-cols-4 lg:divide-x">
+      {cells.map((c) => <li key={c.label}><Link to={c.to} className="flex h-full items-center gap-3 px-5 py-3 hover:bg-raised/50"><c.icon className={cn("size-4.5 shrink-0", c.n ? c.color : "text-faint")} aria-hidden /><span className={cn("num wide text-2xl font-semibold", !c.n && "text-faint")}>{c.n}</span><span className="text-sm leading-tight text-soft">{c.label}</span></Link></li>)}
     </ul>
   );
 }

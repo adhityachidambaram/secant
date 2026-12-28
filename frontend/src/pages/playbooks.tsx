@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { Input } from "@/components/ui/field";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Empty, Failed, Working } from "@/components/ui/states";
 import { count } from "@/lib/words";
@@ -18,7 +19,7 @@ export default function Playbooks() {
   const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); setSearch({ q: String(new FormData(e.currentTarget).get("q")).trim() }); };
   return (
     <article className="space-y-5">
-      <header><h1 className="text-2xl">Playbooks and past incidents</h1><p className="mt-1 max-w-[95ch] text-soft">What is known about each kind of failure, and what was decided before. Secant reads them for hints; they never count as proof.</p></header>
+      <PageHead shape="book" title="Playbooks and past incidents" about="What is known about each kind of failure, and what was decided before. Secant reads them for hints; they never count as proof." />
       <Panel>
         <form key={q} role="search" onSubmit={submit} className="flex flex-wrap items-center gap-2">
           <label className="relative min-w-60 flex-1"><span className="sr-only">Search the playbooks and every decided incident</span><Search className="absolute top-2.5 left-2.5 size-3.5 text-faint" aria-hidden /><Input name="q" type="search" minLength={2} maxLength={300} required defaultValue={q} placeholder="The words of an error, or the kind of failure" className="pl-8" /></label>

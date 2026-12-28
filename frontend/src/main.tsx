@@ -1,4 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "motion/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@/app/app";
@@ -11,7 +12,7 @@ if (root) {
   createRoot(root).render(
     <StrictMode>
       <QueryClientProvider client={client}>
-        <TipProvider><App /></TipProvider>
+        <MotionConfig reducedMotion="user"><TipProvider><App /></TipProvider></MotionConfig>
       </QueryClientProvider>
     </StrictMode>,
   );

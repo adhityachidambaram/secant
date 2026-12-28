@@ -3,6 +3,7 @@ import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 import { Facts } from "@/components/investigation/evidence-body";
 import { Button } from "@/components/ui/button";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Failed, Skeleton } from "@/components/ui/states";
 import { DECISION, here, sentence } from "@/lib/words";
@@ -20,7 +21,7 @@ export default function Audit() {
   const broken = data.pages[0]?.first_broken_line ?? null, lines = data.pages.flatMap((p) => p.lines);
   return (
     <article className="space-y-5">
-      <header><h1 className="text-2xl">Audit log</h1><p className="mt-1 max-w-[95ch] text-soft">Who signed in, started a check, opened evidence for a review, or decided. Lines are only ever added.</p></header>
+      <PageHead shape="blocks" title="Audit log" about="Who signed in, started a check, opened evidence for a review, or decided. Lines are only ever added." />
       <p role={broken === null ? "status" : "alert"} className={broken === null ? "panel flex items-center gap-2.5 px-4 py-3" : "flex items-center gap-2.5 rounded-lg border border-red/50 bg-red/8 px-4 py-3"}>{broken === null ? <><ShieldCheck className="size-4.5 text-green" aria-hidden />Every line is sealed with the one before it, and all seals fit.</> : <><ShieldAlert className="size-4.5 text-red" aria-hidden />Line {broken} was changed after it was written. Everything from there on can't be trusted.</>}</p>
       <Panel flush title="Lines" about="The newest first.">
         <div className="scroll-thin overflow-x-auto">

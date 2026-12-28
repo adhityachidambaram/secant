@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { BandsPanel, GroupsPanel, LedgerPanel, PartsPanel, TestsPanel } from "@/components/benchmarks/built";
 import { PublicPanels } from "@/components/benchmarks/public";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
 import { Failed, Skeleton } from "@/components/ui/states";
@@ -27,10 +28,8 @@ function Lab({ data }: { data: Benchmarks }) {
   const [part, setPart] = useState<"built" | "public">("built");
   return (
     <article className="space-y-5">
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0 flex-1 basis-120"><h1 className="text-2xl">Benchmark Lab</h1><p className="mt-1 max-w-[95ch] text-soft">How often Secant is right when the cause is known. Every number is read from the result files that come with this copy.</p></div>
-        <Segmented label="Which incidents" value={part} onChange={setPart} options={[{ value: "built", label: "Incidents we built" }, { value: "public", label: "Failures from others" }]} />
-      </header>
+      <PageHead shape="steps" title="Benchmark Lab" about="How often Secant is right when the cause is known. Every number is read from the result files that come with this copy."
+        aside={<Segmented label="Which incidents" value={part} onChange={setPart} options={[{ value: "built", label: "Incidents we built" }, { value: "public", label: "Failures from others" }]} />} />
       <dl className="panel grid gap-px overflow-hidden bg-line sm:grid-cols-3 *:bg-panel *:px-4 *:py-2.5">
         <div><dt className="text-xs text-faint">Seed of the built incidents</dt><dd className="num font-medium">{data.seed}</dd></div>
         <div><dt className="text-xs text-faint">Engine that was measured</dt><dd className="font-mono text-sm">{data.engine}</dd></div>

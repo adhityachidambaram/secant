@@ -35,7 +35,7 @@ function Explorer({ incident, onVersion }: { incident: Incident; onVersion: (v: 
   const kinds = [...new Map(rows.map((r) => [r.kind, r.word])).entries()], owners = [...new Set(rows.flatMap((r) => (r.suspect ? [r.suspect] : [])))];
   return (
     <article className="space-y-5">
-      <IncidentHead incident={incident} page="Evidence Explorer" about="Every record behind the answer, copied once and never changed. Each claim in the verdict has to cite one of them." onVersion={onVersion} />
+      <IncidentHead incident={incident} page="Evidence Explorer" shape="sheets" about="Every record behind the answer, copied once and never changed. Each claim in the verdict has to cite one of them." onVersion={onVersion} />
       <div className="panel flex flex-wrap items-center gap-3 p-3">
         <label className="relative min-w-52 flex-1"><span className="sr-only">Search the evidence</span><Search className="absolute top-2.5 left-2.5 size-3.5 text-faint" aria-hidden /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search in every record" className="pl-8" /></label>
         <Segmented label="Where it comes from" value={from} onChange={setFrom} options={[{ value: "all", label: "All", count: rows.length }, { value: "cited", label: "Cited", count: rows.filter((r) => r.standing === "cited").length }, { value: "platform", label: "Copied" }, { value: "secant", label: "Worked out" }]} />

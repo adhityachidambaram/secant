@@ -7,6 +7,7 @@ import { Signatures } from "@/components/decide/signatures";
 import { EvidenceProvider } from "@/components/investigation/evidence-context";
 import { SeverityChip, StatusChip } from "@/components/investigation/marks";
 import { Button } from "@/components/ui/button";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Empty, Failed, Skeleton } from "@/components/ui/states";
 import { RiskChip, Steps, Tried, noPlan } from "@/components/warroom/action";
@@ -26,7 +27,7 @@ export default function Approvals() {
   if (isError && !data) return <Failed problem={error} retry={() => void refetch()} />;
   return (
     <article className="space-y-5">
-      <header><h1 className="text-2xl">Approval Console</h1><p className="mt-1 max-w-[100ch] text-soft">Secant stops here. An approver opens the evidence, decides, and signs with a reason. Approving records a decision; it doesn't start anything on the platform.</p></header>
+      <PageHead shape="seal" title="Approval Console" about="Secant stops here. An approver opens the evidence, decides, and signs with a reason. Approving records a decision; it doesn't start anything on the platform." />
       {!id ? <section className="panel"><Empty title="Nothing waits for a decision" action={<Button asChild><Link to="/">Go to the Command Center</Link></Button>}>Every incident Secant finds is put here, because it can't act on one by itself.</Empty></section> : (
         <div className="grid items-start gap-5 xl:grid-cols-[19rem_minmax(0,1fr)]">
           <IncidentRail label="Incidents to decide on" selected={id} onSelect={choose} groups={[{ title: "Waiting", none: "Nothing waits.", incidents: waiting }, { title: "Decided", none: "Nothing was decided yet.", incidents: decided }]} />

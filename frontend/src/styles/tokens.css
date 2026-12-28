@@ -1,46 +1,54 @@
-/* Cyan is what you can act on and what the platform reported. Violet is what Secant worked out on its copy. Green agrees with the ledger or was checked.
-   Amber waits for a person. Red is kept for critical incidents and for where a fault entered. */
+/* Turquoise is what you can act on and what the platform reported. Lavender is what Secant worked out on its copy. Green agrees with the ledger or was checked.
+   Amber waits for a person. Red is kept for critical incidents and for where a fault entered. The paper colours of the shapes (lib/lowpoly.ts) mean nothing. */
 :root {
   color-scheme: dark;
-  --bg: #080b10;
-  --sunk: #0a0e14;
-  --panel: #0e131b;
-  --raised: #151c27;
-  --line: #1c2532;
-  --edge: #2c3849;
-  --ink: #e9eef5;
-  --soft: #a7b3c2;
-  --faint: #7f8c9c;
-  --cyan: #45c8e4;
-  --violet: #ab9bf7;
-  --amber: #e5a83e;
-  --red: #f4695f;
-  --green: #52c78d;
-  --on-cyan: #04222b;
-  --chart-report: #0fa3c2;
-  --chart-ledger: #35a06f;
-  --chart-other: #8b78e6;
+  --bg: #0a1820;
+  --sunk: #0c1d27;
+  --panel: #11252f;
+  --raised: #18313d;
+  --line: #1f3b48;
+  --edge: #35596c;
+  --ink: #eef7f9;
+  --soft: #abc3cc;
+  --faint: #8ba7b2;
+  --cyan: #3fd3cf;
+  --violet: #b7aef0;
+  --amber: #f0b04e;
+  --red: #ff6b66;
+  --green: #6fd8a4;
+  --on-cyan: #04232a;
+  --shade: rgb(0 8 14 / 0.32);
+  --shine: rgb(255 255 255 / 0.09);
+  --fold: #2a4a59;
+  --folds: 0.16;
+  --chart-report: #1a9fd0;
+  --chart-ledger: #4a9f55;
+  --chart-other: #cf6f92;
   --chart-warm: #c4841f;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eef1f5;
-  --sunk: #e9edf2;
-  --panel: #ffffff;
-  --raised: #f4f6f9;
-  --line: #d9dfe7;
-  --edge: #b9c3d0;
-  --ink: #111826;
-  --soft: #465366;
-  --faint: #5a6778;
-  --cyan: #056d86;
-  --violet: #5b45b8;
-  --amber: #8a5300;
-  --red: #b3261e;
-  --green: #176844;
+  --bg: #e6f1f4;
+  --sunk: #dfecf0;
+  --panel: #fbfdfd;
+  --raised: #eff7f8;
+  --line: #cfe0e5;
+  --edge: #9fbac4;
+  --ink: #0f2530;
+  --soft: #3d5865;
+  --faint: #4a6875;
+  --cyan: #00686d;
+  --violet: #5a4bab;
+  --amber: #834d00;
+  --red: #b0221b;
+  --green: #12634a;
   --on-cyan: #ffffff;
-  --chart-report: #00809c;
-  --chart-ledger: #1f7f55;
-  --chart-other: #6b55c9;
+  --shade: rgb(15 60 76 / 0.13);
+  --shine: rgb(255 255 255 / 0.9);
+  --fold: #d3e6ec;
+  --folds: 0.42;
+  --chart-report: #0a7bab;
+  --chart-ledger: #3c8428;
+  --chart-other: #b14a70;
   --chart-warm: #a86500;
 }

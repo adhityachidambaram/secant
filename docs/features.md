@@ -68,6 +68,8 @@ What exists, where it lives and what checks it. Anything not listed here does no
 | Typed API with OpenAPI description | new | `service/app.py` | `test_service` |
 | Console: Command Center, War Room, causal graph, evidence explorer, replay lab, remediation, approval console, benchmark lab, live run | new | `frontend/`, `web/` | `test_web`, `frontend/e2e/walk.ts` |
 | The same page as one file, without a server | rebuilt | `report/` | `test_approval_page` |
+| The look: a folded-paper shape for every page, glass panels, one balanced palette in dark and light, checked for contrast | new | `frontend/src/lib/lowpoly.ts`, `frontend/src/components/scene/`, `frontend/src/styles/tokens.css` | `frontend/src/lib/look.test.ts` |
+| Command Center scene: the core, the connected projects and the main pages as islands, each with its real state. In 3D where the browser can, as a still picture elsewhere and for people who want less movement | new | `frontend/src/components/scene/universe-3d.tsx`, `frontend/src/lib/universe.ts` | `frontend/src/lib/scene.test.ts` |
 | Universal Intake: files of any size up to 200 MB, one by one, told apart by their first bytes, with checksum, copies and advice, and a description in one's own words | new | `service/intake.py`, `frontend/src/pages/intake.tsx` | `test_intake` |
 | Decomposition of every run: what became of each file, the moments with file and line, parts and links, readings out of range, what was assumed or is missing. Also for files that made no incident | new | `service/breakdown.py`, `frontend/src/components/breakdown/` | `test_breakdown`, `frontend/src/lib/breakdown.test.ts` |
 | Search over playbooks and decided incidents (BM25) | new | `service/knowledge.py` | `test_service` |

@@ -32,7 +32,7 @@ function Graph({ incident, onVersion }: { incident: Incident; onVersion: (v: num
   const asked = search.get("node"), selected = asked === "none" ? null : graph.nodes.some((n) => n.id === asked) ? asked : (first?.id ?? null), node = graph.nodes.find((n) => n.id === selected), select = (id: string | null) => setSearch((s) => { s.set("node", id ?? "none"); return s; }, { replace: true }), much = incident.picture.nodes.length > 24;
   return (
     <article className="space-y-4">
-      <IncidentHead incident={incident} page="Causal Graph" about="The pipeline as the platform declares it, with the suspects tied to the steps they touch. Choose a box to see its evidence." onVersion={onVersion}
+      <IncidentHead incident={incident} page="Causal Graph" shape="links" about="The pipeline as the platform declares it, with the suspects tied to the steps they touch. Choose a box to see its evidence." onVersion={onVersion}
         aside={<div className="flex flex-wrap items-center gap-2"><Segmented label="Which suspects to draw" value={changes} onChange={setChanges} options={[{ value: "tested", label: "Suspects that matter" }, { value: "all", label: "All suspects" }, { value: "none", label: "Pipeline only" }]} />{much && <Button onClick={() => setAll(!all)}>{all ? "Only the way to the report" : "Whole pipeline"}</Button>}</div>} />
       <div className="grid items-start gap-4 min-[1700px]:grid-cols-[minmax(0,1fr)_25rem]">
         <section className="panel relative overflow-hidden" aria-label="Causal graph">

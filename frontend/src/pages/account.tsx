@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { PageHead } from "@/components/scene/page-head";
 import { Panel } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
 import { Wrong } from "@/components/ui/states";
@@ -21,7 +22,7 @@ export default function Account() {
   };
   return (
     <article className="max-w-180 space-y-5">
-      <header><h1 className="text-2xl">{me.name}</h1><p className="mt-1 text-soft">Your role is {me.role}: {ROLES[me.role]}.</p></header>
+      <PageHead shape="people" title={me.name} about={<>Your role is {me.role}: {ROLES[me.role]}.</>} />
       <Panel title="Appearance"><Segmented label="Appearance" value={theme} onChange={setTheme} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} /></Panel>
       <Panel title="Password" about="Changing it ends every other session of yours.">
         <form onSubmit={(e) => void submit(e)} className="max-w-92 space-y-3">

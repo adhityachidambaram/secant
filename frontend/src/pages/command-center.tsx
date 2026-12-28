@@ -8,10 +8,12 @@ import { PlatformStatus } from "@/components/command/platform";
 import { StatusStrip } from "@/components/command/status-strip";
 import { StartHere, TryIt } from "@/components/command/try-it";
 import { IncidentTable } from "@/components/incident-table";
+import { Universe } from "@/components/scene/universe";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { Empty, Failed, Skeleton } from "@/components/ui/states";
 import { useDemo, useHealth, useIncidents, useMeNow, useProjects, useRuns } from "@/hooks/queries";
+import { islands } from "@/lib/universe";
 import { count } from "@/lib/words";
 
 export default function CommandCenter() {
@@ -20,12 +22,16 @@ export default function CommandCenter() {
   useEffect(() => { document.title = `${waiting.length ? `${waiting.length} waiting, ` : ""}Command Center | Secant`; }, [waiting.length]);
   if (incidents.isPending) return <Skeleton rows={9} />;
   if (incidents.isError && !incidents.data) return <Failed problem={incidents.error} retry={() => void incidents.refetch()} />;
-  const may = me.may.includes("check");
+  const around = islands(projects.data ?? [], runs.data ?? [], all), works = (runs.data ?? []).some((r) => r.state === "running" || r.state === "queued"), may = me.may.includes("check");
   return (
     <article className="space-y-5">
-      <header className="space-y-3"><div><h1 className="text-2xl">Command Center</h1><p className="mt-0.5 text-soft">Root cause by experiment, not by suspicion.</p></div><Method /></header>
+      <section className="panel overflow-hidden" aria-labelledby="top">
+        <header className="px-5 pt-4"><h1 id="top" className="text-2xl">Command Center</h1><p className="mt-0.5 text-soft">Root cause by experiment, not by suspicion.</p></header>
+        <Universe islands={around} works={works} className="h-44 md:-mt-3 md:h-96" />
+        <StatusStrip incidents={all} runs={runs.data ?? []} />
+      </section>
+      <Method />
       {incidents.isError && <p role="alert" className="text-amber">Secant can't be reached, so this page may be out of date.</p>}
-      <StatusStrip incidents={all} runs={runs.data ?? []} />
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         {newest ? <NewestIncident key={newest.id} id={newest.id} waiting={newest.status === "waiting"} /> : <section className="panel grid place-items-center"><Empty title="Nothing has gone wrong yet">{demo ? "Break something in the sample company. The investigation starts by itself, and its result appears here." : "Incidents appear here as soon as an investigation finds one."}</Empty></section>}
         {may && (demo ? <TryIt about={demo} /> : <StartHere />)}

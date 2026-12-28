@@ -23,7 +23,7 @@ function Lab({ incident, onVersion }: { incident: Incident; onVersion: (v: numbe
   const rows = experimentsOf(incident), truth = truthOf(incident), [search, setSearch] = useSearchParams(), reported = rows[0], chosen = rows.find((r) => r.key === search.get("experiment") && r.kind !== "reported") ?? rows.find((r) => r.agrees && r.kind !== "reported") ?? rows.find((r) => r.cause) ?? rows[1];
   return (
     <article className="space-y-5">
-      <IncidentHead incident={incident} page="Replay Laboratory" about="The same report, rebuilt again and again on a copy, each time with one suspect taken out. If the number comes back, that suspect broke it." onVersion={onVersion} />
+      <IncidentHead incident={incident} page="Replay Laboratory" shape="twins" about="The same report, rebuilt again and again on a copy, each time with one suspect taken out. If the number comes back, that suspect broke it." onVersion={onVersion} />
       <Environment incident={incident} />
       {!reported || !chosen ? <ExperimentPanel incident={incident} /> : (
         <>

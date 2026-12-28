@@ -9,7 +9,7 @@ export default function BreakdownPage() {
   if (query.isError) return <Failed problem={query.error} retry={() => void query.refetch()} />;
   return (
     <article className="space-y-5">
-      <IncidentHead incident={query.data} page="Decomposition" about="What Secant took from the evidence before it judged anything: every file, every part, what happened when, and what stays open." onVersion={setVersion} />
+      <IncidentHead incident={query.data} page="Decomposition" shape="pieces" about="What Secant took from the evidence before it judged anything: every file, every part, what happened when, and what stays open." onVersion={setVersion} />
       <BreakdownView run={query.data.run_id} />
     </article>
   );

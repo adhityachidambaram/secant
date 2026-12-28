@@ -76,6 +76,9 @@ async function story(): Promise<void> {
     await heading(page, "Command Center");
     await sees(page, "Demo environment, synthetic data");
     await sees(page, "Connected");
+    await page.getByRole("list", { name: "What is connected here" }).getByRole("link", { name: /^Benchmark Lab/ }).click();
+    await heading(page, "Benchmark Lab");
+    await at(page, "/");
     await sound(page, "empty Command Center");
     await walk.picture(page, "command-center-empty", true);
     await at(page, "/incidents");
