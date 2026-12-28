@@ -1,0 +1,188 @@
+{
+ "run": "k30703_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30703,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "feed"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "feed"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "meters",
+   "feed",
+   "courier",
+   "suggestions",
+   "rates",
+   "partner",
+   "search",
+   "documents"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "partner",
+     1,
+     2
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "search",
+     0.6,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "feed",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "search",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "search": [],
+   "documents": []
+  },
+  "roles": {
+   "meters": "front",
+   "feed": "middle",
+   "courier": "middle",
+   "suggestions": "middle",
+   "rates": "middle",
+   "partner": "middle",
+   "search": "store",
+   "documents": "partner"
+  },
+  "says": {
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.24,
+ "fault_on": 1798426781.251,
+ "fault_off": 1798426841.251,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

@@ -1,0 +1,178 @@
+{
+ "run": "s38011_nothing",
+ "kind": "nothing",
+ "seed": 38011,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "planner",
+   "rates",
+   "ranking",
+   "tokens",
+   "index",
+   "calendar",
+   "courier",
+   "tax"
+  ],
+  "calls": {
+   "planner": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     2
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "tax",
+     0.6,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     2
+    ]
+   ],
+   "ranking": [
+    [
+     "tax",
+     1,
+     2
+    ]
+   ],
+   "tokens": [
+    [
+     "tax",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "ranking",
+     0.6,
+     2
+    ]
+   ],
+   "courier": [],
+   "tax": []
+  },
+  "roles": {
+   "planner": "front",
+   "rates": "middle",
+   "ranking": "middle",
+   "tokens": "middle",
+   "index": "middle",
+   "calendar": "middle",
+   "courier": "store",
+   "tax": "partner"
+  },
+  "says": {
+   "planner": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 16.15,
+ "fault_on": 1798428831.467,
+ "fault_off": 1798428847.467,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

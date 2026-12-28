@@ -1,0 +1,242 @@
+{
+ "run": "s38010_nothing",
+ "kind": "nothing",
+ "seed": 38010,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "session",
+   "profile",
+   "inventory",
+   "customs",
+   "coupons",
+   "tariffs",
+   "fares",
+   "archive",
+   "seats",
+   "billing",
+   "audit"
+  ],
+  "calls": {
+   "session": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     3
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     3
+    ]
+   ],
+   "inventory": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "tariffs",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "tariffs": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "seats",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "billing",
+     1,
+     3
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "seats": [],
+   "billing": [],
+   "audit": []
+  },
+  "roles": {
+   "session": "front",
+   "profile": "middle",
+   "inventory": "middle",
+   "customs": "middle",
+   "coupons": "middle",
+   "tariffs": "middle",
+   "fares": "middle",
+   "archive": "middle",
+   "seats": "store",
+   "billing": "store",
+   "audit": "partner"
+  },
+  "says": {
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "audit": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.09,
+ "fault_on": 1798428791.803,
+ "fault_off": 1798428807.803,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

@@ -1,0 +1,251 @@
+{
+ "run": "k30702_gh_background_job_at_peak",
+ "scenario": "gh_background_job_at_peak",
+ "seed": 30702,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 10 November",
+ "gap": "cause outside the bundle",
+ "story": "A background job, not traced, runs far too often and loads the repository store during peak traffic: the store is slow, everything above it is slow.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "slow": 0.25,
+    "spin": 0.004
+   }
+  ],
+  [
+   0,
+   "_",
+   [
+    "surge",
+    1.4
+   ]
+  ]
+ ],
+ "places": {
+  "store": [
+   "billing"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "billing"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's own work is what slowed; the job that loads it is outside the bundle, so the store is the deepest visible cause.",
+ "system": {
+  "names": [
+   "inventory",
+   "identity",
+   "customs",
+   "meters",
+   "fares",
+   "readings",
+   "seats",
+   "billing",
+   "luggage",
+   "tokens"
+  ],
+  "calls": {
+   "inventory": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "fares",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "luggage",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "readings": [
+    [
+     "tokens",
+     0.6,
+     2
+    ],
+    [
+     "billing",
+     1,
+     2
+    ]
+   ],
+   "seats": [
+    [
+     "billing",
+     0.6,
+     2
+    ],
+    [
+     "luggage",
+     0.6,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "luggage": [],
+   "tokens": []
+  },
+  "roles": {
+   "inventory": "front",
+   "identity": "middle",
+   "customs": "middle",
+   "meters": "middle",
+   "fares": "middle",
+   "readings": "middle",
+   "seats": "middle",
+   "billing": "store",
+   "luggage": "partner",
+   "tokens": "partner"
+  },
+  "says": {
+   "inventory": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.36,
+ "fault_on": 1798426213.404,
+ "fault_off": 1798426243.404,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_background_job_at_peak"
+}

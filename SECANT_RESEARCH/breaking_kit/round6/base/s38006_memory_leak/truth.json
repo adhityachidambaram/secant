@@ -1,0 +1,225 @@
+{
+ "run": "s38006_memory_leak",
+ "kind": "memory_leak",
+ "seed": 38006,
+ "part": "cloud test 9",
+ "node": "ledger",
+ "role": "middle",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "leak": 800
+ },
+ "system": {
+  "names": [
+   "search",
+   "coupons",
+   "ledger",
+   "audit",
+   "geo",
+   "ranking",
+   "suggestions",
+   "checkin",
+   "notify",
+   "documents"
+  ],
+  "calls": {
+   "search": [
+    [
+     "coupons",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "ledger",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     3
+    ]
+   ],
+   "audit": [
+    [
+     "notify",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "notify",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "notify",
+     0.6,
+     1
+    ],
+    [
+     "documents",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "notify": [],
+   "documents": []
+  },
+  "roles": {
+   "search": "front",
+   "coupons": "middle",
+   "ledger": "middle",
+   "audit": "middle",
+   "geo": "middle",
+   "ranking": "middle",
+   "suggestions": "middle",
+   "checkin": "middle",
+   "notify": "store",
+   "documents": "store"
+  },
+  "says": {
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "ledger": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "checkin": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.53,
+ "fault_on": 1798428632.982,
+ "fault_off": 1798428648.982,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

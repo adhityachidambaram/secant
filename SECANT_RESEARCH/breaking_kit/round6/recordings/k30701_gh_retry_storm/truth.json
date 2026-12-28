@@ -1,0 +1,200 @@
+{
+ "run": "k30701_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30701,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "ranking",
+   "calendar",
+   "stream"
+  ],
+  "store": [
+   "seats"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "seats"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "pricing",
+   "ranking",
+   "calendar",
+   "stream",
+   "reviews",
+   "seats",
+   "loyalty",
+   "returns"
+  ],
+  "calls": {
+   "pricing": [
+    [
+     "stream",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "seats",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     0.6,
+     3
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "seats": [],
+   "loyalty": [],
+   "returns": []
+  },
+  "roles": {
+   "pricing": "front",
+   "ranking": "middle",
+   "calendar": "middle",
+   "stream": "middle",
+   "reviews": "middle",
+   "seats": "store",
+   "loyalty": "store",
+   "returns": "store"
+  },
+  "says": {
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.74,
+ "fault_on": 1798426154.686,
+ "fault_off": 1798426184.686,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

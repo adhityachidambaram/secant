@@ -1,0 +1,250 @@
+{
+ "run": "k30703_gh_crash_loop_at_start",
+ "scenario": "gh_crash_loop_at_start",
+ "seed": 30703,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "gap": "cause outside the bundle",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "crash_loop"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "notify"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "notify"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "system": {
+  "names": [
+   "ledger",
+   "notify",
+   "index",
+   "profile",
+   "fraud",
+   "coupons",
+   "partner",
+   "checkin",
+   "claims",
+   "seats",
+   "basket"
+  ],
+  "calls": {
+   "ledger": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "fraud",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "notify": [
+    [
+     "seats",
+     0.6,
+     2
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "profile",
+     0.6,
+     1
+    ],
+    [
+     "coupons",
+     0.6,
+     3
+    ],
+    [
+     "checkin",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "seats",
+     1,
+     3
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "basket",
+     0.6,
+     2
+    ]
+   ],
+   "coupons": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "partner": [
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ]
+   ],
+   "claims": [],
+   "seats": [],
+   "basket": []
+  },
+  "roles": {
+   "ledger": "front",
+   "notify": "middle",
+   "index": "middle",
+   "profile": "middle",
+   "fraud": "middle",
+   "coupons": "middle",
+   "partner": "middle",
+   "checkin": "middle",
+   "claims": "store",
+   "seats": "partner",
+   "basket": "store"
+  },
+  "says": {
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "coupons": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 16.01,
+ "fault_on": 1798426337.805,
+ "fault_off": 1798426367.805,
+ "restarts": 96,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_crash_loop_at_start"
+}

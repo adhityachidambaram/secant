@@ -1,0 +1,215 @@
+{
+ "run": "s38007_slow_wire",
+ "kind": "slow_wire",
+ "seed": 38007,
+ "part": "cloud test 9",
+ "node": "suggestions",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.17621848085878444,
+  "lost": 0.0933521661140951
+ },
+ "system": {
+  "names": [
+   "fares",
+   "identity",
+   "feed",
+   "claims",
+   "pricing",
+   "suggestions",
+   "calendar",
+   "readings",
+   "reports",
+   "billing"
+  ],
+  "calls": {
+   "fares": [
+    [
+     "billing",
+     0.6,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "readings",
+     0.6,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "reports",
+     1,
+     2
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "readings",
+     1,
+     2
+    ]
+   ],
+   "readings": [],
+   "reports": [],
+   "billing": []
+  },
+  "roles": {
+   "fares": "front",
+   "identity": "middle",
+   "feed": "middle",
+   "claims": "middle",
+   "pricing": "middle",
+   "suggestions": "middle",
+   "calendar": "middle",
+   "readings": "store",
+   "reports": "partner",
+   "billing": "partner"
+  },
+  "says": {
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 17.84,
+ "fault_on": 1798428672.617,
+ "fault_off": 1798428688.617,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

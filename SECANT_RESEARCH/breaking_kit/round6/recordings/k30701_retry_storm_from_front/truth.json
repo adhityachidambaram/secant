@@ -1,0 +1,261 @@
+{
+ "run": "k30701_retry_storm_from_front",
+ "scenario": "retry_storm_from_front",
+ "seed": 30701,
+ "source": "invented",
+ "gap": "retry storm",
+ "story": "A partner refuses a third of its requests; the service that asks it retries ten times with no pause.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.35
+   }
+  ],
+  [
+   0,
+   "askers_of_partner",
+   {
+    "tries": 10,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers_of_partner": [
+   "billing",
+   "media",
+   "fraud",
+   "settlement"
+  ],
+  "partner": [
+   "luggage"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "luggage"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The refusals start at the partner; the retries make the asker busy but are not the cause.",
+ "system": {
+  "names": [
+   "coupons",
+   "billing",
+   "ranking",
+   "media",
+   "courier",
+   "fraud",
+   "settlement",
+   "reviews",
+   "luggage",
+   "session"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "ranking",
+     0.6,
+     3
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "session",
+     1,
+     2
+    ],
+    [
+     "fraud",
+     1,
+     2
+    ]
+   ],
+   "fraud": [
+    [
+     "session",
+     0.6,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     3
+    ],
+    [
+     "luggage",
+     0.6,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "luggage",
+     0.6,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "session",
+     0.6,
+     1
+    ]
+   ],
+   "reviews": [],
+   "luggage": [],
+   "session": []
+  },
+  "roles": {
+   "coupons": "front",
+   "billing": "middle",
+   "ranking": "middle",
+   "media": "middle",
+   "courier": "middle",
+   "fraud": "middle",
+   "settlement": "middle",
+   "reviews": "store",
+   "luggage": "partner",
+   "session": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "media": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "fraud": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.8,
+ "fault_on": 1798427696.558,
+ "fault_off": 1798427726.558,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "retry_storm_from_front"
+}

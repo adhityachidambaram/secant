@@ -1,0 +1,282 @@
+{
+ "run": "k30703_noisy_bystander",
+ "scenario": "noisy_bystander",
+ "seed": 30703,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service has always failed a fifth of its requests to a partner; then a real fault starts at the store.",
+ "timeline": [
+  [
+   -999,
+   "partner",
+   {
+    "refuse": 0.2
+   }
+  ],
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "tickets"
+  ],
+  "store": [
+   "currency"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "currency"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The partner's errors were the same before; only the store changed.",
+ "system": {
+  "names": [
+   "wishlist",
+   "loyalty",
+   "media",
+   "ledger",
+   "claims",
+   "index",
+   "profile",
+   "reports",
+   "currency",
+   "tickets",
+   "archive"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "media",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "currency",
+     1,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "claims",
+     1,
+     2
+    ]
+   ],
+   "ledger": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "index": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "profile": [
+    [
+     "ledger",
+     1,
+     3
+    ],
+    [
+     "currency",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "tickets",
+     0.6,
+     3
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     1,
+     2
+    ]
+   ],
+   "currency": [],
+   "tickets": [],
+   "archive": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "loyalty": "middle",
+   "media": "middle",
+   "ledger": "middle",
+   "claims": "middle",
+   "index": "middle",
+   "profile": "middle",
+   "reports": "middle",
+   "currency": "store",
+   "tickets": "partner",
+   "archive": "store"
+  },
+  "says": {
+   "wishlist": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "index": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "currency": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tickets": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.16,
+ "fault_on": 1798426990.414,
+ "fault_off": 1798427020.413,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "noisy_bystander"
+}

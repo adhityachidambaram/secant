@@ -1,0 +1,242 @@
+{
+ "run": "k30701_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30701,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "identity"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "identity"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "media",
+   "identity",
+   "claims",
+   "mailer",
+   "luggage",
+   "fraud",
+   "billing",
+   "suggestions",
+   "wishlist",
+   "rates"
+  ],
+  "calls": {
+   "media": [
+    [
+     "wishlist",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "identity": [
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "fraud",
+     0.6,
+     3
+    ]
+   ],
+   "claims": [
+    [
+     "suggestions",
+     1,
+     1
+    ]
+   ],
+   "mailer": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "wishlist",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ]
+   ],
+   "luggage": [
+    [
+     "suggestions",
+     0.6,
+     2
+    ],
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "fraud": [
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     2
+    ],
+    [
+     "rates",
+     0.6,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "identity",
+     1,
+     2
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "wishlist": [],
+   "rates": []
+  },
+  "roles": {
+   "media": "front",
+   "identity": "middle",
+   "claims": "middle",
+   "mailer": "middle",
+   "luggage": "middle",
+   "fraud": "middle",
+   "billing": "middle",
+   "suggestions": "store",
+   "wishlist": "partner",
+   "rates": "partner"
+  },
+  "says": {
+   "media": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "luggage": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fraud": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.85,
+ "fault_on": 1798426692.717,
+ "fault_off": 1798426752.717,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

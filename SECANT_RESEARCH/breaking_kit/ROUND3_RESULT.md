@@ -109,3 +109,28 @@
 - Two outages: every cause mentioned 36 of 54 in both 3b and new; one-cause outages with an extra name 37 of 1,079 in both.
 - Two recordings of seed 30603 hung again and are missing.
 - The guard set passes against round 3's zip; naming a lone upgrade was taken back after it cost the harmless-near-deploy group (90 to 51).
+
+# Round 5 (report 7 items 1 to 3, review R1 to R3, report 8's crash)
+
+## Fresh outage test: round 6 (46 new recordings, seeds 30701 to 30703, healthy bases 38001 to 38011; 1,256 cases; opened once, after every change)
+| | Main | Round 4 + crash fix | Round 5 |
+|---|--:|--:|--:|
+| All right | 110 | 989 | **1,046** |
+| Sure and wrong | 3 | 40 | **4** |
+| Harmless change, everyday words in its values (v_everyday): right | 0 of 26 | 6 (15 sure and wrong) | 18 (4) |
+| The same beside a runtime upgrade: right | 0 | 6 (15) | 24 (0) |
+| A change that fits the errors, and "Release 4.2.0" 5 minutes before: right | 0 | 6 (10) | 24 (0) |
+| Two outages, every cause mentioned | 0 of 54 | 27 | 27 |
+| No group is worse in round 5 than in round 4 + fix. Crashes: none in any version. |
+- The 4 sure-and-wrong answers are a harmless change whose title alone fits the kind of failure ("Keep the menu in the database" for a locked database), named at MEDIUM. Round 3b did the same.
+
+## Fresh warehouse test (seed 9623, make_h24.py, 96 cases)
+| | Main | Round 4 | Round 5 |
+|---|--:|--:|--:|
+| Two faults that cancel in the total: found | 0 of 12 | 0 | **12** |
+| Ledger made from the same rows: not called fine | 0 of 12 | 0 | **12** |
+| Ordinary false alarm: closed | 12 of 12 | 12 | 12 (after the share rule was given a week of history; it was 11 before that) |
+| No ledger, healthy day: right ("nothing to compare with") | 0 of 12 | 0 | 6 |
+- The share rule was changed after this set was opened, so the calm row is shaped by it.
+
+## Guard set on 932c05f: pass, no group worse (round6/results/guard_932c05f.log)

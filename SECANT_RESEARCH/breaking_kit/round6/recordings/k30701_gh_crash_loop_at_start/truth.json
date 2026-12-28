@@ -1,0 +1,181 @@
+{
+ "run": "k30701_gh_crash_loop_at_start",
+ "scenario": "gh_crash_loop_at_start",
+ "seed": 30701,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "gap": "cause outside the bundle",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "crash_loop"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "mailer"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "mailer"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "system": {
+  "names": [
+   "policies",
+   "mailer",
+   "archive",
+   "suggestions",
+   "index",
+   "profile",
+   "rates"
+  ],
+  "calls": {
+   "policies": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "profile",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "profile",
+     1,
+     3
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "index": [
+    [
+     "suggestions",
+     1,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     3
+    ]
+   ],
+   "profile": [],
+   "rates": []
+  },
+  "roles": {
+   "policies": "front",
+   "mailer": "middle",
+   "archive": "middle",
+   "suggestions": "middle",
+   "index": "middle",
+   "profile": "store",
+   "rates": "store"
+  },
+  "says": {
+   "policies": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "mailer": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.18,
+ "fault_on": 1798426335.197,
+ "fault_off": 1798426365.197,
+ "restarts": 115,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_crash_loop_at_start"
+}

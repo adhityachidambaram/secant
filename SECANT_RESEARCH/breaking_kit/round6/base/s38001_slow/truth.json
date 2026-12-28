@@ -1,0 +1,155 @@
+{
+ "run": "s38001_slow",
+ "kind": "slow",
+ "seed": 38001,
+ "part": "cloud test 9",
+ "node": "luggage",
+ "role": "middle",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "slow": 0.42722888492903255
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "wishlist",
+   "search",
+   "customs",
+   "luggage",
+   "readings",
+   "loyalty"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "luggage",
+     1,
+     1
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "readings",
+     0.6,
+     1
+    ]
+   ],
+   "search": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ]
+   ],
+   "luggage": [
+    [
+     "readings",
+     1,
+     3
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ]
+   ],
+   "readings": [],
+   "loyalty": []
+  },
+  "roles": {
+   "shipping": "front",
+   "wishlist": "middle",
+   "search": "middle",
+   "customs": "middle",
+   "luggage": "middle",
+   "readings": "store",
+   "loyalty": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "luggage": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "readings": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 12.76,
+ "fault_on": 1798428431.68,
+ "fault_off": 1798428447.68,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}
