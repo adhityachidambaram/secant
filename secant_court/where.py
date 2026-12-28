@@ -231,7 +231,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
 
 
 RIVAL_UPGRADE = True
-LONE_UPGRADE = True
+LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
 AFTER_ONSET = True
 AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
 REMEDY = re.compile(r"\b(fix\w*|hotfix\w*|revert\w*|roll ?back\w*|restor\w*|mitigat\w*|workaround|undo\w*|recover\w*|patch\w*|"
