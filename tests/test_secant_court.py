@@ -4,6 +4,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
+pytestmark = pytest.mark.slow
+
 from guardrails.injection_guard import is_injection
 from guardrails.redactor import PLACEHOLDER, SemanticRedactor
 from bench.scenarios import forge

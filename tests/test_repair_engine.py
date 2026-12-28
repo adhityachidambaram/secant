@@ -5,6 +5,8 @@ from math import isclose, log
 import duckdb
 import pytest
 
+pytestmark = pytest.mark.slow
+
 from bench.scenarios import forge, movers, outages, redteam
 from secant_court import court, remedy, verify
 from secant_court.edits import chain_to, smallest_group, turning_points, undo_edit

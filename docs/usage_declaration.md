@@ -9,6 +9,7 @@ Written by `python scripts/usage_declaration.py` from `outputs/`, after `python 
 - **Engine:** `f6d3878a1e493de5`, Python 3.13.5, DuckDB 1.5.6, 9 playbooks, no randomness. The mark covers code, configuration and playbooks, and stands in every package under `court.run`.
 - **Writes to the platform:** none. Every run ends at `pending_human_approval`.
 - **Read a run again:** `python -m harness.replay --trace outputs/<incident>/reasoning_trace.json`, without any model call.
+- **AI-assisted development:** AI coding assistants were used during development for boilerplate, test scaffolding, and documentation drafting. All core algorithms (counterfactual Court, replay engine, guardrails, and evaluation harness) were reviewed, tested, and verified by the team.
 
 | Incident | Tokens | Model calls answered | Tool calls | Blocked | Seconds | Confidence |
 |---|--:|--:|--:|--:|--:|---|
