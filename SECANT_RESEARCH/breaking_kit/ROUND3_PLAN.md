@@ -123,3 +123,14 @@ current version was never sure and wrong on thin history in its fresh test, so t
 
 ### Standing guard set (guard_all.py)
 - Every fault fixed so far, each with its opposite; run before every zip; a group that gets worse stops the zip. Baseline: round 3's zip.
+
+## Round 4 (after report 4's marks; judged on round 5's recordings, seeds 30601 to 30603, bases 37001 to 37011)
+
+Shaped on round 4's cases (now seen), judged only on round 5.
+- **H19, kept for judging:** the second cause's own recent changes are listed beside it, as the named one's are. Round 4: two-fault cases with
+  every cause and its change mentioned 12 to 27 of 45; extra names on one-cause outages unchanged (59 of 958).
+- **H20, dropped:** a service whose own work (less its calls) became many times slower is a second cause. With traces nested by time only, the
+  calls to untraced stores count as own work: 32 more wrong second names on one-cause outages, and no two-fault gain.
+- **H21, dropped:** sure only when a listed change is singled out. Sure answers 355 to 170, but about 110 of those lost were right (the listed
+  change was harmless). Not clearly better by the examiner's marks.
+- **H22, dropped:** name nothing when no request failed or waited longer. Healthy systems named 19 to 17 of 40, and 9 real faults lost.
