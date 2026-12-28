@@ -17,6 +17,7 @@ PARTS = True
 WITNESS = True
 _FEW = (2, 12)  # a column whose values split the day into this many parts
 _DAYS = 14
+_SHARE_DAYS = 7
 _FAR = 1.6  # the report this many times its usual level, or below its inverse, is far from its own past
 
 
@@ -64,7 +65,7 @@ def parts_disagree(case) -> str | None:
         if gone := sorted(always - set(today)):
             found.append(f"{table}.{column} has no rows for {', '.join(gone)} today, though {'it' if len(gone) == 1 else 'each'} had rows on every one of the last {len(past)} days")
         whole = sum(v for _, v in today.values()) or 0.0
-        for part in sorted(always & set(today)):
+        for part in sorted(always & set(today)) if len(past) >= _SHARE_DAYS else ():  # a share's usual spread needs a week of days to be known
             shares = [days[d][part][1] / (sum(v for _, v in days[d].values()) or 1) for d in past]
             share, mid = today[part][1] / (whole or 1), statistics.median(shares)
             width = max(max(shares) - min(shares), 0.02)
