@@ -66,6 +66,16 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         if f"service:{second[0]}" not in case.suspects:
             put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
         case.suspects[f"service:{second[0]}"].verdict = "PLAUSIBLE"
+    if lead and shows and DENIED_CALLER and (caller := _denied_caller(case, lead.target, started)):  # the service refusing is doing its job: the caller's key is wrong
+        reading = next((r for r in ranked if r.node == caller[0]), None)
+        if reading is not None:
+            if f"service:{caller[0]}" not in case.suspects:
+                put(reading, "PLAUSIBLE")
+            refusing = lead
+            lead = case.suspects[f"service:{caller[0]}"]
+            lead.verdict = "PLAUSIBLE"
+            lead.tests["T10"] = (SUPPORTS, caller[1])
+            refusing.verdict, refusing.explained_by = "SYMPTOM", lead.id
     node = lead.target if lead and shows else None
     touching, elsewhere = _changes_near(case, node, started)
     for ch in touching:  # a change to the place the evidence points to: a suspect, listed beside the place
@@ -143,6 +153,29 @@ TRIGGER = 1800  # seconds: a change to the faulty service this soon before its t
 NEAR_CHANGE = 24 * 3600  # seconds before the trouble in which a change to the faulty service is a suspect; its time may be wrong
 LATE = 6 * 3600  # seconds after: a change recorded this late may still be the cause, if its clock or its record is off
 MONITORING = re.compile(r"\b(alert\w*|monitor\w*|threshold\w*|probe\w*|scrape\w*|exporter\w*|dashboard\w*|paging|pager|slo|sli|synthetic\w*|health ?check\w*)\b", re.I)
+
+
+DENIED_CALLER = True
+
+
+def _denied_caller(case: Case, server: str, started: float) -> tuple[str, str] | None:
+    """When a service's own new errors only say that it denied access, it is doing its job: the fault is in what it was sent. If exactly one
+    caller's requests to it are denied, that caller's key, token or rights are wrong, and the caller is the cause. When many callers are denied,
+    the server's own access rules changed, and the server stays the cause."""
+    from .mechanism import failures
+    own = _own_errors(case, server, started)
+    if not own or failures(own) != {"access"}:
+        return None
+    callers: dict[str, int] = {}
+    for e in case.b.logs:
+        if not e["ts"] or seconds(e["ts"]) < started or not e["node"] or e["node"] == server:
+            continue
+        if re.search(rf"\b{re.escape(server)}\b", e["msg"]) and "access" in failures([e["msg"]]):
+            callers[e["node"]] = callers.get(e["node"], 0) + 1
+    if len(callers) != 1:
+        return None
+    (caller, n), = callers.items()
+    return caller, f"{server} denies access in its own new errors, and {caller} alone is denied when it calls {server} ({n} lines): {caller}'s key or rights are wrong, {server} only refuses them"
 
 
 def _own_errors(case: Case, node: str, started: float) -> list[str]:

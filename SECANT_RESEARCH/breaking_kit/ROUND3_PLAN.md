@@ -134,3 +134,7 @@ Shaped on round 4's cases (now seen), judged only on round 5.
 - **H21, dropped:** sure only when a listed change is singled out. Sure answers 355 to 170, but about 110 of those lost were right (the listed
   change was harmless). Not clearly better by the examiner's marks.
 - **H22, dropped:** name nothing when no request failed or waited longer. Healthy systems named 19 to 17 of 40, and 9 real faults lost.
+- **H23, kept for judging:** a service whose own new errors only say it denied access is doing its job. When exactly one caller is denied by it,
+  that caller's key or rights are wrong and the caller is named; when many callers are denied, the server's rules changed and it stays named.
+  Round 4: 28 more right (a wrong key with a late alert or sampled traces), none lost. My recordings have no server-side access change, so the
+  opposite case is untested.
