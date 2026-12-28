@@ -240,6 +240,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
 RIVAL_UPGRADE = True
 SILENT_RIVAL = True
 VALUE_YIELDS = True
+TITLE_FAR = True
 RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a rival; a runtime's fault can wait for the right request
 LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
 AFTER_ONSET = True
@@ -252,7 +253,7 @@ REMEDY = re.compile(r"\b(fix\w*|hotfix\w*|revert\w*|roll ?back\w*|restor\w*|miti
 
 
 def _which_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
-    from .mechanism import echoed, failures, fit
+    from .mechanism import acts, echoed, failures, fit, keys
     from .words import bond
     if errors:
         if not BY_MECHANISM:
@@ -290,6 +291,8 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
             return None, ""
         how = (f"its own error lines since the trouble began show {', '.join(sorted(kinds))} failures, and this change, the only one to it that could cause such failures, "
                f"{'also speaks of the same thing' if words >= 1 else 'is the one near the trouble'} ({errors[0][:80]})")
+        if TITLE_FAR and seconds(str(c["at"])) < onset - TRIGGER and acts(dict(summary=keys(c))) is None:  # a fit read from the title alone, long before the trouble: a lead, never sure
+            return c, "what its title says it did can cause " + how.split("and this change, ", 1)[1] + "; it was made well before the trouble began"
         return c, how if words >= 1 else "what it did can cause " + how.split("and this change, ", 1)[1]
     near = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
     if len(near) == 1 and TIME_NAMES:
