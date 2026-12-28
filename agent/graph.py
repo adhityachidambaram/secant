@@ -147,6 +147,9 @@ def _needed_as_well(court: dict) -> str:
     return f". The full repair also needs {listed(needed)}" if needed else ""
 
 
+_DOUBTS = ("REPORT_AND_LEDGER_DISAGREE", "LEDGER_MAY_REPEAT_THE_REPORT", "TOTAL_AGREES_PARTS_DO_NOT", "NOTHING_TO_COMPARE", "ONLY_AN_ALERT")
+
+
 def merge_court(diagnosis: DiagnosisResult, court: dict, false_alarm: bool) -> DiagnosisResult:
     """The Court's verdict wins when it named a cause at MEDIUM or HIGH. Below that, a change or dependency it named is shown as an
     unproven lead beside the lineage result, and the band can never be above the Court's. A Court that did not run counts as LOW."""
@@ -158,6 +161,12 @@ def merge_court(diagnosis: DiagnosisResult, court: dict, false_alarm: bool) -> D
     if court.get("verdict") == "FALSE_ALARM":
         return diagnosis.model_copy(update=dict(root_cause_summary=f"No active incident. {court.get('why') or ''}".strip(), causal_chain=[],
                                                 confidence_score=confidence, confidence_band=ConfidenceBand(band)))
+    if court.get("outcome") in _DOUBTS and court.get("root") and court.get("verdict") in ("ROOT_CAUSE", "LIKELY_CAUSE"):  # report 9: a fault the Court found
+        return diagnosis.model_copy(update=dict(root_cause_summary=f"Lead, not proven: {court.get('why') or court.get('root')}".strip(), missing_evidence=missing,
+                                                confidence_score=min(diagnosis.confidence_score, confidence), confidence_band=ConfidenceBand(band)))
+    if court.get("verdict") == "INSUFFICIENT_EVIDENCE" and court.get("outcome") in _DOUBTS:  # report 9: the first line says why it can't tell, never "no active incident"
+        return diagnosis.model_copy(update=dict(root_cause_summary=f"Not settled. {court.get('why') or ''}".strip(), causal_chain=[], missing_evidence=missing,
+                                                confidence_score=min(diagnosis.confidence_score, confidence), confidence_band=ConfidenceBand.LOW))
     if false_alarm and band == "LOW" and not court.get("root"):
         return diagnosis
     changes, lead = dict(missing_evidence=missing), court.get("lead")

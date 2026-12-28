@@ -60,7 +60,8 @@ def _hear(folder: Path, redactor: SemanticRedactor | None, listen, level: int, q
     pkg["missing_evidence"] = list(dict.fromkeys([*pkg["missing_evidence"], *note.get("not_available", [])]))
     if "understood" in note:
         pkg["reading"] = shown_all({k: note.get(k) for k in ("read", "understood", "assumed", "not_used")})
-    if quiet and pkg["band"] == "LOW" and pkg["verdict"] != "FALSE_ALARM" and not _found_a_fault(pkg):
+    doubt = pkg.get("outcome") in ("REPORT_AND_LEDGER_DISAGREE", "LEDGER_MAY_REPEAT_THE_REPORT", "TOTAL_AGREES_PARTS_DO_NOT", "NOTHING_TO_COMPARE", "ONLY_AN_ALERT")
+    if quiet and pkg["band"] == "LOW" and pkg["verdict"] != "FALSE_ALARM" and not _found_a_fault(pkg) and not doubt:  # report 9: the Court's own doubt is kept, never "recovered by itself"
         pkg.update(court.no_cause(), verdict="INSUFFICIENT_EVIDENCE", why="The alert recovered by itself, no job on the path failed and no test found a fault.")
     hearing = Hearing(summarize(pkg), pkg.get("trace") or [])
     if level >= 2 and pkg["verdict"] != "FALSE_ALARM" and (pkg["root"] or not quiet):

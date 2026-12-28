@@ -73,3 +73,15 @@ def test_a_part_gone_and_made_up_by_another_is_found(tmp_path):
     _a_day_without_one_part(tmp_path / "hidden", made_up=True)
     pkg = court.investigate(tmp_path / "hidden")
     assert pkg["verdict"] == "LIKELY_CAUSE" and pkg["outcome"] == "TOTAL_AGREES_PARTS_DO_NOT" and pkg["root"]
+
+
+def test_the_first_line_says_why_it_cannot_tell(tmp_path):
+    """Report 9: when the doubt is about the ledger or the parts, the summary's first line says so, never "no active incident"."""
+    from agent.graph import run_secant
+    from tools.evidence_folder import load_bundle
+    for name, made_up in (("honest", False), ("hidden", True)):
+        forge.build(tmp_path / name, 9, "pipeline_failure", false_alarm=True)
+        _a_day_without_one_part(tmp_path / name, made_up=made_up)
+        package, _, _ = run_secant(load_bundle(tmp_path / name), level=2)
+        first = package.diagnosis.root_cause_summary
+        assert not first.startswith("No active incident") and ("parts" in first or "ledger" in first)

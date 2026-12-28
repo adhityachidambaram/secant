@@ -425,3 +425,14 @@ def test_a_real_spike_with_one_odd_table_is_still_a_false_alarm(tmp_path):
         assert pkg["verdict"] == "FALSE_ALARM", seed
         seen += 1
     assert seen == 8
+
+
+def test_two_changes_that_could_both_have_done_it_are_both_named_and_never_sure():
+    """Report 9: the nearer change that fits is named, the other is named beside it with the check that tells them apart."""
+    from secant_court.where import _which_change
+    onset = 1_800_000_000.0
+    at = lambda s: __import__("datetime").datetime.fromtimestamp(onset + s, __import__("datetime").timezone.utc).isoformat()
+    guilty = dict(id="g", target="checkout", at=at(-300), summary="Lower the rate limit for incoming requests")
+    other = dict(id="h", target="checkout", at=at(-3000), summary="Raise the request limit for the admin pages")
+    found, how = _which_change([other, guilty], ["429 too many requests from the payments client"], onset)
+    assert found is guilty and "two changes could have done it" in how and "h" in how and not how.startswith("its own error lines")

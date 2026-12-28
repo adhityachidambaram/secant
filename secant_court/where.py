@@ -240,6 +240,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
 RIVAL_UPGRADE = True
 SILENT_RIVAL = True
 VALUE_YIELDS = True
+NAME_BOTH = True
 TITLE_FAR = True
 RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a rival; a runtime's fault can wait for the right request
 LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
@@ -266,16 +267,27 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
         echo = [(c, v) for c in touching if (v := echoed(c, errors))] if BY_VALUE else []
         if len(echo) == 1:  # report 5: a particular value the change brought in, repeated by the errors, outweighs any title
             c, v = echo[0]
-            if RIVAL_UPGRADE and any(r is not c for r in broad):  # review R1: the rival comes first, for a value too
+            others = [r for r in broad if r is not c] + [o for f, o in scored if f == 2 and o is not c and onset - 2 * 3600 <= seconds(str(o["at"])) <= onset + AFTER_SKEW]
+            said = f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
+            if others and NAME_BOTH:  # report 9: two changes that could both have done it are both named, with the check that tells them apart; never sure
+                return c, _both(c, others, said)
+            if RIVAL_UPGRADE and others:
                 return None, ""
-            fits = [o for f, o in scored if f == 2 and o is not c and onset - 2 * 3600 <= seconds(str(o["at"])) <= onset + AFTER_SKEW]
-            if VALUE_YIELDS and fits:  # review S1: a value never beats another change near the trouble that could do it: both are listed
-                return None, ""
-            return c, f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
+            return c, said
         if not kinds:
             return None, ""
         able = [c for f, c in scored if f == 2]
-        if able and any(r not in able for r in broad) and RIVAL_UPGRADE:  # review F2: an upgrade or migration near the trouble could do anything: a rival, so both are listed
+        away = lambda c: abs(onset - seconds(str(c["at"])))
+        if NAME_BOTH and len(able) > 1:  # report 9: the nearest of two changes that could do it is named, the other beside it with the check that tells them apart
+            near = sorted((c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE), key=away)
+            if near:
+                rivals = [r for r in broad if r not in able and away(r) < away(near[0])]
+                if not rivals:
+                    return near[0], _both(near[0], [*near[1:], *(c for c in able if c not in near)], "what it did can cause the failures in its own error lines, and it is the nearest such change to the start")
+        rivals = [r for r in broad if r not in able]
+        if able and rivals and RIVAL_UPGRADE:  # review F2: an upgrade or migration near the trouble could do anything
+            if NAME_BOTH and len(able) == 1 and all(away(r) > away(able[0]) for r in rivals):  # report 9: the one that fits is nearer than the rival: named, never sure
+                return able[0], _both(able[0], rivals, "what it did can cause the failures in its own error lines")
             return None, ""
         if len(able) > 1:  # two changes that could both do it: the place is named, the changes are listed to check
             near = [c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE]
@@ -299,6 +311,14 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
         c = near[0]
         return c, f"made {max(0, onset - seconds(str(c['at']))) / 60:.0f} minutes before the trouble began there, the only change to it then; its own records state no other reason"
     return None, ""
+
+
+def _both(c: dict, others: list[dict], said: str) -> str:
+    """Report 9: both named, and the check that tells them apart. Worded so that the answer is never sure."""
+    o = others[0]
+    title = lambda x: str(x.get("summary") or "")[:60]
+    return (f"two changes could have done it: this one ({said}), and {o.get('id')} ({title(o)}){' and others' if len(others) > 1 else ''}; "
+            f"check {c.get('id')} first, by undoing it on one instance: if the errors stay, look at {o.get('id')}")
 
 
 def _by_words(touching: list[dict], errors: list[str]) -> tuple[dict | None, str]:
