@@ -323,24 +323,25 @@ async function rest(): Promise<void> {
     await walk.picture(page, "decomposition", true);
   }, REFUSED(404));
 
-  await walk.step("A server is added, its key is shown once, and its readings appear", visitor, async () => {
+  await walk.step("The made-up servers say that they are made up, one is broken, and the map shows what it can reach", visitor, async () => {
     await link(page, "Signal Observatory").click();
     await heading(page, "Signal Observatory");
-    await sees(page, "No server is watched yet");
-    await button(page, "Add a server").first().click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByLabel("Name").fill("web-1");
-    await dialog.getByRole("button", { name: "Add the server" }).click();
-    const key = /sck_[\w-]+/.exec(await dialog.innerText())?.[0] ?? "";
-    must(key.length > 20, "no key was shown");
-    await page.keyboard.press("Escape");
-    must(!(await page.content()).includes(key), "the key is still on the page");
-    await sees(page, "No reading has arrived yet");
-    const now = Date.now() / 1000, readings = Array.from({ length: 60 }, (_, i) => ({ measure: "cpu", at: now - (60 - i) * 10, value: 10 + (i % 3) }));
-    must((await page.request.post(new URL("/api/collect", page.url()).href, { headers: { Authorization: `Bearer ${key}` }, data: { readings } })).ok(), "the readings were refused");
+    await sees(page, "Made-up servers and readings");
     await sees(page, "Processor in use");
+    await button(page, "The orders database slows down").click();
+    await sees(page, /Really at fault: orders-db/);
+    await button(page, "Make it well again").click();
     await sound(page, "Signal Observatory");
     await walk.picture(page, "signals", true);
+    await link(page, "Infrastructure Map").click();
+    await heading(page, "Infrastructure Map");
+    await page.getByRole("list", { name: "Servers on the map" }).getByRole("button", { name: /orders-db/ }).click();
+    await sees(page, "4 servers");
+    await sound(page, "Infrastructure Map");
+    await walk.picture(page, "map", true);
+    await page.getByLabel("Go back in time").fill("40");
+    await sees(page, "No server matches");
+    await button(page, "Back to now").click();
   }, REFUSED(404));
 
   await walk.step("A connected project is investigated for a chosen day", visitor, async () => {
@@ -520,6 +521,25 @@ async function people(): Promise<void> {
     await walk.picture(p, "audit");
     await button(p, "Show older lines").click({ timeout: 1500 }).catch(() => undefined);
   }, REFUSED(401));
+  await walk.step("A server is added, its key is shown once, and its readings appear", admin, async () => {
+    await link(p, "Signal Observatory").click();
+    await heading(p, "Signal Observatory");
+    await button(p, "Add a server").first().click();
+    const dialog = p.getByRole("dialog");
+    await dialog.getByLabel("Name").fill("shop-1");
+    await dialog.getByRole("button", { name: "Add the server" }).click();
+    const key = /sck_[\w-]+/.exec(await dialog.innerText())?.[0] ?? "";
+    must(key.length > 20, "no key was shown");
+    await p.keyboard.press("Escape");
+    must(!(await p.content()).includes(key), "the key is still on the page");
+    await sees(p, "No reading has arrived yet");
+    const now = Date.now() / 1000, readings = Array.from({ length: 60 }, (_, i) => ({ measure: "cpu", at: now - (60 - i) * 10, value: 10 + (i % 3) }));
+    must((await p.request.post(new URL("/api/collect", p.url()).href, { headers: { Authorization: `Bearer ${key}` }, data: { readings } })).ok(), "the readings were refused");
+    await sees(p, "Processor in use");
+    await sound(p, "Signal Observatory");
+    await walk.picture(p, "signals-server", true);
+  }, REFUSED(404));
+
   await admin.context.close();
 }
 
@@ -544,7 +564,7 @@ async function sizes(): Promise<void> {
     const one = await openPage(browser, service.url, look), p = one.page;
     await walk.step(`Every page of every incident: ${name}`, one, async () => {
       await signIn(p, "approver");
-      for (const path of ["/", "/incidents", "/intake", "/signals", "/remediation", "/approvals", "/benchmarks", "/playbooks", "/account"]) { await at(p, path); await sound(p, path); await walk.picture(p, `${n}${path.replaceAll("/", "-")}`, true); }
+      for (const path of ["/", "/incidents", "/intake", "/signals", "/map", "/remediation", "/approvals", "/benchmarks", "/playbooks", "/account"]) { await at(p, path); await sound(p, path); await walk.picture(p, `${n}${path.replaceAll("/", "-")}`, true); }
       // Each size takes every fourth incident on all seven pages, and every one in the War Room.
       for (const [i, id] of ids.entries()) for (const path of [`/incidents/${id}`, ...(i % 4 === n ? [`/incidents/${id}/breakdown`, `/incidents/${id}/graph`, `/incidents/${id}/evidence`, `/incidents/${id}/replay`, `/remediation?incident=${id}`, `/approvals?incident=${id}`] : [])]) { await at(p, path); await sound(p, path); }
     }, /status of 401 |status of 404 .*\/api\/demo\/runs\//);

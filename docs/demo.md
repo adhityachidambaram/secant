@@ -20,6 +20,16 @@ Use the Python in `.venv`: `.venv\Scripts\python -m demo.live` on Windows. It ma
 
 **If something hangs:** `quit`, start again; a new company takes under a minute. Have one run open in a second window as a spare.
 
+## Servers, in the demo in a browser
+
+`python -m demo.web` also has six made-up servers. The pages say that they are made up. What Secant notices and answers is real.
+
+1. **Infrastructure Map:** choose `orders-db`. A fault there can reach four other servers.
+2. Press **The orders database slows down**, and go on with something else for three to four minutes.
+3. **Signal Observatory:** signals of several servers are open. Press **Investigate** on `web-1`.
+4. The answer goes back to `orders-db`, as a likely cause. Readings alone never make it a proven one.
+5. Press **Make it well again**. The signals close after about five minutes.
+
 ## What each case shows
 
 | Case | What happens | Secant should say |

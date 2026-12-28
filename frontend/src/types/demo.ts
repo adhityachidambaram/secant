@@ -11,6 +11,12 @@ export interface Demo {
   company: string;
   history: { day: string; report: number; ledger: number }[];
   faults: DemoFault[];
+  servers: DemoServers;
+}
+
+export interface DemoServers {
+  now: string | null;
+  faults: { id: string; title: string; what: string; culprit: string }[];
 }
 
 export interface DemoRun {

@@ -24,6 +24,7 @@ export const router = createHashRouter([
           { path: "runs/:id", lazy: page(() => import("@/pages/live-run")) },
           { path: "runs/:id/breakdown", lazy: page(() => import("@/pages/run-breakdown")) },
           { path: "intake", lazy: page(() => import("@/pages/intake")) },
+          { path: "map", lazy: page(() => import("@/pages/map")) },
           { path: "signals", lazy: page(() => import("@/pages/signals")) },
           { path: "remediation", lazy: page(() => import("@/pages/remediation")) },
           { path: "approvals", lazy: page(() => import("@/pages/approvals")) },

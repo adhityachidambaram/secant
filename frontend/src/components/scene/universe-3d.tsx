@@ -10,7 +10,7 @@ import { BEACON_PAPER, CORE, FLOAT, HIGH } from "./universe";
 interface Props { islands: Island[]; scale: number; works: boolean; labels: Map<string, HTMLElement>; onLost: () => void }
 export interface Turn { yaw: number; wish: number; hold: number | null }
 
-function Paper({ of }: { of: Parameters<typeof shapeOf>[0] }) {
+export function Paper({ of }: { of: Parameters<typeof shapeOf>[0] }) {
   const shape = useMemo(() => shapeOf(of), [of]);
   useEffect(() => () => shape.dispose(), [shape]);
   return <mesh geometry={shape}><meshStandardMaterial vertexColors flatShading roughness={0.82} metalness={0} /></mesh>;
@@ -25,7 +25,7 @@ function Core({ works }: { works: boolean }) {
 }
 
 // A bar from one point to another. Its length is its y axis.
-function Bar({ from, to, thick, color, opacity = 1 }: { from: V; to: V; thick: number; color: string; opacity?: number }) {
+export function Bar({ from, to, thick, color, opacity = 1 }: { from: V; to: V; thick: number; color: string; opacity?: number }) {
   const body = useRef<Body>(null), [dx, dy, dz] = [to[0] - from[0], to[1] - from[1], to[2] - from[2]], long = Math.hypot(dx, dy, dz);
   return <mesh ref={body} position={[from[0] + dx / 2, from[1] + dy / 2, from[2] + dz / 2]} rotation={[Math.acos(dy / long), Math.atan2(dx, dz), 0, "YXZ"]}><cylinderGeometry args={[thick, thick, long, 6]} /><meshBasicMaterial color={color} transparent={opacity < 1} opacity={opacity} /></mesh>;
 }
@@ -92,7 +92,7 @@ export default function Universe3d({ onLost, ...world }: Props) {
   );
 }
 
-function Zoom({ scale }: { scale: number }) {
+export function Zoom({ scale }: { scale: number }) {
   useFrame(({ camera }) => { if (camera.zoom !== scale) { camera.zoom = scale; camera.updateProjectionMatrix(); } });
   return null;
 }

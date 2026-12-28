@@ -1,6 +1,6 @@
 # The console
 
-The source of what Secant shows in the browser: a command center with a War Room, an intake for files, a decomposition of the evidence, a causal graph, an evidence explorer, a replay lab, a signal observatory for servers, a desk for every incident, remediation, approvals and a benchmark lab. The built pages are in `../web`, and the service serves them as they are. Changing them needs Node 22.18 or newer.
+The source of what Secant shows in the browser: a command center with a War Room, an intake for files, a decomposition of the evidence, a causal graph, an evidence explorer, a replay lab, a signal observatory for servers, a map of them, a desk for every incident, remediation, approvals and a benchmark lab. The built pages are in `../web`, and the service serves them as they are. Changing them needs Node 22.18 or newer.
 
 ```bash
 npm ci

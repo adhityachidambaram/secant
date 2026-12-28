@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { PageHead } from "@/components/scene/page-head";
 import { CoursesGrid } from "@/components/signals/courses";
+import { SampleServers } from "@/components/signals/sample-servers";
 import { SignalList } from "@/components/signals/list";
 import { AddServer, ServerSettings } from "@/components/signals/servers";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,7 @@ export default function SignalObservatory() {
         <Panel><Empty title="No server is watched yet" className="p-0" action={manage && <Button variant="primary" size="md" onClick={() => setAdding(true)}><Plus />Add a server</Button>}>{manage ? "Add one, start the small collector on it, and its readings appear here within a minute." : "An admin can add one."}</Empty></Panel>
       ) : (
         <>
+          <SampleServers />
           <Panel flush title={open.length ? `${count(open.length, "signal")} open` : "Nothing unusual right now"} about={open.length ? "Investigate looks for the server that holds the fault, on a copy of the readings." : undefined}>
             {open.length ? <SignalList signals={open} /> : <p className="px-4 py-3 text-soft">Every reading is where it usually is, or there are too few to say.</p>}
           </Panel>

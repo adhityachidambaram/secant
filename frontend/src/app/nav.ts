@@ -1,4 +1,4 @@
-import { Activity, BookOpen, Boxes, ClipboardList, FileSearch, FileStack, FlaskConical, Gauge, Gavel, type LucideIcon, Network, Shapes, Siren, Trophy, Users, Wrench } from "lucide-react";
+import { Activity, BookOpen, Boxes, ClipboardList, FileSearch, FileStack, FlaskConical, Gauge, Gavel, type LucideIcon, Network, Shapes, Siren, Trophy, Users, Waypoints, Wrench } from "lucide-react";
 import type { Permission } from "@/types/api";
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean; about: string }
@@ -8,6 +8,7 @@ export const OPERATE: NavGroup = { title: null, items: [
   { to: "/", label: "Command Center", icon: Gauge, end: true, about: "What needs somebody now" },
   { to: "/incidents", label: "Incidents", icon: ClipboardList, end: true, about: "Every incident, with search" },
   { to: "/intake", label: "Universal Intake", icon: FileStack, about: "Hand in files, or say what happened" },
+  { to: "/map", label: "Infrastructure Map", icon: Waypoints, about: "Your servers, and what needs what" },
   { to: "/signals", label: "Signal Observatory", icon: Activity, about: "Live readings of your servers" },
 ] };
 export const investigate = (id: string): NavGroup => {

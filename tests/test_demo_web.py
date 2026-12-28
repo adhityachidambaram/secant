@@ -4,6 +4,7 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
+from demo.servers import SERVERS
 from demo.web import FAULTS, create, judge
 from demo.shop import CASES
 from service.app import create_app
@@ -78,3 +79,40 @@ def test_an_answer_is_right_only_when_it_names_the_causes_and_nothing_else():
     assert not said("change:b")["right"]
     assert not said("change:a", "job:x")["right"] and said("change:a", "job:x")["partly"]
     assert not said("change:a", verdict="INSUFFICIENT_EVIDENCE")["right"]
+
+
+def test_the_made_up_servers_are_quiet_until_one_is_broken_and_then_secant_finds_which(tmp_path, monkeypatch):
+    app = create(tmp_path)
+    sample, watch, now = app.state.sample, app.state.watch, time.time()
+    monkeypatch.setattr(watch, "clock", lambda: now)
+    with TestClient(app, base_url="http://localhost") as client:
+        client.headers["X-CSRF-Token"] = client.post("/api/demo/session", json={}).json()["csrf"]
+        assets = {a["name"]: a for a in client.get("/api/assets").json()}
+        assert set(assets) == set(SERVERS) and all(a["note"] == "Made up for the demonstration" for a in assets.values())
+        for _ in range(30):  # five quiet minutes
+            now += 10
+            sample.send(now)
+        watch.look()
+        assert client.get("/api/signals").json() == []
+        assert client.post("/api/demo/servers/slow-db", json={}).json()["now"] == "slow-db" and client.post("/api/demo/servers/nothing", json={}).status_code == 404
+        for _ in range(45):
+            now += 10
+            sample.send(now)
+        watch.look()
+        signals = client.get("/api/signals").json()
+        assert "orders-db" in {s["asset"] for s in signals}
+        web = next(s for s in signals if s["asset"] == "web-1")
+        run = client.post(f"/api/signals/{web['id']}/investigate").json()
+        for _ in range(600):
+            run = client.get(f"/api/runs/{run['id']}").json()
+            if run["state"] not in ("queued", "running"):
+                break
+            time.sleep(0.05)
+        assert run["state"] == "incident", run
+        assert client.get(f"/api/incidents/{run['incident_id']}").json()["root"] == "service:orders-db", "asked about the website, it goes back to the database"
+        client.post("/api/demo/servers/queue-gone", json={})
+        for _ in range(20):
+            now += 10
+            sample.send(now)
+        watch.look()
+        assert any(s["asset"] == "queue-1" and s["method"] == "silence" for s in client.get("/api/signals", params=dict(open=True)).json())

@@ -22,11 +22,12 @@ import duckdb
 import uvicorn
 from fastapi import FastAPI, Response
 
+from demo.servers import SampleServers
 from demo.shop import CASES, EDITS, Shop
 from service.app import create_app, new_project, new_user
 from service.database import now
 from service.review import Refused
-from service.security import MAY, sign_in
+from service.security import MAY, Person, sign_in
 from service.settings import Settings
 
 # what a button says, in the order shown; CASES in demo/shop.py says what happens
@@ -94,7 +95,11 @@ def routes(companies: Companies, password: str, app: FastAPI) -> None:
 
     @app.get("/api/demo")
     def about() -> dict:
-        return dict(company="Parcel shop", history=history, faults=[dict(id=key, group=group, title=title, what=CASES[key]) for key, (group, title) in FAULTS.items()])
+        return dict(company="Parcel shop", history=history, faults=[dict(id=key, group=group, title=title, what=CASES[key]) for key, (group, title) in FAULTS.items()], servers=app.state.sample.about())
+
+    @app.post("/api/demo/servers/{fault}")
+    def break_server(fault: str, _=allowed("check")) -> dict:
+        return app.state.sample.break_it(fault)
 
     @app.post("/api/demo/session")
     def enter(response: Response) -> dict:
@@ -149,6 +154,9 @@ def create(home: Path, seed: int = 7) -> FastAPI:
     companies, password = Companies(home, seed), secrets.token_urlsafe(24)
     app = create_app(Settings(data=home / "service", level=2), extra=lambda app: routes(companies, password, app))
     new_user(app.state.db, app.state.audit, VISITOR, "approver", password, "demo")
+    with app.state.db.read() as con:
+        who = Person(*con.execute("SELECT id, name, role FROM users WHERE name = ?", [VISITOR]).fetchone())
+    app.state.sample = SampleServers(app, who, seed)
     return app
 
 
@@ -164,6 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\n  open {address}\n  no sign-in needed; stop with Ctrl+C\n", flush=True)
     if not a.no_browser:
         threading.Timer(1.5, webbrowser.open, [address]).start()
+    app.state.sample.start()
     uvicorn.run(app, host="127.0.0.1", port=a.port, log_level="warning", server_header=False, timeout_graceful_shutdown=3)
     return 0
 

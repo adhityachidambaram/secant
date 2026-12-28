@@ -77,7 +77,7 @@ export function island(i: number): Mesh {
 }
 
 // One shape for every page, so a page is known at a glance.
-export type Shape = "core" | "crystal" | "plane" | "pieces" | "links" | "sheets" | "twins" | "nut" | "seal" | "steps" | "book" | "people" | "blocks" | "beacon";
+export type Shape = "core" | "crystal" | "plane" | "pieces" | "links" | "sheets" | "twins" | "nut" | "seal" | "steps" | "book" | "people" | "blocks" | "beacon" | "town";
 export const SHAPES: Record<Shape, () => Mesh> = {
   core: () => ball(1),
   crystal: () => [...gem(0.62, 1, ["coral", "orange", "pink", "coral"]), ...gem(0.26, 0.42, ["mint", "turquoise"], [0.85, -0.5, 0.3])],
@@ -92,6 +92,7 @@ export const SHAPES: Record<Shape, () => Mesh> = {
   book: () => [sheet("ice", [0, -0.4, -0.8], [0, -0.4, 0.8], [1.05, 0.05, 0.8], [1.05, 0.05, -0.8]), sheet("paper", [0, -0.4, -0.8], [0, -0.4, 0.8], [-1.05, 0.05, 0.8], [-1.05, 0.05, -0.8]), sheet("coral", [0, -0.4, -0.8], [0, -0.4, 0.8], [0.7, 0.55, 0.8], [0.7, 0.55, -0.8])],
   people: () => [...cone(5, 0.5, 1, ["turquoise", "cyan"], [-0.5, -0.8, 0.1]), ...gem(0.26, 0.28, ["ice", "paper"], [-0.5, 0.42, 0.1], 5), ...cone(5, 0.44, 0.85, ["coral", "orange"], [0.6, -0.8, -0.2]), ...gem(0.23, 0.25, ["paper", "pink"], [0.6, 0.26, -0.2], 5)],
   blocks: () => [...box([0.5, 0.5, 0.5], "turquoise", [-0.85, -0.3, 0.35]), ...box([0.5, 0.5, 0.5], "mint", [-0.28, -0.3, 0.1]), ...box([0.5, 0.5, 0.5], "orange", [0.28, -0.3, -0.1]), ...box([0.5, 0.5, 0.5], "coral", [0.85, -0.3, -0.35])],
+  town: () => [...prism(6, 1.15, 0.2, ["ice", "paper"], [0, -0.85, 0], 1.25), ...prism(8, 0.36, 0.7, ["pink", "lavender"], [-0.5, -0.65, -0.35]), ...box([0.5, 1.15, 0.5], ["turquoise", "cyan"], [0.4, -0.65, -0.25]), ...box([0.4, 0.4, 0.4], ["orange", "coral"], [0, -0.65, 0.5])],
   beacon: () => [...prism(5, 0.6, 1, ["ice", "paper", "cyan"], [0, -0.9, 0], 0.32), ...gem(0.42, 0.5, ["coral", "orange", "pink", "orange"], [0, 0.6, 0])],
 };
 

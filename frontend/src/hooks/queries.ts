@@ -70,3 +70,4 @@ export const refresh = (incident?: Incident | string) => Promise.all([
   client.invalidateQueries({ queryKey: keys.incidents }), client.invalidateQueries({ queryKey: keys.runs }), client.invalidateQueries({ queryKey: ["projects"] }),
   incident ? client.invalidateQueries({ queryKey: keys.incident(typeof incident === "string" ? incident : incident.id) }) : null,
 ]);
+export const useSignalsBack = (wanted: boolean) => useQuery({ queryKey: ["server-signals", "back"], queryFn: () => api.serverSignals(500), enabled: wanted, staleTime: 30000 });

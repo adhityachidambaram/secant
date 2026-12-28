@@ -1,6 +1,6 @@
 // Routes that only the demonstration (python -m demo.web) adds. A plain service answers 404, and the console then hides everything that needs them.
 import type { Me } from "../types/api.ts";
-import type { Demo, DemoCheck, DemoRun } from "../types/demo.ts";
+import type { Demo, DemoCheck, DemoRun, DemoServers } from "../types/demo.ts";
 import { Problem, get, known, send } from "./api.ts";
 
 export const demo = {
@@ -14,5 +14,6 @@ export const demo = {
     if (problem instanceof Problem && problem.status === 404) return null;
     throw problem;
   }),
+  breakServer: (fault: string) => send<DemoServers>("POST", `/api/demo/servers/${encodeURIComponent(fault)}`, {}),
   repair: (incident: string) => send<{ done: string }>("POST", `/api/demo/fix/${encodeURIComponent(incident)}`, {}),
 };

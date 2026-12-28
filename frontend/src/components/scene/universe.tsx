@@ -11,7 +11,7 @@ export const LIT: Record<Beacon, string> = { waits: "bg-amber", works: "bg-viole
 export const BEACON_PAPER = { waits: "orange", works: "lavender", well: "mint", off: "orange", none: "ice" } as const;
 export const CORE = 1.15, HIGH = 0.55, FLOAT = 1.25;
 
-const can3d = (): boolean => { try { const c = document.createElement("canvas"); return Boolean(window.WebGL2RenderingContext && c.getContext("webgl2")); } catch { return false; } };
+export const can3d = (): boolean => { try { const c = document.createElement("canvas"); return Boolean(window.WebGL2RenderingContext && c.getContext("webgl2")); } catch { return false; } };
 // How many pixels one step of the scene takes, so that every island and its label stay inside.
 export const scaleFor = (wide: number, tall: number): number => Math.max(18, Math.min(wide / 17.2, tall / 6.2));
 

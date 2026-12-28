@@ -6,8 +6,10 @@ import * as THREE from "three";
 import { expect, it } from "vitest";
 import { World } from "../components/scene/universe-3d.tsx";
 import { ISO, seen } from "./lowpoly.ts";
+import { MapWorld } from "../components/map/map-3d.tsx";
+import { arrange, reach } from "./map.ts";
 import { islands } from "./universe.ts";
-import type { Run } from "../types/api.ts";
+import type { Asset, Run } from "../types/api.ts";
 
 // The scene is really built and moved on, only without a graphics card: a stand-in takes the pictures and throws them away.
 it("builds the scene, moves it, and keeps every label under its island", async () => {
@@ -38,5 +40,26 @@ it("builds the scene, moves it, and keeps every label under its island", async (
   let bodies = 0;
   scene.traverse((o) => { if ("isMesh" in o) bodies++; });
   expect(bodies).toBeGreaterThan(all.length * 3);
+  root.unmount();
+});
+
+it("builds the map with its connections, turns it, and keeps every name under its house", async () => {
+  const seenBy: { scene?: Scene; shots: number } = { shots: 0 }, canvas = { style: {}, addEventListener() {}, removeEventListener() {}, width: 900, height: 500, clientWidth: 900, clientHeight: 500 } as unknown as HTMLCanvasElement;
+  const gl = { domElement: canvas, xr: { enabled: false, addEventListener() {}, removeEventListener() {}, setAnimationLoop() {} }, shadowMap: {}, setPixelRatio() {}, setSize() {}, dispose() {}, forceContextLoss() {}, renderLists: { dispose() {} }, render(scene: Scene) { seenBy.scene = scene; seenBy.shots++; } };
+  const asset = (id: number, uses: number[], kind: Asset["kind"], open_signals = 0): Asset => ({ id, name: `s${id}`, kind, note: "", added_at: "", state: "live", last_at: null, latest: [], open_signals, uses });
+  const all = [asset(1, [2], "server"), asset(2, [3], "container"), asset(3, [], "database", 1), asset(4, [], "other")], { spots } = arrange(all, []), labels = new Map(spots.map((x) => [x.id, { style: { transform: "" } } as unknown as HTMLElement])), view = { current: { yaw: ISO.yaw, wish: ISO.yaw + 1, hold: 5 } }, scale = 50;
+  extend(THREE as never);
+  const root = createRoot(canvas), draw = (chosen: number | null) => root.render(createElement(MapWorld, { spots, scale, chosen, reached: chosen === null ? [] : reach(chosen, all), labels, onChoose() {}, view }));
+  await root.configure({ gl: gl as never, orthographic: true, frameloop: "never", size: { width: 900, height: 500, top: 0, left: 0 }, camera: { zoom: scale } });
+  const bodies = () => { let n = 0; seenBy.scene?.traverse((o) => { if ("isMesh" in o) n++; }); return n; };
+  const store = draw(null);
+  for (let i = 0; i < 200 && !store.getState().scene.children.length; i++) await new Promise((r) => setTimeout(r, 5));
+  for (let i = 1; i <= 30; i++) advance(i / 30);
+  const quiet = bodies();
+  expect(quiet).toBe(4 + 1 + 2 * 2); // four houses, one lamp, two lines with their arrows
+  for (const x of spots) { const s = seen([x.at[0], -0.22, x.at[2]], { yaw: view.current.yaw, pitch: ISO.pitch }); expect(labels.get(x.id)?.style.transform).toBe(`translate(${(450 + s.x * scale).toFixed(1)}px, ${(250 - s.up * scale + 0.5 * scale).toFixed(1)}px)`); }
+  draw(3);
+  for (let i = 0; i < 200 && bodies() === quiet; i++) { await new Promise((r) => setTimeout(r, 5)); advance(2 + i / 30); }
+  expect(bodies()).toBe(quiet + 3 + 2); // a ring round the chosen one and the two it can reach, and a parcel on each line
   root.unmount();
 });
