@@ -1,4 +1,4 @@
-import { Siren } from "lucide-react";
+import { Shapes, Siren } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router";
 import { SignalChart } from "@/components/charts/signal-chart";
@@ -34,7 +34,10 @@ export default function LiveRun() {
             {over && data.message && <p className="mt-1.5 max-w-[90ch] text-lg">{lastWord(data)}</p>}
             {sample && !over && <p className="mt-1.5 max-w-[90ch] text-soft">Just broken in the sample company: {sample.title.toLowerCase()}. Secant was not told.</p>}
           </div>
-          {data.incident_id && over && <Button variant="primary" size="md" asChild><Link to={`/incidents/${encodeURIComponent(data.incident_id)}`}><Siren />Open the War Room</Link></Button>}
+          <div className="flex flex-wrap gap-2">
+            {data.kind === "check" && (events.some((e) => e.stage === "sorted") || data.state === "failed") && <Button size="md" asChild><Link to={`/runs/${id}/breakdown`}><Shapes />What the evidence holds</Link></Button>}
+            {data.incident_id && over && <Button variant="primary" size="md" asChild><Link to={`/incidents/${encodeURIComponent(data.incident_id)}`}><Siren />Open the War Room</Link></Button>}
+          </div>
         </div>
         {lost && <p role="alert" className="text-amber">The connection was lost. Reload the page to go on watching.</p>}
       </header>

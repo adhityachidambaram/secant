@@ -42,6 +42,7 @@ export function stepLines(events: RunEvent[]): StepLine[] {
         add(e, `${finding(d.verdict as Verdict, band)}${band === "LOW" ? "" : `, ${BAND[band]}`}${causes.length ? `: ${list(causes.map((c) => nameOf(c)))}` : ""}`, { tone: "strong" });
         break;
       }
+      case "sorted": add(e, `Sorted the evidence: ${list([count(Number(d.files), "file"), count(Number(d.parts), "part"), count(Number(d.moments), "moment")])}${d.unread ? `. ${count(Number(d.unread), "file")} could not be used in full` : ""}`); break;
       case "gate": add(e, "Stopped. A person decides from here.", { tone: "wait" }); break;
       case "verify": add(e, `${sentence(String(d.action ?? ""))}${d.result ? `. ${RESULT[d.result as CheckResult]}` : ""}`, { items: d.why ? [sentence(String(d.why))] : [], tone: d.result ? "strong" : "plain" }); break;
       case "suspect": case "weighed": case "diagnose": break;

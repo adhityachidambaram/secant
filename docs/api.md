@@ -46,9 +46,14 @@ An admin hands out rights and so can't use the strongest one.
 | GET | `/api/examples` | read | The practice incidents that come with Secant |
 | POST | `/api/examples/{name}` | check | Investigate one practice incident. Answers 202 with a run |
 | POST | `/api/uploads` | check | Investigate files handed in: `files`, each a `path` and its `content` in base64, 10 MB together at most. Answers 202 with a run |
+| POST | `/api/intake` | check | Open an intake: files come one by one, then the investigation starts. Returns its `id` and the limits. Three open ones a person, each kept for a day |
+| PUT | `/api/intake/{intake_id}/files` | check | One file as it is, in the body, with its name in `path`. 200 MB a file, 500 MB and 200 files together. Returns its kind, its SHA-256, and whether Secant can read it |
+| DELETE | `/api/intake/{intake_id}/files` | check | Take the file `path` out again |
+| POST | `/api/intake/{intake_id}/start` | check | Investigate the files, the `description` in one's own words, or both. Answers 202 with a run |
 | GET | `/api/runs` | read | Runs, newest first. `state`, `limit` |
 | GET | `/api/runs/{run_id}` | read | How a run stands |
 | GET | `/api/runs/{run_id}/events` | read | Every step as server-sent events. Takes `after` or `Last-Event-ID` to go on after a break |
+| GET | `/api/runs/{run_id}/breakdown` | read | What the run took from its evidence: files with their status, moments with file and line, parts and links, readings out of range, what was assumed, not used and missing |
 | GET | `/api/incidents` | read | Incidents, newest first. `status`, `limit` |
 | GET | `/api/incidents/{incident_id}` | read | One incident with package, drawing data, decisions, checks after the fix. `version` for an older one |
 | GET | `/api/incidents/{incident_id}/evidence/{evidence_id}` | read | One piece of evidence, word for word. With `X-Review-Ticket` it counts as opened for that review |
@@ -61,6 +66,14 @@ An admin hands out rights and so can't use the strongest one.
 | GET | `/api/benchmarks` | read | What was measured, from `docs/results/summary.json` |
 | GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `before`, `limit` |
 | GET | `/api/health` | nothing | Is it up, database version, scope level, runs waiting |
+
+## Handing in large files
+
+```bash
+I=$(curl -s -b jar -H "X-CSRF-Token: $CSRF" -X POST $B/api/intake | python -c "import json,sys; print(json.load(sys.stdin)['id'])")
+curl -s -b jar -H "X-CSRF-Token: $CSRF" -T app.log "$B/api/intake/$I/files?path=logs/app.log"
+curl -s -b jar -H "X-CSRF-Token: $CSRF" -H 'Content-Type: application/json' -d '{"description":"Orders stopped at 14:05."}' $B/api/intake/$I/start
+```
 
 ## Approving takes four steps
 
@@ -75,7 +88,7 @@ Refused with 409: a used or expired ticket, somebody else's ticket, evidence not
 
 - **Cookie** `secant` (`__Host-secant` behind HTTPS): HttpOnly, SameSite=Strict.
 - **`X-CSRF-Token`** on everything that isn't a GET.
-- **Body** at most 64 KB, or 14 MB for `/api/uploads`. Unknown fields are refused.
+- **Body** at most 64 KB, 14 MB for `/api/uploads`, or one file of an intake. Unknown fields are refused.
 - **Host** must be on `SECANT_HOSTS`. A reverse proxy has to pass the original `Host`.
 - **Errors** look like `{"error": "what to do", "reference": "a1b2c3d4e5f6"}`. The same reference is in the log and in the `X-Reference` header.
 

@@ -25,13 +25,13 @@ def draw(folder: Path, package: ApprovalPackage) -> dict:
     with Bundle(folder) as b:
         day, node = b.alert["day"], b.alert["node"]
         path = b.ancestors(node) | {node}
-        return dict(day=day, report=node, alert={k: b.alert.get(k) for k in ("fired_at", "kind", "metric", "observed", "expected")}, **_graph(b, court, path),
+        return dict(day=day, report=node, alert={k: b.alert.get(k) for k in ("fired_at", "kind", "metric", "observed", "expected")}, **graph(b, court, path),
                     totals=_totals(b, node, day), tables={t: _by_day(b.metrics[t]) for j in sorted(path) for t in b.jobs[j]["outputs"] if t in b.metrics},
                     runs=[{k: r.get(k) for k in ("job", "status", "start", "end")} | dict(error=shown(r["error"])) for r in b.runs if r["day"] == day],
                     changes=[_edit(c, court) for c in b.changes], findings=read_json(folder / "findings.json", [])[0], source=read_json(folder / "source.json", {})[0])
 
 
-def _graph(b: Bundle, court: dict, path: set[str]) -> dict:
+def graph(b: Bundle, court: dict, path: set[str]) -> dict:
     """Jobs and tables with their state on the day. A job named after the table it writes is one box."""
     day, failed = b.alert["day"], {r["job"]: r["status"] for r in b.runs if r["day"] == b.alert["day"]}
     causes = set(court.get("causes") or [])

@@ -47,6 +47,9 @@ export const useMeNow = (): Me => {
 export const useIncidents = () => useQuery({ queryKey: keys.incidents, queryFn: () => api.incidents(), refetchInterval: LIVE });
 export const useIncident = (id: string | null, version?: number | null) => useQuery({ ...incidentQuery(id ?? "", version), enabled: Boolean(id), refetchInterval: version ? false : 10000 });
 export const useRuns = (limit = 60) => useQuery({ queryKey: [...keys.runs, limit], queryFn: () => api.runs(undefined, limit), refetchInterval: LIVE });
+// It is written early in a run. Until then the service knows none, so a run that goes on is asked again.
+export const useBreakdown = (run: number | null, running = false) =>
+  useQuery({ queryKey: ["breakdown", run], queryFn: () => api.breakdown(run ?? 0), enabled: run !== null, staleTime: running ? 0 : Infinity, refetchInterval: (q) => (running && !q.state.data ? 1000 : false) });
 export const useProjects = () => useQuery({ queryKey: ["projects"], queryFn: api.projects, refetchInterval: LIVE });
 export const useExamples = (enabled = true) => useQuery({ queryKey: ["examples"], queryFn: api.examples, staleTime: Infinity, enabled });
 export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: api.health, refetchInterval: 5000, retry: false });

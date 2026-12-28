@@ -3,7 +3,7 @@
 //   npm run e2e -- --web dist --pictures <folder>      another build; pictures of the pages, and of every step that fails
 //   npm run e2e -- --only story                        one part: story (one fault, start to end), rest (everything else a visitor can do), people (the other roles), sizes (every page)
 // PYTHON names the interpreter that has Secant's requirements, BROWSER the installed browser (msedge, chrome).
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { Page } from "playwright-core";
@@ -294,6 +294,27 @@ async function rest(): Promise<void> {
     await sees(page, "Sent back");
   }, REFUSED(404));
 
+  await walk.step("Files and a description go through the intake, and the decomposition shows what was in them", visitor, async () => {
+    await link(page, "Universal Intake").click();
+    await heading(page, "Universal Intake");
+    must(await button(page, /^Investigate$/).isDisabled(), "nothing was handed in, and it can start");
+    await page.getByLabel("Files to hand in").setInputFiles([{ name: "alert.json", mimeType: "application/json", buffer: readFileSync(HANDED_IN) }, { name: "screen.png", mimeType: "image/png", buffer: Buffer.from("89504e470d0a1a0a00000000", "hex") }]);
+    await sees(page, "2 files");
+    await sees(page, "Can't be read");
+    await button(page, "Take screen.png out").click();
+    await sees(page, /^1 file,/);
+    await page.getByLabel(/^In your own words/).fill("The nightly numbers look wrong.");
+    await sound(page, "Universal Intake");
+    await walk.picture(page, "intake", true);
+    must(await runEnds(page, () => button(page, /^Investigate$/).click()), "the intake led to no incident");
+    await link(page, "What the evidence holds").click();
+    await heading(page, "Decomposition");
+    await sees(page, /alert\.json, line \d+/);
+    await sees(page, "incident_description.txt");
+    await sound(page, "Decomposition");
+    await walk.picture(page, "decomposition", true);
+  }, REFUSED(404));
+
   await walk.step("A connected project is investigated for a chosen day", visitor, async () => {
     await button(page, "New investigation").click();
     const dialog = page.getByRole("dialog");
@@ -468,9 +489,9 @@ async function sizes(): Promise<void> {
     const one = await openPage(browser, service.url, look), p = one.page;
     await walk.step(`Every page of every incident: ${name}`, one, async () => {
       await signIn(p, "approver");
-      for (const path of ["/", "/incidents", "/remediation", "/approvals", "/benchmarks", "/playbooks", "/account"]) { await at(p, path); await sound(p, path); await walk.picture(p, `${n}${path.replaceAll("/", "-")}`, true); }
-      // Each size takes every fourth incident on all six pages, and every one in the War Room.
-      for (const [i, id] of ids.entries()) for (const path of [`/incidents/${id}`, ...(i % 4 === n ? [`/incidents/${id}/graph`, `/incidents/${id}/evidence`, `/incidents/${id}/replay`, `/remediation?incident=${id}`, `/approvals?incident=${id}`] : [])]) { await at(p, path); await sound(p, path); }
+      for (const path of ["/", "/incidents", "/intake", "/remediation", "/approvals", "/benchmarks", "/playbooks", "/account"]) { await at(p, path); await sound(p, path); await walk.picture(p, `${n}${path.replaceAll("/", "-")}`, true); }
+      // Each size takes every fourth incident on all seven pages, and every one in the War Room.
+      for (const [i, id] of ids.entries()) for (const path of [`/incidents/${id}`, ...(i % 4 === n ? [`/incidents/${id}/breakdown`, `/incidents/${id}/graph`, `/incidents/${id}/evidence`, `/incidents/${id}/replay`, `/remediation?incident=${id}`, `/approvals?incident=${id}`] : [])]) { await at(p, path); await sound(p, path); }
     }, /status of 401 |status of 404 .*\/api\/demo\/runs\//);
     await one.context.close();
   };

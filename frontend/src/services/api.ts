@@ -1,5 +1,5 @@
 // Every request the console makes to the service. tests/test_web.py compares this list with the API itself.
-import type { AuditPage, Benchmarks, Decided, DecisionKind, Evidence, Example, Found, Health, Incident, IncidentLine, Me, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, Status, User } from "../types/api.ts";
+import type { AuditPage, Benchmarks, Breakdown, Decided, DecisionKind, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, Me, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, Status, TakenFile, User } from "../types/api.ts";
 
 let csrf = "";
 let onSignedOut: () => void = () => {};
@@ -17,17 +17,18 @@ export class Problem extends Error {
 }
 
 type Query = Record<string, string | number | null | undefined>;
-interface Options { query?: Query; body?: unknown; headers?: Record<string, string> }
+// `raw` goes out as it is, a file for example; `body` goes out as JSON.
+interface Options { query?: Query; body?: unknown; raw?: Blob | string; headers?: Record<string, string> }
 
-export async function request<T>(method: string, path: string, { query, body, headers }: Options = {}): Promise<T> {
+export async function request<T>(method: string, path: string, { query, body, raw, headers }: Options = {}): Promise<T> {
   const given = Object.entries(query ?? {}).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => [k, String(v)]);
   let answer: Response;
   try {
     answer = await fetch(path + (given.length ? `?${new URLSearchParams(given)}` : ""), {
       method,
       credentials: "same-origin",
-      body: body === undefined ? undefined : JSON.stringify(body),
-      headers: { ...(body !== undefined && { "content-type": "application/json" }), ...(method !== "GET" && { "x-csrf-token": csrf }), ...headers },
+      body: raw ?? (body === undefined ? undefined : JSON.stringify(body)),
+      headers: { ...(raw !== undefined ? { "content-type": "application/octet-stream" } : body !== undefined && { "content-type": "application/json" }), ...(method !== "GET" && { "x-csrf-token": csrf }), ...headers },
     });
   } catch {
     throw new Problem(0, "Secant can't be reached. Check that the service is running, then try again.");
@@ -72,6 +73,11 @@ export const api = {
   examples: () => get<Example[]>("/api/examples"),
   runExample: (name: string) => send<Run>("POST", `/api/examples/${safe(name)}`, {}),
   upload: (files: { path: string; content: string }[]) => send<Run>("POST", "/api/uploads", { files }),
+  openIntake: () => send<Intake>("POST", "/api/intake", {}),
+  handIn: (intake: string, path: string, file: Blob | string) => request<TakenFile>("PUT", `/api/intake/${safe(intake)}/files`, { query: { path }, raw: file }),
+  takeBack: (intake: string, path: string) => request<null>("DELETE", `/api/intake/${safe(intake)}/files`, { query: { path } }),
+  startIntake: (intake: string, description: string) => send<Run>("POST", `/api/intake/${safe(intake)}/start`, { description }),
+  breakdown: (run: number) => get<Breakdown>(`/api/runs/${run}/breakdown`),
   benchmarks: () => get<Benchmarks>("/api/benchmarks"),
   audit: (before?: number) => get<AuditPage>("/api/audit", { before, limit: 100 }),
   health: () => get<Health>("/api/health"),

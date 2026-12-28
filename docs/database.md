@@ -60,7 +60,7 @@ All tables are `STRICT`, so a column holds only its own type. Foreign keys are o
 sqlite3 data/secant.db ".backup 'secant-backup.db'"
 ```
 
-Keep `audit.key` too, and keep it somewhere else. The evidence folders in `data/` can be made again from the project as long as the project still has those days.
+Keep `audit.key` too, and keep it somewhere else. The evidence folders in `data/` can be made again from the project as long as the project still has those days. Files that people handed in (`data/handed_in/`) can't be made again: copy them too.
 
 ## Changing the schema
 

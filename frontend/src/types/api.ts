@@ -39,6 +39,85 @@ export interface Run {
   finished_at: string | null;
 }
 
+export interface Intake {
+  id: string;
+  largest_file: number;
+  most_bytes: number;
+  most_files: number;
+}
+
+export interface TakenFile {
+  path: string;
+  bytes: number;
+  sha256: string;
+  kind: string;
+  readable: boolean;
+  note: string;
+  same_as: string | null;
+}
+
+export type FileStatus = "processed" | "partially processed" | "corrupted" | "unsupported" | "irrelevant" | "needs a person";
+
+export interface SortedFile {
+  file: string;
+  kind: string;
+  status: FileStatus;
+  note: string;
+  bytes: number | null;
+}
+
+export interface Place {
+  file: string;
+  line: number;
+}
+
+export type MomentKind = "alert" | "change" | "run" | "failure" | "error" | "reading";
+
+export interface Moment {
+  at: string;
+  kind: MomentKind;
+  part: string;
+  what: string;
+  where: Place | null;
+}
+
+export type PartState = "ok" | "failed" | "skipped" | "abnormal" | "unknown";
+
+export interface Part {
+  id: string;
+  kind: "report" | "job" | "table" | "service";
+  state: PartState;
+  why: string | null;
+  layer: number;
+}
+
+export interface OddReading {
+  part: string;
+  measure: string;
+  text: string;
+  usual: number;
+  since: string | null;
+  points: [number, number][];
+}
+
+export interface Breakdown {
+  source: "files" | "practice" | "project";
+  refused: string | null;
+  files: SortedFile[];
+  more_files: number;
+  understood: Record<string, number>;
+  moments: Moment[];
+  more_moments: number;
+  parts: Part[];
+  links: [string, string][];
+  links_are: "stated" | "assumed" | "unknown";
+  readings: OddReading[];
+  readings_seen: number;
+  assumed: string[];
+  not_used: string[];
+  missing: string[];
+}
+
 export interface Project {
   id: number;
   name: string;

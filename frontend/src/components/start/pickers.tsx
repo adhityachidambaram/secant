@@ -1,5 +1,6 @@
 import { FileUp, FolderUp, LoaderCircle, Play } from "lucide-react";
 import { type DragEvent, type FormEvent, useRef, useState } from "react";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { Wrong, Working } from "@/components/ui/states";
@@ -9,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { count, plain, sentence } from "@/lib/words";
 import { api } from "@/services/api";
 import { demo } from "@/services/demo";
+import { useConsole } from "@/stores/console";
 import type { Demo } from "@/types/demo";
 
 const row = "group flex w-full items-start gap-2.5 rounded-md border border-line bg-sunk px-3 py-2.5 text-left hover:border-cyan disabled:opacity-60";
@@ -59,13 +61,13 @@ const whole = (file: File) => new Promise<string>((done, failed) => {
 });
 
 export function FilePicker() {
-  const { start, busy, wrong } = useStart(), [files, setFiles] = useState<File[]>([]), [over, setOver] = useState(false), some = useRef<HTMLInputElement>(null), folder = useRef<HTMLInputElement>(null);
+  const { start, busy, wrong } = useStart(), setStarting = useConsole((s) => s.setStarting), [files, setFiles] = useState<File[]>([]), [over, setOver] = useState(false), some = useRef<HTMLInputElement>(null), folder = useRef<HTMLInputElement>(null);
   const size = files.reduce((n, f) => n + f.size, 0), problem = files.length > MOST_FILES ? `At most ${MOST_FILES} files make one incident.` : size > MOST_BYTES ? "The files together may be 10 MB at most." : null;
   const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); setFiles([...e.dataTransfer.files]); };
   const send = () => start("files", async () => api.upload(await Promise.all(files.map(async (f) => ({ path: f.webkitRelativePath || f.name, content: await whole(f) })))));
   return (
     <div className="space-y-3">
-      <p className="text-soft">Hand in what your tools exported about one incident: the alert, run history, logs, code changes, the pipeline map, table samples. JSON, CSV, SQL and plain text are read. The files stay on this server.</p>
+      <p className="text-soft">Hand in what your tools exported about one incident: the alert, run history, logs, code changes, the pipeline map, table samples. JSON, CSV, SQL and plain text are read. The files stay on this server. For larger files, up to 500 MB together, or to tell it in your own words, use <Link to="/intake" onClick={() => setStarting(false)} className="text-cyan underline-offset-3 hover:underline">Universal Intake</Link>.</p>
       <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} className={cn("flex flex-col items-center gap-3 rounded-md border border-dashed bg-sunk px-4 py-8 text-center", over ? "border-cyan" : "border-edge")}>
         <p>{files.length ? <strong className="font-medium">{count(files.length, "file")}, {(size / 1e6).toFixed(size < 1e6 ? 2 : 1)} MB</strong> : "Drop the files here"}</p>
         <div className="flex flex-wrap justify-center gap-2">

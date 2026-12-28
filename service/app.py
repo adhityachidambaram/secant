@@ -4,6 +4,7 @@ import hmac
 import json
 import logging
 import mimetypes
+import re
 import secrets
 import sqlite3
 import time
@@ -26,8 +27,9 @@ from report.html_renderer import render_approval_html
 from schemas.evidence import EvidenceRecord
 from schemas.reasoning_trace import ReasoningTrace
 
-from . import handed_in, knowledge, review, shapes
+from . import breakdown, handed_in, knowledge, review, shapes
 from .database import Database, now
+from .intake import LARGEST_FILE, MOST_BYTES, Intakes
 from .runs import Runner
 from .security import MAY, AuditLog, Denied, Person, digest, hash_password, password_fits, person_of, sign_in, too_many_failures
 from .settings import Settings
@@ -39,6 +41,7 @@ for _suffix, _kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg"
     mimetypes.add_type(_kind, _suffix)  # Windows takes these from the registry, where any program can change them, and a browser refuses a script of another type
 LARGEST_BODY = 64 * 1024
 LARGEST_UPLOAD = 14 * 1024 * 1024  # only for handing in files: their 10 MB in base64, and the names
+_ONE_FILE = re.compile(r"/api/intake/[0-9a-f]+/files")  # one file as it is, written to disk while it arrives
 _SAFE = ("GET", "HEAD", "OPTIONS")
 _WORDS = {"read": "read this", "check": "start a check", "decide": "decide on a plan", "manage": "manage people and projects"}
 _HEADERS = {
@@ -93,7 +96,7 @@ class Guard:
             return None
         headers = {k.decode("latin-1"): v.decode("latin-1") for k, v in scope["headers"]}
         length = headers.get("content-length", "0")
-        limit = LARGEST_UPLOAD if scope["path"] == "/api/uploads" else LARGEST_BODY
+        limit = LARGEST_UPLOAD if scope["path"] == "/api/uploads" else LARGEST_FILE if scope["method"] == "PUT" and _ONE_FILE.fullmatch(scope["path"]) else LARGEST_BODY
         if "transfer-encoding" in headers or not length.isdigit() or int(length) > limit:
             return _problem(413, "the request is too large, or does not say how large it is", reference)
         if (origin := headers.get("origin")) and urlsplit(origin).netloc != headers.get("host"):
@@ -106,7 +109,7 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
     settings = settings or Settings.from_environment()
     db, cookie = Database(settings.data / "secant.db"), "__Host-secant" if settings.https else "secant"
     audit = AuditLog(settings.data / "audit.key")
-    runner = Runner(db, settings, audit)
+    runner, intakes = Runner(db, settings, audit), Intakes(settings.data)
 
     @asynccontextmanager
     async def life(_: FastAPI) -> AsyncIterator[None]:
@@ -250,6 +253,23 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
         folder = handed_in.save(settings.data, [(f.path, f.content) for f in body.files])
         return one_run(runner.check(handed_in.project_for(db, audit, f"upload-{folder.name}", folder, who.name), None, who))
 
+    @app.post("/api/intake", response_model=shapes.Intake, status_code=201, tags=["runs"], summary="Open an intake: files come one by one, then the investigation starts")
+    def open_intake(who: Checker) -> dict:
+        return dict(id=intakes.open(who), largest_file=LARGEST_FILE, most_bytes=MOST_BYTES, most_files=handed_in.MOST_FILES)
+
+    @app.put("/api/intake/{intake_id}/files", response_model=shapes.TakenFile, status_code=201, tags=["runs"], summary="One file as it is, in the body; the answer says what it is and whether Secant can read it")
+    async def take_file(intake_id: str, path: Annotated[str, Query(min_length=1, max_length=260)], request: Request, who: Checker) -> dict:
+        return await intakes.take(who, intake_id, path, int(request.headers.get("content-length", "0")), request.stream())
+
+    @app.delete("/api/intake/{intake_id}/files", status_code=204, tags=["runs"], summary="Take one file out again")
+    def drop_file(intake_id: str, path: Annotated[str, Query(min_length=1, max_length=260)], who: Checker) -> None:
+        intakes.drop(who, intake_id, path)
+
+    @app.post("/api/intake/{intake_id}/start", response_model=shapes.Run, status_code=202, tags=["runs"], summary="Investigate what was handed in, with a description in one's own words if there is one")
+    def start_intake(intake_id: str, body: shapes.Described, who: Checker) -> dict:
+        folder = intakes.close(who, intake_id, body.description)
+        return one_run(runner.check(handed_in.project_for(db, audit, f"upload-{folder.name}", folder, who.name), None, who))
+
     @app.get("/api/runs", response_model=list[shapes.Run], tags=["runs"], summary="Runs, the newest first")
     def list_runs(_: Reader, state: shapes.RunState | None = None, limit: Annotated[int, Query(ge=1, le=500)] = 100) -> list[dict]:
         with db.read() as con:
@@ -258,6 +278,14 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
     @app.get("/api/runs/{run_id}", response_model=shapes.Run, tags=["runs"], summary="How a run stands")
     def read_run(run_id: int, _: Reader) -> dict:
         return one_run(run_id)
+
+    @app.get("/api/runs/{run_id}/breakdown", response_model=shapes.Breakdown, tags=["runs"], summary="What Secant took from the evidence before it judged anything: files, timeline, parts, readings, assumptions and gaps")
+    def read_breakdown(run_id: int, _: Reader) -> dict:
+        one_run(run_id)
+        found = breakdown.read(settings.data, run_id)
+        if found is None:
+            raise review.Refused(404, "nothing was kept about the evidence of this run")
+        return found
 
     @app.get("/api/runs/{run_id}/events", response_class=StreamingResponse, tags=["runs"], summary="Every step of a run, live (server-sent events)")
     async def follow_run(run_id: int, _: Reader, after: Annotated[int, Query(ge=0)] = 0, last_event_id: Annotated[int | None, Header()] = None) -> StreamingResponse:

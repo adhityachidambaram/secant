@@ -1,4 +1,4 @@
-import { BookOpen, Boxes, ClipboardList, FileSearch, FlaskConical, Gauge, Gavel, type LucideIcon, Network, Siren, Trophy, Users, Wrench } from "lucide-react";
+import { BookOpen, Boxes, ClipboardList, FileSearch, FileStack, FlaskConical, Gauge, Gavel, type LucideIcon, Network, Shapes, Siren, Trophy, Users, Wrench } from "lucide-react";
 import type { Permission } from "@/types/api";
 
 export interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean; about: string }
@@ -7,11 +7,13 @@ export interface NavGroup { title: string | null; items: NavItem[]; right?: Perm
 export const OPERATE: NavGroup = { title: null, items: [
   { to: "/", label: "Command Center", icon: Gauge, end: true, about: "What needs somebody now" },
   { to: "/incidents", label: "Incidents", icon: ClipboardList, end: true, about: "Every incident, with search" },
+  { to: "/intake", label: "Universal Intake", icon: FileStack, about: "Hand in files, or say what happened" },
 ] };
 export const investigate = (id: string): NavGroup => {
   const at = `/incidents/${encodeURIComponent(id)}`;
   return { title: "Selected incident", items: [
     { to: at, label: "War Room", icon: Siren, end: true, about: "The whole incident on one page" },
+    { to: `${at}/breakdown`, label: "Decomposition", icon: Shapes, about: "What the evidence holds, and where" },
     { to: `${at}/graph`, label: "Causal Graph", icon: Network, about: "How the fault travelled" },
     { to: `${at}/evidence`, label: "Evidence", icon: FileSearch, about: "Every record behind the answer" },
     { to: `${at}/replay`, label: "Replay Lab", icon: FlaskConical, about: "Each undo, before and after" },

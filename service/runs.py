@@ -9,6 +9,7 @@ import logging
 import shutil
 import sqlite3
 import threading
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,8 +28,9 @@ from secant_court.files import read_json
 from secant_court.verify import FIXED, NOT_FIXED, verify
 from tools.evidence_folder import load_bundle
 
+from . import breakdown
 from .database import Database, now
-from .handed_in import is_live
+from .handed_in import EXAMPLES, is_live
 from .knowledge import remember
 from .picture import draw, signal
 from .review import Refused, package_of
@@ -118,10 +120,18 @@ class Runner:
         if is_live(run["file"]):
             self._tell(run["id"], dict(stage="read", action="copying the day's rows, queries, commits, runs and logs, read-only"))
             folder, found, alert = check(run["file"], out, run["day"])
+            self._sorted(run["id"], lambda: breakdown.of_evidence(folder, None, "project"))
             day = json.loads((folder / "source.json").read_text(encoding="utf-8"))["day"]
         else:
             self._tell(run["id"], dict(stage="read", action="reading the files that were handed in"))
-            folder = self._court_folder(Path(run["file"]), out)
+            given = Path(run["file"])
+            try:
+                folder = self._court_folder(given, out)
+            except Exception as exc:
+                why = self._plain(exc, run) if isinstance(exc, ValueError) else "these files stopped the reader; the log has the details"
+                self._sorted(run["id"], lambda: breakdown.of_refused(given, why))
+                raise
+            self._sorted(run["id"], lambda: breakdown.of_evidence(folder, given, "practice" if given.is_relative_to(EXAMPLES) else "files"))
             found, alert = None, read_json(folder / "alert.json", {})[0]
             day = str(alert["day"])
         with self.db.write() as con:
@@ -181,6 +191,12 @@ class Runner:
             report["status"], "some planned checks could not be read from the new export"), False
 
     # small things ----------------------------------------------------------------------------------------------------------------------
+    def _sorted(self, run_id: int, make: Callable[[], dict]) -> None:
+        """What was found in the evidence, kept for the page that shows it. The investigation does not depend on it."""
+        if found := breakdown.keep(self.settings.data, run_id, make):
+            self._tell(run_id, dict(stage="sorted", action="sorted the evidence", files=len(found["files"]) + found["more_files"], parts=len(found["parts"]), moments=len(found["moments"]) + found["more_moments"],
+                                    unread=sum(f["status"] not in ("processed", "irrelevant") for f in found["files"])))
+
     def _tell(self, run_id: int, step: dict) -> None:
         step = shown_all(step)
         with self.db.write() as con:

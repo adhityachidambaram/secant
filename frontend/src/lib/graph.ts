@@ -88,7 +88,7 @@ export function graphOf(incident: Incident, { all = false, changes = "tested", s
 }
 
 // Columns from the sources to the report. An edge that skips a column gets a lane of its own there, so it never runs behind a box.
-function place(nodes: CausalNode[], edges: [string, string][]): { height: number; paths: Map<string, string> } {
+export function place(nodes: Pick<CausalNode, "id" | "layer" | "x" | "y">[], edges: [string, string][]): { height: number; paths: Map<string, string> } {
   type Slot = { id: string; tall: number; x: number; y: number };
   const columns: Slot[][] = [], slot = new Map<string, Slot>(), layer = new Map(nodes.map((n) => [n.id, n.layer]));
   const add = (id: string, column: number, tall: number) => { const s = { id, tall, x: column * (WIDE + ACROSS), y: 0 }; (columns[column] ??= []).push(s); slot.set(id, s); };

@@ -55,6 +55,10 @@ class Upload(_In):
     files: list[HandedFile] = Field(min_length=1, max_length=200)
 
 
+class Described(_In):
+    description: str = Field("", max_length=20_000, description="what happened, in one's own words; it is read like any other evidence")
+
+
 class Decision(_In):
     ticket: str = Field(min_length=20, max_length=80)
     decision: Literal["approve", "reject", "send_back"]
@@ -99,6 +103,79 @@ class Project(BaseModel):
 class Example(BaseModel):
     name: str
     title: str
+
+
+class Intake(BaseModel):
+    id: str
+    largest_file: int
+    most_bytes: int
+    most_files: int
+
+
+class TakenFile(BaseModel):
+    path: str = Field(description="the name it was kept under")
+    bytes: int
+    sha256: str = Field(description="checksum of what arrived; compare it with your own")
+    kind: str
+    readable: bool = Field(description="false when Secant knows it can't read this kind of file")
+    note: str
+    same_as: str | None = Field(description="an earlier file of this intake with the same content")
+
+
+class SortedFile(BaseModel):
+    file: str
+    kind: str
+    status: Literal["processed", "partially processed", "corrupted", "unsupported", "irrelevant", "needs a person"]
+    note: str
+    bytes: int | None
+
+
+class Place(BaseModel):
+    file: str
+    line: int
+
+
+class Moment(BaseModel):
+    at: str
+    kind: Literal["alert", "change", "run", "failure", "error", "reading"]
+    part: str
+    what: str
+    where: Place | None = Field(description="the line of a handed-in file that holds these words; null when a search didn't find them")
+
+
+class Part(BaseModel):
+    id: str
+    kind: Literal["report", "job", "table", "service"]
+    state: Literal["ok", "failed", "skipped", "abnormal", "unknown"]
+    why: str | None
+    layer: int
+
+
+class OddReading(BaseModel):
+    part: str
+    measure: str
+    text: str
+    usual: float
+    since: str | None
+    points: list[tuple[float, float]] = Field(description="seconds since 1970 and value, thinned to what a small chart can show")
+
+
+class Breakdown(BaseModel):
+    source: Literal["files", "practice", "project"]
+    refused: str | None = Field(description="why no incident could be made of the files; then only the files are listed")
+    files: list[SortedFile]
+    more_files: int
+    understood: dict[str, int] = Field(description="how many records of each kind were recognised")
+    moments: list[Moment]
+    more_moments: int
+    parts: list[Part]
+    links: list[tuple[str, str]]
+    links_are: Literal["stated", "assumed", "unknown"]
+    readings: list[OddReading] = Field(description="readings that left their usual range")
+    readings_seen: int
+    assumed: list[str]
+    not_used: list[str]
+    missing: list[str]
 
 
 class IncidentLine(BaseModel):
