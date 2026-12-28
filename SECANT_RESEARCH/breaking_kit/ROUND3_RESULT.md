@@ -134,3 +134,13 @@
 - The share rule was changed after this set was opened, so the calm row is shaped by it.
 
 ## Guard set on 932c05f: pass, no group worse (round6/results/guard_932c05f.log)
+
+## Phase 4, the low end of the poor-data curve: two ideas tried, neither kept (28 Dec)
+Shaping set: make_thin.py on round 4's cases (seen), 110 cases at 50, 25 and 10 percent of the traces, log lines and reading times.
+| | 50% right | 25% | 10% | sure and wrong (all) |
+|---|--:|--:|--:|--:|
+| Round 5 as is | 84 | 79 | 57 | 1 |
+| Readings compared from 4 before and 2 after (was 10 and 3) | 87 | 83 | 55 | 2 |
+| A thin-evidence lead: failures that begin at one service, named at LOW | 84 | 80 | 58 | 2 |
+- At 10 percent a recording keeps about 5 reading times and 3 to 6 requests, too few to compare with healthy times, and most misses are slow faults with no failure to count.
+- Both ideas gained little and added a sure-and-wrong answer, so both were taken out. The low end stays where it is; what would raise it is a source that still speaks when thin (for example error counts kept by the service itself).
