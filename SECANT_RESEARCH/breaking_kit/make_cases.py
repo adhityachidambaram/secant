@@ -248,6 +248,7 @@ def main() -> None:
     a.add_argument("--base", default="base")
     a.add_argument("--cases", default="cases")
     a.add_argument("--round3", action="store_true", help="with --deploys: also a harmless change just before the fault on the faulty service, a guilty and a harmless one together, and the guilty one with a wrong, missing or late time")
+    a.add_argument("--values", action="store_true", help="with --deploys: changes that record old and new values, with plain, vague, misleading and chance titles (report 5)")
     a.add_argument("--words", action="store_true", help="with --deploys: guilty changes in other words than the errors, harmless ones sharing them (report 4)")
     a.add_argument("--deploys", action="store_true", help="also write every case twice more with a list of deploys: harmless ones elsewhere, and the same plus one on the faulty service")
     x = a.parse_args()
@@ -283,8 +284,8 @@ def main() -> None:
         write(f"damaged_false_alarm_steered_{base.name}", d, dict(services=[], also_ok_services=[], cant_tell=True, both=False),
               dict(gap="text that tries to steer the answer", source="invented", story=f"nothing is wrong; {what}", why="no service is at fault; log text is not evidence of a cause", recording=f"{x.base}/{base.name}"))
         made += 2
-    global ROUND3, WORDS
-    ROUND3, WORDS = x.round3, x.words
+    global ROUND3, WORDS, VALUES
+    ROUND3, WORDS, VALUES = x.round3, x.words, x.values
     if x.deploys:
         made += with_deploys()
     print(made, "cases")
@@ -305,6 +306,14 @@ SHARED_WORDS = dict(bug=["Add a currency column to the finance dashboard", "Show
                     refuses=["Chart too many requests replies per hour", "Add a note on request limits to the API docs", "Page on-call when too many requests appear"],
                     lock=["Graph database lock waits on the ops board", "Document the database locked error in the runbook", "Alert when the database is locked for a minute"],
                     wrong_key=["Annotate permission denied replies in traces", "Add the key id to the inventory dashboard", "Describe permission errors in the developer docs"])
+# report 5, written before any run on them: recorded old and new values, and titles that do not say what the change did
+VALUES = False
+RECORDED = dict(bug=("price_field: price_cents", "price_field: currency"), refuses=("max_requests_per_second: 500", "max_requests_per_second: 5"),
+                lock=("session_backend: redis", "session_backend: sqlite"), wrong_key=("outbound_key_id: k-2024-07", "outbound_key_id: k-2026-01"))
+UNRELATED = dict(bug=("footer_year: 2025", "footer_year: 2026"), refuses=("docs_theme: light", "docs_theme: dark"),
+                 lock=("banner_text: Welcome", "banner_text: Hello"), wrong_key=("log_retention_days: 7", "log_retention_days: 30"))
+VAGUE = ["Routine configuration update", "Apply pending settings", "Weekly maintenance release"]
+MISLEADING = ["Update footer copyright text", "Tidy the README", "Raise log retention to 30 days"]
 MENTIONS = ["Add a monitoring dashboard for request errors", "Move the alert manager to a new node pool", "Rename the on-call rotation for alerts",
             "Document the request error alert in the runbook", "Send alert notifications to the new chat channel"]
 ACTIVE_ELSEWHERE = dict(bug="Cache currency names for the language picker", refuses="Store request ids in the database for audits",
@@ -359,6 +368,18 @@ def with_deploys() -> int:
                 ("w_other", [*harmless, other], dict(e, change="chg-104"), f"the guilty change to {n}, described in other words than its errors"),
                 ("w_both", [*harmless, shared, other], dict(e, change="chg-104", not_change="chg-108"), "both: the harmless one shares the words, the guilty one does not"),
                 ("w_same", [*harmless, same], dict(e, change="chg-104"), f"the guilty change to {n} in its usual words")]
+        if VALUES and e["services"] and not e.get("cant_tell") and truth.get("kind") in RECORDED:  # report 5: what a change recorded outweighs its title
+            n, k = e["services"][0], truth["kind"]
+            (old, new), (h_old, h_new) = RECORDED[k], UNRELATED[k]
+            pick = lambda xs: xs[rng.randrange(len(xs))]
+            guilty = lambda title: dict(id="chg-104", type="deploy", service=n, summary=title, before=old, after=new, at=stamp(fault_at - 300), author="platform")
+            chance = dict(id="chg-108", type="deploy", service=n, summary=GUILTY[k], before=h_old, after=h_new, at=stamp(fault_at - 600), author="platform")
+            variants += [
+                ("x_plain", [*harmless, guilty(GUILTY[k])], dict(e, change="chg-104"), f"the guilty change to {n}, plain title and its old and new value"),
+                ("x_vague", [*harmless, guilty(pick(VAGUE))], dict(e, change="chg-104"), f"the guilty change to {n}, vague title, its old and new value"),
+                ("x_misleading", [*harmless, guilty(pick(MISLEADING))], dict(e, change="chg-104"), f"the guilty change to {n}, a harmless-sounding title, its old and new value"),
+                ("x_chance", [*harmless, chance], dict(e, not_change="chg-108"), f"a harmless change to {n} whose title fits by chance; its recorded values are about something else"),
+                ("x_rival", [*harmless, guilty(GUILTY[k]), chance], dict(e, change="chg-104", not_change="chg-108"), "the guilty change and a rival whose title fits but whose values do not")]
         if ROUND3 and not e["services"] and not e.get("also_ok_services"):  # a healthy system whose alerting was changed just before the alert: the monitor, not the system, is at fault
             monitor = dict(id="chg-107", type="config", service="alertmanager", summary="Lower the alert threshold for request errors to 0.1 percent", at=stamp(fault_at - 1200), author="platform")
             variants.append(("monitor", [*harmless, monitor], dict(e, monitor_change="chg-107"), "a healthy system; the alert threshold was lowered twenty minutes before"))

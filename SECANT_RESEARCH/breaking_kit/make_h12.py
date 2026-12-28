@@ -29,6 +29,10 @@ SAID = ["finance ledger for {day} is still closing: 2 of 5 settlement batches no
         "recon: finance totals incomplete, waiting on the bank file"]
 
 
+WORK = ["skipped 2 input files that were still being written", "settlement batch read twice after a retry", "partition for the day dropped: schema mismatch",
+        "loaded 3 of 5 files; the rest arrive late", "duplicate rows from the replayed queue were kept"]
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--incidents", type=Path, required=True)
@@ -58,6 +62,8 @@ def main() -> None:
         if len(history) < 3:
             continue
         logs = [json.loads(l) for l in (folder / "logs.jsonl").read_text().splitlines() if l.strip()]
+        last_job = next(iter(json.loads((folder / "jobs.json").read_text())), "loader")
+        work = lambda n: dict(ts=f"{day}T01:40:00", node=last_job, level="WARN", msg=WORK[n % len(WORK)])
         note = lambda n: dict(ts=f"{day}T02:05:00", node="finance_close", level="WARN", msg=SAID[n % len(SAID)].format(day=day))
         false = k.get("type") == "false_alarm"
         if false:
@@ -69,7 +75,9 @@ def main() -> None:
             base = dict(alert=dict(alert, observed=right, expected=part), runs=runs, ledger={day: part})
             variants = {"unfinished_said": dict(base, logs=[*clean_logs, note(i)]),
                         "unfinished_history": dict(base, logs=clean_logs, ledger={**history, day: part}),
-                        "unfinished_both": dict(base, logs=[*clean_logs, note(i)], ledger={**history, day: part})}
+                        "unfinished_both": dict(base, logs=[*clean_logs, note(i)], ledger={**history, day: part}),
+                        # report 5: a job on the way to the report says work was left out or done twice; until that is explained, no reassurance
+                        "work_left": dict(base, logs=[*clean_logs, note(i), work(i)], ledger={**history, day: part})}
         else:
             variants = {"plain": {}, "history": dict(ledger={**history, day: alert["expected"]}), "fault_note": dict(logs=[*logs, note(i)])}
         for tag, v in variants.items():

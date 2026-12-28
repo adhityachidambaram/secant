@@ -112,6 +112,9 @@ class Case:
         # the replays: the number rebuilt with every change in place, the ways to take out each change or mend each table, and the repair found
         self.now: float | None = None
         self.unreproducible: str | None = None
+        self.time_conflict: dict[str, str] = {}  # changes whose recorded time and data disagree: never cleared, never certain
+        self.ledger_strong = False  # the ledger is far from its own past and said to be unfinished, and no job says work was left out
+        self.ledger_doubt: str | None = None  # a reason to doubt the ledger that is not enough to dismiss the alert: it caps certainty
         self.outdated = False  # the copy rebuilds the right number, the published one is an older build
         self.undos: dict[str, dict] = {}
         self.options: dict[str, list[Effect]] = {}

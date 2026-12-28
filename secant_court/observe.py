@@ -63,6 +63,8 @@ COMPARABLE = 0.05  # largest share by which report and ledger may differ and sti
 
 LEDGER_DOUBT = True
 _LEDGER_WORDS = re.compile(r"\b(ledger|settlement|finance|reconcil\w*|general books|close of books)\b", re.I)
+_WORK_LEFT = re.compile(r"\b(skip\w*|dropp\w*|duplicat\w*|twice|double.?count\w*|re-?read|read again|reprocess\w*|replay\w*|partial\w*|incomplete|truncat\w*|"
+                        r"missing (rows|files|batch\w*|partition\w*|records)|late (files|data|rows)|retried|ran again|rerun)\b", re.I)
 _UNFINISHED = re.compile(r"\b(partial\w*|incomplete|unfinished|still (closing|loading|running|open)|not (yet )?(closed|final\w*|complete\w*)|pending|provisional|preliminary|delayed|missing batch\w*)\b", re.I)
 
 
@@ -86,8 +88,15 @@ def ledger_in_doubt(case: Case) -> str | None:
     if off(now) > spread or off(ledger_today) < spread + 2 * off(now):  # the report is not where it usually sits, or the ledger is not far from it
         return None
     ledger_odd = len(theirs) >= 3 and abs(ledger_today - statistics.median(theirs)) > max(max(theirs) - min(theirs), 0.04 * abs(statistics.median(theirs)))
-    said = next((e["msg"] for e in b.logs if (e.get("ts") or "")[:10] >= day and _LEDGER_WORDS.search(e["msg"]) and _UNFINISHED.search(e["msg"])), None)
+    pipeline = set(b.jobs)  # a line written by a job on the way to the report speaks about that job's work, whatever words it uses
+    said = next((e["msg"] for e in b.logs if day <= (e.get("ts") or "")[:10] <= str(case.alert.get("fired_at") or day)[:10] and e.get("node") not in pipeline and _LEDGER_WORDS.search(e["msg"]) and _UNFINISHED.search(e["msg"])), None)
     if not (ledger_odd or said):  # a reason to doubt it, beyond the mismatch itself
+        return None
+    if work := next((e["msg"] for e in b.logs if (e.get("ts") or "")[:10] == day and (e.get("node") in pipeline or not _LEDGER_WORDS.search(e["msg"])) and _WORK_LEFT.search(e["msg"])), None):
+        case.ledger_doubt = f"the ledger may be unfinished, but a log line says work on the way to the report was left out or done twice (\"{work[:100]}\"), which comes first"
+        return None  # report 5: a log that says work was skipped or repeated is evidence about that job; reassurance waits until it is explained
+    if not (ledger_odd and said):  # reassurance needs more proof than an accusation: both the ledger's own past and a word that it is unfinished
+        case.ledger_doubt = "the ledger itself may be unfinished (" + ("it is far from its own past" if ledger_odd else f"a line says so: \"{said[:80]}\"") + "), so no cause is named with certainty"
         return None
     m_mid = mid
     reasons = [f"the report's {num(now)} is where it sits on other days (about {num(m_mid)})"]
@@ -101,8 +110,8 @@ def ledger_in_doubt(case: Case) -> str | None:
 def false_alarm(case: Case) -> dict | None:
     """The number is right and nothing failed: unusual is not the same as wrong. Returns the closing fields, or None for a real incident."""
     a = case.alert
-    if LEDGER_DOUBT and (doubt := ledger_in_doubt(case)):
-        return dict(confidence=0.45, band="LOW", why=f"The ledger itself is in doubt, not the report: {doubt}")
+    if LEDGER_DOUBT and (doubt := ledger_in_doubt(case)):  # review F3, report 5: doubt about the ledger never closes an incident as fine
+        case.ledger_doubt, case.ledger_strong = f"report and ledger disagree, and the ledger itself is in doubt: {doubt}", True
     if not case.matches_reference:
         return None
     if case.allowed > COMPARABLE:  # agreeing within more than a few percent is not agreeing: the two numbers cannot be compared

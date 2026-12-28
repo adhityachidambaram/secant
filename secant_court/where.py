@@ -147,6 +147,7 @@ def look(case: Case) -> tuple[Finding, list[str]]:
 HOARDS = re.compile(r"mem|heap|rss|disk|swap|inode|handle|(^|_)fd|thread|goroutine", re.I)  # resources a service takes for itself: more load alone rarely explains them
 PASSED_ON = re.compile(r"upstream|target|\bfrom\b|returned|answered|calling|call to|rpc error|connect|unavailable|refused by", re.I)
 MONITOR_FIRES = True  # report 4: name a monitoring change only when it could have made this alert fire
+BY_VALUE = True  # report 5: a recorded new value repeated in the errors names the change
 BY_MECHANISM = True  # report 4: what a change did, not the words in its title, decides whether it is the cause
 TIME_NAMES = False  # a lone change just before, with nothing said against it, is named as the cause (False: listed as the first thing to check)
 TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began may be named by its time alone, when nothing contradicts it
@@ -216,16 +217,43 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
     """Which change to the service is the cause. What a change did comes first: it must be able to produce the kind of failure that the service's
     own new errors show, and be the only change near the trouble that is. Shared words only add to that, never decide alone (report 4: a harmless
     deploy sharing the error's words was blamed, a guilty one in other words was missed). Time alone names nothing when NAME_BY_TIME is off."""
-    from .mechanism import failures, fit
+    from .mechanism import echoed, failures, fit
+    from .words import bond
+    after = lambda c: seconds(str(c["at"])) > onset + AFTER_SKEW
+    if AFTER_ONSET:  # review F1: a repair made after the trouble began is the answer to it, not its cause; it is listed, never named
+        touching = [c for c in touching if not (after(c) and REMEDY.search(str(c.get("summary") or "")))]
+    found, how = _which_change(touching, errors, onset)
+    if found is not None and AFTER_ONSET and after(found):  # recorded after the start: its clock may be off, but that is not shown, so never sure
+        how = f"recorded {(seconds(str(found['at'])) - onset) / 60:.0f} minutes after the trouble began there, so only if its recorded time is wrong; {how}"
+    return found, how
+
+
+RIVAL_UPGRADE = True
+AFTER_ONSET = True
+AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
+REMEDY = re.compile(r"\b(fix\w*|hotfix\w*|revert\w*|roll ?back\w*|restor\w*|mitigat\w*|workaround|undo\w*|recover\w*|patch\w*|"
+                    r"(rais|increas|lift|shorten|reduc|lower)\w* .{0,40}\b(after|because of|due to)\b)", re.I)
+
+
+def _which_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
+    from .mechanism import echoed, failures, fit
     from .words import bond
     if errors:
         if not BY_MECHANISM:
             return _by_words(touching, errors)
+        if BY_VALUE:  # report 5: a value the change brought in, repeated by the errors, outweighs any title
+            echo = [(c, v) for c in touching if (v := echoed(c, errors))]
+            if len(echo) == 1:
+                c, v = echo[0]
+                return c, f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
         kinds = failures(errors)
         if not kinds:
             return None, ""
         scored = [(fit(c, kinds), c) for c in touching]
         able = [c for f, c in scored if f == 2]
+        broad = [c for f, c in scored if f == 1 and onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + AFTER_SKEW]
+        if able and broad and RIVAL_UPGRADE:  # review F2: an upgrade or migration near the trouble could do anything: a rival, so both are listed
+            return None, ""
         if len(able) > 1:  # two changes that could both do it: the place is named, the changes are listed to check
             near = [c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE]
             able = near if len(near) == 1 else []

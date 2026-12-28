@@ -16,6 +16,7 @@ CLOCK_SKEW_S = 120
 _WRITES = re.compile(r"\b(truncate|delete from|drop table|overwrote|overwrite|insert into|reloaded|replaced)\b", re.I)
 
 
+REPORT_RUN = True  # report 5: judge a late edit against the last run of the job that wrote the number, not only its own job's
 TIME_WHEN_CHANGED = True  # report 4: when today's data no longer gives the published number, the recorded time is not overruled
 
 
@@ -108,22 +109,27 @@ class Trial:
         was in place and its recorded time is wrong. Otherwise the two records disagree: a conflict to report, never a clearing."""
         if s.kind != "change" or s.target not in self.b.jobs:
             return None
+        said = None
         runs = [r for r in self.case.day_runs if r["job"] == s.target and r["status"] in ("SUCCESS", "FAILED")]
-        if not runs or any(not r.get("start") for r in runs):
+        before_alert = [r for r in runs if r.get("start") and r["start"] <= fired]
+        if runs and before_alert and all(r.get("start") for r in runs) and not any(r["start"] >= s.at for r in before_alert):
+            said = f"made at {s.at}, after {s.target} last ran at {max(r['start'] for r in before_alert)}, with no later run recorded before the alert"
+        report = self.case.node  # report 5: whatever job it changed, an edit after the last run of the job that wrote the number cannot have made that number
+        wrote = [r for r in self.case.day_runs if r["job"] == report and r.get("start") and r["start"] <= fired and r["status"] in ("SUCCESS", "FAILED")]
+        if said is None and REPORT_RUN and wrote and s.at > max(r["start"] for r in wrote):
+            said = f"made at {s.at}, after {report}, which wrote the published number, last ran at {max(r['start'] for r in wrote)}"
+        if said is None:
             return None
-        before_alert = [r for r in runs if r["start"] <= fired]
-        if not before_alert or any(r["start"] >= s.at for r in before_alert):
-            return None
-        last = max(r["start"] for r in before_alert)
-        said = f"made at {s.at}, after {s.target} last ran at {last}, with no later run recorded before the alert"
         in_place = self._in_place(s)
         if in_place is False:
             return CLEARED, f"{said}; with it undone the query gives the published number, so it was not in place when the number was made"
         if in_place is True:
             return SUPPORTS, f"{said}; but only the query with it in place gives the published number, so it was in place and its recorded time is wrong"
-        if in_place == "changed" and TIME_WHEN_CHANGED:  # neither version gives the published number: the data is not as it was at the run, so a rebuild proves nothing and the recorded time stands
-            return CLEARED, f"{said}; neither version of the query gives the published number from today's data, so the data has changed since the run and cannot overrule the recorded time"
-        return None  # the data cannot tell which record is wrong: the recorded time alone decides nothing
+        if TIME_WHEN_CHANGED:  # review F4: time says after the run, and the data can't say otherwise: a conflict to report; it is neither cleared nor ever certain
+            why = ("neither version of the query gives the published number from today's data, so the data has changed since the run"
+                   if in_place == "changed" else "the data can't tell whether it was in place")
+            self.case.time_conflict[s.id] = f"{said}; {why}: its recorded time and the data are in conflict, so it can't be certain"
+        return None
 
     def _in_place(self, s: Suspect) -> bool | str | None:
         """Which version of the query made the published number: True with the edit, False without it, None when the data cannot tell."""

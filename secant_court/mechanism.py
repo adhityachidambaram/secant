@@ -38,7 +38,10 @@ ACTS: list[tuple[re.Pattern, set[str]]] = [
 # what cannot make a running service fail: words, looks, records about the system, checks that run elsewhere
 INERT = re.compile(r"\b(dashboard\w*|panel\w*|chart\w*|graph\w*|doc\w*|readme|runbook\w*|comment\w*|typo\w*|copy|wording|translat\w*|footer|banner|text|"
                    r"lint\w*|test\w*|ci\b|pipeline badge|changelog|log (level|format|retention|message\w*|lines?)|logging|retention|metric names?|label\w* on metrics|"
-                   r"trac(e|es|ing) sampl\w*|annotation\w*|alert\w*|monitor\w*|paging|on.?call|owner\w*|codeowners|description\w*)\b", re.I)
+                   r"trac(e|es|ing) sampl\w*|annotat\w*|board\w*|alert\w*|monitor\w*|paging|on.?call|owner\w*|codeowners|description\w*)\b", re.I)
+_TOOLING = re.compile(r"\b(lint\w*|test\w*|ci\b|docs?\b|documentation|readme|changelog|formatter|pre-?commit)\b", re.I)  # tools that never run in production
+
+
 def failures(lines: list[str]) -> set[str]:
     """The kinds of failure that a service's own error lines show."""
     return {k for line in lines for k, p in FAILURES.items() if p.search(line)}
@@ -53,10 +56,15 @@ def acts(change: dict) -> set[str] | None:
     for part in _PARTS.split(str(change.get("summary") or "")):
         if not part.strip():
             continue
-        if INERT.search(part):
+        hits = sorted((h.start(), h.end(), i) for i, (p, _) in enumerate(ACTS) for h in p.finditer(part))
+        # review F7: an inert word that only qualifies what follows ("text column", "test provider") does not make the part inert, and a part that
+        # opens by doing something to what runs ("Parse ...", "Upgrade ...") acts whatever it names after
+        start = len(part) - len(part.lstrip())
+        lone = [m for m in INERT.finditer(part) if m.start() == start or not any(0 <= h[0] - m.end() <= 1 for h in hits)]  # an opening inert word is the verb: "Graph ..."
+        opens = bool(hits) and hits[0][0] == start and (ACTS[hits[0][2]][1] != {ANY} or not _TOOLING.search(part))
+        if lone and not opens:
             inert = True
             continue
-        hits = sorted((h.start(), h.end(), i) for i, (p, _) in enumerate(ACTS) for h in p.finditer(part))
         # in a compound such as "database password" or "session cache", the last word says what was changed: the earlier one only says whose
         kept = [h for j, h in enumerate(hits) if not any(o[0] > h[0] and 0 <= o[0] - h[1] <= 1 and o[2] != h[2] for o in hits[j + 1:])]
         for _, _, i in kept:
@@ -67,10 +75,42 @@ def acts(change: dict) -> set[str] | None:
 _PARTS = re.compile(r"\s+and\s+|;|,\s+(?=[a-z]+ )|\s+then\s+", re.I)
 
 
+_TOKEN = re.compile(r"[A-Za-z_][\w.\-]*[A-Za-z0-9]|\d+(?:\.\d+)?\s*(?:ms|s|m|h|mb|gb|kb|%)?", re.I)
+_COMMON = {"true", "false", "none", "null", "yes", "no", "on", "off", "the", "and", "for", "with", "from", "to", "of", "in", "a", "an", "is"}
+
+
+def recorded(change: dict) -> tuple[str, str]:
+    """What the change recorded as changed: the old and new text (before and after, or the two sides of its diff)."""
+    return str(change.get("before") or ""), str(change.get("after") or "")
+
+
+def keys(change: dict) -> str:
+    """The names of the settings or fields the change recorded, as words: the strongest description of what it did."""
+    old, new = recorded(change)
+    names = re.findall(r"([A-Za-z_][\w.\-]*)\s*[:=]", f"{old}\n{new}")
+    return " ".join(dict.fromkeys(n.replace("_", " ").replace(".", " ").replace("-", " ") for n in names))
+
+
+def echoed(change: dict, errors: list[str]) -> str | None:
+    """A value the change brought in (in its new side, not its old) that the errors repeat: the strongest tie between a change and errors."""
+    old, new = recorded(change)
+    if not new:
+        return None
+    was = {w.lower() for w in _TOKEN.findall(old)}
+    brought = [w for w in dict.fromkeys(_TOKEN.findall(new)) if w.lower() not in was and w.lower() not in _COMMON and len(w.strip()) >= 2]
+    text = "\n".join(errors).lower()
+    for w in brought:
+        if re.search(rf"(?<![\w.]){re.escape(w.strip().lower())}(?![\w])", text):
+            return w.strip()
+    return None
+
+
 def fit(change: dict, kinds: set[str]) -> int | None:
     """How well what the change did fits these kinds of failure: 2 when it does a specific thing that can produce them, 1 when it changes so much
     (an upgrade, a migration, a rewrite) that it could produce anything, 0 when it could not, None when its title does not say what it did."""
-    did = acts(change)
+    named = keys(change)
+    from_keys = acts(dict(summary=named)) if named else None
+    did = from_keys if from_keys is not None else acts(change)  # what it recorded as changed outweighs its title; the title speaks only when the keys say nothing
     if did is None:
         return None
     if did & kinds:

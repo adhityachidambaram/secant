@@ -199,6 +199,11 @@ _K8S = "[bcdfghjklmnpqrstvwxz2456789]"  # the letters Kubernetes uses in the has
 _K8S_POD = re.compile(rf"^(.+?)-{_K8S}{{6,10}}-{_K8S}{{5}}$")
 
 
+def _generated(suffix: str) -> bool:
+    """A suffix a machine gave: it holds a digit, or only the consonants Kubernetes draws from. A word such as "history" or "worker" is not one."""
+    return any(ch.isdigit() for ch in suffix) or re.fullmatch(rf"{_K8S}+(-{_K8S}+)?", suffix) is not None
+
+
 def pod_names(names: Iterable[str], services: set[str]) -> dict[str, str]:
     """Which names are pods of a service, and of which. A name is read as a pod when what is left after its suffix is a service the requests
     know, or when it has the exact shape Kubernetes gives a pod (checkout-7c9d8f6b5c-x2k9p) and a second pod of the same service is seen too."""
@@ -208,7 +213,7 @@ def pod_names(names: Iterable[str], services: set[str]) -> dict[str, str]:
     out: dict[str, str] = {}
     for n in names - services:
         m = _POD.match(n)
-        if m and m.group(1) in services:
+        if m and m.group(1) in services and _generated(n[len(m.group(1)) + 1:]):  # review F5: "order-history" is a service of its own, not a copy of "order"
             out[n] = m.group(1)
         elif n in shaped and (shaped[n] in services or copies[shaped[n]] >= 2):
             out[n] = shaped[n]

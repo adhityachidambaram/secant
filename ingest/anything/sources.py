@@ -230,10 +230,33 @@ def _tar_entries(name: str, content: bytes, found: Found, kind: str) -> list[tup
 _ANSWER = re.compile(r"^(expected|answers?|answer[_-]?key|ground[_-]?truth|truth|labels?|solution|.*\.key)(\.[a-z0-9]+)*\.(json|ya?ml|csv|txt|md)$", re.I)
 
 
+_ANSWER_KEYS = {"expect", "expected", "answer", "answers", "root_cause", "ground_truth", "truth", "correct", "solution", "verdict", "label", "labels", "cause", "services", "fault"}
+
+
+def _answers(content: bytes) -> bool:
+    """Review F6: a name is not enough. The file is an answer key only when it is one small document whose top level is mostly answer words
+    (expected, answer, root_cause...), with no list of timed records in it. A change list, an alert or a log saved under such a name is read."""
+    if len(content) > 200_000:
+        return False
+    try:
+        doc = json.loads(content)
+    except ValueError:
+        try:
+            doc = yaml.safe_load(content)
+        except yaml.YAMLError:
+            return False
+    if not isinstance(doc, dict) or not doc:
+        return False
+    keys = {str(k).lower() for k in doc}
+    timed = any(isinstance(v, list) and v and isinstance(v[0], dict) and any(str(k).lower() in ("at", "time", "ts", "timestamp", "start", "fired_at") for k in v[0]) for v in doc.values())
+    strong = {"expect", "expected", "ground_truth", "root_cause", "answer", "answers", "correct", "truth"}
+    return not timed and (bool(keys & strong) or (bool(keys & _ANSWER_KEYS) and len(keys & _ANSWER_KEYS) * 3 >= len(keys)))
+
+
 def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
     """Read one file by what it holds, and say in the manifest what became of it."""
     place, size = PurePosixPath(_inner(name)), len(content)
-    if _ANSWER.search(place.name):  # a test's answer or a label lying in the folder is what someone expects, not what happened
+    if _ANSWER.search(place.name) and _answers(content):  # a test's answer lying in the folder is what someone expects, not what happened
         found.mark(name, IRRELEVANT, "answer key", "its name says it holds an expected answer or labels, which are not evidence; it was not read", bytes=size)
         found.not_read.append(f"{name}: an answer or label file, not evidence")
         return

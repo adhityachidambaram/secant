@@ -120,7 +120,18 @@ def _hold_court(case: Case) -> dict:
         _real_business(case, pkg, odd)
     elif closing := observe.nothing_left(case):
         _dismiss(case, pkg, closing)
+    if case.ledger_strong and pkg.get("verdict") != "FALSE_ALARM" and not any(s.says("T5") == SUPPORTS for s in case.suspects.values()):
+        _cannot_tell(case, pkg)  # nothing undone on a copy brings the report to the ledger, and the ledger may be unfinished: which is wrong is open
     return pkg
+
+
+def _cannot_tell(case: Case, pkg: dict) -> None:
+    """Report and ledger disagree and the evidence does not settle which is wrong. Not "no incident", and no cause."""
+    claims.taint(case.b.evidence)
+    pkg.update(no_cause(), outcome="REPORT_AND_LEDGER_DISAGREE", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.3,
+               severity=dict(level="UNKNOWN", reason=case.ledger_doubt), next_checks=["check that the ledger for the day is complete; then run this again"],
+               why=f"Report and ledger disagree, and I can't tell which is wrong: {case.ledger_doubt}")
+    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
 
 
 def along_the_calls(order: list[str], root: str | None, edges: list[tuple[str, str, int]]) -> list[str]:

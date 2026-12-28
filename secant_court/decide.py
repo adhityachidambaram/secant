@@ -140,6 +140,10 @@ def _cap(case: Case, finding: Finding) -> None:
         finding.missing.append(f"{MECHANISM}: a model, not matching evidence, tied this change to the error")
     if root and _only_an_unusual_day(case, root):
         finding.cap(BELOW_MEDIUM, "without a ledger, a table that looks different from other days can be real business")
+    if root and root.id in case.time_conflict:
+        finding.cap(BELOW_MEDIUM, case.time_conflict[root.id])
+    if root and case.ledger_doubt:
+        finding.cap(BELOW_MEDIUM, case.ledger_doubt)
     if any(not m.startswith((LEDGER, MECHANISM, REACH)) for m in finding.missing):
         finding.cap(BELOW_MEDIUM, "a whole evidence source is missing")
     elif any(m.startswith(LEDGER) for m in finding.missing):
