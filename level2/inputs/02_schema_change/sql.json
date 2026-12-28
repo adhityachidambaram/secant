@@ -1,0 +1,3 @@
+{
+ "kite_delta_65": "SELECT s.quartz_aurora_45 AS quartz_aurora_45, ROUND(SUM(s.zenith_quartz_75 * r.ember_zenith_75 * (1 + COALESCE(f.falcon_summit_20, 0) / 100.0)), 2) AS lumen_vector_96\nFROM nimbus_summit_90 s\nLEFT JOIN aurora_cobalt_27 d ON s.orbit_lumen_18 = d.orbit_lumen_18\nLEFT JOIN lumen_ember_69 f ON f.atlas_cargo_50 = s.atlas_cargo_50 AND f.quartz_aurora_45 = s.quartz_aurora_45\nJOIN onyx_vector_44 r ON r.atlas_cargo_50 = s.atlas_cargo_50\nGROUP BY 1"
+}

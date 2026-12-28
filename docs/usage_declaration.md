@@ -1,4 +1,25 @@
-# Usage and reproducibility
+# Level 2 usage declaration
+
+The [20-case run](../level2/results.json) used engine `b0da0da966ed33b8`, Python 3.12.14 and DuckDB 1.5.6. The command launched a fresh Python process for each case and left the external model credential unset. Gemini 2.5 Flash was the configured option. The run used deterministic investigation, no external model or service, zero model calls and zero tokens. Model names in usage.json describe configuration.
+
+| Measurement | Recorded value |
+|---|---:|
+| Total investigation time across 20 cases | 34.83 s |
+| Median investigation time | 1.72 s |
+| Slowest investigation | 2.33 s |
+| Aggregate process CPU time | 31.42 s |
+| Highest process peak resident memory | 164.28 MiB |
+| Agent tool calls | 92 |
+| Court tool calls | 997 |
+
+Agent tool calls count proxied requests. Court tool calls count internal evidence reads, queries and replays during diagnosis. The two counters have different scopes. The timings exclude scenario generation, environment setup and report rendering. Other tests ran on the same host, so timing can vary. The three additional paired investigations are recorded separately in each `level2/paired/*/report/usage.json`.
+
+Codex assisted with implementation, test design and documentation in this revision. Development assistant usage is separate from incident runtime. Development token counts are unavailable.
+
+## Original suite and development disclosures
+
+The following measurements refer to an earlier build and the original sample outputs.
+
 
 Written by `python scripts/usage_declaration.py` from `outputs/`, after `python -m agent.run_suite`.
 

@@ -1,0 +1,84 @@
+{
+ "cobalt_vector_75": {
+  "inputs": [],
+  "outputs": [
+   "relay_summit_62"
+  ],
+  "region": "asia-south2",
+  "account": "sa-quartz_relay_43",
+  "api": "api.cobalt-summit-51.partner"
+ },
+ "orbit_falcon_16": {
+  "inputs": [],
+  "outputs": [
+   "falcon_orbit_95"
+  ],
+  "region": "us-central1",
+  "account": "sa-quartz_relay_43",
+  "api": null
+ },
+ "atlas_falcon_42": {
+  "inputs": [],
+  "outputs": [
+   "summit_kite_28"
+  ],
+  "region": "asia-south2",
+  "account": "sa-quartz_relay_43",
+  "api": null
+ },
+ "zenith_aurora_82": {
+  "inputs": [],
+  "outputs": [
+   "summit_cargo_25"
+  ],
+  "region": "asia-south2",
+  "account": "sa-quartz_relay_43",
+  "api": null
+ },
+ "relay_atlas_37": {
+  "inputs": [
+   "relay_summit_62",
+   "summit_kite_28",
+   "falcon_orbit_95",
+   "summit_cargo_25"
+  ],
+  "outputs": [
+   "zenith_delta_32"
+  ],
+  "region": "asia-south2",
+  "account": "sa-atlas_vector_55",
+  "api": null
+ },
+ "pioneer_kite_26": {
+  "inputs": [
+   "zenith_delta_32"
+  ],
+  "outputs": [
+   "dashboard:billed_total"
+  ],
+  "region": "asia-south2",
+  "account": "sa-quartz_relay_43",
+  "api": null,
+  "deadline": "02:15"
+ },
+ "nimbus_lumen_93": {
+  "inputs": [],
+  "outputs": [
+   "lumen_onyx_98_returns"
+  ],
+  "region": "us-central1",
+  "account": "sa-quartz_relay_43",
+  "api": "api.cobalt-summit-51.partner"
+ },
+ "onyx_delta_18": {
+  "inputs": [
+   "summit_kite_28"
+  ],
+  "outputs": [
+   "harbor_pioneer_17_fleet"
+  ],
+  "region": "asia-south2",
+  "account": "sa-atlas_vector_55",
+  "api": null
+ }
+}

@@ -1,0 +1,4 @@
+{
+ "delta_falcon_46": "SELECT o.kite_zenith_67 AS kite_zenith_67, o.quartz_onyx_32 AS quartz_onyx_32, o.atlas_kite_43 AS atlas_kite_43, o.cobalt_aurora_50 AS cobalt_aurora_50,\n  o.cobalt_quartz_88 AS cobalt_quartz_88,\n  o.cobalt_relay_98 AS cobalt_relay_98,\n  o.lumen_relay_58 AS lumen_relay_58\nFROM nimbus_aurora_16 o\nWHERE o.quartz_lotus_21 = 'paid'\n-- Document the cobalt_relay_98 column (0)",
+ "quartz_kite_39": "SELECT c.quartz_onyx_32 AS quartz_onyx_32, ROUND(SUM(\n  c.cobalt_quartz_88\n  - c.cobalt_relay_98\n  + c.lumen_relay_58 * 1.25\n  + c.cobalt_quartz_88 * f.harbor_vector_70 / 100.0\n), 2) AS kite_harbor_63\nFROM vector_aurora_61 c\nJOIN aurora_aurora_73 s ON s.atlas_kite_43 = c.atlas_kite_43\nJOIN harbor_pioneer_21 f ON f.cobalt_aurora_50 = c.cobalt_aurora_50\nWHERE s.onyx_quartz_85\nGROUP BY 1"
+}

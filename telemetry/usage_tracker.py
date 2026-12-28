@@ -16,6 +16,7 @@ class UsageTracker:
         reset_usage(self._limits["max_tokens_total"])
         provider, model_id = resolved_model()  # one model setting: config, overridden only by SECANT_* env vars
         self._start = time.monotonic()
+        self._cpu_start = time.process_time()
         prompt_hashes: dict[str, str] = {}
         for name in PROMPTS_SENT:
             prompt_hashes[f"{name}.md"] = hashlib.sha256((PROMPTS_DIR / f"{name}.md").read_bytes()).hexdigest()[:16]
@@ -47,4 +48,12 @@ class UsageTracker:
     def finalize(self) -> UsageMetrics:
         self.metrics.total_tokens, self.metrics.llm_calls_answered = usage()
         self.metrics.wall_clock_seconds = round(time.monotonic() - self._start, 4)
+        self.metrics.process_cpu_seconds = round(time.process_time() - self._cpu_start, 4)
+        try:
+            import resource
+            import sys
+            rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            self.metrics.process_peak_rss_mib = round(rss / (1024 ** 2 if sys.platform == "darwin" else 1024), 2)
+        except ImportError:
+            pass
         return self.metrics

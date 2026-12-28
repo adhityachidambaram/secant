@@ -23,6 +23,7 @@ from harness.replay import step_digest
 from schemas.approval_package import ApprovalPackage, ConfidenceBand, DiagnosisResult, ObserveResult, RemediationRecommendation
 from schemas.incident_bundle import IncidentBundle
 from schemas.reasoning_trace import ReasoningTrace, TraceStep
+from secant_court.books import BOOKS
 from secant_court.say import listed, name
 from telemetry.usage_tracker import UsageTracker
 from tools.connectors import CONNECTOR_REGISTRY
@@ -45,7 +46,7 @@ def chosen_remedy(court_remedy: RemediationRecommendation | None, template: Reme
         return court_remedy
     if template is None:
         return None
-    return template.model_copy(update={"only_if": " ".join([court_remedy.proposed_change, *court_remedy.validation_plan]).strip()})
+    return template.model_copy(update={"target_file": None, "target_repo": None, "only_if": " ".join([court_remedy.proposed_change, *court_remedy.validation_plan]).strip()})
 
 
 def run_secant(bundle: IncidentBundle, listen: Listener | None = None, level: int | None = None) -> tuple[ApprovalPackage, ReasoningTrace, AgentState]:
@@ -62,16 +63,27 @@ def run_secant(bundle: IncidentBundle, listen: Listener | None = None, level: in
     diagnosis = run_diagnose(state) if state.observe.is_false_alarm else _investigate(state, box, budgets["max_loopbacks"])
     hearing = hold_court(bundle, redactor, listen, level, quiet=state.observe.is_false_alarm)
     _record_hearing(state, hearing)
+    tracker.metrics.court_tool_calls = (hearing.summary.get("usage") or {}).get("tool_calls", 0)
     diagnosis = merge_court(diagnosis, hearing.summary, state.observe.is_false_alarm)
+    initial_class = state.observe.failure_class
     state.observe = merge_observation(state.observe, hearing.summary)
+    if initial_class != state.observe.failure_class:
+        state.note("diagnose", "reclassified", state.observe.rationale)
     if unread:
         diagnosis = diagnosis.model_copy(update={"missing_evidence": [*diagnosis.missing_evidence, f"bundle fields not understood: {', '.join(unread)}"]})
 
     package = build_approval_package(state, diagnosis, redactor)
     remedy = chosen_remedy(hearing.remedy, package.remediation_recommendation)
+    if remedy and remedy.only_if and not remedy.steps:
+        remedy = remedy.model_copy(update={
+            "proposed_change": "[NOT EXECUTED] Request more evidence before selecting a change.",
+            "validation_plan": [remedy.only_if],
+            "risks": ["An unverified change could conceal the original fault."],
+            "rollback_plan": "No change proposed.",
+        })
     package = package.model_copy(update=dict(
         court=hearing.summary, remediation_recommendation=remedy, scope_level=level, evidence_digest=evidence_digest(state.evidence_store),
-        justification=justification(diagnosis, remedy), tool_calls=dict(total=tracker.metrics.total_tool_calls, blocked=tracker.metrics.blocked_tool_calls)))
+        justification=justification(diagnosis, remedy, hearing.summary), tool_calls=dict(total=tracker.metrics.total_tool_calls, blocked=tracker.metrics.blocked_tool_calls)))
     package = package.model_copy(update={"plan_hash": plan_hash_of(package)})
     state.note("gate", f"halted:{package.gate_status.value}")
     chain_steps(state.steps)
@@ -192,8 +204,13 @@ def merge_observation(seen: ObserveResult, court: dict) -> ObserveResult:
     measured = court.get("severity") or {}
     level = max(seen.severity, _SEVERITY.get(measured.get("level"), "INFO"), key=_SEVERITY_ORDER.index)
     group = next((g for g in court.get("alert_groups") or [] if seen.grouped_alert_ids[0] in g), seen.grouped_alert_ids)
-    return seen.model_copy(update=dict(is_false_alarm=False, severity=level, grouped_alert_ids=group, first_affected_component=court.get("first_affected") or seen.first_affected_component,
-                                       rationale=f"{seen.rationale} Measured: {measured.get('reason', 'not sized')}."))
+    # Preserve the initial routing decision in the trace and explain any revision.
+    book = BOOKS.for_domain(court.get("domain"))
+    settled = court.get("root") and court.get("band") in ("HIGH", "MEDIUM") and court.get("verdict") in ("ROOT_CAUSE", "LIKELY_CAUSE")
+    final = book.file.removesuffix(".yaml") if book and settled else seen.failure_class
+    revision = f" Revised to {final} after testing {court['root']}." if final != seen.failure_class else ""
+    return seen.model_copy(update=dict(is_false_alarm=False, failure_class=final, severity=level, grouped_alert_ids=group, first_affected_component=court.get("first_affected") or seen.first_affected_component,
+                                       rationale=f"{seen.rationale}{revision} Measured: {measured.get('reason', 'not sized')}."))
 
 
 def chain_steps(steps: list[TraceStep]) -> None:

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "c1-729",
+  "at": "2026-12-20T08:00:00",
+  "kind": "sql",
+  "target": "delta_falcon_46",
+  "summary": "Comment only: Explain a for new joiners",
+  "before": "SELECT o.kite_zenith_67 AS kite_zenith_67, o.quartz_onyx_32 AS quartz_onyx_32, o.atlas_kite_43 AS atlas_kite_43, o.cobalt_aurora_50 AS cobalt_aurora_50,\n  o.cobalt_quartz_88 AS cobalt_quartz_88,\n  o.cobalt_relay_98 AS cobalt_relay_98,\n  o.lumen_relay_58 AS lumen_relay_58\nFROM nimbus_aurora_16 o\nWHERE o.quartz_lotus_21 = 'paid'",
+  "after": "-- Document the cobalt_relay_98 column (0)\nSELECT o.kite_zenith_67 AS kite_zenith_67, o.quartz_onyx_32 AS quartz_onyx_32, o.atlas_kite_43 AS atlas_kite_43, o.cobalt_aurora_50 AS cobalt_aurora_50,\n  o.cobalt_quartz_88 AS cobalt_quartz_88,\n  o.cobalt_relay_98 AS cobalt_relay_98,\n  o.lumen_relay_58 AS lumen_relay_58\nFROM nimbus_aurora_16 o\nWHERE o.quartz_lotus_21 = 'paid'",
+  "file": "models/delta_falcon_46.sql"
+ },
+ {
+  "id": "c2-962",
+  "at": "2026-12-20T12:20:00",
+  "kind": "sql",
+  "target": "delta_falcon_46",
+  "summary": "Broaden the state filter",
+  "before": "-- Document the cobalt_relay_98 column (0)\nSELECT o.kite_zenith_67 AS kite_zenith_67, o.quartz_onyx_32 AS quartz_onyx_32, o.atlas_kite_43 AS atlas_kite_43, o.cobalt_aurora_50 AS cobalt_aurora_50,\n  o.cobalt_quartz_88 AS cobalt_quartz_88,\n  o.cobalt_relay_98 AS cobalt_relay_98,\n  o.lumen_relay_58 AS lumen_relay_58\nFROM nimbus_aurora_16 o\nWHERE o.quartz_lotus_21 = 'paid'",
+  "after": "-- Document the cobalt_relay_98 column (0)\nSELECT o.kite_zenith_67 AS kite_zenith_67, o.quartz_onyx_32 AS quartz_onyx_32, o.atlas_kite_43 AS atlas_kite_43, o.cobalt_aurora_50 AS cobalt_aurora_50,\n  o.cobalt_quartz_88 AS cobalt_quartz_88,\n  o.cobalt_relay_98 AS cobalt_relay_98,\n  o.lumen_relay_58 AS lumen_relay_58\nFROM nimbus_aurora_16 o\nWHERE o.quartz_lotus_21 IN ('paid', 'refunded')",
+  "file": "models/delta_falcon_46.sql"
+ },
+ {
+  "id": "c3-144",
+  "at": "2026-12-20T16:40:00",
+  "kind": "sql",
+  "target": "quartz_kite_39",
+  "summary": "New regional tax rate from today",
+  "before": "SELECT c.quartz_onyx_32 AS quartz_onyx_32, ROUND(SUM(\n  c.cobalt_quartz_88\n  - c.cobalt_relay_98\n  + c.lumen_relay_58\n  + c.cobalt_quartz_88 * f.harbor_vector_70 / 100.0\n), 2) AS kite_harbor_63\nFROM vector_aurora_61 c\nJOIN aurora_aurora_73 s ON s.atlas_kite_43 = c.atlas_kite_43\nJOIN harbor_pioneer_21 f ON f.cobalt_aurora_50 = c.cobalt_aurora_50\nWHERE s.onyx_quartz_85\nGROUP BY 1",
+  "after": "SELECT c.quartz_onyx_32 AS quartz_onyx_32, ROUND(SUM(\n  c.cobalt_quartz_88\n  - c.cobalt_relay_98\n  + c.lumen_relay_58 * 1.25\n  + c.cobalt_quartz_88 * f.harbor_vector_70 / 100.0\n), 2) AS kite_harbor_63\nFROM vector_aurora_61 c\nJOIN aurora_aurora_73 s ON s.atlas_kite_43 = c.atlas_kite_43\nJOIN harbor_pioneer_21 f ON f.cobalt_aurora_50 = c.cobalt_aurora_50\nWHERE s.onyx_quartz_85\nGROUP BY 1",
+  "file": "models/quartz_kite_39.sql"
+ },
+ {
+  "id": "c4-152",
+  "at": "2026-12-20T12:05:00",
+  "kind": "config",
+  "target": "cargo_kite_10",
+  "summary": "Dashboard cache ttl 300 -> 600",
+  "before": "300",
+  "after": "600"
+ },
+ {
+  "id": "c5-116",
+  "at": "2026-12-20T15:40:00",
+  "kind": "deploy",
+  "target": "zenith_cargo_60",
+  "summary": "Bump the logging library"
+ }
+]

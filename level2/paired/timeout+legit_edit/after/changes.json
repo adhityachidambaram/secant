@@ -1,0 +1,47 @@
+[
+ {
+  "id": "c1-648",
+  "at": "2026-12-20T08:00:00",
+  "kind": "sql",
+  "target": "relay_nimbus_35",
+  "summary": "Winter discount ends, member discount stays",
+  "before": "SELECT c.onyx_aurora_96 AS onyx_aurora_96, ROUND(SUM(\n  c.nimbus_lumen_89\n  - c.onyx_lotus_85\n  + c.pioneer_relay_81\n  + c.nimbus_lumen_89 * f.atlas_zenith_57 / 100.0\n), 2) AS orbit_lotus_21\nFROM pioneer_lumen_61 c\nJOIN summit_nimbus_35 s ON s.cobalt_delta_13 = c.cobalt_delta_13\nJOIN delta_quartz_29 f ON f.ember_harbor_73 = c.ember_harbor_73\nWHERE s.falcon_quartz_52\nGROUP BY 1",
+  "after": "SELECT c.onyx_aurora_96 AS onyx_aurora_96, ROUND(SUM(\n  c.nimbus_lumen_89\n  - c.onyx_lotus_85 * 0.4\n  + c.pioneer_relay_81\n  + c.nimbus_lumen_89 * f.atlas_zenith_57 / 100.0\n), 2) AS orbit_lotus_21\nFROM pioneer_lumen_61 c\nJOIN summit_nimbus_35 s ON s.cobalt_delta_13 = c.cobalt_delta_13\nJOIN delta_quartz_29 f ON f.ember_harbor_73 = c.ember_harbor_73\nWHERE s.falcon_quartz_52\nGROUP BY 1",
+  "file": "models/relay_nimbus_35.sql"
+ },
+ {
+  "id": "c2-895",
+  "at": "2026-12-20T14:30:00",
+  "kind": "sql",
+  "target": "cobalt_atlas_58",
+  "summary": "Comment only: Explain a for new joiners",
+  "before": "SELECT o.atlas_cobalt_95 AS atlas_cobalt_95, o.onyx_aurora_96 AS onyx_aurora_96, o.cobalt_delta_13 AS cobalt_delta_13, o.ember_harbor_73 AS ember_harbor_73,\n  o.nimbus_lumen_89 AS nimbus_lumen_89,\n  o.onyx_lotus_85 AS onyx_lotus_85,\n  o.pioneer_relay_81 AS pioneer_relay_81\nFROM delta_quartz_55 o\nWHERE o.harbor_vector_16 = 'paid'",
+  "after": "-- Note the owner of nimbus_lumen_89 (1)\nSELECT o.atlas_cobalt_95 AS atlas_cobalt_95, o.onyx_aurora_96 AS onyx_aurora_96, o.cobalt_delta_13 AS cobalt_delta_13, o.ember_harbor_73 AS ember_harbor_73,\n  o.nimbus_lumen_89 AS nimbus_lumen_89,\n  o.onyx_lotus_85 AS onyx_lotus_85,\n  o.pioneer_relay_81 AS pioneer_relay_81\nFROM delta_quartz_55 o\nWHERE o.harbor_vector_16 = 'paid'",
+  "file": "models/cobalt_atlas_58.sql"
+ },
+ {
+  "id": "c3-710",
+  "at": "2026-12-20T20:15:00",
+  "kind": "config",
+  "target": "nimbus_vector_11",
+  "summary": "timeout_seconds 900 -> 120",
+  "before": "900",
+  "after": "120"
+ },
+ {
+  "id": "c4-641",
+  "at": "2026-12-20T12:05:00",
+  "kind": "config",
+  "target": "harbor_quartz_72",
+  "summary": "Dashboard cache ttl 300 -> 600",
+  "before": "300",
+  "after": "600"
+ },
+ {
+  "id": "c5-364",
+  "at": "2026-12-20T15:40:00",
+  "kind": "deploy",
+  "target": "lotus_zenith_22",
+  "summary": "Bump the logging library"
+ }
+]

@@ -11,6 +11,7 @@ from typing import Any
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from agent.gate import replay_obstacle
 from report import words
 from report.words import Names
 from schemas.approval_package import ApprovalPackage
@@ -36,7 +37,7 @@ def render_approval_html(package: ApprovalPackage, evidence: dict[str, EvidenceR
     claims = _claims(package, court, names, records)
     cited = {i for c in claims for i in c["cited"]} | {(court["suspects"].get(c) or {}).get("evidence") for c in court.get("causes") or []}
     return env.get_template("approval_package.html").render(
-        package=package, court=court, title=_title(package, court, names), calm=court.get("verdict") == "FALSE_ALARM", opening=_opening(package, court, names),
+        obstacle=replay_obstacle(package), package=package, court=court, title=_title(package, court, names), calm=court.get("verdict") == "FALSE_ALARM", opening=_opening(package, court, names),
         ruler=_ruler(court, names), events=_timeline(court, names), names_shown=SHOWN["names"], suspects=_folded(_suspects(court, names), "suspects"), claims=claims, gaps=_gaps(package, court, names),
         evidence=_folded(records, "evidence", lambda r: r["id"] not in cited), evidence_ids={r["id"] for r in records}, say=names.say, names=names, words=words, token=token, decisions=decisions or [],
         script=script, style=style, script_hash=script_hash, style_hash=style_hash)

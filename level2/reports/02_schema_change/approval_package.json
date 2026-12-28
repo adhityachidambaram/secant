@@ -1,0 +1,608 @@
+{
+  "package_id": "pkg-38792c4723c1",
+  "bundle_id": "02_schema_change",
+  "generated_at": "2026-12-28T14:15:18.289334Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-4206"
+    ],
+    "failure_class": "02_schema_contract_change",
+    "severity": "CRITICAL",
+    "first_affected_component": "kite_delta_65",
+    "rationale": "Classified as 02_schema_contract_change (playbook-vocabulary score 4.60) from signal 'freshness on dashboard:billed_total'. Measured: report missing for 2026-12-21; 1 failed or partial job; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 335976.49; kite_delta_65: Binder Error: Referenced column \"zenith_quartz_75\" not found in FROM clause",
+    "root_cause_summary": "Court: change c1-853 in contracts/nimbus_summit_90.sql: Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90",
+    "earliest_divergent_node": "nimbus_summit_90",
+    "causal_chain": [
+      "change:c1-853",
+      "nimbus_summit_90",
+      "lotus_vector_19"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'nimbus_summit_90'.",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream producer altered schema without contract version bump",
+        "check": "schema_fingerprint_changed",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check schema_fingerprint_changed"
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Downstream consumer query references deprecated column",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      },
+      "reported_minus_ledger": null
+    },
+    "target_repo": null,
+    "target_file": "contracts/nimbus_summit_90.sql",
+    "proposed_change": "Restore the nimbus_summit_90 contract from before c1-853, \"Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90\". Compare zenith_quartz_75 with zenith_quartz_75_kg and check both old and new consumers in staging.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c1-853",
+        "kind": "code",
+        "action": "Restore the nimbus_summit_90 contract from before c1-853, \"Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90\". Compare zenith_quartz_75 with zenith_quartz_75_kg and check both old and new consumers in staging.",
+        "reverse": "Restore the captured contract for nimbus_summit_90 with zenith_quartz_75_kg and rerun compatibility checks.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": "contracts/nimbus_summit_90.sql"
+      },
+      {
+        "cause": "change:c1-853",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cobalt_pioneer_24, kite_delta_65, lotus_vector_19.",
+        "reverse": "Restore the 2026-12-21 partitions for lotus_vector_19, kite_delta_65, cobalt_pioneer_24 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "LOW",
+      "score": 1,
+      "reasons": [
+        "The SLA was breached. Notify downstream owners before republishing."
+      ]
+    },
+    "replay": {
+      "method": "repaired rows, on the read-only copy",
+      "result": 335976.49,
+      "reference": 335976.49,
+      "gap_closed_pct": null,
+      "passes": true,
+      "why": null
+    },
+    "risks": [
+      "Planned rebuild scope: kite_delta_65, lotus_vector_19 and dashboard:billed_total.",
+      "The SLA was breached. Notify downstream owners before republishing."
+    ],
+    "blast_radius": "kite_delta_65, lotus_vector_19, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 335,976.49.",
+      "kite_delta_65 ran again without an error.",
+      "nimbus_summit_90 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for lotus_vector_19, kite_delta_65, cobalt_pioneer_24 from the pre-change snapshot. Restore the captured contract for nimbus_summit_90 with zenith_quartz_75_kg and rerun compatibility checks. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_PASSWORD": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "lotus_vector_19",
+      "metric": "dashboard:billed_total",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-853",
+    "domain": "2 Schema or data-contract change",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.999,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 335976.49,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 1 failed or partial job; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      }
+    },
+    "injection_flags": [
+      "log 34 on cobalt_pioneer_24: instruction-like text ignored"
+    ],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "b0da0da966ed33b8",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.12.14",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "cobalt_pioneer_24",
+      "kite_delta_65",
+      "lotus_vector_19"
+    ],
+    "blast_radius": [
+      "kite_delta_65",
+      "lotus_vector_19",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cobalt_pioneer_24",
+      "kite_delta_65",
+      "lotus_vector_19"
+    ],
+    "causes": [
+      "change:c1-853"
+    ],
+    "first_affected": "kite_delta_65",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job kite_delta_65 stopped on 2026-12-21 with: Binder Error: Referenced column \"zenith_quartz_75\" not found in FROM clause [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "With nimbus_summit_90 as it was before the change, the report builds on the copy and says 335,976.49; the ledger says 335,976.49, which leaves 0.00 unexplained. [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-853 made at 2026-12-20T22:10:00 (Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 27,
+      "scan_queries": 12,
+      "bundle_files_read": 9,
+      "replays": 8,
+      "tool_calls": 48,
+      "duplicate_queries_skipped": 5,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-4206"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "nimbus_summit_90"
+      ],
+      "value": 335976.49,
+      "residual": 0.0,
+      "exact": true,
+      "support": {
+        "nimbus_summit_90": 1.0
+      },
+      "legitimate": {},
+      "amounts": {},
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "nimbus_summit_90",
+          "what": "nimbus_summit_90 as it was before the change",
+          "total": 335976.49,
+          "within_pct": 0.0,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "nimbus_summit_90"
+          ],
+          "total": 335976.49,
+          "belief": 0.9999
+        }
+      ]
+    },
+    "uncertainty_bits": 0.0,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 335,976.49.",
+        "day": "2026-12-21",
+        "tables": [
+          "atlas_atlas_76"
+        ],
+        "value": 335976.49,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "kite_delta_65 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "kite_delta_65"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "nimbus_summit_90 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "nimbus_summit_90"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "atlas_atlas_76"
+        ],
+        "values": {
+          "2026-12-18": 302040.36,
+          "2026-12-19": 345345.35,
+          "2026-12-20": 343752.91
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-853",
+      "summary": "Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90",
+      "file": "contracts/nimbus_summit_90.sql",
+      "commit": "7d27421f8f"
+    },
+    "suspects": {
+      "change:c1-853": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_pioneer_24",
+          "T3": "nimbus_summit_90: schema differs from earlier days",
+          "LINK": "the change names what the error on kite_delta_65 names",
+          "T5": "the build fails on the copy as it did on the platform; with nimbus_summit_90 as it was before the change, the total is 335,976.49 (ledger 335,976.49)"
+        },
+        "summary": "Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90",
+        "explained_by": null,
+        "p": 0.999,
+        "evidence": "E1",
+        "name": "Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90 (commit 7d27421f8f)",
+        "why": "The cause: the build fails on the copy as it did on the platform; with nimbus_summit_90 as it was before the change, the total is 335,976.49 (ledger 335,976.49)"
+      },
+      "change:c2-297": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Release 2.3.1 for fleet metrics (commit b63961fc03, quartz_nimbus_46)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-397": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "CLEARED",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened after the alert",
+          "T2": "on the path via lotus_vector_19",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.002,
+        "evidence": "E3",
+        "name": "Dashboard cache ttl 300 -> 600 (commit 197a8baf68, lotus_vector_19)",
+        "why": "Ruled out: happened after the alert"
+      },
+      "change:c4-614": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via delta_quartz_47",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E4",
+        "name": "max_retries 3 -> 5 (commit 3503cbc30a, delta_quartz_47)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "job:kite_delta_65": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T6": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_delta_65",
+          "T3": "atlas_atlas_76: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T6": "matches past incident INC-0301"
+        },
+        "summary": "failed: Binder Error: Referenced column \"zenith_quartz_75\" not found in FROM clause",
+        "explained_by": "change:c1-853",
+        "p": 0.024,
+        "evidence": "E5",
+        "name": "Job kite_delta_65",
+        "why": "A result of commit 7d27421f8f, not a cause of its own"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c4-614",
+        "what": "change c4-614: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T22:10:00",
+        "kind": "change",
+        "suspect": "change:c1-853",
+        "what": "change c1-853: Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c2-297",
+        "what": "change c2-297: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:17:00",
+        "kind": "failure",
+        "suspect": "job:kite_delta_65",
+        "what": "kite_delta_65 failed: Binder Error: Referenced column \"zenith_quartz_75\" not found in FROM clause"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-4206 fired on lotus_vector_19"
+      },
+      {
+        "at": "2026-12-21T03:05:00",
+        "kind": "change",
+        "suspect": "change:c3-397",
+        "what": "change c3-397: Dashboard cache ttl 300 -> 600"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-853",
+          "at": "2026-12-20T22:10:00",
+          "kind": "schema",
+          "target": "nimbus_summit_90",
+          "summary": "Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90",
+          "file": "contracts/nimbus_summit_90.sql",
+          "commit": "7d27421f8f"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-297",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "quartz_nimbus_46",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/quartz_nimbus_46.py",
+          "commit": "b63961fc03"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-397",
+          "at": "2026-12-21T03:05:00",
+          "kind": "config",
+          "target": "lotus_vector_19",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": "config/lotus_vector_19.yaml",
+          "commit": "197a8baf68"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-614",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "delta_quartz_47",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/delta_quartz_47.yaml",
+          "commit": "3503cbc30a"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "kite_delta_65",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:17:00",
+          "error": "Binder Error: Referenced column \"zenith_quartz_75\" not found in FROM clause"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With nimbus_summit_90 as it was before the change",
+          "before": null,
+          "after": 335976.49,
+          "reference": 335976.49,
+          "unexplained": 0.0,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "38912e052014e749a264f4c63d552c118d8328911be461308bcf0bbe44edb5f7",
+  "plan_hash": "7160c22a9ecb702bdc8bcd99544b4a05e14835411ce3a88494c87893830cdd04",
+  "initial_signal": {
+    "signal_id": "ALR-4206",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "lotus_vector_19",
+    "severity": "HIGH",
+    "title": "freshness on dashboard:billed_total",
+    "description": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 335976.49; kite_delta_65: Binder Error: Referenced column \"zenith_quartz_75\" not found in FROM clause",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 1,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: change c1-853 in contracts/nimbus_summit_90.sql: Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90; supported by evidence E1, E5, E6.",
+  "tool_calls": {
+    "total": 4,
+    "blocked": 0
+  }
+}

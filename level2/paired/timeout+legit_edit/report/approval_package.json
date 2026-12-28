@@ -1,0 +1,715 @@
+{
+  "package_id": "pkg-27f513e29bc3",
+  "bundle_id": "before",
+  "generated_at": "2026-12-28T14:16:19.541184Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-6128"
+    ],
+    "failure_class": "06_infra_config_change",
+    "severity": "CRITICAL",
+    "first_affected_component": "nimbus_vector_11",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:daily_total'. Revised to 06_infra_config_change after testing change:c3-710. Measured: the number is 59.3% below the ledger; 1 failed or partial job; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:daily_total for 2026-12-21: observed 3087.98, expected 7591.12; nimbus_vector_11: load stopped: timeout_seconds exceeded after 120 s",
+    "root_cause_summary": "Court: change c3-710: timeout_seconds 900 -> 120",
+    "earliest_divergent_node": "nimbus_vector_11",
+    "causal_chain": [
+      "change:c3-710",
+      "nimbus_vector_11",
+      "harbor_quartz_72"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-3",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'nimbus_vector_11'.",
+        "cited_evidence_ids": [
+          "ev-003"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.7,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:daily_total",
+      "day": "2026-12-21",
+      "affected_count": 4,
+      "sla": {
+        "due": "2026-12-21T04:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 04:00; published 59.3% off the ledger"
+      },
+      "reported_minus_ledger": -4503.14
+    },
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "On nimbus_vector_11, set timeout_seconds back from 120 to 900.\n--- a/config.yaml\n+++ b/config.yaml (PROPOSED, NOT APPLIED)\n@@ -1 +1 @@\n-timeout_seconds: 120\n+timeout_seconds: 900",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c3-710",
+        "kind": "config",
+        "action": "On nimbus_vector_11, set timeout_seconds back from 120 to 900.",
+        "reverse": "Restore timeout_seconds on nimbus_vector_11 to 120 and verify the effective value.",
+        "patch": "--- a/config.yaml\n+++ b/config.yaml (PROPOSED, NOT APPLIED)\n@@ -1 +1 @@\n-timeout_seconds: 120\n+timeout_seconds: 900\n",
+        "reverse_patch": "--- a/config.yaml\n+++ b/config.yaml (PROPOSED, NOT APPLIED)\n@@ -1 +1 @@\n-timeout_seconds: 900\n+timeout_seconds: 120\n",
+        "file": null
+      },
+      {
+        "cause": "change:c3-710",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: nimbus_vector_11, cobalt_atlas_58, relay_nimbus_35, harbor_quartz_72.",
+        "reverse": "Restore the 2026-12-21 partitions for harbor_quartz_72, relay_nimbus_35, cobalt_atlas_58, nimbus_vector_11 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "HIGH",
+      "score": 5,
+      "reasons": [
+        "The cause is likely, not proven.",
+        "4 jobs and reports downstream are rebuilt.",
+        "Another cause is still open, so this may not be the whole fix.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": {
+      "method": "repaired rows, on the read-only copy",
+      "result": 7890.73,
+      "reference": 7591.12,
+      "gap_closed_pct": 107,
+      "passes": false,
+      "why": "the repaired rows are an estimate"
+    },
+    "risks": [
+      "Planned rebuild scope: cobalt_atlas_58, harbor_quartz_72, relay_nimbus_35 and dashboard:daily_total.",
+      "The cause is likely, not proven.",
+      "4 jobs and reports downstream are rebuilt.",
+      "Another cause is still open, so this may not be the whole fix.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "cobalt_atlas_58, harbor_quartz_72, relay_nimbus_35, dashboard:daily_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.05% of the ledger's 7,591.12.",
+      "nimbus_vector_11 ran again without an error.",
+      "delta_quartz_55 and pioneer_lumen_61 look like earlier days again.",
+      "The 5 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for harbor_quartz_72, relay_nimbus_35, cobalt_atlas_58, nimbus_vector_11 from the pre-change snapshot. Restore timeout_seconds on nimbus_vector_11 to 120 and verify the effective value. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "harbor_quartz_72",
+      "metric": "dashboard:daily_total",
+      "reported": 3087.98,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T04:30:00"
+    },
+    "root": "change:c3-710",
+    "domain": "6 Infrastructure or configuration change",
+    "confidence": 0.7,
+    "band": "MEDIUM",
+    "calibrated_p": 0.986,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:c1-648"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 7591.12,
+      "within": 0.0005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 59.3% below the ledger; 1 failed or partial job; SLA breached",
+      "sla": {
+        "due": "2026-12-21T04:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 04:00; published 59.3% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "b0da0da966ed33b8",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.12.14",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.7,
+        "why": "the investigation is not closed"
+      }
+    ],
+    "causal_chain": [
+      "nimbus_vector_11",
+      "cobalt_atlas_58",
+      "relay_nimbus_35",
+      "harbor_quartz_72"
+    ],
+    "blast_radius": [
+      "cobalt_atlas_58",
+      "harbor_quartz_72",
+      "relay_nimbus_35",
+      "dashboard:daily_total"
+    ],
+    "rebuild": [
+      "nimbus_vector_11",
+      "cobalt_atlas_58",
+      "relay_nimbus_35",
+      "harbor_quartz_72"
+    ],
+    "causes": [
+      "change:c3-710"
+    ],
+    "first_affected": "nimbus_vector_11",
+    "attribution": {
+      "status": "OK",
+      "baseline": 3087.98,
+      "with_all_undone": 7890.73,
+      "gap": 4503.14,
+      "contributions": {
+        "change:c3-710": {
+          "amount": 4802.75,
+          "share_of_gap": 106.7
+        }
+      },
+      "residual": -299.61,
+      "explained_pct": 106.7,
+      "estimated_within_pct": 8.3,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c1-648"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job nimbus_vector_11 stopped on 2026-12-21 with: load stopped: timeout_seconds exceeded after 120 s [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "With delta_quartz_55 as on 2026-12-17 to 2026-12-20, the total moves from 3,087.98 to 7,890.73; the ledger says 7,591.12, which leaves -299.61 unexplained. [E7]",
+        "cited": [
+          "E7"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c3-710 made at 2026-12-20T20:15:00 (timeout_seconds 900 -> 120) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 78,
+      "scan_queries": 6,
+      "bundle_files_read": 9,
+      "replays": 39,
+      "tool_calls": 93,
+      "duplicate_queries_skipped": 2,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-6128"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "delta_quartz_55"
+      ],
+      "value": 7890.73,
+      "residual": -299.61,
+      "exact": false,
+      "support": {
+        "change:c1-648": 0.355,
+        "delta_quartz_55": 0.999
+      },
+      "legitimate": {},
+      "amounts": {
+        "change:c1-648": 203.71,
+        "delta_quartz_55": -4802.75
+      },
+      "undecided": [
+        "change:c1-648"
+      ],
+      "worlds_compared": 4,
+      "alone": [
+        {
+          "undo": "change:c1-648",
+          "what": "undoing change:c1-648",
+          "total": 2884.27,
+          "within_pct": 0.0,
+          "suspects": [
+            "change:c1-648"
+          ]
+        },
+        {
+          "undo": "delta_quartz_55",
+          "what": "delta_quartz_55 as on 2026-12-17 to 2026-12-20",
+          "total": 7890.73,
+          "within_pct": 8.26,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "delta_quartz_55"
+          ],
+          "total": 7890.73,
+          "belief": 0.6441
+        },
+        {
+          "undone": [
+            "change:c1-648",
+            "delta_quartz_55"
+          ],
+          "total": 7375.82,
+          "belief": 0.3551
+        }
+      ]
+    },
+    "uncertainty_bits": 0.95,
+    "next_checks": [
+      {
+        "check": "Does the ledger already include change:c1-648 (Winter discount ends, member discount stays)? Its owner or finance knows.",
+        "if_yes": "change:c1-648 is legitimate and is cleared",
+        "if_no": "change:c1-648 is a fault and it is worth 203.71",
+        "bits": 0.94
+      }
+    ],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.05% of the ledger's 7,591.12.",
+        "day": "2026-12-21",
+        "tables": [
+          "cargo_harbor_25"
+        ],
+        "value": 7591.12,
+        "within": 0.0005
+      },
+      {
+        "id": "runs",
+        "what": "nimbus_vector_11 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "nimbus_vector_11"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "delta_quartz_55 and pioneer_lumen_61 look like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "delta_quartz_55",
+          "pioneer_lumen_61"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "cargo_harbor_25"
+        ],
+        "values": {
+          "2026-12-16": 6780.32,
+          "2026-12-17": 7246.79,
+          "2026-12-18": 7406.23,
+          "2026-12-19": 7988.06,
+          "2026-12-20": 6862.19
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c3-710",
+      "summary": "timeout_seconds 900 -> 120",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-648": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via relay_nimbus_35",
+          "T3": "cargo_harbor_25: average 3,087.98 is far from its last 8 days (6,780.32 to 9,052.37)",
+          "T5": "undoing it moves the total by -203.71 (-2.7% of the ledger), away from the ledger; whether that is a fault or a legitimate change cannot be told until the rest of the gap is explained"
+        },
+        "summary": "Winter discount ends, member discount stays",
+        "explained_by": null,
+        "p": 0.321,
+        "evidence": "E1",
+        "name": "Winter discount ends, member discount stays (change c1-648, relay_nimbus_35)",
+        "why": "Possible, not shown: cargo_harbor_25: average 3,087.98 is far from its last 8 days (6,780.32 to 9,052.37)"
+      },
+      "change:c2-895": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_atlas_58",
+          "T3": "pioneer_lumen_61: row count 85 is far from its last 8 days (201 to 242)",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Comment only: Explain a for new joiners",
+        "explained_by": null,
+        "p": 0.014,
+        "evidence": "E2",
+        "name": "Comment only: Explain a for new joiners (change c2-895, cobalt_atlas_58)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c3-710": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via nimbus_vector_11",
+          "T3": "delta_quartz_55: row count 95 is far from its last 8 days (245 to 280)",
+          "LINK": "the change names what the error on nimbus_vector_11 names",
+          "T8": "with delta_quartz_55 as on 2026-12-17 to 2026-12-20, the total moves from 3,087.98 to 7,890.73, give or take 8.3%, 100% of the gap to the ledger 7,591.12"
+        },
+        "summary": "timeout_seconds 900 -> 120",
+        "explained_by": null,
+        "p": 0.986,
+        "evidence": "E3",
+        "name": "timeout_seconds 900 -> 120 (change c3-710, nimbus_vector_11)",
+        "why": "The cause: with delta_quartz_55 as on 2026-12-17 to 2026-12-20, the total moves from 3,087.98 to 7,890.73, give or take 8.3%, 100% of the gap to the ledger 7,591.12"
+      },
+      "change:c4-641": {
+        "verdict": "NOT_TESTABLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via harbor_quartz_72",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.027,
+        "evidence": "E4",
+        "name": "Dashboard cache ttl 300 -> 600 (change c4-641, harbor_quartz_72)",
+        "why": "Could not be settled: no metrics for its outputs"
+      },
+      "change:c5-364": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Bump the logging library",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E5",
+        "name": "Bump the logging library (change c5-364, lotus_zenith_22)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "job:nimbus_vector_11": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via nimbus_vector_11",
+          "T3": "delta_quartz_55: row count 95 is far from its last 8 days (245 to 280)",
+          "T3n": "error type never seen on healthy days",
+          "T8": "with delta_quartz_55 as on 2026-12-17 to 2026-12-20, the total moves from 3,087.98 to 7,890.73, give or take 8.3%, 100% of the gap to the ledger 7,591.12"
+        },
+        "summary": "failed: load stopped: timeout_seconds exceeded after 120 s",
+        "explained_by": "change:c3-710",
+        "p": 0.028,
+        "evidence": "E6",
+        "name": "Job nimbus_vector_11",
+        "why": "A result of change c3-710, not a cause of its own"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T08:00:00",
+        "kind": "change",
+        "suspect": "change:c1-648",
+        "what": "change c1-648: Winter discount ends, member discount stays"
+      },
+      {
+        "at": "2026-12-20T12:05:00",
+        "kind": "change",
+        "suspect": "change:c4-641",
+        "what": "change c4-641: Dashboard cache ttl 300 -> 600"
+      },
+      {
+        "at": "2026-12-20T14:30:00",
+        "kind": "change",
+        "suspect": "change:c2-895",
+        "what": "change c2-895: Comment only: Explain a for new joiners"
+      },
+      {
+        "at": "2026-12-20T15:40:00",
+        "kind": "change",
+        "suspect": "change:c5-364",
+        "what": "change c5-364: Bump the logging library"
+      },
+      {
+        "at": "2026-12-20T20:15:00",
+        "kind": "change",
+        "suspect": "change:c3-710",
+        "what": "change c3-710: timeout_seconds 900 -> 120"
+      },
+      {
+        "at": "2026-12-21T01:00:00",
+        "kind": "failure",
+        "suspect": "job:nimbus_vector_11",
+        "what": "nimbus_vector_11 failed: load stopped: timeout_seconds exceeded after 120 s"
+      },
+      {
+        "at": "2026-12-21T04:30:00",
+        "kind": "alert",
+        "what": "alert ALR-6128 fired on harbor_quartz_72"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-648",
+          "at": "2026-12-20T08:00:00",
+          "kind": "sql",
+          "target": "relay_nimbus_35",
+          "summary": "Winter discount ends, member discount stays",
+          "file": "models/relay_nimbus_35.sql",
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-895",
+          "at": "2026-12-20T14:30:00",
+          "kind": "sql",
+          "target": "cobalt_atlas_58",
+          "summary": "Comment only: Explain a for new joiners",
+          "file": "models/cobalt_atlas_58.sql",
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-710",
+          "at": "2026-12-20T20:15:00",
+          "kind": "config",
+          "target": "nimbus_vector_11",
+          "summary": "timeout_seconds 900 -> 120",
+          "file": null,
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-641",
+          "at": "2026-12-20T12:05:00",
+          "kind": "config",
+          "target": "harbor_quartz_72",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": null,
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "change",
+        "detail": {
+          "id": "c5-364",
+          "at": "2026-12-20T15:40:00",
+          "kind": "deploy",
+          "target": "lotus_zenith_22",
+          "summary": "Bump the logging library",
+          "file": null,
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "nimbus_vector_11",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:00:00",
+          "error": "load stopped: timeout_seconds exceeded after 120 s"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With delta_quartz_55 as on 2026-12-17 to 2026-12-20",
+          "before": 3087.98,
+          "after": 7890.73,
+          "reference": 7591.12,
+          "unexplained": -299.61,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "056ca1563a86b279146a7b3c967066de4f44c6a27c483d838d053b76226de761",
+  "plan_hash": "acb1008b806dfa3ef616b31ac913460a0e2b8ae525af8527e972d13eb90525b0",
+  "initial_signal": {
+    "signal_id": "ALR-6128",
+    "at": "2026-12-21T04:30:00",
+    "source": "monitoring export",
+    "component": "harbor_quartz_72",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:daily_total",
+    "description": "value mismatch on dashboard:daily_total for 2026-12-21: observed 3087.98, expected 7591.12; nimbus_vector_11: load stopped: timeout_seconds exceeded after 120 s",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 1,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: change c3-710: timeout_seconds 900 -> 120; supported by evidence E3, E6, E7.",
+  "tool_calls": {
+    "total": 5,
+    "blocked": 0
+  }
+}

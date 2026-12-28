@@ -1,0 +1,4 @@
+{
+ "lumen_aurora_10": "SELECT o.zenith_quartz_42 AS zenith_quartz_42, o.orbit_vector_73 AS orbit_vector_73, o.zenith_lumen_17 AS zenith_lumen_17, o.ember_vector_65 AS ember_vector_65,\n  o.ember_cobalt_58 AS ember_cobalt_58,\n  o.aurora_nimbus_38 AS aurora_nimbus_38,\n  o.harbor_quartz_81 AS harbor_quartz_81\nFROM pioneer_relay_74 o\nWHERE o.aurora_ember_35 IN ('paid', 'preauthorised')\n-- Explain ember_cobalt_58 for new joiners (1)",
+ "delta_relay_42": "SELECT c.orbit_vector_73 AS orbit_vector_73, ROUND(SUM(\n  c.ember_cobalt_58\n  - c.aurora_nimbus_38\n  + c.harbor_quartz_81\n  + c.ember_cobalt_58 * f.orbit_vector_44 / 100.0\n), 2) AS zenith_delta_62\nFROM zenith_falcon_78 c\nJOIN orbit_orbit_97 s ON s.zenith_lumen_17 = c.zenith_lumen_17\nJOIN lumen_vector_75 f ON f.ember_vector_65 = c.ember_vector_65\nWHERE s.delta_relay_20\nGROUP BY 1"
+}

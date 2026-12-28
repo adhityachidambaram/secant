@@ -1,0 +1,3 @@
+{
+ "kite_orbit_49": "SELECT s.cargo_lotus_34 AS cargo_lotus_34, ROUND(SUM(s.vector_onyx_95 * r.kite_orbit_82 * (1 + COALESCE(f.pioneer_quartz_51, 0) / 100.0)), 2) AS onyx_lotus_39\nFROM harbor_aurora_24 s\nLEFT JOIN orbit_lumen_20 d ON s.falcon_relay_99 = d.falcon_relay_99\nLEFT JOIN delta_harbor_20 f ON f.lotus_quartz_20 = s.lotus_quartz_20 AND f.cargo_lotus_34 = s.cargo_lotus_34\nJOIN lotus_aurora_63 r ON r.lotus_quartz_20 = s.lotus_quartz_20\nGROUP BY 1"
+}

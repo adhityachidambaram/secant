@@ -100,6 +100,7 @@
   <dl>
     {% if court.severity and court.severity.reason %}<dt>How bad it is</dt><dd>{% if court.severity.level != "NONE" %}{{ court.severity.level }}: {% endif %}{{ say(court.severity.reason) }}</dd>{% endif %}
     {% if court.severity and court.severity.sla %}<dt>Deadline</dt><dd>{{ "Missed" if court.severity.sla.breached else "Met" }}: {{ court.severity.sla.detail }}</dd>{% endif %}
+    <dt>Failure class</dt><dd>{{ package.observe.failure_class }}</dd>
     <dt>Alerts grouped</dt><dd>{{ package.observe.grouped_alert_ids|join(", ") or "none" }}</dd>
     {% if court.blast_radius %}<dt>Built from it</dt><dd>{{ words.some(court.blast_radius, names_shown) }}</dd>{% endif %}
   </dl>
@@ -154,9 +155,13 @@
 
   {% call part("fix", "The plan", "Prepared, not carried out." if plan and plan.steps else "") %}
   {% if plan and plan.steps %}
+  {% if plan.replay and not plan.replay.passes %}<p class="only-if">Approval blocked. Reject this plan or request further investigation.</p>{% endif %}
+  {% if plan.impact %}<p>{{ plan.impact.affected_count }} affected components.
+    {% if plan.impact.reported_minus_ledger is not none %}Reported minus ledger for {{ plan.impact.metric }} on {{ plan.impact.day }} is <b>{{ plan.impact.reported_minus_ledger }}</b> in the metric’s own units.{% endif %}</p>{% endif %}
   {% if plan.only_if %}<p class="only-if">{{ say(plan.only_if) }}</p>{% endif %}
   <ol class="steps">
-    {% for s in plan.steps %}<li><p>{{ say(s.action) }}</p>{% if s.patch %}<pre tabindex="0">{{ s.patch }}</pre>{% endif %}<p class="note">To take it back: {{ s.reverse }}</p></li>
+    {% for s in plan.steps %}<li><p>{{ say(s.action) }}</p>{% if s.patch %}<pre tabindex="0">{{ s.patch }}</pre>{% endif %}<p class="note">To take it back: {{ s.reverse }}</p>
+      {% if s.reverse_patch %}<details><summary>Review inverse diff</summary><pre tabindex="0">{{ s.reverse_patch }}</pre></details>{% endif %}</li>
     {% endfor %}
   </ol>
   {% if plan.replay %}<p><b>{{ ("Tried on the copy, and the report builds again." if (court.incident or {}).reported is none else "Tried on the copy, and the number comes back.") if plan.replay.passes else "Tried on the copy, and it is not enough." }}</b>{% if plan.replay.result is not none %} The report then says {{ words.amount(plan.replay.result) }}; {{ "the ledger says" if ruler and ruler.word == "Ledger" else "its usual level is" }} {{ words.amount(plan.replay.reference) }}.{% endif %}{% if plan.replay.why %} {{ say(plan.replay.why) }}.{% endif %}</p>{% endif %}
@@ -167,7 +172,7 @@
     <dt>How to know it worked</dt><dd><ul class="plain">{% for v in plan.validation_plan %}<li>{{ say(v) }}</li>{% endfor %}</ul></dd>
     <dt>If it goes wrong</dt><dd>{{ plan.rollback_plan }}</dd>
   </dl>
-  {% elif plan %}<p>{{ say(plan.proposed_change) }}</p>
+  {% elif plan %}<p>{{ say(plan.proposed_change) }}</p>{% if plan.only_if %}<p>{{ plan.only_if }}</p>{% endif %}
   {% elif calm %}<p>No fault was found, so there is nothing to repair.</p>
   {% elif package.scope_level == 1 %}<p>This run was made at level 1: it finds the cause and leaves the repair to people.</p>
   {% else %}<p>No cause is settled well enough to act on, so there is no plan.</p>
@@ -182,13 +187,14 @@
   {% for x in decisions %}<p><b>{{ words.DECISION[x.decision] }}</b> by {{ x.reviewer }}{% if x.at %}, {{ x.at[:16]|replace("T", " ") }} UTC{% endif %}: {{ x.reason }}{% if x.plan_hash != package.plan_hash %} (an earlier version of this package){% endif %}</p>
   {% endfor %}
   <form id="decide" data-hash="{{ package.plan_hash }}" data-token="{{ token }}" novalidate>
-    <p>{{ "Approve to confirm the false alarm." if calm else "Approve only if you know that the change was not meant to move the number." if plan and plan.only_if else "The cause is not proven, so sending it back is the safer choice." if band == "LOW" else "Approving records that you agree with the cause and the plan." }}</p>
+    {% if obstacle %}<p class="only-if">{{ obstacle }}</p>{% else %}<p>{{ "Approve to confirm the false alarm." if calm else "Approve only if you know that the change was not meant to move the number." if plan and plan.only_if else "The cause is not proven, so sending it back is the safer choice." if band == "LOW" else "Approving records that you agree with the cause and the plan." }}</p>{% endif %}
     <label for="reviewer">Your name</label>
     <input id="reviewer" name="reviewer" autocomplete="name" maxlength="120">
     <label for="reason">Reason</label>
     <textarea id="reason" name="reason" maxlength="2000"></textarea>
     <div class="buttons">
-      {% if band == "LOW" and not calm %}<button class="first" value="send_back">Send back</button><button value="approve">Approve</button>
+      {% if obstacle %}<button class="first" value="send_back">Send back</button>
+      {% elif band == "LOW" and not calm %}<button class="first" value="send_back">Send back</button><button value="approve">Approve</button>
       {% else %}<button class="first" value="approve">Approve</button><button value="send_back">Send back</button>{% endif %}
       <button value="reject">Reject</button>
     </div>

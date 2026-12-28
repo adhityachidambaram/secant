@@ -7,6 +7,7 @@ from __future__ import annotations
 import difflib
 import hashlib
 import json
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -23,11 +24,10 @@ from .verify import SHARE, independent, plan_checks
 
 LABEL = "PROPOSED, NOT APPLIED"
 WIDE_REACH = 3
-WORTHWHILE = 15
 ONLY_USUAL = "there is no ledger, so this only shows that the number is back at its usual level"
 ONLY_BUILDS = "there is no ledger, so this only shows that the report can be built again"
 _MOVES_DATA = {"data correction", "restore"}
-AGAIN = "Nothing to take back: a rerun replaces the day's rows."
+AGAIN = "Restore the affected partitions from the pre-run snapshot and compare row counts and checksums."
 
 
 @dataclass
@@ -39,6 +39,7 @@ class Step:
     patch: str | None = None
     file: str | None = None
     commit: str | None = None
+    reverse_patch: str | None = None
 
 
 def recommend(bundle_path: str | Path, pkg: dict) -> dict:
@@ -62,16 +63,27 @@ def _plan(b: Bundle, pkg: dict) -> dict:
     patched: dict[str, str] = {}
     causes = pkg.get("causes") or needed_causes(pkg)
     steps = [s for cause in causes if (s := _step(b, pkg, cause, patched))]
+    if len(steps) != len(causes):
+        return rec | dict(fix_type="escalate", summary="A required cause has no matching change record. Request the missing history.",
+                          validation="Verify every change against the deployment history.", rollback="No change proposed.")
     first = steps[0]
     validation = _replayed(b, pkg, patched, causes)
     rerun = [j for j in pkg.get("rebuild", []) if j in b.jobs]
     if rerun and first.kind != "escalate":
-        steps.append(Step(root, "backfill", f"Then rebuild {b.alert['day']} in this order: {', '.join(rerun)}.", "The earlier build of the day stays in the backup until the checks pass."))
+        steps.append(Step(root, "backfill", f"Then rebuild {b.alert['day']} in this order: {', '.join(rerun)}.", f"Restore the {b.alert['day']} partitions for {', '.join(reversed(rerun))} from the pre-change snapshot."))
     rec |= dict(only_if=only_if, fix_type=first.kind, summary=first.action, file=first.file, commit=first.commit, patch="\n".join(s.patch for s in steps if s.patch) or None,
-                steps=[asdict(s) for s in steps], keeps=_kept(b, pkg, patched), rollback=" ".join(s.reverse for s in steps),
+                steps=[asdict(s) for s in steps], keeps=_kept(b, pkg, patched), rollback=(
+                    "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. "
+                    + " ".join(s.reverse for s in reversed(steps))
+                    + " Confirm original versions and partition checksums. Keep the report withheld until validation passes."),
                 validation=validation or (book.validate_with if book else "a person checks"), checks=plan_checks(b, pkg))
+    incident, ref = pkg.get("incident") or {}, pkg.get("reference") or {}
+    reported, expected = incident.get("reported"), ref.get("value")
+    gap = round(reported - expected, 4) if independent(pkg) and reported is not None and expected is not None else None
+    rec["impact"] = dict(metric=incident.get("metric"), day=b.alert["day"], affected_count=len(set(rec["impacted"])),
+                         sla=(pkg.get("severity") or {}).get("sla"), reported_minus_ledger=gap)
     rec["risk"] = _risk(pkg, rec, steps, validation, causes)
-    rec["risks"] = [f"Rebuilt after the fix: {listed(rec['impacted']) or 'nothing downstream'}.", *rec["risk"]["reasons"]]
+    rec["risks"] = [f"Planned rebuild scope: {listed(rec['impacted']) or 'nothing downstream'}.", *rec["risk"]["reasons"]]
     rec["alternatives"] = _alternatives(first)
     return rec
 
@@ -114,11 +126,16 @@ def _step(b: Bundle, pkg: dict, cause: str, patched: dict[str, str]) -> Step | N
             return Step(cause, "data correction", f"The day's rows of {written[0]} are damaged. Ask for a corrected delivery and run {name} again, or repair them the way the copy did: {how}.",
                         "Put the rows back from the restore point.")
         if any(r["job"] == name and r["day"] == b.alert["day"] and r["status"] != "SUCCESS" for r in b.runs):
-            return Step(cause, "config", f"Correct what stopped {name}, as its error says, then run it again.", AGAIN)
+            errors = [str(r.get("error") or "") for r in b.runs if r["job"] == name and r["day"] == b.alert["day"]]
+            if any(re.search(r"out of memory|oomkill|memory limit", e, re.I) for e in errors):
+                return Step(cause, "config", f"Compare peak memory for {name} with its worker limit. If exhausted, reduce batch size in staging until a complete run fits. Check row counts before replaying the affected day.",
+                            f"Restore the recorded batch size for {name}. " + AGAIN)
+            return Step(cause, "config", f"Compare the failed run of {name} with its last successful configuration. Confirm the failing stage in the run log before retrying from its last consistent checkpoint.", AGAIN)
         odd = next(((t, why) for t in b.jobs.get(name, {}).get("outputs", []) if (why := abnormal(b, t, b.alert["day"]))), None)
         what = f"the day's rows of {odd[0]} are unlike other days ({odd[1]})" if odd else "what it wrote that day is wrong"
         return Step(cause, "data correction", f"Ask whoever feeds {name} what was different: {what}. Get a corrected delivery and run {name} again.", AGAIN)
-    return Step(cause, "wait", f"Wait for {called(cause)} to recover, then run the affected jobs again.", "Nothing to take back.")
+    recovery = "Respect retry intervals, reconcile page counts and deduplicate by source key." if kind == "api" else "Confirm provider recovery and a successful read from the affected region."
+    return Step(cause, "wait", f"Wait for {called(cause)} to recover. {recovery} Retry only the missed work.", AGAIN)
 
 
 def _undo_change(b: Bundle, pkg: dict, cause: str, c: dict, patched: dict[str, str]) -> Step:
@@ -127,15 +144,29 @@ def _undo_change(b: Bundle, pkg: dict, cause: str, c: dict, patched: dict[str, s
         job = next((j for j, edits in sql_edits(b).items() if any(e["id"] == c["id"] for e in edits)), target)
         now = patched.get(job, b.sql.get(job, c["after"]))
         text = undo_edit(now, c["before"], c["after"])
-        patched[job] = c["before"] if text is None else text
-        beyond = "" if text is not None else " Later edits of the same lines go with it, so review them."
-        return Step(cause, "code", f"Take change {about} out of the query of {job}.{beyond}", "Apply the current query again.",
-                    patch=_diff(now, patched[job], c.get("file") or f"{job}.sql"), **where)
+        if text is None:
+            return Step(cause, "escalate", f"Review overlapping edits in {job} with the owner before preparing a patch.", "No patch issued.", **where)
+        patched[job] = text
+        path = c.get("file") or f"{job}.sql"
+        where["file"] = path
+        return Step(cause, "code", f"Take change {about} out of the query of {job}.", f"Review the inverse diff for {path} against the proposed version and restore its original SQL.",
+                    patch=_diff(now, text, path), reverse_patch=_diff(text, now, path), **where)
+    if kind == "schema" and c.get("before") and c.get("after"):
+        return Step(cause, "code", f"Restore the {target} contract from before {about[:-1]}. Compare {c['before']} with {c['after']} and check both old and new consumers in staging.",
+                    f"Restore the captured contract for {target} with {c['after']} and rerun compatibility checks.", **where)
     if kind == "config" and c.get("before") is not None and c.get("after") is not None:
-        return Step(cause, "config", f"Set {target} back from {c['after']} to {c['before']}.", f"Set it to {c['after']} again.",
-                    patch=_diff(f"{target}: {c['after']}\n", f"{target}: {c['before']}\n", c.get("file") or "config.yaml"), **where)
+        field = c.get("key") or c.get("parameter")
+        if not field:
+            match = re.fullmatch(r"([a-zA-Z_][\w.-]*)\s+" + re.escape(str(c["before"])) + r"\s*->\s*" + re.escape(str(c["after"])), c["summary"].strip())
+            field = match.group(1) if match else None
+        if not field:
+            return Step(cause, "config", f"Verify the setting changed by {about} on {target} and restore its previous value {c['before']} only if it still equals {c['after']}.",
+                        f"Restore the captured setting on {target} to {c['after']}.", **where)
+        return Step(cause, "config", f"On {target}, set {field} back from {c['after']} to {c['before']}.", f"Restore {field} on {target} to {c['after']} and verify the effective value.",
+                    reverse_patch=_diff(f"{field}: {c['before']}\n", f"{field}: {c['after']}\n", c.get("file") or "config.yaml"),
+                    patch=_diff(f"{field}: {c['after']}\n", f"{field}: {c['before']}\n", c.get("file") or "config.yaml"), **where)
     if kind == "permission":
-        return Step(cause, "permission", f"Give back the read access that change {about} removed, limited to the one object.", "Remove the access again.", **where)
+        return Step(cause, "permission", f"Have the access owner verify the principal and object for {target} in change {about} then restore only the revoked read permission. Confirm the intended read succeeds and unrelated objects remain denied.", "Remove the access again.", **where)
     if kind == "data_source":
         shown = pkg["suspects"][cause]["tests"].get("T5", ("", ""))[1]
         return Step(cause, "data correction", f"Set the odd rows of {target} aside and ask the sender for a corrected delivery.{f' On the copy, {shown}.' if shown else ''}",
@@ -162,11 +193,11 @@ def _replayed(b: Bundle, pkg: dict, patched: dict[str, str], causes: list[str]) 
     if not patched:
         return None
     value, err = rebuild(b, a["day"], patched)
-    if err or value is None or not target:
+    if err or value is None or target is None:
         return dict(method="patched query replayed on the read-only copy", result=None, reference=target, gap_closed_pct=None, passes=False, why=err or "no total for the day")
     off = abs(value - target)
     closed = None if observed is None or observed == target else round(100 * (1 - off / abs(target - observed)))
-    passes = unheld == ONLY_BUILDS or off / abs(target) < within or (len(pkg.get("others_confirmed", [])) > 0 and closed is not None and closed >= WORTHWHILE)
+    passes = unheld == ONLY_BUILDS or off <= abs(target) * within
     return dict(method="patched query replayed on the read-only copy", result=round(value, 2), reference=target, gap_closed_pct=closed,
                 passes=passes, why=unheld if passes else None)
 
@@ -190,6 +221,8 @@ def _risk(pkg: dict, rec: dict, steps: list[Step], validation: dict | None, caus
         reasons.append(f"{len(rec['impacted'])} jobs and reports downstream are rebuilt.")
     if repair.get("status") in ("partial", "ambiguous") or set(pkg.get("others_plausible") or []) - set(causes):
         reasons.append("Another cause is still open, so this may not be the whole fix.")
+    if ((pkg.get("severity") or {}).get("sla") or {}).get("breached"):
+        reasons.append("The SLA was breached. Notify downstream owners before republishing.")
     if not (validation or {}).get("passes"):
         reasons.append("The result could not be shown on a copy beforehand.")
     if steps[0].kind not in rec["fix_types_allowed"]:

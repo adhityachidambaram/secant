@@ -1,0 +1,46 @@
+[
+ {
+  "id": "c1-260",
+  "at": "2026-12-21T03:05:00",
+  "kind": "config",
+  "target": "zenith_atlas_41",
+  "summary": "Dashboard cache ttl 300 -> 600",
+  "before": null,
+  "after": null,
+  "file": "config/zenith_atlas_41.yaml",
+  "commit": "24de50ecd4"
+ },
+ {
+  "id": "c2-807",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "zenith_quartz_73",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.orbit_delta_96 AS orbit_delta_96, ROUND(SUM(s.pioneer_cobalt_54 * r.harbor_lumen_73 * (1 + COALESCE(f.pioneer_vector_98, 0) / 100.0)), 2) AS summit_relay_36\nFROM lotus_cargo_29 s\nLEFT JOIN ember_cobalt_24 d ON s.lotus_quartz_56 = d.lotus_quartz_56\nLEFT JOIN quartz_falcon_48 f ON f.aurora_cargo_74 = s.aurora_cargo_74 AND f.orbit_delta_96 = s.orbit_delta_96\nJOIN kite_summit_84 r ON r.aurora_cargo_74 = s.aurora_cargo_74\nGROUP BY 1",
+  "after": "SELECT s.orbit_delta_96 AS orbit_delta_96, ROUND(SUM(s.pioneer_cobalt_54 * r.harbor_lumen_73 * (1 + COALESCE(f.pioneer_vector_98, 0) / 100.0)), 2) AS summit_relay_36\nFROM lotus_cargo_29 s\nLEFT JOIN ember_cobalt_24 d ON s.lotus_quartz_56 = d.lotus_quartz_56\nLEFT JOIN quartz_falcon_48 f ON f.aurora_cargo_74 = s.aurora_cargo_74 AND f.orbit_delta_96 = s.orbit_delta_96\nJOIN kite_summit_84 r ON r.aurora_cargo_74 = s.aurora_cargo_74\n-- billing per day\nGROUP BY 1",
+  "file": "models/zenith_quartz_73.sql",
+  "commit": "ec71ec6963"
+ },
+ {
+  "id": "c3-373",
+  "at": "2026-12-20T23:30:00",
+  "kind": "deploy",
+  "target": "orbit_summit_44",
+  "summary": "Release 2.3.1 for fleet metrics",
+  "before": null,
+  "after": null,
+  "file": "src/orbit_summit_44.py",
+  "commit": "74ce3845a3"
+ },
+ {
+  "id": "c4-661",
+  "at": "2026-12-20T20:50:00",
+  "kind": "config",
+  "target": "orbit_kite_19",
+  "summary": "log_level INFO -> DEBUG",
+  "before": null,
+  "after": null,
+  "file": "config/orbit_kite_19.yaml",
+  "commit": "de2e61fc4f"
+ }
+]

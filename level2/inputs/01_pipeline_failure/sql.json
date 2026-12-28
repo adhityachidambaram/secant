@@ -1,0 +1,3 @@
+{
+ "delta_nimbus_14": "SELECT s.cargo_cargo_12 AS cargo_cargo_12, ROUND(SUM(s.onyx_pioneer_18 * r.cargo_kite_14 * (1 + COALESCE(f.pioneer_cobalt_98, 0) / 100.0)), 2) AS falcon_delta_89\nFROM zenith_lumen_73 s\nLEFT JOIN relay_lotus_75 d ON s.relay_aurora_43 = d.relay_aurora_43\nLEFT JOIN pioneer_falcon_63 f ON f.kite_ember_95 = s.kite_ember_95 AND f.cargo_cargo_12 = s.cargo_cargo_12\nJOIN nimbus_nimbus_72 r ON r.kite_ember_95 = s.kite_ember_95\n-- billing per day\nGROUP BY 1"
+}

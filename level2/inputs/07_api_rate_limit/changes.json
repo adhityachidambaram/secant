@@ -1,0 +1,35 @@
+[
+ {
+  "id": "c1-882",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "relay_atlas_37",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.aurora_kite_12 AS aurora_kite_12, ROUND(SUM(s.atlas_aurora_46 * r.cargo_quartz_49 * (1 + COALESCE(f.lotus_pioneer_29, 0) / 100.0)), 2) AS orbit_delta_47\nFROM relay_summit_62 s\nLEFT JOIN summit_kite_28 d ON s.nimbus_falcon_83 = d.nimbus_falcon_83\nLEFT JOIN falcon_orbit_95 f ON f.aurora_nimbus_52 = s.aurora_nimbus_52 AND f.aurora_kite_12 = s.aurora_kite_12\nJOIN summit_cargo_25 r ON r.aurora_nimbus_52 = s.aurora_nimbus_52\nGROUP BY 1",
+  "after": "SELECT s.aurora_kite_12 AS aurora_kite_12, ROUND(SUM(s.atlas_aurora_46 * r.cargo_quartz_49 * (1 + COALESCE(f.lotus_pioneer_29, 0) / 100.0)), 2) AS orbit_delta_47\nFROM relay_summit_62 s\nLEFT JOIN summit_kite_28 d ON s.nimbus_falcon_83 = d.nimbus_falcon_83\nLEFT JOIN falcon_orbit_95 f ON f.aurora_nimbus_52 = s.aurora_nimbus_52 AND f.aurora_kite_12 = s.aurora_kite_12\nJOIN summit_cargo_25 r ON r.aurora_nimbus_52 = s.aurora_nimbus_52\n-- billing per day\nGROUP BY 1",
+  "file": "models/relay_atlas_37.sql",
+  "commit": "7b0163d138"
+ },
+ {
+  "id": "c2-319",
+  "at": "2026-12-20T21:00:00",
+  "kind": "config",
+  "target": "orbit_falcon_16",
+  "summary": "max_retries 3 -> 5",
+  "before": null,
+  "after": null,
+  "file": "config/orbit_falcon_16.yaml",
+  "commit": "1fd42a3962"
+ },
+ {
+  "id": "c3-204",
+  "at": "2026-12-20T18:00:00",
+  "kind": "data_source",
+  "target": "summit_kite_28",
+  "summary": "Depot master refreshed from ERP",
+  "before": null,
+  "after": null,
+  "file": "contracts/summit_kite_28.yaml",
+  "commit": "8ad44ae05b"
+ }
+]

@@ -1,0 +1,66 @@
+{
+  "before": {
+    "status": "NOT_FIXED",
+    "failed": [
+      "total",
+      "runs",
+      "tables"
+    ],
+    "checks": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.05% of the ledger's 7,591.12.",
+        "result": "FAIL",
+        "why": "the report now shows 3,087.98"
+      },
+      {
+        "id": "runs",
+        "what": "nimbus_vector_11 ran again without an error.",
+        "result": "FAIL",
+        "why": "nimbus_vector_11: FAILED"
+      },
+      {
+        "id": "tables",
+        "what": "delta_quartz_55 and pioneer_lumen_61 look like earlier days again.",
+        "result": "FAIL",
+        "why": "delta_quartz_55: row count 95 is far from its last 8 days (245 to 280); pioneer_lumen_61: row count 85 is far from its last 8 days (201 to 242)"
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "result": "PASS",
+        "why": "unchanged"
+      }
+    ]
+  },
+  "after": {
+    "status": "FIXED",
+    "failed": [],
+    "checks": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.05% of the ledger's 7,591.12.",
+        "result": "PASS",
+        "why": "the report now shows 7,591.12"
+      },
+      {
+        "id": "runs",
+        "what": "nimbus_vector_11 ran again without an error.",
+        "result": "PASS",
+        "why": "the last run of each succeeded"
+      },
+      {
+        "id": "tables",
+        "what": "delta_quartz_55 and pioneer_lumen_61 look like earlier days again.",
+        "result": "PASS",
+        "why": "inside their usual range"
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "result": "PASS",
+        "why": "unchanged"
+      }
+    ]
+  }
+}
