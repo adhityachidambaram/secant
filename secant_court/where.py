@@ -72,6 +72,17 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         sid = f"change:{ch['id']}"
         case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
                                      tests=dict(T10=(SUPPORTS, f"it changed {ch['target']}, where the evidence points")))
+    if second and SECOND_CHANGES:  # the second cause's own changes are listed beside it, as the named one's are
+        near2, _ = _changes_near(case, second[0], started)
+        for ch in near2:
+            sid = f"change:{ch['id']}"
+            if sid not in case.suspects or case.suspects[sid].verdict != "PLAUSIBLE":
+                case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
+                                             tests=dict(T10=(SUPPORTS, f"it changed {ch['target']}, the second cause")))
+        elsewhere = [c for c in elsewhere if c not in near2]
+        second_changes = near2
+    else:
+        second_changes = []
     onset = seconds(lead.at) if lead and shows and lead.at else started
     errors = _own_errors(case, node, started) if node else []
     trigger, how = _the_change(touching, errors, onset)
@@ -112,6 +123,8 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         listed = "; ".join(f"the change {c['id']} to {c['target']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in touching if c is not trigger)
         finding.open_reasons.append(f"{listed} also touched the service the evidence points to; "
                                     f"{'its own error lines state another reason' if errors and not trigger else 'neither its words nor its time single it out'}: listed, not named")
+    if second_changes:
+        finding.open_reasons.append(f"{listed_changes(second_changes)} changed {second[0]}, the second cause, shortly before its trouble: listed to check, not named")
     if elsewhere:
         finding.open_reasons.append(f"{len(elsewhere)} recorded change{'s' * (len(elsewhere) > 1)} ({', '.join(c['id'] for c in elsewhere[:5])}) touch other services than the one the evidence points to, or came too early; none is taken as the cause")
     if case.places:
@@ -160,6 +173,10 @@ def _own_errors(case: Case, node: str, started: float) -> list[str]:
     span_before, span_after = max(started - first, 1.0), max(last - started, 1.0)
     rose = [s for s, n in after.items() if s not in before or n / span_after >= 3 * before[s] / span_before]
     return [text[s] for s in sorted(rose, key=lambda s: -after[s])][:20]
+
+
+def listed_changes(cs: list[dict]) -> str:
+    return "; ".join(f"the change {c['id']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in cs)
 
 
 def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
@@ -265,6 +282,9 @@ def _second_place(case: Case, said: dict[str, Said], out: list[Reading], named: 
         if s.own >= OWN_MANY and s.blames.get(named, 0) * 2 <= s.own and r is not None and lead is not None and not _behind(r, lead):
             return n, f"writes {s.own:.0f} new errors of its own, few of them about {named}, and its trouble did not start after {named}'s"
     return None
+
+
+SECOND_CHANGES = True  # list the second cause's own recent changes beside it
 
 
 def _second_cause(spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str] | None:
