@@ -41,3 +41,19 @@ def test_an_unfinished_ledger_gives_an_answer_with_the_doubt_in_it(tmp_path, mon
     package, _, state = run_secant(load_bundle(folder), level=2)
     page = render_approval_html(package, state.evidence_store)
     assert "ledger" in page.lower()
+
+
+def test_an_alert_and_a_map_alone_name_nothing(tmp_path):
+    """Reports 6 and 8: with only an alert and a map of who depends on whom, the answer is "not enough evidence", whatever form the map has."""
+    from pathlib import Path
+    from ingest.anything.assemble import read_any
+    alert = {"receiver": "oncall", "status": "firing", "alerts": [{"status": "firing", "labels": {"alertname": "HighErrorRate", "service": "checkout"},
+                                                                     "annotations": {"summary": "checkout error rate above 5%"}, "startsAt": "2026-12-28T01:40:00Z"}]}
+    for name, text in (("dependencies.csv", "caller,callee\nfrontend,checkout\ncheckout,payments\ncheckout,inventory\n"),
+                       ("topology.json", json.dumps({"nodes": [{"id": n} for n in ("frontend", "checkout", "payments")], "edges": [{"source": "frontend", "target": "checkout"}, {"source": "checkout", "target": "payments"}]}))):
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "alert.json").write_text(json.dumps(alert), encoding="utf-8")
+        (folder / name).write_text(text, encoding="utf-8")
+        pkg = court.investigate(read_any(folder, tmp_path / f"{name}.out"))
+        assert (pkg["verdict"], pkg["root"]) == ("INSUFFICIENT_EVIDENCE", None)

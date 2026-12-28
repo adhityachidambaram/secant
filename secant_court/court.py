@@ -120,6 +120,8 @@ def _hold_court(case: Case) -> dict:
         _real_business(case, pkg, odd)
     elif closing := observe.nothing_left(case):
         _dismiss(case, pkg, closing)
+    if ALERT_ALONE and pkg.get("root") and _alert_alone(case):
+        _nothing_behind_the_alert(case, pkg)
     if _only_the_page(case, pkg):
         _nothing_to_compare(case, pkg)
     if (case.parts or case.lone_witness) and (pkg.get("verdict") == "FALSE_ALARM" or not pkg.get("root")):
@@ -127,6 +129,25 @@ def _hold_court(case: Case) -> dict:
     if case.ledger_strong and pkg.get("verdict") != "FALSE_ALARM" and not any(s.says("T5") == SUPPORTS for s in case.suspects.values()):
         _cannot_tell(case, pkg)  # nothing undone on a copy brings the report to the ledger, and the ledger may be unfinished: which is wrong is open
     return pkg
+
+
+ALERT_ALONE = True
+
+
+def _alert_alone(case: Case) -> bool:
+    """Reports 6 and 8: an alert and a map of who calls whom, and nothing that happened: no run, row, reading, request, log line or change."""
+    b = case.b
+    dated = b.has_snapshot and any(b.day_column(t, case.day) for t in b.tables())  # a table of rows for the day, not a map read in as a table
+    return not (b.runs or dated or b.logs or b.changes or b.spans or any(b.metrics.values()) or (b.telemetry is not None and b.telemetry.series) or b.ledger)
+
+
+def _nothing_behind_the_alert(case: Case, pkg: dict) -> None:
+    claims.taint(case.b.evidence)
+    pkg.update(no_cause(), outcome="ONLY_AN_ALERT", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.2,
+               severity=dict(level="UNKNOWN", reason="only an alert and a map; nothing that happened"),
+               next_checks=[_check(f"Collect the logs, readings or runs of {case.node} and its neighbours around the alert.", "the place can be judged", "nothing can be said beyond the alert")],
+               why=f"Not enough evidence: there is only the alert on {case.node} and a map of who depends on whom. The alert says where trouble was seen, not where it began.")
+    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
 
 
 def _only_the_page(case: Case, pkg: dict) -> bool:
