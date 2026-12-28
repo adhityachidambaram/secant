@@ -138,3 +138,5 @@ Shaped on round 4's cases (now seen), judged only on round 5.
   that caller's key or rights are wrong and the caller is named; when many callers are denied, the server's rules changed and it stays named.
   Round 4: 28 more right (a wrong key with a late alert or sampled traces), none lost. My recordings have no server-side access change, so the
   opposite case is untested.
+- **Thin history, measured, nothing changed:** make_h8 on the guard's build (every other earlier day removed): 1 sure and wrong of 258 thin
+  cases, 0 of 258 with full history. Too small a signal here to justify lowering every answer on thin history; make_h8 joins the guard set.

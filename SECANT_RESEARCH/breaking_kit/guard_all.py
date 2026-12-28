@@ -55,7 +55,7 @@ def warehouse(code: str) -> dict:
         sh(sys.executable, "-m", "bench.suite", "build", "--out", str(dw), "--seed", str(DW_SEED), "--n", "3", "--groups", "classes,false_alarms,outage_shapes,real_project")
         (dw / ".built").write_text("")
     found = {}
-    for maker in ("make_h3.py", "make_h7.py", "make_h11.py", "make_h12.py", "make_h16.py"):
+    for maker in ("make_h3.py", "make_h7.py", "make_h8.py", "make_h11.py", "make_h12.py", "make_h16.py"):
         cases, out = TMP / maker.removesuffix(".py"), TMP / f"{maker.removesuffix('.py')}.json"
         shutil.rmtree(cases, ignore_errors=True)
         sh(sys.executable, str(HERE / maker), "--incidents", str(dw), "--out", str(cases), "--code", code)

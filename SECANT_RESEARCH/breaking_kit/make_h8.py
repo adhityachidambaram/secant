@@ -15,10 +15,14 @@ import shutil
 from pathlib import Path
 
 
+MIN_DAYS = 3  # the bench keeps only a few earlier days; halving three or four still leaves the alert day's neighbour
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--incidents", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--code", type=Path, default=None)  # not needed: the files are cut, nothing is replayed
     x = a.parse_args()
     shutil.rmtree(x.out, ignore_errors=True)
     x.out.mkdir(parents=True)
@@ -34,7 +38,7 @@ def main() -> None:
         day = json.loads((folder / "alert.json").read_text())["day"]
         metrics = json.loads((folder / "metrics.json").read_text())
         days = sorted({d for t in metrics.values() for d in t if d < day})
-        if len(days) < 6:  # thin history is judged against a full one: at least six earlier days to halve
+        if len(days) < MIN_DAYS:  # thin history is judged against a fuller one
             continue
         gone = set(days[-2::-2])  # every other earlier day, counting back from the day before the alert, which stays
         for tag in ("plain", "thin"):
