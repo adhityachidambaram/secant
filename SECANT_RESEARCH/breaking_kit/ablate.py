@@ -10,7 +10,6 @@ import argparse
 import json
 import os
 import sys
-from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 

@@ -21,7 +21,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "reconstructed_incidents/testbed"))
-import many  # noqa: E402
 from many import Lab, ask, crowd, draw, sample  # noqa: E402
 
 OUT = HERE / "recordings"

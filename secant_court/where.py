@@ -225,8 +225,6 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
     """Which change to the service is the cause. What a change did comes first: it must be able to produce the kind of failure that the service's
     own new errors show, and be the only change near the trouble that is. Shared words only add to that, never decide alone (report 4: a harmless
     deploy sharing the error's words was blamed, a guilty one in other words was missed). Time alone names nothing when NAME_BY_TIME is off."""
-    from .mechanism import echoed, failures, fit
-    from .words import bond
     after = lambda c: seconds(str(c["at"])) > onset + AFTER_SKEW
     if AFTER_ONSET:  # review F1: a repair made after the trouble began is the answer to it, not its cause; it is listed, never named
         touching = [c for c in touching if not (after(c) and (REMEDY.search(str(c.get("summary") or "")) or MITIGATES.search(str(c.get("summary") or ""))))]

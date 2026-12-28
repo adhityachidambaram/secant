@@ -45,7 +45,6 @@ def test_an_unfinished_ledger_gives_an_answer_with_the_doubt_in_it(tmp_path, mon
 
 def test_an_alert_and_a_map_alone_name_nothing(tmp_path):
     """Reports 6 and 8: with only an alert and a map of who depends on whom, the answer is "not enough evidence", whatever form the map has."""
-    from pathlib import Path
     from ingest.anything.assemble import read_any
     alert = {"receiver": "oncall", "status": "firing", "alerts": [{"status": "firing", "labels": {"alertname": "HighErrorRate", "service": "checkout"},
                                                                      "annotations": {"summary": "checkout error rate above 5%"}, "startsAt": "2026-12-28T01:40:00Z"}]}
