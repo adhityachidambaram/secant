@@ -1,0 +1,65 @@
+{
+  "before": {
+    "status": "NOT_FIXED",
+    "failed": [
+      "total",
+      "gone:change:c2-962"
+    ],
+    "checks": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.05% of the ledger's 8,844.26.",
+        "result": "FAIL",
+        "why": "the report now shows 9,273.66"
+      },
+      {
+        "id": "gone:change:c2-962",
+        "what": "The query no longer holds change c2-962.",
+        "result": "FAIL",
+        "why": "the edit is still there"
+      },
+      {
+        "id": "kept:change:c3-144",
+        "what": "The legitimate change c3-144 is still in the query.",
+        "result": "PASS",
+        "why": "still in place"
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "result": "PASS",
+        "why": "unchanged"
+      }
+    ]
+  },
+  "after": {
+    "status": "FIXED",
+    "failed": [],
+    "checks": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.05% of the ledger's 8,844.26.",
+        "result": "PASS",
+        "why": "the report now shows 8,844.26"
+      },
+      {
+        "id": "gone:change:c2-962",
+        "what": "The query no longer holds change c2-962.",
+        "result": "PASS",
+        "why": "the edit is gone"
+      },
+      {
+        "id": "kept:change:c3-144",
+        "what": "The legitimate change c3-144 is still in the query.",
+        "result": "PASS",
+        "why": "still in place"
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "result": "PASS",
+        "why": "unchanged"
+      }
+    ]
+  }
+}

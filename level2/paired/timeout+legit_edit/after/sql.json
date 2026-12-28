@@ -1,0 +1,4 @@
+{
+ "cobalt_atlas_58": "SELECT o.atlas_cobalt_95 AS atlas_cobalt_95, o.onyx_aurora_96 AS onyx_aurora_96, o.cobalt_delta_13 AS cobalt_delta_13, o.ember_harbor_73 AS ember_harbor_73,\n  o.nimbus_lumen_89 AS nimbus_lumen_89,\n  o.onyx_lotus_85 AS onyx_lotus_85,\n  o.pioneer_relay_81 AS pioneer_relay_81\nFROM delta_quartz_55 o\nWHERE o.harbor_vector_16 = 'paid'\n-- Note the owner of nimbus_lumen_89 (1)",
+ "relay_nimbus_35": "SELECT c.onyx_aurora_96 AS onyx_aurora_96, ROUND(SUM(\n  c.nimbus_lumen_89\n  - c.onyx_lotus_85 * 0.4\n  + c.pioneer_relay_81\n  + c.nimbus_lumen_89 * f.atlas_zenith_57 / 100.0\n), 2) AS orbit_lotus_21\nFROM pioneer_lumen_61 c\nJOIN summit_nimbus_35 s ON s.cobalt_delta_13 = c.cobalt_delta_13\nJOIN delta_quartz_29 f ON f.ember_harbor_73 = c.ember_harbor_73\nWHERE s.falcon_quartz_52\nGROUP BY 1"
+}

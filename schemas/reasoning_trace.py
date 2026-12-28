@@ -40,6 +40,9 @@ class UsageMetrics(BaseModel):
     seed: int = 42
     prompt_hashes: dict[str, str] = Field(default_factory=dict)
     wall_clock_seconds: float = 0.0
+    process_cpu_seconds: float = 0.0
+    process_peak_rss_mib: float | None = None
+    court_tool_calls: int = 0
     total_tool_calls: int = 0
     blocked_tool_calls: int = 0
     total_tokens: int = 0

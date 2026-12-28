@@ -1,0 +1,261 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-28T14:15:51.469314Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cargo_atlas_72",
+      "entries": [
+        {
+          "ts": "2026-12-18T02:00:00",
+          "component": "cargo_atlas_72",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T02:00:00",
+          "component": "cargo_atlas_72",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T02:00:00",
+          "component": "cargo_atlas_72",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T02:00:00",
+          "component": "cargo_atlas_72",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"cargo_atlas_72\", \"entries\": [{\"component\": \"cargo_atlas_72\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T02:00:00\"}, {\"component\": \"cargo_atlas_72\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T02:00:00\"}, {\"component\": \"cargo_atlas_72\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-20\", \"ts\": \"2026-12-20T02:00:00\"}, {\"component\": \"cargo_atlas_72\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-21\", \"ts\": \"2026-12-21T02:0",
+    "sha256": "07bd671b827ea3ae2f719ba09e7375f9d29d5f7396fb9cf943b6d5f1f69f3ff4"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-28T14:15:51.471291Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cargo_atlas_72",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"cargo_atlas_72\", \"metrics\": {}}",
+    "sha256": "1c81485478fb257f375f49c4046de1cc0b0da22e720ebe53b62f6b0cc547f19b"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-28T14:15:51.472687Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cargo_atlas_72",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"cargo_atlas_72\", \"config\": {}}",
+    "sha256": "1b1503d9f2c6678ab1708edc7340bedbe094edb21230941166ee09d83a461a6c"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-28T14:15:51.478307Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "cargo_atlas_72",
+      "inspected_nodes": [
+        "cargo_atlas_72",
+        "ember_relay_23",
+        "quartz_pioneer_10",
+        "harbor_atlas_35",
+        "falcon_falcon_42",
+        "falcon_lotus_65",
+        "ember_summit_15",
+        "cobalt_nimbus_85",
+        "quartz_atlas_40",
+        "delta_cargo_68",
+        "vector_falcon_66"
+      ],
+      "nodes": [
+        {
+          "id": "cargo_atlas_72",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_relay_23",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_pioneer_10",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "harbor_atlas_35",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "falcon_falcon_42",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_lotus_65",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_summit_15",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_nimbus_85",
+          "status": "DEGRADED",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_atlas_40",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_cargo_68",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "vector_falcon_66",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "cobalt_nimbus_85"
+      ],
+      "earliest_divergent_node": "cobalt_nimbus_85"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"cobalt_nimbus_85\"], \"earliest_divergent_node\": \"cobalt_nimbus_85\", \"inspected_nodes\": [\"cargo_atlas_72\", \"ember_relay_23\", \"quartz_pioneer_10\", \"harbor_atlas_35\", \"falcon_falcon_42\", \"falcon_lotus_65\", \"ember_summit_15\", \"cobalt_nimbus_85\", \"quartz_atlas_40\", \"delta_cargo_68\", \"vector_falcon_66\"], \"nodes\": [{\"id\": \"cargo_atlas_72\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"ember_relay_23\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"quartz_pioneer_10\",",
+    "sha256": "7d1879473411bcef8d92e8169a3ec442fdec3c765da66c7242f69f69ebcf6d6b"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-28T14:15:51.491588Z",
+    "taint": "untrusted_external",
+    "redacted": true,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cobalt_nimbus_85",
+      "entries": [
+        {
+          "ts": "2026-12-21T01:01:00",
+          "component": "cobalt_nimbus_85",
+          "level": "ERROR",
+          "msg": "429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries"
+        },
+        {
+          "ts": "2026-12-18T01:18:00",
+          "component": "cobalt_nimbus_85",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T01:00:00",
+          "component": "cobalt_nimbus_85",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T01:15:00",
+          "component": "cobalt_nimbus_85",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T01:01:00",
+          "component": "cobalt_nimbus_85",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        },
+        {
+          "ts": "2026-12-21T01:01:03",
+          "component": "cobalt_nimbus_85",
+          "level": "ERROR",
+          "msg": "429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries"
+        },
+        {
+          "ts": "2026-12-21T01:30:00",
+          "component": "cobalt_nimbus_85",
+          "level": "DEBUG",
+          "msg": "connecting with Authorization: Bearer <REDACTED_BEARER_1>"
+        },
+        {
+          "ts": "2026-12-18T01:12:00",
+          "component": "cobalt_nimbus_85",
+          "level": "WARN",
+          "msg": "429 Too Many Requests from api.summit-summit-24.partner; retry succeeded"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"cobalt_nimbus_85\", \"entries\": [{\"component\": \"cobalt_nimbus_85\", \"level\": \"ERROR\", \"msg\": \"429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries\", \"ts\": \"2026-12-21T01:01:00\"}, {\"component\": \"cobalt_nimbus_85\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T01:18:00\"}, {\"component\": \"cobalt_nimbus_85\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T01:00:00\"}, {\"component\": \"cobalt_nimbus_85\", ",
+    "sha256": "23b046c6a74b2f699bc648347c5023c01408f6ed7ee3f714a98f7a629f212873"
+  },
+  "ev-006": {
+    "evidence_id": "ev-006",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-28T14:15:51.494016Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cobalt_nimbus_85",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"cobalt_nimbus_85\", \"metrics\": {}}",
+    "sha256": "49efedb94333c8d993719c5e2ad8d1a3432f38b9394ca1a77c10e8175f007357"
+  },
+  "ev-007": {
+    "evidence_id": "ev-007",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-28T14:15:51.495288Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cobalt_nimbus_85",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"cobalt_nimbus_85\", \"config\": {}}",
+    "sha256": "cd5c993105d7afbffaa1b994bf6848de28bbe315a613c6fd00dc1203b679f0be"
+  }
+}

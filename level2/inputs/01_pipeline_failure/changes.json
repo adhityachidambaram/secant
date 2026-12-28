@@ -1,0 +1,35 @@
+[
+ {
+  "id": "c1-417",
+  "at": "2026-12-20T23:30:00",
+  "kind": "deploy",
+  "target": "kite_ember_19",
+  "summary": "Release 2.3.1 for fleet metrics",
+  "before": null,
+  "after": null,
+  "file": "src/kite_ember_19.py",
+  "commit": "b33df7adf6"
+ },
+ {
+  "id": "c2-280",
+  "at": "2026-12-21T03:05:00",
+  "kind": "config",
+  "target": "delta_summit_65",
+  "summary": "Dashboard cache ttl 300 -> 600",
+  "before": null,
+  "after": null,
+  "file": "config/delta_summit_65.yaml",
+  "commit": "beec7b4364"
+ },
+ {
+  "id": "c3-397",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "delta_nimbus_14",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.cargo_cargo_12 AS cargo_cargo_12, ROUND(SUM(s.onyx_pioneer_18 * r.cargo_kite_14 * (1 + COALESCE(f.pioneer_cobalt_98, 0) / 100.0)), 2) AS falcon_delta_89\nFROM zenith_lumen_73 s\nLEFT JOIN relay_lotus_75 d ON s.relay_aurora_43 = d.relay_aurora_43\nLEFT JOIN pioneer_falcon_63 f ON f.kite_ember_95 = s.kite_ember_95 AND f.cargo_cargo_12 = s.cargo_cargo_12\nJOIN nimbus_nimbus_72 r ON r.kite_ember_95 = s.kite_ember_95\nGROUP BY 1",
+  "after": "SELECT s.cargo_cargo_12 AS cargo_cargo_12, ROUND(SUM(s.onyx_pioneer_18 * r.cargo_kite_14 * (1 + COALESCE(f.pioneer_cobalt_98, 0) / 100.0)), 2) AS falcon_delta_89\nFROM zenith_lumen_73 s\nLEFT JOIN relay_lotus_75 d ON s.relay_aurora_43 = d.relay_aurora_43\nLEFT JOIN pioneer_falcon_63 f ON f.kite_ember_95 = s.kite_ember_95 AND f.cargo_cargo_12 = s.cargo_cargo_12\nJOIN nimbus_nimbus_72 r ON r.kite_ember_95 = s.kite_ember_95\n-- billing per day\nGROUP BY 1",
+  "file": "models/delta_nimbus_14.sql",
+  "commit": "eac247503f"
+ }
+]

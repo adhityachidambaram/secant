@@ -1,0 +1,155 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-28T14:15:42.296340Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "relay_nimbus_99",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"relay_nimbus_99\"}",
+    "sha256": "4d93316089f7c72b6651d588efc423c9b3356331037ea388274a70ad92f9a0b9"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-28T14:15:42.297993Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "relay_nimbus_99",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"relay_nimbus_99\", \"metrics\": {}}",
+    "sha256": "263550ee5ec616b9f288a1aea32639df3105712a46ae90c6811a23fe8c2d38ff"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-28T14:15:42.299178Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "relay_nimbus_99",
+      "inspected_nodes": [
+        "relay_nimbus_99",
+        "falcon_ember_54",
+        "falcon_falcon_53",
+        "pioneer_onyx_31",
+        "cobalt_ember_13",
+        "quartz_pioneer_18",
+        "vector_vector_87",
+        "delta_lumen_65",
+        "lotus_aurora_46",
+        "summit_harbor_17",
+        "cobalt_aurora_71"
+      ],
+      "nodes": [
+        {
+          "id": "relay_nimbus_99",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_ember_54",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_falcon_53",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "pioneer_onyx_31",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "cobalt_ember_13",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_pioneer_18",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "vector_vector_87",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_lumen_65",
+          "status": "DEGRADED",
+          "schema_changed": null
+        },
+        {
+          "id": "lotus_aurora_46",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "summit_harbor_17",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_aurora_71",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "delta_lumen_65"
+      ],
+      "earliest_divergent_node": "delta_lumen_65"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"delta_lumen_65\"], \"earliest_divergent_node\": \"delta_lumen_65\", \"inspected_nodes\": [\"relay_nimbus_99\", \"falcon_ember_54\", \"falcon_falcon_53\", \"pioneer_onyx_31\", \"cobalt_ember_13\", \"quartz_pioneer_18\", \"vector_vector_87\", \"delta_lumen_65\", \"lotus_aurora_46\", \"summit_harbor_17\", \"cobalt_aurora_71\"], \"nodes\": [{\"id\": \"relay_nimbus_99\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"falcon_ember_54\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"falcon_falcon_53\",",
+    "sha256": "ec031925488dc1fe4d3f92441cd40d6048eced0e30ad31f9d240472103922828"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-28T14:15:42.302436Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "delta_lumen_65",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"delta_lumen_65\"}",
+    "sha256": "49442b7043fb0691b06d91f26fec8deb72b24dc936e6b0c53f5e6fa4ce5852a8"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-28T14:15:42.303441Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "delta_lumen_65",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"delta_lumen_65\", \"metrics\": {}}",
+    "sha256": "045969ed60d5715ba6b9b2e9f22c71408eb900a95b3b4312b653cc35b761ce55"
+  }
+}

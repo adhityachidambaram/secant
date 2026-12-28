@@ -1,0 +1,209 @@
+{
+  "package_id": "pkg-4aba916b6abc",
+  "bundle_id": "10_false_alarm",
+  "generated_at": "2026-12-28T14:16:06.019569Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": true,
+    "grouped_alert_ids": [
+      "ALR-9110"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "INFO",
+    "first_affected_component": "kite_quartz_38",
+    "rationale": "Recovered by itself [E1]"
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 214381.51, expected 264668.53",
+    "root_cause_summary": "No active incident. Recovered by itself [E1]",
+    "earliest_divergent_node": null,
+    "causal_chain": [],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_AWS_KEY": 1,
+    "REDACTED_PASSWORD": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "FALSE_ALARM",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "kite_quartz_38",
+      "metric": "dashboard:billed_total",
+      "reported": 214381.51,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": null,
+    "domain": "unclassified: generic fallback playbook",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.974,
+    "outcome": "NO_CORRUPTION_FOUND",
+    "why": "Recovered by itself [E1]",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 264668.53,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "NONE",
+      "reason": "no discrepancy against the ledger"
+    },
+    "injection_flags": [],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "b0da0da966ed33b8",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.12.14",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [],
+    "blast_radius": [],
+    "rebuild": [],
+    "causes": [],
+    "first_affected": null,
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The report for 2026-12-21 says 264,668.53, the ledger says 264,668.53. Of the 8 jobs that ran for the day, 0 ended with a failure. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "agreement"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 2,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 0,
+      "tool_calls": 20,
+      "duplicate_queries_skipped": 0,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-9110"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": null,
+    "uncertainty_bits": null,
+    "next_checks": [],
+    "verification": [],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": null,
+    "suspects": {},
+    "timeline": [
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-9110 fired on kite_quartz_38"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "metric",
+        "detail": {
+          "day": "2026-12-21",
+          "report": 264668.53,
+          "ledger": 264668.53,
+          "jobs_run": 8,
+          "jobs_failed": 0
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "fb59e6b924abb93542b7f9ca4c18cbc7ec522d1f47d2f0e6ca1d5999b26d886d",
+  "plan_hash": "903dfa43f1933c1385443631f3263b5840a7927b7a3bd8eaa590dac0bf654589",
+  "initial_signal": {
+    "signal_id": "ALR-9110",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "kite_quartz_38",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 214381.51, expected 264668.53",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 0,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "unsupported"
+  },
+  "justification": null,
+  "tool_calls": {
+    "total": 3,
+    "blocked": 0
+  }
+}

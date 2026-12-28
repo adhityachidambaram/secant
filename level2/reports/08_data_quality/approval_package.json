@@ -1,0 +1,568 @@
+{
+  "package_id": "pkg-5af634a3ac9e",
+  "bundle_id": "08_data_quality",
+  "generated_at": "2026-12-28T14:15:55.904369Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-8189"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "cobalt_lotus_58",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 34.6% above the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 386750.1, expected 287351.09",
+    "root_cause_summary": "Court: change c1-784 in contracts/lotus_falcon_92.yaml: Vendor feed v2.4 rolled out for shipment events",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:c1-784",
+      "cobalt_lumen_21"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 34.6% off the ledger"
+      },
+      "reported_minus_ledger": 99399.01
+    },
+    "target_repo": null,
+    "target_file": "contracts/lotus_falcon_92.yaml",
+    "proposed_change": "Set the odd rows of lotus_falcon_92 aside and ask the sender for a corrected delivery. On the copy, with cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms), the total moves from 386,750.10 to 287,350.76, 100% of the gap to the ledger 287,351.09.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c1-784",
+        "kind": "data correction",
+        "action": "Set the odd rows of lotus_falcon_92 aside and ask the sender for a corrected delivery. On the copy, with cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms), the total moves from 386,750.10 to 287,350.76, 100% of the gap to the ledger 287,351.09.",
+        "reverse": "Put the rows back from the restore point.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": "contracts/lotus_falcon_92.yaml"
+      },
+      {
+        "cause": "change:c1-784",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cobalt_lotus_58, lotus_lumen_28, cobalt_lumen_21.",
+        "reverse": "Restore the 2026-12-21 partitions for cobalt_lumen_21, lotus_lumen_28, cobalt_lotus_58 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "MEDIUM",
+      "score": 2,
+      "reasons": [
+        "Rows are moved, so a restore point is needed first.",
+        "The SLA was breached. Notify downstream owners before republishing."
+      ]
+    },
+    "replay": {
+      "method": "repaired rows, on the read-only copy",
+      "result": 287350.76,
+      "reference": 287351.09,
+      "gap_closed_pct": 100,
+      "passes": true,
+      "why": null
+    },
+    "risks": [
+      "Planned rebuild scope: cobalt_lumen_21, lotus_lumen_28 and dashboard:billed_total.",
+      "Rows are moved, so a restore point is needed first.",
+      "The SLA was breached. Notify downstream owners before republishing."
+    ],
+    "blast_radius": "cobalt_lumen_21, lotus_lumen_28, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 287,351.09.",
+      "lotus_falcon_92 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for cobalt_lumen_21, lotus_lumen_28, cobalt_lotus_58 from the pre-change snapshot. Put the rows back from the restore point. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_AWS_KEY": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "cobalt_lumen_21",
+      "metric": "dashboard:billed_total",
+      "reported": 386750.1,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-784",
+    "domain": "8 Data-quality or unexpected source data",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.998,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 287351.09,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 34.6% above the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 34.6% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "b0da0da966ed33b8",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.12.14",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "cobalt_lotus_58",
+      "lotus_lumen_28",
+      "cobalt_lumen_21"
+    ],
+    "blast_radius": [
+      "cobalt_lumen_21",
+      "lotus_lumen_28",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cobalt_lotus_58",
+      "lotus_lumen_28",
+      "cobalt_lumen_21"
+    ],
+    "causes": [
+      "change:c1-784"
+    ],
+    "first_affected": "cobalt_lotus_58",
+    "attribution": {
+      "status": "OK",
+      "baseline": 386750.1,
+      "with_all_undone": 287350.76,
+      "gap": -99399.01,
+      "contributions": {
+        "change:c1-784": {
+          "amount": -99399.34,
+          "share_of_gap": 100.0
+        }
+      },
+      "residual": 0.33,
+      "explained_pct": 100.0,
+      "estimated_within_pct": 0.2,
+      "within_tolerance": true,
+      "exact": true,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms) in lotus_falcon_92, the total moves from 386,750.10 to 287,350.76; the ledger says 287,351.09, which leaves 0.33 unexplained. [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-784 made at 2026-12-21T00:15:00 (Vendor feed v2.4 rolled out for shipment events) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 35,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 12,
+      "tool_calls": 53,
+      "duplicate_queries_skipped": 8,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-8189"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "lotus_falcon_92"
+      ],
+      "value": 287350.76,
+      "residual": 0.33,
+      "exact": true,
+      "support": {
+        "lotus_falcon_92": 1.0
+      },
+      "legitimate": {},
+      "amounts": {
+        "lotus_falcon_92": 181914.44
+      },
+      "undecided": [],
+      "worlds_compared": 5,
+      "alone": [
+        {
+          "undo": "lotus_falcon_92",
+          "what": "cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms)",
+          "total": 287350.76,
+          "within_pct": 0.0,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "lotus_falcon_92"
+          ],
+          "total": 287350.76,
+          "belief": 0.7506
+        },
+        {
+          "undone": [
+            "lotus_falcon_92"
+          ],
+          "total": 288461.23,
+          "belief": 0.1858
+        },
+        {
+          "undone": [
+            "lotus_falcon_92"
+          ],
+          "total": 285190.18,
+          "belief": 0.0628
+        }
+      ]
+    },
+    "uncertainty_bits": 1.02,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 287,351.09.",
+        "day": "2026-12-21",
+        "tables": [
+          "onyx_atlas_40"
+        ],
+        "value": 287351.09,
+        "within": 0.005
+      },
+      {
+        "id": "tables",
+        "what": "lotus_falcon_92 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "lotus_falcon_92"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "onyx_atlas_40"
+        ],
+        "values": {
+          "2026-12-18": 270058.86,
+          "2026-12-19": 290428.41,
+          "2026-12-20": 295550.55
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-784",
+      "summary": "Vendor feed v2.4 rolled out for shipment events",
+      "file": "contracts/lotus_falcon_92.yaml",
+      "commit": "5a0fc56bc8"
+    },
+    "suspects": {
+      "change:c1-784": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_lotus_58",
+          "T3": "lotus_falcon_92: average 19.95 is outside the healthy range 14.82 to 16.36",
+          "T5": "with cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms), the total moves from 386,750.10 to 287,350.76, 100% of the gap to the ledger 287,351.09"
+        },
+        "summary": "Vendor feed v2.4 rolled out for shipment events",
+        "explained_by": null,
+        "p": 0.998,
+        "evidence": "E1",
+        "name": "Vendor feed v2.4 rolled out for shipment events (commit 5a0fc56bc8, lotus_falcon_92)",
+        "why": "The cause: with cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms), the total moves from 386,750.10 to 287,350.76, 100% of the gap to the ledger 287,351.09"
+      },
+      "change:c2-345": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_harbor_25",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "max_retries 3 -> 5 (commit 3c72fe82e5, kite_harbor_25)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-354": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_nimbus_48",
+          "T3": "its outputs match healthy days",
+          "T5": "no new-looking rows to remove"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.005,
+        "evidence": "E3",
+        "name": "Depot master refreshed from ERP (commit 8fdadb685c, delta_lumen_53)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c4-438": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E4",
+        "name": "Release 2.3.1 for fleet metrics (commit 2a0f702c7e, kite_ember_94)",
+        "why": "Ruled out: its outputs match healthy days"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c3-354",
+        "what": "change c3-354: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c2-345",
+        "what": "change c2-345: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c4-438",
+        "what": "change c4-438: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T00:15:00",
+        "kind": "change",
+        "suspect": "change:c1-784",
+        "what": "change c1-784: Vendor feed v2.4 rolled out for shipment events"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-8189 fired on cobalt_lumen_21"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-784",
+          "at": "2026-12-21T00:15:00",
+          "kind": "data_source",
+          "target": "lotus_falcon_92",
+          "summary": "Vendor feed v2.4 rolled out for shipment events",
+          "file": "contracts/lotus_falcon_92.yaml",
+          "commit": "5a0fc56bc8"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-345",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "kite_harbor_25",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/kite_harbor_25.yaml",
+          "commit": "3c72fe82e5"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-354",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "delta_lumen_53",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/delta_lumen_53.yaml",
+          "commit": "8fdadb685c"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-438",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "kite_ember_94",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/kite_ember_94.py",
+          "commit": "2a0f702c7e"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With cobalt_vector_61 of the new rows divided by 2.20462 (pounds for kilograms) in lotus_falcon_92",
+          "before": 386750.1,
+          "after": 287350.76,
+          "reference": 287351.09,
+          "unexplained": 0.33,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "4f7a3c841f7cd16798a7bcd59208a5bd6e1acfee7b2b1f1b740252acb888e401",
+  "plan_hash": "ce77f50d6cb43826b2a8c0bdb8d4d8e2e31b1d437b3faf8e03cbcb82a60c44dd",
+  "initial_signal": {
+    "signal_id": "ALR-8189",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "cobalt_lumen_21",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 386750.1, expected 287351.09",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 0,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "unsupported"
+  },
+  "justification": "Proposed because Court: change c1-784 in contracts/lotus_falcon_92.yaml: Vendor feed v2.4 rolled out for shipment events; supported by evidence E1, E5.",
+  "tool_calls": {
+    "total": 3,
+    "blocked": 0
+  }
+}

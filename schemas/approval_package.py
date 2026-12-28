@@ -57,6 +57,7 @@ class RemedyStep(BaseModel):
     action: str
     reverse: str
     patch: str | None = None
+    reverse_patch: str | None = None
     file: str | None = None
 
 
@@ -86,6 +87,8 @@ class ReplayCheck(BaseModel):
 class RemediationRecommendation(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    status: Literal["PROPOSED_NOT_APPLIED"] = "PROPOSED_NOT_APPLIED"
+    impact: dict[str, Any] = Field(default_factory=dict)
     target_repo: str | None = None
     target_file: str | None = None
     proposed_change: str

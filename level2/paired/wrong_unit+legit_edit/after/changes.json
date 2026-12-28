@@ -1,0 +1,45 @@
+[
+ {
+  "id": "c1-731",
+  "at": "2026-12-20T08:00:00",
+  "kind": "sql",
+  "target": "lumen_aurora_10",
+  "summary": "Bill pre-authorised orders as agreed with finance",
+  "before": "SELECT o.zenith_quartz_42 AS zenith_quartz_42, o.orbit_vector_73 AS orbit_vector_73, o.zenith_lumen_17 AS zenith_lumen_17, o.ember_vector_65 AS ember_vector_65,\n  o.ember_cobalt_58 AS ember_cobalt_58,\n  o.aurora_nimbus_38 AS aurora_nimbus_38,\n  o.harbor_quartz_81 AS harbor_quartz_81\nFROM pioneer_relay_74 o\nWHERE o.aurora_ember_35 = 'paid'",
+  "after": "SELECT o.zenith_quartz_42 AS zenith_quartz_42, o.orbit_vector_73 AS orbit_vector_73, o.zenith_lumen_17 AS zenith_lumen_17, o.ember_vector_65 AS ember_vector_65,\n  o.ember_cobalt_58 AS ember_cobalt_58,\n  o.aurora_nimbus_38 AS aurora_nimbus_38,\n  o.harbor_quartz_81 AS harbor_quartz_81\nFROM pioneer_relay_74 o\nWHERE o.aurora_ember_35 IN ('paid', 'preauthorised')",
+  "file": "models/lumen_aurora_10.sql"
+ },
+ {
+  "id": "c2-875",
+  "at": "2026-12-20T14:30:00",
+  "kind": "sql",
+  "target": "lumen_aurora_10",
+  "summary": "Comment only: Mark a as reviewed",
+  "before": "SELECT o.zenith_quartz_42 AS zenith_quartz_42, o.orbit_vector_73 AS orbit_vector_73, o.zenith_lumen_17 AS zenith_lumen_17, o.ember_vector_65 AS ember_vector_65,\n  o.ember_cobalt_58 AS ember_cobalt_58,\n  o.aurora_nimbus_38 AS aurora_nimbus_38,\n  o.harbor_quartz_81 AS harbor_quartz_81\nFROM pioneer_relay_74 o\nWHERE o.aurora_ember_35 IN ('paid', 'preauthorised')",
+  "after": "-- Explain ember_cobalt_58 for new joiners (1)\nSELECT o.zenith_quartz_42 AS zenith_quartz_42, o.orbit_vector_73 AS orbit_vector_73, o.zenith_lumen_17 AS zenith_lumen_17, o.ember_vector_65 AS ember_vector_65,\n  o.ember_cobalt_58 AS ember_cobalt_58,\n  o.aurora_nimbus_38 AS aurora_nimbus_38,\n  o.harbor_quartz_81 AS harbor_quartz_81\nFROM pioneer_relay_74 o\nWHERE o.aurora_ember_35 IN ('paid', 'preauthorised')",
+  "file": "models/lumen_aurora_10.sql"
+ },
+ {
+  "id": "c3-675",
+  "at": "2026-12-20T18:45:00",
+  "kind": "data_source",
+  "target": "pioneer_relay_74",
+  "summary": "Partner feed for drone orders switched on"
+ },
+ {
+  "id": "c4-684",
+  "at": "2026-12-20T12:05:00",
+  "kind": "config",
+  "target": "orbit_nimbus_81",
+  "summary": "Dashboard cache ttl 300 -> 600",
+  "before": "300",
+  "after": "600"
+ },
+ {
+  "id": "c5-635",
+  "at": "2026-12-20T15:40:00",
+  "kind": "deploy",
+  "target": "quartz_lotus_13",
+  "summary": "Bump the logging library"
+ }
+]

@@ -6,7 +6,7 @@ import secrets
 import sqlite3
 from datetime import timedelta
 
-from agent.gate import StalePlan, evidence_digest, record_decision
+from agent.gate import StalePlan, evidence_digest, record_decision, replay_obstacle
 from guardrails.redactor import SemanticRedactor
 from schemas.approval_package import ApprovalPackage, ConfidenceBand
 from schemas.evidence import EvidenceRecord
@@ -45,6 +45,8 @@ def must_open(package: ApprovalPackage) -> list[str]:
 def obstacle(package: ApprovalPackage) -> str | None:
     """Why this package cannot be approved by anybody, if there is a reason."""
     court = package.court or {}
+    if why := replay_obstacle(package):
+        return why
     on_condition = package.remediation_recommendation and package.remediation_recommendation.only_if
     if court.get("verdict") == "FALSE_ALARM" or on_condition or (court.get("root") and package.diagnosis.confidence_band is not ConfidenceBand.LOW):
         return None

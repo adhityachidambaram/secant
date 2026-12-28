@@ -22,6 +22,19 @@ Team **Goofygenhacks**, IITM FedEx SMART Center Hackathon, Shaastra 2027
 
 ---
 
+## Level 2 evaluation
+
+[Submission guide](level2/README.md) · [Measured results](level2/results.json) · [Approval schema](level2/approval.schema.json)
+
+After extraction, open `level2/index.html` to inspect all 20 reports. Run the following from the repository root after installing the dependencies.
+
+```sh
+python -m agent --level 2 --bundle level2/inputs/03_sql_change --out runs/review
+python -m agent.review --package runs/review/approval_package.json
+```
+
+The [Level 2 guide](level2/README.md) distinguishes replayed results, manual checks and unresolved leads. The larger diagnosis benchmarks and original outputs below describe earlier builds.
+
 ## What Secant is
 
 **Every job is green, and the revenue is wrong. Ten things changed that day. Which one did it?**

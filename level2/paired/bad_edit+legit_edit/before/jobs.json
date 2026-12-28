@@ -1,0 +1,74 @@
+{
+ "kite_onyx_49": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [],
+  "outputs": [
+   "nimbus_aurora_16"
+  ]
+ },
+ "lumen_cobalt_30": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [],
+  "outputs": [
+   "aurora_aurora_73"
+  ]
+ },
+ "atlas_vector_61": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [],
+  "outputs": [
+   "harbor_pioneer_21"
+  ]
+ },
+ "delta_falcon_46": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [
+   "nimbus_aurora_16"
+  ],
+  "outputs": [
+   "vector_aurora_61"
+  ]
+ },
+ "quartz_kite_39": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [
+   "vector_aurora_61",
+   "aurora_aurora_73",
+   "harbor_pioneer_21"
+  ],
+  "outputs": [
+   "quartz_nimbus_73"
+  ]
+ },
+ "cargo_kite_10": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [
+   "quartz_nimbus_73"
+  ],
+  "outputs": [
+   "dashboard:daily_total"
+  ],
+  "deadline": "04:00"
+ },
+ "zenith_cargo_60": {
+  "region": "europe-west4",
+  "account": "sa-orders",
+  "api": null,
+  "inputs": [],
+  "outputs": [
+   "cobalt_lumen_26_returns"
+  ]
+ }
+}

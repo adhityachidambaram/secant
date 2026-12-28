@@ -1,0 +1,217 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-28T14:15:11.708026Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "delta_summit_65",
+      "inspected_nodes": [
+        "delta_summit_65",
+        "delta_lumen_85",
+        "delta_nimbus_14",
+        "zenith_lumen_73",
+        "relay_lotus_75",
+        "pioneer_falcon_63",
+        "nimbus_nimbus_72",
+        "ember_cobalt_26",
+        "delta_relay_80",
+        "pioneer_cargo_50",
+        "nimbus_kite_63"
+      ],
+      "nodes": [
+        {
+          "id": "delta_summit_65",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_lumen_85",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_nimbus_14",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_lumen_73",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "relay_lotus_75",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "pioneer_falcon_63",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "nimbus_nimbus_72",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_cobalt_26",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_relay_80",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "pioneer_cargo_50",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "nimbus_kite_63",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "pioneer_cargo_50"
+      ],
+      "earliest_divergent_node": "pioneer_cargo_50"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"pioneer_cargo_50\"], \"earliest_divergent_node\": \"pioneer_cargo_50\", \"inspected_nodes\": [\"delta_summit_65\", \"delta_lumen_85\", \"delta_nimbus_14\", \"zenith_lumen_73\", \"relay_lotus_75\", \"pioneer_falcon_63\", \"nimbus_nimbus_72\", \"ember_cobalt_26\", \"delta_relay_80\", \"pioneer_cargo_50\", \"nimbus_kite_63\"], \"nodes\": [{\"id\": \"delta_summit_65\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"delta_lumen_85\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"delta_nimbus_14\", \"s",
+    "sha256": "da38ca656c6c099ee68489200d0a2307bef1660c9387d09a710f75cde6ed3c83"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-28T14:15:11.709838Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "delta_summit_65",
+      "entries": [
+        {
+          "ts": "2026-12-18T02:00:00",
+          "component": "delta_summit_65",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T02:00:00",
+          "component": "delta_summit_65",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T02:00:00",
+          "component": "delta_summit_65",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T02:00:00",
+          "component": "delta_summit_65",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"delta_summit_65\", \"entries\": [{\"component\": \"delta_summit_65\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T02:00:00\"}, {\"component\": \"delta_summit_65\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T02:00:00\"}, {\"component\": \"delta_summit_65\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-20\", \"ts\": \"2026-12-20T02:00:00\"}, {\"component\": \"delta_summit_65\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-21\", \"ts\": \"2026-12-21",
+    "sha256": "dc2b4154e6cd27540cbf7462ac62db2e858e521487235d2a24681d1090a5cdb2"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-28T14:15:11.711111Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "delta_summit_65",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"delta_summit_65\", \"metrics\": {}}",
+    "sha256": "7a393d774ea2ad0892c29e88e7da33a46b2273334fe7f3d5838c30cdcd18fe63"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-28T14:15:11.713164Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "pioneer_cargo_50",
+      "entries": [
+        {
+          "ts": "2026-12-21T01:03:00",
+          "component": "pioneer_cargo_50",
+          "level": "ERROR",
+          "msg": "Worker lost: container killed with exit code 137 (out of memory)"
+        },
+        {
+          "ts": "2026-12-18T01:13:00",
+          "component": "pioneer_cargo_50",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T01:04:00",
+          "component": "pioneer_cargo_50",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T01:00:00",
+          "component": "pioneer_cargo_50",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T01:03:00",
+          "component": "pioneer_cargo_50",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        },
+        {
+          "ts": "2026-12-21T01:03:03",
+          "component": "pioneer_cargo_50",
+          "level": "ERROR",
+          "msg": "Worker lost: container killed with exit code 137 (out of memory)"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"pioneer_cargo_50\", \"entries\": [{\"component\": \"pioneer_cargo_50\", \"level\": \"ERROR\", \"msg\": \"Worker lost: container killed with exit code 137 (out of memory)\", \"ts\": \"2026-12-21T01:03:00\"}, {\"component\": \"pioneer_cargo_50\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T01:13:00\"}, {\"component\": \"pioneer_cargo_50\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T01:04:00\"}, {\"component\": \"pioneer_cargo_50\", \"level\": \"INFO\", \"msg\": \"ru",
+    "sha256": "6d0457cad2de9d45e061feb5ffc76b28bd69a92a0c170ca54ef66da3ec9cc276"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-28T14:15:11.714700Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "pioneer_cargo_50",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"pioneer_cargo_50\", \"metrics\": {}}",
+    "sha256": "60a20e71257f305cc4f353c02d4f9a753b56418999a573449e9306c2fc7d529b"
+  }
+}

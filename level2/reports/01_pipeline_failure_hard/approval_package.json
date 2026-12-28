@@ -1,0 +1,650 @@
+{
+  "package_id": "pkg-06eea9912b26",
+  "bundle_id": "01_pipeline_failure_hard",
+  "generated_at": "2026-12-28T14:15:15.407448Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-2125"
+    ],
+    "failure_class": "01_data_pipeline_failure",
+    "severity": "CRITICAL",
+    "first_affected_component": "orbit_kite_19",
+    "rationale": "Classified as 01_data_pipeline_failure (playbook-vocabulary score 4.00) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 9.3% below the ledger; 1 failed or partial job; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 309448.63, expected 341020.82; orbit_kite_19: Worker lost: container killed with exit code 137 (out of memory)",
+    "root_cause_summary": "Court: The fault entered at orbit_kite_19 (quartz_falcon_48: no rows for the day). With quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82. No recorded change explains it",
+    "earliest_divergent_node": "orbit_kite_19",
+    "causal_chain": [
+      "job:orbit_kite_19",
+      "orbit_kite_19",
+      "zenith_atlas_41"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-1",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'orbit_kite_19'.",
+        "cited_evidence_ids": [
+          "ev-001"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads 'Worker lost: container killed with exit code 137 (out of memory)'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream task or table failed before downstream execution",
+        "check": "lineage_edn_on_path",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-001"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check lineage_edn_on_path"
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Worker OOM or resource exhaustion during transformation",
+        "check": "memory_saturated",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.7,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 9.3% off the ledger"
+      },
+      "reported_minus_ledger": -31572.19
+    },
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Compare peak memory for orbit_kite_19 with its worker limit. If exhausted, reduce batch size in staging until a complete run fits. Check row counts before replaying the affected day.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "job:orbit_kite_19",
+        "kind": "config",
+        "action": "Compare peak memory for orbit_kite_19 with its worker limit. If exhausted, reduce batch size in staging until a complete run fits. Check row counts before replaying the affected day.",
+        "reverse": "Restore the recorded batch size for orbit_kite_19. Restore the affected partitions from the pre-run snapshot and compare row counts and checksums.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      },
+      {
+        "cause": "job:orbit_kite_19",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: orbit_kite_19, zenith_quartz_73, zenith_atlas_41.",
+        "reverse": "Restore the 2026-12-21 partitions for zenith_atlas_41, zenith_quartz_73, orbit_kite_19 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "HIGH",
+      "score": 4,
+      "reasons": [
+        "The cause is likely, not proven.",
+        "Another cause is still open, so this may not be the whole fix.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": null,
+    "risks": [
+      "Planned rebuild scope: zenith_atlas_41, zenith_quartz_73 and dashboard:billed_total.",
+      "The cause is likely, not proven.",
+      "Another cause is still open, so this may not be the whole fix.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "zenith_atlas_41, zenith_quartz_73, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 341,020.82.",
+      "orbit_kite_19 ran again without an error.",
+      "quartz_falcon_48 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for zenith_atlas_41, zenith_quartz_73, orbit_kite_19 from the pre-change snapshot. Restore the recorded batch size for orbit_kite_19. Restore the affected partitions from the pre-run snapshot and compare row counts and checksums. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_PASSWORD": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "zenith_atlas_41",
+      "metric": "dashboard:billed_total",
+      "reported": 309448.63,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "job:orbit_kite_19",
+    "domain": "1 Data pipeline failure",
+    "confidence": 0.7,
+    "band": "MEDIUM",
+    "calibrated_p": 0.989,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:c4-661"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 341020.82,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 9.3% below the ledger; 1 failed or partial job; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 9.3% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "b0da0da966ed33b8",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.12.14",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.7,
+        "why": "the investigation is not closed"
+      }
+    ],
+    "causal_chain": [
+      "orbit_kite_19",
+      "zenith_quartz_73",
+      "zenith_atlas_41"
+    ],
+    "blast_radius": [
+      "zenith_atlas_41",
+      "zenith_quartz_73",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "orbit_kite_19",
+      "zenith_quartz_73",
+      "zenith_atlas_41"
+    ],
+    "causes": [
+      "job:orbit_kite_19"
+    ],
+    "first_affected": "orbit_kite_19",
+    "attribution": {
+      "status": "OK",
+      "baseline": 309448.63,
+      "with_all_undone": 343997.97,
+      "gap": 31572.19,
+      "contributions": {
+        "table:quartz_falcon_48": {
+          "amount": 34549.34,
+          "share_of_gap": 109.4
+        }
+      },
+      "residual": -2977.15,
+      "explained_pct": 109.4,
+      "estimated_within_pct": 1.0,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c4-661"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97; the ledger says 341,020.82, which leaves -2,977.15 unexplained. [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The job orbit_kite_19 failed at 2026-12-21T01:12:00 with: Worker lost: container killed with exit code 137 (out of memory). It is the root cause. [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 35,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 13,
+      "tool_calls": 53,
+      "duplicate_queries_skipped": 1,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-2125"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "quartz_falcon_48"
+      ],
+      "value": 343997.97,
+      "residual": -2977.15,
+      "exact": false,
+      "support": {
+        "quartz_falcon_48": 0.999
+      },
+      "legitimate": {},
+      "amounts": {
+        "quartz_falcon_48": -34549.34
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "quartz_falcon_48",
+          "what": "quartz_falcon_48 as on 2026-12-18 to 2026-12-20",
+          "total": 343997.97,
+          "within_pct": 1.01,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "quartz_falcon_48"
+          ],
+          "total": 343997.97,
+          "belief": 0.9985
+        },
+        {
+          "undone": [],
+          "total": 309448.63,
+          "belief": 0.0015
+        }
+      ]
+    },
+    "uncertainty_bits": 0.02,
+    "next_checks": [
+      {
+        "check": "Run orbit_kite_19 for 2026-12-21 on a test copy without change:c4-661: does quartz_falcon_48 come out normal?",
+        "if_yes": "change:c4-661 damaged quartz_falcon_48: it is the cause",
+        "if_no": "change:c4-661 is cleared; look for a change nobody recorded",
+        "bits": 1.0
+      }
+    ],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 341,020.82.",
+        "day": "2026-12-21",
+        "tables": [
+          "zenith_onyx_30"
+        ],
+        "value": 341020.82,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "orbit_kite_19 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "orbit_kite_19"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "quartz_falcon_48 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "quartz_falcon_48"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "zenith_onyx_30"
+        ],
+        "values": {
+          "2026-12-18": 347977.26,
+          "2026-12-19": 316145.92,
+          "2026-12-20": 346451.61
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": "The fault entered at orbit_kite_19 (quartz_falcon_48: no rows for the day). With quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82. No recorded change explains it",
+    "lead": {
+      "kind": "job",
+      "id": "orbit_kite_19",
+      "summary": "failed: Worker lost: container killed with exit code 137 (out of memory)",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-260": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "CLEARED",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened after the alert",
+          "T2": "on the path via zenith_atlas_41",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.002,
+        "evidence": "E1",
+        "name": "Dashboard cache ttl 300 -> 600 (commit 24de50ecd4, zenith_atlas_41)",
+        "why": "Ruled out: happened after the alert"
+      },
+      "change:c2-807": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via zenith_quartz_73",
+          "T3": "zenith_onyx_30: feeds the mismatched metric",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Add comment to billing model",
+        "explained_by": null,
+        "p": 0.012,
+        "evidence": "E2",
+        "name": "Add comment to billing model (commit ec71ec6963, zenith_quartz_73)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c3-373": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E3",
+        "name": "Release 2.3.1 for fleet metrics (commit 74ce3845a3, orbit_summit_44)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c4-661": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_kite_19",
+          "T3": "quartz_falcon_48: no rows for the day",
+          "T8": "with quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82"
+        },
+        "summary": "log_level INFO -> DEBUG",
+        "explained_by": null,
+        "p": 0.061,
+        "evidence": "E4",
+        "name": "log_level INFO -> DEBUG (commit de2e61fc4f, orbit_kite_19)",
+        "why": "Possible, not shown: with quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82"
+      },
+      "job:orbit_kite_19": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T6": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_kite_19",
+          "T3": "quartz_falcon_48: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T6": "matches past incident INC-0412",
+          "T8": "with quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82"
+        },
+        "summary": "failed: Worker lost: container killed with exit code 137 (out of memory)",
+        "explained_by": null,
+        "p": 0.989,
+        "evidence": "E5",
+        "name": "Job orbit_kite_19",
+        "why": "The cause: with quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T20:50:00",
+        "kind": "change",
+        "suspect": "change:c4-661",
+        "what": "change c4-661: log_level INFO -> DEBUG"
+      },
+      {
+        "at": "2026-12-20T22:45:00",
+        "kind": "change",
+        "suspect": "change:c2-807",
+        "what": "change c2-807: Add comment to billing model"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c3-373",
+        "what": "change c3-373: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:12:00",
+        "kind": "failure",
+        "suspect": "job:orbit_kite_19",
+        "what": "orbit_kite_19 failed: Worker lost: container killed with exit code 137 (out of memory)"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-2125 fired on zenith_atlas_41"
+      },
+      {
+        "at": "2026-12-21T03:05:00",
+        "kind": "change",
+        "suspect": "change:c1-260",
+        "what": "change c1-260: Dashboard cache ttl 300 -> 600"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-260",
+          "at": "2026-12-21T03:05:00",
+          "kind": "config",
+          "target": "zenith_atlas_41",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": "config/zenith_atlas_41.yaml",
+          "commit": "24de50ecd4"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-807",
+          "at": "2026-12-20T22:45:00",
+          "kind": "sql",
+          "target": "zenith_quartz_73",
+          "summary": "Add comment to billing model",
+          "file": "models/zenith_quartz_73.sql",
+          "commit": "ec71ec6963"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-373",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "orbit_summit_44",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/orbit_summit_44.py",
+          "commit": "74ce3845a3"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-661",
+          "at": "2026-12-20T20:50:00",
+          "kind": "config",
+          "target": "orbit_kite_19",
+          "summary": "log_level INFO -> DEBUG",
+          "file": "config/orbit_kite_19.yaml",
+          "commit": "de2e61fc4f"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "orbit_kite_19",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:12:00",
+          "error": "Worker lost: container killed with exit code 137 (out of memory)"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With quartz_falcon_48 as on 2026-12-18 to 2026-12-20",
+          "before": 309448.63,
+          "after": 343997.97,
+          "reference": 341020.82,
+          "unexplained": -2977.15,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "680944488313ee7ba0656964de08c19faf504daa6a9436fc7b9bb9f7ddb42b72",
+  "plan_hash": "7b2dba8c64f47782f8b7aded90baaf9f339ea4f6ba4ff8958269e2731b040a97",
+  "initial_signal": {
+    "signal_id": "ALR-2125",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "zenith_atlas_41",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 309448.63, expected 341020.82; orbit_kite_19: Worker lost: container killed with exit code 137 (out of memory)",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 2,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: The fault entered at orbit_kite_19 (quartz_falcon_48: no rows for the day). With quartz_falcon_48 as on 2026-12-18 to 2026-12-20, the total moves from 309,448.63 to 343,997.97, give or take 1%, 100% of the gap to the ledger 341,020.82. No recorded change explains it; supported by evidence E5, E6.",
+  "tool_calls": {
+    "total": 5,
+    "blocked": 0
+  }
+}

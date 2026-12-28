@@ -1,0 +1,753 @@
+{
+  "package_id": "pkg-e5b1e0a86149",
+  "bundle_id": "07_api_rate_limit_hard",
+  "generated_at": "2026-12-28T14:15:53.312730Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-3026"
+    ],
+    "failure_class": "07_api_rate_limit_dependency",
+    "severity": "CRITICAL",
+    "first_affected_component": "cobalt_nimbus_85",
+    "rationale": "Classified as 07_api_rate_limit_dependency (playbook-vocabulary score 3.00) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 41.5% below the ledger; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 217644.62, expected 371780.88; cobalt_nimbus_85: 429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries; cargo_nimbus_87: 429 Too Many Requests from api.summit-summit-24.partner; backing off",
+    "root_cause_summary": "Court: the API api.summit-summit-24.partner: jobs that use it stopped with api errors",
+    "earliest_divergent_node": "cobalt_nimbus_85",
+    "causal_chain": [
+      "api:api.summit-summit-24.partner",
+      "cobalt_nimbus_85",
+      "cargo_atlas_72"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'cobalt_nimbus_85'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-5",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads '429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries'.",
+        "cited_evidence_ids": [
+          "ev-005"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "External API rate limit exceeded due to burst or missing backoff",
+        "check": "rate_limit_logged",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-005"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check rate_limit_logged"
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Third-party dependency experiencing outage or high latency",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.7,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 41.5% off the ledger"
+      },
+      "reported_minus_ledger": -154136.26
+    },
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Wait for the API api.summit-summit-24.partner to recover. Respect retry intervals, reconcile page counts and deduplicate by source key. Retry only the missed work.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "api:api.summit-summit-24.partner",
+        "kind": "wait",
+        "action": "Wait for the API api.summit-summit-24.partner to recover. Respect retry intervals, reconcile page counts and deduplicate by source key. Retry only the missed work.",
+        "reverse": "Restore the affected partitions from the pre-run snapshot and compare row counts and checksums.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      },
+      {
+        "cause": "api:api.summit-summit-24.partner",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cargo_nimbus_87, cobalt_nimbus_85, quartz_pioneer_10, cargo_atlas_72.",
+        "reverse": "Restore the 2026-12-21 partitions for cargo_atlas_72, quartz_pioneer_10, cobalt_nimbus_85, cargo_nimbus_87 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "HIGH",
+      "score": 4,
+      "reasons": [
+        "The cause is likely, not proven.",
+        "Another cause is still open, so this may not be the whole fix.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": null,
+    "risks": [
+      "Planned rebuild scope: cargo_atlas_72, quartz_pioneer_10 and dashboard:billed_total.",
+      "The cause is likely, not proven.",
+      "Another cause is still open, so this may not be the whole fix.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "cargo_atlas_72, quartz_pioneer_10, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 371,780.88.",
+      "cargo_nimbus_87 and cobalt_nimbus_85 ran again without an error.",
+      "harbor_atlas_35 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for cargo_atlas_72, quartz_pioneer_10, cobalt_nimbus_85, cargo_nimbus_87 from the pre-change snapshot. Restore the affected partitions from the pre-run snapshot and compare row counts and checksums. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_BEARER": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "cargo_atlas_72",
+      "metric": "dashboard:billed_total",
+      "reported": 217644.62,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "api:api.summit-summit-24.partner",
+    "domain": "7 API failure, rate limit, dependency",
+    "confidence": 0.7,
+    "band": "MEDIUM",
+    "calibrated_p": 0.99,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:c4-734"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 371780.88,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 41.5% below the ledger; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 41.5% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "b0da0da966ed33b8",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.12.14",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.7,
+        "why": "the investigation is not closed"
+      }
+    ],
+    "causal_chain": [
+      "cobalt_nimbus_85",
+      "quartz_pioneer_10",
+      "cargo_atlas_72"
+    ],
+    "blast_radius": [
+      "cargo_atlas_72",
+      "quartz_pioneer_10",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cargo_nimbus_87",
+      "cobalt_nimbus_85",
+      "quartz_pioneer_10",
+      "cargo_atlas_72"
+    ],
+    "causes": [
+      "api:api.summit-summit-24.partner"
+    ],
+    "first_affected": "cobalt_nimbus_85",
+    "attribution": {
+      "status": "OK",
+      "baseline": 217644.62,
+      "with_all_undone": 343330.51,
+      "gap": 154136.26,
+      "contributions": {
+        "table:harbor_atlas_35": {
+          "amount": 125685.89,
+          "share_of_gap": 81.5
+        }
+      },
+      "residual": 28450.37,
+      "explained_pct": 81.5,
+      "estimated_within_pct": 4.6,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c4-734"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job cobalt_nimbus_85 stopped on 2026-12-21 with: 429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "With harbor_atlas_35 as on 2026-12-18 to 2026-12-20, the total moves from 217,644.62 to 343,330.51; the ledger says 371,780.88, which leaves 28,450.37 unexplained. [E12]",
+        "cited": [
+          "E12"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "Jobs that use the API api.summit-summit-24.partner: 2, of which 2 stopped the same way. It is the root cause. [E11]",
+        "cited": [
+          "E11"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 36,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 13,
+      "tool_calls": 54,
+      "duplicate_queries_skipped": 1,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-3026"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "harbor_atlas_35"
+      ],
+      "value": 343330.51,
+      "residual": 28450.37,
+      "exact": false,
+      "support": {
+        "harbor_atlas_35": 0.998
+      },
+      "legitimate": {},
+      "amounts": {
+        "harbor_atlas_35": -125685.89
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "harbor_atlas_35",
+          "what": "harbor_atlas_35 as on 2026-12-18 to 2026-12-20",
+          "total": 343330.51,
+          "within_pct": 4.57,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "harbor_atlas_35"
+          ],
+          "total": 343330.51,
+          "belief": 0.9978
+        },
+        {
+          "undone": [],
+          "total": 217644.62,
+          "belief": 0.0022
+        }
+      ]
+    },
+    "uncertainty_bits": 0.02,
+    "next_checks": [
+      {
+        "check": "Run cobalt_nimbus_85 for 2026-12-21 on a test copy without change:c4-734: does harbor_atlas_35 come out normal?",
+        "if_yes": "change:c4-734 damaged harbor_atlas_35: it is the cause",
+        "if_no": "change:c4-734 is cleared; look for a change nobody recorded",
+        "bits": 1.0
+      }
+    ],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 371,780.88.",
+        "day": "2026-12-21",
+        "tables": [
+          "ember_relay_23"
+        ],
+        "value": 371780.88,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "cargo_nimbus_87 and cobalt_nimbus_85 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "cargo_nimbus_87",
+          "cobalt_nimbus_85"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "harbor_atlas_35 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "harbor_atlas_35"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "ember_relay_23"
+        ],
+        "values": {
+          "2026-12-18": 335073.1,
+          "2026-12-19": 359473.43,
+          "2026-12-20": 336623.11
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "api",
+      "id": "api.summit-summit-24.partner",
+      "summary": "jobs that use it stopped with api errors",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-904": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via quartz_pioneer_10",
+          "T3": "ember_relay_23: average 217,644.62 is outside the healthy range 335,073.10 to 359,473.43",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Add comment to billing model",
+        "explained_by": null,
+        "p": 0.012,
+        "evidence": "E1",
+        "name": "Add comment to billing model (commit a48657a6ee, quartz_pioneer_10)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c2-345": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Release 2.3.1 for fleet metrics (commit 901c4ec401, summit_quartz_26)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-873": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via delta_cargo_68",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E3",
+        "name": "max_retries 3 -> 5 (commit 6e0a9793b1, delta_cargo_68)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c4-734": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_nimbus_85",
+          "T3": "harbor_atlas_35: row count 187 is outside the healthy range 315 to 317",
+          "T8": "with harbor_atlas_35 as on 2026-12-18 to 2026-12-20, the total moves from 217,644.62 to 343,330.51, give or take 4.6%, 82% of the gap to the ledger 371,780.88"
+        },
+        "summary": "log_level INFO -> DEBUG",
+        "explained_by": null,
+        "p": 0.061,
+        "evidence": "E4",
+        "name": "log_level INFO -> DEBUG (commit 3cffb9f868, cobalt_nimbus_85)",
+        "why": "Possible, not shown: with harbor_atlas_35 as on 2026-12-18 to 2026-12-20, the total moves from 217,644.62 to 343,330.51, give or take 4.6%, 82% of the gap to the ledger 371,780.88"
+      },
+      "job:cobalt_nimbus_85": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T6": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_nimbus_85",
+          "T3": "harbor_atlas_35: row count 187 is outside the healthy range 315 to 317",
+          "T3n": "error type never seen on healthy days",
+          "T6": "matches past incident INC-0388",
+          "T8": "with harbor_atlas_35 as on 2026-12-18 to 2026-12-20, the total moves from 217,644.62 to 343,330.51, give or take 4.6%, 82% of the gap to the ledger 371,780.88"
+        },
+        "summary": "partial: 429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries",
+        "explained_by": "api:api.summit-summit-24.partner",
+        "p": 0.025,
+        "evidence": "E5",
+        "name": "Job cobalt_nimbus_85",
+        "why": "A result of the API api.summit-summit-24.partner, not a cause of its own"
+      },
+      "api:api.summit-summit-24.partner": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_nimbus_85",
+          "T3": "harbor_atlas_35: row count 187 is outside the healthy range 315 to 317",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way",
+          "T8": "with harbor_atlas_35 as on 2026-12-18 to 2026-12-20, the total moves from 217,644.62 to 343,330.51, give or take 4.6%, 82% of the gap to the ledger 371,780.88"
+        },
+        "summary": "jobs that use it stopped with api errors",
+        "explained_by": null,
+        "p": 0.99,
+        "evidence": "E6",
+        "name": "The API api.summit-summit-24.partner",
+        "why": "The cause: with harbor_atlas_35 as on 2026-12-18 to 2026-12-20, the total moves from 217,644.62 to 343,330.51, give or take 4.6%, 82% of the gap to the ledger 371,780.88"
+      },
+      "job:cargo_nimbus_87": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T6": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "summit_cobalt_68_returns: row count 55 is outside the healthy range 100 to 100",
+          "T3n": "error type never seen on healthy days",
+          "T6": "matches past incident INC-0388"
+        },
+        "summary": "partial: 429 Too Many Requests from api.summit-summit-24.partner; backing off",
+        "explained_by": null,
+        "p": 0.015,
+        "evidence": "E8",
+        "name": "Job cargo_nimbus_87",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T20:50:00",
+        "kind": "change",
+        "suspect": "change:c4-734",
+        "what": "change c4-734: log_level INFO -> DEBUG"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c3-873",
+        "what": "change c3-873: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T22:45:00",
+        "kind": "change",
+        "suspect": "change:c1-904",
+        "what": "change c1-904: Add comment to billing model"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c2-345",
+        "what": "change c2-345: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:01:00",
+        "kind": "failure",
+        "suspect": "job:cobalt_nimbus_85",
+        "what": "cobalt_nimbus_85 partial: 429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped af"
+      },
+      {
+        "at": "2026-12-21T01:05:00",
+        "kind": "failure",
+        "suspect": "job:cargo_nimbus_87",
+        "what": "cargo_nimbus_87 partial: 429 Too Many Requests from api.summit-summit-24.partner; backing off"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-3026 fired on cargo_atlas_72"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-904",
+          "at": "2026-12-20T22:45:00",
+          "kind": "sql",
+          "target": "quartz_pioneer_10",
+          "summary": "Add comment to billing model",
+          "file": "models/quartz_pioneer_10.sql",
+          "commit": "a48657a6ee"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-345",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "summit_quartz_26",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/summit_quartz_26.py",
+          "commit": "901c4ec401"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-873",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "delta_cargo_68",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/delta_cargo_68.yaml",
+          "commit": "6e0a9793b1"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-734",
+          "at": "2026-12-20T20:50:00",
+          "kind": "config",
+          "target": "cobalt_nimbus_85",
+          "summary": "log_level INFO -> DEBUG",
+          "file": "config/cobalt_nimbus_85.yaml",
+          "commit": "3cffb9f868"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "cobalt_nimbus_85",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:01:00",
+          "error": "429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "cobalt_nimbus_85",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:01:00",
+          "error": "429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E8",
+        "kind": "run",
+        "detail": {
+          "job": "cargo_nimbus_87",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:05:00",
+          "error": "429 Too Many Requests from api.summit-summit-24.partner; backing off"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E11",
+        "kind": "census",
+        "detail": {
+          "shared": "api:api.summit-summit-24.partner",
+          "called": "the API api.summit-summit-24.partner",
+          "used_by": 2,
+          "stopped": 2,
+          "jobs": [
+            "cargo_nimbus_87",
+            "cobalt_nimbus_85"
+          ]
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E12",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With harbor_atlas_35 as on 2026-12-18 to 2026-12-20",
+          "before": 217644.62,
+          "after": 343330.51,
+          "reference": 371780.88,
+          "unexplained": 28450.37,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "f07100e6beb72437d23fa80458594b3d7ee3786b18dea35dfedc361cc0b37006",
+  "plan_hash": "54b84087719029a27215a9a9a93a1b46cf54d8c6ca49b66d00b23859d16a305f",
+  "initial_signal": {
+    "signal_id": "ALR-3026",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "cargo_atlas_72",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 217644.62, expected 371780.88; cobalt_nimbus_85: 429 Too Many Requests from api.summit-summit-24.partner; 40% of pages skipped after retries; cargo_nimbus_87: 429 Too Many Requests from api.summit-summit-24.partner; backing off",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 2,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: the API api.summit-summit-24.partner: jobs that use it stopped with api errors; supported by evidence E6, E5, E12, E11.",
+  "tool_calls": {
+    "total": 7,
+    "blocked": 0
+  }
+}

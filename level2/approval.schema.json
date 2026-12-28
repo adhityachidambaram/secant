@@ -1,0 +1,690 @@
+{
+  "$defs": {
+    "ConfidenceBand": {
+      "enum": [
+        "HIGH",
+        "MEDIUM",
+        "LOW"
+      ],
+      "title": "ConfidenceBand",
+      "type": "string"
+    },
+    "DiagnosisResult": {
+      "additionalProperties": false,
+      "properties": {
+        "symptom_summary": {
+          "title": "Symptom Summary",
+          "type": "string"
+        },
+        "root_cause_summary": {
+          "title": "Root Cause Summary",
+          "type": "string"
+        },
+        "earliest_divergent_node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Earliest Divergent Node"
+        },
+        "causal_chain": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Causal Chain",
+          "type": "array"
+        },
+        "verified_claims": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Verified Claims",
+          "type": "array"
+        },
+        "unverified_claims": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Unverified Claims",
+          "type": "array"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/HypothesisRecord"
+          },
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "confidence_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence Score",
+          "type": "number"
+        },
+        "confidence_band": {
+          "$ref": "#/$defs/ConfidenceBand"
+        },
+        "missing_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Evidence",
+          "type": "array"
+        },
+        "tool_failures": {
+          "items": {
+            "$ref": "#/$defs/ToolFailure"
+          },
+          "title": "Tool Failures",
+          "type": "array"
+        }
+      },
+      "required": [
+        "symptom_summary",
+        "root_cause_summary",
+        "confidence_score",
+        "confidence_band"
+      ],
+      "title": "DiagnosisResult",
+      "type": "object"
+    },
+    "GateStatus": {
+      "enum": [
+        "pending_human_approval"
+      ],
+      "title": "GateStatus",
+      "type": "string"
+    },
+    "HypothesisRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis_id": {
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "statement": {
+          "title": "Statement",
+          "type": "string"
+        },
+        "check": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Check"
+        },
+        "status": {
+          "$ref": "#/$defs/HypothesisStatus",
+          "default": "OPEN"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence Ids",
+          "type": "array"
+        },
+        "refuting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refuting Evidence Ids",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "statement"
+      ],
+      "title": "HypothesisRecord",
+      "type": "object"
+    },
+    "HypothesisStatus": {
+      "enum": [
+        "OPEN",
+        "CONFIRMED",
+        "REFUTED",
+        "INCONCLUSIVE"
+      ],
+      "title": "HypothesisStatus",
+      "type": "string"
+    },
+    "ObserveResult": {
+      "additionalProperties": false,
+      "properties": {
+        "is_false_alarm": {
+          "title": "Is False Alarm",
+          "type": "boolean"
+        },
+        "grouped_alert_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Grouped Alert Ids",
+          "type": "array"
+        },
+        "failure_class": {
+          "title": "Failure Class",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW",
+            "INFO"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "first_affected_component": {
+          "title": "First Affected Component",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "is_false_alarm",
+        "failure_class",
+        "severity",
+        "first_affected_component",
+        "rationale"
+      ],
+      "title": "ObserveResult",
+      "type": "object"
+    },
+    "RemediationRecommendation": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "const": "PROPOSED_NOT_APPLIED",
+          "default": "PROPOSED_NOT_APPLIED",
+          "title": "Status",
+          "type": "string"
+        },
+        "impact": {
+          "additionalProperties": true,
+          "title": "Impact",
+          "type": "object"
+        },
+        "target_repo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Repo"
+        },
+        "target_file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target File"
+        },
+        "proposed_change": {
+          "title": "Proposed Change",
+          "type": "string"
+        },
+        "only_if": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Only If"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/RemedyStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "keeps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Keeps",
+          "type": "array"
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RiskEstimate"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "replay": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReplayCheck"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "risks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Risks",
+          "type": "array"
+        },
+        "blast_radius": {
+          "title": "Blast Radius",
+          "type": "string"
+        },
+        "validation_plan": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Validation Plan",
+          "type": "array"
+        },
+        "rollback_plan": {
+          "title": "Rollback Plan",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposed_change",
+        "blast_radius",
+        "rollback_plan"
+      ],
+      "title": "RemediationRecommendation",
+      "type": "object"
+    },
+    "RemedyStep": {
+      "additionalProperties": false,
+      "description": "One action for a person, with its reverse. Never executed by Secant.",
+      "properties": {
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "reverse": {
+          "title": "Reverse",
+          "type": "string"
+        },
+        "patch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patch"
+        },
+        "reverse_patch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reverse Patch"
+        },
+        "file": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "File"
+        }
+      },
+      "required": [
+        "cause",
+        "kind",
+        "action",
+        "reverse"
+      ],
+      "title": "RemedyStep",
+      "type": "object"
+    },
+    "ReplayCheck": {
+      "additionalProperties": false,
+      "description": "The proposed query, run on the read-only copy before anybody applies it.",
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Result"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        },
+        "gap_closed_pct": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gap Closed Pct"
+        },
+        "passes": {
+          "title": "Passes",
+          "type": "boolean"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why"
+        }
+      },
+      "required": [
+        "method",
+        "passes"
+      ],
+      "title": "ReplayCheck",
+      "type": "object"
+    },
+    "RiskEstimate": {
+      "additionalProperties": false,
+      "description": "Counted, not guessed: one point per stated reason.",
+      "properties": {
+        "level": {
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "score": {
+          "minimum": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level",
+        "score"
+      ],
+      "title": "RiskEstimate",
+      "type": "object"
+    },
+    "ToolFailure": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "tool_name": {
+          "title": "Tool Name",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "tool_name",
+        "reason",
+        "occurred_at"
+      ],
+      "title": "ToolFailure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "package_id": {
+      "title": "Package Id",
+      "type": "string"
+    },
+    "bundle_id": {
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "gate_status": {
+      "$ref": "#/$defs/GateStatus",
+      "default": "pending_human_approval"
+    },
+    "observe": {
+      "$ref": "#/$defs/ObserveResult"
+    },
+    "diagnosis": {
+      "$ref": "#/$defs/DiagnosisResult"
+    },
+    "remediation_recommendation": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RemediationRecommendation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "proposed_draft_playbook": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposed Draft Playbook"
+    },
+    "redaction_summary": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Redaction Summary",
+      "type": "object"
+    },
+    "injection_flags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Injection Flags",
+      "type": "array"
+    },
+    "court": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Court"
+    },
+    "scope_level": {
+      "default": 1,
+      "maximum": 2,
+      "minimum": 1,
+      "title": "Scope Level",
+      "type": "integer"
+    },
+    "evidence_digest": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Evidence Digest"
+    },
+    "plan_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plan Hash"
+    },
+    "initial_signal": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Initial Signal"
+    },
+    "evidence_status": {
+      "additionalProperties": true,
+      "title": "Evidence Status",
+      "type": "object"
+    },
+    "justification": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Justification"
+    },
+    "tool_calls": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Tool Calls",
+      "type": "object"
+    }
+  },
+  "required": [
+    "package_id",
+    "bundle_id",
+    "generated_at",
+    "observe",
+    "diagnosis"
+  ],
+  "title": "ApprovalPackage",
+  "type": "object"
+}

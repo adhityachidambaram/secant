@@ -1,0 +1,46 @@
+[
+ {
+  "id": "c1-279",
+  "at": "2026-12-20T19:30:00",
+  "kind": "config",
+  "target": "delta_lumen_65",
+  "summary": "timeout_seconds 600 -> 120",
+  "before": "600",
+  "after": "120",
+  "file": "config/delta_lumen_65.yaml",
+  "commit": "e7f1b79776"
+ },
+ {
+  "id": "c2-530",
+  "at": "2026-12-20T18:00:00",
+  "kind": "data_source",
+  "target": "cobalt_ember_13",
+  "summary": "Depot master refreshed from ERP",
+  "before": null,
+  "after": null,
+  "file": "contracts/cobalt_ember_13.yaml",
+  "commit": "b6afef7138"
+ },
+ {
+  "id": "c3-246",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "falcon_falcon_53",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.vector_lumen_41 AS vector_lumen_41, ROUND(SUM(s.zenith_cobalt_88 * r.cobalt_summit_97 * (1 + COALESCE(f.onyx_ember_42, 0) / 100.0)), 2) AS pioneer_kite_12\nFROM pioneer_onyx_31 s\nLEFT JOIN cobalt_ember_13 d ON s.onyx_relay_87 = d.onyx_relay_87\nLEFT JOIN quartz_pioneer_18 f ON f.harbor_orbit_99 = s.harbor_orbit_99 AND f.vector_lumen_41 = s.vector_lumen_41\nJOIN vector_vector_87 r ON r.harbor_orbit_99 = s.harbor_orbit_99\nGROUP BY 1",
+  "after": "SELECT s.vector_lumen_41 AS vector_lumen_41, ROUND(SUM(s.zenith_cobalt_88 * r.cobalt_summit_97 * (1 + COALESCE(f.onyx_ember_42, 0) / 100.0)), 2) AS pioneer_kite_12\nFROM pioneer_onyx_31 s\nLEFT JOIN cobalt_ember_13 d ON s.onyx_relay_87 = d.onyx_relay_87\nLEFT JOIN quartz_pioneer_18 f ON f.harbor_orbit_99 = s.harbor_orbit_99 AND f.vector_lumen_41 = s.vector_lumen_41\nJOIN vector_vector_87 r ON r.harbor_orbit_99 = s.harbor_orbit_99\n-- billing per day\nGROUP BY 1",
+  "file": "models/falcon_falcon_53.sql",
+  "commit": "bdbaebf707"
+ },
+ {
+  "id": "c4-368",
+  "at": "2026-12-20T21:00:00",
+  "kind": "config",
+  "target": "summit_harbor_17",
+  "summary": "max_retries 3 -> 5",
+  "before": null,
+  "after": null,
+  "file": "config/summit_harbor_17.yaml",
+  "commit": "ff219fdf94"
+ }
+]

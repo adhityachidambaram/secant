@@ -1,0 +1,46 @@
+[
+ {
+  "id": "c1-904",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "quartz_pioneer_10",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.aurora_atlas_34 AS aurora_atlas_34, ROUND(SUM(s.relay_cobalt_50 * r.lumen_aurora_77 * (1 + COALESCE(f.vector_orbit_54, 0) / 100.0)), 2) AS pioneer_nimbus_94\nFROM harbor_atlas_35 s\nLEFT JOIN falcon_falcon_42 d ON s.aurora_ember_78 = d.aurora_ember_78\nLEFT JOIN falcon_lotus_65 f ON f.zenith_vector_21 = s.zenith_vector_21 AND f.aurora_atlas_34 = s.aurora_atlas_34\nJOIN ember_summit_15 r ON r.zenith_vector_21 = s.zenith_vector_21\nGROUP BY 1",
+  "after": "SELECT s.aurora_atlas_34 AS aurora_atlas_34, ROUND(SUM(s.relay_cobalt_50 * r.lumen_aurora_77 * (1 + COALESCE(f.vector_orbit_54, 0) / 100.0)), 2) AS pioneer_nimbus_94\nFROM harbor_atlas_35 s\nLEFT JOIN falcon_falcon_42 d ON s.aurora_ember_78 = d.aurora_ember_78\nLEFT JOIN falcon_lotus_65 f ON f.zenith_vector_21 = s.zenith_vector_21 AND f.aurora_atlas_34 = s.aurora_atlas_34\nJOIN ember_summit_15 r ON r.zenith_vector_21 = s.zenith_vector_21\n-- billing per day\nGROUP BY 1",
+  "file": "models/quartz_pioneer_10.sql",
+  "commit": "a48657a6ee"
+ },
+ {
+  "id": "c2-345",
+  "at": "2026-12-20T23:30:00",
+  "kind": "deploy",
+  "target": "summit_quartz_26",
+  "summary": "Release 2.3.1 for fleet metrics",
+  "before": null,
+  "after": null,
+  "file": "src/summit_quartz_26.py",
+  "commit": "901c4ec401"
+ },
+ {
+  "id": "c3-873",
+  "at": "2026-12-20T21:00:00",
+  "kind": "config",
+  "target": "delta_cargo_68",
+  "summary": "max_retries 3 -> 5",
+  "before": null,
+  "after": null,
+  "file": "config/delta_cargo_68.yaml",
+  "commit": "6e0a9793b1"
+ },
+ {
+  "id": "c4-734",
+  "at": "2026-12-20T20:50:00",
+  "kind": "config",
+  "target": "cobalt_nimbus_85",
+  "summary": "log_level INFO -> DEBUG",
+  "before": null,
+  "after": null,
+  "file": "config/cobalt_nimbus_85.yaml",
+  "commit": "3cffb9f868"
+ }
+]

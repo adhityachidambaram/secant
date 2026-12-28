@@ -1,0 +1,46 @@
+[
+ {
+  "id": "c1-467",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "delta_relay_38",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.summit_falcon_26 AS summit_falcon_26, ROUND(SUM(s.falcon_lumen_85 * r.ember_quartz_30 * (1 + COALESCE(f.delta_lumen_79, 0) / 100.0)), 2) AS lumen_aurora_79\nFROM falcon_quartz_94 s\nLEFT JOIN kite_ember_19 d ON s.nimbus_lumen_57 = d.nimbus_lumen_57\nLEFT JOIN relay_pioneer_18 f ON f.aurora_ember_67 = s.aurora_ember_67 AND f.summit_falcon_26 = s.summit_falcon_26\nJOIN falcon_falcon_72 r ON r.aurora_ember_67 = s.aurora_ember_67\nGROUP BY 1",
+  "after": "SELECT s.summit_falcon_26 AS summit_falcon_26, ROUND(SUM(s.falcon_lumen_85 * r.ember_quartz_30 * (1 + COALESCE(f.delta_lumen_79, 0) / 100.0)), 2) AS lumen_aurora_79\nFROM falcon_quartz_94 s\nLEFT JOIN kite_ember_19 d ON s.nimbus_lumen_57 = d.nimbus_lumen_57\nLEFT JOIN relay_pioneer_18 f ON f.aurora_ember_67 = s.aurora_ember_67 AND f.summit_falcon_26 = s.summit_falcon_26\nJOIN falcon_falcon_72 r ON r.aurora_ember_67 = s.aurora_ember_67\n-- billing per day\nGROUP BY 1",
+  "file": "models/delta_relay_38.sql",
+  "commit": "cae491e2f1"
+ },
+ {
+  "id": "c2-847",
+  "at": "2026-12-20T18:00:00",
+  "kind": "data_source",
+  "target": "kite_ember_19",
+  "summary": "Depot master refreshed from ERP",
+  "before": null,
+  "after": null,
+  "file": "contracts/kite_ember_19.yaml",
+  "commit": "314c39bc82"
+ },
+ {
+  "id": "c3-882",
+  "at": "2026-12-20T23:30:00",
+  "kind": "deploy",
+  "target": "orbit_cobalt_17",
+  "summary": "Release 2.3.1 for fleet metrics",
+  "before": null,
+  "after": null,
+  "file": "src/orbit_cobalt_17.py",
+  "commit": "65a1c0fa05"
+ },
+ {
+  "id": "c4-170",
+  "at": "2026-12-20T20:50:00",
+  "kind": "config",
+  "target": "pioneer_nimbus_78",
+  "summary": "log_level INFO -> DEBUG",
+  "before": null,
+  "after": null,
+  "file": "config/pioneer_nimbus_78.yaml",
+  "commit": "ca09936160"
+ }
+]

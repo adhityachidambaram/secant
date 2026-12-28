@@ -1,0 +1,57 @@
+[
+ {
+  "id": "c1-939",
+  "at": "2026-12-20T19:30:00",
+  "kind": "config",
+  "target": "cobalt_harbor_23",
+  "summary": "timeout_seconds 600 -> 120",
+  "before": "600",
+  "after": "120",
+  "file": "config/cobalt_harbor_23.yaml",
+  "commit": "0c9edb04a5"
+ },
+ {
+  "id": "c2-280",
+  "at": "2026-12-20T23:30:00",
+  "kind": "deploy",
+  "target": "quartz_harbor_14",
+  "summary": "Release 2.3.1 for fleet metrics",
+  "before": null,
+  "after": null,
+  "file": "src/quartz_harbor_14.py",
+  "commit": "77e45ffc1c"
+ },
+ {
+  "id": "c3-538",
+  "at": "2026-12-20T22:45:00",
+  "kind": "sql",
+  "target": "aurora_quartz_10",
+  "summary": "Add comment to billing model",
+  "before": "SELECT s.onyx_cobalt_40 AS onyx_cobalt_40, ROUND(SUM(s.pioneer_summit_67 * r.kite_cargo_45 * (1 + COALESCE(f.orbit_kite_52, 0) / 100.0)), 2) AS atlas_lotus_39\nFROM pioneer_atlas_93 s\nLEFT JOIN lumen_relay_80 d ON s.summit_lotus_76 = d.summit_lotus_76\nLEFT JOIN atlas_pioneer_45 f ON f.lotus_relay_81 = s.lotus_relay_81 AND f.onyx_cobalt_40 = s.onyx_cobalt_40\nJOIN ember_kite_70 r ON r.lotus_relay_81 = s.lotus_relay_81\nGROUP BY 1",
+  "after": "SELECT s.onyx_cobalt_40 AS onyx_cobalt_40, ROUND(SUM(s.pioneer_summit_67 * r.kite_cargo_45 * (1 + COALESCE(f.orbit_kite_52, 0) / 100.0)), 2) AS atlas_lotus_39\nFROM pioneer_atlas_93 s\nLEFT JOIN lumen_relay_80 d ON s.summit_lotus_76 = d.summit_lotus_76\nLEFT JOIN atlas_pioneer_45 f ON f.lotus_relay_81 = s.lotus_relay_81 AND f.onyx_cobalt_40 = s.onyx_cobalt_40\nJOIN ember_kite_70 r ON r.lotus_relay_81 = s.lotus_relay_81\n-- billing per day\nGROUP BY 1",
+  "file": "models/aurora_quartz_10.sql",
+  "commit": "fc8ea1e6f0"
+ },
+ {
+  "id": "c4-597",
+  "at": "2026-12-20T21:00:00",
+  "kind": "config",
+  "target": "vector_nimbus_27",
+  "summary": "max_retries 3 -> 5",
+  "before": null,
+  "after": null,
+  "file": "config/vector_nimbus_27.yaml",
+  "commit": "cbfa46a86f"
+ },
+ {
+  "id": "c5-831",
+  "at": "2026-12-20T20:50:00",
+  "kind": "config",
+  "target": "cobalt_harbor_23",
+  "summary": "log_level INFO -> DEBUG",
+  "before": null,
+  "after": null,
+  "file": "config/cobalt_harbor_23.yaml",
+  "commit": "310316c44b"
+ }
+]

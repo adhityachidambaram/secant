@@ -1,0 +1,155 @@
+{
+  "trace_id": "trace-6a5b4b914773",
+  "bundle_id": "10_false_alarm",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:08_data_quality_source_condition",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:billed_total'.",
+      "timestamp": "2026-12-28T14:16:05.093204Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "020b1fded6dceca4fcb2b0182f5c28a921f8a7d3a02253d9bec25efe0063c1a9"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:08_data_quality_source_condition",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-28T14:16:05.096591Z",
+      "prev_hash": "020b1fded6dceca4fcb2b0182f5c28a921f8a7d3a02253d9bec25efe0063c1a9",
+      "step_hash": "ae505d30c7ed7fd94760911d8cc88e307297a26827361915f98e5356487d9c8d"
+    },
+    {
+      "step_index": 3,
+      "phase": "investigate",
+      "action": "executed:read_source_data",
+      "tool_name": "read_source_data",
+      "args_hash": "74164e85e38016b4",
+      "evidence_ids": [
+        "ev-001"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-28T14:16:05.099308Z",
+      "prev_hash": "ae505d30c7ed7fd94760911d8cc88e307297a26827361915f98e5356487d9c8d",
+      "step_hash": "238c8c75d950db090115ecceca9efc0a802c3a59d58013218a0b0534630ccffe"
+    },
+    {
+      "step_index": 4,
+      "phase": "investigate",
+      "action": "executed:get_metrics",
+      "tool_name": "get_metrics",
+      "args_hash": "acf0cb84673beb83",
+      "evidence_ids": [
+        "ev-002"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-28T14:16:05.100647Z",
+      "prev_hash": "238c8c75d950db090115ecceca9efc0a802c3a59d58013218a0b0534630ccffe",
+      "step_hash": "1db051ab65ff2f9c02358677ed386a52ddf52b4ab8a7f542f6dd96c0cc9f2df7"
+    },
+    {
+      "step_index": 5,
+      "phase": "investigate",
+      "action": "executed:get_lineage",
+      "tool_name": "get_lineage",
+      "args_hash": "0e77ecd9934c6bd3",
+      "evidence_ids": [
+        "ev-003"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-28T14:16:05.102696Z",
+      "prev_hash": "1db051ab65ff2f9c02358677ed386a52ddf52b4ab8a7f542f6dd96c0cc9f2df7",
+      "step_hash": "ad8740dadde819e5344665ea535b429d652fd88f5fda21b7db36957cd763426f"
+    },
+    {
+      "step_index": 6,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert ALR-9110 on kite_quartz_38 (value_mismatch); ledger 264668.53, observed 214381.51",
+      "timestamp": "2026-12-28T14:16:05.102696Z",
+      "prev_hash": "ad8740dadde819e5344665ea535b429d652fd88f5fda21b7db36957cd763426f",
+      "step_hash": "fd30abf95cac5283d2e2d5446e17f9f26077e5fb6e645b316960b4b4e164ab8e"
+    },
+    {
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "court:FALSE_ALARM:None",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Recovered by itself [E1]",
+      "timestamp": "2026-12-28T14:16:06.019413Z",
+      "prev_hash": "fd30abf95cac5283d2e2d5446e17f9f26077e5fb6e645b316960b4b4e164ab8e",
+      "step_hash": "cf2e1c1a5f3483ab39fecf70964e81e9f946a05b764c756814e58b08ca143264"
+    },
+    {
+      "step_index": 8,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-28T14:16:06.023183Z",
+      "prev_hash": "cf2e1c1a5f3483ab39fecf70964e81e9f946a05b764c756814e58b08ca143264",
+      "step_hash": "c48b9be8e600eceb61d10b321e5a256b645921c45ae4638f8d6af8542fb98646"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool_name": "read_source_data",
+      "args_hash": "74164e85e38016b4",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-28T14:16:05.098241Z"
+    },
+    {
+      "tool_name": "get_metrics",
+      "args_hash": "acf0cb84673beb83",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-28T14:16:05.099447Z"
+    },
+    {
+      "tool_name": "get_lineage",
+      "args_hash": "0e77ecd9934c6bd3",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-28T14:16:05.101404Z"
+    }
+  ],
+  "usage": {
+    "provider": "gemini",
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
+    },
+    "wall_clock_seconds": 0.9645,
+    "process_cpu_seconds": 0.9605,
+    "process_peak_rss_mib": 133.77,
+    "court_tool_calls": 20,
+    "total_tool_calls": 3,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-4aba916b6abc"
+  }
+}

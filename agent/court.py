@@ -99,7 +99,7 @@ def as_recommendation(r: dict) -> RemediationRecommendation:
     replay = r["validation"] if isinstance(r.get("validation"), dict) else None
     planned = [c["what"] for c in r.get("checks") or []] or ([str(r["validation"])] if r.get("validation") else [])
     return RemediationRecommendation(
-        target_file=r.get("file"), proposed_change=f"{r.get('summary', '')}\n{r.get('patch') or ''}".strip() or "escalate", only_if=r.get("only_if"),
+        impact=r.get("impact") or {}, target_file=r.get("file"), proposed_change=f"{r.get('summary', '')}\n{r.get('patch') or ''}".strip() or "escalate", only_if=r.get("only_if"),
         steps=[{k: v for k, v in s.items() if k != "commit"} for s in r.get("steps") or []], keeps=r.get("keeps") or [], risk=r.get("risk"), replay=replay,
         risks=[str(x) for x in r.get("risks") or []], blast_radius=", ".join(map(str, r.get("impacted") or [])) or "unknown",
         validation_plan=planned, rollback_plan=str(r.get("rollback") or "nothing applied; nothing to roll back"))

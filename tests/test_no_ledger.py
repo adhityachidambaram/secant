@@ -75,7 +75,9 @@ def test_a_report_that_one_undo_builds_again_is_repaired_whatever_its_number(tmp
     goal = next(c for c in plan["checks"] if c["id"] == "total")
     assert pkg["causes"] == [key["cause"]] and pkg["repair"]["status"] == "restored" and not pkg["repair"]["undecided"] and not pkg["next_checks"]
     assert goal["value"] == plan["validation"]["result"] == pkg["repair"]["value"] and goal["value"] > usual * (1 + pkg["reference"]["within"])
-    assert plan["validation"]["passes"] and "can be built again" in plan["validation"]["why"] and plan["risk"]["reasons"] == ["The cause is likely, not proven."]
+    assert plan["validation"]["passes"] and "can be built again" in plan["validation"]["why"]
+    assert plan["impact"]["sla"]["breached"]
+    assert plan["risk"]["reasons"] == ["The cause is likely, not proven.", "The SLA was breached. Notify downstream owners before republishing."]
 
 
 def test_the_ablation_switch_equals_a_folder_without_the_file(tmp_path):

@@ -109,7 +109,17 @@ def _tables(b: Bundle, c: dict) -> tuple[str, str]:
     states = {t: health.abnormal(b, t, c["day"]) for t in c["tables"]}
     if bad := [f"{t}: {why}" for t, why in states.items() if why]:
         return FAIL, "; ".join(bad)
-    return (CANNOT_TELL, "no measurements for " + ", ".join(t for t, why in states.items() if why is None)) if None in states.values() else (PASS, "inside their usual range")
+    pending = [t for t, why in states.items() if why is None]
+    if pending:
+        missing = [t for t in pending if not (b.metrics.get(t) or {}).get(c["day"])]
+        uncertain = [t for t in pending if t not in missing]
+        reasons = []
+        if missing:
+            reasons.append("no measurements for " + ", ".join(missing))
+        if uncertain:
+            reasons.append("measurements inconclusive for " + ", ".join(uncertain) + ". Check against more healthy days or a trusted source export.")
+        return CANNOT_TELL, " ".join(reasons)
+    return PASS, "inside their usual range"
 
 
 def _gone(b: Bundle, c: dict) -> tuple[str, str]:
