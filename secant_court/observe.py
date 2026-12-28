@@ -73,6 +73,8 @@ def ledger_in_doubt(case: Case) -> str | None:
     day, ledger_today, now = case.day, b.ledger.get(case.day), case.current
     if ledger_today is None or now is None or any(r["status"] != "SUCCESS" for r in case.day_runs):
         return None
+    if ledger_today >= now:  # an unfinished ledger lacks part of the day, so it falls short of the report; a higher one is not unfinished
+        return None
     days = sorted({r["day"] for r in b.runs if r["day"] < day})[-14:]
     mine = [v for d in days if (v := case.published(d)) is not None]
     theirs = [b.ledger[d] for d in sorted(b.ledger) if d < day][-14:]

@@ -55,3 +55,38 @@
 ## Still open
 - Two outages at once, the ledger never doubted, thin history, shared words as evidence (beyond the deploy rule), edits that hide each other,
   log lines that are not real writes, a wrong map or clock.
+
+# Round 3, second part (after examiner report 4)
+
+## Fresh test: round 4 (46 new recordings, seeds 30501 to 30503, healthy bases 36001 to 36011; 1,043 cases; opened only after the rules were written)
+| Version | Main | Round 2 | Round 3 | New |
+|---|--:|--:|--:|--:|
+| plain | 80 of 110 | 89 | 92 | 94 |
+| harmless deploys elsewhere (else) | 9 of 110 | 89 | 92 | 94 |
+| guilty change just before (on) | 1 of 97 | 76 | 76 | 75 (change named 17, listed in the rest; round 3 named 57) |
+| old harmless deploy (decoy) | 5 of 97 | 80 | 80 | 82 |
+| harmless deploy just before (near) | 5 of 97 | 5 | 29 | **82** |
+| both of those (two_near) | 1 of 97 | 75 | 73 | 75 |
+| clock off, no time, late record | 0 to 1 of 97 | 0 | 75 | 75 |
+| monitoring change made the alert fire | 0 of 7 | 7 | 7 | 7 |
+| a change only mentions monitoring | 0 of 7 | 7 | 0 | **7** |
+| harmless deploy shares the error's words (w_shared) | 0 of 26 | 3 | 3 (9 sure and wrong) | **23** |
+| harmless deploy acts on something else (w_active) | 0 of 26 | 3 | 3 | **23** |
+| guilty deploy in other words (w_other): change named | 1 of 26 | 20 | 2 | **17** |
+| both at once (w_both): guilty named | 0 of 26 | 0 | 0 | **17** |
+| **All right** | **104** | **494** | **722** | **847** |
+| **Sure and wrong** | **6** | **115** | **18** | **0** |
+- Hypothesis 17 (mechanism over words): guilty changes in other words named 17 of 26, just under its bar of 2 in 3; harmless word-sharers never
+  named. Without it (words decide, all else equal): 777 right, 18 sure and wrong.
+- Hypothesis 14 (list a lone deploy when logs are silent): kept. Harmless near deploys right 29 to 82 of 97.
+- Hypothesis 13 (second place with many errors of its own): two-fault cases complete 4 to 12 of 45; one-cause outages with an extra name 59 of
+  958 with or without it.
+- Two recordings of seed 30503 hung and were left out.
+
+## Standing guard set (guard_all.py), against round 3's zip as the baseline
+- 34 groups. Better in 21 (among them: harmless near deploy 33 to 90 of 99, word-sharing deploy 0 to 24 of 26, monitoring mention 0 to 7 of 7,
+  unfinished ledger 0 to 23 of 36), the same in the rest, worse in none.
+- The first run failed: the ledger doubt cost one real fault (a ledger above the report). Fixed by the principle that an unfinished ledger is
+  short of the report, never above it; the guard then passed.
+- Gaps in the guard: the unreplayable-step group (make_h3) found no fitting incidents in its build; its imitation of repaired data
+  (make_h16 `repaired`) is not realistic and only guards against getting worse.
