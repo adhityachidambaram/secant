@@ -62,6 +62,15 @@ An admin hands out rights and so can't use the strongest one.
 | POST | `/api/incidents/{incident_id}/review` | decide | Start a review: a ticket that works once |
 | POST | `/api/incidents/{incident_id}/decision` | decide | `approve`, `reject` or `send_back`, with a reason |
 | POST | `/api/incidents/{incident_id}/verify` | check | After the fix: run the planned checks on the day again. Answers 202 with a run |
+| GET | `/api/assets` | read | Watched servers: when each last sent readings, the newest ones, open signals, what it needs |
+| POST | `/api/assets` | admin | Watch a server. Returns the key for its collector, this once |
+| POST | `/api/assets/{asset_id}/key` | admin | A new key. The old one stops working at once |
+| PUT | `/api/assets/{asset_id}/uses` | admin | Which other watched servers it needs: `uses`, their ids |
+| DELETE | `/api/assets/{asset_id}` | admin | Stop watching. Its signals stay readable |
+| GET | `/api/assets/{asset_id}/readings` | read | Its readings of the last `hours` (1 to 168), thinned for drawing, with the usual level and the limit |
+| GET | `/api/signals` | read | What was noticed about the servers, newest first. `open`, `limit` |
+| POST | `/api/signals/{signal_id}/investigate` | check | Investigate a signal with the readings of its server and those it is linked to. Answers 202 with a run |
+| POST | `/api/collect` | collector key | Readings of one server: `measure`, `at` in seconds since 1970, `value`. At most 2,000 a call and 60 calls a minute |
 | GET | `/api/knowledge` | read | Search playbooks and decided incidents. `q`, `limit` |
 | GET | `/api/benchmarks` | read | What was measured, from `docs/results/summary.json` |
 | GET | `/api/audit` | admin | Who did what, and the first line whose seal doesn't fit. `before`, `limit` |
@@ -88,6 +97,7 @@ Refused with 409: a used or expired ticket, somebody else's ticket, evidence not
 
 - **Cookie** `secant` (`__Host-secant` behind HTTPS): HttpOnly, SameSite=Strict.
 - **`X-CSRF-Token`** on everything that isn't a GET.
+- **`/api/collect` is different:** no cookie, but `Authorization: Bearer sck_…`. That key can send readings of its one server and nothing else.
 - **Body** at most 64 KB, 14 MB for `/api/uploads`, or one file of an intake. Unknown fields are refused.
 - **Host** must be on `SECANT_HOSTS`. A reverse proxy has to pass the original `Host`.
 - **Errors** look like `{"error": "what to do", "reference": "a1b2c3d4e5f6"}`. The same reference is in the log and in the `X-Reference` header.

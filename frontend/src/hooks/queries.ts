@@ -50,6 +50,9 @@ export const useRuns = (limit = 60) => useQuery({ queryKey: [...keys.runs, limit
 // It is written early in a run. Until then the service knows none, so a run that goes on is asked again.
 export const useBreakdown = (run: number | null, running = false) =>
   useQuery({ queryKey: ["breakdown", run], queryFn: () => api.breakdown(run ?? 0), enabled: run !== null, staleTime: running ? 0 : Infinity, refetchInterval: (q) => (running && !q.state.data ? 1000 : false) });
+export const useAssets = () => useQuery({ queryKey: ["assets"], queryFn: api.assets, refetchInterval: 5000 });
+export const useServerSignals = () => useQuery({ queryKey: ["server-signals"], queryFn: () => api.serverSignals(), refetchInterval: 5000 });
+export const useCourses = (asset: number | null, hours: number) => useQuery({ queryKey: ["courses", asset, hours], queryFn: () => api.courses(asset ?? 0, hours), enabled: asset !== null, refetchInterval: hours > 6 ? 60000 : 10000, placeholderData: (before, query) => (query?.queryKey[1] === asset ? before : undefined) });
 export const useProjects = () => useQuery({ queryKey: ["projects"], queryFn: api.projects, refetchInterval: LIVE });
 export const useExamples = (enabled = true) => useQuery({ queryKey: ["examples"], queryFn: api.examples, staleTime: Infinity, enabled });
 export const useHealth = () => useQuery({ queryKey: ["health"], queryFn: api.health, refetchInterval: 5000, retry: false });

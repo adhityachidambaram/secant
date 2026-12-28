@@ -1,5 +1,5 @@
 // What stands around the core on the first page. Every island is something that exists here, and what it says is counted from what the service answered.
-import type { IncidentLine, Project, Run } from "../types/api.ts";
+import type { Asset, IncidentLine, Project, Run } from "../types/api.ts";
 import { ISO, type V, ground } from "./lowpoly.ts";
 import { RUN, count } from "./words.ts";
 
@@ -18,7 +18,14 @@ function ofProject(p: Project, runs: Run[], incidents: IncidentLine[]): Omit<Isl
   return { ...base, says: RUN[last.state], to: `/runs/${last.id}`, beacon: last.state === "failed" ? "off" : "well" };
 }
 
-export function islands(projects: Project[], runs: Run[], incidents: IncidentLine[]): Island[] {
+function ofServer(a: Asset): Omit<Island, "at"> {
+  const base = { id: `server-${a.id}`, name: a.name, to: `/signals?server=${a.id}` };
+  if (a.state === "never") return { ...base, says: "Waits for its first reading", beacon: "none" };
+  if (a.open_signals) return { ...base, says: `${count(a.open_signals, "signal")} open`, beacon: "waits" };
+  return a.state === "silent" ? { ...base, says: "Sends nothing", beacon: "off" } : { ...base, says: "Nothing unusual", beacon: "well" };
+}
+
+export function islands(projects: Project[], runs: Run[], incidents: IncidentLine[], assets: Asset[] = []): Island[] {
   const open = incidents.filter((i) => ["waiting", "approved", "not_fixed"].includes(i.status)).length, waits = incidents.filter((i) => i.status === "waiting").length, going = runs.filter((r) => r.state === "running" || r.state === "queued").length;
   const own: Omit<Island, "at">[] = [
     { id: "intake", name: "Universal Intake", says: going ? `${count(going, "investigation")} under way` : "Hand something in", to: "/intake", beacon: going ? "works" : "none" },
@@ -26,8 +33,9 @@ export function islands(projects: Project[], runs: Run[], incidents: IncidentLin
     { id: "approvals", name: "Approvals", says: waits ? `${waits} waiting` : "Nothing waits", to: "/approvals", beacon: waits ? "waits" : "well" },
     { id: "benchmarks", name: "Benchmark Lab", says: "What was measured", to: "/benchmarks", beacon: "none" },
   ];
-  const latest = projects.toSorted((a, b) => (b.last_run?.created_at ?? "").localeCompare(a.last_run?.created_at ?? "")).slice(0, MOST_PROJECTS).map((p) => ofProject(p, runs, incidents));
-  // Projects and pages take turns, so both sides of the core are filled.
+  const servers = assets.toSorted((a, b) => b.open_signals - a.open_signals || a.name.localeCompare(b.name)).slice(0, Math.max(MOST_PROJECTS / 2, MOST_PROJECTS - projects.length)).map(ofServer);
+  const latest = [...servers, ...projects.toSorted((a, b) => (b.last_run?.created_at ?? "").localeCompare(a.last_run?.created_at ?? "")).slice(0, MOST_PROJECTS - servers.length).map((p) => ofProject(p, runs, incidents))];
+  // Servers, projects and pages take turns, so both sides of the core are filled.
   const mixed = Array.from({ length: Math.max(own.length, latest.length) }, (_, i) => [latest[i], own[i]]).flat().filter((x) => x !== undefined);
   return mixed.map((x, i) => ({ ...x, at: PLACES[i] ?? [0, 0, 0] }));
 }

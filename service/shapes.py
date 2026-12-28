@@ -100,6 +100,96 @@ class Project(BaseModel):
     last_run: Run | None
 
 
+AssetKind = Literal["server", "virtual machine", "container", "database", "other"]
+
+
+class NewAsset(_In):
+    name: str = Field(min_length=1, max_length=60, pattern=r"^[A-Za-z0-9][A-Za-z0-9.-]*$", description="letters, digits, dots and hyphens, as the server is called elsewhere")
+    kind: AssetKind = "server"
+    note: str = Field("", max_length=300)
+
+
+class Uses(_In):
+    uses: list[int] = Field(max_length=100, description="the servers this one needs to do its work")
+
+
+class Latest(BaseModel):
+    measure: str
+    words: str
+    unit: str
+    at: str
+    value: float
+
+
+class Asset(BaseModel):
+    id: int
+    name: str
+    kind: AssetKind
+    note: str
+    added_at: str
+    state: Literal["live", "silent", "never"] = Field(description="never: no reading has arrived yet")
+    last_at: str | None
+    latest: list[Latest]
+    open_signals: int
+    uses: list[int]
+
+
+class NewKey(BaseModel):
+    asset: Asset
+    key: str = Field(description="shown this once; only its hash is kept")
+
+
+class Course(BaseModel):
+    measure: str
+    words: str
+    unit: str
+    limit: float | None
+    usual: float | None = Field(description="the middle of what this server kept in the time shown; null with too few readings")
+    points: list[tuple[float, float]] = Field(description="seconds since 1970 and value; thinned, but never a spike left out")
+
+
+class Courses(BaseModel):
+    since: float
+    until: float
+    courses: list[Course]
+
+
+class ServerSignal(BaseModel):
+    id: int
+    asset_id: int
+    asset: str
+    measure: str
+    words: str
+    unit: str
+    method: Literal["limit", "usual range", "steady growth", "silence"]
+    severity: Literal["HIGH", "MEDIUM", "LOW"]
+    text: str
+    value: float | None
+    usual: float | None
+    together: list[str] = Field(description="measures of the same server that went up and down with it; that says nothing about cause")
+    opened_at: str
+    last_at: str
+    closed_at: str | None
+    run_id: int | None
+    incident_id: str | None
+
+
+class OneReading(_In):
+    measure: str = Field(pattern=r"^[a-z][a-z0-9-]{0,39}$")
+    at: float = Field(description="seconds since 1970")
+    value: float
+
+
+class Collected(_In):
+    readings: list[OneReading] = Field(max_length=2000)
+
+
+class Taken(BaseModel):
+    taken: int
+    refused: int
+    why: str | None
+
+
 class Example(BaseModel):
     name: str
     title: str

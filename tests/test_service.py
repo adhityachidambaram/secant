@@ -262,19 +262,22 @@ def test_the_measured_results_come_from_the_results_folder(office, monkeypatch, 
 
 # people -------------------------------------------------------------------------------------------------------------------------------------
 _BODIES = {"/api/session/password": dict(old=PASSWORD, new=PASSWORD), "/api/users": dict(name="somebody new", role="viewer", password=PASSWORD), "/api/users/{user_id}": {},
-           "/api/projects": dict(file="nowhere"), "/api/projects/{project_id}/check": {}, "/api/intake/{intake_id}/start": {}, "/api/incidents/{incident_id}/decision": dict(ticket="t" * 32, decision="reject", reason="x", plan_hash="0" * 64)}
+           "/api/projects": dict(file="nowhere"), "/api/projects/{project_id}/check": {}, "/api/intake/{intake_id}/start": {}, "/api/assets": dict(name="none"), "/api/assets/{asset_id}/uses": dict(uses=[]), "/api/incidents/{incident_id}/decision": dict(ticket="t" * 32, decision="reject", reason="x", plan_hash="0" * 64)}
 _NEEDS = {("GET", "/api/users"): "manage", ("POST", "/api/users"): "manage", ("PATCH", "/api/users/{user_id}"): "manage", ("POST", "/api/projects"): "manage", ("GET", "/api/audit"): "manage",
+          ("POST", "/api/assets"): "manage", ("POST", "/api/assets/{asset_id}/key"): "manage", ("PUT", "/api/assets/{asset_id}/uses"): "manage", ("DELETE", "/api/assets/{asset_id}"): "manage",
+          ("POST", "/api/signals/{signal_id}/investigate"): "check",
           ("POST", "/api/projects/{project_id}/check"): "check", ("POST", "/api/incidents/{incident_id}/verify"): "check",
           ("POST", "/api/examples/{name}"): "check", ("POST", "/api/uploads"): "check",
           ("POST", "/api/intake"): "check", ("PUT", "/api/intake/{intake_id}/files"): "check", ("DELETE", "/api/intake/{intake_id}/files"): "check", ("POST", "/api/intake/{intake_id}/start"): "check",
           ("POST", "/api/incidents/{incident_id}/review"): "decide", ("POST", "/api/incidents/{incident_id}/decision"): "decide"}
 _OPEN = {("POST", "/api/session"), ("GET", "/api/health")}
+_COLLECTOR = ("POST", "/api/collect")  # asks for the key of a server, never for a person
 
 
 def _requests(office):
     for path, methods in office.app.openapi()["paths"].items():
         for method in (m.upper() for m in methods):
-            url = path.format(user_id=99, project_id=99, run_id=99, incident_id="none", evidence_id="E1", form="json", name="none", intake_id="none")
+            url = path.format(user_id=99, project_id=99, run_id=99, incident_id="none", evidence_id="E1", form="json", name="none", intake_id="none", asset_id=99, signal_id=99)
             yield method, path, url + ("?q=discount" if path == "/api/knowledge" else "")
 
 
@@ -283,6 +286,9 @@ def test_every_route_asks_who_is_there_and_what_they_may_do(office):
     nobody, people = office.browser(), {role: office.browser(role) for role in ROLES}
     for method, path, url in _requests(office):
         if (method, path) in _OPEN or (method, path) == ("DELETE", "/api/session"):
+            continue
+        if (method, path) == _COLLECTOR:
+            assert {b.request(method, url, json=dict(readings=[])).status_code for b in (nobody, *people.values())} == {401}
             continue
         assert nobody.request(method, url, json=_BODIES.get(path)).status_code == 401, (method, path)
         need = _NEEDS.get((method, path), "read")

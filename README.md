@@ -250,7 +250,7 @@ A whole project, watched every night, needs one file, `secant.yaml`, and read ac
 | For | Read |
 |---|---|
 | Understanding all of it | [Technical dossier](docs/secant_dossier.pdf): architecture, workflow, engine, security, results. Also [as a page](docs/secant_dossier.html) |
-| Running it | [Setup](docs/setup.md), [demo script](docs/demo.md), [runbook](docs/runbook.md) |
+| Running it | [Setup](docs/setup.md), [demo script](docs/demo.md), [runbook](docs/runbook.md), [live readings of servers](docs/live_signals.md) |
 | Checking it | [Design document](docs/design_document.pdf), [benchmarks](docs/benchmarks.md), [testing](docs/testing.md), [questions and answers](docs/questions.md), [slides](docs/secant_slides.pdf) |
 | Building on it | [Architecture](docs/architecture.md), [features](docs/features.md), [API](docs/api.md), [database](docs/database.md), [adding a failure class](docs/adding_a_failure_class.md) |
 | Its sources | [Research and data](docs/research.md), [incident research](SECANT_RESEARCH/README.md), [third-party software](THIRD_PARTY.md) |
@@ -267,6 +267,7 @@ tools/         eight read-only connectors behind one proxy
 harness/       budgets, loop breaker, tool lock, closure gate
 claims/  guardrails/  dual_llm/     sentences from evidence, masking, optional model
 service/  report/                  API and database, the page as one file
+collector/     one file for a watched server, sends its load to the service
 frontend/  web/                    the console: its source, and the built pages that are served
 playbooks/     one YAML file per failure class
 demo/  bench/  bundles/  tests/     a company to break, incidents with answers, samples, tests

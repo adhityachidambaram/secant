@@ -10,7 +10,7 @@ from harness.budgets import scope_level
 from schemas.problems import in_one_line
 
 _NAMES = dict(data="SECANT_DATA", hosts="SECANT_HOSTS", https="SECANT_HTTPS", session_hours="SECANT_SESSION_HOURS", review_minutes="SECANT_REVIEW_MINUTES",
-              watch_seconds="SECANT_WATCH_SECONDS", workers="SECANT_WORKERS")
+              watch_seconds="SECANT_WATCH_SECONDS", signal_seconds="SECANT_SIGNAL_SECONDS", workers="SECANT_WORKERS")
 
 
 class Settings(BaseModel):
@@ -22,6 +22,7 @@ class Settings(BaseModel):
     session_hours: float = Field(8, gt=0, le=72)
     review_minutes: float = Field(20, gt=0, le=240)
     watch_seconds: float = Field(0, ge=0, description="look for a new business day this often; 0 checks only when asked")
+    signal_seconds: float = Field(10, ge=0, le=300, description="look at the servers' readings this often; 0 never looks")
     workers: int = Field(2, ge=1, le=8)
     level: int = Field(default_factory=scope_level, ge=1, le=2)
     login_attempts: int = 5

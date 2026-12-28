@@ -118,6 +118,71 @@ export interface Breakdown {
   missing: string[];
 }
 
+export type AssetKind = "server" | "virtual machine" | "container" | "database" | "other";
+
+export interface Latest {
+  measure: string;
+  words: string;
+  unit: string;
+  at: string;
+  value: number;
+}
+
+export interface Asset {
+  id: number;
+  name: string;
+  kind: AssetKind;
+  note: string;
+  added_at: string;
+  state: "live" | "silent" | "never";
+  last_at: string | null;
+  latest: Latest[];
+  open_signals: number;
+  uses: number[];
+}
+
+export interface NewKey {
+  asset: Asset;
+  key: string;
+}
+
+export interface Course {
+  measure: string;
+  words: string;
+  unit: string;
+  limit: number | null;
+  usual: number | null;
+  points: [number, number][];
+}
+
+export interface Courses {
+  since: number;
+  until: number;
+  courses: Course[];
+}
+
+export type SignalMethod = "limit" | "usual range" | "steady growth" | "silence";
+
+export interface ServerSignal {
+  id: number;
+  asset_id: number;
+  asset: string;
+  measure: string;
+  words: string;
+  unit: string;
+  method: SignalMethod;
+  severity: "HIGH" | "MEDIUM" | "LOW";
+  text: string;
+  value: number | null;
+  usual: number | null;
+  together: string[];
+  opened_at: string;
+  last_at: string;
+  closed_at: string | null;
+  run_id: number | null;
+  incident_id: string | null;
+}
+
 export interface Project {
   id: number;
   name: string;

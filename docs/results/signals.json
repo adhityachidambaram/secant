@@ -1,0 +1,323 @@
+{
+ "seed": 20270418,
+ "servers": 60,
+ "measures": 6,
+ "learning_days": 3,
+ "watched_days": 2,
+ "healthy": [
+  {
+   "detector": "fixed_limit",
+   "first_days": 0.0,
+   "later": 0.0,
+   "by_measure": {
+    "cpu": 0.0,
+    "mem": 0.0,
+    "disk": 0.0,
+    "latency": 0.0,
+    "net-in": 0.0,
+    "disk-write": 0.0
+   }
+  },
+  {
+   "detector": "three_sigma",
+   "first_days": 28.8,
+   "later": 29.27,
+   "by_measure": {
+    "cpu": 4.92,
+    "mem": 7.34,
+    "disk": 0.93,
+    "latency": 4.6,
+    "net-in": 6.17,
+    "disk-write": 5.31
+   }
+  },
+  {
+   "detector": "secant",
+   "first_days": 5.29,
+   "later": 0.47,
+   "by_measure": {
+    "cpu": 0.06,
+    "mem": 0.0,
+    "disk": 0.0,
+    "latency": 0.0,
+    "net-in": 0.27,
+    "disk-write": 0.14
+   }
+  }
+ ],
+ "faults": [
+  {
+   "fault": "A process takes the whole processor",
+   "measure": "cpu",
+   "within_minutes": 60,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "A process takes the whole processor",
+   "measure": "cpu",
+   "within_minutes": 60,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 2.0
+  },
+  {
+   "fault": "A process takes the whole processor",
+   "measure": "cpu",
+   "within_minutes": 60,
+   "detector": "secant",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "Processor use up by 15 points",
+   "measure": "cpu",
+   "within_minutes": 60,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 0,
+   "seen_95": [
+    0.0,
+    0.06
+   ],
+   "median_minutes": null
+  },
+  {
+   "fault": "Processor use up by 15 points",
+   "measure": "cpu",
+   "within_minutes": 60,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 31,
+   "seen_95": [
+    0.393,
+    0.638
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "Processor use up by 15 points",
+   "measure": "cpu",
+   "within_minutes": 60,
+   "detector": "secant",
+   "n": 60,
+   "seen": 16,
+   "seen_95": [
+    0.171,
+    0.39
+   ],
+   "median_minutes": 16.0
+  },
+  {
+   "fault": "Answers take four times as long",
+   "measure": "latency",
+   "within_minutes": 60,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 0,
+   "seen_95": [
+    0.0,
+    0.06
+   ],
+   "median_minutes": null
+  },
+  {
+   "fault": "Answers take four times as long",
+   "measure": "latency",
+   "within_minutes": 60,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 2.0
+  },
+  {
+   "fault": "Answers take four times as long",
+   "measure": "latency",
+   "within_minutes": 60,
+   "detector": "secant",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "Answers take one and a half times as long",
+   "measure": "latency",
+   "within_minutes": 60,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 0,
+   "seen_95": [
+    0.0,
+    0.06
+   ],
+   "median_minutes": null
+  },
+  {
+   "fault": "Answers take one and a half times as long",
+   "measure": "latency",
+   "within_minutes": 60,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 29,
+   "seen_95": [
+    0.362,
+    0.607
+   ],
+   "median_minutes": 10.0
+  },
+  {
+   "fault": "Answers take one and a half times as long",
+   "measure": "latency",
+   "within_minutes": 60,
+   "detector": "secant",
+   "n": 60,
+   "seen": 3,
+   "seen_95": [
+    0.017,
+    0.137
+   ],
+   "median_minutes": 18.0
+  },
+  {
+   "fault": "Incoming traffic stops",
+   "measure": "net-in",
+   "within_minutes": 60,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 0,
+   "seen_95": [
+    0.0,
+    0.06
+   ],
+   "median_minutes": null
+  },
+  {
+   "fault": "Incoming traffic stops",
+   "measure": "net-in",
+   "within_minutes": 60,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 17,
+   "seen_95": [
+    0.185,
+    0.408
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "Incoming traffic stops",
+   "measure": "net-in",
+   "within_minutes": 60,
+   "detector": "secant",
+   "n": 60,
+   "seen": 35,
+   "seen_95": [
+    0.457,
+    0.699
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "Memory leaks, 5 points an hour",
+   "measure": "mem",
+   "within_minutes": 360,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 6,
+   "seen_95": [
+    0.047,
+    0.201
+   ],
+   "median_minutes": 314.0
+  },
+  {
+   "fault": "Memory leaks, 5 points an hour",
+   "measure": "mem",
+   "within_minutes": 360,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 26.0
+  },
+  {
+   "fault": "Memory leaks, 5 points an hour",
+   "measure": "mem",
+   "within_minutes": 360,
+   "detector": "secant",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 86.0
+  },
+  {
+   "fault": "A disk fills up, 2 points an hour",
+   "measure": "disk",
+   "within_minutes": 360,
+   "detector": "fixed_limit",
+   "n": 60,
+   "seen": 0,
+   "seen_95": [
+    0.0,
+    0.06
+   ],
+   "median_minutes": null
+  },
+  {
+   "fault": "A disk fills up, 2 points an hour",
+   "measure": "disk",
+   "within_minutes": 360,
+   "detector": "three_sigma",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 4.0
+  },
+  {
+   "fault": "A disk fills up, 2 points an hour",
+   "measure": "disk",
+   "within_minutes": 360,
+   "detector": "secant",
+   "n": 60,
+   "seen": 60,
+   "seen_95": [
+    0.94,
+    1.0
+   ],
+   "median_minutes": 94.0
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // Every request the console makes to the service. tests/test_web.py compares this list with the API itself.
-import type { AuditPage, Benchmarks, Breakdown, Decided, DecisionKind, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, Me, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, Status, TakenFile, User } from "../types/api.ts";
+import type { Asset, AssetKind, AuditPage, Benchmarks, Breakdown, Courses, Decided, DecisionKind, Evidence, Example, Found, Health, Incident, IncidentLine, Intake, Me, NewKey, Project, ReasoningTrace, Review, Role, Run, RunEvent, RunState, ServerSignal, Status, TakenFile, User } from "../types/api.ts";
 
 let csrf = "";
 let onSignedOut: () => void = () => {};
@@ -78,6 +78,14 @@ export const api = {
   takeBack: (intake: string, path: string) => request<null>("DELETE", `/api/intake/${safe(intake)}/files`, { query: { path } }),
   startIntake: (intake: string, description: string) => send<Run>("POST", `/api/intake/${safe(intake)}/start`, { description }),
   breakdown: (run: number) => get<Breakdown>(`/api/runs/${run}/breakdown`),
+  assets: () => get<Asset[]>("/api/assets"),
+  addAsset: (asset: { name: string; kind: AssetKind; note: string }) => send<NewKey>("POST", "/api/assets", asset),
+  renewKey: (asset: number) => send<NewKey>("POST", `/api/assets/${asset}/key`, {}),
+  linkAsset: (asset: number, uses: number[]) => send<Asset>("PUT", `/api/assets/${asset}/uses`, { uses }),
+  retireAsset: (asset: number) => send<null>("DELETE", `/api/assets/${asset}`),
+  courses: (asset: number, hours: number) => get<Courses>(`/api/assets/${asset}/readings`, { hours }),
+  serverSignals: (limit = 60) => get<ServerSignal[]>("/api/signals", { limit }),
+  investigateSignal: (id: number) => send<Run>("POST", `/api/signals/${id}/investigate`, {}),
   benchmarks: () => get<Benchmarks>("/api/benchmarks"),
   audit: (before?: number) => get<AuditPage>("/api/audit", { before, limit: 100 }),
   health: () => get<Health>("/api/health"),

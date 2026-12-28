@@ -40,7 +40,9 @@ ARGS = dict(me=[], signIn=["ann", "secret"], signOut=[], changePassword=["old", 
             addProject=["shop/secant.yaml"], check=[1, "2026-12-21"], run=[1], incidents=["waiting"], incident=["shop-1", 2], evidence=["shop-1", "E1", 2, "ticket"], trace=["shop-1", 2],
             startReview=["shop-1"], decide=["shop-1", dict(ticket="t", decision="approve", reason="fits", plan_hash="h")], verify=["shop-1"], search=["late file"], audit=[5], health=[],
             examples=[], runExample=["full_03_sql_error"], upload=[[dict(path="alert.json", content="e30=")]],
-            openIntake=[], handIn=["a1", "logs/app.log", "{}"], takeBack=["a1", "logs/app.log"], startIntake=["a1", "Orders stopped at 9."], breakdown=[1])
+            openIntake=[], handIn=["a1", "logs/app.log", "{}"], takeBack=["a1", "logs/app.log"], startIntake=["a1", "Orders stopped at 9."], breakdown=[1],
+            assets=[], addAsset=[dict(name="web-1", kind="server", note="")], renewKey=[1], linkAsset=[1, [2]], retireAsset=[1], courses=[1, 6], serverSignals=[20], investigateSignal=[1])
+NOT_FOR_PEOPLE = {("post", "/api/collect")}  # only the collectors on the servers call it
 
 
 def _node(script: str) -> dict:
@@ -78,7 +80,7 @@ def test_every_request_of_the_console_is_one_the_api_answers(app):
             shape = schema["components"]["schemas"][shape["$ref"].split("/")[-1]] if "$ref" in shape else shape
             assert set(shape.get("required", [])) <= set(call["body"] or {}) <= set(shape["properties"]), call
     offered = {(method, route) for route, methods in schema["paths"].items() for method in methods}
-    assert offered == used, f"never used by the console: {sorted(offered - used)}"
+    assert offered - NOT_FOR_PEOPLE == used, f"never used by the console: {sorted(offered - NOT_FOR_PEOPLE - used)}"
 
 
 @needs_node

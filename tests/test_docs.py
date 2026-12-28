@@ -14,7 +14,7 @@ from service.settings import Settings
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "README.md", ROOT / "THIRD_PARTY.md", *sorted((ROOT / "docs").glob("*.md"))]
 HISTORY = {"01_project_intelligence_report.md", "02_transformation_plan.md", "transformation_ledger.md"}  # these name files that are gone, on purpose
-CODE = [p for folder in ("agent", "bench", "claims", "demo", "dual_llm", "guardrails", "harness", "ingest", "report", "schemas", "secant_court", "service", "telemetry", "tools")
+CODE = [p for folder in ("agent", "bench", "claims", "collector", "demo", "dual_llm", "guardrails", "harness", "ingest", "report", "schemas", "secant_court", "service", "telemetry", "tools")
         for p in (ROOT / folder).rglob("*.py")]
 
 

@@ -1,6 +1,6 @@
 # Database
 
-One SQLite file, `SECANT_DATA/secant.db`. Its shape comes only from `service/migrations/`, applied in order, each once, in a transaction.
+One SQLite file, `SECANT_DATA/secant.db`, and beside it `readings.db` for the readings of servers (see below). Its shape comes only from `service/migrations/`, applied in order, each once, in a transaction.
 
 **Why SQLite:** one team, one service, a few writes a minute. It needs no server, backs up as one file, and has the two things an approval needs: transactions and rules the database enforces itself.
 
@@ -19,6 +19,10 @@ erDiagram
   packages ||--o{ reviews : "is read in"
   packages ||--o| decisions : "gets one"
   reviews ||--o{ opened : records
+  assets ||--o{ collector_keys : has
+  assets ||--o{ asset_links : needs
+  assets ||--o{ signals : "is noticed in"
+  runs |o--o| signals : "looks into"
 ```
 
 | Table | One row is | Rules the database enforces |
@@ -36,6 +40,10 @@ erDiagram
 | `decisions` | Approve, reject or send back, with a reason | One per version; reason not empty; **never changed, never deleted** |
 | `verifications` | Result of the checks after a fix | Fixed, not fixed, or can't tell |
 | `audit` | Who did what | **Append-only**; each line sealed with the line before it |
+| `assets` | A watched server | Name unique whatever its case, also after it is gone |
+| `asset_links` | "This server needs that one" | Never to itself |
+| `collector_keys` | A key of a collector | Only its hash is kept; at most one in use per server |
+| `signals` | Something unusual about a server, from when to when, and the run it led to | One open per server and measure |
 | `knowledge` | A playbook or a decided incident, as searchable text | FTS5, ranked by BM25 |
 
 All tables are `STRICT`, so a column holds only its own type. Foreign keys are on.
@@ -46,6 +54,10 @@ All tables are `STRICT`, so a column holds only its own type. Foreign keys are o
 - **Writes are short transactions.** The investigation itself runs outside of them.
 - **A new check of the same day** adds a version. The old one stays readable, and an approval belongs to one version only.
 - **After a crash:** a run that was cut off is closed as failed when the service starts again. Runs that only waited are taken up.
+
+## Readings of servers
+
+`readings.db` holds numbers only: `raw` for 7 days, `hourly` for 90. They come every few seconds, so they have a file of their own: writing them never keeps an approval waiting, and losing them loses no decision.
 
 ## The audit chain
 
@@ -67,3 +79,5 @@ Keep `audit.key` too, and keep it somewhere else. The evidence folders in `data/
 1. Add `service/migrations/<next number>_<what>.sql`. Never edit one that has been released.
 2. Run `python -m pytest tests/test_service.py -q`.
 3. `GET /api/health` shows the version in use.
+
+When a new version meets a database in use, it is first copied whole, checked and kept as `secant-before-<number>.db`. If the copy fails, nothing is changed and the service doesn't start. To go back: stop the service, put the copy in place of `secant.db`, delete `secant.db-wal` and `secant.db-shm`, start the older version.

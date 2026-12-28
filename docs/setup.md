@@ -118,6 +118,26 @@ python -m service serve
 
 Look at new days by itself: `SECANT_WATCH_SECONDS=60`.
 
+## Live readings of servers
+
+1. Signal Observatory, **Add a server**. The page shows the start command with its key, once.
+2. Copy `collector/secant_collector.py` to the server. It is one file and needs only Python 3.9.
+3. Look at what it would send, without sending: `python3 secant_collector.py --show`
+4. Start it:
+
+```bash
+SECANT_URL=https://secant.example SECANT_COLLECTOR_KEY=sck_... python3 secant_collector.py --connect localhost:5432
+```
+
+- **It reads:** processor, memory, swap, load, disk space, disk and network traffic. With `--connect HOST:PORT` also how long that place takes to answer. Nothing about programs, files or people.
+- **It never takes orders.** It only sends, every 10 seconds, or as `--every` says.
+- **HTTPS is needed** from another computer. The collector refuses to send its key over plain HTTP, except to its own computer.
+- **If Secant doesn't answer,** it keeps the readings and sends them later, up to 6 hours old.
+- **Clocks:** a reading from more than 2 minutes ahead is refused, so keep the clocks right.
+- **Kept:** every reading for 7 days, one line an hour for 90 days, in `readings.db`.
+- **Tried on Linux.** The Windows part has been written but not run on Windows yet.
+- **Memory alone or a disk alone** is seldom enough for a cause. The investigation then says so.
+
 ## Docker
 
 ```bash
@@ -148,6 +168,9 @@ Copy `.env.example`. Nothing in it is required. Docker compose reads `.env` by i
 | `SECANT_SESSION_HOURS` | 8 | |
 | `SECANT_REVIEW_MINUTES` | 20 | How long a review stays open |
 | `SECANT_WATCH_SECONDS` | 0 | Look for a new day this often. 0: only when asked |
+| `SECANT_SIGNAL_SECONDS` | 10 | Look at the readings of servers this often. 0: take them and never look |
+| `SECANT_URL` | not set | Only for the collector: where Secant is |
+| `SECANT_COLLECTOR_KEY` | not set | Only for the collector: the key of its server |
 | `SECANT_WORKERS` | 2 | Investigations at the same time |
 | `SECANT_NEW_PASSWORD` | not set | For scripted setups, instead of the question from `add-user` |
 

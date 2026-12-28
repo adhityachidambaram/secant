@@ -12,23 +12,23 @@ import { Universe } from "@/components/scene/universe";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { Empty, Failed, Skeleton } from "@/components/ui/states";
-import { useDemo, useHealth, useIncidents, useMeNow, useProjects, useRuns } from "@/hooks/queries";
+import { useAssets, useDemo, useHealth, useIncidents, useMeNow, useProjects, useRuns } from "@/hooks/queries";
 import { islands } from "@/lib/universe";
 import { count } from "@/lib/words";
 
 export default function CommandCenter() {
-  const incidents = useIncidents(), runs = useRuns(), projects = useProjects(), health = useHealth(), { data: demo } = useDemo(), me = useMeNow();
+  const incidents = useIncidents(), runs = useRuns(), projects = useProjects(), assets = useAssets(), health = useHealth(), { data: demo } = useDemo(), me = useMeNow();
   const all = incidents.data ?? [], waiting = all.filter((i) => i.status === "waiting"), resolved = all.filter((i) => ["fixed", "approved", "not_fixed", "rejected", "sent_back"].includes(i.status)).toSorted((a, b) => b.updated_at.localeCompare(a.updated_at)), newest = waiting[0] ?? all[0];
   useEffect(() => { document.title = `${waiting.length ? `${waiting.length} waiting, ` : ""}Command Center | Secant`; }, [waiting.length]);
   if (incidents.isPending) return <Skeleton rows={9} />;
   if (incidents.isError && !incidents.data) return <Failed problem={incidents.error} retry={() => void incidents.refetch()} />;
-  const around = islands(projects.data ?? [], runs.data ?? [], all), works = (runs.data ?? []).some((r) => r.state === "running" || r.state === "queued"), may = me.may.includes("check");
+  const around = islands(projects.data ?? [], runs.data ?? [], all, assets.data ?? []), works = (runs.data ?? []).some((r) => r.state === "running" || r.state === "queued"), may = me.may.includes("check");
   return (
     <article className="space-y-5">
       <section className="panel overflow-hidden" aria-labelledby="top">
         <header className="px-5 pt-4"><h1 id="top" className="text-2xl">Command Center</h1><p className="mt-0.5 text-soft">Root cause by experiment, not by suspicion.</p></header>
         <Universe islands={around} works={works} className="h-44 md:-mt-3 md:h-96" />
-        <StatusStrip incidents={all} runs={runs.data ?? []} />
+        <StatusStrip incidents={all} runs={runs.data ?? []} signals={(assets.data ?? []).reduce((n, a) => n + a.open_signals, 0)} />
       </section>
       <Method />
       {incidents.isError && <p role="alert" className="text-amber">Secant can't be reached, so this page may be out of date.</p>}

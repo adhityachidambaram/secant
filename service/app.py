@@ -27,12 +27,14 @@ from report.html_renderer import render_approval_html
 from schemas.evidence import EvidenceRecord
 from schemas.reasoning_trace import ReasoningTrace
 
-from . import breakdown, handed_in, knowledge, review, shapes
+from . import assets, breakdown, handed_in, knowledge, review, shapes
 from .database import Database, now
 from .intake import LARGEST_FILE, MOST_BYTES, Intakes
+from .readings import Readings
 from .runs import Runner
 from .security import MAY, AuditLog, Denied, Person, digest, hash_password, password_fits, person_of, sign_in, too_many_failures
 from .settings import Settings
+from .watching import Watch
 
 log = logging.getLogger("secant.service")
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -109,7 +111,8 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
     settings = settings or Settings.from_environment()
     db, cookie = Database(settings.data / "secant.db"), "__Host-secant" if settings.https else "secant"
     audit = AuditLog(settings.data / "audit.key")
-    runner, intakes = Runner(db, settings, audit), Intakes(settings.data)
+    runner, intakes, readings = Runner(db, settings, audit), Intakes(settings.data), Readings(settings.data / "readings.db")
+    watch = Watch(db, readings, runner, audit, settings.data)
 
     @asynccontextmanager
     async def life(_: FastAPI) -> AsyncIterator[None]:
@@ -117,7 +120,9 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
         with db.write() as con:
             knowledge.load_playbooks(con)
         runner.start()
+        watch.start(settings.signal_seconds)
         yield
+        await run_in_threadpool(watch.stop)
         await run_in_threadpool(runner.stop)
         lock.close()
 
@@ -125,6 +130,7 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
                   docs_url=None, redoc_url=None, openapi_url="/api/openapi.json", lifespan=life,
                   responses={code: dict(model=shapes.Problem) for code in (401, 403, 404, 409, 422)})
     app.state.runner, app.state.db, app.state.audit = runner, db, audit
+    app.state.watch, app.state.readings = watch, readings
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.hosts)
     app.add_middleware(Guard, https=settings.https)
     _name_problems(app)
@@ -311,6 +317,45 @@ def create_app(settings: Settings | None = None, extra: Callable[[FastAPI], None
                     yield ": still working\n\n"
                 await asyncio.sleep(0.25)
         return StreamingResponse(stream(), media_type="text/event-stream")
+
+    # servers and their signals --------------------------------------------------------------------------------------------------------
+    servers = app.state.servers = assets.Assets(db, readings, audit)
+
+    @app.get("/api/assets", response_model=list[shapes.Asset], tags=["signals"], summary="The servers that send readings, with their newest ones")
+    def list_assets(_: Reader) -> list[dict]:
+        return servers.all()
+
+    @app.post("/api/assets", response_model=shapes.NewKey, status_code=201, tags=["signals"], summary="Add a server; the answer holds the key for its collector, once")
+    def add_asset(body: shapes.NewAsset, who: Manager) -> dict:
+        return servers.add(body.name, body.kind, body.note, who)
+
+    @app.post("/api/assets/{asset_id}/key", response_model=shapes.NewKey, tags=["signals"], summary="A new key for its collector; the old one stops working at once")
+    def renew_key(asset_id: int, who: Manager) -> dict:
+        return servers.renew(asset_id, who)
+
+    @app.put("/api/assets/{asset_id}/uses", response_model=shapes.Asset, tags=["signals"], summary="Which servers it needs to do its work")
+    def link_asset(asset_id: int, body: shapes.Uses, who: Manager) -> dict:
+        return servers.link(asset_id, body.uses, who)
+
+    @app.delete("/api/assets/{asset_id}", status_code=204, tags=["signals"], summary="Stop watching a server. What was found about it stays")
+    def retire_asset(asset_id: int, who: Manager) -> None:
+        servers.retire(asset_id, who)
+
+    @app.get("/api/assets/{asset_id}/readings", response_model=shapes.Courses, tags=["signals"], summary="How its readings went")
+    def read_courses(asset_id: int, _: Reader, hours: Annotated[float, Query(gt=0, le=168)] = 1) -> dict:
+        return servers.courses(asset_id, hours)
+
+    @app.get("/api/signals", response_model=list[shapes.ServerSignal], tags=["signals"], summary="What was unusual on a server, the newest first")
+    def list_signals(_: Reader, open: bool = False, limit: Annotated[int, Query(ge=1, le=500)] = 100) -> list[dict]:
+        return servers.signals(open, limit)
+
+    @app.post("/api/signals/{signal_id}/investigate", response_model=shapes.Run, status_code=202, tags=["signals"], summary="Investigate the readings around a signal")
+    def investigate_signal(signal_id: int, who: Checker) -> dict:
+        return one_run(watch.investigate(signal_id, who))
+
+    @app.post("/api/collect", response_model=shapes.Taken, tags=["signals"], summary="Readings from the collector of one server, which signs in with its own key")
+    def collect(body: shapes.Collected, authorization: Annotated[str, Header()] = "") -> dict:
+        return servers.collect(authorization.removeprefix("Bearer ").strip(), [(r.measure, r.at, r.value) for r in body.readings])
 
     # incidents ------------------------------------------------------------------------------------------------------------------------
     @app.get("/api/incidents", response_model=list[shapes.IncidentLine], tags=["incidents"], summary="Incidents, the newest first")
