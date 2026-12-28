@@ -1,0 +1,163 @@
+{
+ "run": "k30603_slow_creep",
+ "scenario": "slow_creep",
+ "seed": 30603,
+ "source": "invented",
+ "gap": "slow creep",
+ "story": "A service gets a little slower every second for a minute: no step, no error.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "creep": 0.004
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "tax"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "tax"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Its own work grows steadily; nothing else changes on its own.",
+ "system": {
+  "names": [
+   "reports",
+   "tax",
+   "returns",
+   "translate",
+   "fares",
+   "invoice",
+   "ledger"
+  ],
+  "calls": {
+   "reports": [
+    [
+     "tax",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "ledger",
+     0.6,
+     3
+    ]
+   ],
+   "translate": [
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "invoice",
+     0.6,
+     1
+    ]
+   ],
+   "invoice": [],
+   "ledger": []
+  },
+  "roles": {
+   "reports": "front",
+   "tax": "middle",
+   "returns": "middle",
+   "translate": "middle",
+   "fares": "middle",
+   "invoice": "store",
+   "ledger": "partner"
+  },
+  "says": {
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.6,
+ "fault_on": 1798418161.398,
+ "fault_off": 1798418221.398,
+ "restarts": 0,
+ "samples": 84,
+ "node": null,
+ "also": [],
+ "kind": "slow_creep"
+}

@@ -1,0 +1,164 @@
+{
+ "run": "s37009_wrong_key",
+ "kind": "wrong_key",
+ "seed": 37009,
+ "part": "cloud test 9",
+ "node": "invoice",
+ "role": "middle",
+ "also": [],
+ "failure_class": 5,
+ "fault": {
+  "key": "rotated"
+ },
+ "system": {
+  "names": [
+   "returns",
+   "session",
+   "warehouse",
+   "archive",
+   "invoice",
+   "billing",
+   "suggestions",
+   "geo"
+  ],
+  "calls": {
+   "returns": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "invoice",
+     1,
+     3
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "geo",
+     1,
+     1
+    ]
+   ],
+   "warehouse": [
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "billing",
+     0.6,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "geo",
+     1,
+     2
+    ]
+   ],
+   "invoice": [
+    [
+     "warehouse",
+     0.6,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "suggestions": [],
+   "geo": []
+  },
+  "roles": {
+   "returns": "front",
+   "session": "middle",
+   "warehouse": "middle",
+   "archive": "middle",
+   "invoice": "middle",
+   "billing": "store",
+   "suggestions": "partner",
+   "geo": "partner"
+  },
+  "says": {
+   "returns": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "suggestions": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.54,
+ "fault_on": 1798421989.7,
+ "fault_off": 1798422005.7,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

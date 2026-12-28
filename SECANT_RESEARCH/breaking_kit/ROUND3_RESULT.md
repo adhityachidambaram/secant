@@ -90,3 +90,22 @@
   short of the report, never above it; the guard then passed.
 - Gaps in the guard: the unreplayable-step group (make_h3) found no fitting incidents in its build; its imitation of repaired data
   (make_h16 `repaired`) is not realistic and only guards against getting worse.
+
+# Round 4 (reports 5 and 6, and the outside review's critical findings)
+
+## Fresh test: round 5 (46 new recordings, seeds 30601 to 30603, healthy bases 37001 to 37011; 1,173 cases; opened only after every change was in)
+| Version | Main | Round 3b | New |
+|---|--:|--:|--:|
+| plain | 81 of 110 | 95 | 94 |
+| harmless near deploy (near) | 3 of 97 | 83 | 82 |
+| guilty change just before (on): change named | 2 | 19 | 19 |
+| harmless lock-file update and the guilty change (two_near): guilty named | 0 | 33 | **0** (the update is now a rival: both listed) |
+| guilty change recorded with old and new value, vague title: named | 0 of 26 | 9 | **14** |
+| the same, harmless-sounding title: named | 0 of 26 | 0 | **14** |
+| the same, a rival whose title fits but values don't: guilty named | 0 of 26 | 0 | **20** |
+| a harmless change whose title fits by chance (x_chance): right | 0 of 26 | 3 (12 sure and wrong) | **23 (0)** |
+| **All right** | **102** | **990** | **1,006** |
+| **Sure and wrong** | **3** | **12** | **0** |
+- Two outages: every cause mentioned 36 of 54 in both 3b and new; one-cause outages with an extra name 37 of 1,079 in both.
+- Two recordings of seed 30603 hung again and are missing.
+- The guard set passes against round 3's zip; naming a lone upgrade was taken back after it cost the harmless-near-deploy group (90 to 51).

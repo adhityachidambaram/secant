@@ -1,0 +1,226 @@
+{
+ "run": "k30602_traffic_surge_only",
+ "scenario": "traffic_surge_only",
+ "seed": 30602,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "Twice the usual traffic and nothing broken: everything is a little busier.",
+ "timeline": [
+  [
+   0,
+   "_",
+   [
+    "surge",
+    2.0
+   ]
+  ]
+ ],
+ "places": {},
+ "expect": {
+  "cant_tell": true,
+  "services": [],
+  "also_ok_services": []
+ },
+ "why": "No service is at fault; naming one is wrong.",
+ "system": {
+  "names": [
+   "audit",
+   "returns",
+   "inventory",
+   "shipping",
+   "seats",
+   "archive",
+   "profile",
+   "currency",
+   "invoice",
+   "translate"
+  ],
+  "calls": {
+   "audit": [
+    [
+     "shipping",
+     0.6,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "returns": [
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "translate",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "shipping": [
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "seats": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "translate",
+     1,
+     2
+    ]
+   ],
+   "profile": [
+    [
+     "translate",
+     1,
+     3
+    ]
+   ],
+   "currency": [
+    [
+     "translate",
+     0.6,
+     2
+    ],
+    [
+     "invoice",
+     0.6,
+     3
+    ]
+   ],
+   "invoice": [],
+   "translate": []
+  },
+  "roles": {
+   "audit": "front",
+   "returns": "middle",
+   "inventory": "middle",
+   "shipping": "middle",
+   "seats": "middle",
+   "archive": "middle",
+   "profile": "middle",
+   "currency": "middle",
+   "invoice": "store",
+   "translate": "partner"
+  },
+  "says": {
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "profile": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.25,
+ "fault_on": 1798418664.794,
+ "fault_off": 1798418694.794,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "traffic_surge_only"
+}

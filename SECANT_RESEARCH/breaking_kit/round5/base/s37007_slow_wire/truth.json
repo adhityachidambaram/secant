@@ -1,0 +1,200 @@
+{
+ "run": "s37007_slow_wire",
+ "kind": "slow_wire",
+ "seed": 37007,
+ "part": "cloud test 9",
+ "node": "customs",
+ "role": "middle",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "wire": 0.18601052963454934,
+  "lost": 0.15288151635187666
+ },
+ "system": {
+  "names": [
+   "wishlist",
+   "settlement",
+   "basket",
+   "pricing",
+   "index",
+   "customs",
+   "documents",
+   "rates",
+   "seats"
+  ],
+  "calls": {
+   "wishlist": [
+    [
+     "customs",
+     1,
+     3
+    ],
+    [
+     "index",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "documents",
+     0.6,
+     2
+    ],
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ]
+   ],
+   "pricing": [
+    [
+     "settlement",
+     0.6,
+     2
+    ],
+    [
+     "documents",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "index": [
+    [
+     "rates",
+     0.6,
+     2
+    ],
+    [
+     "customs",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "rates": [],
+   "seats": []
+  },
+  "roles": {
+   "wishlist": "front",
+   "settlement": "middle",
+   "basket": "middle",
+   "pricing": "middle",
+   "index": "middle",
+   "customs": "middle",
+   "documents": "store",
+   "rates": "partner",
+   "seats": "store"
+  },
+  "says": {
+   "wishlist": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "index": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.54,
+ "fault_on": 1798421909.774,
+ "fault_off": 1798421925.774,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

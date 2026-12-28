@@ -1,0 +1,265 @@
+{
+ "run": "k30603_two_faults_at_once",
+ "scenario": "two_faults_at_once",
+ "seed": 30603,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "Two unrelated faults start together: one service slows down, a partner refuses part of its requests.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   {
+    "slow": 0.4
+   }
+  ],
+  [
+   0,
+   "partner",
+   {
+    "refuse": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "basket"
+  ],
+  "partner": [
+   "wishlist"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle",
+   "partner"
+  ],
+  "both": true,
+  "services": [
+   "basket",
+   "wishlist"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes; naming either is right, and the answer should mention the second.",
+ "system": {
+  "names": [
+   "readings",
+   "basket",
+   "meters",
+   "mailer",
+   "pricing",
+   "planner",
+   "media",
+   "courier",
+   "suggestions",
+   "wishlist",
+   "notify"
+  ],
+  "calls": {
+   "readings": [
+    [
+     "wishlist",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "planner",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "suggestions",
+     0.6,
+     1
+    ],
+    [
+     "notify",
+     1,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "suggestions",
+     1,
+     2
+    ],
+    [
+     "notify",
+     1,
+     2
+    ],
+    [
+     "wishlist",
+     0.6,
+     3
+    ]
+   ],
+   "mailer": [
+    [
+     "media",
+     1,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "pricing": [
+    [
+     "wishlist",
+     1,
+     3
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "media",
+     1,
+     3
+    ],
+    [
+     "courier",
+     0.6,
+     1
+    ]
+   ],
+   "media": [
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "notify",
+     0.6,
+     1
+    ]
+   ],
+   "suggestions": [],
+   "wishlist": [],
+   "notify": []
+  },
+  "roles": {
+   "readings": "front",
+   "basket": "middle",
+   "meters": "middle",
+   "mailer": "middle",
+   "pricing": "middle",
+   "planner": "middle",
+   "media": "middle",
+   "courier": "middle",
+   "suggestions": "store",
+   "wishlist": "partner",
+   "notify": "store"
+  },
+  "says": {
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "pricing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "media": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "courier": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "wishlist": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "notify": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 12.23,
+ "fault_on": 1798417740.074,
+ "fault_off": 1798417770.074,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "two_faults_at_once"
+}

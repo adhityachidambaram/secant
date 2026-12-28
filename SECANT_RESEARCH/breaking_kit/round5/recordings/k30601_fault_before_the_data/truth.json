@@ -1,0 +1,174 @@
+{
+ "run": "k30601_fault_before_the_data",
+ "scenario": "fault_before_the_data",
+ "seed": 30601,
+ "source": "invented",
+ "gap": "missing baseline",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "timeline": [
+  [
+   -999,
+   "middle",
+   {
+    "bug": 0.5,
+    "which": 3
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "reports"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "reports"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "system": {
+  "names": [
+   "coupons",
+   "reports",
+   "reviews",
+   "suggestions",
+   "tariffs",
+   "geo",
+   "pricing"
+  ],
+  "calls": {
+   "coupons": [
+    [
+     "pricing",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "tariffs",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "reviews": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "suggestions": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "geo",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "suggestions",
+     0.6,
+     3
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "reports",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [],
+   "pricing": []
+  },
+  "roles": {
+   "coupons": "front",
+   "reports": "middle",
+   "reviews": "middle",
+   "suggestions": "middle",
+   "tariffs": "middle",
+   "geo": "store",
+   "pricing": "partner"
+  },
+  "says": {
+   "coupons": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "geo": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 11.45,
+ "fault_on": 1798418957.294,
+ "fault_off": 1798418987.294,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "fault_before_the_data"
+}

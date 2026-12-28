@@ -1,0 +1,194 @@
+{
+ "run": "k30602_rare_failures",
+ "scenario": "rare_failures",
+ "seed": 30602,
+ "source": "invented",
+ "gap": "gray failure",
+ "story": "One request in thirty fails at one service; nothing else changes.",
+ "timeline": [
+  [
+   0,
+   "middle2",
+   {
+    "bug": 0.033,
+    "which": 2
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "feed"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle2"
+  ],
+  "services": [
+   "feed"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there, even though there are few.",
+ "system": {
+  "names": [
+   "fraud",
+   "calendar",
+   "inventory",
+   "partner",
+   "rates",
+   "feed",
+   "billing",
+   "identity"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "partner",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     1
+    ]
+   ],
+   "calendar": [
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "identity",
+     0.6,
+     2
+    ]
+   ],
+   "partner": [
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "identity",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "billing",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "billing": [],
+   "identity": []
+  },
+  "roles": {
+   "fraud": "front",
+   "calendar": "middle",
+   "inventory": "middle",
+   "partner": "middle",
+   "rates": "middle",
+   "feed": "middle",
+   "billing": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "partner": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "billing": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 10.45,
+ "fault_on": 1798418308.505,
+ "fault_off": 1798418338.505,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "rare_failures"
+}

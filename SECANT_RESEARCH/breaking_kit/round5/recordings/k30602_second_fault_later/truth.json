@@ -1,0 +1,241 @@
+{
+ "run": "k30602_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30602,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "translate"
+  ],
+  "store": [
+   "loyalty"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "loyalty",
+   "translate"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "fraud",
+   "suggestions",
+   "archive",
+   "geo",
+   "invoice",
+   "checkin",
+   "translate",
+   "loyalty",
+   "basket",
+   "feed"
+  ],
+  "calls": {
+   "fraud": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "suggestions",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "suggestions": [
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "feed",
+     0.6,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "feed",
+     0.6,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     3
+    ]
+   ],
+   "invoice": [
+    [
+     "geo",
+     1,
+     3
+    ]
+   ],
+   "checkin": [
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "translate": [
+    [
+     "basket",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [],
+   "basket": [],
+   "feed": []
+  },
+  "roles": {
+   "fraud": "front",
+   "suggestions": "middle",
+   "archive": "middle",
+   "geo": "middle",
+   "invoice": "middle",
+   "checkin": "middle",
+   "translate": "middle",
+   "loyalty": "store",
+   "basket": "store",
+   "feed": "partner"
+  },
+  "says": {
+   "fraud": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "suggestions": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "geo": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.8,
+ "fault_on": 1798417859.3,
+ "fault_off": 1798417889.3,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

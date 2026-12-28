@@ -1,0 +1,252 @@
+{
+ "run": "k30603_gh_regional_db_timeouts",
+ "scenario": "gh_regional_db_timeouts",
+ "seed": 30603,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 11 November",
+ "gap": "dependency outage",
+ "story": "The store's region fails: most of its requests hang until the caller's timeout.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "hang": 0.7
+   }
+  ]
+ ],
+ "places": {
+  "store": [
+   "identity"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "identity"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts at calls into the store.",
+ "system": {
+  "names": [
+   "warehouse",
+   "fares",
+   "archive",
+   "search",
+   "readings",
+   "shipping",
+   "reports",
+   "settlement",
+   "identity",
+   "profile",
+   "invoice"
+  ],
+  "calls": {
+   "warehouse": [
+    [
+     "search",
+     0.6,
+     3
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "invoice",
+     0.6,
+     3
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ],
+    [
+     "profile",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "fares",
+     1,
+     3
+    ]
+   ],
+   "search": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "fares",
+     0.6,
+     2
+    ],
+    [
+     "readings",
+     1,
+     3
+    ]
+   ],
+   "readings": [
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "profile",
+     0.6,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "readings",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "readings",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "profile",
+     1,
+     1
+    ]
+   ],
+   "identity": [],
+   "profile": [],
+   "invoice": []
+  },
+  "roles": {
+   "warehouse": "front",
+   "fares": "middle",
+   "archive": "middle",
+   "search": "middle",
+   "readings": "middle",
+   "shipping": "middle",
+   "reports": "middle",
+   "settlement": "middle",
+   "identity": "store",
+   "profile": "partner",
+   "invoice": "partner"
+  },
+  "says": {
+   "warehouse": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "search": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "readings": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "reports": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "identity": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "profile": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 17.51,
+ "fault_on": 1798417088.335,
+ "fault_off": 1798417118.335,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_regional_db_timeouts"
+}

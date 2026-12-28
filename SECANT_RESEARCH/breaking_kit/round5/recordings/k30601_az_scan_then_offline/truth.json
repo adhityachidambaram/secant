@@ -1,0 +1,168 @@
+{
+ "run": "k30601_az_scan_then_offline",
+ "scenario": "az_scan_then_offline",
+ "seed": 30601,
+ "source": "Azure Storage post-incident review YG6T-SK8, 13 to 14 December 2026 (azure.status.microsoft)",
+ "gap": "cause ended before its symptoms",
+ "story": "A short outside scan leaves the store's host agent unstable; a few seconds later the store goes offline and is kept offline by a safety rule; every service that needs it fails.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "spin": 0.01
+   }
+  ],
+  [
+   5,
+   "store",
+   "stop"
+  ]
+ ],
+ "places": {
+  "store": [
+   "reviews"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "reviews"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store stops answering and stays down; the scan that started it is outside the bundle.",
+ "system": {
+  "names": [
+   "courier",
+   "tickets",
+   "returns",
+   "seats",
+   "tax",
+   "reviews",
+   "ranking"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "tickets": [
+    [
+     "ranking",
+     1,
+     2
+    ]
+   ],
+   "returns": [
+    [
+     "ranking",
+     1,
+     2
+    ],
+    [
+     "reviews",
+     1,
+     1
+    ]
+   ],
+   "seats": [
+    [
+     "tax",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     1,
+     2
+    ]
+   ],
+   "reviews": [],
+   "ranking": []
+  },
+  "roles": {
+   "courier": "front",
+   "tickets": "middle",
+   "returns": "middle",
+   "seats": "middle",
+   "tax": "middle",
+   "reviews": "store",
+   "ranking": "store"
+  },
+  "says": {
+   "courier": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tickets": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "seats": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ranking": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 11.01,
+ "fault_on": 1798417445.549,
+ "fault_off": 1798417475.549,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "az_scan_then_offline"
+}

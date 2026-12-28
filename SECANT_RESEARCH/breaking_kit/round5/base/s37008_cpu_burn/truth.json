@@ -1,0 +1,191 @@
+{
+ "run": "s37008_cpu_burn",
+ "kind": "cpu_burn",
+ "seed": 37008,
+ "part": "cloud test 9",
+ "node": "documents",
+ "role": "store",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "pattern": "(a+)+$",
+  "length": 18
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "session",
+   "billing",
+   "planner",
+   "mailer",
+   "tax",
+   "documents",
+   "identity"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "mailer",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ]
+   ],
+   "billing": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "identity",
+     0.6,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "mailer": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "identity",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "identity",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     1
+    ]
+   ],
+   "documents": [],
+   "identity": []
+  },
+  "roles": {
+   "shipping": "front",
+   "session": "middle",
+   "billing": "middle",
+   "planner": "middle",
+   "mailer": "middle",
+   "tax": "middle",
+   "documents": "store",
+   "identity": "partner"
+  },
+  "says": {
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "documents": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "identity": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   }
+  }
+ },
+ "requests_per_second": 13.49,
+ "fault_on": 1798421949.98,
+ "fault_off": 1798421965.98,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

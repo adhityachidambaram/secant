@@ -1,0 +1,250 @@
+{
+ "run": "s37003_refuses",
+ "kind": "refuses",
+ "seed": 37003,
+ "part": "cloud test 9",
+ "node": "fares",
+ "role": "partner",
+ "also": [],
+ "failure_class": 7,
+ "fault": {
+  "refuse": 0.5485126402563352
+ },
+ "system": {
+  "names": [
+   "tokens",
+   "rates",
+   "documents",
+   "tax",
+   "partner",
+   "checkin",
+   "settlement",
+   "meters",
+   "wishlist",
+   "returns",
+   "fares"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "meters",
+     1,
+     2
+    ],
+    [
+     "rates",
+     1,
+     1
+    ],
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "wishlist",
+     1,
+     1
+    ]
+   ],
+   "rates": [
+    [
+     "fares",
+     0.6,
+     1
+    ]
+   ],
+   "documents": [
+    [
+     "checkin",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ],
+    [
+     "returns",
+     0.6,
+     3
+    ],
+    [
+     "partner",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "returns",
+     1,
+     1
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "partner": [
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "returns",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "checkin": [
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "tax",
+     0.6,
+     2
+    ],
+    [
+     "returns",
+     1,
+     3
+    ]
+   ],
+   "settlement": [
+    [
+     "fares",
+     1,
+     3
+    ],
+    [
+     "tax",
+     0.6,
+     3
+    ]
+   ],
+   "meters": [
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "returns",
+     0.6,
+     1
+    ]
+   ],
+   "returns": [],
+   "fares": []
+  },
+  "roles": {
+   "tokens": "front",
+   "rates": "middle",
+   "documents": "middle",
+   "tax": "middle",
+   "partner": "middle",
+   "checkin": "middle",
+   "settlement": "middle",
+   "meters": "middle",
+   "wishlist": "middle",
+   "returns": "store",
+   "fares": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "documents": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tax": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "partner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "wishlist": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "returns": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "fares": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.23,
+ "fault_on": 1798421749.564,
+ "fault_off": 1798421765.564,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

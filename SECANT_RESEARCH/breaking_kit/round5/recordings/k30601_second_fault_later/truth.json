@@ -1,0 +1,241 @@
+{
+ "run": "k30601_second_fault_later",
+ "scenario": "second_fault_later",
+ "seed": 30601,
+ "source": "invented",
+ "gap": "several faults at once",
+ "story": "One fault starts; ten seconds later an unrelated second one starts somewhere else.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ],
+  [
+   10,
+   "middle2",
+   {
+    "bug": 0.6,
+    "which": 1
+   }
+  ]
+ ],
+ "places": {
+  "middle2": [
+   "shipping"
+  ],
+  "store": [
+   "mailer"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "middle2"
+  ],
+  "both": true,
+  "services": [
+   "mailer",
+   "shipping"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Both are real causes.",
+ "system": {
+  "names": [
+   "basket",
+   "stream",
+   "customs",
+   "settlement",
+   "inventory",
+   "shipping",
+   "mailer",
+   "pricing",
+   "ledger"
+  ],
+  "calls": {
+   "basket": [
+    [
+     "pricing",
+     1,
+     3
+    ],
+    [
+     "customs",
+     1,
+     1
+    ],
+    [
+     "ledger",
+     1,
+     2
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "shipping",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "ledger",
+     0.6,
+     2
+    ]
+   ],
+   "customs": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "mailer",
+     1,
+     2
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "ledger",
+     0.6,
+     2
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ],
+    [
+     "mailer",
+     1,
+     1
+    ]
+   ],
+   "inventory": [
+    [
+     "pricing",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "shipping": [
+    [
+     "settlement",
+     0.6,
+     3
+    ],
+    [
+     "stream",
+     1,
+     2
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "mailer": [],
+   "pricing": [],
+   "ledger": []
+  },
+  "roles": {
+   "basket": "front",
+   "stream": "middle",
+   "customs": "middle",
+   "settlement": "middle",
+   "inventory": "middle",
+   "shipping": "middle",
+   "mailer": "store",
+   "pricing": "partner",
+   "ledger": "partner"
+  },
+  "says": {
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "stream": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "shipping": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "mailer": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "pricing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 13.93,
+ "fault_on": 1798417798.597,
+ "fault_off": 1798417828.597,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "second_fault_later"
+}

@@ -1,0 +1,197 @@
+{
+ "run": "k30602_gh_retry_storm",
+ "scenario": "gh_retry_storm",
+ "seed": 30602,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 9 November",
+ "gap": "retry storm",
+ "story": "Limits at one store set too low after a move: it turns away part of its requests with 429. Every service that asks it retries at once, with no pause, adding load.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "refuse": 0.45
+   }
+  ],
+  [
+   0,
+   "askers",
+   {
+    "tries": 6,
+    "pause": 0.0
+   }
+  ]
+ ],
+ "places": {
+  "askers": [
+   "meters",
+   "search",
+   "geo",
+   "fares"
+  ],
+  "store": [
+   "tickets"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "tickets"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's refusals come first and are the cause; the askers' retries only add load. Naming an asker is wrong.",
+ "system": {
+  "names": [
+   "checkin",
+   "meters",
+   "search",
+   "geo",
+   "fares",
+   "tickets",
+   "claims"
+  ],
+  "calls": {
+   "checkin": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "geo",
+     1,
+     3
+    ],
+    [
+     "fares",
+     1,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "claims",
+     0.6,
+     3
+    ],
+    [
+     "tickets",
+     1,
+     2
+    ]
+   ],
+   "search": [
+    [
+     "claims",
+     0.6,
+     2
+    ],
+    [
+     "meters",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ]
+   ],
+   "geo": [
+    [
+     "tickets",
+     1,
+     2
+    ],
+    [
+     "search",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "claims",
+     1,
+     2
+    ],
+    [
+     "tickets",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "tickets": [],
+   "claims": []
+  },
+  "roles": {
+   "checkin": "front",
+   "meters": "middle",
+   "search": "middle",
+   "geo": "middle",
+   "fares": "middle",
+   "tickets": "store",
+   "claims": "store"
+  },
+  "says": {
+   "checkin": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "search": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "geo": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "fares": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 15.43,
+ "fault_on": 1798416969.348,
+ "fault_off": 1798416999.347,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_retry_storm"
+}

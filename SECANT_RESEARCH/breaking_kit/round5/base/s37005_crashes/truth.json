@@ -1,0 +1,234 @@
+{
+ "run": "s37005_crashes",
+ "kind": "crashes",
+ "seed": 37005,
+ "part": "cloud test 9",
+ "node": "rates",
+ "role": "partner",
+ "also": [],
+ "failure_class": 9,
+ "fault": {
+  "crash": 0.11601155426861202
+ },
+ "system": {
+  "names": [
+   "shipping",
+   "ranking",
+   "feed",
+   "archive",
+   "audit",
+   "invoice",
+   "warehouse",
+   "inventory",
+   "tokens",
+   "rates",
+   "calendar"
+  ],
+  "calls": {
+   "shipping": [
+    [
+     "rates",
+     1,
+     3
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "warehouse",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     1,
+     1
+    ]
+   ],
+   "feed": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "inventory",
+     0.6,
+     1
+    ]
+   ],
+   "audit": [
+    [
+     "rates",
+     1,
+     2
+    ],
+    [
+     "calendar",
+     0.6,
+     1
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "warehouse": [
+    [
+     "tokens",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "rates",
+     1,
+     2
+    ]
+   ],
+   "inventory": [
+    [
+     "tokens",
+     1,
+     3
+    ],
+    [
+     "ranking",
+     0.6,
+     1
+    ]
+   ],
+   "tokens": [],
+   "rates": [],
+   "calendar": []
+  },
+  "roles": {
+   "shipping": "front",
+   "ranking": "middle",
+   "feed": "middle",
+   "archive": "middle",
+   "audit": "middle",
+   "invoice": "middle",
+   "warehouse": "middle",
+   "inventory": "middle",
+   "tokens": "store",
+   "rates": "partner",
+   "calendar": "store"
+  },
+  "says": {
+   "shipping": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "archive": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "audit": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "invoice": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "warehouse": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "inventory": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "calendar": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   }
+  }
+ },
+ "requests_per_second": 14.58,
+ "fault_on": 1798421830.396,
+ "fault_off": 1798421846.396,
+ "surge": 1,
+ "restarts": 47,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

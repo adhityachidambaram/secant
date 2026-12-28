@@ -1,0 +1,269 @@
+{
+ "run": "k30602_fault_before_the_data",
+ "scenario": "fault_before_the_data",
+ "seed": 30602,
+ "source": "invented",
+ "gap": "missing baseline",
+ "story": "The fault was already there when the data begins: no healthy minute to compare with.",
+ "timeline": [
+  [
+   -999,
+   "middle",
+   {
+    "bug": 0.5,
+    "which": 3
+   }
+  ]
+ ],
+ "places": {
+  "middle": [
+   "stream"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "stream"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Failures start at that service in every request, before and after the alert.",
+ "system": {
+  "names": [
+   "identity",
+   "stream",
+   "policies",
+   "tokens",
+   "feed",
+   "documents",
+   "tickets",
+   "basket",
+   "customs",
+   "reports",
+   "settlement"
+  ],
+  "calls": {
+   "identity": [
+    [
+     "documents",
+     1,
+     1
+    ],
+    [
+     "stream",
+     1,
+     1
+    ],
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "tickets",
+     1,
+     1
+    ],
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "stream": [
+    [
+     "feed",
+     1,
+     3
+    ],
+    [
+     "basket",
+     1,
+     3
+    ],
+    [
+     "tokens",
+     1,
+     1
+    ]
+   ],
+   "policies": [
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     2
+    ]
+   ],
+   "feed": [
+    [
+     "settlement",
+     1,
+     2
+    ]
+   ],
+   "documents": [
+    [
+     "reports",
+     0.6,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     3
+    ]
+   ],
+   "tickets": [
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "feed",
+     1,
+     2
+    ]
+   ],
+   "basket": [
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     0.6,
+     1
+    ]
+   ],
+   "customs": [
+    [
+     "reports",
+     0.6,
+     3
+    ],
+    [
+     "documents",
+     1,
+     3
+    ],
+    [
+     "feed",
+     1,
+     3
+    ]
+   ],
+   "reports": [],
+   "settlement": []
+  },
+  "roles": {
+   "identity": "front",
+   "stream": "middle",
+   "policies": "middle",
+   "tokens": "middle",
+   "feed": "middle",
+   "documents": "middle",
+   "tickets": "middle",
+   "basket": "middle",
+   "customs": "middle",
+   "reports": "store",
+   "settlement": "store"
+  },
+  "says": {
+   "identity": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "stream": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tokens": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "feed": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "documents": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tickets": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "basket": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "customs": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "settlement": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.32,
+ "fault_on": 1798419015.778,
+ "fault_off": 1798419045.778,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "fault_before_the_data"
+}

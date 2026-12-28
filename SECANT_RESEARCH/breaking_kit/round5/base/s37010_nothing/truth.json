@@ -1,0 +1,217 @@
+{
+ "run": "s37010_nothing",
+ "kind": "nothing",
+ "seed": 37010,
+ "part": "cloud test 9",
+ "node": null,
+ "role": null,
+ "also": [],
+ "failure_class": null,
+ "fault": {},
+ "system": {
+  "names": [
+   "profile",
+   "ranking",
+   "basket",
+   "archive",
+   "pricing",
+   "tariffs",
+   "returns",
+   "rates",
+   "reports",
+   "currency"
+  ],
+  "calls": {
+   "profile": [
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "ranking",
+     1,
+     1
+    ],
+    [
+     "basket",
+     1,
+     1
+    ],
+    [
+     "pricing",
+     1,
+     1
+    ]
+   ],
+   "ranking": [
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "basket": [
+    [
+     "archive",
+     1,
+     3
+    ],
+    [
+     "tariffs",
+     1,
+     2
+    ],
+    [
+     "currency",
+     1,
+     2
+    ],
+    [
+     "returns",
+     1,
+     1
+    ]
+   ],
+   "archive": [
+    [
+     "reports",
+     1,
+     2
+    ]
+   ],
+   "pricing": [
+    [
+     "tariffs",
+     1,
+     1
+    ],
+    [
+     "currency",
+     0.6,
+     2
+    ],
+    [
+     "reports",
+     0.6,
+     2
+    ]
+   ],
+   "tariffs": [
+    [
+     "archive",
+     0.6,
+     1
+    ],
+    [
+     "rates",
+     1,
+     3
+    ]
+   ],
+   "returns": [
+    [
+     "rates",
+     0.6,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ]
+   ],
+   "rates": [],
+   "reports": [],
+   "currency": []
+  },
+  "roles": {
+   "profile": "front",
+   "ranking": "middle",
+   "basket": "middle",
+   "archive": "middle",
+   "pricing": "middle",
+   "tariffs": "middle",
+   "returns": "middle",
+   "rates": "store",
+   "reports": "partner",
+   "currency": "store"
+  },
+  "says": {
+   "profile": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ranking": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "pricing": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "returns": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "rates": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "reports": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "currency": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.01,
+ "fault_on": 1798422179.499,
+ "fault_off": 1798422195.499,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

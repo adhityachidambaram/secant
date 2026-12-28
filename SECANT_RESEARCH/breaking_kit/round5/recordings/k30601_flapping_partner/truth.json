@@ -1,0 +1,193 @@
+{
+ "run": "k30601_flapping_partner",
+ "scenario": "flapping_partner",
+ "seed": 30601,
+ "source": "invented",
+ "gap": "intermittent",
+ "story": "A partner fails for three seconds, works for three seconds, again and again.",
+ "timeline": [
+  [
+   0,
+   "partner",
+   {
+    "flap": 3.0
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "seats"
+  ]
+ },
+ "expect": {
+  "name": [
+   "partner"
+  ],
+  "services": [
+   "seats"
+  ],
+  "also_ok_services": []
+ },
+ "why": "Every failure starts there.",
+ "system": {
+  "names": [
+   "courier",
+   "tokens",
+   "claims",
+   "loyalty",
+   "archive",
+   "basket",
+   "policies",
+   "seats"
+  ],
+  "calls": {
+   "courier": [
+    [
+     "policies",
+     1,
+     2
+    ],
+    [
+     "loyalty",
+     1,
+     1
+    ],
+    [
+     "archive",
+     1,
+     1
+    ]
+   ],
+   "tokens": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "basket",
+     0.6,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "basket",
+     1,
+     3
+    ]
+   ],
+   "loyalty": [
+    [
+     "seats",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "tokens",
+     1,
+     2
+    ],
+    [
+     "seats",
+     1,
+     2
+    ],
+    [
+     "claims",
+     1,
+     1
+    ]
+   ],
+   "basket": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "seats",
+     1,
+     1
+    ]
+   ],
+   "policies": [],
+   "seats": []
+  },
+  "roles": {
+   "courier": "front",
+   "tokens": "middle",
+   "claims": "middle",
+   "loyalty": "middle",
+   "archive": "middle",
+   "basket": "middle",
+   "policies": "store",
+   "seats": "partner"
+  },
+  "says": {
+   "courier": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "tokens": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "basket": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "policies": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "seats": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.47,
+ "fault_on": 1798419133.022,
+ "fault_off": 1798419163.022,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "flapping_partner"
+}

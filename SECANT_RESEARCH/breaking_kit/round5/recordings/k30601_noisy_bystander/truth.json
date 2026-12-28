@@ -1,0 +1,192 @@
+{
+ "run": "k30601_noisy_bystander",
+ "scenario": "noisy_bystander",
+ "seed": 30601,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service has always failed a fifth of its requests to a partner; then a real fault starts at the store.",
+ "timeline": [
+  [
+   -999,
+   "partner",
+   {
+    "refuse": 0.2
+   }
+  ],
+  [
+   0,
+   "store",
+   {
+    "lock": 0.6
+   }
+  ]
+ ],
+ "places": {
+  "partner": [
+   "seats"
+  ],
+  "store": [
+   "audit"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store"
+  ],
+  "services": [
+   "audit"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The partner's errors were the same before; only the store changed.",
+ "system": {
+  "names": [
+   "archive",
+   "wishlist",
+   "meters",
+   "loyalty",
+   "reviews",
+   "audit",
+   "seats",
+   "tariffs"
+  ],
+  "calls": {
+   "archive": [
+    [
+     "wishlist",
+     0.6,
+     3
+    ],
+    [
+     "loyalty",
+     0.6,
+     1
+    ],
+    [
+     "meters",
+     1,
+     1
+    ]
+   ],
+   "wishlist": [
+    [
+     "audit",
+     1,
+     1
+    ],
+    [
+     "reviews",
+     0.6,
+     1
+    ]
+   ],
+   "meters": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "seats",
+     0.6,
+     1
+    ]
+   ],
+   "loyalty": [
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "reviews": [
+    [
+     "audit",
+     1,
+     2
+    ],
+    [
+     "seats",
+     0.6,
+     3
+    ],
+    [
+     "tariffs",
+     0.6,
+     2
+    ]
+   ],
+   "audit": [],
+   "seats": [],
+   "tariffs": []
+  },
+  "roles": {
+   "archive": "front",
+   "wishlist": "middle",
+   "meters": "middle",
+   "loyalty": "middle",
+   "reviews": "middle",
+   "audit": "store",
+   "seats": "partner",
+   "tariffs": "partner"
+  },
+  "says": {
+   "archive": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "wishlist": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "meters": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "loyalty": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "reviews": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "seats": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "tariffs": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.01,
+ "fault_on": 1798418425.614,
+ "fault_off": 1798418455.614,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "noisy_bystander"
+}

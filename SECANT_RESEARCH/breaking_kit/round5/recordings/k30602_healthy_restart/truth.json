@@ -1,0 +1,177 @@
+{
+ "run": "k30602_healthy_restart",
+ "scenario": "healthy_restart",
+ "seed": 30602,
+ "source": "invented",
+ "gap": "healthy but odd",
+ "story": "A healthy service is restarted once (a deploy) and is back within a second.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "kill"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "tax"
+  ]
+ },
+ "expect": {
+  "cant_tell": true,
+  "also_ok": [
+   "middle"
+  ],
+  "services": [],
+  "also_ok_services": [
+   "tax"
+  ]
+ },
+ "why": "There is no lasting fault; naming the restarted service without certainty is acceptable, naming another is wrong.",
+ "system": {
+  "names": [
+   "tokens",
+   "tax",
+   "session",
+   "calendar",
+   "coupons",
+   "translate",
+   "policies"
+  ],
+  "calls": {
+   "tokens": [
+    [
+     "calendar",
+     1,
+     1
+    ],
+    [
+     "tax",
+     1,
+     3
+    ],
+    [
+     "session",
+     1,
+     3
+    ],
+    [
+     "coupons",
+     1,
+     1
+    ]
+   ],
+   "tax": [
+    [
+     "translate",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ],
+    [
+     "policies",
+     1,
+     1
+    ]
+   ],
+   "session": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "calendar": [
+    [
+     "policies",
+     1,
+     1
+    ],
+    [
+     "translate",
+     0.6,
+     1
+    ]
+   ],
+   "coupons": [
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "translate": [],
+   "policies": []
+  },
+  "roles": {
+   "tokens": "front",
+   "tax": "middle",
+   "session": "middle",
+   "calendar": "middle",
+   "coupons": "middle",
+   "translate": "store",
+   "policies": "partner"
+  },
+  "says": {
+   "tokens": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "tax": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "calendar": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "coupons": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "translate": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   },
+   "policies": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 10.37,
+ "fault_on": 1798418840.259,
+ "fault_off": 1798418870.259,
+ "restarts": 1,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "healthy_restart"
+}

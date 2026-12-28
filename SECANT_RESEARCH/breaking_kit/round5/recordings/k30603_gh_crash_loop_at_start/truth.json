@@ -1,0 +1,171 @@
+{
+ "run": "k30603_gh_crash_loop_at_start",
+ "scenario": "gh_crash_loop_at_start",
+ "seed": 30603,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 00:08",
+ "gap": "cause outside the bundle",
+ "story": "A setting changed at an outside provider makes one service crash right after every start: a crash loop.",
+ "timeline": [
+  [
+   0,
+   "middle",
+   "crash_loop"
+  ]
+ ],
+ "places": {
+  "middle": [
+   "claims"
+  ]
+ },
+ "expect": {
+  "name": [
+   "middle"
+  ],
+  "services": [
+   "claims"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The service that keeps dying is the place to act; the provider's setting is outside the bundle.",
+ "system": {
+  "names": [
+   "tariffs",
+   "claims",
+   "reports",
+   "settlement",
+   "session",
+   "reviews",
+   "audit"
+  ],
+  "calls": {
+   "tariffs": [
+    [
+     "audit",
+     0.6,
+     1
+    ],
+    [
+     "claims",
+     0.6,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "settlement",
+     1,
+     1
+    ]
+   ],
+   "claims": [
+    [
+     "reviews",
+     1,
+     1
+    ],
+    [
+     "audit",
+     0.6,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "claims",
+     1,
+     1
+    ],
+    [
+     "session",
+     1,
+     1
+    ]
+   ],
+   "settlement": [
+    [
+     "reviews",
+     0.6,
+     2
+    ]
+   ],
+   "session": [
+    [
+     "reviews",
+     1,
+     2
+    ],
+    [
+     "audit",
+     1,
+     1
+    ]
+   ],
+   "reviews": [],
+   "audit": []
+  },
+  "roles": {
+   "tariffs": "front",
+   "claims": "middle",
+   "reports": "middle",
+   "settlement": "middle",
+   "session": "middle",
+   "reviews": "store",
+   "audit": "store"
+  },
+  "says": {
+   "tariffs": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "claims": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "settlement": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "session": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "reviews": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "audit": {
+    "error": "upstream error from {other}: {what}",
+    "quotes": true,
+    "passes_on": false,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 17.04,
+ "fault_on": 1798417211.304,
+ "fault_off": 1798417241.304,
+ "restarts": 109,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_crash_loop_at_start"
+}

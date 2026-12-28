@@ -1,0 +1,199 @@
+{
+ "run": "s37004_lock",
+ "kind": "lock",
+ "seed": 37004,
+ "part": "cloud test 9",
+ "node": "feed",
+ "role": "store",
+ "also": [],
+ "failure_class": 6,
+ "fault": {
+  "lock": 0.5288992731120514
+ },
+ "system": {
+  "names": [
+   "ranking",
+   "fares",
+   "reports",
+   "archive",
+   "checkin",
+   "ledger",
+   "courier",
+   "feed",
+   "calendar",
+   "customs"
+  ],
+  "calls": {
+   "ranking": [
+    [
+     "archive",
+     1,
+     2
+    ],
+    [
+     "fares",
+     1,
+     1
+    ],
+    [
+     "reports",
+     1,
+     1
+    ],
+    [
+     "courier",
+     1,
+     1
+    ]
+   ],
+   "fares": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "reports": [
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "archive": [
+    [
+     "feed",
+     1,
+     1
+    ],
+    [
+     "calendar",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "feed",
+     0.6,
+     3
+    ],
+    [
+     "ledger",
+     1,
+     1
+    ]
+   ],
+   "ledger": [
+    [
+     "customs",
+     1,
+     1
+    ]
+   ],
+   "courier": [
+    [
+     "customs",
+     0.6,
+     2
+    ],
+    [
+     "archive",
+     0.6,
+     1
+    ]
+   ],
+   "feed": [],
+   "calendar": [],
+   "customs": []
+  },
+  "roles": {
+   "ranking": "front",
+   "fares": "middle",
+   "reports": "middle",
+   "archive": "middle",
+   "checkin": "middle",
+   "ledger": "middle",
+   "courier": "middle",
+   "feed": "store",
+   "calendar": "store",
+   "customs": "partner"
+  },
+  "says": {
+   "ranking": {
+    "error": "GET http://{other}:8080/ask returned {status} ({what})",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "fares": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "reports": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "archive": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "checkin": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "ledger": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "courier": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "feed": {
+    "error": "call to {other} failed with status {status}: {what}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.1
+   },
+   "calendar": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "customs": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 14.97,
+ "fault_on": 1798421789.207,
+ "fault_off": 1798421805.207,
+ "surge": 1,
+ "restarts": 0,
+ "samples": 35,
+ "measured": true,
+ "telemetry_provenance": "measured on a drawn test system",
+ "evidence_level": 5
+}

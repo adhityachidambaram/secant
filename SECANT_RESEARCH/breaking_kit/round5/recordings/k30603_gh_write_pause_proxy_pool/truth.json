@@ -1,0 +1,197 @@
+{
+ "run": "k30603_gh_write_pause_proxy_pool",
+ "scenario": "gh_write_pause_proxy_pool",
+ "seed": 30603,
+ "source": "GitHub availability report, November 2026 (blog.github.com, published 9 December 2026), 25 November 15:55",
+ "gap": "cause ended before its symptoms",
+ "story": "The store pauses writes for a few seconds; connections pile up; the service in front of it holds requests in line and stays overloaded after the store is fine again.",
+ "timeline": [
+  [
+   0,
+   "store",
+   {
+    "slow_writes": 1.5,
+    "hold": 0.6
+   }
+  ],
+  [
+   2,
+   "asker",
+   {
+    "one_conn": true,
+    "spin": 0.003
+   }
+  ],
+  [
+   7,
+   "store",
+   "clear"
+  ]
+ ],
+ "places": {
+  "asker": [
+   "meters"
+  ],
+  "store": [
+   "inventory"
+  ]
+ },
+ "expect": {
+  "name": [
+   "store",
+   "asker"
+  ],
+  "services": [
+   "inventory",
+   "meters"
+  ],
+  "also_ok_services": []
+ },
+ "why": "The store's write pause started it and the asker's held pool kept it going after the store recovered: either is a right first place to look.",
+ "system": {
+  "names": [
+   "meters",
+   "planner",
+   "invoice",
+   "billing",
+   "checkin",
+   "inventory",
+   "index"
+  ],
+  "calls": {
+   "meters": [
+    [
+     "index",
+     0.6,
+     1
+    ],
+    [
+     "inventory",
+     0.6,
+     1
+    ],
+    [
+     "billing",
+     1,
+     1
+    ],
+    [
+     "checkin",
+     1,
+     1
+    ]
+   ],
+   "planner": [
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ]
+   ],
+   "invoice": [
+    [
+     "inventory",
+     0.6,
+     3
+    ]
+   ],
+   "billing": [
+    [
+     "planner",
+     1,
+     2
+    ]
+   ],
+   "checkin": [
+    [
+     "planner",
+     1,
+     1
+    ],
+    [
+     "inventory",
+     1,
+     1
+    ],
+    [
+     "index",
+     1,
+     1
+    ],
+    [
+     "invoice",
+     1,
+     1
+    ]
+   ],
+   "inventory": [],
+   "index": []
+  },
+  "roles": {
+   "meters": "front",
+   "planner": "middle",
+   "invoice": "middle",
+   "billing": "middle",
+   "checkin": "middle",
+   "inventory": "store",
+   "index": "store"
+  },
+  "says": {
+   "meters": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "planner": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "invoice": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0
+   },
+   "billing": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": false,
+    "everyday": 0.02
+   },
+   "checkin": {
+    "error": "{other} answered {status}: {what}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0.1
+   },
+   "inventory": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": false,
+    "passes_on": true,
+    "everyday": 0.02
+   },
+   "index": {
+    "error": "rpc error: code = {status} desc = {what}, target {other}",
+    "quotes": true,
+    "passes_on": true,
+    "everyday": 0
+   }
+  }
+ },
+ "requests_per_second": 13.17,
+ "fault_on": 1798417387.074,
+ "fault_off": 1798417417.073,
+ "restarts": 0,
+ "samples": 54,
+ "node": null,
+ "also": [],
+ "kind": "gh_write_pause_proxy_pool"
+}
