@@ -35,7 +35,7 @@ function Explorer({ incident, onVersion }: { incident: Incident; onVersion: (v: 
   const kinds = [...new Map(rows.map((r) => [r.kind, r.word])).entries()], owners = [...new Set(rows.flatMap((r) => (r.suspect ? [r.suspect] : [])))];
   return (
     <article className="space-y-5">
-      <IncidentHead incident={incident} page="Evidence Explorer" shape="sheets" about="Every record behind the answer, copied once and never changed. Each claim in the verdict has to cite one of them." onVersion={onVersion} />
+      <IncidentHead incident={incident} page="Evidence" shape="sheets" about="Every record behind the answer, copied once and never changed. Each claim in the verdict has to cite one of them." onVersion={onVersion} />
       <div className="panel flex flex-wrap items-center gap-3 p-3">
         <label className="relative min-w-52 flex-1"><span className="sr-only">Search the evidence</span><Search className="absolute top-2.5 left-2.5 size-3.5 text-faint" aria-hidden /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search in every record" className="pl-8" /></label>
         <Segmented label="Where it comes from" value={from} onChange={setFrom} options={[{ value: "all", label: "All", count: rows.length }, { value: "cited", label: "Cited", count: rows.filter((r) => r.standing === "cited").length }, { value: "platform", label: "Copied" }, { value: "secant", label: "Worked out" }]} />
@@ -79,7 +79,7 @@ function Detail({ row, incident }: { row: EvidenceRow; incident: Incident }) {
             <div className="flex flex-wrap items-center gap-2"><h3 className="text-base">{suspect.label}</h3><SuspectChip id={suspect.id} verdict={suspect.verdict} answer={{ root: court.root, causes: court.causes, answer: incident.verdict, band: incident.band }} /></div>
             {suspect.why && <p className="mt-1 text-soft">{suspect.why}</p>}
             <ul className="mt-2 space-y-1.5">{Object.entries(suspect.tests).map(([test, outcome]) => <li key={test} className="flex gap-2 text-sm"><OutcomeMark outcome={outcome} className="mt-0.5" /><span><span className="text-soft">{TESTS[test]?.[1] ?? test}</span> {sentence(suspect.reasons[test])}</span></li>)}</ul>
-            {suspect.id.startsWith("change:") && <Button variant="link" asChild className="mt-2"><Link to={`/incidents/${encodeURIComponent(incident.id)}/replay?experiment=${encodeURIComponent(suspect.id)}`}>See it undone in the Replay Lab</Link></Button>}
+            {suspect.id.startsWith("change:") && <Button variant="link" asChild className="mt-2"><Link to={`/incidents/${encodeURIComponent(incident.id)}/replay?experiment=${encodeURIComponent(suspect.id)}`}>See it undone in the Replay</Link></Button>}
           </div>
         )}
         <div className="border-t border-line pt-4">{row.piece ? <EvidenceBody piece={row.piece} incident={incident} /> : <Skeleton rows={5} className="p-0" />}</div>

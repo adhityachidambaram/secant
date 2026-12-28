@@ -26,7 +26,7 @@ export function ExperimentPanel({ incident, className }: { incident: Incident; c
   }
   return (
     <Panel className={className} title="Undo one thing at a time" about="Secant rebuilt the report on a read-only copy, each time with one suspect taken out. The cause is what brings the number back."
-      aside={<Button asChild><Link to={`/incidents/${encodeURIComponent(incident.id)}/replay`}><FlaskConical />Open the Replay Lab</Link></Button>}>
+      aside={<Button asChild><Link to={`/incidents/${encodeURIComponent(incident.id)}/replay`}><FlaskConical />Open Replay</Link></Button>}>
       <UndoRuler rows={rows} truth={truth} />
       <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-line pt-3"><strong className="font-medium">{conclusion(incident, rows)}</strong>{replay && <Cite id={replay.id} />}</p>
       {court.usage?.replays ? <p className="mt-1 text-sm text-soft">{count(court.usage.replays, "rebuild")} in all, {count(court.repair?.worlds_compared ?? 0, "combination")} weighed. Production was only read, never written.</p> : null}

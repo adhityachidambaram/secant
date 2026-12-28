@@ -5,7 +5,6 @@ import { Details } from "@/components/map/details";
 import { LIGHT, MapScene } from "@/components/map/scene";
 import { PageHead } from "@/components/scene/page-head";
 import { SampleServers } from "@/components/signals/sample-servers";
-import { AddServer } from "@/components/signals/servers";
 import { Button } from "@/components/ui/button";
 import { Choice } from "@/components/ui/field";
 import { Panel } from "@/components/ui/panel";
@@ -20,20 +19,19 @@ const STEP = 15 * 60000, DAY = 96;
 const STATES = Object.keys(HEALTH) as Health[];
 
 export default function InfrastructureMap() {
-  const me = useMeNow(), assets = useAssets(), signals = useServerSignals(), [search, setSearch] = useSearchParams(), [adding, setAdding] = useState(false), [back, setBack] = useState(0), kept = useSignalsBack(back > 0), manage = me.may.includes("manage");
+  const me = useMeNow(), assets = useAssets(), signals = useServerSignals(), [search, setSearch] = useSearchParams(), [back, setBack] = useState(0), kept = useSignalsBack(back > 0), manage = me.may.includes("manage");
   const kind = search.get("kind") ?? "", state = search.get("state") ?? "", chosen = Number(search.get("server")) || null, all = assets.data ?? [], past = back > 0;
   const set = (key: string, value: string) => setSearch((s) => { if (value) s.set(key, value); else s.delete(key); return s; }, { replace: true }), choose = (id: number | null) => set("server", id === null || id === chosen ? "" : String(id));
   const at = useMemo(() => (back > 0 ? Date.now() - back * STEP : null), [back]), known = (past ? kept.data : signals.data) ?? [];
   const there = all.filter((a) => at === null || Date.parse(a.added_at) <= at), shown = there.filter((a) => (!kind || a.kind === kind) && (!state || healthOf(a, known, at).health === state)), { spots, wide, tall } = arrange(shown, known, at), one = spots.find((s) => s.id === chosen);
   const tally = STATES.map((h) => [h, there.filter((a) => healthOf(a, known, at).health === h).length] as const).filter(([, n]) => n);
-  useEffect(() => { document.title = "Infrastructure Map | Secant"; }, []);
+  useEffect(() => { document.title = "Server map | Secant"; }, []);
   if (assets.isPending) return <Skeleton rows={9} />;
   if (assets.isError && !assets.data) return <Failed problem={assets.error} retry={() => void assets.refetch()} />;
-  const add = manage && <Button variant="primary" size="md" onClick={() => setAdding(true)}><Plus />Add a server</Button>;
   return (
     <article className="space-y-5">
-      <PageHead shape="town" title="Infrastructure Map" about="Your watched servers and what needs what. A person entered every connection; the state of a server comes from its readings." aside={all.length > 0 && add} />
-      {!all.length ? <Panel><Empty title="No server is watched yet" className="p-0" action={add}>{manage ? "Add one, start the small collector on it, and it stands here." : "An admin can add one."}</Empty></Panel> : (
+      <PageHead shape="town" title="Server map" about="Your watched servers and what needs what. A person entered every connection; the state of a server comes from its readings." />
+      {!all.length ? <Panel><Empty title="No server is watched yet" className="p-0" action={manage && <Button variant="primary" size="md" asChild><Link to="/connections"><Plus />Add a server</Link></Button>}>{manage ? "Add one, start the small collector on it, and it stands here." : "An admin can add one."}</Empty></Panel> : (
         <>
           <SampleServers />
           <div className={cn("grid items-start gap-5", one && "xl:grid-cols-[minmax(0,1fr)_23rem]")}>
@@ -63,7 +61,6 @@ export default function InfrastructureMap() {
           </Panel>
         </>
       )}
-      {manage && <AddServer open={adding} onClose={() => setAdding(false)} onAdded={choose} />}
     </article>
   );
 }

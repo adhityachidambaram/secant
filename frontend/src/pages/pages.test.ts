@@ -11,10 +11,11 @@ import { api } from "../services/api.ts";
 
 interface Given { url: string; cookie: string; pages: { file: string; path: string; at: string; says: string[] }[] }
 const given = JSON.parse(process.env.PAGES_OF_SERVICE ?? "null") as Given | null, loaded = import.meta.glob<{ default: ComponentType }>("./*.tsx");
+let bar: ComponentType = () => null;
 const words = (html: string) => html.replace(/<(script|style|template)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replaceAll("&#x27;", "'").replaceAll("&amp;", "&").replace(/\s+/g, " ").trim();
 
 async function draw(page: ComponentType, path: string, at: string): Promise<{ html: string; wrong: string[] }> {
-  const wrong: string[] = [], tree = h(QueryClientProvider, { client }, h(TipProvider, null, h(MemoryRouter, { initialEntries: [at] }, h(Routes, null, h(Route, { path, element: h(page) })))));
+  const wrong: string[] = [], tree = h(QueryClientProvider, { client }, h(TipProvider, null, h(MemoryRouter, { initialEntries: [at] }, h(Routes, null, h(Route, { path, element: h("div", null, h(bar), h(page)) })))));
   const { prelude } = await prerender(tree, { onError: (e) => { wrong.push(e instanceof Error ? `${e.message}` : String(e)); } });
   return { html: await new Response(prelude).text(), wrong };
 }
@@ -29,12 +30,14 @@ async function settle(queries: QueryClient): Promise<number> {
 beforeAll(async () => {
   if (!given) return;
   Object.assign(globalThis, { document: { documentElement: { dataset: {} }, title: "", addEventListener() {}, removeEventListener() {}, querySelector: () => null }, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
+  bar = (await import("../app/dashboard-bar.tsx")).DashboardBar;
   const real = globalThis.fetch;
   globalThis.fetch = (to, options) => real(new URL(String(to), given.url), { ...options, headers: { ...(options?.headers as Record<string, string>), cookie: given.cookie } });
   client.setQueryData(keys.me, await api.me());
 });
 
-it.skipIf(!given).each(given?.pages ?? [])("$at", async ({ file, path, at, says }) => {
+if (!given) it.skip("needs a running service, see tests/test_pages.py", () => undefined);
+else it.each(given.pages)("$at", async ({ file, path, at, says }) => {
   const page = (await loaded[`./${file}.tsx`]?.())?.default;
   if (!page) throw new Error(`there is no page ${file}`);
   let drawn = await draw(page, path, at);

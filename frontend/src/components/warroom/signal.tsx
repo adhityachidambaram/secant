@@ -14,7 +14,7 @@ export function SignalPanel({ incident, className }: { incident: Incident; class
           <h3 className="text-base">{count(picture.findings.length, "thing")} out of the ordinary that night</h3>
           <ul className="mt-1.5 space-y-1 text-sm text-soft">
             {picture.findings.slice(0, 4).map((f, i) => <li key={i} className="flex gap-2"><span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-amber" /><span className="min-w-0 break-words">{f.why.includes(f.where) ? say(f.why) : <><span className="font-medium text-ink">{f.where}</span>: {readable(plain(f.why))}</>}</span></li>)}
-            {rest > 0 && <li className="pl-3 text-faint">and {rest} more, marked in the Causal Graph</li>}
+            {rest > 0 && <li className="pl-3 text-faint">and {rest} more, marked in the causal graph</li>}
           </ul>
         </div>
       )}

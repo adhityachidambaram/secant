@@ -56,12 +56,12 @@ def test_every_page_can_be_drawn_with_real_answers(tmp_path):
             time.sleep(0.02)
         one = f"/incidents/{incident}"
         pages = [dict(file=f, path=p, at=a, says=s) for f, p, a, s in (
-            ("command-center", "/", "/", ["Command Center"]), ("incidents", "/incidents", "/incidents", ["INC-", "ida"]), ("war-room", "/incidents/:id", one, ["What happened on the platform", "Seen on the wall screen as well."]),
-            ("breakdown", "/incidents/:id/breakdown", f"{one}/breakdown", []), ("causal-graph", "/incidents/:id/graph", f"{one}/graph", ["Causal Graph", "Step through time", "The whole picture"]),
-            ("evidence", "/incidents/:id/evidence", f"{one}/evidence", ["Evidence Explorer"]), ("replay-lab", "/incidents/:id/replay", f"{one}/replay", ["Replay Lab"]), ("live-run", "/runs/:id", f"/runs/{run['id']}", []),
-            ("run-breakdown", "/runs/:id/breakdown", f"/runs/{run['id']}/breakdown", []), ("intake", "/intake", "/intake", []), ("map", "/map", "/map", ["Infrastructure Map", "orders-db", "web-1"]),
-            ("signals", "/signals", f"/signals?server={servers[0]['asset']['id']}", ["Signal Observatory", "orders-db"]), ("remediation", "/remediation", "/remediation", []), ("approvals", "/approvals", "/approvals", []),
-            ("benchmarks", "/benchmarks", "/benchmarks", ["Benchmark Lab"]), ("playbooks", "/playbooks", "/playbooks", []), ("people", "/people", "/people", ["ada", "ida"]),
+            ("command-center", "/", "/", ["Command Center"]), ("incidents", "/incidents", "/incidents", ["Investigations", "Hand in", "One incident", "INC-", "ida"]), ("war-room", "/incidents/:id", one, ["What happened on the platform", "Seen on the wall screen as well."]),
+            ("breakdown", "/incidents/:id/breakdown", f"{one}/breakdown", []), ("causal-graph", "/incidents/:id/graph", f"{one}/graph", ["Causal graph", "Step through time", "The whole picture"]),
+            ("evidence", "/incidents/:id/evidence", f"{one}/evidence", ["Evidence"]), ("replay-lab", "/incidents/:id/replay", f"{one}/replay", ["Replay"]), ("live-run", "/runs/:id", f"/runs/{run['id']}", []),
+            ("run-breakdown", "/runs/:id/breakdown", f"/runs/{run['id']}/breakdown", []), ("intake", "/intake", "/intake", []), ("map", "/map", "/map", ["Monitoring", "Server map", "orders-db", "web-1"]),
+            ("connections", "/connections", "/connections", ["Data projects", "orders-db", "Connect a project"]), ("signals", "/signals", f"/signals?server={servers[0]['asset']['id']}", ["Live signals", "orders-db"]), ("remediation", "/remediation", "/remediation", []), ("approvals", "/approvals", "/approvals", ["Fix and Approve", "Repair plans"]),
+            ("benchmarks", "/benchmarks", "/benchmarks", ["Proof and Admin", "Audit log", "Benchmarks"]), ("playbooks", "/playbooks", "/playbooks", []), ("people", "/people", "/people", ["ada", "ida"]),
             ("audit", "/audit", "/audit?who=ada&words=shop", ["Audit log", "No line fits"]), ("audit", "/audit", "/audit?who=ada", ["owner set".capitalize(), "found."]), ("account", "/account", "/account", ["ada"]))]
         listed = set(re.findall(r'import\("@/pages/([\w-]+)"\)', (FRONTEND / "src" / "app" / "routes.tsx").read_text(encoding="utf-8")))
         assert listed == {p["file"] for p in pages}, "a new page needs its address here"

@@ -2,9 +2,9 @@ import { FileUp, FolderUp, LoaderCircle, Play } from "lucide-react";
 import { type DragEvent, type FormEvent, useRef, useState } from "react";
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/field";
+import { Input } from "@/components/ui/field";
 import { Wrong, Working } from "@/components/ui/states";
-import { refresh, useExamples, useMeNow, useProjects } from "@/hooks/queries";
+import { useExamples, useMeNow, useProjects } from "@/hooks/queries";
 import { useStart } from "@/hooks/use-start";
 import { cn } from "@/lib/cn";
 import { count, plain, sentence } from "@/lib/words";
@@ -67,7 +67,7 @@ export function FilePicker() {
   const send = () => start("files", async () => api.upload(await Promise.all(files.map(async (f) => ({ path: f.webkitRelativePath || f.name, content: await whole(f) })))));
   return (
     <div className="space-y-3">
-      <p className="text-soft">Hand in what your tools exported about one incident: the alert, run history, logs, code changes, the pipeline map, table samples. JSON, CSV, SQL and plain text are read. The files stay on this server. For larger files, up to 500 MB together, or to tell it in your own words, use <Link to="/intake" onClick={() => setStarting(false)} className="text-cyan underline-offset-3 hover:underline">Universal Intake</Link>.</p>
+      <p className="text-soft">Hand in what your tools exported about one incident: the alert, run history, logs, code changes, the pipeline map, table samples. JSON, CSV, SQL and plain text are read. The files stay on this server. For larger files, up to 500 MB together, or to tell it in your own words, use <Link to="/intake" onClick={() => setStarting(false)} className="text-cyan underline-offset-3 hover:underline">Hand in</Link>.</p>
       <div onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={drop} className={cn("flex flex-col items-center gap-3 rounded-md border border-dashed bg-sunk px-4 py-8 text-center", over ? "border-cyan" : "border-edge")}>
         <p>{files.length ? <strong className="font-medium">{count(files.length, "file")}, {(size / 1e6).toFixed(size < 1e6 ? 2 : 1)} MB</strong> : "Drop the files here"}</p>
         <div className="flex flex-wrap justify-center gap-2">
@@ -84,14 +84,8 @@ export function FilePicker() {
 }
 
 export function ProjectPicker() {
-  const me = useMeNow(), { data = [], isPending } = useProjects(), { start, busy, wrong } = useStart(), [added, setAdded] = useState<string | null>(null);
+  const me = useMeNow(), { data = [], isPending } = useProjects(), { start, busy, wrong } = useStart(), setStarting = useConsole((s) => s.setStarting);
   const check = (id: number) => (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const day = String(new FormData(e.currentTarget).get("day") ?? ""); void start(String(id), () => api.check(id, day)); };
-  const add = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    setAdded(null);
-    try { const made = await api.addProject(String(new FormData(form).get("file"))); form.reset(); await refresh(); setAdded(`${made.name} is connected. Secant reads it and never writes to it.`); } catch (problem) { setAdded(sentence((problem as Error).message)); }
-  };
   if (isPending) return <Working />;
   return (
     <div className="space-y-5">
@@ -106,10 +100,7 @@ export function ProjectPicker() {
         </ul>
       ) : <p className="text-soft">No project is connected yet.{!me.may.includes("manage") && " An admin can add one."}</p>}
       <Wrong>{wrong}</Wrong>
-      {me.may.includes("manage") && (
-        <form onSubmit={(e) => void add(e)} className="flex flex-wrap items-end gap-2 border-t border-line pt-4"><Field className="min-w-64 flex-1" label="Connect a project" hint="The path of its secant.yaml, on the computer Secant runs on"><Input name="file" required maxLength={400} /></Field><Button type="submit" size="md" className="mb-5">Connect</Button></form>
-      )}
-      {added && <p role="status" className="text-sm text-soft">{added}</p>}
+      {me.may.includes("manage") && <p className="text-sm text-soft">Another project is connected under <Link to="/connections" onClick={() => setStarting(false)} className="text-cyan underline-offset-3 hover:underline">Connections</Link>.</p>}
     </div>
   );
 }

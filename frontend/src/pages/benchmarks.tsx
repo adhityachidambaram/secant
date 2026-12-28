@@ -19,7 +19,7 @@ const NOTES = [
 
 export default function BenchmarkLab() {
   const { data, isPending, error, refetch } = useBenchmarks();
-  useEffect(() => { document.title = "Benchmark Lab | Secant"; }, []);
+  useEffect(() => { document.title = "Benchmarks | Secant"; }, []);
   if (isPending) return <Skeleton rows={9} />;
   if (!data) return <Failed problem={error} retry={() => void refetch()} />;
   return <Lab data={data} />;
@@ -29,7 +29,7 @@ function Lab({ data }: { data: Benchmarks }) {
   const [part, setPart] = useState<"built" | "public" | "compare" | "watch">("built");
   return (
     <article className="space-y-5">
-      <PageHead shape="steps" title="Benchmark Lab" about="How often Secant is right when the cause is known. Every number is read from the result files that come with this copy."
+      <PageHead shape="steps" title="Benchmarks" about="How often Secant is right when the cause is known. Every number is read from the result files that come with this copy."
         aside={<Segmented label="What was measured" value={part} onChange={setPart} options={[{ value: "built", label: "Incidents we built" }, { value: "public", label: "Failures from others" }, { value: "compare", label: "Compare" }, { value: "watch", label: "Alarms and speed" }]} />} />
       <dl className="panel grid gap-px overflow-hidden bg-line sm:grid-cols-3 *:bg-panel *:px-4 *:py-2.5">
         <div><dt className="text-xs text-faint">Seed of the built incidents</dt><dd className="num font-medium">{data.seed}</dd></div>

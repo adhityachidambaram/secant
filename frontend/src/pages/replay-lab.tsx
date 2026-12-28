@@ -14,7 +14,7 @@ import { conclusion, experimentsOf, truthOf } from "@/lib/incident";
 import type { Incident } from "@/types/api";
 
 export default function ReplayLab() {
-  const { query, setVersion } = useIncidentPage("Replay Lab");
+  const { query, setVersion } = useIncidentPage("Replay");
   if (query.isPending) return <Skeleton rows={9} />;
   if (query.isError) return <Failed problem={query.error} retry={() => void query.refetch()} />;
   return <EvidenceProvider incident={query.data}><Lab key={`${query.data.id}@${query.data.shown_version}`} incident={query.data} onVersion={setVersion} /></EvidenceProvider>;
@@ -24,7 +24,7 @@ function Lab({ incident, onVersion }: { incident: Incident; onVersion: (v: numbe
   const rows = experimentsOf(incident), truth = truthOf(incident), [search, setSearch] = useSearchParams(), reported = rows[0], chosen = rows.find((r) => r.key === search.get("experiment") && r.kind !== "reported") ?? rows.find((r) => r.agrees && r.kind !== "reported") ?? rows.find((r) => r.cause) ?? rows[1];
   return (
     <article className="space-y-5">
-      <IncidentHead incident={incident} page="Replay Laboratory" shape="twins" about="The same report, rebuilt again and again on a copy, each time with one suspect taken out. If the number comes back, that suspect broke it." onVersion={onVersion} />
+      <IncidentHead incident={incident} page="Replay" shape="twins" about="The same report, rebuilt again and again on a copy, each time with one suspect taken out. If the number comes back, that suspect broke it." onVersion={onVersion} />
       <Environment incident={incident} />
       {!reported || !chosen ? <ExperimentPanel incident={incident} /> : (
         <>

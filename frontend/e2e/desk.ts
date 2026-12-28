@@ -1,7 +1,7 @@
 // What the walk needs around it: the service on a fresh sample company, a browser, and a list of what went right and wrong.
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -13,9 +13,16 @@ export const PASSWORD = randomBytes(12).toString("hex");
 
 const freePort = () => new Promise<number>((done) => { const s = createServer().listen(0, "127.0.0.1", () => { const a = s.address(); s.close(() => done(typeof a === "object" && a ? a.port : 0)); }); });
 
+// PYTHON, or else the one in Secant's own .venv, or else whatever is called python here.
+function python(): string {
+  const given = process.env.PYTHON;
+  if (given) return /[\\/]/.test(given) ? resolve(given) : given;
+  return [join(ROOT, ".venv", "Scripts", "python.exe"), join(ROOT, ".venv", "bin", "python")].find((p) => existsSync(p)) ?? "python";
+}
+
 export async function startService(web: string): Promise<{ url: string; stop: () => Promise<void> }> {
   const home = mkdtempSync(join(tmpdir(), "secant-walk-")), port = await freePort();
-  const child = spawn(process.env.PYTHON ?? "python", ["-m", "frontend.e2e.serve", home, String(port), resolve(web)], { cwd: ROOT, env: { ...process.env, WALK_PASSWORD: PASSWORD, PYTHONDONTWRITEBYTECODE: "1", SECANT_LOG_LEVEL: "CRITICAL" }, stdio: ["ignore", "pipe", "pipe"] });
+  const child = spawn(python(), ["-m", "frontend.e2e.serve", home, String(port), resolve(web)], { cwd: ROOT, env: { ...process.env, WALK_PASSWORD: PASSWORD, PYTHONDONTWRITEBYTECODE: "1", SECANT_LOG_LEVEL: "CRITICAL" }, stdio: ["ignore", "pipe", "pipe"] });
   let said = "";
   child.stderr.on("data", (d) => { said += d; });
   await new Promise<void>((ready, failed) => {

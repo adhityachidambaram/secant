@@ -17,7 +17,7 @@ import { count, moment } from "@/lib/words";
 import type { Incident } from "@/types/api";
 
 export default function CausalGraphPage() {
-  const { query, setVersion } = useIncidentPage("Causal Graph");
+  const { query, setVersion } = useIncidentPage("Causal graph");
   if (query.isPending) return <Skeleton rows={9} />;
   if (query.isError) return <Failed problem={query.error} retry={() => void query.refetch()} />;
   return <EvidenceProvider incident={query.data}><Graph key={`${query.data.id}@${query.data.shown_version}`} incident={query.data} onVersion={setVersion} /></EvidenceProvider>;
@@ -35,7 +35,7 @@ function Graph({ incident, onVersion }: { incident: Incident; onVersion: (v: num
   const timeless = useMemo(() => [...clockOf(graph, incident).values()].filter((t) => t === null).length, [graph, incident]);
   return (
     <article className="space-y-4">
-      <IncidentHead incident={incident} page="Causal Graph" shape="links" about="The pipeline as the platform declares it, with the suspects tied to the steps they touch. Choose a box to see its evidence." onVersion={onVersion}
+      <IncidentHead incident={incident} page="Causal graph" shape="links" about="The pipeline as the platform declares it, with the suspects tied to the steps they touch. Choose a box to see its evidence." onVersion={onVersion}
         aside={<div className="flex flex-wrap items-center gap-2"><Segmented label="Which suspects to draw" value={changes} onChange={setChanges} options={[{ value: "tested", label: "Suspects that matter" }, { value: "all", label: "All suspects" }, { value: "none", label: "Pipeline only" }]} />{much && <Button onClick={() => setAll(!all)}>{all ? "Only the way to the report" : "Whole pipeline"}</Button>}</div>} />
       <div className="grid items-start gap-4 min-[1700px]:grid-cols-[minmax(0,1fr)_25rem]">
         <section className="panel relative overflow-hidden" aria-label="Causal graph">

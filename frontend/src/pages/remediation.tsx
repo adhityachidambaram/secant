@@ -20,12 +20,12 @@ import type { Incident } from "@/types/api";
 
 export default function Remediation() {
   const { data, isPending, isError, error, refetch } = useIncidents(), all = data ?? [], open = all.filter((i) => ["waiting", "approved", "not_fixed"].includes(i.status)), over = all.filter((i) => !open.includes(i)), { id, choose } = useChosen([...open, ...over], () => true);
-  useEffect(() => { document.title = "Remediation | Secant"; }, []);
+  useEffect(() => { document.title = "Repair plans | Secant"; }, []);
   if (isPending) return <Skeleton rows={9} />;
   if (isError && !data) return <Failed problem={error} retry={() => void refetch()} />;
   return (
     <article className="space-y-5">
-      <PageHead shape="nut" title="Remediation Center" about="What Secant recommends, and what became of it. Secant prepares a repair and tries it on the copy. Only people carry one out." />
+      <PageHead shape="nut" title="Repair plans" about="What Secant recommends, and what became of it. Secant prepares a repair and tries it on the copy. Only people carry one out." />
       {!id ? <section className="panel"><Empty title="Nothing to repair" action={<Button asChild><Link to="/">Go to the Command Center</Link></Button>}>A recommendation appears here as soon as an investigation settles on a cause.</Empty></section> : (
         <div className="grid items-start gap-5 xl:grid-cols-[19rem_minmax(0,1fr)]">
           <IncidentRail label="Recommendations" selected={id} onSelect={choose} groups={[{ title: "Open", none: "Nothing is open.", incidents: open }, { title: "Closed", none: "Nothing is closed yet.", incidents: over }]} />

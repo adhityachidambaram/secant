@@ -8,6 +8,7 @@ import { useMeNow } from "@/hooks/queries";
 import { cn } from "@/lib/cn";
 import { useConsole } from "@/stores/console";
 import type { Permission } from "@/types/api";
+import { DashboardBar } from "./dashboard-bar";
 import { Lost } from "./lost";
 import { NewInvestigation } from "./new-investigation";
 import { Sidebar } from "./sidebar";
@@ -27,7 +28,7 @@ export function Shell() {
       <div className="min-w-0 flex-1">
         <TopBar onMenu={() => setMenu(true)} />
         {loading && <div aria-hidden className="breathes fixed inset-x-0 top-0 z-40 h-0.5 bg-cyan" />}
-        <main id="main" ref={main} tabIndex={-1} data-page={pathname} className="mx-auto max-w-400 px-4 py-5 md:px-6"><Suspense fallback={<Working />}><Outlet /></Suspense></main>
+        <main id="main" ref={main} tabIndex={-1} data-page={pathname} className="mx-auto max-w-400 px-4 py-5 md:px-6"><DashboardBar /><Suspense fallback={<Working />}><Outlet /></Suspense></main>
       </div>
       <NewInvestigation />
       <Toaster />

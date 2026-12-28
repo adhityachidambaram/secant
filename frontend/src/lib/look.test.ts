@@ -49,11 +49,11 @@ describe("the first page's scene", () => {
   const projects = [project(1, "Kaveri", run(3, "Kaveri", "quiet")), project(2, "New one", null)];
   it("says only what the service answered", () => {
     const found = islands(projects, [run(4, "Kaveri", "running")], [incident("a", "Kaveri", "waiting"), incident("b", "Kaveri", "fixed")]);
-    expect(found.map((x) => [x.name, x.says, x.beacon])).toEqual([["Kaveri", "Being investigated", "works"], ["Universal Intake", "1 investigation under way", "works"], ["New one", "Not looked at yet", "none"], ["Incidents", "1 open of 2", "waits"], ["Approvals", "1 waiting", "waits"], ["Benchmark Lab", "What was measured", "none"]]);
+    expect(found.map((x) => [x.name, x.says, x.beacon])).toEqual([["Kaveri", "Being investigated", "works"], ["Monitoring", "No server yet", "none"], ["New one", "Not looked at yet", "none"], ["Investigations", "1 under way", "works"], ["Fix and Approve", "1 waiting", "waits"], ["Proof and Admin", "What was measured", "none"]]);
     expect(found[0]?.to).toBe("/runs/4");
   });
   it("stands without any project and never names more than it has places for", () => {
-    expect(islands([], [], []).map((x) => x.id)).toEqual(["intake", "incidents", "approvals", "benchmarks"]);
+    expect(islands([], [], []).map((x) => x.id)).toEqual(["monitoring", "investigations", "approvals", "proof"]);
     expect(islands(Array.from({ length: 9 }, (_, i) => project(i, `p${i}`, null)), [], [])).toHaveLength(8);
   });
   it.each([[720, 384], [1100, 384], [1560, 384]])("keeps every island and its label inside %i by %i, and apart from the others", (wide, tall) => {

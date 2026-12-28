@@ -20,7 +20,7 @@ export function ChainPanel({ incident, className }: { incident: Incident; classN
     ...chain.map((id, i) => { const n = nodes.get(id), bad = n?.state === "abnormal" || n?.state === "failed"; return { key: id, name: id, note: n?.why ?? (n?.root ? "The fault entered here" : n?.hit ? "Built from the damage" : ""), tone: !outside && i === 0 ? "root" as const : bad || n?.root ? "bad" as const : "plain" as const }; }),
   ];
   return (
-    <Panel className={className} title="How the fault travelled" aside={<Button asChild><Link to={`/incidents/${encodeURIComponent(incident.id)}/graph`}><Network />Open the Causal Graph</Link></Button>}>
+    <Panel className={className} title="How the fault travelled" aside={<Button asChild><Link to={`/incidents/${encodeURIComponent(incident.id)}/graph`}><Network />Open the causal graph</Link></Button>}>
       <ol className="flex flex-col gap-1.5 lg:flex-row lg:items-stretch">
         {links.map((l, i) => (
           <Fragment key={l.key}>

@@ -1,35 +1,25 @@
-import { Activity, BookOpen, Boxes, ClipboardList, FileSearch, FileStack, FlaskConical, Gauge, Gavel, type LucideIcon, Network, Shapes, Siren, Trophy, Users, Waypoints, Wrench } from "lucide-react";
-import type { Permission } from "@/types/api";
+// Five dashboards. Each opens on its first part, and its other parts are tabs. Every page keeps the address it always had.
+import { Activity, Gauge, Gavel, type LucideIcon, Siren, Trophy } from "lucide-react";
+import type { Permission } from "../types/api.ts";
 
-export interface NavItem { to: string; label: string; icon: LucideIcon; end?: boolean; about: string }
-export interface NavGroup { title: string | null; items: NavItem[]; right?: Permission }
+export interface Tab { to: string; label: string; end?: boolean; right?: Permission }
+export interface Dashboard { to: string; label: string; icon: LucideIcon; about: string; tabs: Tab[]; also?: string[] }
 
-export const OPERATE: NavGroup = { title: null, items: [
-  { to: "/", label: "Command Center", icon: Gauge, end: true, about: "What needs somebody now" },
-  { to: "/incidents", label: "Incidents", icon: ClipboardList, end: true, about: "Every incident, with search" },
-  { to: "/intake", label: "Universal Intake", icon: FileStack, about: "Hand in files, or say what happened" },
-  { to: "/map", label: "Infrastructure Map", icon: Waypoints, about: "Your servers, and what needs what" },
-  { to: "/signals", label: "Signal Observatory", icon: Activity, about: "Live readings of your servers" },
-] };
-export const investigate = (id: string): NavGroup => {
-  const at = `/incidents/${encodeURIComponent(id)}`;
-  return { title: "Selected incident", items: [
-    { to: at, label: "War Room", icon: Siren, end: true, about: "The whole incident on one page" },
-    { to: `${at}/breakdown`, label: "Decomposition", icon: Shapes, about: "What the evidence holds, and where" },
-    { to: `${at}/graph`, label: "Causal Graph", icon: Network, about: "How the fault travelled" },
-    { to: `${at}/evidence`, label: "Evidence", icon: FileSearch, about: "Every record behind the answer" },
-    { to: `${at}/replay`, label: "Replay Lab", icon: FlaskConical, about: "Each undo, before and after" },
-  ] };
+export const DASHBOARDS: Dashboard[] = [
+  { to: "/", label: "Command Center", icon: Gauge, about: "What needs somebody now", tabs: [] },
+  { to: "/map", label: "Monitoring", icon: Activity, about: "Your servers, live, and what is connected", tabs: [{ to: "/map", label: "Server map" }, { to: "/signals", label: "Live signals" }, { to: "/connections", label: "Connections" }] },
+  { to: "/intake", label: "Investigations", icon: Siren, about: "Hand something in, and see what was found", tabs: [{ to: "/intake", label: "Hand in", right: "check" }, { to: "/incidents", label: "All incidents", end: true }], also: ["/runs"] },
+  { to: "/remediation", label: "Fix and Approve", icon: Gavel, about: "Repairs that are prepared, and who signs them", tabs: [{ to: "/remediation", label: "Repair plans" }, { to: "/approvals", label: "Approvals" }] },
+  { to: "/benchmarks", label: "Proof and Admin", icon: Trophy, about: "What was measured, what is known, who did what", tabs: [{ to: "/benchmarks", label: "Benchmarks" }, { to: "/playbooks", label: "Playbooks" }, { to: "/people", label: "People", right: "manage" }, { to: "/audit", label: "Audit log", right: "manage" }] },
+];
+
+const under = (path: string, to: string): boolean => path === to || path.startsWith(`${to}/`);
+export const dashboardOf = (path: string): Dashboard | null => DASHBOARDS.find((d) => (d.to === "/" ? path === "/" : [...d.tabs.map((t) => t.to), ...(d.also ?? [])].some((to) => under(path, to)))) ?? null;
+
+// Where somebody with these rights lands: on the first part that is theirs.
+export const opensOn = (d: Dashboard, may: Permission[]): string => d.tabs.find((t) => !t.right || may.includes(t.right))?.to ?? d.to;
+
+export const viewsOf = (incident: string): Tab[] => {
+  const at = `/incidents/${encodeURIComponent(incident)}`;
+  return [{ to: at, label: "War Room", end: true }, { to: `${at}/breakdown`, label: "Breakdown" }, { to: `${at}/graph`, label: "Causal graph" }, { to: `${at}/evidence`, label: "Evidence" }, { to: `${at}/replay`, label: "Replay" }];
 };
-export const DECIDE: NavGroup = { title: "Decide", items: [
-  { to: "/remediation", label: "Remediation", icon: Wrench, about: "Repairs that are prepared" },
-  { to: "/approvals", label: "Approvals", icon: Gavel, about: "What waits for a signature" },
-] };
-export const PROOF: NavGroup = { title: "Proof", items: [
-  { to: "/benchmarks", label: "Benchmark Lab", icon: Trophy, about: "What was measured, and on what" },
-  { to: "/playbooks", label: "Playbooks", icon: BookOpen, about: "Known failures and past incidents" },
-] };
-export const MANAGE: NavGroup = { title: "Manage", right: "manage", items: [
-  { to: "/people", label: "People", icon: Users, about: "Who may sign in, and with which role" },
-  { to: "/audit", label: "Audit log", icon: Boxes, about: "Everything that was done here" },
-] };

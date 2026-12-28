@@ -26,12 +26,12 @@ function ofServer(a: Asset): Omit<Island, "at"> {
 }
 
 export function islands(projects: Project[], runs: Run[], incidents: IncidentLine[], assets: Asset[] = []): Island[] {
-  const open = incidents.filter((i) => ["waiting", "approved", "not_fixed"].includes(i.status)).length, waits = incidents.filter((i) => i.status === "waiting").length, going = runs.filter((r) => r.state === "running" || r.state === "queued").length;
+  const open = incidents.filter((i) => ["waiting", "approved", "not_fixed"].includes(i.status)).length, waits = incidents.filter((i) => i.status === "waiting").length, going = runs.filter((r) => r.state === "running" || r.state === "queued").length, signals = assets.reduce((n, a) => n + a.open_signals, 0);
   const own: Omit<Island, "at">[] = [
-    { id: "intake", name: "Universal Intake", says: going ? `${count(going, "investigation")} under way` : "Hand something in", to: "/intake", beacon: going ? "works" : "none" },
-    { id: "incidents", name: "Incidents", says: incidents.length ? `${open} open of ${incidents.length}` : "None yet", to: "/incidents", beacon: open ? "waits" : incidents.length ? "well" : "none" },
-    { id: "approvals", name: "Approvals", says: waits ? `${waits} waiting` : "Nothing waits", to: "/approvals", beacon: waits ? "waits" : "well" },
-    { id: "benchmarks", name: "Benchmark Lab", says: "What was measured", to: "/benchmarks", beacon: "none" },
+    { id: "monitoring", name: "Monitoring", says: signals ? `${count(signals, "signal")} open` : assets.length ? `${count(assets.length, "server")} watched` : "No server yet", to: "/map", beacon: signals ? "waits" : assets.some((a) => a.state === "live") ? "well" : "none" },
+    { id: "investigations", name: "Investigations", says: going ? `${going} under way` : incidents.length ? `${open} open of ${incidents.length}` : "Hand something in", to: "/incidents", beacon: going ? "works" : open ? "waits" : incidents.length ? "well" : "none" },
+    { id: "approvals", name: "Fix and Approve", says: waits ? `${waits} waiting` : "Nothing waits", to: "/approvals", beacon: waits ? "waits" : "well" },
+    { id: "proof", name: "Proof and Admin", says: "What was measured", to: "/benchmarks", beacon: "none" },
   ];
   const servers = assets.toSorted((a, b) => b.open_signals - a.open_signals || a.name.localeCompare(b.name)).slice(0, Math.max(MOST_PROJECTS / 2, MOST_PROJECTS - projects.length)).map(ofServer);
   const latest = [...servers, ...projects.toSorted((a, b) => (b.last_run?.created_at ?? "").localeCompare(a.last_run?.created_at ?? "")).slice(0, MOST_PROJECTS - servers.length).map((p) => ofProject(p, runs, incidents))];

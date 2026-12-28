@@ -3,6 +3,7 @@ import type { Asset, Course, ServerSignal, SignalMethod } from "../types/api.ts"
 import { ago } from "./words.ts";
 
 export const METHOD: Record<SignalMethod, string> = { limit: "Over its limit", "usual range": "Out of its usual range", "steady growth": "Filling up", silence: "Silent" };
+export const DOT: Record<Asset["state"], string> = { live: "bg-green", silent: "bg-amber", never: "bg-faint" };
 export const STATE: Record<Asset["state"], string> = { live: "Sends readings", silent: "Sends nothing", never: "No reading yet" };
 export const HOW: [SignalMethod, string][] = [
   ["limit", "A reading stands where things break, whatever is usual here."],

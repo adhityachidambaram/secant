@@ -21,6 +21,21 @@ npm test                            # the functions that decide what a page says
 npm run e2e                         # a browser walks through every page against a real service on a fresh sample company
 ```
 
+### Screenshots of all five dashboards
+
+One command starts the demonstration on a folder of its own, breaks one night and one made-up server, waits until both are noticed, and takes a picture of every part of every dashboard. About five minutes. The data is made up and says so; the investigations are real.
+
+On Windows, in PowerShell, from Secant's folder. It uses the Edge that is already there:
+
+```powershell
+cd frontend
+npm ci
+npm run pictures
+start ..\outputs\pictures
+```
+
+With Chrome instead: `$env:BROWSER = "chrome"` before `npm run pictures`. On macOS or Linux: `BROWSER=chrome npm run pictures`. The Python is the one in `.venv`; `PYTHON` names another.
+
 ## What the brief asked to verify
 
 | Asked | Test |

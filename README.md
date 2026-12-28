@@ -60,7 +60,7 @@ Secant answers that with an experiment. It collects the evidence and lists every
 | **Nine failure classes, and one for the unknown** | Pipeline, schema, SQL, cloud service, access, configuration, rate limits and dependencies, data quality, code. A new class is one YAML file |
 | **Knows what to ask next** | When two repairs fit, both names stay, and Secant names the check that would settle it |
 | **Checks the fix** | The checks are written before the repair, and run on fresh data after it |
-| **A command center for the team** | War Room for each incident, causal graph, evidence explorer, replay lab, repair plan, approval console and benchmark lab, with every investigation shown live |
+| **Five dashboards for the team** | Command Center, Monitoring, Investigations, Fix and Approve, Proof and Admin, with the rest as tabs. War Room for each incident, causal graph, evidence explorer, replay lab, repair plan, approval console and benchmark lab, with every investigation shown live |
 | **Accounts and audit** | Viewer, investigator, approver and admin, with an audit log chained by keyed hashes |
 | **Memory** | Ranked search over playbooks and decided incidents |
 

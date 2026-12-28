@@ -22,12 +22,12 @@ const WEIGHT = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3, INFO: 4 };
 
 export default function Approvals() {
   const { data, isPending, isError, error, refetch } = useIncidents(), all = data ?? [], waiting = all.filter((i) => i.status === "waiting").toSorted((a, b) => WEIGHT[a.severity] - WEIGHT[b.severity]), decided = all.filter((i) => i.status !== "waiting").toSorted((a, b) => b.updated_at.localeCompare(a.updated_at)), { id, choose } = useChosen([...waiting, ...decided], (i) => i.status === "waiting");
-  useEffect(() => { document.title = "Approval Console | Secant"; }, []);
+  useEffect(() => { document.title = "Approvals | Secant"; }, []);
   if (isPending) return <Skeleton rows={9} />;
   if (isError && !data) return <Failed problem={error} retry={() => void refetch()} />;
   return (
     <article className="space-y-5">
-      <PageHead shape="seal" title="Approval Console" about="Secant stops here. An approver opens the evidence, decides, and signs with a reason. Approving records a decision; it doesn't start anything on the platform." />
+      <PageHead shape="seal" title="Approvals" about="Secant stops here. An approver opens the evidence, decides, and signs with a reason. Approving records a decision; it doesn't start anything on the platform." />
       {!id ? <section className="panel"><Empty title="Nothing waits for a decision" action={<Button asChild><Link to="/">Go to the Command Center</Link></Button>}>Every incident Secant finds is put here, because it can't act on one by itself.</Empty></section> : (
         <div className="grid items-start gap-5 xl:grid-cols-[19rem_minmax(0,1fr)]">
           <IncidentRail label="Incidents to decide on" selected={id} onSelect={choose} groups={[{ title: "Waiting", none: "Nothing waits.", incidents: waiting }, { title: "Decided", none: "Nothing was decided yet.", incidents: decided }]} />

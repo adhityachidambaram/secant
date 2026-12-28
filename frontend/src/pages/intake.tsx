@@ -41,12 +41,12 @@ function Line({ row, first, onRemove }: { row: Row; first: string | null; onRemo
 export default function IntakePage() {
   const me = useMeNow(), { rows, taken, going, add, remove, start: hand } = useIntake(), { start, busy, wrong } = useStart(), [said, setSaid] = useState(""), [over, setOver] = useState(false), [problem, setProblem] = useState<string | null>(null);
   const some = useRef<HTMLInputElement>(null), folder = useRef<HTMLInputElement>(null), size = taken.reduce((n, r) => n + r.bytes, 0), unread = taken.filter((r) => !r.taken?.readable).length;
-  useEffect(() => { document.title = "Universal Intake | Secant"; }, []);
+  useEffect(() => { document.title = "Hand in | Secant"; }, []);
   const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); setProblem(null); dropped(e.dataTransfer).then(add, () => setProblem("What was dropped could not be opened. Choose the files instead.")); };
   const out = (row: Row) => { setProblem(null); remove(row).catch((why: unknown) => setProblem(sentence((why as Error).message))); };
   return (
     <article className="space-y-5">
-      <PageHead shape="plane" title="Universal Intake" about="Hand in whatever you have about one incident, tidy or not, and say in your own words what happened. Secant sorts it, investigates it on its own copy, and stops before any repair." />
+      <PageHead shape="plane" title="Hand in" about="Hand in whatever you have about one incident, tidy or not, and say in your own words what happened. Secant sorts it, investigates it on its own copy, and stops before any repair." />
       {!me.may.includes("check") ? <Panel><Empty title="Your role can't start an investigation" className="p-0">You can read every incident. Ask an admin for the investigator role to hand in files.</Empty></Panel> : (
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <Panel flush title="Files" about="Alerts, logs, run history, code changes, configuration, pipeline maps, readings, requests, tables. JSON, CSV, Parquet, YAML, SQL, plain text and ZIP are read. Anything else is kept and listed, never guessed at." aside={taken.length > 0 && <span className="num text-sm text-soft">{count(taken.length, "file")}, {sizeOf(size)}</span>}>

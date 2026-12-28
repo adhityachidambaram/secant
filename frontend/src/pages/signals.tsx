@@ -1,35 +1,32 @@
-import { Plus, Settings2 } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { PageHead } from "@/components/scene/page-head";
 import { CoursesGrid } from "@/components/signals/courses";
 import { SampleServers } from "@/components/signals/sample-servers";
 import { SignalList } from "@/components/signals/list";
-import { AddServer, ServerSettings } from "@/components/signals/servers";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { Segmented } from "@/components/ui/segmented";
 import { Empty, Failed, Skeleton } from "@/components/ui/states";
 import { useAssets, useCourses, useMeNow, useServerSignals } from "@/hooks/queries";
 import { cn } from "@/lib/cn";
-import { HOW, METHOD, STATE } from "@/lib/signals";
+import { DOT, HOW, METHOD, STATE } from "@/lib/signals";
 import { ago, count, sentence } from "@/lib/words";
 import type { Asset } from "@/types/api";
 
-const DOT: Record<Asset["state"], string> = { live: "bg-green", silent: "bg-amber", never: "bg-faint" };
-
 export default function SignalObservatory() {
-  const me = useMeNow(), assets = useAssets(), signals = useServerSignals(), [search, setSearch] = useSearchParams(), [adding, setAdding] = useState(false), manage = me.may.includes("manage");
+  const me = useMeNow(), assets = useAssets(), signals = useServerSignals(), [search, setSearch] = useSearchParams(), manage = me.may.includes("manage");
   const all = assets.data ?? [], open = signals.data?.filter((s) => !s.closed_at) ?? [], over = signals.data?.filter((s) => s.closed_at) ?? [], chosen = all.find((a) => a.id === Number(search.get("server"))) ?? all.toSorted((a, b) => b.open_signals - a.open_signals)[0];
-  const choose = (id: number | null) => setSearch(id === null ? {} : { server: String(id) });
-  useEffect(() => { document.title = `${open.length ? `${open.length} open, ` : ""}Signal Observatory | Secant`; }, [open.length]);
+  const choose = (id: number) => setSearch({ server: String(id) });
+  useEffect(() => { document.title = `${open.length ? `${open.length} open, ` : ""}Live signals | Secant`; }, [open.length]);
   if (assets.isPending) return <Skeleton rows={9} />;
   if (assets.isError && !assets.data) return <Failed problem={assets.error} retry={() => void assets.refetch()} />;
   return (
     <article className="space-y-5">
-      <PageHead shape="beacon" title="Signal Observatory" about="What your servers report, and what is unusual about it. A signal is an observation: it names no cause, and nothing starts by itself." aside={manage && all.length > 0 && <Button variant="primary" size="md" onClick={() => setAdding(true)}><Plus />Add a server</Button>} />
+      <PageHead shape="beacon" title="Live signals" about="What your servers report, and what is unusual about it. A signal is an observation: it names no cause, and nothing starts by itself." />
       {!all.length ? (
-        <Panel><Empty title="No server is watched yet" className="p-0" action={manage && <Button variant="primary" size="md" onClick={() => setAdding(true)}><Plus />Add a server</Button>}>{manage ? "Add one, start the small collector on it, and its readings appear here within a minute." : "An admin can add one."}</Empty></Panel>
+        <Panel><Empty title="No server is watched yet" className="p-0" action={manage && <Button variant="primary" size="md" asChild><Link to="/connections"><Plus />Add a server</Link></Button>}>{manage ? "Add one, start the small collector on it, and its readings appear here within a minute." : "An admin can add one."}</Empty></Panel>
       ) : (
         <>
           <SampleServers />
@@ -48,25 +45,23 @@ export default function SignalObservatory() {
                 ))}
               </ul>
             </Panel>
-            {chosen && <Server key={chosen.id} asset={chosen} others={all.filter((a) => a.id !== chosen.id)} manage={manage} onGone={() => choose(null)} />}
+            {chosen && <Server key={chosen.id} asset={chosen} others={all.filter((a) => a.id !== chosen.id)} />}
           </div>
           {over.length > 0 && <Panel flush title="Earlier signals"><SignalList signals={over} /></Panel>}
           <Panel title="How signals are noticed" about="Four ways, because no single one catches everything."><dl className="grid gap-x-6 gap-y-3 md:grid-cols-2">{HOW.map(([m, what]) => <div key={m}><dt className="font-medium">{METHOD[m]}</dt><dd className="text-sm text-soft">{what}</dd></div>)}</dl></Panel>
         </>
       )}
-      {manage && <AddServer open={adding} onClose={() => setAdding(false)} onAdded={choose} />}
     </article>
   );
 }
 
-function Server({ asset, others, manage, onGone }: { asset: Asset; others: Asset[]; manage: boolean; onGone: () => void }) {
-  const [hours, setHours] = useState<"1" | "6" | "24">("1"), { data, isPending, error, refetch } = useCourses(asset.id, Number(hours)), [settings, setSettings] = useState(false), needs = others.filter((o) => asset.uses.includes(o.id)).map((o) => o.name);
+function Server({ asset, others }: { asset: Asset; others: Asset[] }) {
+  const [hours, setHours] = useState<"1" | "6" | "24">("1"), { data, isPending, error, refetch } = useCourses(asset.id, Number(hours)), needs = others.filter((o) => asset.uses.includes(o.id)).map((o) => o.name);
   return (
     <Panel title={<span className="font-mono">{asset.name}</span>} about={[sentence(asset.kind), asset.note, needs.length ? `Needs ${needs.join(", ")}` : ""].filter(Boolean).join(". ")}
-      aside={<><Segmented label="Time shown" value={hours} onChange={setHours} options={[{ value: "1", label: "1 hour" }, { value: "6", label: "6 hours" }, { value: "24", label: "1 day" }]} />{manage && <Button variant="ghost" size="icon" aria-label={`Settings of ${asset.name}`} onClick={() => setSettings(true)}><Settings2 /></Button>}</>}>
+      aside={<Segmented label="Time shown" value={hours} onChange={setHours} options={[{ value: "1", label: "1 hour" }, { value: "6", label: "6 hours" }, { value: "24", label: "1 day" }]} />}>
       {isPending ? <Skeleton rows={6} className="p-0" /> : error || !data ? <Failed problem={error} retry={() => void refetch()} className="p-0" /> : data.courses.length ? <CoursesGrid data={data} />
-        : <Empty title={asset.state === "never" ? "No reading has arrived yet" : "No reading in this time"} className="p-0">{asset.state === "never" ? "Start the collector on the server with the command shown when it was added. If the key is lost, make a new one in its settings." : `The last one came ${asset.last_at ? ago(asset.last_at) : "long ago"}.`}</Empty>}
-      {settings && <ServerSettings asset={asset} others={others} open onClose={() => setSettings(false)} onGone={onGone} />}
+        : <Empty title={asset.state === "never" ? "No reading has arrived yet" : "No reading in this time"} className="p-0">{asset.state === "never" ? "Start the collector on the server with the command shown when it was added. If the key is lost, make a new one under Connections." : `The last one came ${asset.last_at ? ago(asset.last_at) : "long ago"}.`}</Empty>}
     </Panel>
   );
 }

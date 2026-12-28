@@ -120,7 +120,7 @@ Look at new days by itself: `SECANT_WATCH_SECONDS=60`.
 
 ## Live readings of servers
 
-1. Signal Observatory, **Add a server**. The page shows the start command with its key, once.
+1. Monitoring, Connections, **Add a server**. The page shows the start command with its key, once.
 2. Copy `collector/secant_collector.py` to the server. It is one file and needs only Python 3.9.
 3. Look at what it would send, without sending: `python3 secant_collector.py --show`
 4. Start it:

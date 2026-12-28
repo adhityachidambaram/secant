@@ -52,7 +52,7 @@ function Room({ incident, onVersion }: { incident: Incident; onVersion: (version
       {after && <div id="after" className={at}><AfterPanel incident={incident} /></div>}
       <ChainPanel incident={incident} />
       {suspects.length > 0 && (
-        <Panel id="suspects" flush className={at} title={`${count(suspects.length, "suspect")}, all through the same tests`} about="A suspect stays only as long as no test rules it out. Open a row to read each reason." aside={<Button asChild><Link to={`/incidents/${id}/evidence`}>Open the Evidence Explorer</Link></Button>}>
+        <Panel id="suspects" flush className={at} title={`${count(suspects.length, "suspect")}, all through the same tests`} about="A suspect stays only as long as no test rules it out. Open a row to read each reason." aside={<Button asChild><Link to={`/incidents/${id}/evidence`}>Open the evidence</Link></Button>}>
           <TestMatrix rows={suspects} answer={{ root: court.root, causes: court.causes, answer: incident.verdict, band: incident.band }} />
         </Panel>
       )}

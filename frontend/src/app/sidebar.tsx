@@ -1,20 +1,20 @@
 import { Lock, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { NavLink } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Tip } from "@/components/ui/tip";
 import { useIncidents, useMeNow } from "@/hooks/queries";
 import { cn } from "@/lib/cn";
 import { useConsole } from "@/stores/console";
 import { Logo } from "./logo";
-import { DECIDE, MANAGE, type NavGroup, type NavItem, OPERATE, PROOF, investigate } from "./nav";
+import { DASHBOARDS, type Dashboard, dashboardOf, opensOn } from "./nav";
 
-function Item({ item, narrow, badge, onGo }: { item: NavItem; narrow: boolean; badge?: number; onGo?: () => void }) {
-  const link = (
-    <NavLink to={item.to} end={item.end} onClick={onGo} aria-label={narrow ? item.label : undefined}
-      className={({ isActive }) => cn("relative flex h-8.5 items-center gap-2.5 rounded-md border border-transparent text-base", narrow ? "justify-center px-0" : "px-2.5", isActive ? "border-edge bg-raised font-medium text-ink [&>svg]:text-cyan" : "text-soft hover:bg-raised/60 hover:text-ink")}>
-      <item.icon className="size-4 shrink-0" aria-hidden />
-      {!narrow && <span className="truncate">{item.label}</span>}
-      {badge ? <span className={cn("num rounded-sm bg-amber/15 px-1.5 text-xs font-semibold text-amber", narrow ? "absolute -top-1 -right-0.5" : "ml-auto")}><span className="sr-only">waiting: </span>{badge}</span> : null}
-    </NavLink>
+function Item({ item, narrow, badge, onGo }: { item: Dashboard; narrow: boolean; badge?: number; onGo?: () => void }) {
+  const me = useMeNow(), here = dashboardOf(useLocation().pathname) === item, link = (
+    <Link to={opensOn(item, me.may)} onClick={onGo} aria-current={here ? "true" : undefined} aria-label={narrow ? item.label : undefined}
+      className={cn("relative flex items-center gap-2.5 rounded-md border border-transparent text-base", narrow ? "h-8.5 justify-center px-0" : "px-2.5 py-2", here ? "border-edge bg-raised font-medium text-ink [&>svg]:text-cyan" : "text-soft hover:bg-raised/60 hover:text-ink")}>
+      <item.icon className={cn("size-4 shrink-0", !narrow && "mt-0.5 self-start")} aria-hidden />
+      {!narrow && <span className="min-w-0"><span className="block truncate">{item.label}</span><span aria-hidden className="block text-xs font-normal text-faint">{item.about}</span></span>}
+      {badge ? <span className={cn("num rounded-sm bg-amber/15 px-1.5 text-xs font-semibold text-amber", narrow ? "absolute -top-1 -right-0.5" : "ml-auto self-start")}><span className="sr-only">waiting: </span>{badge}</span> : null}
+    </Link>
   );
   return <li>{narrow ? <Tip side="right" tip={<><strong className="block font-medium">{item.label}</strong><span className="text-soft">{item.about}</span></>}>{link}</Tip> : link}</li>;
 }
@@ -27,18 +27,12 @@ export function useSelected(): string | null {
 }
 
 export function Sidebar({ onGo, wide }: { onGo?: () => void; wide?: boolean }) {
-  const me = useMeNow(), { narrow: folded, setNarrow } = useConsole(), narrow = folded && !wide, { data } = useIncidents(), selected = useSelected(), waiting = data?.filter((i) => i.status === "waiting").length ?? 0;
-  const groups: NavGroup[] = [OPERATE, ...(selected ? [investigate(selected)] : []), DECIDE, PROOF, ...(me.may.includes("manage") ? [MANAGE] : [])];
+  const { narrow: folded, setNarrow } = useConsole(), narrow = folded && !wide, { data } = useIncidents(), waiting = data?.filter((i) => i.status === "waiting").length ?? 0;
   return (
     <div className="flex h-full flex-col">
-      <NavLink to="/" onClick={onGo} className={cn("flex h-13 shrink-0 items-center gap-2.5 border-b border-line", narrow ? "justify-center" : "px-4")}><Logo className="size-6.5" />{narrow ? <span className="sr-only">Secant</span> : <span className="wide text-xl font-semibold">Secant</span>}</NavLink>
-      <nav aria-label="Pages" className="scroll-thin flex-1 space-y-4 overflow-y-auto p-3">
-        {groups.map((g) => (
-          <div key={g.title ?? "operate"}>
-            {g.title && (narrow ? <hr className="mb-3 border-line" /> : <p className="mb-1 truncate px-2.5 text-xs text-faint">{g.title}{g.title === "Selected incident" && <span className="block truncate font-mono text-soft" title={selected ?? undefined}>{selected}</span>}</p>)}
-            <ul className="space-y-0.5">{g.items.map((item) => <Item key={item.label} item={item} narrow={narrow} onGo={onGo} badge={item.to === "/approvals" ? waiting : undefined} />)}</ul>
-          </div>
-        ))}
+      <Link to="/" onClick={onGo} className={cn("flex h-13 shrink-0 items-center gap-2.5 border-b border-line", narrow ? "justify-center" : "px-4")}><Logo className="size-6.5" />{narrow ? <span className="sr-only">Secant</span> : <span className="wide text-xl font-semibold">Secant</span>}</Link>
+      <nav aria-label="Dashboards" className="scroll-thin flex-1 overflow-y-auto p-3">
+        <ul className="space-y-1">{DASHBOARDS.map((d) => <Item key={d.label} item={d} narrow={narrow} onGo={onGo} badge={d.label === "Fix and Approve" ? waiting : undefined} />)}</ul>
       </nav>
       <div className="border-t border-line p-3">
         {narrow

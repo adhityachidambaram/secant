@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
-    "e2e": "node e2e/walk.ts"
+    "e2e": "node e2e/walk.ts",
+    "pictures": "node e2e/walk.ts --only pictures --pictures ../outputs/pictures"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.1",

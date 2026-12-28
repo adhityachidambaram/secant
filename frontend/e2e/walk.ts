@@ -2,13 +2,15 @@
 //   npm run e2e                                        the finished console in ../web
 //   npm run e2e -- --web dist --pictures <folder>      another build; pictures of the pages, and of every step that fails
 //   npm run e2e -- --only story                        one part: story (one fault, start to end), rest (everything else a visitor can do), people (the other roles), sizes (every page)
-// PYTHON names the interpreter that has Secant's requirements, BROWSER the installed browser (msedge, chrome).
+//   npm run pictures                                   one picture of every part of the five dashboards, in outputs/pictures; about five minutes, because a made-up server is really broken first
+// The Python is the one in ../.venv unless PYTHON names another. BROWSER names the installed browser: msedge, chrome.
 import { mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import type { Page } from "playwright-core";
 import type { Benchmarks, Example, IncidentLine, Me, Run } from "../src/types/api.ts";
 import type { Demo } from "../src/types/demo.ts";
+import { DASHBOARDS, viewsOf } from "../src/app/nav.ts";
 import { type Look, PASSWORD, Walk, must, openBrowser, openPage, sound, startService } from "./desk.ts";
 
 const { values: given } = parseArgs({ options: { web: { type: "string", default: fileURLToPath(new URL("../../web", import.meta.url)) }, pictures: { type: "string" }, only: { type: "string", default: "story,rest,people,sizes" } } }), parts = given.only.split(",");
@@ -24,6 +26,11 @@ const settled = async (page: Page, path = "") => { await page.locator(path ? `ma
 const at = async (page: Page, path: string) => { await page.goto(`/#${path}`); await settled(page, path); };
 const heading = (page: Page, name: string | RegExp) => page.getByRole("heading", { level: 1, name }).waitFor();
 const link = (page: Page, name: string | RegExp) => page.getByRole("link", { name }).first();
+// First the dashboard in the menu, then its part.
+const go = async (page: Page, dashboard: string, part?: string) => {
+  await page.getByRole("navigation", { name: "Dashboards" }).getByRole("link", { name: dashboard }).click();
+  if (part) await page.getByRole("navigation", { name: /^Parts of/ }).getByRole("link", { name: part, exact: true }).click();
+};
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name }).first();
 const radio = (page: Page, name: string | RegExp) => page.getByRole("radio", { name }).first();
 const sees = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor();
@@ -49,6 +56,7 @@ try {
   if (parts.includes("rest")) await rest();
   if (parts.includes("people")) await people();
   if (parts.includes("sizes")) await sizes();
+  if (parts.includes("pictures")) await pictures();
 } finally {
   await browser.close();
   await service.stop();
@@ -76,8 +84,8 @@ async function story(): Promise<void> {
     await heading(page, "Command Center");
     await sees(page, "Demo environment, synthetic data");
     await sees(page, "Connected");
-    await page.getByRole("list", { name: "What is connected here" }).getByRole("link", { name: /^Benchmark Lab/ }).click();
-    await heading(page, "Benchmark Lab");
+    await page.getByRole("list", { name: "What is connected here" }).getByRole("link", { name: /^Proof and Admin/ }).click();
+    await heading(page, "Benchmarks");
     await at(page, "/");
     await sound(page, "empty Command Center");
     await walk.picture(page, "command-center-empty", true);
@@ -131,9 +139,9 @@ async function story(): Promise<void> {
     await heading(page, /below the ledger/);
   });
 
-  await walk.step("The Causal Graph answers clicks, keys, zoom and its three views", visitor, async () => {
-    await link(page, "Causal Graph").click();
-    await heading(page, "Causal Graph");
+  await walk.step("The causal graph answers clicks, keys, zoom and its three views", visitor, async () => {
+    await link(page, "Causal graph").click();
+    await heading(page, "Causal graph");
     const chosen = page.getByRole("region", { name: "Chosen box" }), boxes = page.locator(".react-flow__node");
     await chosen.getByText(/f8f716e|Commit/).first().waitFor();
     const box = (name: string) => page.locator(".react-flow__node", { has: page.locator(`[title="${name}"]`) }).last(), step = (name: string) => page.locator(`.react-flow__node[aria-label^="${name}:"]`);
@@ -161,13 +169,13 @@ async function story(): Promise<void> {
     must((await boxes.count()) > 0 && (await page.locator(".react-flow__node", { hasText: "Had not run yet" }).count()) > 0, "at the first moment every step has run already");
     await time.press("End");
     await sees(page, "The whole picture, with everything that is known today.");
-    await sound(page, "Causal Graph");
+    await sound(page, "Causal graph");
     await walk.picture(page, "causal-graph", true);
   });
 
-  await walk.step("The Evidence Explorer searches, filters, sorts and opens records", visitor, async () => {
+  await walk.step("The evidence page searches, filters, sorts and opens records", visitor, async () => {
     await link(page, /^Evidence$/).click();
-    await heading(page, "Evidence Explorer");
+    await heading(page, "Evidence");
     const rows = page.getByRole("region", { name: "Records", exact: true }).locator("li button"), all = await rows.count();
     must(all > 10, `only ${all} records`);
     await page.getByPlaceholder("Search in every record").fill("stg_shipments");
@@ -186,24 +194,24 @@ async function story(): Promise<void> {
     }
     await rows.nth(1).click();
     await page.getByRole("region", { name: /^Record / }).waitFor();
-    await sound(page, "Evidence Explorer");
+    await sound(page, "Evidence");
     await walk.picture(page, "evidence", true);
   });
 
-  await walk.step("The Replay Lab sets the original beside each undo", visitor, async () => {
-    await link(page, "Replay Lab").click();
-    await heading(page, "Replay Laboratory");
+  await walk.step("The replay sets the original beside each undo", visitor, async () => {
+    await link(page, "Replay").click();
+    await heading(page, "Replay");
     await sees(page, "11,435.72");
     await sees(page, "17,253.44");
     await sees(page, "The experiments");
     const experiments = page.locator("main button[aria-pressed]"), n = await experiments.count();
     must(n > 1, `only ${n} experiments to choose`);
     for (let i = 0; i < Math.min(n, 5); i++) await experiments.nth(i).click();
-    await sound(page, "Replay Lab");
+    await sound(page, "Replay");
     await button(page, "Leave sources out").click();
     await page.getByText(/^Asked again with everything, it gives the same plan/).waitFor({ timeout: 90_000 });
     await sees(page, "The list of changes");
-    await sound(page, "Replay Lab, less evidence");
+    await sound(page, "Replay, less evidence");
     await walk.picture(page, "replay-less", true);
     await walk.picture(page, "replay-lab", true);
   });
@@ -211,7 +219,7 @@ async function story(): Promise<void> {
   await walk.step("Approving needs the evidence opened and a reason", visitor, async () => {
     await at(page, incident);
     await link(page, "Review and decide").click();
-    await heading(page, "Approval Console");
+    await heading(page, "Approvals");
     await button(page, "Start the review").click();
     await page.getByRole("radio", { name: /^Approve/ }).click();
     await sees(page, /Open E12 and E11 before approving|Open E11 and E12 before approving/);
@@ -233,10 +241,10 @@ async function story(): Promise<void> {
 
   await walk.step("Before anybody repairs it, the check says so", visitor, async () => {
     await link(page, "Follow the repair").click();
-    await heading(page, "Remediation Center");
+    await heading(page, "Repair plans");
     await button(page, "Check the fix").click();
     await page.getByText("Not fixed yet.").first().waitFor({ timeout: 60_000 });
-    await sound(page, "Remediation");
+    await sound(page, "Repair plans");
     await walk.picture(page, "remediation-not-fixed", true);
   });
 
@@ -309,8 +317,8 @@ async function rest(): Promise<void> {
   }, REFUSED(404));
 
   await walk.step("Files and a description go through the intake, and the decomposition shows what was in them", visitor, async () => {
-    await link(page, "Universal Intake").click();
-    await heading(page, "Universal Intake");
+    await go(page, "Investigations", "Hand in");
+    await heading(page, "Hand in");
     must(await button(page, /^Investigate$/).isDisabled(), "nothing was handed in, and it can start");
     await page.getByLabel("Files to hand in").setInputFiles([{ name: "alert.json", mimeType: "application/json", buffer: readFileSync(HANDED_IN) }, { name: "screen.png", mimeType: "image/png", buffer: Buffer.from("89504e470d0a1a0a00000000", "hex") }]);
     await sees(page, "2 files");
@@ -318,32 +326,32 @@ async function rest(): Promise<void> {
     await button(page, "Take screen.png out").click();
     await sees(page, /^1 file,/);
     await page.getByLabel(/^In your own words/).fill("The nightly numbers look wrong.");
-    await sound(page, "Universal Intake");
+    await sound(page, "Hand in");
     await walk.picture(page, "intake", true);
     must(await runEnds(page, () => button(page, /^Investigate$/).click()), "the intake led to no incident");
     await link(page, "What the evidence holds").click();
-    await heading(page, "Decomposition");
+    await heading(page, "Breakdown");
     await sees(page, /alert\.json, line \d+/);
     await sees(page, "incident_description.txt");
-    await sound(page, "Decomposition");
+    await sound(page, "Breakdown");
     await walk.picture(page, "decomposition", true);
   }, REFUSED(404));
 
   await walk.step("The made-up servers say that they are made up, one is broken, and the map shows what it can reach", visitor, async () => {
-    await link(page, "Signal Observatory").click();
-    await heading(page, "Signal Observatory");
+    await go(page, "Monitoring", "Live signals");
+    await heading(page, "Live signals");
     await sees(page, "Made-up servers and readings");
     await sees(page, "Processor in use");
     await button(page, "The orders database slows down").click();
     await sees(page, /Really at fault: orders-db/);
     await button(page, "Make it well again").click();
-    await sound(page, "Signal Observatory");
+    await sound(page, "Live signals");
     await walk.picture(page, "signals", true);
-    await link(page, "Infrastructure Map").click();
-    await heading(page, "Infrastructure Map");
+    await go(page, "Monitoring", "Server map");
+    await heading(page, "Server map");
     await page.getByRole("list", { name: "Servers on the map" }).getByRole("button", { name: /orders-db/ }).click();
     await sees(page, "4 servers");
-    await sound(page, "Infrastructure Map");
+    await sound(page, "Server map");
     await walk.picture(page, "map", true);
     await page.getByLabel("Go back in time").fill("40");
     await sees(page, "No server matches");
@@ -379,7 +387,7 @@ async function rest(): Promise<void> {
   }, REFUSED(404));
 
   await walk.step("The incident list searches, filters and sorts", visitor, async () => {
-    await link(page, "Incidents").click();
+    await go(page, "Investigations", "All incidents");
     await heading(page, "Incidents");
     await radio(page, /^Closed/).click();
     await page.waitForURL(/show=done/);
@@ -402,34 +410,34 @@ async function rest(): Promise<void> {
     await page.getByLabel("Find an incident").fill(first.split("/").pop() ?? "");
     await page.locator("[data-radix-popper-content-wrapper] li button").first().click();
     await page.waitForURL((to) => to.hash === `#${first}/evidence`);
-    await heading(page, "Evidence Explorer");
+    await heading(page, "Evidence");
   });
 
-  await walk.step("The Benchmark Lab shows exactly the numbers of the results file", visitor, async () => {
+  await walk.step("The benchmarks show exactly the numbers of the results file", visitor, async () => {
     const { with_ledger: all } = await askFor<Benchmarks>(page, "/api/benchmarks");
-    await link(page, "Benchmark Lab").click();
-    await heading(page, "Benchmark Lab");
+    await go(page, "Proof and Admin", "Benchmarks");
+    await heading(page, "Benchmarks");
     await sees(page, `${all.right} of ${all.n}`);
     await radio(page, "Without one").click();
-    await sound(page, "Benchmark Lab");
+    await sound(page, "Benchmarks");
     await walk.picture(page, "benchmarks", true);
     await radio(page, "Failures from others").click();
     await sees(page, "Blind tests");
     await sees(page, "External data");
-    await sound(page, "Benchmark Lab, others");
+    await sound(page, "Benchmarks, others");
     await walk.picture(page, "benchmarks-others", true);
     await radio(page, "Compare").click();
     await sees(page, "Two versions, the same incidents");
-    await sound(page, "Benchmark Lab, compare");
+    await sound(page, "Benchmarks, compare");
     await walk.picture(page, "benchmarks-compare", true);
     await radio(page, "Alarms and speed").click();
     await sees(page, "How long it takes on a larger platform");
-    await sound(page, "Benchmark Lab, alarms and speed");
+    await sound(page, "Benchmarks, alarms and speed");
     await walk.picture(page, "benchmarks-watch", true);
   });
 
   await walk.step("Playbooks and past incidents are searched", visitor, async () => {
-    await link(page, "Playbooks").click();
+    await go(page, "Proof and Admin", "Playbooks");
     await page.getByRole("searchbox").fill("permission denied");
     await button(page, "Search").click();
     await sees(page, "Authentication, Permissions, or Connectivity");
@@ -505,7 +513,7 @@ async function people(): Promise<void> {
   await viewer.context.close();
   await walk.step("An admin adds, changes and closes an account, and the log shows it", admin, async () => {
     await signIn(p, "admin");
-    await link(p, "People").click();
+    await go(p, "Proof and Admin", "People");
     await heading(p, "People");
     await p.getByLabel("Name", { exact: true }).fill("walk guest");
     await p.locator("select[name=role]").selectOption("viewer");
@@ -520,7 +528,7 @@ async function people(): Promise<void> {
     await row.getByText("Open", { exact: true }).waitFor();
     await sound(p, "People");
     await walk.picture(p, "people");
-    await link(p, "Audit log").click();
+    await go(p, "Proof and Admin", "Audit log");
     await sees(p, "Every line is sealed with the one before it, and all seals fit.");
     await sees(p, "walk guest");
     await p.getByLabel("Words").fill("no such words anywhere");
@@ -535,8 +543,11 @@ async function people(): Promise<void> {
     await button(p, "Show older lines").click({ timeout: 1500 }).catch(() => undefined);
   }, REFUSED(401));
   await walk.step("A server is added, its key is shown once, and its readings appear", admin, async () => {
-    await link(p, "Signal Observatory").click();
-    await heading(p, "Signal Observatory");
+    await go(p, "Monitoring", "Connections");
+    await heading(p, "Connections");
+    await sees(p, "Data projects");
+    await sound(p, "Connections");
+    await walk.picture(p, "connections", true);
     await button(p, "Add a server").first().click();
     const dialog = p.getByRole("dialog");
     await dialog.getByLabel("Name").fill("shop-1");
@@ -545,15 +556,40 @@ async function people(): Promise<void> {
     must(key.length > 20, "no key was shown");
     await p.keyboard.press("Escape");
     must(!(await p.content()).includes(key), "the key is still on the page");
+    await link(p, "shop-1").click();
+    await heading(p, "Live signals");
     await sees(p, "No reading has arrived yet");
     const now = Date.now() / 1000, readings = Array.from({ length: 60 }, (_, i) => ({ measure: "cpu", at: now - (60 - i) * 10, value: 10 + (i % 3) }));
     must((await p.request.post(new URL("/api/collect", p.url()).href, { headers: { Authorization: `Bearer ${key}` }, data: { readings } })).ok(), "the readings were refused");
     await sees(p, "Processor in use");
-    await sound(p, "Signal Observatory");
+    await sound(p, "Live signals");
     await walk.picture(p, "signals-server", true);
   }, REFUSED(404));
 
   await admin.context.close();
+}
+
+// One picture of every part of every dashboard, with an incident that was really investigated and signals that were really noticed.
+async function pictures(): Promise<void> {
+  const one = await openPage(browser, service.url, { width: 1440, height: 900 }), { page } = one;
+  let incident = "";
+  await walk.step("A night of the sample company and one made-up server are broken, and both are noticed", one, async () => {
+    await signIn(page, "admin");
+    const headers = { "x-csrf-token": (await askFor<Me>(page, "/api/session")).csrf, origin: service.url }, demo = await askFor<Demo>(page, "/api/demo"), [night, server] = [demo.faults[0], demo.servers.faults[0]];
+    must(night && server, "the demonstration has nothing to break");
+    for (const path of [`/api/demo/servers/${server.id}`, `/api/demo/faults/${night.id}`]) { const answer = await page.request.post(path, { headers, data: {} }); must(answer.ok(), `${path}: ${await answer.text()}`); }
+    for (let i = 0; i < 420 && !((await askFor<unknown[]>(page, "/api/signals?open=true")).length > 2 && (await askFor<IncidentLine[]>(page, "/api/incidents")).length); i++) await page.waitForTimeout(1000);
+    incident = (await askFor<IncidentLine[]>(page, "/api/incidents"))[0]?.id ?? "";
+    must(incident, "no incident was found");
+  }, REFUSED(401));
+  await walk.step("Every part of the five dashboards has its picture", one, async () => {
+    for (const [i, d] of DASHBOARDS.entries()) for (const [k, t] of (d.tabs.length ? [...d.tabs, ...(d.label === "Investigations" ? viewsOf(incident) : [])] : [{ to: d.to, label: "" }]).entries()) {
+      await at(page, t.to);
+      await sound(page, t.to);
+      await walk.picture(page, `${i + 1}${d.tabs.length ? `.${k + 1}` : ""} ${[d.label, t.label].filter(Boolean).join(", ")}`, true);
+    }
+  });
+  await one.context.close();
 }
 
 // Fills the service with one incident of every kind, then looks at every page at each size.
@@ -577,7 +613,7 @@ async function sizes(): Promise<void> {
     const one = await openPage(browser, service.url, look), p = one.page;
     await walk.step(`Every page of every incident: ${name}`, one, async () => {
       await signIn(p, "approver");
-      for (const path of ["/", "/incidents", "/intake", "/signals", "/map", "/remediation", "/approvals", "/benchmarks", "/playbooks", "/account"]) { await at(p, path); await sound(p, path); await walk.picture(p, `${n}${path.replaceAll("/", "-")}`, true); }
+      for (const path of ["/", "/incidents", "/intake", "/signals", "/map", "/connections", "/remediation", "/approvals", "/benchmarks", "/playbooks", "/account"]) { await at(p, path); await sound(p, path); await walk.picture(p, `${n}${path.replaceAll("/", "-")}`, true); }
       // Each size takes every fourth incident on all seven pages, and every one in the War Room.
       for (const [i, id] of ids.entries()) for (const path of [`/incidents/${id}`, ...(i % 4 === n ? [`/incidents/${id}/breakdown`, `/incidents/${id}/graph`, `/incidents/${id}/evidence`, `/incidents/${id}/replay`, `/remediation?incident=${id}`, `/approvals?incident=${id}`] : [])]) { await at(p, path); await sound(p, path); }
     }, /status of 401 |status of 404 .*\/api\/demo\/runs\//);
