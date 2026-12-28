@@ -229,7 +229,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
     from .words import bond
     after = lambda c: seconds(str(c["at"])) > onset + AFTER_SKEW
     if AFTER_ONSET:  # review F1: a repair made after the trouble began is the answer to it, not its cause; it is listed, never named
-        touching = [c for c in touching if not (after(c) and REMEDY.search(str(c.get("summary") or "")))]
+        touching = [c for c in touching if not (after(c) and (REMEDY.search(str(c.get("summary") or "")) or MITIGATES.search(str(c.get("summary") or ""))))]
     found, how = _which_change(touching, errors, onset)
     repair_after = lambda c: seconds(str(c["at"])) > onset and REMEDY.search(str(c.get("summary") or ""))  # review R3: a fix logged in the first minutes is never sure
     if found is not None and AFTER_ONSET and (after(found) or repair_after(found)):  # recorded after the start: its clock may be off, but that is not shown, so never sure
@@ -244,6 +244,9 @@ RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a r
 LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
 AFTER_ONSET = True
 AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
+MITIGATES = re.compile(r"^\W*(rais\w*|increas\w*|bump\w*|scal\w* (up|out)|restart\w*|reboot\w*|fail ?over\w*|drain\w*|disabl\w*|turn\w* off|switch\w* off|"
+                       r"pause\w*|block\w*|throttl\w*|put\w* back|set\w* .{0,40}\bback\b|return\w* to|go\w* back|downgrad\w*|pin\w* .{0,30}\b(previous|old|last good)\b|"
+                       r"re-?enabl\w*|add\w* (capacity|replicas|nodes|headroom))", re.I)  # report 8: a repair that says what was done, not "fix"
 REMEDY = re.compile(r"\b(fix\w*|hotfix\w*|revert\w*|roll ?back\w*|restor\w*|mitigat\w*|workaround|undo\w*|recover\w*|patch\w*|"
                     r"(rais|increas|lift|shorten|reduc|lower)\w* .{0,40}\b(after|because of|due to)\b)", re.I)
 
