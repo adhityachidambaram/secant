@@ -37,7 +37,8 @@ def look(case: Case) -> tuple[Finding, list[str]]:
         sid, at = f"service:{r.node}", _clock(r.since) if r.since is not None else fired
         facts = [f"{', '.join(r.out[:3])} left the usual range"] * bool(r.out) + [r.move.text] * bool(r.out or r.rise) + _held(grew, r.node) + _heard(said, r.node) + _seen(ways, r.node)
         what = "; ".join(facts) or "its readings are as usual"
-        case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, log_lines=_heard(said, r.node), requests=_seen(ways, r.node), since=at)), family="telemetry",
+        case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, log_lines=_heard(said, r.node), requests=_seen(ways, r.node), since=at,
+                                                                                         first=_first(r, out), own_time=r.since is not None, left=", ".join(r.out[:3]))), family="telemetry",
                                      tests=dict(T1=(SUPPORTS, "happened before the alert"), T10=(SUPPORTS, what)), verdict=verdict or ("PLAUSIBLE" if r is out[0] else "SYMPTOM" if _behind(r, out[0]) else "OPEN"),
                                      explained_by=f"service:{out[0].node}" if verdict is None and r is not out[0] and _behind(r, out[0]) else None, strong=0, support=2)
     for r in out[:LISTED]:
@@ -213,6 +214,11 @@ def _own_errors(case: Case, node: str, started: float) -> list[str]:
 
 def listed_changes(cs: list[dict]) -> str:
     return "; ".join(f"the change {c['id']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in cs)
+
+
+def _first(r: Reading, out: list[Reading]) -> bool:
+    """Report 7: "first to leave its usual range" only for a node with a reading out of range, at a time of its own, before every other listed node."""
+    return bool(r.out) and r.since is not None and all(o is r or (o.since is not None and o.since > r.since) for o in out[:LISTED])
 
 
 def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:

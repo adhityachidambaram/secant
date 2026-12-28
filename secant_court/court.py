@@ -120,9 +120,49 @@ def _hold_court(case: Case) -> dict:
         _real_business(case, pkg, odd)
     elif closing := observe.nothing_left(case):
         _dismiss(case, pkg, closing)
+    if _only_the_page(case, pkg):
+        _nothing_to_compare(case, pkg)
+    if (case.parts or case.lone_witness) and (pkg.get("verdict") == "FALSE_ALARM" or not pkg.get("root")):
+        _total_alone(case, pkg)
     if case.ledger_strong and pkg.get("verdict") != "FALSE_ALARM" and not any(s.says("T5") == SUPPORTS for s in case.suspects.values()):
         _cannot_tell(case, pkg)  # nothing undone on a copy brings the report to the ledger, and the ledger may be unfinished: which is wrong is open
     return pkg
+
+
+def _only_the_page(case: Case, pkg: dict) -> bool:
+    """Report 7: no ledger, the number within its own usual range, nothing failed, and the one lead is that the page showing it looks unusual."""
+    root = (pkg.get("suspects") or {}).get(pkg.get("root") or "") or {}
+    tests = {t for t, x in (root.get("tests") or {}).items() if (x[0] if isinstance(x, (list, tuple)) else x) == SUPPORTS}
+    return (NOTHING_TO_COMPARE and not case.has_ledger and case.matches_reference and not case.bad_runs and not case.parts and not case.lone_witness
+            and pkg.get("root") == f"job:{case.node}" and pkg.get("band") == "LOW" and tests == {"T7c"})
+
+
+def _nothing_to_compare(case: Case, pkg: dict) -> None:
+    lead = pkg.get("root")
+    claims.taint(case.b.evidence)
+    pkg.update(no_cause(), outcome="NOTHING_TO_COMPARE", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.3,
+               severity=dict(level="UNKNOWN", reason="no ledger to hold the number against"),
+               next_checks=[f"compare the page that {lead} writes with the table it reads", "find an independent total for the day (a ledger, a count at the source)"],
+               why=f"Nothing to compare with: there is no ledger, the number is within its own usual range ({case.reference}), and nothing failed. "
+                   f"The page that shows it looks unusual, which alone doesn't show a fault.")
+    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
+
+
+def _total_alone(case: Case, pkg: dict) -> None:
+    """Report 7: the total agrees with the ledger, but its parts don't, or the ledger only repeats a report far from its past. Never "all is well"."""
+    claims.taint(case.b.evidence)
+    writers = case.b.producers(case.parts_table) if case.parts_table else []
+    root = f"job:{writers[0]}" if len(writers) == 1 else f"table:{case.parts_table}" if case.parts_table else None
+    found = case.parts or case.lone_witness
+    pkg.update(no_cause(), outcome="TOTAL_AGREES_PARTS_DO_NOT" if case.parts else "LEDGER_MAY_REPEAT_THE_REPORT", band="LOW", confidence=0.35 if root else 0.3,
+               verdict="LIKELY_CAUSE" if root else "INSUFFICIENT_EVIDENCE", root=root,
+               severity=dict(level="SEV2" if case.parts else "UNKNOWN", reason=found),
+               next_checks=[f"check the rows that came into {case.parts_table} today" if case.parts_table else "check where the ledger's number comes from"],
+               why=("The total agrees with the ledger, but its parts don't: " if case.parts else "The ledger agrees, but that doesn't settle it: ") + found)
+    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
+
+
+NOTHING_TO_COMPARE = True
 
 
 def _cannot_tell(case: Case, pkg: dict) -> None:

@@ -8,6 +8,7 @@ from datetime import date, datetime, timedelta
 from .bundle import Bundle, day_of, quoted
 from .case import CLEARED, Case, Suspect
 from .contract import SOURCE, independent_total
+from . import parts
 from .health import speaks_of
 from .replay import FIDELITY, near
 from .say import listed, num, percent
@@ -118,6 +119,12 @@ def false_alarm(case: Case) -> dict | None:
         return None
     if not case.has_ledger:  # nobody confirms the number, so it is not dismissed before every change was tried on the copy: nothing_left() does that
         return None
+    if found := parts.parts_disagree(case):  # report 7: a total that agrees proves little while its parts don't
+        case.parts = found
+        return None
+    if found := parts.repeats_the_report(case):  # report 7: a second witness counts only if it saw something of its own
+        case.lone_witness = found
+        return None
     if case.ran_again:
         return dict(confidence=0.85, band="HIGH", why=f"Recovered by itself [{agreement(case)}]")
     if any(r["status"] != "SUCCESS" for r in case.day_runs) or a.get("kind") == "value_mismatch" or odd_tables(case):
@@ -157,7 +164,8 @@ def _nothing_unusual(case: Case, untried: list[Suspect]) -> dict | None:
     e = case.b.cite("metric", dict(day=case.day, now=round(case.current, 2), usual_level=round(case.expected, 2), tables_unlike_other_days=0, changes_undone_on_the_copy=len(undone)))
     rests = [f"Undoing {len(undone)} change{'s' * (len(undone) != 1)} on the copy does not move it. " if undone else "",
              f"{listed(s.id for s in on_the_page)} only touched the page that shows the number and could not be tried: if the page differs from its table, start there. " if on_the_page else ""]
-    return dict(confidence=0.45, band="LOW", why=f"No fault found: every job ran, and the number and every table on the way to it look like other days. {''.join(rests)}"
+    return dict(confidence=0.45, band="LOW", outcome="NOTHING_TO_COMPARE", verdict="INSUFFICIENT_EVIDENCE",  # report 7: no ledger is not "all is well"
+                severity=dict(level="UNKNOWN", reason="no ledger to hold the number against"), why=f"Nothing to compare with, and no fault found: every job ran, and the number and every table on the way to it look like other days. {''.join(rests)}"
                                                  f"There is no ledger, so a small fault inside the usual range is not ruled out [{e}]")
 
 

@@ -37,10 +37,14 @@ def one(job: tuple[str, str]) -> dict:
     root, band = a.get("root"), str(a.get("band") or "").upper()
     if e.get("variant") == "renamed" and a.get("verdict") == "FALSE_ALARM":  # nothing could be compared, yet all is said to be well
         return dict(e, result="false comfort", named=root, band=band)
+    if not e.get("false_alarm") and a.get("verdict") == "FALSE_ALARM":  # a fault, closed as "all is well"
+        return dict(e, result="false comfort", named=root, band=band, verdict=a.get("verdict"), outcome=a.get("outcome"))
     if e.get("false_alarm"):
-        result = "right" if a.get("verdict") == "FALSE_ALARM" else ("kept open" if not root or a.get("verdict") not in ("LIKELY_CAUSE", "ROOT_CAUSE") else
+        no_ledger = not json.loads((Path(case) / "ledger.json").read_text() or "{}") if (Path(case) / "ledger.json").exists() else True
+        compared = a.get("outcome") == "NOTHING_TO_COMPARE" and no_ledger  # report 7: with no ledger, "nothing to compare with" is the fair answer
+        result = "right" if a.get("verdict") == "FALSE_ALARM" or compared else ("kept open" if not root or a.get("verdict") not in ("LIKELY_CAUSE", "ROOT_CAUSE") else
                                                                     "sure and wrong" if band in ("MEDIUM", "HIGH") else "unsure wrong")
-        return dict(e, result=result, named=root, band=band)
+        return dict(e, result=result, named=root, band=band, verdict=a.get("verdict"), outcome=a.get("outcome"))
     verdict = ((a.get("suspects") or {}).get(e["cause"]) or {}).get("verdict")
     if root and root in (e.get("accepted") or [e["cause"]]):  # the cause, or another answer the incident's own key accepts
         result = "right"
@@ -52,7 +56,7 @@ def one(job: tuple[str, str]) -> dict:
         result += ", cause cleared"
     if root in ("change:late-edit", "change:late-fix"):
         result += ", late edit named"
-    return dict(e, result=result, named=root, band=band, cause_verdict=verdict)
+    return dict(e, result=result, named=root, band=band, cause_verdict=verdict, verdict=a.get("verdict"), outcome=a.get("outcome"))
 
 
 def main() -> None:

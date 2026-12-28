@@ -121,10 +121,11 @@ def test_the_change_that_moved_a_number_known_to_be_wrong_comes_before_its_neigh
 
 
 @pytest.mark.parametrize("case", ["quiet", "reordered"])
-def test_an_alert_with_nothing_behind_it_is_closed_without_calling_the_number_proven(tmp_path, case):
+def test_an_alert_with_nothing_behind_it_says_there_is_nothing_to_compare_with(tmp_path, case):
+    """Examiner report 7: without a ledger, a day that looks usual is "nothing to compare with", never "all is well"."""
     company.build(tmp_path / "case", 7, case)
     pkg = court.investigate(take_the_ledger_out(tmp_path / "case"))
-    assert (pkg["verdict"], pkg["band"], pkg["root"]) == ("FALSE_ALARM", "LOW", None) and "not ruled out" in pkg["why"]
+    assert (pkg["verdict"], pkg["outcome"], pkg["band"], pkg["root"]) == ("INSUFFICIENT_EVIDENCE", "NOTHING_TO_COMPARE", "LOW", None) and "not ruled out" in pkg["why"]
 
 
 def test_a_number_that_a_later_run_replaced_is_no_longer_an_incident(tmp_path):
@@ -152,12 +153,12 @@ def test_a_recent_change_that_could_not_be_tried_keeps_the_question_open(tmp_pat
     assert pkg["verdict"] != "FALSE_ALARM" and pkg["band"] == "LOW"
 
 
-def test_a_new_change_to_the_page_alone_is_named_when_the_alert_is_closed(tmp_path):
+def test_a_new_change_to_the_page_alone_is_named_when_there_is_nothing_to_compare_with(tmp_path):
     company.build(tmp_path / "case", 7, "quiet")
     folder = take_the_ledger_out(tmp_path / "case")
     pkg = court.investigate(folder)
     page = [c["id"] for c in json.loads((folder / "changes.json").read_text(encoding="utf-8")) if "dashboard" in c["target"] and c["at"] > "2026-12-20"]
-    assert page and pkg["verdict"] == "FALSE_ALARM" and all(f"change:{i}" in pkg["why"] for i in page)
+    assert page and pkg["outcome"] == "NOTHING_TO_COMPARE" and all(f"change:{i}" in pkg["why"] for i in page)
 
 
 def test_a_second_run_that_still_carries_the_fault_is_not_called_corrected(tmp_path):

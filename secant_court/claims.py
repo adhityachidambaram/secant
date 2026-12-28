@@ -111,8 +111,20 @@ def _the_cause(pkg: dict) -> list[dict]:
     else:
         frames = [_frame("root_cause", e, f"Jobs that use {{called}}: {{used_by}}, of which {{stopped}} stopped the same way. It {says}.", "called", "used_by", "stopped")
                   for e in _records(pkg, "census") if e["detail"]["shared"] == root]
-        frames += [_frame("root_cause", e, f"{{node}} was the first to leave its usual range, at {{since}}. It {says}.", "node", "since") for e in _records(pkg, "telemetry") if e["detail"]["node"] == name]
+        frames += [_place_frame(e, says) for e in _records(pkg, "telemetry") if e["detail"]["node"] == name]
     return frames[:1]
+
+
+def _place_frame(e: dict, says: str) -> dict:
+    """Report 7: say only what the reading shows. First, with its own time, only when no other listed place left its range as early."""
+    d = e["detail"]
+    if d.get("first", True) and d.get("measures") and d.get("own_time", True):
+        return _frame("root_cause", e, f"{{node}} was the first to leave its usual range, at {{since}}. It {says}.", "node", "since")
+    if d.get("measures") and d.get("own_time", True):
+        return _frame("root_cause", e, f"{{node}} left its usual range at {{since}} ({{left}}), though another place did so as early or earlier. It {says}.", "node", "since", "left")
+    if d.get("measures"):
+        return _frame("root_cause", e, f"{{node}} is out of its usual range ({{left}}); when it began isn't shown. It {says}.", "node", "left")
+    return _frame("root_cause", e, f"{{node}} is the likeliest place, though none of its readings left the usual range: {{strongest}}. It {says}.", "node", "strongest")
 
 
 def _job_frame(e: dict, says: str) -> dict:
