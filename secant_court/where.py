@@ -239,6 +239,7 @@ def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[
 
 RIVAL_UPGRADE = True
 SILENT_RIVAL = True
+VALUE_YIELDS = True
 RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a rival; a runtime's fault can wait for the right request
 LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
 AFTER_ONSET = True
@@ -262,6 +263,9 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
         if len(echo) == 1:  # report 5: a particular value the change brought in, repeated by the errors, outweighs any title
             c, v = echo[0]
             if RIVAL_UPGRADE and any(r is not c for r in broad):  # review R1: the rival comes first, for a value too
+                return None, ""
+            fits = [o for f, o in scored if f == 2 and o is not c and onset - 2 * 3600 <= seconds(str(o["at"])) <= onset + AFTER_SKEW]
+            if VALUE_YIELDS and fits:  # review S1: a value never beats another change near the trouble that could do it: both are listed
                 return None, ""
             return c, f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
         if not kinds:

@@ -111,11 +111,24 @@ def echoed(change: dict, errors: list[str]) -> str | None:
     quoted = {q.strip().lower() for q in _QUOTED.findall(new)}
     was = {w.lower() for w in _TOKEN.findall(old)}
     brought = [w for w in dict.fromkeys(_TOKEN.findall(new)) if w.lower() not in was and w.lower() not in _COMMON and len(w.strip()) >= 2 and _particular(w, quoted)]
-    text = "\n".join(errors).lower()
+    lines = [e.lower() for e in errors]
+    named = {k for k in re.split(r"\s+", keys(change).lower()) if len(k) >= 3}
     for w in brought:
-        if re.search(rf"(?<![\w.]){re.escape(w.strip().lower())}(?![\w])", text):
-            return w.strip()
+        here = rf"(?<![\w.]){re.escape(w.strip().lower())}(?![\w])"
+        found = [line for line in lines if re.search(here, line)]
+        if not found:
+            continue
+        if _BARE_NUMBER.match(w.strip()):  # review S1: 500, 30 or 100 stand in many error lines by chance
+            if all(re.search(_STATUS + here, line) for line in found):
+                continue  # a status code, never a setting's value
+            if not any(named and all(k in line for k in named) for line in found):
+                continue  # the line must also name the setting the number belongs to
+        return w.strip()
     return None
+
+
+_BARE_NUMBER = re.compile(r"^\d+(?:\.\d+)?\s*(?:ms|s|m|h|mb|gb|kb|%)?$", re.I)
+_STATUS = r"\b(status|http|code|answered|returned|replied|error)\W{0,3}"
 
 
 def fit(change: dict, kinds: set[str]) -> int | None:

@@ -8,9 +8,10 @@ too, so its agreement doesn't settle that the number is right. The same rows hel
 """
 from __future__ import annotations
 
+import re
 import statistics
 
-from .bundle import day_of, quoted
+from .bundle import day_of, is_number, quoted
 from .say import num, percent
 
 PARTS = True
@@ -64,6 +65,9 @@ def parts_disagree(case) -> str | None:
         always = set.intersection(*(set(days[d]) for d in past))
         if gone := sorted(always - set(today)):
             found.append(f"{table}.{column} has no rows for {', '.join(gone)} today, though {'it' if len(gone) == 1 else 'each'} had rows on every one of the last {len(past)} days")
+            if made_up := _made_up(case, table, column, gone, past):  # review S2: proof of a fault, not an honest day: another part grew by about as much
+                case.parts_hard = True
+                found.append(made_up)
         whole = sum(v for _, v in today.values()) or 0.0
         for part in sorted(always & set(today)) if len(past) >= _SHARE_DAYS else ():  # a share's usual spread needs a week of days to be known
             shares = [days[d][part][1] / (sum(v for _, v in days[d].values()) or 1) for d in past]
@@ -75,6 +79,34 @@ def parts_disagree(case) -> str | None:
         return None
     case.parts_table = next(t for t in _inputs(case) if any(f.startswith(t + ".") or f" in {t}." in f for f in found))
     return "; ".join(found[:3])
+
+
+def _made_up(case, table: str, column: str, gone: list[str], past: list[str]) -> str | None:
+    """A part gone, and another part above anything it had before by at least half of what the gone part usually held, in some amount of the
+    table: the total was kept by a second fault. A country that honestly sold nothing leaves the others as they were."""
+    b, day = case.b, case.day
+    at = b.day_column(table, day)
+    summed = {m.lower() for q in b.sql.values() for m in re.findall(r"SUM\(\s*(?:\w+\.)?(\w+)", str(q), re.I)}  # the amounts the queries add up
+    numbers = [n for n, t in b.columns(table) if is_number(t) and n != at]
+    for number in [n for n in numbers if n.lower() in summed] or numbers:
+        with b.con() as c:
+            rows = c.execute(f"SELECT {day_of(at)}, CAST({quoted(column)} AS VARCHAR), SUM(CAST({quoted(number)} AS DOUBLE)) FROM {quoted(table)} "
+                             f"WHERE {day_of(at)} <= ? GROUP BY 1, 2", [day]).fetchall()
+        sums: dict[str, dict[str, float]] = {}
+        for d, part, total in rows:
+            sums.setdefault(str(part), {})[str(d)] = float(total or 0)
+        for part in sums:  # each part measured against the parts that are neither gone nor itself, so a growing column and the gone part's absence cancel out
+            if part in gone or day not in sums[part]:
+                continue
+            rest = [o for o in sums if o not in gone and o != part]
+            base = lambda d: sum(sums[o].get(d, 0.0) for o in rest) or 1.0
+            mine = [sums[part].get(d, 0.0) / base(d) for d in past]
+            missing = statistics.median([sum(sums.get(g, {}).get(d, 0.0) for g in gone) / base(d) for d in past])
+            now = sums[part][day] / base(day)
+            if rest and missing > 0.02 and now > max(mine) and now - statistics.median(mine) >= 0.5 * missing:
+                return (f"and {part} holds {num(sums[part][day])} of {number} today, {now / (statistics.median(mine) or 1):.1f} times its usual size beside the others: "
+                        f"about what {', '.join(gone)} would have added")
+    return None
 
 
 def repeats_the_report(case) -> str | None:
@@ -92,7 +124,7 @@ def repeats_the_report(case) -> str | None:
     said = (f"the report's {num(case.current)} is {case.current / usual:.1f} times its usual {num(usual)}, and the ledger shows the same; "
             f"a ledger built from the same rows would agree too, so its agreement doesn't show the number is right")
     if twice := _held_twice(case):
-        case.parts_table = twice[0]
+        case.parts_table, case.parts_hard = twice[0], True
         said += f". {twice[1]}"
     return said
 

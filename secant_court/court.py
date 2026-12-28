@@ -124,8 +124,9 @@ def _hold_court(case: Case) -> dict:
         _nothing_behind_the_alert(case, pkg)
     if _only_the_page(case, pkg):
         _nothing_to_compare(case, pkg)
-    if (case.parts or case.lone_witness) and (pkg.get("verdict") == "FALSE_ALARM" or not pkg.get("root")):
-        _total_alone(case, pkg)
+    proved = any(x.says("T5") == SUPPORTS for x in case.suspects.values()) or bool(case.bad_runs)
+    if (case.parts or case.lone_witness) and (pkg.get("verdict") == "FALSE_ALARM" or not pkg.get("root") or not proved):
+        _total_alone(case, pkg)  # review S2: a doubt from the parts alone names nothing; only proof (rows twice, a part made up) names the table
     if case.ledger_strong and pkg.get("verdict") != "FALSE_ALARM" and not any(s.says("T5") == SUPPORTS for s in case.suspects.values()):
         _cannot_tell(case, pkg)  # nothing undone on a copy brings the report to the ledger, and the ledger may be unfinished: which is wrong is open
     return pkg
@@ -173,15 +174,16 @@ def _nothing_to_compare(case: Case, pkg: dict) -> None:
 def _total_alone(case: Case, pkg: dict) -> None:
     """Report 7: the total agrees with the ledger, but its parts don't, or the ledger only repeats a report far from its past. Never "all is well"."""
     claims.taint(case.b.evidence)
-    writers = case.b.producers(case.parts_table) if case.parts_table else []
-    root = f"job:{writers[0]}" if len(writers) == 1 else f"table:{case.parts_table}" if case.parts_table else None
+    writers = case.b.producers(case.parts_table) if case.parts_table and case.parts_hard else []
+    root = (f"job:{writers[0]}" if len(writers) == 1 else f"table:{case.parts_table}") if case.parts_table and case.parts_hard else None
     found = case.parts or case.lone_witness
     pkg.update(no_cause(), outcome="TOTAL_AGREES_PARTS_DO_NOT" if case.parts else "LEDGER_MAY_REPEAT_THE_REPORT", band="LOW", confidence=0.35 if root else 0.3,
                verdict="LIKELY_CAUSE" if root else "INSUFFICIENT_EVIDENCE", root=root,
-               severity=dict(level="SEV2" if case.parts else "UNKNOWN", reason=found),
+               severity=dict(level="SEV2" if root else "UNKNOWN", reason=found),
                next_checks=[_check(f"Check the rows that came into {case.parts_table} today." if case.parts_table else "Check where the ledger's number comes from.",
                                    "the fault is found there", "the report may be right after all")],
-               why=("The total agrees with the ledger, but its parts don't: " if case.parts else "The ledger agrees, but that doesn't settle it: ") + found)
+               why=(("The total agrees with the ledger, but its parts don't: " if case.parts else "The ledger agrees, but that doesn't settle it: ") + found
+                    + ("" if root else ". That can be an honest day; nothing here shows a fault, so I can't confirm the number either way")))
     pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
 
 
