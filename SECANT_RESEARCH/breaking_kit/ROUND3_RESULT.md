@@ -144,3 +144,25 @@ Shaping set: make_thin.py on round 4's cases (seen), 110 cases at 50, 25 and 10 
 | A thin-evidence lead: failures that begin at one service, named at LOW | 84 | 80 | 58 | 2 |
 - At 10 percent a recording keeps about 5 reading times and 3 to 6 requests, too few to compare with healthy times, and most misses are slow faults with no failure to count.
 - Both ideas gained little and added a sure-and-wrong answer, so both were taken out. The low end stays where it is; what would raise it is a source that still speaks when thin (for example error counts kept by the service itself).
+
+# Round 6 (report 9, review S1 and S2, on team main f62ff8f)
+
+## Fresh outage test: round 8 recordings (47, seeds 30901 to 30903; healthy bases 40001 to 40011; 1,260 cases; opened once, after every change)
+The recordings themselves stay on the builder's machine (round8/ in the working copy); the per-case results are in round8_results/.
+| | Main | Round 4 with the crash fix | Round 5 | Round 6 |
+|---|--:|--:|--:|--:|
+| All right | 111 | 1,054 | 1,116 | **1,116** |
+| Sure and wrong | 3 | 45 | 5 | **0** |
+| Guilty change named when a harmless change is 5 minutes nearer (two_near) | 0 | 0 | 0 | **35** |
+| Harmless change with everyday words in its value: right (sure and wrong) | 0 (0) | 4 (17) | 17 (5) | 17 (0) |
+| Two outages at once, every cause mentioned, of 54 | 0 | 45 | 45 | 45 |
+- No group is worse in round 6 than in any other version.
+
+## Fresh warehouse test (bench.suite seed 9637, made after S2)
+| | Main | Round 5 | Round 5b and round 6 |
+|---|--:|--:|--:|
+| Honest unusual days blamed on a job, of 48 | 0 | 22 | 0 |
+| Two faults that cancel in the total, found, of 12 | 0 | 12 | 12 |
+| Ledger from the same rows, not called fine, of 12 | 0 | 12 | 12 |
+
+## Healthy days with one piece of evidence missing or broken (make_h25.py, 96 cases): every version the same; no job blamed at MEDIUM.
