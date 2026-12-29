@@ -28,6 +28,19 @@ Team **Goofygenhacks**, IITM FedEx SMART Center Hackathon, Shaastra 2027
 
 Use this directory as the project root. The reports in `level2/` were regenerated with the current engine. Run `python -m bench.submission` to check local review links, the engine identifier, the submission files and the integrity of all 20 reports. See the [judging walkthrough](docs/judging.md).
 
+### Submission deliverables
+
+| # | Deliverable | Location |
+|---|---|---|
+| 1 | Presentation | [docs/secant_slides.pdf](docs/secant_slides.pdf) · [docs/secant_slides.pptx](docs/secant_slides.pptx) |
+| 2 | Source Code | [github.com/adhityachidambaram/secant](https://github.com/adhityachidambaram/secant) |
+| 3 | README | [README.md](README.md) · [docs/setup.md](docs/setup.md) |
+| 4 | Demonstration Video | [Live demo video](https://drive.google.com/file/d/11E_2nritDPhpfJhc_z0GwZ5xOKQJUkxT/view/) · [docs/secant_demo.mp4](docs/secant_demo.mp4) |
+| 5 | Sample Incident Inputs | [level2/inputs/](level2/inputs/) |
+| 6 | Generated Outputs | [level2/reports/](level2/reports/) · [level2/index.html](level2/index.html) |
+| 7 | Technical Design Document | [docs/design_document.pdf](docs/design_document.pdf) · [docs/design_document.md](docs/design_document.md) |
+| 8 | Usage Declaration | [docs/usage_declaration.md](docs/usage_declaration.md) |
+
 [Submission guide](level2/README.md) · [Measured results](level2/results.json) · [Approval schema](level2/approval.schema.json)
 
 After extraction, open `level2/index.html` to inspect all 20 reports. Run the following from the repository root after installing the dependencies.
