@@ -31,3 +31,9 @@ python -m agent.review --package runs/judge-sql/approval_package.json
 ## Independent evaluation
 
 Keep the expected answer outside the incident folder. Vary identifiers and evidence independently. Test conflicting signals and legitimate edits alongside a fault. Record first candidate, confirmed cause, unsupported assertions, abstentions, replay outcome and any blocked approvals separately. A generated scenario from a familiar generator is weaker evidence than a new independent failure.
+
+## Follow-up evaluation
+
+The archived 34-case external development set produced 33 readable cases and one refusal after the mixed telemetry and report changes. The previous revision read 31. The two additional cases remained inconclusive. The grader still credited six correct answers and recorded three incorrect causes and one healthy case blamed. No held-out accuracy is claimed.
+
+The independent reference option is tested on controlled fixtures. No independently validated reference was supplied for the inconclusive unit conversion. Its recovery remains unverified. See the [recovery instructions](../level2/README.md#checking-an-independent-recovery-export).

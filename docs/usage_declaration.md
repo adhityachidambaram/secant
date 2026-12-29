@@ -1,14 +1,14 @@
 # Level 2 usage declaration
 
-The [20-case run](../level2/results.json) used engine `33d898408740ae24`, Python 3.13.5 and DuckDB 1.5.6. The command launched a fresh Python process for each case and left the external model credential unset. Gemini 2.5 Flash was the configured option. The run used deterministic investigation, no external model or service, zero model calls and zero tokens. Model names in usage.json describe configuration.
+The [20-case run](../level2/results.json) used engine `f835cdcd4e8cbb78`, Python 3.13.5 and DuckDB 1.5.6. The command launched a fresh Python process for each case and left the external model credential unset. Gemini 2.5 Flash was the configured option. The run used deterministic investigation, no external model or service, zero model calls and zero tokens. Model names in usage.json describe configuration.
 
 | Measurement | Recorded value |
 |---|---:|
-| Total investigation time across 20 cases | 26.96 s |
-| Median investigation time | 1.08 s |
-| Slowest investigation | 2.91 s |
-| Aggregate process CPU time | 19.89 s |
-| Highest process peak resident memory | 142.51 MiB |
+| Total investigation time across 20 cases | 22.27 s |
+| Median investigation time | 1.04 s |
+| Slowest investigation | 1.93 s |
+| Aggregate process CPU time | 16.74 s |
+| Highest process peak resident memory | 139.66 MiB |
 | Agent tool calls | 92 |
 | Court tool calls | 1036 |
 

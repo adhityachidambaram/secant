@@ -71,3 +71,19 @@ python -m secant_court.verify --package level2/paired/bad_edit+legit_edit/report
 ```
 
 A failed or inconclusive verification exits nonzero. Each report folder contains approval_package.json, approval_package.html, reasoning_trace.json, evidence_store.json and usage.json. The JSON schema documents the package. The impact field reports the signed discrepancy only with an independent ledger. Processor time and peak process memory appear separately from elapsed investigation time.
+
+## Checking an independent recovery export
+
+Use the CLI after an operator has made a separately authorised change. Supply the original reviewed package and a fresh read-only evidence folder. For a planned table check, an operator can supply an independently validated export of the expected state from the same business day.
+
+```sh
+python -m secant_court.verify --package runs/review/approval_package.json --after exports/after --reference exports/independent
+```
+
+The optional reference must come from a trusted independent process. A copy of the after export is invalid evidence. The verifier rejects the same file but cannot establish provenance for a separate copy. Record the source, business day and reviewer outside the investigated system. Use the same column order and types for both exports.
+
+For planned table checks the verifier compares every row, retaining duplicates and nulls. Input order does not matter. Missing snapshots, mismatched business days, incompatible columns or empty day partitions leave the check inconclusive. A known failed check still blocks recovery. A reference cannot override failed totals, SQL checks, run failures or historical drift. Without a reference the original statistical checks still apply. This command does not execute remediation, lift an approval block or modify the evidence.
+
+## Previously unfamiliar evidence
+
+Timestamped telemetry can mix service readings with numeric thresholds, ratios and rate limits. A report containing a single ISO calendar date and UTC event times may identify changes or ticket references. Ticket identifiers are observations only. Undated or conflicting accounts need a timestamped export before they can be placed on the timeline.

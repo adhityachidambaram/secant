@@ -8,10 +8,11 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Callable
+from contextlib import nullcontext
 from pathlib import Path
 
 from . import health
-from .bundle import Bundle
+from .bundle import Bundle, day_of, quoted
 from .edits import undo_edit
 from .repair import RESTORED
 from .replay import near
@@ -75,12 +76,45 @@ def plan_checks(b: Bundle, pkg: dict) -> list[dict]:
     return checks
 
 
-def verify(after: str | Path, checks: list[dict]) -> dict:
+def _compare_rows(b: Bundle, reference: Bundle, check: dict) -> tuple[str, str]:
+    """Compare whole row multisets for the same day, preserving duplicates and nulls."""
+    day = check["day"]
+    if (b.path / "snapshot.duckdb").samefile(reference.path / "snapshot.duckdb"):
+        return CANNOT_TELL, "The reference must be a separate export."
+    for table in check["tables"]:
+        if table not in b.tables() or table not in reference.tables():
+            return CANNOT_TELL, f"Missing table {table} in one export."
+        column = b.day_column(table, day)
+        if not column or column != reference.day_column(table, day) or b.columns(table) != reference.columns(table):
+            return CANNOT_TELL, f"Cannot align columns of {table}."
+        sql = f"SELECT * FROM {quoted(table)} WHERE {day_of(column)} = ? ORDER BY ALL"
+        with b.con() as left, reference.con() as right:
+            left.execute(sql, [day])
+            right.execute(sql, [day])
+            count = 0
+            while True:
+                a, z = left.fetchmany(1024), right.fetchmany(1024)
+                if a != z:
+                    return FAIL, f"Rows of {table} differ from the independent export."
+                if not a:
+                    break
+                count += len(a)
+            if not count:
+                return CANNOT_TELL, f"No rows for {table} on the specified day."
+    return PASS, "All checked rows match the operator-supplied reference export."
+
+
+def verify(after: str | Path, checks: list[dict], *, reference: str | Path | None = None) -> dict:
     """Run the planned checks on the export taken after the fix."""
-    with Bundle(after) as b:
+    with Bundle(after) as b, (Bundle(reference) if reference else nullcontext()) as ref:
         results = []
         for check in checks:
             result, why = _CHECKS[check["id"].split(":")[0]](b, check)
+            if check["id"] == "tables" and ref is not None and result != FAIL:
+                if not b.has_snapshot or not ref.has_snapshot or ref.alert["day"] != check["day"] or b.alert["day"] != check["day"]:
+                    result, why = CANNOT_TELL, "Both snapshots must cover the planned business day."
+                else:
+                    result, why = _compare_rows(b, ref, check)
             results.append(dict(id=check["id"], what=check["what"], result=result, why=why))
     failed = [r["id"] for r in results if r["result"] == FAIL]
     decided = next((r["result"] for r in results if r["id"] == "total"), CANNOT_TELL)
@@ -96,7 +130,7 @@ def _total(b: Bundle, c: dict) -> tuple[str, str]:
     value = _published(b, c["tables"], c["day"])
     if value is None:
         return CANNOT_TELL, "the export holds no number for the day"
-    return PASS if near(value, c["value"], c.get("within") or SHARE) else FAIL, f"the report now shows {num(value)}"
+    return PASS if near(value, c["value"], c.get("within", SHARE)) else FAIL, f"the report now shows {num(value)}"
 
 
 def _runs(b: Bundle, c: dict) -> tuple[str, str]:
@@ -148,12 +182,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--package", type=Path, required=True, help="the approval package, or the Court's own package, with the planned checks")
     ap.add_argument("--after", type=Path, required=True, help="an evidence folder exported after the fix")
+    ap.add_argument("--reference", type=Path, help="Optional independently validated same-day evidence folder for row comparison")
     a = ap.parse_args()
     package = json.loads(a.package.read_text(encoding="utf-8"))
     checks = (package.get("court") or package).get("verification") or []
     if not checks:
         raise SystemExit("the package holds no planned checks")
-    report = verify(a.after, checks)
+    report = verify(a.after, checks, reference=a.reference)
     print(json.dumps(report, indent=2))
     raise SystemExit(0 if report["status"] == FIXED else 1)
 

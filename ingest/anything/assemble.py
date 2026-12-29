@@ -207,7 +207,7 @@ class _Reading:
         if self.found.samples and not moments:
             moments.append(datetime.fromtimestamp(max(t for t, _, _ in self.found.samples), timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"))
         if not moments:
-            raise NotAnIncident(f"nothing in {self.path.name} says when something happened: no alert, run, log line or change with a time was found")
+            raise NotAnIncident(f"nothing in {self.path.name} says when something happened: no alert, run, log line or change with a time was found. Provide a date and UTC timestamp, including the clock offset if known")
         self.assumed.append("no alert with a time was found; the last recorded moment is taken as the time of the alert")
         return max(moments)
 

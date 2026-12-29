@@ -215,6 +215,8 @@ def report_events(text: str, where: tuple[str, ...]) -> tuple[list[Line], list[C
             continue
         if change := _RELEASE.fullmatch(match[3]):
             releases.append(Commit(change[1], at, change[3][:LONGEST], source="/".join(where)))
+        elif tagged := re.fullmatch(r"([A-Za-z][\w.-]*-\d+):\s+(.+)", match[3]):
+            events.append(Line(at, "INFO", tagged[0][:LONGEST], where=where))
         elif entry := _ENTRY.fullmatch(match[3]):
             line = _from_text(at, entry[2], where)
             line.node = entry[1]

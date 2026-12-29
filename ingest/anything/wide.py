@@ -22,6 +22,9 @@ def samples(rows: list[dict]) -> list[tuple[float, str, float]]:
             continue
         match = _METRIC.fullmatch(re.sub(r"[. -]+", "_", key.strip()))
         if not match:
+            if re.fullmatch(r"[a-zA-Z][\w.-]*_(multiplier|threshold|limit|ratio|rate)", key):
+                columns[key] = key
+                continue
             return []
         service, metric = match.groups()
         columns[key] = service + "_" + metric.lower().replace("_", "")
