@@ -24,7 +24,7 @@ Team **Goofygenhacks**, IITM FedEx SMART Center Hackathon, Shaastra 2027
 
 ## Level 2 evaluation
 
-[Round 10c follow-up and known limitations](docs/round10c/README.md) · [Prior benchmark results](docs/round10c/results.json)
+[Live demo video](https://drive.google.com/file/d/11E_2nritDPhpfJhc_z0GwZ5xOKQJUkxT/view/) · [Round 10c follow-up and known limitations](docs/round10c/README.md) · [Prior benchmark results](docs/round10c/results.json)
 
 Use this directory as the project root. The reports in `level2/` were regenerated with the current engine. Run `python -m bench.submission` to check local review links, the engine identifier, the submission files and the integrity of all 20 reports. See the [judging walkthrough](docs/judging.md).
 
