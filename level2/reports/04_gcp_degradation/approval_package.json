@@ -1,0 +1,690 @@
+{
+  "package_id": "pkg-3a1a7d9b6e81",
+  "bundle_id": "04_gcp_degradation",
+  "generated_at": "2026-12-29T09:33:58.548817Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-9018"
+    ],
+    "failure_class": "04_gcp_service_degradation",
+    "severity": "CRITICAL",
+    "first_affected_component": "pioneer_nimbus_44",
+    "rationale": "Classified as 04_gcp_service_degradation (playbook-vocabulary score 3.14) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 9.3% below the ledger; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 250584.12, expected 276272.4; cargo_delta_90: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted; pioneer_nimbus_44: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted",
+    "root_cause_summary": "Court: the region us-central1: jobs that use it stopped with service errors",
+    "earliest_divergent_node": "cargo_delta_90",
+    "causal_chain": [
+      "service:us-central1",
+      "cargo_delta_90",
+      "aurora_cobalt_83"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'cargo_delta_90'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-7",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads '503 Service Unavailable: backend error in region us-central1, retry budget exhausted'.",
+        "cited_evidence_ids": [
+          "ev-007"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "GCP project quota or slot capacity saturated",
+        "check": "slot_or_quota_saturated",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Regional service degradation or misconfigured endpoint",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 9.3% off the ledger"
+      },
+      "reported_minus_ledger": -25688.28
+    },
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Wait for the region us-central1 to recover. Confirm provider recovery and a successful read from the affected region. Retry only the missed work.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "service:us-central1",
+        "kind": "wait",
+        "action": "Wait for the region us-central1 to recover. Confirm provider recovery and a successful read from the affected region. Retry only the missed work.",
+        "reverse": "Restore the affected partitions from the pre-run snapshot and compare row counts and checksums.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      },
+      {
+        "cause": "service:us-central1",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cargo_delta_90, pioneer_nimbus_44, aurora_pioneer_87, aurora_cobalt_83.",
+        "reverse": "Restore the 2026-12-21 partitions for aurora_cobalt_83, aurora_pioneer_87, pioneer_nimbus_44, cargo_delta_90 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "MEDIUM",
+      "score": 2,
+      "reasons": [
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": {
+      "method": "repaired rows, on the read-only copy",
+      "result": 277439.56,
+      "reference": 276272.4,
+      "gap_closed_pct": 104,
+      "passes": false,
+      "why": "the repaired rows are an estimate"
+    },
+    "risks": [
+      "Planned rebuild scope: aurora_cobalt_83, aurora_pioneer_87 and dashboard:billed_total.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "aurora_cobalt_83, aurora_pioneer_87, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 276,272.40.",
+      "cargo_delta_90 and pioneer_nimbus_44 ran again without an error.",
+      "pioneer_atlas_96 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for aurora_cobalt_83, aurora_pioneer_87, pioneer_nimbus_44, cargo_delta_90 from the pre-change snapshot. Restore the affected partitions from the pre-run snapshot and compare row counts and checksums. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_BEARER": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "aurora_cobalt_83",
+      "metric": "dashboard:billed_total",
+      "reported": 250584.12,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "service:us-central1",
+    "domain": "4 GCP service degradation or misconfiguration",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.992,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 276272.4,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 9.3% below the ledger; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 9.3% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "cargo_delta_90",
+      "aurora_pioneer_87",
+      "aurora_cobalt_83"
+    ],
+    "blast_radius": [
+      "aurora_cobalt_83",
+      "aurora_pioneer_87",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cargo_delta_90",
+      "pioneer_nimbus_44",
+      "aurora_pioneer_87",
+      "aurora_cobalt_83"
+    ],
+    "causes": [
+      "service:us-central1"
+    ],
+    "first_affected": "pioneer_nimbus_44",
+    "attribution": {
+      "status": "OK",
+      "baseline": 250584.12,
+      "with_all_undone": 277439.56,
+      "gap": 25688.28,
+      "contributions": {
+        "service:us-central1": {
+          "amount": 26855.44,
+          "share_of_gap": 104.5
+        }
+      },
+      "residual": -1167.16,
+      "explained_pct": 104.5,
+      "estimated_within_pct": 0.4,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job cargo_delta_90 stopped on 2026-12-21 with: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "ESTIMATED",
+        "text": "With pioneer_atlas_96 as on 2026-12-18 to 2026-12-20, the total would be about 277,439.56 instead of 250,584.12. This is an estimate worked out from other days; nothing on the copy can show the real total; the ledger says 276,272.40. [E11]",
+        "cited": [
+          "E11"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "Jobs that use the region us-central1: 2, of which 2 stopped the same way. It is the root cause. [E10]",
+        "cited": [
+          "E10"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 32,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 10,
+      "tool_calls": 50,
+      "duplicate_queries_skipped": 11,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-9018"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "pioneer_atlas_96"
+      ],
+      "value": 277439.56,
+      "residual": -1167.16,
+      "exact": false,
+      "basis": "estimated",
+      "support": {
+        "pioneer_atlas_96": 1.0
+      },
+      "legitimate": {},
+      "amounts": {
+        "pioneer_atlas_96": -26855.44
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "pioneer_atlas_96",
+          "what": "pioneer_atlas_96 as on 2026-12-18 to 2026-12-20",
+          "total": 277439.56,
+          "basis": "estimated",
+          "within_pct": 0.27,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "pioneer_atlas_96"
+          ],
+          "total": 277439.56,
+          "belief": 0.9997
+        }
+      ]
+    },
+    "uncertainty_bits": 0.0,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 276,272.40.",
+        "day": "2026-12-21",
+        "tables": [
+          "atlas_ember_57"
+        ],
+        "value": 276272.4,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "cargo_delta_90 and pioneer_nimbus_44 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "cargo_delta_90",
+          "pioneer_nimbus_44"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "pioneer_atlas_96 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "pioneer_atlas_96"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "atlas_ember_57"
+        ],
+        "values": {
+          "2026-12-18": 287005.42,
+          "2026-12-19": 298400.05,
+          "2026-12-20": 334996.53
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "service",
+      "id": "us-central1",
+      "summary": "jobs that use it stopped with service errors",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-256": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via summit_vector_34",
+          "T3": "its outputs match healthy days",
+          "T5": "no new-looking rows to remove"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.005,
+        "evidence": "E1",
+        "name": "Depot master refreshed from ERP (commit dae8ee894c, delta_lumen_32)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c2-203": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "CLEARED",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened after the alert",
+          "T2": "on the path via aurora_cobalt_83",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.002,
+        "evidence": "E2",
+        "name": "Dashboard cache ttl 300 -> 600 (commit 14b9d4ba2a, aurora_cobalt_83)",
+        "why": "Ruled out: happened after the alert"
+      },
+      "change:c3-399": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E3",
+        "name": "Release 2.3.1 for fleet metrics (commit 3f78bf62b0, lumen_kite_57)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "job:cargo_delta_90": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cargo_delta_90",
+          "T3": "pioneer_atlas_96: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T8": "with pioneer_atlas_96 as on 2026-12-18 to 2026-12-20, the total moves from 250,584.12 to 277,439.56, give or take 0.37%, 100% of the gap to the ledger 276,272.40"
+        },
+        "summary": "failed: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted",
+        "explained_by": "service:us-central1",
+        "p": 0.019,
+        "evidence": "E4",
+        "name": "Job cargo_delta_90",
+        "why": "A result of the region us-central1, not a cause of its own"
+      },
+      "service:us-central1": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cargo_delta_90",
+          "T3": "pioneer_atlas_96: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way",
+          "T8": "with pioneer_atlas_96 as on 2026-12-18 to 2026-12-20, the total moves from 250,584.12 to 277,439.56, give or take 0.37%, 100% of the gap to the ledger 276,272.40"
+        },
+        "summary": "jobs that use it stopped with service errors",
+        "explained_by": null,
+        "p": 0.992,
+        "evidence": "E5",
+        "name": "The region us-central1",
+        "why": "The cause: with pioneer_atlas_96 as on 2026-12-18 to 2026-12-20, the total moves from 250,584.12 to 277,439.56, give or take 0.37%, 100% of the gap to the ledger 276,272.40"
+      },
+      "job:pioneer_nimbus_44": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "aurora_harbor_51_returns: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted",
+        "explained_by": null,
+        "p": 0.011,
+        "evidence": "E7",
+        "name": "Job pioneer_nimbus_44",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c1-256",
+        "what": "change c1-256: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c3-399",
+        "what": "change c3-399: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:03:00",
+        "kind": "failure",
+        "suspect": "job:pioneer_nimbus_44",
+        "what": "pioneer_nimbus_44 failed: 503 Service Unavailable: backend error in region us-central1, retry budget exhau"
+      },
+      {
+        "at": "2026-12-21T01:12:00",
+        "kind": "failure",
+        "suspect": "job:cargo_delta_90",
+        "what": "cargo_delta_90 failed: 503 Service Unavailable: backend error in region us-central1, retry budget exhau"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-9018 fired on aurora_cobalt_83"
+      },
+      {
+        "at": "2026-12-21T03:05:00",
+        "kind": "change",
+        "suspect": "change:c2-203",
+        "what": "change c2-203: Dashboard cache ttl 300 -> 600"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-256",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "delta_lumen_32",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/delta_lumen_32.yaml",
+          "commit": "dae8ee894c"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-203",
+          "at": "2026-12-21T03:05:00",
+          "kind": "config",
+          "target": "aurora_cobalt_83",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": "config/aurora_cobalt_83.yaml",
+          "commit": "14b9d4ba2a"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-399",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "lumen_kite_57",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/lumen_kite_57.py",
+          "commit": "3f78bf62b0"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "run",
+        "detail": {
+          "job": "cargo_delta_90",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:12:00",
+          "error": "503 Service Unavailable: backend error in region us-central1, retry budget exhausted"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "cargo_delta_90",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:12:00",
+          "error": "503 Service Unavailable: backend error in region us-central1, retry budget exhausted"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "run",
+        "detail": {
+          "job": "pioneer_nimbus_44",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:03:00",
+          "error": "503 Service Unavailable: backend error in region us-central1, retry budget exhausted"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E10",
+        "kind": "census",
+        "detail": {
+          "shared": "service:us-central1",
+          "called": "the region us-central1",
+          "used_by": 2,
+          "stopped": 2,
+          "jobs": [
+            "cargo_delta_90",
+            "pioneer_nimbus_44"
+          ]
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E11",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With pioneer_atlas_96 as on 2026-12-18 to 2026-12-20",
+          "before": 250584.12,
+          "after": 277439.56,
+          "reference": 276272.4,
+          "unexplained": -1167.16,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "08b97f8e1eb22c748e698f10f50e46f803089dc598efd925b4df0e73ed0249da",
+  "plan_hash": "8650819f9f022458efd2736bcba134ec629fab745d2e5f13b4b36168721cb9ac",
+  "initial_signal": {
+    "signal_id": "ALR-9018",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "aurora_cobalt_83",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 250584.12, expected 276272.4; cargo_delta_90: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted; pioneer_nimbus_44: 503 Service Unavailable: backend error in region us-central1, retry budget exhausted",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 2,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: the region us-central1: jobs that use it stopped with service errors; supported by evidence E5, E4, E11, E10.",
+  "tool_calls": {
+    "total": 7,
+    "blocked": 0
+  }
+}

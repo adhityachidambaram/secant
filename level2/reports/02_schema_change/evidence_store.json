@@ -1,0 +1,177 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-29T09:33:52.562719Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "lotus_vector_19",
+      "inspected_nodes": [
+        "lotus_vector_19",
+        "atlas_atlas_76",
+        "kite_delta_65",
+        "nimbus_summit_90",
+        "aurora_cobalt_27",
+        "lumen_ember_69",
+        "onyx_vector_44",
+        "cobalt_pioneer_24",
+        "lumen_lumen_37",
+        "delta_quartz_47",
+        "vector_cargo_22"
+      ],
+      "nodes": [
+        {
+          "id": "lotus_vector_19",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "atlas_atlas_76",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "kite_delta_65",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "nimbus_summit_90",
+          "status": "UNKNOWN",
+          "schema_changed": true
+        },
+        {
+          "id": "aurora_cobalt_27",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_ember_69",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "onyx_vector_44",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_pioneer_24",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_lumen_37",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_quartz_47",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "vector_cargo_22",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "kite_delta_65",
+        "nimbus_summit_90"
+      ],
+      "earliest_divergent_node": "nimbus_summit_90"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"kite_delta_65\", \"nimbus_summit_90\"], \"earliest_divergent_node\": \"nimbus_summit_90\", \"inspected_nodes\": [\"lotus_vector_19\", \"atlas_atlas_76\", \"kite_delta_65\", \"nimbus_summit_90\", \"aurora_cobalt_27\", \"lumen_ember_69\", \"onyx_vector_44\", \"cobalt_pioneer_24\", \"lumen_lumen_37\", \"delta_quartz_47\", \"vector_cargo_22\"], \"nodes\": [{\"id\": \"lotus_vector_19\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"atlas_atlas_76\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"kite_",
+    "sha256": "97a139fa7cb45633a3a69b01ab5dd4ebbf81cf28d0bee6ffe5ac05fa7744e13c"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-29T09:33:52.564248Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "lotus_vector_19",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"lotus_vector_19\", \"metadata\": {}}",
+    "sha256": "77881698f2f4f6b5c2a57aa0910114ea76bbf989965160dbad17e6c2b7eda033"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "fetch_git_diffs",
+    "tool_name": "fetch_git_diffs",
+    "collected_at": "2026-12-29T09:33:52.565071Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "repo": null,
+      "diffs": [
+        {
+          "commit": "7d27421f8f",
+          "component": "nimbus_summit_90",
+          "msg": "Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90",
+          "files": [
+            "contracts/nimbus_summit_90.sql"
+          ],
+          "timestamp": "2026-12-20T22:10:00"
+        },
+        {
+          "commit": "b63961fc03",
+          "component": "quartz_nimbus_46",
+          "msg": "Release 2.3.1 for fleet metrics",
+          "files": [
+            "src/quartz_nimbus_46.py"
+          ],
+          "timestamp": "2026-12-20T23:30:00"
+        },
+        {
+          "commit": "197a8baf68",
+          "component": "lotus_vector_19",
+          "msg": "Dashboard cache ttl 300 -> 600",
+          "files": [
+            "config/lotus_vector_19.yaml"
+          ],
+          "timestamp": "2026-12-21T03:05:00"
+        },
+        {
+          "commit": "3503cbc30a",
+          "component": "delta_quartz_47",
+          "msg": "max_retries 3 -> 5",
+          "files": [
+            "config/delta_quartz_47.yaml"
+          ],
+          "timestamp": "2026-12-20T21:00:00"
+        }
+      ]
+    },
+    "raw_snippet": "{\"diffs\": [{\"commit\": \"7d27421f8f\", \"component\": \"nimbus_summit_90\", \"files\": [\"contracts/nimbus_summit_90.sql\"], \"msg\": \"Renamed column zenith_quartz_75 to zenith_quartz_75_kg in nimbus_summit_90\", \"timestamp\": \"2026-12-20T22:10:00\"}, {\"commit\": \"b63961fc03\", \"component\": \"quartz_nimbus_46\", \"files\": [\"src/quartz_nimbus_46.py\"], \"msg\": \"Release 2.3.1 for fleet metrics\", \"timestamp\": \"2026-12-20T23:30:00\"}, {\"commit\": \"197a8baf68\", \"component\": \"lotus_vector_19\", \"files\": [\"config/lotus_vector_1",
+    "sha256": "1121e6b5a8d29b6767bd9747aabfc2f045ede30566c3b6c9f2ee309948707c60"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-29T09:33:52.566093Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "nimbus_summit_90",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"nimbus_summit_90\", \"metadata\": {}}",
+    "sha256": "d51beb089f759d153d1c2afd5f12504d22dc90624d84305e57f243a86639bdce"
+  }
+}

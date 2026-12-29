@@ -1,0 +1,668 @@
+{
+  "package_id": "pkg-db8d94f48ae2",
+  "bundle_id": "before",
+  "generated_at": "2026-12-29T09:34:45.839979Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-1962"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "harbor_vector_10",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:daily_total'. Measured: the number is 974.4% above the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:daily_total for 2026-12-21: observed 81308.51, expected 7567.88",
+    "root_cause_summary": "Court: change c3-675: Partner feed for drone orders switched on",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:c3-675",
+      "orbit_nimbus_81"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.7,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:daily_total",
+      "day": "2026-12-21",
+      "affected_count": 4,
+      "sla": {
+        "due": "2026-12-21T04:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 04:00; published 974.4% off the ledger"
+      },
+      "reported_minus_ledger": 73740.63
+    },
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Set the odd rows of pioneer_relay_74 aside and ask the sender for a corrected delivery. On the copy, with rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them, the total moves from 81,308.51 to 7,790.85, give or take 1.9%, 100% of the gap to the ledger 7,567.88.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c3-675",
+        "kind": "data correction",
+        "action": "Set the odd rows of pioneer_relay_74 aside and ask the sender for a corrected delivery. On the copy, with rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them, the total moves from 81,308.51 to 7,790.85, give or take 1.9%, 100% of the gap to the ledger 7,567.88.",
+        "reverse": "Put the rows back from the restore point.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      },
+      {
+        "cause": "change:c3-675",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: harbor_vector_10, lumen_aurora_10, delta_relay_42, orbit_nimbus_81.",
+        "reverse": "Restore the 2026-12-21 partitions for orbit_nimbus_81, delta_relay_42, lumen_aurora_10, harbor_vector_10 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "HIGH",
+      "score": 6,
+      "reasons": [
+        "The cause is likely, not proven.",
+        "Rows are moved, so a restore point is needed first.",
+        "4 jobs and reports downstream are rebuilt.",
+        "Another cause is still open, so this may not be the whole fix.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": {
+      "method": "repaired rows, on the read-only copy",
+      "result": 7790.85,
+      "reference": 7567.88,
+      "gap_closed_pct": 100,
+      "passes": false,
+      "why": "the repaired rows are an estimate"
+    },
+    "risks": [
+      "Planned rebuild scope: delta_relay_42, lumen_aurora_10, orbit_nimbus_81 and dashboard:daily_total.",
+      "The cause is likely, not proven.",
+      "Rows are moved, so a restore point is needed first.",
+      "4 jobs and reports downstream are rebuilt.",
+      "Another cause is still open, so this may not be the whole fix.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "delta_relay_42, lumen_aurora_10, orbit_nimbus_81, dashboard:daily_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.05% of the ledger's 7,567.88.",
+      "pioneer_relay_74 and zenith_falcon_78 look like earlier days again.",
+      "The 5 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for orbit_nimbus_81, delta_relay_42, lumen_aurora_10, harbor_vector_10 from the pre-change snapshot. Put the rows back from the restore point. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "orbit_nimbus_81",
+      "metric": "dashboard:daily_total",
+      "reported": 81308.51,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T04:30:00"
+    },
+    "root": "change:c3-675",
+    "domain": "8 Data-quality or unexpected source data",
+    "confidence": 0.7,
+    "band": "MEDIUM",
+    "calibrated_p": 0.996,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:c1-731"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 7567.88,
+      "within": 0.0005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 974.4% above the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T04:00:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 04:00; published 974.4% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.7,
+        "why": "the investigation is not closed"
+      }
+    ],
+    "causal_chain": [
+      "harbor_vector_10",
+      "lumen_aurora_10",
+      "delta_relay_42",
+      "orbit_nimbus_81"
+    ],
+    "blast_radius": [
+      "delta_relay_42",
+      "lumen_aurora_10",
+      "orbit_nimbus_81",
+      "dashboard:daily_total"
+    ],
+    "rebuild": [
+      "harbor_vector_10",
+      "lumen_aurora_10",
+      "delta_relay_42",
+      "orbit_nimbus_81"
+    ],
+    "causes": [
+      "change:c3-675"
+    ],
+    "first_affected": "harbor_vector_10",
+    "attribution": {
+      "status": "OK",
+      "baseline": 81308.51,
+      "with_all_undone": 7790.85,
+      "gap": -73740.63,
+      "contributions": {
+        "change:c3-675": {
+          "amount": -73517.66,
+          "share_of_gap": 99.7
+        }
+      },
+      "residual": -222.97,
+      "explained_pct": 99.7,
+      "estimated_within_pct": 1.9,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c1-731"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "ESTIMATED",
+        "text": "With rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them in pioneer_relay_74, the total would be about 7,790.85 instead of 81,308.51. This is an estimate worked out from other days; nothing on the copy can show the real total; the ledger says 7,567.88. [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c3-675 made at 2026-12-20T18:45:00 (Partner feed for drone orders switched on) is the root cause. [E3]",
+        "cited": [
+          "E3"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 102,
+      "scan_queries": 6,
+      "bundle_files_read": 9,
+      "replays": 45,
+      "tool_calls": 117,
+      "duplicate_queries_skipped": 22,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-1962"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "pioneer_relay_74"
+      ],
+      "value": 7790.85,
+      "residual": -222.97,
+      "exact": false,
+      "basis": "estimated",
+      "support": {
+        "change:c1-731": 0.191,
+        "pioneer_relay_74": 1.0
+      },
+      "legitimate": {},
+      "amounts": {
+        "change:c1-731": 854.26,
+        "pioneer_relay_74": 74476.06
+      },
+      "undecided": [
+        "change:c1-731"
+      ],
+      "worlds_compared": 12,
+      "alone": [
+        {
+          "undo": "change:c1-731",
+          "what": "undoing change:c1-731",
+          "total": 80454.25,
+          "basis": "reproduced",
+          "within_pct": 0.0,
+          "suspects": [
+            "change:c1-731"
+          ]
+        },
+        {
+          "undo": "pioneer_relay_74",
+          "what": "rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them",
+          "total": 7790.85,
+          "basis": "estimated",
+          "within_pct": 1.88,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "pioneer_relay_74"
+          ],
+          "total": 7790.85,
+          "belief": 0.4076
+        },
+        {
+          "undone": [
+            "pioneer_relay_74"
+          ],
+          "total": 7577.21,
+          "belief": 0.3139
+        },
+        {
+          "undone": [
+            "change:c1-731",
+            "pioneer_relay_74"
+          ],
+          "total": 7832.75,
+          "belief": 0.18
+        },
+        {
+          "undone": [
+            "pioneer_relay_74"
+          ],
+          "total": 8430.15,
+          "belief": 0.0786
+        },
+        {
+          "undone": [
+            "pioneer_relay_74"
+          ],
+          "total": 6832.45,
+          "belief": 0.0083
+        }
+      ]
+    },
+    "uncertainty_bits": 1.94,
+    "next_checks": [
+      {
+        "check": "Does the ledger already include change:c1-731 (Bill pre-authorised orders as agreed with finance)? Its owner or finance knows.",
+        "if_yes": "change:c1-731 is legitimate and is cleared",
+        "if_no": "change:c1-731 is a fault and it is worth 854.26",
+        "bits": 0.7
+      }
+    ],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.05% of the ledger's 7,567.88.",
+        "day": "2026-12-21",
+        "tables": [
+          "quartz_lumen_86"
+        ],
+        "value": 7567.88,
+        "within": 0.0005
+      },
+      {
+        "id": "tables",
+        "what": "pioneer_relay_74 and zenith_falcon_78 look like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "pioneer_relay_74",
+          "zenith_falcon_78"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 5 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "quartz_lumen_86"
+        ],
+        "values": {
+          "2026-12-16": 7839.21,
+          "2026-12-17": 8290.3,
+          "2026-12-18": 7403.56,
+          "2026-12-19": 7785.82,
+          "2026-12-20": 7851.31
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c3-675",
+      "summary": "Partner feed for drone orders switched on",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-731": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via lumen_aurora_10",
+          "T3": "zenith_falcon_78: average 332.97 is far from its last 8 days (33.21 to 35.19)",
+          "T5": "undoing it moves the total by -854.26 (-11.3% of the ledger), towards the ledger; whether that is a fault or a legitimate change cannot be told until the rest of the gap is explained"
+        },
+        "summary": "Bill pre-authorised orders as agreed with finance",
+        "explained_by": null,
+        "p": 0.321,
+        "evidence": "E1",
+        "name": "Bill pre-authorised orders as agreed with finance (change c1-731, lumen_aurora_10)",
+        "why": "Possible, not shown: zenith_falcon_78: average 332.97 is far from its last 8 days (33.21 to 35.19)"
+      },
+      "change:c2-875": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via lumen_aurora_10",
+          "T3": "zenith_falcon_78: average 332.97 is far from its last 8 days (33.21 to 35.19)",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Comment only: Mark a as reviewed",
+        "explained_by": null,
+        "p": 0.014,
+        "evidence": "E2",
+        "name": "Comment only: Mark a as reviewed (change c2-875, lumen_aurora_10)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c3-675": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via harbor_vector_10",
+          "T3": "pioneer_relay_74: average 372.66 is far from its last 8 days (33.29 to 35.10)",
+          "T5": "with rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them, the total moves from 81,308.51 to 7,790.85, give or take 1.9%, 100% of the gap to the ledger 7,567.88"
+        },
+        "summary": "Partner feed for drone orders switched on",
+        "explained_by": null,
+        "p": 0.996,
+        "evidence": "E3",
+        "name": "Partner feed for drone orders switched on (change c3-675, pioneer_relay_74)",
+        "why": "The cause: with rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them, the total moves from 81,308.51 to 7,790.85, give or take 1.9%, 100% of the gap to the ledger 7,567.88"
+      },
+      "change:c4-684": {
+        "verdict": "NOT_TESTABLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_nimbus_81",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.027,
+        "evidence": "E4",
+        "name": "Dashboard cache ttl 300 -> 600 (change c4-684, orbit_nimbus_81)",
+        "why": "Could not be settled: no metrics for its outputs"
+      },
+      "change:c5-635": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Bump the logging library",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E5",
+        "name": "Bump the logging library (change c5-635, quartz_lotus_13)",
+        "why": "Ruled out: its outputs match healthy days"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T08:00:00",
+        "kind": "change",
+        "suspect": "change:c1-731",
+        "what": "change c1-731: Bill pre-authorised orders as agreed with finance"
+      },
+      {
+        "at": "2026-12-20T12:05:00",
+        "kind": "change",
+        "suspect": "change:c4-684",
+        "what": "change c4-684: Dashboard cache ttl 300 -> 600"
+      },
+      {
+        "at": "2026-12-20T14:30:00",
+        "kind": "change",
+        "suspect": "change:c2-875",
+        "what": "change c2-875: Comment only: Mark a as reviewed"
+      },
+      {
+        "at": "2026-12-20T15:40:00",
+        "kind": "change",
+        "suspect": "change:c5-635",
+        "what": "change c5-635: Bump the logging library"
+      },
+      {
+        "at": "2026-12-20T18:45:00",
+        "kind": "change",
+        "suspect": "change:c3-675",
+        "what": "change c3-675: Partner feed for drone orders switched on"
+      },
+      {
+        "at": "2026-12-21T04:30:00",
+        "kind": "alert",
+        "what": "alert ALR-1962 fired on orbit_nimbus_81"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-731",
+          "at": "2026-12-20T08:00:00",
+          "kind": "sql",
+          "target": "lumen_aurora_10",
+          "summary": "Bill pre-authorised orders as agreed with finance",
+          "file": "models/lumen_aurora_10.sql",
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-875",
+          "at": "2026-12-20T14:30:00",
+          "kind": "sql",
+          "target": "lumen_aurora_10",
+          "summary": "Comment only: Mark a as reviewed",
+          "file": "models/lumen_aurora_10.sql",
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-675",
+          "at": "2026-12-20T18:45:00",
+          "kind": "data_source",
+          "target": "pioneer_relay_74",
+          "summary": "Partner feed for drone orders switched on",
+          "file": null,
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-684",
+          "at": "2026-12-20T12:05:00",
+          "kind": "config",
+          "target": "orbit_nimbus_81",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": null,
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "change",
+        "detail": {
+          "id": "c5-635",
+          "at": "2026-12-20T15:40:00",
+          "kind": "deploy",
+          "target": "quartz_lotus_13",
+          "summary": "Bump the logging library",
+          "file": null,
+          "commit": null
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With rows with never-seen ember_vector_65 values (drone) removed and usual rows standing in for them in pioneer_relay_74",
+          "before": 81308.51,
+          "after": 7790.85,
+          "reference": 7567.88,
+          "unexplained": -222.97,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "680641f02f3a914e9c03b1ef9bfacd411e9a624c7907043f8d5f8ef7ea2d2b5f",
+  "plan_hash": "08a2279b53f218692e551970e282175769fe2a21b9a74276f05fef5cef13bd85",
+  "initial_signal": {
+    "signal_id": "ALR-1962",
+    "at": "2026-12-21T04:30:00",
+    "source": "monitoring export",
+    "component": "orbit_nimbus_81",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:daily_total",
+    "description": "value mismatch on dashboard:daily_total for 2026-12-21: observed 81308.51, expected 7567.88",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 0,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "unsupported"
+  },
+  "justification": "Proposed because Court: change c3-675: Partner feed for drone orders switched on; supported by evidence E3, E6.",
+  "tool_calls": {
+    "total": 3,
+    "blocked": 0
+  }
+}

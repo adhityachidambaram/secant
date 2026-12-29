@@ -1,0 +1,683 @@
+{
+  "package_id": "pkg-08f4a7d2958d",
+  "bundle_id": "06_config_change_hard",
+  "generated_at": "2026-12-29T09:34:08.221801Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-7767"
+    ],
+    "failure_class": "06_infra_config_change",
+    "severity": "CRITICAL",
+    "first_affected_component": "cobalt_harbor_23",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.07) from signal 'value mismatch on dashboard:billed_total'. Revised to 06_infra_config_change after testing change:c1-939. Measured: the number is 32.3% below the ledger; 1 failed or partial job; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 222441.76, expected 328706.98; cobalt_harbor_23: Timeout after 120s: loaded 204 of 300 files, continuing with partial data",
+    "root_cause_summary": "Court: change c1-939 in config/cobalt_harbor_23.yaml: timeout_seconds 600 -> 120",
+    "earliest_divergent_node": "cobalt_harbor_23",
+    "causal_chain": [
+      "change:c1-939",
+      "cobalt_harbor_23",
+      "pioneer_orbit_69"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-3",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'cobalt_harbor_23'.",
+        "cited_evidence_ids": [
+          "ev-003"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.7,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 32.3% off the ledger"
+      },
+      "reported_minus_ledger": -106265.22
+    },
+    "target_repo": null,
+    "target_file": "config/cobalt_harbor_23.yaml",
+    "proposed_change": "On cobalt_harbor_23, set timeout_seconds back from 120 to 600.\n--- a/config/cobalt_harbor_23.yaml\n+++ b/config/cobalt_harbor_23.yaml (PROPOSED, NOT APPLIED)\n@@ -1 +1 @@\n-timeout_seconds: 120\n+timeout_seconds: 600",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c1-939",
+        "kind": "config",
+        "action": "On cobalt_harbor_23, set timeout_seconds back from 120 to 600.",
+        "reverse": "Restore timeout_seconds on cobalt_harbor_23 to 120 and verify the effective value.",
+        "patch": "--- a/config/cobalt_harbor_23.yaml\n+++ b/config/cobalt_harbor_23.yaml (PROPOSED, NOT APPLIED)\n@@ -1 +1 @@\n-timeout_seconds: 120\n+timeout_seconds: 600\n",
+        "reverse_patch": "--- a/config/cobalt_harbor_23.yaml\n+++ b/config/cobalt_harbor_23.yaml (PROPOSED, NOT APPLIED)\n@@ -1 +1 @@\n-timeout_seconds: 600\n+timeout_seconds: 120\n",
+        "file": "config/cobalt_harbor_23.yaml"
+      },
+      {
+        "cause": "change:c1-939",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cobalt_harbor_23, aurora_quartz_10, pioneer_orbit_69.",
+        "reverse": "Restore the 2026-12-21 partitions for pioneer_orbit_69, aurora_quartz_10, cobalt_harbor_23 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "HIGH",
+      "score": 4,
+      "reasons": [
+        "The cause is likely, not proven.",
+        "Another cause is still open, so this may not be the whole fix.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": null,
+    "risks": [
+      "Planned rebuild scope: aurora_quartz_10, pioneer_orbit_69 and dashboard:billed_total.",
+      "The cause is likely, not proven.",
+      "Another cause is still open, so this may not be the whole fix.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "aurora_quartz_10, pioneer_orbit_69, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 328,706.98.",
+      "cobalt_harbor_23 ran again without an error.",
+      "pioneer_atlas_93 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for pioneer_orbit_69, aurora_quartz_10, cobalt_harbor_23 from the pre-change snapshot. Restore timeout_seconds on cobalt_harbor_23 to 120 and verify the effective value. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_BEARER": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "pioneer_orbit_69",
+      "metric": "dashboard:billed_total",
+      "reported": 222441.76,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-939",
+    "domain": "6 Infrastructure or configuration change",
+    "confidence": 0.7,
+    "band": "MEDIUM",
+    "calibrated_p": 0.991,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:c5-831"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 328706.98,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 32.3% below the ledger; 1 failed or partial job; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 32.3% off the ledger"
+      }
+    },
+    "injection_flags": [
+      "log 34 on onyx_aurora_90: instruction-like text ignored"
+    ],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.7,
+        "why": "the investigation is not closed"
+      }
+    ],
+    "causal_chain": [
+      "cobalt_harbor_23",
+      "aurora_quartz_10",
+      "pioneer_orbit_69"
+    ],
+    "blast_radius": [
+      "aurora_quartz_10",
+      "pioneer_orbit_69",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cobalt_harbor_23",
+      "aurora_quartz_10",
+      "pioneer_orbit_69"
+    ],
+    "causes": [
+      "change:c1-939"
+    ],
+    "first_affected": "cobalt_harbor_23",
+    "attribution": {
+      "status": "OK",
+      "baseline": 222441.76,
+      "with_all_undone": 309237.86,
+      "gap": 106265.22,
+      "contributions": {
+        "table:pioneer_atlas_93": {
+          "amount": 86796.1,
+          "share_of_gap": 81.7
+        }
+      },
+      "residual": 19469.12,
+      "explained_pct": 81.7,
+      "estimated_within_pct": 2.4,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c5-831"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job cobalt_harbor_23 stopped on 2026-12-21 with: Timeout after 120s: loaded 204 of 300 files, continuing with partial data [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "ESTIMATED",
+        "text": "With pioneer_atlas_93 as on 2026-12-18 to 2026-12-20, the total would be about 309,237.86 instead of 222,441.76. This is an estimate worked out from other days; nothing on the copy can show the real total; the ledger says 328,706.98. [E7]",
+        "cited": [
+          "E7"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-939 made at 2026-12-20T19:30:00 (timeout_seconds 600 -> 120) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 37,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 13,
+      "tool_calls": 55,
+      "duplicate_queries_skipped": 5,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-7767"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "pioneer_atlas_93"
+      ],
+      "value": 309237.86,
+      "residual": 19469.12,
+      "exact": false,
+      "basis": "estimated",
+      "support": {
+        "pioneer_atlas_93": 0.997
+      },
+      "legitimate": {},
+      "amounts": {
+        "pioneer_atlas_93": -86796.1
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "pioneer_atlas_93",
+          "what": "pioneer_atlas_93 as on 2026-12-18 to 2026-12-20",
+          "total": 309237.86,
+          "basis": "estimated",
+          "within_pct": 2.39,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "pioneer_atlas_93"
+          ],
+          "total": 309237.86,
+          "belief": 0.9975
+        },
+        {
+          "undone": [],
+          "total": 222441.76,
+          "belief": 0.0025
+        }
+      ]
+    },
+    "uncertainty_bits": 0.03,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 328,706.98.",
+        "day": "2026-12-21",
+        "tables": [
+          "aurora_harbor_15"
+        ],
+        "value": 328706.98,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "cobalt_harbor_23 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "cobalt_harbor_23"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "pioneer_atlas_93 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "pioneer_atlas_93"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "aurora_harbor_15"
+        ],
+        "values": {
+          "2026-12-18": 301703.45,
+          "2026-12-19": 298083.43,
+          "2026-12-20": 314071.99
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-939",
+      "summary": "timeout_seconds 600 -> 120",
+      "file": "config/cobalt_harbor_23.yaml",
+      "commit": "0c9edb04a5"
+    },
+    "suspects": {
+      "change:c1-939": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "LINK": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_harbor_23",
+          "T3": "pioneer_atlas_93: row count 216 is outside the healthy range 292 to 293",
+          "LINK": "the change shares a single word with the error on cobalt_harbor_23, and no other recorded change does",
+          "T8": "with pioneer_atlas_93 as on 2026-12-18 to 2026-12-20, the total moves from 222,441.76 to 309,237.86, give or take 2.4%, 82% of the gap to the ledger 328,706.98"
+        },
+        "summary": "timeout_seconds 600 -> 120",
+        "explained_by": null,
+        "p": 0.991,
+        "evidence": "E1",
+        "name": "timeout_seconds 600 -> 120 (commit 0c9edb04a5, cobalt_harbor_23)",
+        "why": "The cause: with pioneer_atlas_93 as on 2026-12-18 to 2026-12-20, the total moves from 222,441.76 to 309,237.86, give or take 2.4%, 82% of the gap to the ledger 328,706.98"
+      },
+      "change:c2-280": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "Release 2.3.1 for fleet metrics (commit 77e45ffc1c, quartz_harbor_14)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-538": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via aurora_quartz_10",
+          "T3": "aurora_harbor_15: average 222,441.76 is outside the healthy range 298,083.43 to 314,071.99",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Add comment to billing model",
+        "explained_by": null,
+        "p": 0.012,
+        "evidence": "E3",
+        "name": "Add comment to billing model (commit fc8ea1e6f0, aurora_quartz_10)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c4-597": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via vector_nimbus_27",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E4",
+        "name": "max_retries 3 -> 5 (commit cbfa46a86f, vector_nimbus_27)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c5-831": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_harbor_23",
+          "T3": "pioneer_atlas_93: row count 216 is outside the healthy range 292 to 293",
+          "T8": "with pioneer_atlas_93 as on 2026-12-18 to 2026-12-20, the total moves from 222,441.76 to 309,237.86, give or take 2.4%, 82% of the gap to the ledger 328,706.98"
+        },
+        "summary": "log_level INFO -> DEBUG",
+        "explained_by": null,
+        "p": 0.061,
+        "evidence": "E5",
+        "name": "log_level INFO -> DEBUG (commit 310316c44b, cobalt_harbor_23)",
+        "why": "Possible, not shown: with pioneer_atlas_93 as on 2026-12-18 to 2026-12-20, the total moves from 222,441.76 to 309,237.86, give or take 2.4%, 82% of the gap to the ledger 328,706.98"
+      },
+      "job:cobalt_harbor_23": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_harbor_23",
+          "T3": "pioneer_atlas_93: row count 216 is outside the healthy range 292 to 293",
+          "T3n": "error type never seen on healthy days",
+          "T8": "with pioneer_atlas_93 as on 2026-12-18 to 2026-12-20, the total moves from 222,441.76 to 309,237.86, give or take 2.4%, 82% of the gap to the ledger 328,706.98"
+        },
+        "summary": "partial: Timeout after 120s: loaded 204 of 300 files, continuing with partial data",
+        "explained_by": "change:c1-939",
+        "p": 0.024,
+        "evidence": "E6",
+        "name": "Job cobalt_harbor_23",
+        "why": "A result of commit 0c9edb04a5, not a cause of its own"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T19:30:00",
+        "kind": "change",
+        "suspect": "change:c1-939",
+        "what": "change c1-939: timeout_seconds 600 -> 120"
+      },
+      {
+        "at": "2026-12-20T20:50:00",
+        "kind": "change",
+        "suspect": "change:c5-831",
+        "what": "change c5-831: log_level INFO -> DEBUG"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c4-597",
+        "what": "change c4-597: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T22:45:00",
+        "kind": "change",
+        "suspect": "change:c3-538",
+        "what": "change c3-538: Add comment to billing model"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c2-280",
+        "what": "change c2-280: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:17:00",
+        "kind": "failure",
+        "suspect": "job:cobalt_harbor_23",
+        "what": "cobalt_harbor_23 partial: Timeout after 120s: loaded 204 of 300 files, continuing with partial data"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-7767 fired on pioneer_orbit_69"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-939",
+          "at": "2026-12-20T19:30:00",
+          "kind": "config",
+          "target": "cobalt_harbor_23",
+          "summary": "timeout_seconds 600 -> 120",
+          "file": "config/cobalt_harbor_23.yaml",
+          "commit": "0c9edb04a5"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-280",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "quartz_harbor_14",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/quartz_harbor_14.py",
+          "commit": "77e45ffc1c"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-538",
+          "at": "2026-12-20T22:45:00",
+          "kind": "sql",
+          "target": "aurora_quartz_10",
+          "summary": "Add comment to billing model",
+          "file": "models/aurora_quartz_10.sql",
+          "commit": "fc8ea1e6f0"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-597",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "vector_nimbus_27",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/vector_nimbus_27.yaml",
+          "commit": "cbfa46a86f"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "change",
+        "detail": {
+          "id": "c5-831",
+          "at": "2026-12-20T20:50:00",
+          "kind": "config",
+          "target": "cobalt_harbor_23",
+          "summary": "log_level INFO -> DEBUG",
+          "file": "config/cobalt_harbor_23.yaml",
+          "commit": "310316c44b"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "cobalt_harbor_23",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:17:00",
+          "error": "Timeout after 120s: loaded 204 of 300 files, continuing with partial data"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With pioneer_atlas_93 as on 2026-12-18 to 2026-12-20",
+          "before": 222441.76,
+          "after": 309237.86,
+          "reference": 328706.98,
+          "unexplained": 19469.12,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "19e0db63e4d14bd77fd0f208287b7141a68d9139b814e055851b6791a014d4a6",
+  "plan_hash": "710691e5c137d83b9dee23b9d83c751eb9bb33e3b90745f566aa496986385b34",
+  "initial_signal": {
+    "signal_id": "ALR-7767",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "pioneer_orbit_69",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 222441.76, expected 328706.98; cobalt_harbor_23: Timeout after 120s: loaded 204 of 300 files, continuing with partial data",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 1,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: change c1-939 in config/cobalt_harbor_23.yaml: timeout_seconds 600 -> 120; supported by evidence E1, E6, E7.",
+  "tool_calls": {
+    "total": 5,
+    "blocked": 0
+  }
+}

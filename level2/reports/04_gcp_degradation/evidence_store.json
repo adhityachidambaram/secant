@@ -1,0 +1,255 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-29T09:33:57.820171Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "aurora_cobalt_83",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"aurora_cobalt_83\", \"metrics\": {}}",
+    "sha256": "73fbff8cdc0acdbfc94e57321d2e23eb6df8323c40494be3731473dd4f0f4281"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-29T09:33:57.821385Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "aurora_cobalt_83",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"aurora_cobalt_83\", \"config\": {}}",
+    "sha256": "8e36357e6bfcae3a5eaa916c41587439042efc175543d5fadb11e32b7b461dfb"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-29T09:33:57.822440Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "aurora_cobalt_83",
+      "entries": [
+        {
+          "ts": "2026-12-18T02:00:00",
+          "component": "aurora_cobalt_83",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T02:00:00",
+          "component": "aurora_cobalt_83",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T02:00:00",
+          "component": "aurora_cobalt_83",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T02:00:00",
+          "component": "aurora_cobalt_83",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"aurora_cobalt_83\", \"entries\": [{\"component\": \"aurora_cobalt_83\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T02:00:00\"}, {\"component\": \"aurora_cobalt_83\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T02:00:00\"}, {\"component\": \"aurora_cobalt_83\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-20\", \"ts\": \"2026-12-20T02:00:00\"}, {\"component\": \"aurora_cobalt_83\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-21\", \"ts\": \"2026-",
+    "sha256": "893feb8a926db118abf60c97bce9ee3e1811dcc3163af11cf70b3a34ca3c8a7b"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-29T09:33:57.823640Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "aurora_cobalt_83",
+      "inspected_nodes": [
+        "aurora_cobalt_83",
+        "atlas_ember_57",
+        "aurora_pioneer_87",
+        "lotus_orbit_75",
+        "delta_lumen_32",
+        "pioneer_atlas_96",
+        "ember_lotus_77",
+        "lumen_quartz_26",
+        "summit_vector_34",
+        "cargo_delta_90",
+        "quartz_zenith_51"
+      ],
+      "nodes": [
+        {
+          "id": "aurora_cobalt_83",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "atlas_ember_57",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "aurora_pioneer_87",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "lotus_orbit_75",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "delta_lumen_32",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "pioneer_atlas_96",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_lotus_77",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_quartz_26",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "summit_vector_34",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cargo_delta_90",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_zenith_51",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "cargo_delta_90"
+      ],
+      "earliest_divergent_node": "cargo_delta_90"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"cargo_delta_90\"], \"earliest_divergent_node\": \"cargo_delta_90\", \"inspected_nodes\": [\"aurora_cobalt_83\", \"atlas_ember_57\", \"aurora_pioneer_87\", \"lotus_orbit_75\", \"delta_lumen_32\", \"pioneer_atlas_96\", \"ember_lotus_77\", \"lumen_quartz_26\", \"summit_vector_34\", \"cargo_delta_90\", \"quartz_zenith_51\"], \"nodes\": [{\"id\": \"aurora_cobalt_83\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"atlas_ember_57\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"aurora_pioneer_87\", \"s",
+    "sha256": "70e0ffb1970f9cb4a15b13dbb49583ff3a4530c48c003544805dd8be1c235d45"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-29T09:33:57.826206Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cargo_delta_90",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"cargo_delta_90\", \"metrics\": {}}",
+    "sha256": "ea1283181cedd81358f7689a1980457a3181eb84c1d5197e85d3d282c724c68d"
+  },
+  "ev-006": {
+    "evidence_id": "ev-006",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-29T09:33:57.827191Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cargo_delta_90",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"cargo_delta_90\", \"config\": {}}",
+    "sha256": "997f1ebc4cd2daba429ff57ed201836b8c531354a26476ae9d96d08c3124d66c"
+  },
+  "ev-007": {
+    "evidence_id": "ev-007",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-29T09:33:57.828035Z",
+    "taint": "untrusted_external",
+    "redacted": true,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cargo_delta_90",
+      "entries": [
+        {
+          "ts": "2026-12-21T01:12:00",
+          "component": "cargo_delta_90",
+          "level": "ERROR",
+          "msg": "503 Service Unavailable: backend error in region us-central1, retry budget exhausted"
+        },
+        {
+          "ts": "2026-12-18T01:16:00",
+          "component": "cargo_delta_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T01:01:00",
+          "component": "cargo_delta_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T01:10:00",
+          "component": "cargo_delta_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T01:12:00",
+          "component": "cargo_delta_90",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        },
+        {
+          "ts": "2026-12-21T01:12:03",
+          "component": "cargo_delta_90",
+          "level": "ERROR",
+          "msg": "503 Service Unavailable: backend error in region us-central1, retry budget exhausted"
+        },
+        {
+          "ts": "2026-12-21T01:30:00",
+          "component": "cargo_delta_90",
+          "level": "DEBUG",
+          "msg": "connecting with Authorization: Bearer <REDACTED_BEARER_1>"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"cargo_delta_90\", \"entries\": [{\"component\": \"cargo_delta_90\", \"level\": \"ERROR\", \"msg\": \"503 Service Unavailable: backend error in region us-central1, retry budget exhausted\", \"ts\": \"2026-12-21T01:12:00\"}, {\"component\": \"cargo_delta_90\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T01:16:00\"}, {\"component\": \"cargo_delta_90\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T01:01:00\"}, {\"component\": \"cargo_delta_90\", \"level\": \"INFO\", ",
+    "sha256": "c44b111fef43786c5cd528ed9c97c4ac41fac234a5352643104b5104284fb598"
+  }
+}

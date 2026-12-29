@@ -1,0 +1,624 @@
+{
+  "package_id": "pkg-e93d21d4f7a9",
+  "bundle_id": "09_code_defect_hard",
+  "generated_at": "2026-12-29T09:34:31.438642Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-7571"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "vector_vector_70",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 6.3% above the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 387232.29, expected 364421.04",
+    "root_cause_summary": "Leading suspect (not proven): change c1-842 in src/vector_vector_70.py: Release 1.8.0: refactor loader for speed. Undetermined: insufficient confirming evidence.",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:c1-842",
+      "cobalt_harbor_95"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.4,
+    "confidence_band": "LOW",
+    "missing_evidence": [
+      "Pending verification — Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c1-842 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?",
+      "Pending verification — Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c5-403 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?"
+    ],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {},
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "[NOT EXECUTED] Request more evidence before selecting a change.",
+    "only_if": "The evidence does not settle the cause, so no fix is proposed. Answer the open questions first. Check again once this is known: Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c1-842 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?; Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c5-403 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?",
+    "steps": [],
+    "keeps": [],
+    "risk": null,
+    "replay": null,
+    "risks": [
+      "An unverified change could conceal the original fault."
+    ],
+    "blast_radius": "Affected components: cobalt_harbor_95",
+    "validation_plan": [
+      "The evidence does not settle the cause, so no fix is proposed. Answer the open questions first. Check again once this is known: Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c1-842 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?; Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c5-403 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?"
+    ],
+    "rollback_plan": "No change proposed."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_GITHUB_TOKEN": 1,
+    "REDACTED_BEARER": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "LIKELY_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "cobalt_harbor_95",
+      "metric": "dashboard:billed_total",
+      "reported": 387232.29,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-842",
+    "domain": "9 Framework or application-code defect",
+    "confidence": 0.35,
+    "band": "LOW",
+    "calibrated_p": 0.847,
+    "outcome": "INCONCLUSIVE",
+    "missing_evidence": [
+      "Pending verification — Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c1-842 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?",
+      "Pending verification — Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c5-403 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?"
+    ],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 364421.04,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 6.3% above the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 6.3% off the ledger"
+      }
+    },
+    "injection_flags": [
+      "log 34 on onyx_relay_32: instruction-like text ignored"
+    ],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "vector_vector_70",
+      "orbit_orbit_81",
+      "cobalt_harbor_95"
+    ],
+    "blast_radius": [
+      "cobalt_harbor_95",
+      "orbit_orbit_81",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "vector_vector_70",
+      "orbit_orbit_81",
+      "cobalt_harbor_95"
+    ],
+    "causes": [
+      "change:c1-842"
+    ],
+    "first_affected": "vector_vector_70",
+    "attribution": {
+      "status": "OK",
+      "baseline": 387232.29,
+      "with_all_undone": 364421.04,
+      "gap": -22811.25,
+      "contributions": {
+        "table:lumen_pioneer_49": {
+          "amount": -22811.25,
+          "share_of_gap": 100.0
+        }
+      },
+      "residual": 0.0,
+      "explained_pct": 100.0,
+      "estimated_within_pct": 0.2,
+      "within_tolerance": true,
+      "exact": true,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c5-403"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With duplicate rows removed in lumen_pioneer_49, the total moves from 387,232.29 to 364,421.04; the ledger says 364,421.04, which leaves 0.00 unexplained. [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-842 made at 2026-12-20T23:05:00 (Release 1.8.0: refactor loader for speed) is the leading suspect; it is not proven. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 50,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 26,
+      "tool_calls": 68,
+      "duplicate_queries_skipped": 7,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-7571"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "lumen_pioneer_49"
+      ],
+      "value": 364421.04,
+      "residual": 0.0,
+      "exact": true,
+      "basis": "reproduced",
+      "support": {
+        "onyx_atlas_31": 0.009,
+        "lumen_pioneer_49": 0.972
+      },
+      "legitimate": {
+        "onyx_atlas_31": 6270.45
+      },
+      "amounts": {
+        "onyx_atlas_31": 6270.45,
+        "lumen_pioneer_49": 22811.25
+      },
+      "undecided": [],
+      "worlds_compared": 6,
+      "alone": [
+        {
+          "undo": "onyx_atlas_31",
+          "what": "onyx_atlas_31 as on 2026-12-18 to 2026-12-20",
+          "total": 380961.84,
+          "basis": "estimated",
+          "within_pct": 0.63,
+          "suspects": []
+        },
+        {
+          "undo": "lumen_pioneer_49",
+          "what": "duplicate rows removed",
+          "total": 364421.04,
+          "basis": "reproduced",
+          "within_pct": 0.0,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "lumen_pioneer_49"
+          ],
+          "total": 364421.04,
+          "belief": 0.9424
+        },
+        {
+          "undone": [
+            "lumen_pioneer_49"
+          ],
+          "total": 364131.42,
+          "belief": 0.0258
+        },
+        {
+          "undone": [],
+          "total": 387232.29,
+          "belief": 0.0226
+        },
+        {
+          "undone": [
+            "onyx_atlas_31"
+          ],
+          "total": 380961.84,
+          "belief": 0.0054
+        },
+        {
+          "undone": [
+            "onyx_atlas_31",
+            "lumen_pioneer_49"
+          ],
+          "total": 358554.91,
+          "belief": 0.0024
+        }
+      ]
+    },
+    "uncertainty_bits": 0.41,
+    "next_checks": [
+      {
+        "check": "Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c1-842 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?",
+        "if_yes": "The comparison supports change:c1-842 as a contributor. Retain the input snapshot and both outputs for review.",
+        "if_no": "Keep the cause open. Check upstream inputs and combinations of changes",
+        "bits": 0.92
+      },
+      {
+        "check": "Compare isolated runs of vector_vector_70 for 2026-12-21 with identical inputs and all other changes held fixed. Does removing only change:c5-403 restore the row count, distinct keys and totals of lumen_pioneer_49 against a trusted export?",
+        "if_yes": "The comparison supports change:c5-403 as a contributor. Retain the input snapshot and both outputs for review.",
+        "if_no": "Keep the cause open. Check upstream inputs and combinations of changes",
+        "bits": 0.92
+      }
+    ],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 364,421.04.",
+        "day": "2026-12-21",
+        "tables": [
+          "ember_harbor_72"
+        ],
+        "value": 364421.04,
+        "within": 0.005
+      },
+      {
+        "id": "tables",
+        "what": "lumen_pioneer_49 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "lumen_pioneer_49"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "ember_harbor_72"
+        ],
+        "values": {
+          "2026-12-18": 387688.15,
+          "2026-12-19": 342609.19,
+          "2026-12-20": 345183.26
+        }
+      }
+    ],
+    "suspect_set": {
+      "names": [
+        "change:c1-842",
+        "change:c5-403"
+      ],
+      "holds_the_cause": 0.915,
+      "measured_on": "177 unsettled built incidents, each judged by a model that never saw its failure family"
+    },
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-842",
+      "summary": "Release 1.8.0: refactor loader for speed",
+      "file": "src/vector_vector_70.py",
+      "commit": "f885cfca1f"
+    },
+    "suspects": {
+      "change:c1-842": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via vector_vector_70",
+          "T3": "lumen_pioneer_49: 5.9% of its rows are repeated",
+          "T8": "with duplicate rows removed, the total moves from 387,232.29 to 364,421.04, 100% of the gap to the ledger 364,421.04"
+        },
+        "summary": "Release 1.8.0: refactor loader for speed",
+        "explained_by": null,
+        "p": 0.847,
+        "evidence": "E1",
+        "name": "Release 1.8.0: refactor loader for speed (commit f885cfca1f, vector_vector_70)",
+        "why": "Possible, not shown: with duplicate rows removed, the total moves from 387,232.29 to 364,421.04, 100% of the gap to the ledger 364,421.04"
+      },
+      "change:c2-946": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T8": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via onyx_relay_32",
+          "T3": "onyx_atlas_31: average 11.90 is outside the healthy range 9.81 to 10.65",
+          "T8": "with onyx_atlas_31 as on 2026-12-18 to 2026-12-20, the total moves by -6,270.45 (-1.7% of the ledger), but duplicate rows removed alone brings it to 364,421.04 (ledger 364,421.04): the ledger already includes this"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.016,
+        "evidence": "E2",
+        "name": "max_retries 3 -> 5 (commit d62d3782f2, onyx_relay_32)",
+        "why": "Ruled out: with onyx_atlas_31 as on 2026-12-18 to 2026-12-20, the total moves by -6,270.45 (-1.7% of the ledger), but duplicate rows removed alone brings it to 364,421.04 (ledger 364,421.04): the ledger already includes this"
+      },
+      "change:c3-242": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_orbit_81",
+          "T3": "ember_harbor_72: feeds the mismatched metric",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Add comment to billing model",
+        "explained_by": null,
+        "p": 0.016,
+        "evidence": "E3",
+        "name": "Add comment to billing model (commit 5eb6b2b7d0, orbit_orbit_81)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c4-734": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via falcon_summit_72",
+          "T3": "its outputs match healthy days",
+          "T5": "no new-looking rows to remove"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.008,
+        "evidence": "E4",
+        "name": "Depot master refreshed from ERP (commit 34b8b6e7a9, onyx_cobalt_67)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c5-403": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via vector_vector_70",
+          "T3": "lumen_pioneer_49: 5.9% of its rows are repeated",
+          "T8": "with duplicate rows removed, the total moves from 387,232.29 to 364,421.04, 100% of the gap to the ledger 364,421.04"
+        },
+        "summary": "log_level INFO -> DEBUG",
+        "explained_by": null,
+        "p": 0.081,
+        "evidence": "E5",
+        "name": "log_level INFO -> DEBUG (commit 12059fd849, vector_vector_70)",
+        "why": "Possible, not shown: with duplicate rows removed, the total moves from 387,232.29 to 364,421.04, 100% of the gap to the ledger 364,421.04"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c4-734",
+        "what": "change c4-734: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-20T20:50:00",
+        "kind": "change",
+        "suspect": "change:c5-403",
+        "what": "change c5-403: log_level INFO -> DEBUG"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c2-946",
+        "what": "change c2-946: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T22:45:00",
+        "kind": "change",
+        "suspect": "change:c3-242",
+        "what": "change c3-242: Add comment to billing model"
+      },
+      {
+        "at": "2026-12-20T23:05:00",
+        "kind": "change",
+        "suspect": "change:c1-842",
+        "what": "change c1-842: Release 1.8.0: refactor loader for speed"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-7571 fired on cobalt_harbor_95"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-842",
+          "at": "2026-12-20T23:05:00",
+          "kind": "deploy",
+          "target": "vector_vector_70",
+          "summary": "Release 1.8.0: refactor loader for speed",
+          "file": "src/vector_vector_70.py",
+          "commit": "f885cfca1f"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-946",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "onyx_relay_32",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/onyx_relay_32.yaml",
+          "commit": "d62d3782f2"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-242",
+          "at": "2026-12-20T22:45:00",
+          "kind": "sql",
+          "target": "orbit_orbit_81",
+          "summary": "Add comment to billing model",
+          "file": "models/orbit_orbit_81.sql",
+          "commit": "5eb6b2b7d0"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-734",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "onyx_cobalt_67",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/onyx_cobalt_67.yaml",
+          "commit": "34b8b6e7a9"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "change",
+        "detail": {
+          "id": "c5-403",
+          "at": "2026-12-20T20:50:00",
+          "kind": "config",
+          "target": "vector_vector_70",
+          "summary": "log_level INFO -> DEBUG",
+          "file": "config/vector_vector_70.yaml",
+          "commit": "12059fd849"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With duplicate rows removed in lumen_pioneer_49",
+          "before": 387232.29,
+          "after": 364421.04,
+          "reference": 364421.04,
+          "unexplained": 0.0,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "de6e4ebfd978d79be13e2ad5daf3d4667d66f8fed59cbd69e659e5c56ecfad96",
+  "plan_hash": "ed198c158c4224b6d02b4323878f492a8b2204498699e91d4f401bf436beded2",
+  "initial_signal": {
+    "signal_id": "ALR-7571",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "cobalt_harbor_95",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 387232.29, expected 364421.04",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 0,
+    "unverified_claims": 0,
+    "missing_evidence": 2,
+    "tool_failures": 0,
+    "status": "unsupported"
+  },
+  "justification": null,
+  "tool_calls": {
+    "total": 3,
+    "blocked": 0
+  }
+}

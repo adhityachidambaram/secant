@@ -1,0 +1,249 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-29T09:34:09.965916Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "pioneer_kite_26",
+      "entries": [
+        {
+          "ts": "2026-12-18T02:00:00",
+          "component": "pioneer_kite_26",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T02:00:00",
+          "component": "pioneer_kite_26",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T02:00:00",
+          "component": "pioneer_kite_26",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T02:00:00",
+          "component": "pioneer_kite_26",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"pioneer_kite_26\", \"entries\": [{\"component\": \"pioneer_kite_26\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T02:00:00\"}, {\"component\": \"pioneer_kite_26\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T02:00:00\"}, {\"component\": \"pioneer_kite_26\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-20\", \"ts\": \"2026-12-20T02:00:00\"}, {\"component\": \"pioneer_kite_26\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-21\", \"ts\": \"2026-12-21",
+    "sha256": "ba612fe231353e6825ad70a9b08e27129cee9852eb5a7691114f573a6a9b078f"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-29T09:34:09.967263Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "pioneer_kite_26",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"pioneer_kite_26\", \"metrics\": {}}",
+    "sha256": "2149fd05ea58d40a635e72a573975bf0034f7397c108ebd4bfb961829656496d"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-29T09:34:10.005911Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "pioneer_kite_26",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"pioneer_kite_26\", \"config\": {}}",
+    "sha256": "8458cdf7b3a9ee20e5e96ec1afe844c305aef05c1b490a387ceb2820cf7e26c2"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-29T09:34:10.007172Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "pioneer_kite_26",
+      "inspected_nodes": [
+        "pioneer_kite_26",
+        "zenith_delta_32",
+        "relay_atlas_37",
+        "relay_summit_62",
+        "summit_kite_28",
+        "falcon_orbit_95",
+        "summit_cargo_25",
+        "cobalt_vector_75",
+        "atlas_falcon_42",
+        "orbit_falcon_16",
+        "zenith_aurora_82"
+      ],
+      "nodes": [
+        {
+          "id": "pioneer_kite_26",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_delta_32",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "relay_atlas_37",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "relay_summit_62",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "summit_kite_28",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_orbit_95",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "summit_cargo_25",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_vector_75",
+          "status": "DEGRADED",
+          "schema_changed": null
+        },
+        {
+          "id": "atlas_falcon_42",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "orbit_falcon_16",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_aurora_82",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "cobalt_vector_75"
+      ],
+      "earliest_divergent_node": "cobalt_vector_75"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"cobalt_vector_75\"], \"earliest_divergent_node\": \"cobalt_vector_75\", \"inspected_nodes\": [\"pioneer_kite_26\", \"zenith_delta_32\", \"relay_atlas_37\", \"relay_summit_62\", \"summit_kite_28\", \"falcon_orbit_95\", \"summit_cargo_25\", \"cobalt_vector_75\", \"atlas_falcon_42\", \"orbit_falcon_16\", \"zenith_aurora_82\"], \"nodes\": [{\"id\": \"pioneer_kite_26\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"zenith_delta_32\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"relay_atlas_37\", \"s",
+    "sha256": "150dff0992798e1cd234a31e4fd797a109f732da94df834bdf1390041c70f1ce"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-29T09:34:10.010024Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cobalt_vector_75",
+      "entries": [
+        {
+          "ts": "2026-12-21T01:16:00",
+          "component": "cobalt_vector_75",
+          "level": "ERROR",
+          "msg": "429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries"
+        },
+        {
+          "ts": "2026-12-18T01:07:00",
+          "component": "cobalt_vector_75",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T01:09:00",
+          "component": "cobalt_vector_75",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T01:19:00",
+          "component": "cobalt_vector_75",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T01:16:00",
+          "component": "cobalt_vector_75",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        },
+        {
+          "ts": "2026-12-21T01:16:03",
+          "component": "cobalt_vector_75",
+          "level": "ERROR",
+          "msg": "429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"cobalt_vector_75\", \"entries\": [{\"component\": \"cobalt_vector_75\", \"level\": \"ERROR\", \"msg\": \"429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries\", \"ts\": \"2026-12-21T01:16:00\"}, {\"component\": \"cobalt_vector_75\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T01:07:00\"}, {\"component\": \"cobalt_vector_75\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T01:09:00\"}, {\"component\": \"cobalt_vector_75\", ",
+    "sha256": "7890afff74710c5abbb00dd461fb20b1ec8d6b4ed261bcea44c3fa9da676741c"
+  },
+  "ev-006": {
+    "evidence_id": "ev-006",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-29T09:34:10.012016Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cobalt_vector_75",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"cobalt_vector_75\", \"metrics\": {}}",
+    "sha256": "a9721767588028917859f66d930ca75afe99174be4635c87287960e62e1db0d9"
+  },
+  "ev-007": {
+    "evidence_id": "ev-007",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-29T09:34:10.013169Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "cobalt_vector_75",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"cobalt_vector_75\", \"config\": {}}",
+    "sha256": "13e537cad009acf85b4de4da2363a0701d10cedced5824f40cdad5bd997c3ef8"
+  }
+}

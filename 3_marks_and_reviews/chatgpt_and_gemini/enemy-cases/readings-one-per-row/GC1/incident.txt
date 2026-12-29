@@ -1,9 +1,0 @@
-Incident report — 2026-05-04 UTC
-09:00Z baseline: checkout_errors=2/min; checkout latency=120ms; revenue report=12,480.
-09:14Z CFG-77 deployed: title “Reduce API retries”; retry cap changed from 5 to 1.
-09:16Z DB-12 deployed: title “Scale database readers”; no query or data changes.
-09:20Z checkout_errors rose to 80/min and the revenue report fell to 10,240.
-The gateway log says: “retry budget exhausted after first transient timeout”; database logs show no errors.
-Read-only replay of the report with CFG-77 absent: 12,480; checkout errors return to baseline.
-Read-only replay with DB-12 absent and CFG-77 present: 10,240; errors remain elevated.
-Independent ledger for 2026-05-04: 12,480.

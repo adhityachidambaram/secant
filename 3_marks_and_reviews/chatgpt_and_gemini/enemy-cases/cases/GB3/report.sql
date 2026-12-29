@@ -1,1 +1,0 @@
-SELECT SUM(value) FROM warehouse_snapshot WHERE day = '2026-12-23';

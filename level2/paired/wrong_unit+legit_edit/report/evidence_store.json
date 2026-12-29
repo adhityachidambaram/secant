@@ -1,0 +1,121 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "read_source_data",
+    "tool_name": "read_source_data",
+    "collected_at": "2026-12-29T09:34:44.778174Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "table": "orbit_nimbus_81",
+      "rows": []
+    },
+    "raw_snippet": "{\"rows\": [], \"table\": \"orbit_nimbus_81\"}",
+    "sha256": "05aa8354eda8705bf3a91d027c2870a78ebb4805d209e1d7ff8314eddbf23de2"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metrics",
+    "tool_name": "get_metrics",
+    "collected_at": "2026-12-29T09:34:44.779204Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "orbit_nimbus_81",
+      "metrics": {}
+    },
+    "raw_snippet": "{\"component\": \"orbit_nimbus_81\", \"metrics\": {}}",
+    "sha256": "8ea93dea21dfb02bed0125aae935b5e038ceff13263a41fbe606254412c305b1"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-29T09:34:44.780095Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "orbit_nimbus_81",
+      "inspected_nodes": [
+        "orbit_nimbus_81",
+        "quartz_lumen_86",
+        "delta_relay_42",
+        "zenith_falcon_78",
+        "orbit_orbit_97",
+        "lumen_vector_75",
+        "lumen_aurora_10",
+        "ember_falcon_83",
+        "summit_vector_57",
+        "pioneer_relay_74",
+        "harbor_vector_10"
+      ],
+      "nodes": [
+        {
+          "id": "orbit_nimbus_81",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_lumen_86",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "delta_relay_42",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "zenith_falcon_78",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "orbit_orbit_97",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_vector_75",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "lumen_aurora_10",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_falcon_83",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "summit_vector_57",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "pioneer_relay_74",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "harbor_vector_10",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [],
+      "earliest_divergent_node": null
+    },
+    "raw_snippet": "{\"divergent_nodes\": [], \"earliest_divergent_node\": null, \"inspected_nodes\": [\"orbit_nimbus_81\", \"quartz_lumen_86\", \"delta_relay_42\", \"zenith_falcon_78\", \"orbit_orbit_97\", \"lumen_vector_75\", \"lumen_aurora_10\", \"ember_falcon_83\", \"summit_vector_57\", \"pioneer_relay_74\", \"harbor_vector_10\"], \"nodes\": [{\"id\": \"orbit_nimbus_81\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"quartz_lumen_86\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"delta_relay_42\", \"schema_changed\": null, \"status\"",
+    "sha256": "9cdc7a8a5fb727b864a9e21d24cfa4d664161b396ab1a9ec0048f1a83c23f416"
+  }
+}

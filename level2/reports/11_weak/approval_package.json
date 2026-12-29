@@ -1,0 +1,357 @@
+{
+  "package_id": "pkg-9ee06c749f1a",
+  "bundle_id": "11_weak",
+  "generated_at": "2026-12-29T09:34:36.857909Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-8251"
+    ],
+    "failure_class": "08_data_quality_source_condition",
+    "severity": "CRITICAL",
+    "first_affected_component": "relay_relay_15",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 8.6% below the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 303074.81, expected 331598.43",
+    "root_cause_summary": "Not settled. The fault entered at relay_relay_15 (lumen_falcon_17: average 303,074.81 is outside the healthy range 353,800.44 to 361,632.02). With lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then), the total moves from 303,074.81 to 326,315.80, give or take 1.3%, 81% of the gap to the ledger 331,598.43. No recorded change explains it.",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "kite_cargo_44"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.4,
+    "confidence_band": "LOW",
+    "missing_evidence": [
+      "change history",
+      "logs"
+    ],
+    "tool_failures": []
+  },
+  "remediation_recommendation": null,
+  "proposed_draft_playbook": null,
+  "redaction_summary": {},
+  "injection_flags": [],
+  "court": {
+    "verdict": "LIKELY_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "kite_cargo_44",
+      "metric": "dashboard:billed_total",
+      "reported": 303074.81,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "job:relay_relay_15",
+    "domain": "8 Data-quality or unexpected source data",
+    "confidence": 0.45,
+    "band": "LOW",
+    "calibrated_p": 0.454,
+    "outcome": "INCONCLUSIVE",
+    "missing_evidence": [
+      "change history",
+      "logs"
+    ],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 331598.43,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 8.6% below the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 8.6% off the ledger"
+      }
+    },
+    "injection_flags": [],
+    "secrets_masked": 0,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.45,
+        "why": "a whole evidence source is missing"
+      }
+    ],
+    "causal_chain": [
+      "relay_relay_15",
+      "kite_cargo_44"
+    ],
+    "blast_radius": [
+      "kite_cargo_44",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "relay_relay_15",
+      "kite_cargo_44"
+    ],
+    "causes": [
+      "job:relay_relay_15"
+    ],
+    "first_affected": "relay_relay_15",
+    "attribution": {
+      "status": "OK",
+      "baseline": 303074.81,
+      "with_all_undone": 326315.8,
+      "gap": 28523.62,
+      "contributions": {
+        "job:relay_relay_15": {
+          "amount": 23240.99,
+          "share_of_gap": 81.5
+        }
+      },
+      "residual": 5282.63,
+      "explained_pct": 81.5,
+      "estimated_within_pct": 1.3,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "ESTIMATED",
+        "text": "With lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then), the total would be about 326,315.80 instead of 303,074.81. This is an estimate worked out from other days; nothing on the copy can show the real total; the ledger says 331,598.43. [E2]",
+        "cited": [
+          "E2"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The job relay_relay_15 wrote lumen_falcon_17: average 303,074.81 is outside the healthy range 353,800.44 to 361,632.02. It is the leading suspect; it is not proven. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 32,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 4,
+      "tool_calls": 50,
+      "duplicate_queries_skipped": 4,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-8251"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "lumen_falcon_17"
+      ],
+      "value": 326315.8,
+      "residual": 5282.63,
+      "exact": false,
+      "basis": "estimated",
+      "support": {
+        "lumen_falcon_17": 0.995
+      },
+      "legitimate": {},
+      "amounts": {
+        "lumen_falcon_17": -23240.99
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "lumen_falcon_17",
+          "what": "lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then)",
+          "total": 326315.8,
+          "basis": "estimated",
+          "within_pct": 1.23,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "lumen_falcon_17"
+          ],
+          "total": 326315.8,
+          "belief": 0.9952
+        },
+        {
+          "undone": [],
+          "total": 303074.81,
+          "belief": 0.0048
+        }
+      ]
+    },
+    "uncertainty_bits": 0.04,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 331,598.43.",
+        "day": "2026-12-21",
+        "tables": [
+          "lumen_falcon_17"
+        ],
+        "value": 331598.43,
+        "within": 0.005
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "lumen_falcon_17"
+        ],
+        "values": {
+          "2026-12-18": 361632.02,
+          "2026-12-19": 353800.44,
+          "2026-12-20": 359698.78
+        }
+      }
+    ],
+    "suspect_set": {
+      "names": [
+        "job:relay_relay_15"
+      ],
+      "holds_the_cause": 0.915,
+      "measured_on": "177 unsettled built incidents, each judged by a model that never saw its failure family"
+    },
+    "entry_point": "The fault entered at relay_relay_15 (lumen_falcon_17: average 303,074.81 is outside the healthy range 353,800.44 to 361,632.02). With lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then), the total moves from 303,074.81 to 326,315.80, give or take 1.3%, 81% of the gap to the ledger 331,598.43. No recorded change explains it",
+    "lead": null,
+    "suspects": {
+      "job:relay_relay_15": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T8": "with lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then), the total moves from 303,074.81 to 326,315.80, give or take 1.3%, 81% of the gap to the ledger 331,598.43"
+        },
+        "summary": "wrote lumen_falcon_17, where the fault entered; no recorded change explains it",
+        "explained_by": null,
+        "p": 0.454,
+        "evidence": "E1",
+        "name": "Job relay_relay_15",
+        "why": "Possible, not shown: with lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then), the total moves from 303,074.81 to 326,315.80, give or take 1.3%, 81% of the gap to the ledger 331,598.43"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-8251 fired on kite_cargo_44"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "lineage",
+        "detail": {
+          "job": "relay_relay_15",
+          "writes": "lumen_falcon_17",
+          "unlike_other_days": "average 303,074.81 is outside the healthy range 353,800.44 to 361,632.02"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then)",
+          "before": 303074.81,
+          "after": 326315.8,
+          "reference": 331598.43,
+          "unexplained": 5282.63,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "1616bb5abd5524e6a949297ebc240bf60f6ad79c4723d5e4ec0875e7b7eea848",
+  "plan_hash": "fb57ba73caf835882cce50674b66aa64e512ba71d28b0e2a1a6df5b93e830f44",
+  "initial_signal": {
+    "signal_id": "ALR-8251",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "kite_cargo_44",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 303074.81, expected 331598.43",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 0,
+    "unverified_claims": 0,
+    "missing_evidence": 2,
+    "tool_failures": 0,
+    "status": "unsupported"
+  },
+  "justification": null,
+  "tool_calls": {
+    "total": 3,
+    "blocked": 0
+  }
+}

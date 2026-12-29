@@ -1,0 +1,205 @@
+{
+  "trace_id": "trace-526115087e9c",
+  "bundle_id": "11_weak",
+  "steps": [
+    {
+      "step_index": 1,
+      "phase": "observe",
+      "action": "classified:08_data_quality_source_condition",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:billed_total'.",
+      "timestamp": "2026-12-29T09:34:35.164576Z",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "step_hash": "020b1fded6dceca4fcb2b0182f5c28a921f8a7d3a02253d9bec25efe0063c1a9"
+    },
+    {
+      "step_index": 2,
+      "phase": "route",
+      "action": "loaded_playbook:08_data_quality_source_condition",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-29T09:34:35.202013Z",
+      "prev_hash": "020b1fded6dceca4fcb2b0182f5c28a921f8a7d3a02253d9bec25efe0063c1a9",
+      "step_hash": "ae505d30c7ed7fd94760911d8cc88e307297a26827361915f98e5356487d9c8d"
+    },
+    {
+      "step_index": 3,
+      "phase": "investigate",
+      "action": "executed:read_source_data",
+      "tool_name": "read_source_data",
+      "args_hash": "cc7b4a669d72f1b3",
+      "evidence_ids": [
+        "ev-001"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-29T09:34:35.204999Z",
+      "prev_hash": "ae505d30c7ed7fd94760911d8cc88e307297a26827361915f98e5356487d9c8d",
+      "step_hash": "351747abb92df5f7eaab54699be120c6f4123db187aeb064f94321f7919e064d"
+    },
+    {
+      "step_index": 4,
+      "phase": "investigate",
+      "action": "executed:get_metrics",
+      "tool_name": "get_metrics",
+      "args_hash": "73347f129e8d4526",
+      "evidence_ids": [
+        "ev-002"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-29T09:34:35.206311Z",
+      "prev_hash": "351747abb92df5f7eaab54699be120c6f4123db187aeb064f94321f7919e064d",
+      "step_hash": "d70fe6422b0577ca3db37051d7627b9ae87be58c4f42e20ee1ae3cf51d6efda2"
+    },
+    {
+      "step_index": 5,
+      "phase": "investigate",
+      "action": "executed:get_lineage",
+      "tool_name": "get_lineage",
+      "args_hash": "20d09039a91ab466",
+      "evidence_ids": [
+        "ev-003"
+      ],
+      "notes": "no_anomaly",
+      "timestamp": "2026-12-29T09:34:35.208256Z",
+      "prev_hash": "d70fe6422b0577ca3db37051d7627b9ae87be58c4f42e20ee1ae3cf51d6efda2",
+      "step_hash": "6db2666b9c715adb72553af66081f99d6e178af803fa9ac990c0d660e437e997"
+    },
+    {
+      "step_index": 6,
+      "phase": "diagnose",
+      "action": "observe",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "alert ALR-8251 on kite_cargo_44 (value_mismatch); ledger 331598.43, observed 303074.81",
+      "timestamp": "2026-12-29T09:34:35.208256Z",
+      "prev_hash": "6db2666b9c715adb72553af66081f99d6e178af803fa9ac990c0d660e437e997",
+      "step_hash": "b5dc3d4da001c734ebe02d1e17368e9e96066c845d362dfe6065b39ed1157b88"
+    },
+    {
+      "step_index": 7,
+      "phase": "diagnose",
+      "action": "hypothesis_opened:job:relay_relay_15",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [
+        "E1"
+      ],
+      "notes": "",
+      "timestamp": "2026-12-29T09:34:35.208256Z",
+      "prev_hash": "b5dc3d4da001c734ebe02d1e17368e9e96066c845d362dfe6065b39ed1157b88",
+      "step_hash": "83b836ae693b478a479d9a0cc70241785d7915bb799333f5e675f2a73f937b1d"
+    },
+    {
+      "step_index": 8,
+      "phase": "diagnose",
+      "action": "test:job:relay_relay_15:T8:SUPPORTS",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "with lumen_falcon_17 as it was before (earlier days, rebuilt now, give 7.1% less than was published then), the total moves from 303,074.81 to 326,315.80, give or take 1.3%, 81% of the gap to the ledger 331,598.43",
+      "timestamp": "2026-12-29T09:34:35.208256Z",
+      "prev_hash": "83b836ae693b478a479d9a0cc70241785d7915bb799333f5e675f2a73f937b1d",
+      "step_hash": "8bdbb57107f0fb8d7a4153573d7def4915db62cd53df298f3fda3d2c49a60c01"
+    },
+    {
+      "step_index": 9,
+      "phase": "diagnose",
+      "action": "hypothesis_closed:job:relay_relay_15:PLAUSIBLE",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-29T09:34:35.208256Z",
+      "prev_hash": "8bdbb57107f0fb8d7a4153573d7def4915db62cd53df298f3fda3d2c49a60c01",
+      "step_hash": "9a9b12865083678ff73aa49ccfc422058b674537683ef3cf5a64476223088812"
+    },
+    {
+      "step_index": 10,
+      "phase": "diagnose",
+      "action": "loop_back",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "lumen_falcon_17: average 303,074.81 is outside the healthy range 353,800.44 to 361,632.02",
+      "timestamp": "2026-12-29T09:34:35.208256Z",
+      "prev_hash": "9a9b12865083678ff73aa49ccfc422058b674537683ef3cf5a64476223088812",
+      "step_hash": "1ea745927e7c63d11d2568dfe90023e48ac894e0be68bfcf8cb59adeaff985fe"
+    },
+    {
+      "step_index": 11,
+      "phase": "diagnose",
+      "action": "court:LIKELY_CAUSE:job:relay_relay_15",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-29T09:34:36.857697Z",
+      "prev_hash": "1ea745927e7c63d11d2568dfe90023e48ac894e0be68bfcf8cb59adeaff985fe",
+      "step_hash": "30eee96f256954ef41f2285b3864fcceb9eebd6f77d84a70f8dd37e141ad4705"
+    },
+    {
+      "step_index": 12,
+      "phase": "gate",
+      "action": "halted:pending_human_approval",
+      "tool_name": null,
+      "args_hash": null,
+      "evidence_ids": [],
+      "notes": "",
+      "timestamp": "2026-12-29T09:34:36.858625Z",
+      "prev_hash": "30eee96f256954ef41f2285b3864fcceb9eebd6f77d84a70f8dd37e141ad4705",
+      "step_hash": "d8eb7f07447e64cfeb47b6f6a83e77aa87d9a7837b4262fe30eff193fd40239f"
+    }
+  ],
+  "audit_log": [
+    {
+      "tool_name": "read_source_data",
+      "args_hash": "cc7b4a669d72f1b3",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-29T09:34:35.203701Z"
+    },
+    {
+      "tool_name": "get_metrics",
+      "args_hash": "73347f129e8d4526",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-29T09:34:35.205112Z"
+    },
+    {
+      "tool_name": "get_lineage",
+      "args_hash": "20d09039a91ab466",
+      "status": "executed",
+      "reason": "",
+      "timestamp": "2026-12-29T09:34:35.207059Z"
+    }
+  ],
+  "usage": {
+    "provider": "gemini",
+    "model_id": "gemini-2.5-flash",
+    "temperature": 0.0,
+    "seed": 42,
+    "prompt_hashes": {
+      "planner_v1.md": "018613b1651b9853",
+      "extractor_v1.md": "c56d348fdfd2f699",
+      "diagnose_v1.md": "e5d6b737b524a092",
+      "linker_v1.md": "1967a411b49e3a62"
+    },
+    "wall_clock_seconds": 1.7225,
+    "process_cpu_seconds": 0.8443,
+    "process_peak_rss_mib": 124.59,
+    "court_tool_calls": 50,
+    "total_tool_calls": 3,
+    "blocked_tool_calls": 0,
+    "total_tokens": 0,
+    "loopback_count": 0,
+    "llm_calls_answered": 0
+  },
+  "snapshots": {
+    "package_id": "pkg-9ee06c749f1a"
+  }
+}

@@ -1,0 +1,705 @@
+{
+  "package_id": "pkg-5760164834b3",
+  "bundle_id": "07_api_rate_limit",
+  "generated_at": "2026-12-29T09:34:12.125812Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-8075"
+    ],
+    "failure_class": "07_api_rate_limit_dependency",
+    "severity": "CRITICAL",
+    "first_affected_component": "nimbus_lumen_93",
+    "rationale": "Classified as 07_api_rate_limit_dependency (playbook-vocabulary score 3.00) from signal 'value mismatch on dashboard:billed_total'. Measured: the number is 41.4% below the ledger; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 206145.25, expected 351893.63; cobalt_vector_75: 429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries; nimbus_lumen_93: 429 Too Many Requests from api.cobalt-summit-51.partner; backing off",
+    "root_cause_summary": "Court: the API api.cobalt-summit-51.partner: jobs that use it stopped with api errors",
+    "earliest_divergent_node": "cobalt_vector_75",
+    "causal_chain": [
+      "api:api.cobalt-summit-51.partner",
+      "cobalt_vector_75",
+      "pioneer_kite_26"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'cobalt_vector_75'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-5",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads '429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries'.",
+        "cited_evidence_ids": [
+          "ev-005"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "External API rate limit exceeded due to burst or missing backoff",
+        "check": "rate_limit_logged",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-005"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check rate_limit_logged"
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Third-party dependency experiencing outage or high latency",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 3,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 41.4% off the ledger"
+      },
+      "reported_minus_ledger": -145748.38
+    },
+    "target_repo": null,
+    "target_file": null,
+    "proposed_change": "Wait for the API api.cobalt-summit-51.partner to recover. Respect retry intervals, reconcile page counts and deduplicate by source key. Retry only the missed work.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "api:api.cobalt-summit-51.partner",
+        "kind": "wait",
+        "action": "Wait for the API api.cobalt-summit-51.partner to recover. Respect retry intervals, reconcile page counts and deduplicate by source key. Retry only the missed work.",
+        "reverse": "Restore the affected partitions from the pre-run snapshot and compare row counts and checksums.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      },
+      {
+        "cause": "api:api.cobalt-summit-51.partner",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cobalt_vector_75, nimbus_lumen_93, relay_atlas_37, pioneer_kite_26.",
+        "reverse": "Restore the 2026-12-21 partitions for pioneer_kite_26, relay_atlas_37, nimbus_lumen_93, cobalt_vector_75 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "MEDIUM",
+      "score": 2,
+      "reasons": [
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": {
+      "method": "repaired rows, on the read-only copy",
+      "result": 314913.37,
+      "reference": 351893.63,
+      "gap_closed_pct": 75,
+      "passes": false,
+      "why": "the repaired rows are an estimate"
+    },
+    "risks": [
+      "Planned rebuild scope: pioneer_kite_26, relay_atlas_37 and dashboard:billed_total.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "pioneer_kite_26, relay_atlas_37, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 351,893.63.",
+      "cobalt_vector_75 and nimbus_lumen_93 ran again without an error.",
+      "relay_summit_62 looks like earlier days again.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for pioneer_kite_26, relay_atlas_37, nimbus_lumen_93, cobalt_vector_75 from the pre-change snapshot. Restore the affected partitions from the pre-run snapshot and compare row counts and checksums. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_BEARER": 2
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "pioneer_kite_26",
+      "metric": "dashboard:billed_total",
+      "reported": 206145.25,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "api:api.cobalt-summit-51.partner",
+    "domain": "7 API failure, rate limit, dependency",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.992,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 351893.63,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 41.4% below the ledger; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 41.4% off the ledger"
+      }
+    },
+    "injection_flags": [
+      "log 36 on orbit_falcon_16: instruction-like text ignored"
+    ],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "cobalt_vector_75",
+      "relay_atlas_37",
+      "pioneer_kite_26"
+    ],
+    "blast_radius": [
+      "pioneer_kite_26",
+      "relay_atlas_37",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cobalt_vector_75",
+      "nimbus_lumen_93",
+      "relay_atlas_37",
+      "pioneer_kite_26"
+    ],
+    "causes": [
+      "api:api.cobalt-summit-51.partner"
+    ],
+    "first_affected": "nimbus_lumen_93",
+    "attribution": {
+      "status": "OK",
+      "baseline": 206145.25,
+      "with_all_undone": 314913.37,
+      "gap": 145748.38,
+      "contributions": {
+        "api:api.cobalt-summit-51.partner": {
+          "amount": 108768.12,
+          "share_of_gap": 74.6
+        }
+      },
+      "residual": 36980.26,
+      "explained_pct": 74.6,
+      "estimated_within_pct": 2.5,
+      "within_tolerance": true,
+      "exact": false,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job cobalt_vector_75 stopped on 2026-12-21 with: 429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries [E4]",
+        "cited": [
+          "E4"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "ESTIMATED",
+        "text": "With relay_summit_62 as on 2026-12-18 to 2026-12-20, the total would be about 314,913.37 instead of 206,145.25. This is an estimate worked out from other days; nothing on the copy can show the real total; the ledger says 351,893.63. [E11]",
+        "cited": [
+          "E11"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "Jobs that use the API api.cobalt-summit-51.partner: 2, of which 2 stopped the same way. It is the root cause. [E10]",
+        "cited": [
+          "E10"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 37,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 13,
+      "tool_calls": 55,
+      "duplicate_queries_skipped": 8,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-8075"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "relay_summit_62"
+      ],
+      "value": 314913.37,
+      "residual": 36980.26,
+      "exact": false,
+      "basis": "estimated",
+      "support": {
+        "relay_summit_62": 0.994
+      },
+      "legitimate": {},
+      "amounts": {
+        "relay_summit_62": -108768.12
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "relay_summit_62",
+          "what": "relay_summit_62 as on 2026-12-18 to 2026-12-20",
+          "total": 314913.37,
+          "basis": "estimated",
+          "within_pct": 2.53,
+          "suspects": []
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "relay_summit_62"
+          ],
+          "total": 314913.37,
+          "belief": 0.9944
+        },
+        {
+          "undone": [],
+          "total": 206145.25,
+          "belief": 0.0056
+        }
+      ]
+    },
+    "uncertainty_bits": 0.05,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 351,893.63.",
+        "day": "2026-12-21",
+        "tables": [
+          "zenith_delta_32"
+        ],
+        "value": 351893.63,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "cobalt_vector_75 and nimbus_lumen_93 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "cobalt_vector_75",
+          "nimbus_lumen_93"
+        ]
+      },
+      {
+        "id": "tables",
+        "what": "relay_summit_62 looks like earlier days again.",
+        "day": "2026-12-21",
+        "tables": [
+          "relay_summit_62"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "zenith_delta_32"
+        ],
+        "values": {
+          "2026-12-18": 312150.15,
+          "2026-12-19": 321720.92,
+          "2026-12-20": 309075.24
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "api",
+      "id": "api.cobalt-summit-51.partner",
+      "summary": "jobs that use it stopped with api errors",
+      "file": null,
+      "commit": null
+    },
+    "suspects": {
+      "change:c1-882": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via relay_atlas_37",
+          "T3": "zenith_delta_32: average 206,145.25 is outside the healthy range 309,075.24 to 321,720.92",
+          "T5": "it changes only comments or layout, so the total cannot depend on it"
+        },
+        "summary": "Add comment to billing model",
+        "explained_by": null,
+        "p": 0.01,
+        "evidence": "E1",
+        "name": "Add comment to billing model (commit 7b0163d138, relay_atlas_37)",
+        "why": "Ruled out: it changes only comments or layout, so the total cannot depend on it"
+      },
+      "change:c2-319": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_falcon_16",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "max_retries 3 -> 5 (commit 1fd42a3962, orbit_falcon_16)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-204": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via atlas_falcon_42",
+          "T3": "its outputs match healthy days",
+          "T5": "no new-looking rows to remove"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.005,
+        "evidence": "E3",
+        "name": "Depot master refreshed from ERP (commit 8ad44ae05b, summit_kite_28)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "job:cobalt_vector_75": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T6": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_vector_75",
+          "T3": "relay_summit_62: row count 177 is outside the healthy range 280 to 291",
+          "T3n": "error type never seen on healthy days",
+          "T6": "matches past incident INC-0388",
+          "T8": "with relay_summit_62 as on 2026-12-18 to 2026-12-20, the total moves from 206,145.25 to 314,913.37, give or take 2.5%, 75% of the gap to the ledger 351,893.63"
+        },
+        "summary": "partial: 429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries",
+        "explained_by": "api:api.cobalt-summit-51.partner",
+        "p": 0.02,
+        "evidence": "E4",
+        "name": "Job cobalt_vector_75",
+        "why": "A result of the API api.cobalt-summit-51.partner, not a cause of its own"
+      },
+      "api:api.cobalt-summit-51.partner": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS",
+          "T8": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_vector_75",
+          "T3": "relay_summit_62: row count 177 is outside the healthy range 280 to 291",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way",
+          "T8": "with relay_summit_62 as on 2026-12-18 to 2026-12-20, the total moves from 206,145.25 to 314,913.37, give or take 2.5%, 75% of the gap to the ledger 351,893.63"
+        },
+        "summary": "jobs that use it stopped with api errors",
+        "explained_by": null,
+        "p": 0.992,
+        "evidence": "E5",
+        "name": "The API api.cobalt-summit-51.partner",
+        "why": "The cause: with relay_summit_62 as on 2026-12-18 to 2026-12-20, the total moves from 206,145.25 to 314,913.37, give or take 2.5%, 75% of the gap to the ledger 351,893.63"
+      },
+      "job:nimbus_lumen_93": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T6": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "lumen_onyx_98_returns: row count 55 is outside the healthy range 100 to 100",
+          "T3n": "error type never seen on healthy days",
+          "T6": "matches past incident INC-0388"
+        },
+        "summary": "partial: 429 Too Many Requests from api.cobalt-summit-51.partner; backing off",
+        "explained_by": null,
+        "p": 0.012,
+        "evidence": "E7",
+        "name": "Job nimbus_lumen_93",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c3-204",
+        "what": "change c3-204: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c2-319",
+        "what": "change c2-319: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T22:45:00",
+        "kind": "change",
+        "suspect": "change:c1-882",
+        "what": "change c1-882: Add comment to billing model"
+      },
+      {
+        "at": "2026-12-21T01:14:00",
+        "kind": "failure",
+        "suspect": "job:nimbus_lumen_93",
+        "what": "nimbus_lumen_93 partial: 429 Too Many Requests from api.cobalt-summit-51.partner; backing off"
+      },
+      {
+        "at": "2026-12-21T01:16:00",
+        "kind": "failure",
+        "suspect": "job:cobalt_vector_75",
+        "what": "cobalt_vector_75 partial: 429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped af"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-8075 fired on pioneer_kite_26"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-882",
+          "at": "2026-12-20T22:45:00",
+          "kind": "sql",
+          "target": "relay_atlas_37",
+          "summary": "Add comment to billing model",
+          "file": "models/relay_atlas_37.sql",
+          "commit": "7b0163d138"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-319",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "orbit_falcon_16",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/orbit_falcon_16.yaml",
+          "commit": "1fd42a3962"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-204",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "summit_kite_28",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/summit_kite_28.yaml",
+          "commit": "8ad44ae05b"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "run",
+        "detail": {
+          "job": "cobalt_vector_75",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:16:00",
+          "error": "429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "cobalt_vector_75",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:16:00",
+          "error": "429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "run",
+        "detail": {
+          "job": "nimbus_lumen_93",
+          "day": "2026-12-21",
+          "status": "PARTIAL",
+          "start": "2026-12-21T01:14:00",
+          "error": "429 Too Many Requests from api.cobalt-summit-51.partner; backing off"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E10",
+        "kind": "census",
+        "detail": {
+          "shared": "api:api.cobalt-summit-51.partner",
+          "called": "the API api.cobalt-summit-51.partner",
+          "used_by": 2,
+          "stopped": 2,
+          "jobs": [
+            "cobalt_vector_75",
+            "nimbus_lumen_93"
+          ]
+        },
+        "taint": "computed"
+      },
+      {
+        "id": "E11",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With relay_summit_62 as on 2026-12-18 to 2026-12-20",
+          "before": 206145.25,
+          "after": 314913.37,
+          "reference": 351893.63,
+          "unexplained": 36980.26,
+          "exact": false
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "c102aca91c117bf1fc3a57820f648691e23022f7a59c6b645f45223ecef6a0d8",
+  "plan_hash": "84cc2b123bf099613d5d4dc93cf8ca4bdeaa9db23fd2199ee08f83a68724f0ab",
+  "initial_signal": {
+    "signal_id": "ALR-8075",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "pioneer_kite_26",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 206145.25, expected 351893.63; cobalt_vector_75: 429 Too Many Requests from api.cobalt-summit-51.partner; 40% of pages skipped after retries; nimbus_lumen_93: 429 Too Many Requests from api.cobalt-summit-51.partner; backing off",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 2,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: the API api.cobalt-summit-51.partner: jobs that use it stopped with api errors; supported by evidence E5, E4, E11, E10.",
+  "tool_calls": {
+    "total": 7,
+    "blocked": 0
+  }
+}

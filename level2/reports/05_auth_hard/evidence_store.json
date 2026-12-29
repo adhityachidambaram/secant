@@ -1,0 +1,249 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-29T09:34:02.143443Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "kite_nimbus_94",
+      "entries": [
+        {
+          "ts": "2026-12-18T02:00:00",
+          "component": "kite_nimbus_94",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T02:00:00",
+          "component": "kite_nimbus_94",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T02:00:00",
+          "component": "kite_nimbus_94",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T02:00:00",
+          "component": "kite_nimbus_94",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"kite_nimbus_94\", \"entries\": [{\"component\": \"kite_nimbus_94\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T02:00:00\"}, {\"component\": \"kite_nimbus_94\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T02:00:00\"}, {\"component\": \"kite_nimbus_94\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-20\", \"ts\": \"2026-12-20T02:00:00\"}, {\"component\": \"kite_nimbus_94\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-21\", \"ts\": \"2026-12-21T02:0",
+    "sha256": "c69af54da04b5d47dcb45b704baefd620bb1343d0191ff931cb23387ce76820b"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-29T09:34:02.144962Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "kite_nimbus_94",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"kite_nimbus_94\", \"config\": {}}",
+    "sha256": "3e4c86975214cca272b8909f1bd775d94a00715c9ce1dd3ad07bd6395fff10dc"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "search_incidents",
+    "tool_name": "search_incidents",
+    "collected_at": "2026-12-29T09:34:02.146107Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "query": "",
+      "incidents": [
+        {
+          "id": "INC-0412",
+          "summary": "Out-of-memory kills on reference refresh job; surcharge missing; fixed by raising memory",
+          "signature": "exit code 137 out of memory"
+        },
+        {
+          "id": "INC-0388",
+          "summary": "Partner API throttled ingestion; partial shipments; fixed with backoff and quota raise",
+          "signature": "429 Too Many Requests"
+        },
+        {
+          "id": "INC-0301",
+          "summary": "Column rename in source broke billing build",
+          "signature": "Binder Error Referenced column not found"
+        }
+      ]
+    },
+    "raw_snippet": "{\"incidents\": [{\"id\": \"INC-0412\", \"signature\": \"exit code 137 out of memory\", \"summary\": \"Out-of-memory kills on reference refresh job; surcharge missing; fixed by raising memory\"}, {\"id\": \"INC-0388\", \"signature\": \"429 Too Many Requests\", \"summary\": \"Partner API throttled ingestion; partial shipments; fixed with backoff and quota raise\"}, {\"id\": \"INC-0301\", \"signature\": \"Binder Error Referenced column not found\", \"summary\": \"Column rename in source broke billing build\"}], \"query\": \"\"}",
+    "sha256": "fb6b4ad8fedacf69859d4ddd047436d1a0dff07762ed091f1c4b53eca1ca30bc"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-29T09:34:02.147406Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "kite_nimbus_94",
+      "inspected_nodes": [
+        "kite_nimbus_94",
+        "nimbus_harbor_21",
+        "ember_cargo_78",
+        "lotus_falcon_73",
+        "aurora_orbit_24",
+        "quartz_vector_78",
+        "harbor_summit_19",
+        "summit_zenith_38",
+        "cargo_falcon_85",
+        "ember_lotus_63",
+        "relay_lumen_46"
+      ],
+      "nodes": [
+        {
+          "id": "kite_nimbus_94",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "nimbus_harbor_21",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_cargo_78",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "lotus_falcon_73",
+          "status": "UNKNOWN",
+          "schema_changed": false
+        },
+        {
+          "id": "aurora_orbit_24",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_vector_78",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "harbor_summit_19",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "summit_zenith_38",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cargo_falcon_85",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_lotus_63",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "relay_lumen_46",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "ember_cargo_78"
+      ],
+      "earliest_divergent_node": "ember_cargo_78"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"ember_cargo_78\"], \"earliest_divergent_node\": \"ember_cargo_78\", \"inspected_nodes\": [\"kite_nimbus_94\", \"nimbus_harbor_21\", \"ember_cargo_78\", \"lotus_falcon_73\", \"aurora_orbit_24\", \"quartz_vector_78\", \"harbor_summit_19\", \"summit_zenith_38\", \"cargo_falcon_85\", \"ember_lotus_63\", \"relay_lumen_46\"], \"nodes\": [{\"id\": \"kite_nimbus_94\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"nimbus_harbor_21\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"ember_cargo_78\", \"schem",
+    "sha256": "4ee7b9d7cade40c5a1c5e4b7c414a3b40796ba799b80e31b94c708f849439884"
+  },
+  "ev-005": {
+    "evidence_id": "ev-005",
+    "source": "get_logs",
+    "tool_name": "get_logs",
+    "collected_at": "2026-12-29T09:34:02.149943Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "ember_cargo_78",
+      "entries": [
+        {
+          "ts": "2026-12-21T01:20:00",
+          "component": "ember_cargo_78",
+          "level": "ERROR",
+          "msg": "403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24"
+        },
+        {
+          "ts": "2026-12-18T01:07:00",
+          "component": "ember_cargo_78",
+          "level": "INFO",
+          "msg": "run started for 2026-12-18"
+        },
+        {
+          "ts": "2026-12-19T01:00:00",
+          "component": "ember_cargo_78",
+          "level": "INFO",
+          "msg": "run started for 2026-12-19"
+        },
+        {
+          "ts": "2026-12-20T01:08:00",
+          "component": "ember_cargo_78",
+          "level": "INFO",
+          "msg": "run started for 2026-12-20"
+        },
+        {
+          "ts": "2026-12-21T01:20:00",
+          "component": "ember_cargo_78",
+          "level": "INFO",
+          "msg": "run started for 2026-12-21"
+        },
+        {
+          "ts": "2026-12-21T01:20:03",
+          "component": "ember_cargo_78",
+          "level": "ERROR",
+          "msg": "403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24"
+        }
+      ]
+    },
+    "raw_snippet": "{\"component\": \"ember_cargo_78\", \"entries\": [{\"component\": \"ember_cargo_78\", \"level\": \"ERROR\", \"msg\": \"403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24\", \"ts\": \"2026-12-21T01:20:00\"}, {\"component\": \"ember_cargo_78\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-18\", \"ts\": \"2026-12-18T01:07:00\"}, {\"component\": \"ember_cargo_78\", \"level\": \"INFO\", \"msg\": \"run started for 2026-12-19\", \"ts\": \"2026-12-19T01:00:00\"}, {\"component\": \"ember_cargo_78\", \"level\": \"INFO\", \"m",
+    "sha256": "888e13a9a5104c1662e1d41ff00003248260509a140673bade094548697fddcc"
+  },
+  "ev-006": {
+    "evidence_id": "ev-006",
+    "source": "read_config",
+    "tool_name": "read_config",
+    "collected_at": "2026-12-29T09:34:02.151384Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "component": "ember_cargo_78",
+      "config": {}
+    },
+    "raw_snippet": "{\"component\": \"ember_cargo_78\", \"config\": {}}",
+    "sha256": "23b8bcddcf74ce14f03ff8a2ff97e46fa44e08263036c0c7a410ace915dc888d"
+  }
+}

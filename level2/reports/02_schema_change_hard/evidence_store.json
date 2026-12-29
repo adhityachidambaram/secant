@@ -1,0 +1,186 @@
+{
+  "ev-001": {
+    "evidence_id": "ev-001",
+    "source": "get_lineage",
+    "tool_name": "get_lineage",
+    "collected_at": "2026-12-29T09:33:53.756867Z",
+    "taint": "trusted_metadata",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "target_node": "kite_cobalt_93",
+      "inspected_nodes": [
+        "kite_cobalt_93",
+        "vector_orbit_17",
+        "falcon_lotus_68",
+        "ember_orbit_52",
+        "delta_cargo_17",
+        "ember_orbit_45",
+        "summit_atlas_78",
+        "onyx_relay_82",
+        "onyx_lotus_36",
+        "cobalt_pioneer_20",
+        "quartz_delta_81"
+      ],
+      "nodes": [
+        {
+          "id": "kite_cobalt_93",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "vector_orbit_17",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "falcon_lotus_68",
+          "status": "FAILED",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_orbit_52",
+          "status": "UNKNOWN",
+          "schema_changed": true
+        },
+        {
+          "id": "delta_cargo_17",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "ember_orbit_45",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "summit_atlas_78",
+          "status": "UNKNOWN",
+          "schema_changed": null
+        },
+        {
+          "id": "onyx_relay_82",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "onyx_lotus_36",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "cobalt_pioneer_20",
+          "status": "HEALTHY",
+          "schema_changed": null
+        },
+        {
+          "id": "quartz_delta_81",
+          "status": "HEALTHY",
+          "schema_changed": null
+        }
+      ],
+      "divergent_nodes": [
+        "falcon_lotus_68",
+        "ember_orbit_52"
+      ],
+      "earliest_divergent_node": "ember_orbit_52"
+    },
+    "raw_snippet": "{\"divergent_nodes\": [\"falcon_lotus_68\", \"ember_orbit_52\"], \"earliest_divergent_node\": \"ember_orbit_52\", \"inspected_nodes\": [\"kite_cobalt_93\", \"vector_orbit_17\", \"falcon_lotus_68\", \"ember_orbit_52\", \"delta_cargo_17\", \"ember_orbit_45\", \"summit_atlas_78\", \"onyx_relay_82\", \"onyx_lotus_36\", \"cobalt_pioneer_20\", \"quartz_delta_81\"], \"nodes\": [{\"id\": \"kite_cobalt_93\", \"schema_changed\": null, \"status\": \"HEALTHY\"}, {\"id\": \"vector_orbit_17\", \"schema_changed\": null, \"status\": \"UNKNOWN\"}, {\"id\": \"falcon_lotu",
+    "sha256": "e1bd5bd5f39c4092b6589f336a646bbe9792980dc6f14e7b3c36be8fda990dfb"
+  },
+  "ev-002": {
+    "evidence_id": "ev-002",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-29T09:33:53.758968Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "kite_cobalt_93",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"kite_cobalt_93\", \"metadata\": {}}",
+    "sha256": "8e157ae54a757d0d882056207927b353bb682a89634d85e456bbef2fae674393"
+  },
+  "ev-003": {
+    "evidence_id": "ev-003",
+    "source": "fetch_git_diffs",
+    "tool_name": "fetch_git_diffs",
+    "collected_at": "2026-12-29T09:33:53.760195Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "repo": null,
+      "diffs": [
+        {
+          "commit": "6301a0e872",
+          "component": "ember_orbit_52",
+          "msg": "Renamed column lumen_harbor_59 to lumen_harbor_59_kg in ember_orbit_52",
+          "files": [
+            "contracts/ember_orbit_52.sql"
+          ],
+          "timestamp": "2026-12-20T22:10:00"
+        },
+        {
+          "commit": "a7623945c1",
+          "component": "cobalt_pioneer_20",
+          "msg": "max_retries 3 -> 5",
+          "files": [
+            "config/cobalt_pioneer_20.yaml"
+          ],
+          "timestamp": "2026-12-20T21:00:00"
+        },
+        {
+          "commit": "3adba08715",
+          "component": "relay_nimbus_49",
+          "msg": "Release 2.3.1 for fleet metrics",
+          "files": [
+            "src/relay_nimbus_49.py"
+          ],
+          "timestamp": "2026-12-20T23:30:00"
+        },
+        {
+          "commit": "51970f139a",
+          "component": "delta_cargo_17",
+          "msg": "Depot master refreshed from ERP",
+          "files": [
+            "contracts/delta_cargo_17.yaml"
+          ],
+          "timestamp": "2026-12-20T18:00:00"
+        },
+        {
+          "commit": "da0d572494",
+          "component": "onyx_relay_82",
+          "msg": "log_level INFO -> DEBUG",
+          "files": [
+            "config/onyx_relay_82.yaml"
+          ],
+          "timestamp": "2026-12-20T20:50:00"
+        }
+      ]
+    },
+    "raw_snippet": "{\"diffs\": [{\"commit\": \"6301a0e872\", \"component\": \"ember_orbit_52\", \"files\": [\"contracts/ember_orbit_52.sql\"], \"msg\": \"Renamed column lumen_harbor_59 to lumen_harbor_59_kg in ember_orbit_52\", \"timestamp\": \"2026-12-20T22:10:00\"}, {\"commit\": \"a7623945c1\", \"component\": \"cobalt_pioneer_20\", \"files\": [\"config/cobalt_pioneer_20.yaml\"], \"msg\": \"max_retries 3 -> 5\", \"timestamp\": \"2026-12-20T21:00:00\"}, {\"commit\": \"3adba08715\", \"component\": \"relay_nimbus_49\", \"files\": [\"src/relay_nimbus_49.py\"], \"msg\": \"R",
+    "sha256": "867f859c64b3fc8f00cca6ef5f97ed53eebe9216dc4bf2e6d4f64085e56f6272"
+  },
+  "ev-004": {
+    "evidence_id": "ev-004",
+    "source": "get_metadata",
+    "tool_name": "get_metadata",
+    "collected_at": "2026-12-29T09:33:53.761481Z",
+    "taint": "untrusted_external",
+    "redacted": false,
+    "injection_flagged": false,
+    "injection_notes": [],
+    "payload": {
+      "entity_id": "ember_orbit_52",
+      "metadata": {}
+    },
+    "raw_snippet": "{\"entity_id\": \"ember_orbit_52\", \"metadata\": {}}",
+    "sha256": "4528a226a58de03ee0250953c2f351eaf809fc085b21e32262860253f5b89c3b"
+  }
+}

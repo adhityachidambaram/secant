@@ -1,0 +1,555 @@
+{
+  "package_id": "pkg-ec27ac6db3f3",
+  "bundle_id": "03_sql_change",
+  "generated_at": "2026-12-29T09:33:55.960836Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-1999"
+    ],
+    "failure_class": "03_sql_transformation_error",
+    "severity": "CRITICAL",
+    "first_affected_component": "cobalt_cargo_36",
+    "rationale": "Classified as 08_data_quality_source_condition (playbook-vocabulary score 2.00) from signal 'value mismatch on dashboard:billed_total'. Revised to 03_sql_transformation_error after testing change:c1-824. Measured: the number is 7.7% below the ledger; no failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "value mismatch on dashboard:billed_total for 2026-12-21: observed 343805.04, expected 372344.23",
+    "root_cause_summary": "Court: change c1-824 in models/cobalt_cargo_36.sql: Tidy joins in billing model",
+    "earliest_divergent_node": null,
+    "causal_chain": [
+      "change:c1-824",
+      "falcon_lumen_47"
+    ],
+    "verified_claims": [],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Upstream source emitted malformed or null records",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "Late-arriving partition caused completeness check failure",
+        "check": null,
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No evidence check for this hypothesis; the Court's tests decide."
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 2,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 7.7% off the ledger"
+      },
+      "reported_minus_ledger": -28539.19
+    },
+    "target_repo": null,
+    "target_file": "models/cobalt_cargo_36.sql",
+    "proposed_change": "Take change c1-824, \"Tidy joins in billing model\", out of the query of cobalt_cargo_36.\n--- a/models/cobalt_cargo_36.sql\n+++ b/models/cobalt_cargo_36.sql (PROPOSED, NOT APPLIED)\n@@ -1,6 +1,6 @@\n SELECT s.falcon_harbor_74 AS falcon_harbor_74, ROUND(SUM(s.nimbus_vector_94 * r.delta_lotus_38 * (1 + COALESCE(f.kite_ember_46, 0) / 100.0)), 2) AS summit_onyx_38\n FROM lumen_harbor_51 s\n-JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\n+LEFT JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\n LEFT JOIN cobalt_falcon_53 f ON f.relay_nimbus_48 = s.relay_nimbus_48 AND f.falcon_harbor_74 = s.falcon_harbor_74\n JOIN zenith_kite_55 r ON r.relay_nimbus_48 = s.relay_nimbus_48\n GROUP BY 1",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c1-824",
+        "kind": "code",
+        "action": "Take change c1-824, \"Tidy joins in billing model\", out of the query of cobalt_cargo_36.",
+        "reverse": "Review the inverse diff for models/cobalt_cargo_36.sql against the proposed version and restore its original SQL.",
+        "patch": "--- a/models/cobalt_cargo_36.sql\n+++ b/models/cobalt_cargo_36.sql (PROPOSED, NOT APPLIED)\n@@ -1,6 +1,6 @@\n SELECT s.falcon_harbor_74 AS falcon_harbor_74, ROUND(SUM(s.nimbus_vector_94 * r.delta_lotus_38 * (1 + COALESCE(f.kite_ember_46, 0) / 100.0)), 2) AS summit_onyx_38\n FROM lumen_harbor_51 s\n-JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\n+LEFT JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\n LEFT JOIN cobalt_falcon_53 f ON f.relay_nimbus_48 = s.relay_nimbus_48 AND f.falcon_harbor_74 = s.falcon_harbor_74\n JOIN zenith_kite_55 r ON r.relay_nimbus_48 = s.relay_nimbus_48\n GROUP BY 1\n",
+        "reverse_patch": "--- a/models/cobalt_cargo_36.sql\n+++ b/models/cobalt_cargo_36.sql (PROPOSED, NOT APPLIED)\n@@ -1,6 +1,6 @@\n SELECT s.falcon_harbor_74 AS falcon_harbor_74, ROUND(SUM(s.nimbus_vector_94 * r.delta_lotus_38 * (1 + COALESCE(f.kite_ember_46, 0) / 100.0)), 2) AS summit_onyx_38\n FROM lumen_harbor_51 s\n-LEFT JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\n+JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\n LEFT JOIN cobalt_falcon_53 f ON f.relay_nimbus_48 = s.relay_nimbus_48 AND f.falcon_harbor_74 = s.falcon_harbor_74\n JOIN zenith_kite_55 r ON r.relay_nimbus_48 = s.relay_nimbus_48\n GROUP BY 1\n",
+        "file": "models/cobalt_cargo_36.sql"
+      },
+      {
+        "cause": "change:c1-824",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: cobalt_cargo_36, falcon_lumen_47.",
+        "reverse": "Restore the 2026-12-21 partitions for falcon_lumen_47, cobalt_cargo_36 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "LOW",
+      "score": 1,
+      "reasons": [
+        "The SLA was breached. Notify downstream owners before republishing."
+      ]
+    },
+    "replay": {
+      "method": "patched query replayed on the read-only copy",
+      "result": 372344.23,
+      "reference": 372344.23,
+      "gap_closed_pct": 100,
+      "passes": true,
+      "why": null
+    },
+    "risks": [
+      "Planned rebuild scope: falcon_lumen_47 and dashboard:billed_total.",
+      "The SLA was breached. Notify downstream owners before republishing."
+    ],
+    "blast_radius": "falcon_lumen_47, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 372,344.23.",
+      "The query no longer holds change c1-824.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for falcon_lumen_47, cobalt_cargo_36 from the pre-change snapshot. Review the inverse diff for models/cobalt_cargo_36.sql against the proposed version and restore its original SQL. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_GITHUB_TOKEN": 1,
+    "REDACTED_BEARER": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "falcon_lumen_47",
+      "metric": "dashboard:billed_total",
+      "reported": 343805.04,
+      "kind": "value_mismatch",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-824",
+    "domain": "3 SQL or transformation error",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.998,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 372344.23,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "the number is 7.7% below the ledger; no failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; published 7.7% off the ledger"
+      }
+    },
+    "injection_flags": [
+      "log 34 on falcon_lumen_47: instruction-like text ignored"
+    ],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "cobalt_cargo_36",
+      "falcon_lumen_47"
+    ],
+    "blast_radius": [
+      "falcon_lumen_47",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "cobalt_cargo_36",
+      "falcon_lumen_47"
+    ],
+    "causes": [
+      "change:c1-824"
+    ],
+    "first_affected": "cobalt_cargo_36",
+    "attribution": {
+      "status": "OK",
+      "baseline": 343805.04,
+      "with_all_undone": 372344.23,
+      "gap": 28539.19,
+      "contributions": {
+        "change:c1-824": {
+          "amount": 28539.19,
+          "share_of_gap": 100.0
+        }
+      },
+      "residual": 0.0,
+      "explained_pct": 100.0,
+      "estimated_within_pct": 0.2,
+      "within_tolerance": true,
+      "exact": true,
+      "replays": 2
+    },
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "With change c1-824 taken out, the total moves from 343,805.04 to 372,344.23; the ledger says 372,344.23, which leaves 0.00 unexplained. [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "repair"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-824 made at 2026-12-20T21:40:00 (Tidy joins in billing model) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 37,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 8,
+      "tool_calls": 55,
+      "duplicate_queries_skipped": 3,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-1999"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "restored",
+      "members": [
+        "change:c1-824"
+      ],
+      "value": 372344.23,
+      "residual": 0.0,
+      "exact": true,
+      "basis": "reproduced",
+      "support": {
+        "change:c1-824": 0.999
+      },
+      "legitimate": {},
+      "amounts": {
+        "change:c1-824": -28539.19
+      },
+      "undecided": [],
+      "worlds_compared": 2,
+      "alone": [
+        {
+          "undo": "change:c1-824",
+          "what": "undoing change:c1-824",
+          "total": 372344.23,
+          "basis": "reproduced",
+          "within_pct": 0.0,
+          "suspects": [
+            "change:c1-824"
+          ]
+        }
+      ],
+      "explanations": [
+        {
+          "undone": [
+            "change:c1-824"
+          ],
+          "total": 372344.23,
+          "belief": 0.9991
+        }
+      ]
+    },
+    "uncertainty_bits": 0.01,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 372,344.23.",
+        "day": "2026-12-21",
+        "tables": [
+          "lotus_cobalt_21"
+        ],
+        "value": 372344.23,
+        "within": 0.005
+      },
+      {
+        "id": "gone:change:c1-824",
+        "what": "The query no longer holds change c1-824.",
+        "job": "cobalt_cargo_36",
+        "before": "SELECT s.falcon_harbor_74 AS falcon_harbor_74, ROUND(SUM(s.nimbus_vector_94 * r.delta_lotus_38 * (1 + COALESCE(f.kite_ember_46, 0) / 100.0)), 2) AS summit_onyx_38\nFROM lumen_harbor_51 s\nLEFT JOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\nLEFT JOIN cobalt_falcon_53 f ON f.relay_nimbus_48 = s.relay_nimbus_48 AND f.falcon_harbor_74 = s.falcon_harbor_74\nJOIN zenith_kite_55 r ON r.relay_nimbus_48 = s.relay_nimbus_48\nGROUP BY 1",
+        "after": "SELECT s.falcon_harbor_74 AS falcon_harbor_74, ROUND(SUM(s.nimbus_vector_94 * r.delta_lotus_38 * (1 + COALESCE(f.kite_ember_46, 0) / 100.0)), 2) AS summit_onyx_38\nFROM lumen_harbor_51 s\nJOIN kite_aurora_63 d ON s.lumen_vector_57 = d.lumen_vector_57\nLEFT JOIN cobalt_falcon_53 f ON f.relay_nimbus_48 = s.relay_nimbus_48 AND f.falcon_harbor_74 = s.falcon_harbor_74\nJOIN zenith_kite_55 r ON r.relay_nimbus_48 = s.relay_nimbus_48\nGROUP BY 1"
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "lotus_cobalt_21"
+        ],
+        "values": {
+          "2026-12-18": 342727.99,
+          "2026-12-19": 338872.45,
+          "2026-12-20": 394489.68
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-824",
+      "summary": "Tidy joins in billing model",
+      "file": "models/cobalt_cargo_36.sql",
+      "commit": "c041b39764"
+    },
+    "suspects": {
+      "change:c1-824": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T5": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via cobalt_cargo_36",
+          "T3": "lotus_cobalt_21: feeds the mismatched metric",
+          "T5": "undoing it moves the total from 343,805.04 to 372,344.23, 100% of the gap to the ledger 372,344.23"
+        },
+        "summary": "Tidy joins in billing model",
+        "explained_by": null,
+        "p": 0.998,
+        "evidence": "E1",
+        "name": "Tidy joins in billing model (commit c041b39764, cobalt_cargo_36)",
+        "why": "The cause: undoing it moves the total from 343,805.04 to 372,344.23, 100% of the gap to the ledger 372,344.23"
+      },
+      "change:c2-222": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED",
+          "T5": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via nimbus_cargo_40",
+          "T3": "its outputs match healthy days",
+          "T5": "no new-looking rows to remove"
+        },
+        "summary": "Depot master refreshed from ERP",
+        "explained_by": null,
+        "p": 0.005,
+        "evidence": "E2",
+        "name": "Depot master refreshed from ERP (commit 2917007ecb, kite_aurora_63)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-948": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E3",
+        "name": "Release 2.3.1 for fleet metrics (commit e17ea406e6, orbit_harbor_14)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c4-698": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via orbit_delta_26",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E4",
+        "name": "max_retries 3 -> 5 (commit 95648ebbfa, orbit_delta_26)",
+        "why": "Ruled out: its outputs match healthy days"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T18:00:00",
+        "kind": "change",
+        "suspect": "change:c2-222",
+        "what": "change c2-222: Depot master refreshed from ERP"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c4-698",
+        "what": "change c4-698: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T21:40:00",
+        "kind": "change",
+        "suspect": "change:c1-824",
+        "what": "change c1-824: Tidy joins in billing model"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c3-948",
+        "what": "change c3-948: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-1999 fired on falcon_lumen_47"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-824",
+          "at": "2026-12-20T21:40:00",
+          "kind": "sql",
+          "target": "cobalt_cargo_36",
+          "summary": "Tidy joins in billing model",
+          "file": "models/cobalt_cargo_36.sql",
+          "commit": "c041b39764"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-222",
+          "at": "2026-12-20T18:00:00",
+          "kind": "data_source",
+          "target": "kite_aurora_63",
+          "summary": "Depot master refreshed from ERP",
+          "file": "contracts/kite_aurora_63.yaml",
+          "commit": "2917007ecb"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-948",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "orbit_harbor_14",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/orbit_harbor_14.py",
+          "commit": "e17ea406e6"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-698",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "orbit_delta_26",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/orbit_delta_26.yaml",
+          "commit": "95648ebbfa"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "replay",
+        "detail": {
+          "taken_out": "With change c1-824 taken out",
+          "before": 343805.04,
+          "after": 372344.23,
+          "reference": 372344.23,
+          "unexplained": 0.0,
+          "exact": true
+        },
+        "taint": "computed"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "758ea2215f98ada1bdb12aa883ce5dcb9780f4fbdb5650100b8144488c51684f",
+  "plan_hash": "ab9e836eaed9959d5c42746abf4c19046b30f9f4d86200ae1234bf6332f0a2de",
+  "initial_signal": {
+    "signal_id": "ALR-1999",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "falcon_lumen_47",
+    "severity": "HIGH",
+    "title": "value mismatch on dashboard:billed_total",
+    "description": "value mismatch on dashboard:billed_total for 2026-12-21: observed 343805.04, expected 372344.23",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 0,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "unsupported"
+  },
+  "justification": "Proposed because Court: change c1-824 in models/cobalt_cargo_36.sql: Tidy joins in billing model; supported by evidence E1, E5.",
+  "tool_calls": {
+    "total": 3,
+    "blocked": 0
+  }
+}

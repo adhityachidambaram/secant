@@ -1,0 +1,696 @@
+{
+  "package_id": "pkg-8f5e30a22b9f",
+  "bundle_id": "05_auth_hard",
+  "generated_at": "2026-12-29T09:34:03.136160Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-6770"
+    ],
+    "failure_class": "05_auth_permissions_connectivity",
+    "severity": "CRITICAL",
+    "first_affected_component": "delta_lumen_34",
+    "rationale": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 3.00) from signal 'freshness on dashboard:billed_total'. Measured: report missing for 2026-12-21; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 347429.88; ember_cargo_78: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24; delta_lumen_34: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24",
+    "root_cause_summary": "Court: change c1-910 in iam/ember_cargo_78.yaml: Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review",
+    "earliest_divergent_node": "ember_cargo_78",
+    "causal_chain": [
+      "change:c1-910",
+      "ember_cargo_78",
+      "kite_nimbus_94"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'ember_cargo_78'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-5",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads '403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24'.",
+        "cited_evidence_ids": [
+          "ev-005"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Secret or API key rotated in one service but stale in another",
+        "check": "credential_error_logged",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "IAM role or firewall rule revoked required access",
+        "check": "permission_error_logged",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-005"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check permission_error_logged"
+      }
+    ],
+    "confidence_score": 0.7,
+    "confidence_band": "MEDIUM",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 2,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      },
+      "reported_minus_ledger": null
+    },
+    "target_repo": null,
+    "target_file": "iam/ember_cargo_78.yaml",
+    "proposed_change": "Have the access owner verify the principal and object for ember_cargo_78 in change c1-910, \"Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review\", then restore only the revoked read permission. Confirm the intended read succeeds and unrelated objects remain denied.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c1-910",
+        "kind": "permission",
+        "action": "Have the access owner verify the principal and object for ember_cargo_78 in change c1-910, \"Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review\", then restore only the revoked read permission. Confirm the intended read succeeds and unrelated objects remain denied.",
+        "reverse": "Remove the access again.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": "iam/ember_cargo_78.yaml"
+      },
+      {
+        "cause": "change:c1-910",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: ember_cargo_78, kite_nimbus_94.",
+        "reverse": "Restore the 2026-12-21 partitions for kite_nimbus_94, ember_cargo_78 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "HIGH",
+      "score": 5,
+      "reasons": [
+        "The cause is likely, not proven.",
+        "Access gets wider; the owner of the access review must agree.",
+        "Another cause is still open, so this may not be the whole fix.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": null,
+    "risks": [
+      "Planned rebuild scope: kite_nimbus_94 and dashboard:billed_total.",
+      "The cause is likely, not proven.",
+      "Access gets wider; the owner of the access review must agree.",
+      "Another cause is still open, so this may not be the whole fix.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "kite_nimbus_94, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 347,429.88.",
+      "delta_lumen_34 and ember_cargo_78 ran again without an error.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for kite_nimbus_94, ember_cargo_78 from the pre-change snapshot. Remove the access again. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_BEARER": 1,
+    "REDACTED_PASSWORD": 1
+  },
+  "injection_flags": [],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "kite_nimbus_94",
+      "metric": "dashboard:billed_total",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-910",
+    "domain": "5 Authentication, permissions, connectivity",
+    "confidence": 0.7,
+    "band": "MEDIUM",
+    "calibrated_p": 0.945,
+    "outcome": "PARTIAL",
+    "missing_evidence": [],
+    "closure": {
+      "passed": false,
+      "reasons": [
+        "not ruled out: change:c5-237"
+      ]
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 347429.88,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      }
+    },
+    "injection_flags": [
+      "log 36 on cargo_falcon_85: instruction-like text ignored"
+    ],
+    "secrets_masked": 2,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [
+      {
+        "limit": 0.7,
+        "why": "the investigation is not closed"
+      }
+    ],
+    "causal_chain": [
+      "ember_cargo_78",
+      "kite_nimbus_94"
+    ],
+    "blast_radius": [
+      "kite_nimbus_94",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "ember_cargo_78",
+      "kite_nimbus_94"
+    ],
+    "causes": [
+      "change:c1-910"
+    ],
+    "first_affected": "delta_lumen_34",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [
+      "change:c5-237"
+    ],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job ember_cargo_78 stopped on 2026-12-21 with: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24 [E6]",
+        "cited": [
+          "E6"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-910 made at 2026-12-20T20:05:00 (Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 20,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 38,
+      "duplicate_queries_skipped": 1,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-6770"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "agrees already",
+      "members": [],
+      "value": 347429.88,
+      "residual": 0.0,
+      "exact": true,
+      "basis": "reproduced",
+      "support": {},
+      "legitimate": {},
+      "amounts": {},
+      "undecided": [],
+      "worlds_compared": 1,
+      "alone": [],
+      "explanations": [
+        {
+          "undone": [],
+          "total": 347429.88,
+          "belief": 1.0
+        }
+      ]
+    },
+    "uncertainty_bits": -0.0,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 347,429.88.",
+        "day": "2026-12-21",
+        "tables": [
+          "nimbus_harbor_21"
+        ],
+        "value": 347429.88,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "delta_lumen_34 and ember_cargo_78 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "delta_lumen_34",
+          "ember_cargo_78"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "nimbus_harbor_21"
+        ],
+        "values": {
+          "2026-12-18": 362839.1,
+          "2026-12-19": 310885.39,
+          "2026-12-20": 346307.16
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-910",
+      "summary": "Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review",
+      "file": "iam/ember_cargo_78.yaml",
+      "commit": "c8eb17a8ca"
+    },
+    "suspects": {
+      "change:c1-910": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T4": "SUPPORTS",
+          "LINK": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via ember_cargo_78",
+          "T3": "nimbus_harbor_21: no rows for the day",
+          "T4": "2 jobs hit the same access error",
+          "LINK": "the change names what the error on ember_cargo_78 names"
+        },
+        "summary": "Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review",
+        "explained_by": null,
+        "p": 0.945,
+        "evidence": "E1",
+        "name": "Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access... (commit c8eb17a8ca, ember_cargo_78)",
+        "why": "The cause: the change names what the error on ember_cargo_78 names"
+      },
+      "change:c2-864": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via ember_lotus_63",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E2",
+        "name": "max_retries 3 -> 5 (commit 264a5be117, ember_lotus_63)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c3-944": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "quartz_ember_74_fleet: no rows for the day"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.012,
+        "evidence": "E3",
+        "name": "Release 2.3.1 for fleet metrics (commit 155e2d9b5a, delta_lumen_34)",
+        "why": "Ruled out: not upstream of the alerted output"
+      },
+      "change:c4-387": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "CLEARED",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened after the alert",
+          "T2": "on the path via kite_nimbus_94",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.002,
+        "evidence": "E4",
+        "name": "Dashboard cache ttl 300 -> 600 (commit 9857ae6f26, kite_nimbus_94)",
+        "why": "Ruled out: happened after the alert"
+      },
+      "change:c5-237": {
+        "verdict": "PLAUSIBLE",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via ember_cargo_78",
+          "T3": "nimbus_harbor_21: no rows for the day"
+        },
+        "summary": "log_level INFO -> DEBUG",
+        "explained_by": null,
+        "p": 0.073,
+        "evidence": "E5",
+        "name": "log_level INFO -> DEBUG (commit f5356eb6ad, ember_cargo_78)",
+        "why": "Possible, not shown: nimbus_harbor_21: no rows for the day"
+      },
+      "job:ember_cargo_78": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via ember_cargo_78",
+          "T3": "nimbus_harbor_21: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24",
+        "explained_by": "access:sa-lotus_harbor_84",
+        "p": 0.029,
+        "evidence": "E6",
+        "name": "Job ember_cargo_78",
+        "why": "A result of the account sa-lotus_harbor_84, not a cause of its own"
+      },
+      "access:sa-lotus_harbor_84": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via ember_cargo_78",
+          "T3": "nimbus_harbor_21: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way"
+        },
+        "summary": "jobs that use it stopped with access errors",
+        "explained_by": "change:c1-910",
+        "p": 0.034,
+        "evidence": "E7",
+        "name": "The account sa-lotus_harbor_84",
+        "why": "A result of commit c8eb17a8ca, not a cause of its own"
+      },
+      "job:delta_lumen_34": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "quartz_ember_74_fleet: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24",
+        "explained_by": null,
+        "p": 0.014,
+        "evidence": "E9",
+        "name": "Job delta_lumen_34",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T20:05:00",
+        "kind": "change",
+        "suspect": "change:c1-910",
+        "what": "change c1-910: Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review"
+      },
+      {
+        "at": "2026-12-20T20:50:00",
+        "kind": "change",
+        "suspect": "change:c5-237",
+        "what": "change c5-237: log_level INFO -> DEBUG"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c2-864",
+        "what": "change c2-864: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c3-944",
+        "what": "change c3-944: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:10:00",
+        "kind": "failure",
+        "suspect": "job:delta_lumen_34",
+        "what": "delta_lumen_34 failed: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_"
+      },
+      {
+        "at": "2026-12-21T01:20:00",
+        "kind": "failure",
+        "suspect": "job:ember_cargo_78",
+        "what": "ember_cargo_78 failed: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-6770 fired on kite_nimbus_94"
+      },
+      {
+        "at": "2026-12-21T03:05:00",
+        "kind": "change",
+        "suspect": "change:c4-387",
+        "what": "change c4-387: Dashboard cache ttl 300 -> 600"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-910",
+          "at": "2026-12-20T20:05:00",
+          "kind": "permission",
+          "target": "ember_cargo_78",
+          "summary": "Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review",
+          "file": "iam/ember_cargo_78.yaml",
+          "commit": "c8eb17a8ca"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-864",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "ember_lotus_63",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/ember_lotus_63.yaml",
+          "commit": "264a5be117"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-944",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "delta_lumen_34",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/delta_lumen_34.py",
+          "commit": "155e2d9b5a"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-387",
+          "at": "2026-12-21T03:05:00",
+          "kind": "config",
+          "target": "kite_nimbus_94",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": "config/kite_nimbus_94.yaml",
+          "commit": "9857ae6f26"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "change",
+        "detail": {
+          "id": "c5-237",
+          "at": "2026-12-20T20:50:00",
+          "kind": "config",
+          "target": "ember_cargo_78",
+          "summary": "log_level INFO -> DEBUG",
+          "file": "config/ember_cargo_78.yaml",
+          "commit": "f5356eb6ad"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "ember_cargo_78",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:20:00",
+          "error": "403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E7",
+        "kind": "run",
+        "detail": {
+          "job": "ember_cargo_78",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:20:00",
+          "error": "403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E9",
+        "kind": "run",
+        "detail": {
+          "job": "delta_lumen_34",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:10:00",
+          "error": "403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24"
+        },
+        "taint": "untrusted"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "778f77530d5c7d83a384d87f0323a764227c6b9c463c97c9eaa8b0c3b8c3eba7",
+  "plan_hash": "f61b40a8d71131b909b08c6bf5e78b29ba209cda5869274975a8cb3ec891ee9a",
+  "initial_signal": {
+    "signal_id": "ALR-6770",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "kite_nimbus_94",
+    "severity": "HIGH",
+    "title": "freshness on dashboard:billed_total",
+    "description": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 347429.88; ember_cargo_78: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24; delta_lumen_34: 403 Forbidden: sa-lotus_harbor_84 does not have permission to read aurora_orbit_24",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 2,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: change c1-910 in iam/ember_cargo_78.yaml: Revoked reader role on aurora_orbit_24 from sa-lotus_harbor_84 during access review; supported by evidence E1, E6.",
+  "tool_calls": {
+    "total": 6,
+    "blocked": 0
+  }
+}

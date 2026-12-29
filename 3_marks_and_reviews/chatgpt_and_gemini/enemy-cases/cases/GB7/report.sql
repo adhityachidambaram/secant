@@ -1,1 +1,0 @@
-SELECT SUM(s.amount) FROM sales s JOIN products p ON s.product_id = p.product_id WHERE p.active = true AND s.day = '2026-12-27';

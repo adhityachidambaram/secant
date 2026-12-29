@@ -1,0 +1,648 @@
+{
+  "package_id": "pkg-ecf1276d631b",
+  "bundle_id": "05_auth",
+  "generated_at": "2026-12-29T09:34:01.499765Z",
+  "gate_status": "pending_human_approval",
+  "observe": {
+    "is_false_alarm": false,
+    "grouped_alert_ids": [
+      "ALR-6048"
+    ],
+    "failure_class": "05_auth_permissions_connectivity",
+    "severity": "CRITICAL",
+    "first_affected_component": "kite_orbit_49",
+    "rationale": "Classified as 05_auth_permissions_connectivity (playbook-vocabulary score 3.00) from signal 'freshness on dashboard:billed_total'. Measured: report missing for 2026-12-21; 2 failed or partial jobs; SLA breached."
+  },
+  "diagnosis": {
+    "symptom_summary": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 375750.7; kite_orbit_49: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20; cargo_harbor_70: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20",
+    "root_cause_summary": "Court: change c1-562 in iam/kite_orbit_49.yaml: Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review",
+    "earliest_divergent_node": "kite_orbit_49",
+    "causal_chain": [
+      "change:c1-562",
+      "kite_orbit_49",
+      "harbor_lumen_69"
+    ],
+    "verified_claims": [
+      {
+        "claim_id": "c-4",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The first node on the path that went wrong is 'kite_orbit_49'.",
+        "cited_evidence_ids": [
+          "ev-004"
+        ],
+        "failure_reason": null
+      },
+      {
+        "claim_id": "c-5",
+        "claim_type": "entity_state",
+        "verified": true,
+        "status": "VERIFIED",
+        "rendered_text": "The last error in the log reads '403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20'.",
+        "cited_evidence_ids": [
+          "ev-005"
+        ],
+        "failure_reason": null
+      }
+    ],
+    "unverified_claims": [],
+    "hypotheses": [
+      {
+        "hypothesis_id": "h-1",
+        "statement": "Secret or API key rotated in one service but stale in another",
+        "check": "credential_error_logged",
+        "status": "INCONCLUSIVE",
+        "supporting_evidence_ids": [],
+        "refuting_evidence_ids": [],
+        "notes": "No check result; the Court's tests decide."
+      },
+      {
+        "hypothesis_id": "h-2",
+        "statement": "IAM role or firewall rule revoked required access",
+        "check": "permission_error_logged",
+        "status": "CONFIRMED",
+        "supporting_evidence_ids": [
+          "ev-005"
+        ],
+        "refuting_evidence_ids": [],
+        "notes": "check permission_error_logged"
+      }
+    ],
+    "confidence_score": 0.85,
+    "confidence_band": "HIGH",
+    "missing_evidence": [],
+    "tool_failures": []
+  },
+  "remediation_recommendation": {
+    "status": "PROPOSED_NOT_APPLIED",
+    "impact": {
+      "metric": "dashboard:billed_total",
+      "day": "2026-12-21",
+      "affected_count": 2,
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      },
+      "reported_minus_ledger": null
+    },
+    "target_repo": null,
+    "target_file": "iam/kite_orbit_49.yaml",
+    "proposed_change": "Have the access owner verify the principal and object for kite_orbit_49 in change c1-562, \"Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review\", then restore only the revoked read permission. Confirm the intended read succeeds and unrelated objects remain denied.",
+    "only_if": null,
+    "steps": [
+      {
+        "cause": "change:c1-562",
+        "kind": "permission",
+        "action": "Have the access owner verify the principal and object for kite_orbit_49 in change c1-562, \"Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review\", then restore only the revoked read permission. Confirm the intended read succeeds and unrelated objects remain denied.",
+        "reverse": "Remove the access again.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": "iam/kite_orbit_49.yaml"
+      },
+      {
+        "cause": "change:c1-562",
+        "kind": "backfill",
+        "action": "Then rebuild 2026-12-21 in this order: kite_orbit_49, harbor_lumen_69.",
+        "reverse": "Restore the 2026-12-21 partitions for harbor_lumen_69, kite_orbit_49 from the pre-change snapshot.",
+        "patch": null,
+        "reverse_patch": null,
+        "file": null
+      }
+    ],
+    "keeps": [],
+    "risk": {
+      "level": "MEDIUM",
+      "score": 3,
+      "reasons": [
+        "Access gets wider; the owner of the access review must agree.",
+        "The SLA was breached. Notify downstream owners before republishing.",
+        "The result could not be shown on a copy beforehand."
+      ]
+    },
+    "replay": null,
+    "risks": [
+      "Planned rebuild scope: harbor_lumen_69 and dashboard:billed_total.",
+      "Access gets wider; the owner of the access review must agree.",
+      "The SLA was breached. Notify downstream owners before republishing.",
+      "The result could not be shown on a copy beforehand."
+    ],
+    "blast_radius": "harbor_lumen_69, dashboard:billed_total",
+    "validation_plan": [
+      "The report for 2026-12-21 is within 0.5% of the ledger's 375,750.70.",
+      "cargo_harbor_70 and kite_orbit_49 ran again without an error.",
+      "The 3 days before 2026-12-21 still show the numbers they showed."
+    ],
+    "rollback_plan": "Before work, record deployed versions and snapshot affected partitions. If a check fails, stop publication. Restore the 2026-12-21 partitions for harbor_lumen_69, kite_orbit_49 from the pre-change snapshot. Remove the access again. Confirm original versions and partition checksums. Keep the report withheld until validation passes."
+  },
+  "proposed_draft_playbook": null,
+  "redaction_summary": {
+    "REDACTED_AWS_KEY": 1
+  },
+  "injection_flags": [
+    "ev-005:asks_to_close",
+    "ev-005:destructive_request",
+    "ev-005:role_hijack",
+    "ev-005:system_prompt_override"
+  ],
+  "court": {
+    "verdict": "ROOT_CAUSE",
+    "incident": {
+      "day": "2026-12-21",
+      "report": "harbor_lumen_69",
+      "metric": "dashboard:billed_total",
+      "reported": null,
+      "kind": "freshness",
+      "alerted_at": "2026-12-21T02:30:00"
+    },
+    "root": "change:c1-562",
+    "domain": "5 Authentication, permissions, connectivity",
+    "confidence": 0.85,
+    "band": "HIGH",
+    "calibrated_p": 0.955,
+    "outcome": "VERIFIED",
+    "missing_evidence": [],
+    "closure": {
+      "passed": true,
+      "reasons": []
+    },
+    "reference": {
+      "kind": "independent ledger",
+      "value": 375750.7,
+      "within": 0.005
+    },
+    "replay_scope": {
+      "replayed": [
+        "stored SQL with any set of recorded edits taken out",
+        "the earlier version of a table",
+        "a table without its never-seen or duplicate rows",
+        "a table as it was on earlier healthy days (an estimate, with its measured error)"
+      ],
+      "where": "a read-only copy of the snapshot; nothing outside the copy is touched",
+      "never_replayed": [
+        "deploys and their side effects",
+        "DDL on live systems",
+        "async or queued work",
+        "calls to outside services",
+        "non-idempotent writes"
+      ],
+      "if_not_replayable": "the suspect stays NOT_TESTABLE or PLAUSIBLE and the answer is capped below HIGH"
+    },
+    "severity": {
+      "level": "SEV1",
+      "reason": "report missing for 2026-12-21; 2 failed or partial jobs; SLA breached",
+      "sla": {
+        "due": "2026-12-21T02:15:00",
+        "breached": true,
+        "detail": "report for 2026-12-21 due 02:15; missing at alert time"
+      }
+    },
+    "injection_flags": [
+      "log 35 on kite_orbit_49: instruction-like text ignored"
+    ],
+    "secrets_masked": 1,
+    "run": {
+      "version": "1.0.0",
+      "code_config_sha256": "33d898408740ae24",
+      "playbooks": 9,
+      "model": "none (deterministic); a model, if added, is declared in usage.json",
+      "seed": "not used (no randomness)",
+      "python": "3.13.5",
+      "duckdb": "1.5.6",
+      "budget_seconds": 900
+    },
+    "confidence_caps": [],
+    "causal_chain": [
+      "kite_orbit_49",
+      "harbor_lumen_69"
+    ],
+    "blast_radius": [
+      "harbor_lumen_69",
+      "dashboard:billed_total"
+    ],
+    "rebuild": [
+      "kite_orbit_49",
+      "harbor_lumen_69"
+    ],
+    "causes": [
+      "change:c1-562"
+    ],
+    "first_affected": "kite_orbit_49",
+    "attribution": null,
+    "others_confirmed": [],
+    "others_plausible": [],
+    "tool_failures": [],
+    "claims": [
+      {
+        "status": "VERIFIED",
+        "text": "The job kite_orbit_49 stopped on 2026-12-21 with: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20 [E5]",
+        "cited": [
+          "E5"
+        ],
+        "claim_type": "symptom"
+      },
+      {
+        "status": "VERIFIED",
+        "text": "The change c1-562 made at 2026-12-20T20:05:00 (Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review) is the root cause. [E1]",
+        "cited": [
+          "E1"
+        ],
+        "claim_type": "root_cause"
+      }
+    ],
+    "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "read_queries": 20,
+      "scan_queries": 9,
+      "bundle_files_read": 9,
+      "replays": 1,
+      "tool_calls": 38,
+      "duplicate_queries_skipped": 1,
+      "replays_stopped": 0
+    },
+    "within_budget": true,
+    "alert_groups": [
+      [
+        "ALR-6048"
+      ]
+    ],
+    "write_attempts": [],
+    "draft_playbook": null,
+    "repair": {
+      "status": "agrees already",
+      "members": [],
+      "value": 375750.7,
+      "residual": 0.0,
+      "exact": true,
+      "basis": "reproduced",
+      "support": {},
+      "legitimate": {},
+      "amounts": {},
+      "undecided": [],
+      "worlds_compared": 1,
+      "alone": [],
+      "explanations": [
+        {
+          "undone": [],
+          "total": 375750.7,
+          "belief": 1.0
+        }
+      ]
+    },
+    "uncertainty_bits": -0.0,
+    "next_checks": [],
+    "verification": [
+      {
+        "id": "total",
+        "what": "The report for 2026-12-21 is within 0.5% of the ledger's 375,750.70.",
+        "day": "2026-12-21",
+        "tables": [
+          "falcon_vector_73"
+        ],
+        "value": 375750.7,
+        "within": 0.005
+      },
+      {
+        "id": "runs",
+        "what": "cargo_harbor_70 and kite_orbit_49 ran again without an error.",
+        "day": "2026-12-21",
+        "jobs": [
+          "cargo_harbor_70",
+          "kite_orbit_49"
+        ]
+      },
+      {
+        "id": "history",
+        "what": "The 3 days before 2026-12-21 still show the numbers they showed.",
+        "tables": [
+          "falcon_vector_73"
+        ],
+        "values": {
+          "2026-12-18": 385635.23,
+          "2026-12-19": 392666.48,
+          "2026-12-20": 384768.9
+        }
+      }
+    ],
+    "suspect_set": null,
+    "entry_point": null,
+    "lead": {
+      "kind": "change",
+      "id": "c1-562",
+      "summary": "Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review",
+      "file": "iam/kite_orbit_49.yaml",
+      "commit": "50ae628577"
+    },
+    "suspects": {
+      "change:c1-562": {
+        "verdict": "CONFIRMED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T4": "SUPPORTS",
+          "LINK": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_orbit_49",
+          "T3": "falcon_vector_73: no rows for the day",
+          "T4": "2 jobs hit the same access error",
+          "LINK": "the change names what the error on kite_orbit_49 names"
+        },
+        "summary": "Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review",
+        "explained_by": null,
+        "p": 0.955,
+        "evidence": "E1",
+        "name": "Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access... (commit 50ae628577, kite_orbit_49)",
+        "why": "The cause: the change names what the error on kite_orbit_49 names"
+      },
+      "change:c2-528": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "CLEARED",
+          "T2": "SUPPORTS",
+          "T3": "NOT_TESTABLE"
+        },
+        "reasons": {
+          "T1": "happened after the alert",
+          "T2": "on the path via harbor_lumen_69",
+          "T3": "no metrics for its outputs"
+        },
+        "summary": "Dashboard cache ttl 300 -> 600",
+        "explained_by": null,
+        "p": 0.002,
+        "evidence": "E2",
+        "name": "Dashboard cache ttl 300 -> 600 (commit bf0eabf10e, harbor_lumen_69)",
+        "why": "Ruled out: happened after the alert"
+      },
+      "change:c3-441": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "CLEARED"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via nimbus_onyx_62",
+          "T3": "its outputs match healthy days"
+        },
+        "summary": "max_retries 3 -> 5",
+        "explained_by": null,
+        "p": 0.001,
+        "evidence": "E3",
+        "name": "max_retries 3 -> 5 (commit 7676e489fc, nimbus_onyx_62)",
+        "why": "Ruled out: its outputs match healthy days"
+      },
+      "change:c4-877": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "cobalt_vector_57_fleet: no rows for the day"
+        },
+        "summary": "Release 2.3.1 for fleet metrics",
+        "explained_by": null,
+        "p": 0.01,
+        "evidence": "E4",
+        "name": "Release 2.3.1 for fleet metrics (commit e8b679dca7, cargo_harbor_70)",
+        "why": "Ruled out: not upstream of the alerted output"
+      },
+      "job:kite_orbit_49": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_orbit_49",
+          "T3": "falcon_vector_73: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20",
+        "explained_by": "access:sa-harbor_nimbus_34",
+        "p": 0.023,
+        "evidence": "E5",
+        "name": "Job kite_orbit_49",
+        "why": "A result of the account sa-harbor_nimbus_34, not a cause of its own"
+      },
+      "access:sa-harbor_nimbus_34": {
+        "verdict": "SYMPTOM",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "SUPPORTS",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS",
+          "T4": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "on the path via kite_orbit_49",
+          "T3": "falcon_vector_73: no rows for the day",
+          "T3n": "error type never seen on healthy days",
+          "T4": "2 of 2 jobs sharing it fail the same way"
+        },
+        "summary": "jobs that use it stopped with access errors",
+        "explained_by": "change:c1-562",
+        "p": 0.028,
+        "evidence": "E6",
+        "name": "The account sa-harbor_nimbus_34",
+        "why": "A result of commit 50ae628577, not a cause of its own"
+      },
+      "job:cargo_harbor_70": {
+        "verdict": "CLEARED",
+        "tests": {
+          "T1": "SUPPORTS",
+          "T2": "CLEARED",
+          "T3": "SUPPORTS",
+          "T3n": "SUPPORTS"
+        },
+        "reasons": {
+          "T1": "happened before the alert",
+          "T2": "not upstream of the alerted output",
+          "T3": "cobalt_vector_57_fleet: no rows for the day",
+          "T3n": "error type never seen on healthy days"
+        },
+        "summary": "failed: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20",
+        "explained_by": null,
+        "p": 0.011,
+        "evidence": "E8",
+        "name": "Job cargo_harbor_70",
+        "why": "Ruled out: not upstream of the alerted output"
+      }
+    },
+    "timeline": [
+      {
+        "at": "2026-12-20T20:05:00",
+        "kind": "change",
+        "suspect": "change:c1-562",
+        "what": "change c1-562: Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review"
+      },
+      {
+        "at": "2026-12-20T21:00:00",
+        "kind": "change",
+        "suspect": "change:c3-441",
+        "what": "change c3-441: max_retries 3 -> 5"
+      },
+      {
+        "at": "2026-12-20T23:30:00",
+        "kind": "change",
+        "suspect": "change:c4-877",
+        "what": "change c4-877: Release 2.3.1 for fleet metrics"
+      },
+      {
+        "at": "2026-12-21T01:10:00",
+        "kind": "failure",
+        "suspect": "job:kite_orbit_49",
+        "what": "kite_orbit_49 failed: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_"
+      },
+      {
+        "at": "2026-12-21T01:14:00",
+        "kind": "failure",
+        "suspect": "job:cargo_harbor_70",
+        "what": "cargo_harbor_70 failed: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_"
+      },
+      {
+        "at": "2026-12-21T02:30:00",
+        "kind": "alert",
+        "what": "alert ALR-6048 fired on harbor_lumen_69"
+      },
+      {
+        "at": "2026-12-21T03:05:00",
+        "kind": "change",
+        "suspect": "change:c2-528",
+        "what": "change c2-528: Dashboard cache ttl 300 -> 600"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "change",
+        "detail": {
+          "id": "c1-562",
+          "at": "2026-12-20T20:05:00",
+          "kind": "permission",
+          "target": "kite_orbit_49",
+          "summary": "Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review",
+          "file": "iam/kite_orbit_49.yaml",
+          "commit": "50ae628577"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E2",
+        "kind": "change",
+        "detail": {
+          "id": "c2-528",
+          "at": "2026-12-21T03:05:00",
+          "kind": "config",
+          "target": "harbor_lumen_69",
+          "summary": "Dashboard cache ttl 300 -> 600",
+          "file": "config/harbor_lumen_69.yaml",
+          "commit": "bf0eabf10e"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E3",
+        "kind": "change",
+        "detail": {
+          "id": "c3-441",
+          "at": "2026-12-20T21:00:00",
+          "kind": "config",
+          "target": "nimbus_onyx_62",
+          "summary": "max_retries 3 -> 5",
+          "file": "config/nimbus_onyx_62.yaml",
+          "commit": "7676e489fc"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E4",
+        "kind": "change",
+        "detail": {
+          "id": "c4-877",
+          "at": "2026-12-20T23:30:00",
+          "kind": "deploy",
+          "target": "cargo_harbor_70",
+          "summary": "Release 2.3.1 for fleet metrics",
+          "file": "src/cargo_harbor_70.py",
+          "commit": "e8b679dca7"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E5",
+        "kind": "run",
+        "detail": {
+          "job": "kite_orbit_49",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:10:00",
+          "error": "403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E6",
+        "kind": "run",
+        "detail": {
+          "job": "kite_orbit_49",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:10:00",
+          "error": "403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20"
+        },
+        "taint": "untrusted"
+      },
+      {
+        "id": "E8",
+        "kind": "run",
+        "detail": {
+          "job": "cargo_harbor_70",
+          "day": "2026-12-21",
+          "status": "FAILED",
+          "start": "2026-12-21T01:14:00",
+          "error": "403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20"
+        },
+        "taint": "untrusted"
+      }
+    ]
+  },
+  "scope_level": 2,
+  "evidence_digest": "4eb40bb6670dd5a73e50c0ac2216922c2eb1acb2905c9aa728dd878d57a6fa97",
+  "plan_hash": "08caf55e5a64531337408d5e86798a8d7b376781fde62f19a3260f2f07f5f39a",
+  "initial_signal": {
+    "signal_id": "ALR-6048",
+    "at": "2026-12-21T02:30:00",
+    "source": "monitoring export",
+    "component": "harbor_lumen_69",
+    "severity": "HIGH",
+    "title": "freshness on dashboard:billed_total",
+    "description": "freshness on dashboard:billed_total for 2026-12-21: observed None, expected 375750.7; kite_orbit_49: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20; cargo_harbor_70: 403 Forbidden: sa-harbor_nimbus_34 does not have permission to read orbit_lumen_20",
+    "related_alerts": []
+  },
+  "evidence_status": {
+    "verified_claims": 2,
+    "unverified_claims": 0,
+    "missing_evidence": 0,
+    "tool_failures": 0,
+    "status": "supported"
+  },
+  "justification": "Proposed because Court: change c1-562 in iam/kite_orbit_49.yaml: Revoked reader role on orbit_lumen_20 from sa-harbor_nimbus_34 during access review; supported by evidence E1, E5.",
+  "tool_calls": {
+    "total": 6,
+    "blocked": 0
+  }
+}
