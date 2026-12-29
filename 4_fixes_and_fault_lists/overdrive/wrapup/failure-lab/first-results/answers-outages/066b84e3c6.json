@@ -1,0 +1,191 @@
+{
+ "id": "066b84e3c6",
+ "family": "B",
+ "kind": "late_consequence",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "notices-records",
+   "kind": "late_consequence",
+   "why": "The change fills the disk slowly; nothing hurts until three quarters of an hour later.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "notices-records"
+   ],
+   "change": "cf922628"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "claims",
+  "customs",
+  "edge",
+  "insurance",
+  "invoices",
+  "notices",
+  "notices-records",
+  "returns",
+  "search"
+ ],
+ "causal_graph": [
+  {
+   "cause": "notices-records",
+   "effect": "claims"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "customs"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "edge"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "insurance"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "invoices"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "notices"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "returns"
+  },
+  {
+   "cause": "notices-records",
+   "effect": "search"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "edge",
+   "asked": "tokens"
+  },
+  {
+   "asker": "edge",
+   "asked": "search"
+  },
+  {
+   "asker": "edge",
+   "asked": "claims"
+  },
+  {
+   "asker": "edge",
+   "asked": "customs"
+  },
+  {
+   "asker": "search",
+   "asked": "claims"
+  },
+  {
+   "asker": "claims",
+   "asked": "invoices"
+  },
+  {
+   "asker": "claims",
+   "asked": "insurance"
+  },
+  {
+   "asker": "claims",
+   "asked": "events"
+  },
+  {
+   "asker": "customs",
+   "asked": "notices"
+  },
+  {
+   "asker": "customs",
+   "asked": "fxfeed"
+  },
+  {
+   "asker": "customs",
+   "asked": "tokens"
+  },
+  {
+   "asker": "invoices",
+   "asked": "invoices-pg"
+  },
+  {
+   "asker": "invoices",
+   "asked": "notices"
+  },
+  {
+   "asker": "invoices",
+   "asked": "returns"
+  },
+  {
+   "asker": "returns",
+   "asked": "returns-pg"
+  },
+  {
+   "asker": "returns",
+   "asked": "insurance"
+  },
+  {
+   "asker": "insurance",
+   "asked": "kv"
+  },
+  {
+   "asker": "insurance",
+   "asked": "insurance-db"
+  },
+  {
+   "asker": "insurance",
+   "asked": "notices"
+  },
+  {
+   "asker": "insurance",
+   "asked": "returns-pg"
+  },
+  {
+   "asker": "notices",
+   "asked": "notices-records"
+  },
+  {
+   "asker": "notices",
+   "asked": "returns-pg"
+  },
+  {
+   "asker": "exports-worker",
+   "asked": "invoices-pg"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-13T13:28:20.000Z",
+ "alert_at": "2026-12-13T13:29:50.000Z",
+ "alert_on": "edge",
+ "fair": {
+  "notices-records": [
+   "193 new warning or error lines of its own",
+   "264 new lines of others name it",
+   "its error moved",
+   "its disk_used_ratio moved",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "late_consequence",
+   "node": "notices-records",
+   "fail": "{'notices-records': (0.6, 500, 'could not extend file: no space left on device')}",
+   "traffic": "1.0",
+   "gauges": "{('notices-records', 'disk_used_ratio'): ('set', 1.0)}",
+   "says": "[('notices-records', 'ERROR', 'cannot write to the statement log: no space left on device', 1.5, 0)]",
+   "change": "{'target': 'notices-records', 'summary': 'Keep statement logs for thirty days', 'before': 'log_retention: 1d', 'after': 'log_retention: 30d', 'kind': 'config', 'ahead': 44}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name notices-records"
+}

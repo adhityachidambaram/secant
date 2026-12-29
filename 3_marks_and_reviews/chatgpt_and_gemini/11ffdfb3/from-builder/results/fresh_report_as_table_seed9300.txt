@@ -1,0 +1,11 @@
+kind | cases, closed as fine, right number stated | answers
+two columns | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+a count beside it | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+a count first | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+alert without a number | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+alert without a number, count first | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+in duckdb | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+in duckdb, alert without a number | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 
+healthy | 4 4 4 | {('FALSE_ALARM', '', 'HIGH'): 4} 
+healthy, alert without a number | 4 4 4 | {('FALSE_ALARM', '', 'HIGH'): 4} 
+nested folder | 4 0 4 | {('LIKELY_CAUSE', 'job:fares_by_day', 'LOW'): 4} 

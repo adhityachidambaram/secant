@@ -1,0 +1,112 @@
+{
+ "id": "4e8165f915",
+ "family": "A",
+ "kind": "rate_upside_down",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_willow_rates",
+   "kind": "load",
+   "why": "The pound's rate came in the wrong way round.",
+   "accept": [
+    "load_willow_rates",
+    "raw_willow_rates"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_tidal_margin_fct",
+  "build_tidal_total_rpt",
+  "build_willow_back_int",
+  "build_willow_value_int",
+  "fct_tidal_margin",
+  "int_willow_back",
+  "int_willow_value",
+  "report_tidal_total_rpt",
+  "rpt_tidal_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_willow_rates",
+   "effect": "build_willow_value_int"
+  },
+  {
+   "cause": "load_willow_rates",
+   "effect": "build_willow_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_grove_shipments_stg",
+   "asked": "load_grove_shipments"
+  },
+  {
+   "asker": "build_grove_refunds_stg",
+   "asked": "load_grove_refunds"
+  },
+  {
+   "asker": "build_willow_value_int",
+   "asked": "build_grove_shipments_stg"
+  },
+  {
+   "asker": "build_willow_value_int",
+   "asked": "load_willow_rates"
+  },
+  {
+   "asker": "build_willow_value_int",
+   "asked": "load_tidal_hubs"
+  },
+  {
+   "asker": "build_willow_back_int",
+   "asked": "build_grove_refunds_stg"
+  },
+  {
+   "asker": "build_willow_back_int",
+   "asked": "load_willow_rates"
+  },
+  {
+   "asker": "build_opal_cost_int",
+   "asked": "build_grove_shipments_stg"
+  },
+  {
+   "asker": "build_opal_cost_int",
+   "asked": "load_opal_fuel"
+  },
+  {
+   "asker": "build_tidal_margin_fct",
+   "asked": "build_willow_value_int"
+  },
+  {
+   "asker": "build_tidal_margin_fct",
+   "asked": "build_willow_back_int"
+  },
+  {
+   "asker": "build_tidal_margin_fct",
+   "asked": "build_opal_cost_int"
+  },
+  {
+   "asker": "build_tidal_total_rpt",
+   "asked": "build_tidal_margin_fct"
+  }
+ ],
+ "published": 9646.58,
+ "ledger": 10261.04,
+ "gap": -0.0599,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_willow_rates": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_willow_rates"
+}

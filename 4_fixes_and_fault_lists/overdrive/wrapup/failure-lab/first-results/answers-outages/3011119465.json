@@ -1,0 +1,682 @@
+{
+ "id": "3011119465",
+ "family": "B",
+ "kind": "10_faults_at_once",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "ledgerline",
+   "kind": "cpu",
+   "why": "",
+   "starts_after_s": 60,
+   "accept": [
+    "ledgerline"
+   ]
+  },
+  {
+   "node": "orders",
+   "kind": "handles",
+   "why": "",
+   "starts_after_s": 0,
+   "accept": [
+    "orders"
+   ]
+  },
+  {
+   "node": "bookings-db",
+   "kind": "slow_query",
+   "why": "",
+   "starts_after_s": 120,
+   "accept": [
+    "bookings-db"
+   ]
+  },
+  {
+   "node": "labels",
+   "kind": "cpu",
+   "why": "",
+   "starts_after_s": 240,
+   "accept": [
+    "labels"
+   ]
+  },
+  {
+   "node": "profiles",
+   "kind": "cpu",
+   "why": "",
+   "starts_after_s": 120,
+   "accept": [
+    "profiles"
+   ]
+  },
+  {
+   "node": "messages",
+   "kind": "regression",
+   "why": "",
+   "starts_after_s": 0,
+   "accept": [
+    "messages"
+   ],
+   "change": "35252ea9"
+  },
+  {
+   "node": "search",
+   "kind": "regression",
+   "why": "",
+   "starts_after_s": 60,
+   "accept": [
+    "search"
+   ],
+   "change": "0dad1786"
+  },
+  {
+   "node": "customs-pg",
+   "kind": "slow_query",
+   "why": "",
+   "starts_after_s": 60,
+   "accept": [
+    "customs-pg"
+   ]
+  },
+  {
+   "node": "ledgerline-records",
+   "kind": "slow_query",
+   "why": "",
+   "starts_after_s": 0,
+   "accept": [
+    "ledgerline-records"
+   ]
+  },
+  {
+   "node": "geocode-pg",
+   "kind": "slow_query",
+   "why": "",
+   "starts_after_s": 0,
+   "accept": [
+    "geocode-pg"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "accounts",
+  "basket",
+  "bookings",
+  "bookings-db",
+  "customs",
+  "customs-pg",
+  "gateway",
+  "geocode",
+  "geocode-pg",
+  "invoices",
+  "labels",
+  "ledgerline",
+  "ledgerline-records",
+  "media",
+  "messages",
+  "orders",
+  "profiles",
+  "receipts",
+  "search"
+ ],
+ "causal_graph": [
+  {
+   "cause": "ledgerline",
+   "effect": "gateway"
+  },
+  {
+   "cause": "orders",
+   "effect": "accounts"
+  },
+  {
+   "cause": "orders",
+   "effect": "gateway"
+  },
+  {
+   "cause": "bookings-db",
+   "effect": "basket"
+  },
+  {
+   "cause": "bookings-db",
+   "effect": "bookings"
+  },
+  {
+   "cause": "bookings-db",
+   "effect": "customs"
+  },
+  {
+   "cause": "bookings-db",
+   "effect": "gateway"
+  },
+  {
+   "cause": "bookings-db",
+   "effect": "receipts"
+  },
+  {
+   "cause": "bookings-db",
+   "effect": "search"
+  },
+  {
+   "cause": "labels",
+   "effect": "accounts"
+  },
+  {
+   "cause": "labels",
+   "effect": "gateway"
+  },
+  {
+   "cause": "labels",
+   "effect": "orders"
+  },
+  {
+   "cause": "labels",
+   "effect": "receipts"
+  },
+  {
+   "cause": "profiles",
+   "effect": "basket"
+  },
+  {
+   "cause": "profiles",
+   "effect": "bookings"
+  },
+  {
+   "cause": "profiles",
+   "effect": "customs"
+  },
+  {
+   "cause": "profiles",
+   "effect": "gateway"
+  },
+  {
+   "cause": "profiles",
+   "effect": "invoices"
+  },
+  {
+   "cause": "profiles",
+   "effect": "receipts"
+  },
+  {
+   "cause": "profiles",
+   "effect": "search"
+  },
+  {
+   "cause": "messages",
+   "effect": "accounts"
+  },
+  {
+   "cause": "messages",
+   "effect": "basket"
+  },
+  {
+   "cause": "messages",
+   "effect": "bookings"
+  },
+  {
+   "cause": "messages",
+   "effect": "customs"
+  },
+  {
+   "cause": "messages",
+   "effect": "gateway"
+  },
+  {
+   "cause": "messages",
+   "effect": "geocode"
+  },
+  {
+   "cause": "messages",
+   "effect": "invoices"
+  },
+  {
+   "cause": "messages",
+   "effect": "labels"
+  },
+  {
+   "cause": "messages",
+   "effect": "media"
+  },
+  {
+   "cause": "messages",
+   "effect": "orders"
+  },
+  {
+   "cause": "messages",
+   "effect": "profiles"
+  },
+  {
+   "cause": "messages",
+   "effect": "receipts"
+  },
+  {
+   "cause": "messages",
+   "effect": "search"
+  },
+  {
+   "cause": "search",
+   "effect": "basket"
+  },
+  {
+   "cause": "search",
+   "effect": "customs"
+  },
+  {
+   "cause": "search",
+   "effect": "gateway"
+  },
+  {
+   "cause": "customs-pg",
+   "effect": "basket"
+  },
+  {
+   "cause": "customs-pg",
+   "effect": "customs"
+  },
+  {
+   "cause": "customs-pg",
+   "effect": "gateway"
+  },
+  {
+   "cause": "ledgerline-records",
+   "effect": "gateway"
+  },
+  {
+   "cause": "ledgerline-records",
+   "effect": "ledgerline"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "accounts"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "basket"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "customs"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "gateway"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "geocode"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "invoices"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "labels"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "orders"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "receipts"
+  },
+  {
+   "cause": "geocode-pg",
+   "effect": "search"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "auth"
+  },
+  {
+   "asker": "gateway",
+   "asked": "basket"
+  },
+  {
+   "asker": "gateway",
+   "asked": "accounts"
+  },
+  {
+   "asker": "gateway",
+   "asked": "ledgerline"
+  },
+  {
+   "asker": "gateway",
+   "asked": "invoices"
+  },
+  {
+   "asker": "gateway",
+   "asked": "receipts"
+  },
+  {
+   "asker": "gateway",
+   "asked": "media"
+  },
+  {
+   "asker": "gateway",
+   "asked": "customs"
+  },
+  {
+   "asker": "basket",
+   "asked": "customs"
+  },
+  {
+   "asker": "basket",
+   "asked": "messages-records"
+  },
+  {
+   "asker": "accounts",
+   "asked": "orders"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "ledgerline-records"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "invoices",
+   "asked": "invoices-store"
+  },
+  {
+   "asker": "invoices",
+   "asked": "geocode"
+  },
+  {
+   "asker": "invoices",
+   "asked": "profiles"
+  },
+  {
+   "asker": "receipts",
+   "asked": "receipts-db"
+  },
+  {
+   "asker": "receipts",
+   "asked": "bookings"
+  },
+  {
+   "asker": "receipts",
+   "asked": "labels"
+  },
+  {
+   "asker": "receipts",
+   "asked": "queue"
+  },
+  {
+   "asker": "media",
+   "asked": "media-pg"
+  },
+  {
+   "asker": "media",
+   "asked": "messages"
+  },
+  {
+   "asker": "media",
+   "asked": "cardlink"
+  },
+  {
+   "asker": "media",
+   "asked": "auth"
+  },
+  {
+   "asker": "customs",
+   "asked": "customs-pg"
+  },
+  {
+   "asker": "customs",
+   "asked": "bookings"
+  },
+  {
+   "asker": "customs",
+   "asked": "search"
+  },
+  {
+   "asker": "search",
+   "asked": "search-db"
+  },
+  {
+   "asker": "search",
+   "asked": "bookings"
+  },
+  {
+   "asker": "search",
+   "asked": "geocode"
+  },
+  {
+   "asker": "orders",
+   "asked": "labels"
+  },
+  {
+   "asker": "bookings",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "bookings",
+   "asked": "bookings-db"
+  },
+  {
+   "asker": "bookings",
+   "asked": "profiles"
+  },
+  {
+   "asker": "labels",
+   "asked": "labels-pg"
+  },
+  {
+   "asker": "labels",
+   "asked": "geocode"
+  },
+  {
+   "asker": "geocode",
+   "asked": "geocode-pg"
+  },
+  {
+   "asker": "geocode",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "geocode",
+   "asked": "messages"
+  },
+  {
+   "asker": "geocode",
+   "asked": "messages-records"
+  },
+  {
+   "asker": "profiles",
+   "asked": "messages"
+  },
+  {
+   "asker": "messages",
+   "asked": "messages-records"
+  },
+  {
+   "asker": "messages",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "shipping-worker",
+   "asked": "search-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 31,
+ "starts_at": "2026-12-12T05:56:38.000Z",
+ "alert_at": "2026-12-12T05:58:08.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "ledgerline": [
+   "184 new warning or error lines of its own",
+   "9 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "orders": [
+   "115 new warning or error lines of its own",
+   "115 new lines of others name it",
+   "its error moved",
+   "its fds moved",
+   "its latency_90 moved"
+  ],
+  "bookings-db": [
+   "83 new warning or error lines of its own",
+   "its workload moved",
+   "its cpu moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "labels": [
+   "36 new warning or error lines of its own",
+   "its error moved",
+   "its cpu moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "profiles": [
+   "165 new warning or error lines of its own",
+   "its workload moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "messages": [
+   "132 new warning or error lines of its own",
+   "326 new lines of others name it",
+   "its workload moved",
+   "its cpu moved",
+   "its connection moved",
+   "a change to it shortly before"
+  ],
+  "search": [
+   "92 new warning or error lines of its own",
+   "89 new lines of others name it",
+   "its workload moved",
+   "its error moved",
+   "its cpu moved",
+   "its latency_50 moved",
+   "its latency_90 moved",
+   "a change to it shortly before"
+  ],
+  "customs-pg": [
+   "333 new warning or error lines of its own",
+   "123 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "ledgerline-records": [
+   "346 new warning or error lines of its own",
+   "129 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "geocode-pg": [
+   "222 new warning or error lines of its own",
+   "140 new lines of others name it",
+   "its workload moved",
+   "its error moved",
+   "its cpu moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "cpu",
+   "node": "ledgerline",
+   "mult": "{'ledgerline': 4}",
+   "load": "{'ledgerline': 0.5}",
+   "traffic": "1.0",
+   "says": "[('ledgerline', 'WARN', 'run queue 38, workers wait for a processor', 1, 0)]",
+   "delay": "60"
+  },
+  {
+   "kind": "handles",
+   "node": "orders",
+   "fail": "{'orders': (0.2, 500, 'accept: too many open files')}",
+   "traffic": "1.0",
+   "gauges": "{('orders', 'fds'): ('set', 1024.0)}"
+  },
+  {
+   "kind": "slow_query",
+   "node": "bookings-db",
+   "mult": "{'bookings-db': 14}",
+   "traffic": "1.0",
+   "says": "[('bookings-db', 'WARN', 'statement took 2332 ms, sequential read over 44 M rows', 2, 0)]",
+   "delay": "120"
+  },
+  {
+   "kind": "cpu",
+   "node": "labels",
+   "mult": "{'labels': 4}",
+   "load": "{'labels': 0.5}",
+   "traffic": "1.0",
+   "says": "[('labels', 'WARN', 'run queue 38, workers wait for a processor', 1, 0)]",
+   "delay": "240"
+  },
+  {
+   "kind": "cpu",
+   "node": "profiles",
+   "mult": "{'profiles': 4}",
+   "load": "{'profiles': 0.5}",
+   "traffic": "1.0",
+   "says": "[('profiles', 'WARN', 'run queue 38, workers wait for a processor', 1, 0)]",
+   "delay": "120"
+  },
+  {
+   "kind": "regression",
+   "node": "messages",
+   "fail": "{'messages': (0.2, 500, 'KeyError: currency')}",
+   "traffic": "1.0",
+   "change": "{'target': 'messages', 'summary': 'Release 8.25', 'before': '', 'after': '', 'kind': 'deploy', 'ahead': 2}"
+  },
+  {
+   "kind": "regression",
+   "node": "search",
+   "fail": "{'search': (0.2, 500, 'KeyError: currency')}",
+   "traffic": "1.0",
+   "change": "{'target': 'search', 'summary': 'Release 5.14', 'before': '', 'after': '', 'kind': 'deploy', 'ahead': 2}",
+   "delay": "60"
+  },
+  {
+   "kind": "slow_query",
+   "node": "customs-pg",
+   "mult": "{'customs-pg': 14}",
+   "traffic": "1.0",
+   "says": "[('customs-pg', 'WARN', 'statement took 2588 ms, sequential read over 44 M rows', 2, 0)]",
+   "delay": "60"
+  },
+  {
+   "kind": "slow_query",
+   "node": "ledgerline-records",
+   "mult": "{'ledgerline-records': 14}",
+   "traffic": "1.0",
+   "says": "[('ledgerline-records', 'WARN', 'statement took 1056 ms, sequential read over 44 M rows', 2, 0)]"
+  },
+  {
+   "kind": "slow_query",
+   "node": "geocode-pg",
+   "mult": "{'geocode-pg': 14}",
+   "traffic": "1.0",
+   "says": "[('geocode-pg', 'WARN', 'statement took 2933 ms, sequential read over 44 M rows', 2, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name ledgerline and orders and bookings-db and labels and profiles and messages and search and customs-pg and ledgerline-records and geocode-pg"
+}

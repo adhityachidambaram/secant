@@ -1,0 +1,159 @@
+{
+ "id": "7679aa4395",
+ "family": "A",
+ "kind": "clock_runs_ahead",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "media",
+   "kind": "clock_runs_ahead",
+   "why": "The clock of media runs four minutes ahead, so others refuse its requests.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "media"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "consent",
+  "fleet",
+  "media",
+  "storefront"
+ ],
+ "causal_graph": [
+  {
+   "cause": "media",
+   "effect": "consent"
+  },
+  {
+   "cause": "media",
+   "effect": "fleet"
+  },
+  {
+   "cause": "media",
+   "effect": "storefront"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "storefront",
+   "asked": "identity"
+  },
+  {
+   "asker": "storefront",
+   "asked": "profiles"
+  },
+  {
+   "asker": "storefront",
+   "asked": "orders"
+  },
+  {
+   "asker": "storefront",
+   "asked": "fleet"
+  },
+  {
+   "asker": "profiles",
+   "asked": "profiles-store"
+  },
+  {
+   "asker": "profiles",
+   "asked": "gifting"
+  },
+  {
+   "asker": "orders",
+   "asked": "consent"
+  },
+  {
+   "asker": "orders",
+   "asked": "queue"
+  },
+  {
+   "asker": "orders",
+   "asked": "profiles-store"
+  },
+  {
+   "asker": "fleet",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "fleet",
+   "asked": "fleet-records"
+  },
+  {
+   "asker": "fleet",
+   "asked": "media"
+  },
+  {
+   "asker": "consent",
+   "asked": "consent-records"
+  },
+  {
+   "asker": "consent",
+   "asked": "returns"
+  },
+  {
+   "asker": "consent",
+   "asked": "media"
+  },
+  {
+   "asker": "media",
+   "asked": "returns"
+  },
+  {
+   "asker": "media",
+   "asked": "profiles-store"
+  },
+  {
+   "asker": "returns",
+   "asked": "returns-store"
+  },
+  {
+   "asker": "returns",
+   "asked": "gifting"
+  },
+  {
+   "asker": "gifting",
+   "asked": "cardlink"
+  },
+  {
+   "asker": "gifting",
+   "asked": "identity"
+  },
+  {
+   "asker": "basket-worker",
+   "asked": "returns-store"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-14T21:30:07.000Z",
+ "alert_at": "2026-12-14T21:31:07.000Z",
+ "alert_on": "storefront",
+ "fair": {
+  "media": [
+   "300 new warning or error lines of its own",
+   "308 new lines of others name it",
+   "its error moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "clock_runs_ahead",
+   "node": "media",
+   "edges": "{('media', 'returns'): (0.8, 'fast', 'refused: request is dated in the future'), ('media', 'profiles-store'): (0.8, 'fast', 'refused: request is dated in the future')}",
+   "traffic": "1.0",
+   "gauges": "{('media', 'clock_offset'): ('set', 247.0)}",
+   "says": "[('media', 'WARN', 'time daemon: no server suitable for synchronisation', 0.7, 0), ('returns', 'WARN', 'request from media refused: dated in the future', 2, 0), ('profiles-store', 'WARN', 'request from media refused: dated in the future', 2, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name media"
+}

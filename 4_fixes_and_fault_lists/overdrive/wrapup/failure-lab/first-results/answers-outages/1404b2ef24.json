@@ -1,0 +1,152 @@
+{
+ "id": "1404b2ef24",
+ "family": "D",
+ "kind": "readings_frozen_while_it_is_down",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "notices",
+   "kind": "readings_frozen_while_it_is_down",
+   "why": "notices is down. Its last readings are repeated by the collector, so the graphs look healthy.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "notices"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "storefront"
+ ],
+ "causal_graph": [
+  {
+   "cause": "notices",
+   "effect": "storefront"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "storefront",
+   "asked": "identity"
+  },
+  {
+   "asker": "storefront",
+   "asked": "pickup"
+  },
+  {
+   "asker": "storefront",
+   "asked": "billing"
+  },
+  {
+   "asker": "storefront",
+   "asked": "notices"
+  },
+  {
+   "asker": "pickup",
+   "asked": "pickup-records"
+  },
+  {
+   "asker": "pickup",
+   "asked": "billing"
+  },
+  {
+   "asker": "pickup",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "pickup",
+   "asked": "identity"
+  },
+  {
+   "asker": "billing",
+   "asked": "billing-db"
+  },
+  {
+   "asker": "billing",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "billing",
+   "asked": "slots"
+  },
+  {
+   "asker": "notices",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "slots",
+   "asked": "slots-store"
+  },
+  {
+   "asker": "slots",
+   "asked": "media"
+  },
+  {
+   "asker": "slots",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "slots",
+   "asked": "bus"
+  },
+  {
+   "asker": "loyalty",
+   "asked": "media"
+  },
+  {
+   "asker": "loyalty",
+   "asked": "partners-pg"
+  },
+  {
+   "asker": "media",
+   "asked": "partners"
+  },
+  {
+   "asker": "media",
+   "asked": "partners-pg"
+  },
+  {
+   "asker": "partners",
+   "asked": "cache"
+  },
+  {
+   "asker": "partners",
+   "asked": "partners-pg"
+  },
+  {
+   "asker": "labels-worker",
+   "asked": "pickup-records"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-26T19:45:04.000Z",
+ "alert_at": "2026-12-26T19:47:34.000Z",
+ "alert_on": "storefront",
+ "fair": {
+  "notices": [
+   "64 new warning or error lines of its own",
+   "132 new lines of others name it",
+   "its connection moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "readings_frozen_while_it_is_down",
+   "node": "notices",
+   "down": "{'notices': 0.9}",
+   "traffic": "1.0",
+   "gauges": "{('notices', 'workload'): ('set', 71.0), ('notices', 'error'): ('set', 0.0), ('notices', 'cpu'): ('set', 0.31), ('notices', 'latency_50'): ('set', 0.031), ('notices', 'latency_90'): ('set', 0.044)}",
+   "says": "[('notices', 'ERROR', 'cannot bind to port 8080: address already in use', 1.5, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name notices"
+}

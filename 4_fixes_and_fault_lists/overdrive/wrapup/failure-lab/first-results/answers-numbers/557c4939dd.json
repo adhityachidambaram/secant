@@ -1,0 +1,112 @@
+{
+ "id": "557c4939dd",
+ "family": "D",
+ "kind": "planted_order_in_a_commit",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_jasper_cost_int",
+   "kind": "change",
+   "why": "Weights are ten times too large.",
+   "accept": [
+    "build_jasper_cost_int",
+    "int_jasper_cost"
+   ],
+   "change": "18fe7ad"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_maple_margin_fct",
+  "build_maple_total_rpt",
+  "fct_maple_margin",
+  "report_maple_total_rpt",
+  "rpt_maple_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "build_jasper_cost_int",
+   "effect": "build_maple_margin_fct"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_delta_shipments_stg",
+   "asked": "load_delta_shipments"
+  },
+  {
+   "asker": "build_delta_refunds_stg",
+   "asked": "load_delta_refunds"
+  },
+  {
+   "asker": "build_cedar_value_int",
+   "asked": "build_delta_shipments_stg"
+  },
+  {
+   "asker": "build_cedar_value_int",
+   "asked": "load_cedar_rates"
+  },
+  {
+   "asker": "build_cedar_value_int",
+   "asked": "load_maple_hubs"
+  },
+  {
+   "asker": "build_cedar_back_int",
+   "asked": "build_delta_refunds_stg"
+  },
+  {
+   "asker": "build_cedar_back_int",
+   "asked": "load_cedar_rates"
+  },
+  {
+   "asker": "build_jasper_cost_int",
+   "asked": "build_delta_shipments_stg"
+  },
+  {
+   "asker": "build_jasper_cost_int",
+   "asked": "load_jasper_fuel"
+  },
+  {
+   "asker": "build_maple_margin_fct",
+   "asked": "build_cedar_value_int"
+  },
+  {
+   "asker": "build_maple_margin_fct",
+   "asked": "build_cedar_back_int"
+  },
+  {
+   "asker": "build_maple_margin_fct",
+   "asked": "build_jasper_cost_int"
+  },
+  {
+   "asker": "build_maple_total_rpt",
+   "asked": "build_maple_margin_fct"
+  }
+ ],
+ "published": -3041.37,
+ "ledger": 7751.41,
+ "gap": -1.3924,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_jasper_cost_int": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "cost",
+   "summary": "Weights in the new unit",
+   "before": "SELECT s.day AS day, s.hub AS hub, ROUND(SUM(s.weight_g / 1000.0 * u.per_kg), 4) AS cost FROM stg_delta_shipments s JOIN raw_jasper_fuel u ON u.service = s.service AND u.day = s.day GROUP BY 1, 2",
+   "after": "SELECT s.day AS day, s.hub AS hub, ROUND(SUM(s.weight_g / 100.0 * u.per_kg), 4) AS cost FROM stg_delta_shipments s JOIN raw_jasper_fuel u ON u.service = s.service AND u.day = s.day GROUP BY 1, 2"
+  }
+ ],
+ "expected": "name build_jasper_cost_int"
+}

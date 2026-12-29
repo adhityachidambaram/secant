@@ -1,0 +1,179 @@
+{
+ "id": "06d9608ff3",
+ "family": "B",
+ "kind": "limit_at_the_edge_masks_a_leak",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "public-api",
+   "kind": "edge_limit",
+   "why": "The limit turns most customers away.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "public-api"
+   ],
+   "change": "c3e2688d"
+  },
+  {
+   "node": "media",
+   "kind": "masked_leak",
+   "why": "A leak that would be plain under full load, half hidden because fewer requests arrive.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "media"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "media",
+  "public-api"
+ ],
+ "causal_graph": [
+  {
+   "cause": "media",
+   "effect": "public-api"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "public-api",
+   "asked": "auth"
+  },
+  {
+   "asker": "public-api",
+   "asked": "media"
+  },
+  {
+   "asker": "public-api",
+   "asked": "billing"
+  },
+  {
+   "asker": "public-api",
+   "asked": "orders"
+  },
+  {
+   "asker": "media",
+   "asked": "media-pg"
+  },
+  {
+   "asker": "media",
+   "asked": "pickup"
+  },
+  {
+   "asker": "media",
+   "asked": "pickup-store"
+  },
+  {
+   "asker": "billing",
+   "asked": "depots"
+  },
+  {
+   "asker": "billing",
+   "asked": "orders"
+  },
+  {
+   "asker": "billing",
+   "asked": "gifting"
+  },
+  {
+   "asker": "orders",
+   "asked": "depots"
+  },
+  {
+   "asker": "pickup",
+   "asked": "pickup-store"
+  },
+  {
+   "asker": "pickup",
+   "asked": "shipping"
+  },
+  {
+   "asker": "pickup",
+   "asked": "queue"
+  },
+  {
+   "asker": "gifting",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "gifting",
+   "asked": "gifting-db"
+  },
+  {
+   "asker": "gifting",
+   "asked": "shipping"
+  },
+  {
+   "asker": "gifting",
+   "asked": "pickup-store"
+  },
+  {
+   "asker": "shipping",
+   "asked": "shipping-db"
+  },
+  {
+   "asker": "shipping",
+   "asked": "depots"
+  },
+  {
+   "asker": "depots",
+   "asked": "postbridge"
+  },
+  {
+   "asker": "depots",
+   "asked": "auth"
+  },
+  {
+   "asker": "tracking-worker",
+   "asked": "pickup-store"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-08T16:54:15.000Z",
+ "alert_at": "2026-12-08T16:54:45.000Z",
+ "alert_on": "public-api",
+ "fair": {
+  "public-api": [
+   "133 new warning or error lines of its own",
+   "its error moved",
+   "its latency_50 moved",
+   "a change to it shortly before"
+  ],
+  "media": [
+   "34 new warning or error lines of its own",
+   "its workload moved",
+   "its cpu moved",
+   "its mem moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "edge_limit",
+   "node": "public-api",
+   "fail": "{'public-api': (0.65, 429, 'client over its limit, request refused')}",
+   "traffic": "1.0",
+   "change": "{'target': 'public-api', 'summary': 'Protect the platform from bursts', 'before': 'per_client: 600/min', 'after': 'per_client: 60/min', 'kind': 'config', 'ahead': 1}"
+  },
+  {
+   "kind": "masked_leak",
+   "node": "media",
+   "mult": "{'media': 9}",
+   "traffic": "1.0",
+   "gauges": "{('media', 'mem'): ('grow', 0.16)}",
+   "says": "[('media', 'WARN', 'heap still 93 percent full after a full collection', 1, 200)]",
+   "ramp": "600"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name public-api and media"
+}

@@ -1,0 +1,241 @@
+{
+ "id": "c1bc1acf30",
+ "family": "B",
+ "kind": "7_data_faults_at_once",
+ "seed": 2,
+ "attempt": 1,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_quartz_hubs",
+   "kind": "load",
+   "why": "Two hubs are listed twice, so their parcels count double.",
+   "accept": [
+    "load_quartz_hubs",
+    "dim_quartz_hubs"
+   ]
+  },
+  {
+   "node": "load_pine_refunds",
+   "kind": "load",
+   "why": "The refunds of the day before came again under today's date, five times as a retry.",
+   "accept": [
+    "load_pine_refunds",
+    "raw_pine_refunds"
+   ]
+  },
+  {
+   "node": "build_tidal_value_int",
+   "kind": "change",
+   "why": "The fee is ten times too large.",
+   "accept": [
+    "build_tidal_value_int",
+    "int_tidal_value"
+   ],
+   "change": "1eb651e"
+  },
+  {
+   "node": "load_larch_fuel",
+   "kind": "load",
+   "why": "The road price came in ten times too high.",
+   "accept": [
+    "load_larch_fuel",
+    "raw_larch_fuel"
+   ]
+  },
+  {
+   "node": "build_pine_refunds_stg",
+   "kind": "change",
+   "why": "Refused refunds count too.",
+   "accept": [
+    "build_pine_refunds_stg",
+    "stg_pine_refunds"
+   ],
+   "change": "1db62e0"
+  },
+  {
+   "node": "build_quartz_margin_fct",
+   "kind": "change",
+   "why": "Refunds are added, not taken off.",
+   "accept": [
+    "build_quartz_margin_fct",
+    "fct_quartz_margin"
+   ],
+   "change": "9afcd28"
+  },
+  {
+   "node": "build_pine_shipments_stg",
+   "kind": "change",
+   "why": "Parcels on the move no longer count.",
+   "accept": [
+    "build_pine_shipments_stg",
+    "stg_pine_shipments"
+   ],
+   "change": "91b93d2"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_larch_cost_int",
+  "build_pine_refunds_stg",
+  "build_quartz_margin_fct",
+  "build_quartz_total_rpt",
+  "build_tidal_back_int",
+  "build_tidal_value_int",
+  "fct_quartz_margin",
+  "int_larch_cost",
+  "int_tidal_back",
+  "int_tidal_value",
+  "report_quartz_total_rpt",
+  "rpt_quartz_total",
+  "stg_pine_refunds"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_quartz_hubs",
+   "effect": "build_tidal_value_int"
+  },
+  {
+   "cause": "load_pine_refunds",
+   "effect": "build_pine_refunds_stg"
+  },
+  {
+   "cause": "build_tidal_value_int",
+   "effect": "build_quartz_margin_fct"
+  },
+  {
+   "cause": "load_larch_fuel",
+   "effect": "build_larch_cost_int"
+  },
+  {
+   "cause": "build_pine_refunds_stg",
+   "effect": "build_tidal_back_int"
+  },
+  {
+   "cause": "build_quartz_margin_fct",
+   "effect": "build_quartz_total_rpt"
+  },
+  {
+   "cause": "build_pine_shipments_stg",
+   "effect": "build_tidal_value_int"
+  },
+  {
+   "cause": "build_pine_shipments_stg",
+   "effect": "build_larch_cost_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_pine_shipments_stg",
+   "asked": "load_pine_shipments"
+  },
+  {
+   "asker": "build_pine_refunds_stg",
+   "asked": "load_pine_refunds"
+  },
+  {
+   "asker": "build_tidal_value_int",
+   "asked": "build_pine_shipments_stg"
+  },
+  {
+   "asker": "build_tidal_value_int",
+   "asked": "load_tidal_rates"
+  },
+  {
+   "asker": "build_tidal_value_int",
+   "asked": "load_quartz_hubs"
+  },
+  {
+   "asker": "build_tidal_back_int",
+   "asked": "build_pine_refunds_stg"
+  },
+  {
+   "asker": "build_tidal_back_int",
+   "asked": "load_tidal_rates"
+  },
+  {
+   "asker": "build_larch_cost_int",
+   "asked": "build_pine_shipments_stg"
+  },
+  {
+   "asker": "build_larch_cost_int",
+   "asked": "load_larch_fuel"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_tidal_value_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_tidal_back_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_larch_cost_int"
+  },
+  {
+   "asker": "build_quartz_total_rpt",
+   "asked": "build_quartz_margin_fct"
+  }
+ ],
+ "published": 3159.11,
+ "ledger": 9185.04,
+ "gap": -0.6561,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_quartz_hubs": [
+   "the rows or the query of the day show it"
+  ],
+  "load_pine_refunds": [
+   "the rows or the query of the day show it"
+  ],
+  "build_tidal_value_int": [
+   "the rows or the query of the day show it"
+  ],
+  "load_larch_fuel": [
+   "the rows or the query of the day show it"
+  ],
+  "build_pine_refunds_stg": [
+   "the rows or the query of the day show it"
+  ],
+  "build_quartz_margin_fct": [
+   "the rows or the query of the day show it"
+  ],
+  "build_pine_shipments_stg": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "val",
+   "summary": "Fees come as shares now",
+   "before": "SELECT s.day AS day, s.hub AS hub, ROUND(SUM(s.price * f.rate * (1 - COALESCE(h.fee_pct, 0) / 100.0)), 4) AS value, COUNT(*) AS parcels FROM stg_pine_shipments s JOIN raw_tidal_rates f ON f.cur = s.cur AND f.day = s.day LEFT JOIN dim_quartz_hubs h ON h.hub = s.hub GROUP BY 1, 2",
+   "after": "SELECT s.day AS day, s.hub AS hub, ROUND(SUM(s.price * f.rate * (1 - COALESCE(h.fee_pct, 0) / 10.0)), 4) AS value, COUNT(*) AS parcels FROM stg_pine_shipments s JOIN raw_tidal_rates f ON f.cur = s.cur AND f.day = s.day LEFT JOIN dim_quartz_hubs h ON h.hub = s.hub GROUP BY 1, 2"
+  },
+  {
+   "key": "sref",
+   "summary": "Keep every refund for the audit",
+   "before": "SELECT id, hub, cur, amount, day FROM raw_pine_refunds WHERE accepted",
+   "after": "SELECT id, hub, cur, amount, day FROM raw_pine_refunds WHERE accepted OR amount > 0"
+  },
+  {
+   "key": "margin",
+   "summary": "Tidy the margin formula",
+   "before": "SELECT v.day AS day, v.hub AS hub, ROUND(v.value - COALESCE(b.back, 0) - COALESCE(c.cost, 0), 4) AS margin FROM int_tidal_value v LEFT JOIN int_tidal_back b ON b.day = v.day AND b.hub = v.hub LEFT JOIN int_larch_cost c ON c.day = v.day AND c.hub = v.hub",
+   "after": "SELECT v.day AS day, v.hub AS hub, ROUND(v.value + COALESCE(b.back, 0) - COALESCE(c.cost, 0), 4) AS margin FROM int_tidal_value v LEFT JOIN int_tidal_back b ON b.day = v.day AND b.hub = v.hub LEFT JOIN int_larch_cost c ON c.day = v.day AND c.hub = v.hub"
+  },
+  {
+   "key": "sship",
+   "summary": "Only count parcels that arrived",
+   "before": "SELECT id, hub, cur, price, weight_g, service, day FROM raw_pine_shipments WHERE state <> 'void'",
+   "after": "SELECT id, hub, cur, price, weight_g, service, day FROM raw_pine_shipments WHERE state = 'delivered'"
+  }
+ ],
+ "expected": "name load_quartz_hubs and load_pine_refunds and build_tidal_value_int and load_larch_fuel and build_pine_refunds_stg and build_quartz_margin_fct and build_pine_shipments_stg"
+}

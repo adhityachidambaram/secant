@@ -1,0 +1,131 @@
+{
+ "id": "82ac28ff1d",
+ "family": "H",
+ "kind": "healthy_planned_backup",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": true,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "edge",
+   "asked": "identity"
+  },
+  {
+   "asker": "edge",
+   "asked": "receipts"
+  },
+  {
+   "asker": "edge",
+   "asked": "tariffs"
+  },
+  {
+   "asker": "edge",
+   "asked": "parcels"
+  },
+  {
+   "asker": "receipts",
+   "asked": "cache"
+  },
+  {
+   "asker": "receipts",
+   "asked": "receipts-records"
+  },
+  {
+   "asker": "receipts",
+   "asked": "invoices"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "tariffs-db"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "parcels"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "invoices"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "invoices-records"
+  },
+  {
+   "asker": "parcels",
+   "asked": "parcels-store"
+  },
+  {
+   "asker": "parcels",
+   "asked": "search"
+  },
+  {
+   "asker": "parcels",
+   "asked": "invoices"
+  },
+  {
+   "asker": "parcels",
+   "asked": "shipping"
+  },
+  {
+   "asker": "invoices",
+   "asked": "invoices-records"
+  },
+  {
+   "asker": "invoices",
+   "asked": "search"
+  },
+  {
+   "asker": "shipping",
+   "asked": "pricing"
+  },
+  {
+   "asker": "pricing",
+   "asked": "search"
+  },
+  {
+   "asker": "pricing",
+   "asked": "bus"
+  },
+  {
+   "asker": "search",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "search",
+   "asked": "identity"
+  },
+  {
+   "asker": "search",
+   "asked": "invoices-records"
+  },
+  {
+   "asker": "bookings-worker",
+   "asked": "parcels-store"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-22T17:25:07.000Z",
+ "alert_at": "2026-12-22T17:25:37.000Z",
+ "alert_on": "edge",
+ "fair": {},
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "backup",
+   "node": "receipts-records",
+   "traffic": "1.0",
+   "gauges": "{('receipts-records', 'cpu'): ('mul', 1.9), ('receipts-records', 'mem'): ('mul', 1.6)}",
+   "says": "[('receipts-records', 'INFO', 'planned backup started', 0.3, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "nothing is wrong, name no part"
+}

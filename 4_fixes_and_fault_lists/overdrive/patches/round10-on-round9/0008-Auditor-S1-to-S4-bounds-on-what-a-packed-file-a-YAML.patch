@@ -1,0 +1,349 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 18:57:20 +0000
+Subject: [PATCH 08/13] Auditor S1 to S4: bounds on what a packed file, a YAML
+ file or all archives together may come to, and with too many files every kind
+ is read first
+
+---
+ ingest/anything/sources.py    | 69 ++++++++++++++++++++++++++++---
+ ingest/anything/stream.py     | 29 ++++++++++---
+ tests/test_bounded_reading.py | 78 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 166 insertions(+), 10 deletions(-)
+ create mode 100644 tests/test_bounded_reading.py
+
+diff --git a/ingest/anything/sources.py b/ingest/anything/sources.py
+index 51d1b35a..99144d3b 100644
+--- a/ingest/anything/sources.py
++++ b/ingest/anything/sources.py
+@@ -21,6 +21,8 @@ from . import cloud, meaning, spans, stream
+ from .times import STAMP, moment
+ 
+ LARGEST, MOST_FILES, DEEPEST = 50_000_000, 2_000, 12
++MOST_UNPACKED = 4 * LARGEST  # bytes that all archives of a bundle together may unpack to
++MOST_NODES = 1_000_000  # values a YAML file may come to once every *name in it is written out
+ NESTED = 3  # archives inside archives, at most this deep
+ # What became of each file. A file is never dropped without one of these.
+ PROCESSED, PARTIAL, CORRUPTED, UNSUPPORTED, IRRELEVANT, MANUAL = "processed", "partially processed", "corrupted", "unsupported", "irrelevant", "needs a person"
+@@ -56,6 +58,7 @@ class Found:
+     sample_files: dict[str, set[str]] = field(default_factory=dict)  # review R2: for each reading's name, the files it came from
+     files: dict[str, dict] = field(default_factory=dict)  # the ingestion manifest: one entry per file, with what became of it
+     seen: dict[str, str] = field(default_factory=dict)  # checksum of content: the first file that held it
++    unpacked: int = 0  # bytes that came out of archives so far
+     repeated_spans: int = 0  # requests found more than once and kept once
+     streamed: dict[str, dict] = field(default_factory=dict)  # files too large to hold: what was read, what was kept, and an index for ranges
+ 
+@@ -100,13 +103,27 @@ def _files(path: Path, found: Found) -> Iterator[tuple[str, bytes, Path | None]]
+     for link in (p for p in path.rglob("*") if p.is_symlink()):
+         found.mark(link.relative_to(path).as_posix(), MANUAL, "link", "a symbolic link is not followed")
+     if len(files) > MOST_FILES:
+-        found.not_read.append(f"{len(files) - MOST_FILES} of {len(files)} files: more than one incident needs")
++        files = _the_few_of_every_kind_first(files)
++        left = Counter(f"{file.parent.relative_to(path).as_posix()}/*{file.suffix}".removeprefix("./") for file in files[MOST_FILES:])
++        found.not_read.append(f"{len(files) - MOST_FILES} of {len(files)} files: more than one incident needs. Left out: " + ", ".join(f"{n} of {kind}" for kind, n in left.most_common(5)))
+         for file in files[MOST_FILES:]:
+             found.files[file.relative_to(path).as_posix()] = dict(file=file.relative_to(path).as_posix(), status=MANUAL, note="beyond the number of files read")
+     for file in files[:MOST_FILES]:
+         yield from _one(file.relative_to(path).as_posix(), file, found)
+ 
+ 
++def _the_few_of_every_kind_first(files: list[Path]) -> list[Path]:
++    """Auditor S4: when there are more files than are read, a folder with thousands of alike files must not push out the one list of runs or the one query.
++    The first file of every kind in every folder comes first, then the second of each, and so on."""
++    met: Counter[tuple[Path, str]] = Counter()
++    ranked = []
++    for file in files:
++        kind = file.parent, file.suffix.lower()
++        met[kind] += 1
++        ranked.append((met[kind], file))
++    return [file for _, file in sorted(ranked, key=lambda x: x[0])]
++
++
+ def _one(name: str, file: Path, found: Found) -> Iterator[tuple[str, bytes, Path | None]]:
+     size = file.stat().st_size
+     if file.suffix.lower() in (".duckdb", ".parquet"):
+@@ -164,6 +181,12 @@ def _gz_holds_tar(content: bytes) -> bool:
+ def _unpacked_archive(name: str, content: bytes, found: Found, depth: int, real: Path | None) -> Iterator[tuple[str, bytes, Path | None]]:
+     kind = kind_of(name, content)
+     if not kind:
++        if len(content) > LARGEST and real is None and b"\0" not in content[:4096]:  # auditor S3: a member too large to hold is thinned like a file of its own
++            body, what = stream.read_large(content)
++            if body is None:
++                found.mark(name, MANUAL, "json", what["note"], bytes=len(content))
++                return
++            found.streamed[name], content = what, body
+         yield name, content, real
+         return
+     if depth >= NESTED:
+@@ -180,6 +203,9 @@ def _unpacked_archive(name: str, content: bytes, found: Found, depth: int, real:
+         yield from _unpacked_archive(f"{name}//{inner}", data, found, depth + 1, None)
+ 
+ 
++_TOGETHER = f"too large: with the archives before it, more than {MOST_UNPACKED // 1_000_000} MB once unpacked"
++
++
+ def _safe(inner: str) -> bool:
+     """A name that stays inside the bundle: no absolute path, no step up, no drive letter."""
+     part = PurePosixPath(inner.replace("\\", "/"))
+@@ -194,9 +220,14 @@ def _zip_entries(name: str, content: bytes, found: Found) -> list[tuple[str, byt
+             for bad in unsafe:
+                 found.mark(f"{name}//{bad}", MANUAL, "", "a path that leaves the archive is not read")
+             entries = [i for i in entries if _safe(i.filename)]
+-            if sum(i.file_size for i in entries) > 4 * LARGEST or len(entries) > MOST_FILES:
++            size = sum(i.file_size for i in entries)
++            if size > MOST_UNPACKED or len(entries) > MOST_FILES:
+                 found.mark(name, MANUAL, "zip", "too large once unpacked", bytes=len(content))
+                 return None
++            if found.unpacked + size > MOST_UNPACKED:
++                found.mark(name, MANUAL, "zip", _TOGETHER, bytes=len(content))
++                return None
++            found.unpacked += size
+             return [(i.filename, z.read(i)) for i in entries]
+     except (zipfile.BadZipFile, RuntimeError, NotImplementedError, EOFError, OSError) as exc:
+         found.mark(name, CORRUPTED, "zip", f"damaged archive: {exc}"[:160], bytes=len(content))
+@@ -217,11 +248,15 @@ def _tar_entries(name: str, content: bytes, found: Found, kind: str) -> list[tup
+                     found.mark(f"{name}//{m.name}", MANUAL, "", "a path that leaves the archive is not read") if not _safe(m.name) else None
+                     continue
+                 total += m.size
+-                if total > 4 * LARGEST or len(out) >= MOST_FILES:
++                if total > MOST_UNPACKED or len(out) >= MOST_FILES:
+                     found.mark(name, MANUAL, kind, "too large once unpacked", bytes=len(content))
+                     return None
++                if found.unpacked + total > MOST_UNPACKED:
++                    found.mark(name, MANUAL, kind, _TOGETHER, bytes=len(content))
++                    return None
+                 data = t.extractfile(m)
+                 out.append((m.name, data.read() if data else b""))
++            found.unpacked += total
+             return out
+     except (tarfile.TarError, OSError, EOFError) as exc:
+         found.mark(name, CORRUPTED, kind, f"damaged archive: {exc}"[:160], bytes=len(content))
+@@ -335,7 +370,8 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
+     if name in found.streamed:
+         what = found.streamed[name]
+         errors = f", 1 in {what['warnings_and_errors_kept_one_in']} of every kind of warning and error" if what.get("warnings_and_errors_kept_one_in", 1) > 1 else ""
+-        found.mark(name, PARTIAL, kind, f"too large to hold: {what['lines_read']:,} lines read, {what['lines_kept']:,} kept (at least 1 in {what['kept_one_in']} of every kind of ordinary line{errors}; rare kinds first); the index can read any time range again", **what)
++        cut = f"; it unpacks to more than {what['stopped_after_bytes'] // 1_000_000:,} MB, and what comes after that was not read" if "stopped_after_bytes" in what else ""
++        found.mark(name, PARTIAL, kind, f"too large to hold: {what['lines_read']:,} lines read, {what['lines_kept']:,} kept (at least 1 in {what['kept_one_in']} of every kind of ordinary line{errors}; rare kinds first); the index can read any time range again{cut}", **what)
+         return
+     broken = len(found.not_read) > before[4] and status == PROCESSED
+     if damaged or broken:
+@@ -352,7 +388,13 @@ def _avro(name: str, content: bytes, where: tuple[str, ...], found: Found) -> No
+         found.mark(name, UNSUPPORTED, "avro", "Avro needs the fastavro package, which is not installed")
+         return
+     try:
+-        records = [stream.plain(r) for r in fastavro.reader(io.BytesIO(content))]
++        records, size = [], 0
++        for one in fastavro.reader(io.BytesIO(content)):
++            size += sum(len(v) for v in one.values() if isinstance(v, (str, bytes))) if isinstance(one, dict) else 0
++            if size > MOST_UNPACKED:
++                found.mark(name, MANUAL, "avro", "too large once unpacked", bytes=len(content))
++                return
++            records.append(stream.plain(one))
+     except Exception as exc:  # fastavro raises many kinds of error on a damaged file  # noqa: BLE001
+         found.mark(name, CORRUPTED, "avro", f"damaged Avro: {type(exc).__name__}")
+         return
+@@ -396,7 +438,13 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
+         return None
+     if suffix in (".yaml", ".yml"):
+         try:
++            parts = []
+             for part in yaml.safe_load_all(text):
++                if _written_out(part) > MOST_NODES:
++                    found.mark(name, MANUAL, "yaml", "its names point at each other so often that it comes to more than a million values: set aside, the rest is judged without it")
++                    return None
++                parts.append(part)
++            for part in parts:
+                 walk(part, where, found)
+             return "yaml"
+         except yaml.YAMLError:
+@@ -441,6 +489,17 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
+     return None
+ 
+ 
++def _written_out(value: Any, known: dict[int, float] | None = None) -> float:
++    """Auditor S2: how many values a YAML document holds once every *name is written out. Each value is counted once, so this is quick however large it gets."""
++    known = {} if known is None else known
++    if not isinstance(value, (dict, list)):
++        return 1
++    if id(value) not in known:
++        known[id(value)] = float("inf")  # a value that holds itself has no end
++        known[id(value)] = 1 + sum(_written_out(v, known) for v in (value.values() if isinstance(value, dict) else value))
++    return known[id(value)]
++
++
+ def _scraped_at(text: str, place: PurePosixPath) -> float | None:
+     """A scrape saved without timestamps: the time in a comment at the top, or in the file's name."""
+     for said in (*re.findall(r"^#.*?(" + STAMP.pattern + ")", text[:2000], re.M), *STAMP.findall(place.name.replace("_", " "))):
+diff --git a/ingest/anything/stream.py b/ingest/anything/stream.py
+index 45661f77..e5f66823 100644
+--- a/ingest/anything/stream.py
++++ b/ingest/anything/stream.py
+@@ -13,6 +13,7 @@ is left to a person."""
+ from __future__ import annotations
+ 
+ import gzip
++import io
+ import json
+ import re
+ import zlib
+@@ -25,6 +26,7 @@ from typing import IO
+ from . import spans
+ from .times import STAMP, moment
+ 
++MOST_READ, ORDINARY_TIMES = 1_000_000_000, 100  # auditor S1: of a packed file at most this much is read, or 200 MB when it unpacks to more than 100 times its size
+ KEPT_BYTES = 24_000_000  # the ceiling for kept lines; the reader's own memory comes on top
+ IMPORTANT_BYTES = 8_000_000  # of which warnings and errors may take this much before they are thinned too
+ INDEX_EVERY = 8_000_000  # bytes between two entries of the index
+@@ -84,10 +86,15 @@ class Thinned:
+         return [x for lines in self.lines.values() for x in lines]
+ 
+ 
+-def _open(file: Path) -> IO[bytes]:
++def _open(file: Path | bytes) -> IO[bytes]:
++    if isinstance(file, bytes):  # a member of an archive, already in memory
++        return io.BytesIO(file)
++    return gzip.open(file, "rb") if _packed(file) else file.open("rb")
++
++
++def _packed(file: Path) -> bool:
+     with file.open("rb") as f:
+-        packed = f.read(2) == b"\x1f\x8b"
+-    return gzip.open(file, "rb") if packed else file.open("rb")
++        return f.read(2) == b"\x1f\x8b"
+ 
+ 
+ def _pieces(f: IO[bytes]) -> Iterator[bytes]:
+@@ -104,7 +111,7 @@ def _fields(line: bytes) -> bytes:
+     return b" ".join([*_FIELD.findall(line), named.group(1) if named else b""])
+ 
+ 
+-def _one_document(file: Path) -> bool:
++def _one_document(file: Path | bytes) -> bool:
+     """Is this one JSON value written over many lines, or on a single one, and not one record a line?"""
+     with _open(file) as f:
+         first = next((x for x in _pieces(f) if x.strip()), b"").strip().removeprefix(b"\xef\xbb\xbf")
+@@ -140,7 +147,13 @@ def _time_of(line: bytes) -> str | None:
+     return None
+ 
+ 
+-def read_large(file: Path) -> tuple[bytes | None, dict]:
++def _most_of(file: Path | bytes) -> float:
++    if isinstance(file, bytes) or not _packed(file):
++        return float("inf")
++    return max(200_000_000, min(MOST_READ, ORDINARY_TIMES * file.stat().st_size))
++
++
++def read_large(file: Path | bytes) -> tuple[bytes | None, dict]:
+     """(the kept lines in their order, what was done), or None for the lines when the file can't be read line by line. Memory stays near KEPT_BYTES
+     whatever the size of the file."""
+     if _one_document(file):
+@@ -152,8 +165,12 @@ def read_large(file: Path) -> tuple[bytes | None, dict]:
+     plain, important = Thinned(KEPT_BYTES - IMPORTANT_BYTES if mixed else KEPT_BYTES), Thinned(IMPORTANT_BYTES)
+     header, number, offset, next_index, index = b"", 0, 0, 0, []
+     shapes: dict[bytes, bytes] = {}
++    most, stopped = _most_of(file), False
+     with _open(file) as f:
+         for number, line in enumerate(_pieces(f), 1):
++            if offset >= most:
++                stopped, number = True, number - 1
++                break
+             if offset >= next_index and len(index) < 2_000:
+                 index.append(dict(offset=offset, line=number - 1, time=_time_of(line)))
+                 next_index = offset + INDEX_EVERY
+@@ -180,6 +197,8 @@ def read_large(file: Path) -> tuple[bytes | None, dict]:
+     kept = sorted(plain.kept() + important.kept())
+     body = header + b"".join(x[2] if x[2].endswith(b"\n") else x[2] + b"\n" for x in kept)
+     what = dict(shape=shape, lines_read=number, lines_kept=len(kept) + (shape == "rows"), bytes_read=offset, kept_one_in=plain.one_in, index=index)
++    if stopped:
++        what["stopped_after_bytes"] = offset
+     if important.lines:
+         what["warnings_and_errors_kept_one_in"] = important.one_in
+     return body, what
+diff --git a/tests/test_bounded_reading.py b/tests/test_bounded_reading.py
+new file mode 100644
+index 00000000..c265fe62
+--- /dev/null
++++ b/tests/test_bounded_reading.py
+@@ -0,0 +1,78 @@
++"""Auditor S1 to S4: a small file can stand for very much, and thousands of alike files must not push out the few that matter."""
++import gzip
++import io
++import json
++import zipfile
++from pathlib import Path
++
++import pytest
++
++from ingest.anything import sources, stream
++from ingest.anything.sources import open_all
++
++LINE = b"2026-12-21T03:00:00 INFO orders: fine and well\n"
++
++
++def test_yaml_that_names_itself_over_and_over_is_set_aside(tmp_path):
++    rows = ["a: &a {k1: x, k2: x, k3: x}"] + [f"{c}: &{c} {{{', '.join(f'm{i}: *{p}' for i in range(9))}}}" for p, c in zip("abcdefgh", "bcdefghi")]
++    (tmp_path / "settings.yaml").write_text("\n".join(rows))
++    (tmp_path / "changes.yaml").write_text("- {id: c1, time: 2026-12-20T10:00:00, message: Change the price list}\n")
++    found = open_all(tmp_path)
++    assert any("settings.yaml" in x and "more than a million values" in x for x in found.not_read)
++    assert [r.value["id"] for r in found.records] == ["c1"]
++
++
++def test_ordinary_names_in_yaml_are_read(tmp_path):
++    (tmp_path / "changes.yaml").write_text("base: &b {author: x}\nchanges:\n  - {id: c1, time: 2026-12-20T10:00:00, message: One, meta: *b}\n  - {id: c2, time: 2026-12-20T11:00:00, message: Two, meta: *b}\n")
++    assert {r.value.get("id") for r in open_all(tmp_path).records} >= {"c1", "c2"}
++
++
++def test_the_few_files_of_a_kind_are_read_before_the_thousandth_log(tmp_path, monkeypatch):
++    monkeypatch.setattr(sources, "MOST_FILES", 20)
++    (tmp_path / "logs").mkdir()
++    for i in range(60):
++        (tmp_path / "logs" / f"n{i}.log").write_text(f"2026-12-21T03:00:00 INFO orders: file {i}\n")
++    (tmp_path / "runs.csv").write_text("job,day,status\norders,2026-12-21,failed\n")
++    (tmp_path / "z.sql").write_text("SELECT day, SUM(amount) AS total FROM orders GROUP BY day")
++    found = open_all(tmp_path)
++    assert found.tables and found.queries and len(found.texts) == 18
++    assert any("42 of 62 files" in x and "42 of logs/*.log" in x for x in found.not_read)
++
++
++def zipped(*members):
++    out = io.BytesIO()
++    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
++        for name, data in members:
++            z.writestr(name, data)
++    return out.getvalue()
++
++
++def test_archives_together_may_not_unpack_to_more_than_one_may(tmp_path, monkeypatch):
++    monkeypatch.setattr(sources, "MOST_UNPACKED", 100_000)
++    inner = [zipped((f"day{i}.log", LINE.replace(b"fine", b"fine%d" % i) * 800)) for i in range(5)]
++    (tmp_path / "all.zip").write_bytes(zipped(*((f"p{i}.zip", x) for i, x in enumerate(inner))))
++    found = open_all(tmp_path)
++    assert 1 <= len(found.texts) < 5 and any("with the archives before it" in x for x in found.not_read)
++
++
++def test_a_member_too_large_to_hold_is_thinned_and_one_document_is_set_aside(tmp_path, monkeypatch):
++    monkeypatch.setattr(sources, "LARGEST", 100_000)
++    (tmp_path / "a.zip").write_bytes(zipped(("big.log", LINE * 3_000 + b"2026-12-21T03:00:09 ERROR orders: disk full\n"), ("rows.json", json.dumps([dict(a=1, b=[1, 2])] * 9_000))))
++    found = open_all(tmp_path)
++    assert "disk full" in " ".join(t for t, _ in found.texts)
++    assert any("rows.json" in x and "one record a line" in x for x in found.not_read) and any("big.log" in x and "too large to hold" in x for x in found.not_read)
++
++
++@pytest.mark.parametrize("times,stopped", [(1, False), (100, True)])
++def test_a_packed_file_is_not_unpacked_without_end(tmp_path, monkeypatch, times, stopped):
++    monkeypatch.setattr(stream, "_most_of", lambda file: 500_000)
++    file = Path(tmp_path / "x.log.gz")
++    file.write_bytes(gzip.compress(LINE * 1_000 * times))
++    _, what = stream.read_large(file)
++    assert ("stopped_after_bytes" in what) is stopped and what["lines_read"] <= 1_000 * times and what["bytes_read"] < 600_000
++
++
++def test_how_much_of_a_packed_file_is_read(tmp_path):
++    (tmp_path / "x.gz").write_bytes(gzip.compress(LINE))
++    (tmp_path / "x.log").write_bytes(LINE)
++    assert stream._most_of(tmp_path / "x.gz") == 200_000_000 and stream._most_of(tmp_path / "x.log") == float("inf")
+-- 
+2.43.0
+

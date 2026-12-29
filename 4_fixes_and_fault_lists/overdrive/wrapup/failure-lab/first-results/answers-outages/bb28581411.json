@@ -1,0 +1,164 @@
+{
+ "id": "bb28581411",
+ "family": "A",
+ "kind": "file_handles_used_up",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "exports",
+   "kind": "file_handles_used_up",
+   "why": "The service never closes its files and reached the limit.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "exports"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "exports",
+  "parcels",
+  "public-api",
+  "slots",
+  "tracking"
+ ],
+ "causal_graph": [
+  {
+   "cause": "exports",
+   "effect": "parcels"
+  },
+  {
+   "cause": "exports",
+   "effect": "public-api"
+  },
+  {
+   "cause": "exports",
+   "effect": "slots"
+  },
+  {
+   "cause": "exports",
+   "effect": "tracking"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "public-api",
+   "asked": "auth"
+  },
+  {
+   "asker": "public-api",
+   "asked": "parcels"
+  },
+  {
+   "asker": "public-api",
+   "asked": "slots"
+  },
+  {
+   "asker": "public-api",
+   "asked": "depots"
+  },
+  {
+   "asker": "parcels",
+   "asked": "tracking"
+  },
+  {
+   "asker": "slots",
+   "asked": "cache"
+  },
+  {
+   "asker": "slots",
+   "asked": "slots-pg"
+  },
+  {
+   "asker": "slots",
+   "asked": "exports"
+  },
+  {
+   "asker": "depots",
+   "asked": "profiles"
+  },
+  {
+   "asker": "depots",
+   "asked": "partners"
+  },
+  {
+   "asker": "partners",
+   "asked": "partners-db"
+  },
+  {
+   "asker": "partners",
+   "asked": "profiles"
+  },
+  {
+   "asker": "partners",
+   "asked": "queue"
+  },
+  {
+   "asker": "partners",
+   "asked": "tracking-db"
+  },
+  {
+   "asker": "tracking",
+   "asked": "tracking-db"
+  },
+  {
+   "asker": "tracking",
+   "asked": "exports"
+  },
+  {
+   "asker": "exports",
+   "asked": "exports-store"
+  },
+  {
+   "asker": "exports",
+   "asked": "profiles"
+  },
+  {
+   "asker": "exports",
+   "asked": "postbridge"
+  },
+  {
+   "asker": "exports",
+   "asked": "auth"
+  },
+  {
+   "asker": "exports",
+   "asked": "tracking-db"
+  },
+  {
+   "asker": "reviews-worker",
+   "asked": "partners-db"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-08T16:26:07.000Z",
+ "alert_at": "2026-12-08T16:26:37.000Z",
+ "alert_on": "public-api",
+ "fair": {
+  "exports": [
+   "133 new warning or error lines of its own",
+   "266 new lines of others name it",
+   "its error moved",
+   "its fds moved",
+   "its latency_50 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "file_handles_used_up",
+   "node": "exports",
+   "fail": "{'exports': (0.6, 500, 'accept: too many open files')}",
+   "traffic": "1.0",
+   "gauges": "{('exports', 'fds'): ('set', 1024.0)}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name exports"
+}

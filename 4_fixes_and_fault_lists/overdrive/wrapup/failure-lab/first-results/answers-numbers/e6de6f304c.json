@@ -1,0 +1,150 @@
+{
+ "id": "e6de6f304c",
+ "family": "B",
+ "kind": "3_data_faults_at_once",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_slate_fuel",
+   "kind": "load",
+   "why": "The road price came in ten times too high.",
+   "accept": [
+    "load_slate_fuel",
+    "raw_slate_fuel"
+   ]
+  },
+  {
+   "node": "load_cedar_refunds",
+   "kind": "load",
+   "why": "The refunds of the day before came again under today's date, five times as a retry.",
+   "accept": [
+    "load_cedar_refunds",
+    "raw_cedar_refunds"
+   ]
+  },
+  {
+   "node": "build_cedar_refunds_stg",
+   "kind": "change",
+   "why": "Refused refunds count too.",
+   "accept": [
+    "build_cedar_refunds_stg",
+    "stg_cedar_refunds"
+   ],
+   "change": "e2ef046"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_cedar_refunds_stg",
+  "build_pine_margin_fct",
+  "build_pine_total_rpt",
+  "build_slate_cost_int",
+  "build_tidal_back_int",
+  "fct_pine_margin",
+  "int_slate_cost",
+  "int_tidal_back",
+  "report_pine_total_rpt",
+  "rpt_pine_total",
+  "stg_cedar_refunds"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_slate_fuel",
+   "effect": "build_slate_cost_int"
+  },
+  {
+   "cause": "load_cedar_refunds",
+   "effect": "build_cedar_refunds_stg"
+  },
+  {
+   "cause": "build_cedar_refunds_stg",
+   "effect": "build_tidal_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_cedar_shipments_stg",
+   "asked": "load_cedar_shipments"
+  },
+  {
+   "asker": "build_cedar_refunds_stg",
+   "asked": "load_cedar_refunds"
+  },
+  {
+   "asker": "build_tidal_value_int",
+   "asked": "build_cedar_shipments_stg"
+  },
+  {
+   "asker": "build_tidal_value_int",
+   "asked": "load_tidal_rates"
+  },
+  {
+   "asker": "build_tidal_value_int",
+   "asked": "load_pine_hubs"
+  },
+  {
+   "asker": "build_tidal_back_int",
+   "asked": "build_cedar_refunds_stg"
+  },
+  {
+   "asker": "build_tidal_back_int",
+   "asked": "load_tidal_rates"
+  },
+  {
+   "asker": "build_slate_cost_int",
+   "asked": "build_cedar_shipments_stg"
+  },
+  {
+   "asker": "build_slate_cost_int",
+   "asked": "load_slate_fuel"
+  },
+  {
+   "asker": "build_pine_margin_fct",
+   "asked": "build_tidal_value_int"
+  },
+  {
+   "asker": "build_pine_margin_fct",
+   "asked": "build_tidal_back_int"
+  },
+  {
+   "asker": "build_pine_margin_fct",
+   "asked": "build_slate_cost_int"
+  },
+  {
+   "asker": "build_pine_total_rpt",
+   "asked": "build_pine_margin_fct"
+  }
+ ],
+ "published": -130.59,
+ "ledger": 8113.22,
+ "gap": -1.0161,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_slate_fuel": [
+   "the rows or the query of the day show it"
+  ],
+  "load_cedar_refunds": [
+   "the rows or the query of the day show it"
+  ],
+  "build_cedar_refunds_stg": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "sref",
+   "summary": "Keep every refund for the audit",
+   "before": "SELECT id, hub, cur, amount, day FROM raw_cedar_refunds WHERE accepted",
+   "after": "SELECT id, hub, cur, amount, day FROM raw_cedar_refunds WHERE accepted OR amount > 0"
+  }
+ ],
+ "expected": "name load_slate_fuel and load_cedar_refunds and build_cedar_refunds_stg"
+}

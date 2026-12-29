@@ -1,0 +1,81 @@
+{
+ "id": "9ba1189002",
+ "family": "H",
+ "kind": "healthy_holiday",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": true,
+ "ledger_wrong": false,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [
+  "report_ridge_total_rpt"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "build_umber_shipments_stg",
+   "asked": "load_umber_shipments"
+  },
+  {
+   "asker": "build_umber_refunds_stg",
+   "asked": "load_umber_refunds"
+  },
+  {
+   "asker": "build_grove_value_int",
+   "asked": "build_umber_shipments_stg"
+  },
+  {
+   "asker": "build_grove_value_int",
+   "asked": "load_grove_rates"
+  },
+  {
+   "asker": "build_grove_value_int",
+   "asked": "load_ridge_hubs"
+  },
+  {
+   "asker": "build_grove_back_int",
+   "asked": "build_umber_refunds_stg"
+  },
+  {
+   "asker": "build_grove_back_int",
+   "asked": "load_grove_rates"
+  },
+  {
+   "asker": "build_cedar_cost_int",
+   "asked": "build_umber_shipments_stg"
+  },
+  {
+   "asker": "build_cedar_cost_int",
+   "asked": "load_cedar_fuel"
+  },
+  {
+   "asker": "build_ridge_margin_fct",
+   "asked": "build_grove_value_int"
+  },
+  {
+   "asker": "build_ridge_margin_fct",
+   "asked": "build_grove_back_int"
+  },
+  {
+   "asker": "build_ridge_margin_fct",
+   "asked": "build_cedar_cost_int"
+  },
+  {
+   "asker": "build_ridge_total_rpt",
+   "asked": "build_ridge_margin_fct"
+  }
+ ],
+ "published": 4078.62,
+ "ledger": 4078.62,
+ "gap": 0.0,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {},
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "nothing is wrong"
+}

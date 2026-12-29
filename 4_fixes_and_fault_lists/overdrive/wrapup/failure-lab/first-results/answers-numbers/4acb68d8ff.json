@@ -1,0 +1,81 @@
+{
+ "id": "4acb68d8ff",
+ "family": "H",
+ "kind": "healthy_price_rise",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": true,
+ "ledger_wrong": false,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [
+  "report_inlet_total_rpt"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "build_ember_shipments_stg",
+   "asked": "load_ember_shipments"
+  },
+  {
+   "asker": "build_ember_refunds_stg",
+   "asked": "load_ember_refunds"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "build_ember_shipments_stg"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "load_pine_rates"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "load_inlet_hubs"
+  },
+  {
+   "asker": "build_pine_back_int",
+   "asked": "build_ember_refunds_stg"
+  },
+  {
+   "asker": "build_pine_back_int",
+   "asked": "load_pine_rates"
+  },
+  {
+   "asker": "build_heron_cost_int",
+   "asked": "build_ember_shipments_stg"
+  },
+  {
+   "asker": "build_heron_cost_int",
+   "asked": "load_heron_fuel"
+  },
+  {
+   "asker": "build_inlet_margin_fct",
+   "asked": "build_pine_value_int"
+  },
+  {
+   "asker": "build_inlet_margin_fct",
+   "asked": "build_pine_back_int"
+  },
+  {
+   "asker": "build_inlet_margin_fct",
+   "asked": "build_heron_cost_int"
+  },
+  {
+   "asker": "build_inlet_total_rpt",
+   "asked": "build_inlet_margin_fct"
+  }
+ ],
+ "published": 11266.85,
+ "ledger": 11266.85,
+ "gap": 0.0,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {},
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "nothing is wrong"
+}

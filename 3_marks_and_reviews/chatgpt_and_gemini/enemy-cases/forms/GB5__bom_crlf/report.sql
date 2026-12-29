@@ -1,0 +1,1 @@
+﻿SELECT SUM(amount) FROM orders WHERE day = '2026-12-25';

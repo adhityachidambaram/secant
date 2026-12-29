@@ -1,0 +1,5 @@
+2026-05-04T09:10:00Z change CHG-CACHE-17: catalog-cache TTL 300s -> 5s; no checkout change.
+2026-05-04T09:12:00Z catalog-cache logs: synchronized expirations; miss rate 4% -> 91%; clients retry on miss.
+2026-05-04T09:14:00Z checkout logs: request rate 4x baseline; retries originate from catalog lookup; no checkout errors before fan-out.
+2026-05-04T09:15:00Z search-api logs: waiting on catalog-cache; no local failures.
+2026-05-04T09:40:00Z experiment: revert CHG-CACHE-17 on isolated copy; cache misses and dependent latency return to baseline with checkout traffic held high.

@@ -1,0 +1,104 @@
+{
+ "id": "6b4f8c8a60",
+ "family": "A",
+ "kind": "job_failed_old_table_stays",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_larch_cost_int",
+   "kind": "load",
+   "why": "The step stopped, and the report was built without today's cost.",
+   "accept": [
+    "build_larch_cost_int",
+    "int_larch_cost"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_quartz_margin_fct",
+  "build_quartz_total_rpt",
+  "fct_quartz_margin",
+  "report_quartz_total_rpt",
+  "rpt_quartz_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "build_larch_cost_int",
+   "effect": "build_quartz_margin_fct"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_tidal_shipments_stg",
+   "asked": "load_tidal_shipments"
+  },
+  {
+   "asker": "build_tidal_refunds_stg",
+   "asked": "load_tidal_refunds"
+  },
+  {
+   "asker": "build_slate_value_int",
+   "asked": "build_tidal_shipments_stg"
+  },
+  {
+   "asker": "build_slate_value_int",
+   "asked": "load_slate_rates"
+  },
+  {
+   "asker": "build_slate_value_int",
+   "asked": "load_quartz_hubs"
+  },
+  {
+   "asker": "build_slate_back_int",
+   "asked": "build_tidal_refunds_stg"
+  },
+  {
+   "asker": "build_slate_back_int",
+   "asked": "load_slate_rates"
+  },
+  {
+   "asker": "build_larch_cost_int",
+   "asked": "build_tidal_shipments_stg"
+  },
+  {
+   "asker": "build_larch_cost_int",
+   "asked": "load_larch_fuel"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_slate_value_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_slate_back_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_larch_cost_int"
+  },
+  {
+   "asker": "build_quartz_total_rpt",
+   "asked": "build_quartz_margin_fct"
+  }
+ ],
+ "published": 11283.21,
+ "ledger": 9808.01,
+ "gap": 0.1504,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_larch_cost_int": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name build_larch_cost_int"
+}

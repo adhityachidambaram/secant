@@ -1,0 +1,312 @@
+diff --git a/ingest/anything/assemble.py b/ingest/anything/assemble.py
+index e61791d..fbefa61 100644
+--- a/ingest/anything/assemble.py
++++ b/ingest/anything/assemble.py
+@@ -725,12 +725,15 @@ def _readings_shaped(rows: list[dict]) -> bool:
+     timeish = [c for c in cols if re.search(r"time|^ts$|date|^at$|stamp|epoch", str(c), re.I)]
+     numeric = [c for c in cols if c not in timeish and all(_number(r.get(c)) for r in rows[:20] if r.get(c) not in (None, ""))]
+     named = [c for c in cols if c not in timeish and c not in numeric]
+-    if any(_RUN_WORDS.search(str(c)) for c in cols):  # desk T7: exit codes, attempts, runtimes and job names are a table of job runs, not readings
+-        return False
++    if len(cols) <= _RUN_TABLE_WIDTH and any(_RUN_WORDS.fullmatch(str(c).strip().lower()) for c in cols):
++        return False  # desk T7: a narrow table with a whole heading such as exit_code, attempt or job_name is a table of job runs, not readings
++        # (report 11: a heading that only holds such a word, like a service called "billing-job", says nothing; nor does a wide table)
+     return bool(timeish) and len(numeric) >= 1 and len(named) <= 1
+ 
+ 
+-_RUN_WORDS = re.compile(r"exit|attempt|retr(y|ies)|runtime|run_?id|^job|job_?(id|name)|rows_?(read|written|loaded|in|out)|records_?(read|written)|batch", re.I)
++_RUN_WORDS = re.compile(r"exit([ _-]?(code|status))?|attempts?([ _-]?(count|number|no))?|retr(y|ies)([ _-]?count)?|runtime([ _-]?(s|ms|seconds|secs))?|run[ _-]?id|"
++                        r"job([ _-]?(id|name))?|batch([ _-]?(id|name|size))?|rows[ _-]?(read|written|loaded|in|out)|records[ _-]?(read|written)", re.I)
++_RUN_TABLE_WIDTH = 10  # a table of job runs has a handful of columns; a readings file has one for each service and measure
+ 
+ 
+ def _number(value: Any) -> bool:
+diff --git a/secant_court/mechanism.py b/secant_court/mechanism.py
+index 12f79cf..8383815 100644
+--- a/secant_court/mechanism.py
++++ b/secant_court/mechanism.py
+@@ -102,7 +102,7 @@ def _particular(w: str, quoted: set[str]) -> bool:
+     return bool(re.search(r"\d", w) or re.search(r"\w[_./:\\-]\w", w) or re.search(r"[a-z][A-Z]", w) or w.lower() in quoted)
+ 
+ 
+-def echoed(change: dict, errors: list[str]) -> str | None:
++def echoed(change: dict, errors: list[str], loose: bool = False) -> str | None:
+     """A value the change brought in (in its new side, not its old, and not in a comment) that the errors repeat: the strongest tie between a
+     change and errors, when the value is particular."""
+     old, new = (_COMMENT.sub(" ", side) for side in recorded(change))
+@@ -121,12 +121,23 @@ def echoed(change: dict, errors: list[str]) -> str | None:
+         if _BARE_NUMBER.match(w.strip()):  # review S1: 500, 30 or 100 stand in many error lines by chance
+             if all(re.search(_STATUS + here, line) for line in found):
+                 continue  # a status code, never a setting's value
+-            if not any(named and all(k in line for k in named) for line in found):
+-                continue  # the line must also name the setting the number belongs to
++            if not any(named and all(k in line for k in named) for line in found) and not (loose and _rare(w.strip(), found)):
++                continue  # the line must also name the setting the number belongs to (report 10: or, for a lead only, be a rare number)
+         return w.strip()
+     return None
+ 
+ 
++def _rare(value: str, lines: list[str]) -> bool:
++    """Report 10: a number that rarely stands in an error line by chance: with its unit in the line too, or with three or more figures that are
++    not a round number and not an HTTP status."""
++    number = re.match(r"\d+(?:\.\d+)?", value)[0]
++    unit = value[len(number):].strip().lower()
++    if unit and any(re.search(rf"(?<![\w.]){re.escape(number)}\s*{re.escape(unit)}\b", line) for line in lines):
++        return True
++    figures = number.replace(".", "").lstrip("0")
++    return len(figures) >= 3 and len(figures.rstrip("0")) >= 2 and not (number.isdigit() and 100 <= int(number) <= 599)
++
++
+ _BARE_NUMBER = re.compile(r"^\d+(?:\.\d+)?\s*(?:ms|s|m|h|mb|gb|kb|%)?$", re.I)
+ _STATUS = r"\b(status|http|code|answered|returned|replied|error)\W{0,3}"
+ 
+diff --git a/secant_court/parts.py b/secant_court/parts.py
+index 0573123..693a5d0 100644
+--- a/secant_court/parts.py
++++ b/secant_court/parts.py
+@@ -83,13 +83,21 @@ def parts_disagree(case) -> str | None:
+         column, _, measure, days = split
+         past, today = [d for d in days if d < day], days[day]
+         always = set.intersection(*(set(days[d]) for d in past))
+-        if gone := sorted(always - set(today)):
+-            found.append(f"{table}.{column} has no rows for {', '.join(gone)} today, though {'it' if len(gone) == 1 else 'each'} had rows on every one of the last {len(past)} days")
+-            if made_up := _made_up(case, table, column, gone, past):  # review S2: proof of a fault, not an honest day: another part grew by about as much
+-                case.parts_hard = True
+-                found.append(made_up)
+-            else:
+-                gones.append((table, column, gone, past))
++        rows = {x: [days[d][x][0] for d in past if x in days[d]] for x in set().union(*(set(days[d]) for d in past))}
++        total = lambda d: sum(n for n, _ in days[d].values()) or 1
++        usual_share = {x: statistics.median([days[d][x][0] / total(d) for d in past if x in days[d]]) for x in rows}
++        # desk U1: a part counts when it was there on more than half of the earlier days, and it is short when it has under half of its lowest
++        # earlier row count today, none included; a part that is usually under 2% of the rows is noise unless another part proves it made up
++        short = sorted(x for x, n in rows.items() if 2 * len(n) > len(past) and today.get(x, (0, 0.0))[0] < 0.5 * min(n))
++        weighty = [x for x in short if usual_share[x] >= _NOISE]
++        gone = weighty
++        if short and (made_up := _made_up(case, table, column, short, past)):  # review S2: proof of a fault, not an honest day: another part grew by about as much
++            case.parts_hard = True
++            found.append(_short_said(table, column, short, today, rows, past))
++            found.append(made_up)
++        elif weighty:
++            found.append(_short_said(table, column, weighty, today, rows, past))
++            gones.append((table, column, weighty, past))
+         whole = sum(v for _, v in today.values()) or 0.0
+         usual = statistics.median([abs(sum(v for _, v in days[d].values())) for d in past]) if past else 0.0
+         steady = abs(whole) >= 0.2 * usual  # desk: a day whose amounts net to about zero makes every share meaningless
+@@ -110,14 +118,29 @@ def parts_disagree(case) -> str | None:
+     return "; ".join(found[:3])
+ 
+ 
++_NOISE = 0.02
++
++
++def _short_said(table: str, column: str, short: list[str], today: dict, rows: dict, past: list[str]) -> str:
++    none = [x for x in short if not today.get(x, (0, 0.0))[0]]
++    few = [x for x in short if x not in none]
++    said = []
++    if none:
++        said.append(f"{table}.{column} has no rows for {', '.join(none)} today, though {'it' if len(none) == 1 else 'each'} had rows on "
++                    + (f"every one of the last {len(past)} days" if all(len(rows[x]) == len(past) for x in none) else f"most of the last {len(past)} days"))
++    for x in few:
++        said.append(f"{table}.{column} has only {today[x][0]} rows for {x} today, against at least {min(rows[x])} on the earlier days it was there")
++    return "; ".join(said)
++
++
+ def _made_up(case, table: str, column: str, gone: list[str], past: list[str]) -> str | None:
+     """A part gone, and another part above anything it had before by at least half of what the gone part usually held, in some amount of the
+     table: the total was kept by a second fault. A country that honestly sold nothing leaves the others as they were."""
+     b, day = case.b, case.day
+     at = b.day_column(table, day)
+     summed = {m.lower() for q in b.sql.values() for m in re.findall(r"SUM\(\s*(?:\w+\.)?(\w+)", str(q), re.I)}  # the amounts the queries add up
+-    numbers = [n for n, t in b.columns(table) if is_number(t) and n != at]
+-    for number in [n for n in numbers if n.lower() in summed] or numbers:
++    numbers = [n for n, t in b.columns(table) if is_number(t) and n != at and not _IDENTIFIER.search(n) and not (is_whole(t) and _unique(b, table, n))]
++    for number in [n for n in numbers if n.lower() in summed] or numbers:  # report 10: an identifier is never added up as if it were an amount
+         with b.con() as c:
+             rows = c.execute(f"SELECT {day_of(at)}, CAST({quoted(column)} AS VARCHAR), SUM(CAST({quoted(number)} AS DOUBLE)), COUNT(*) FROM {quoted(table)} "
+                              f"WHERE {day_of(at)} <= ? GROUP BY 1, 2", [day]).fetchall()
+@@ -228,6 +251,16 @@ def _moved(case, table: str, key: str, at: str, numbers: list[str]) -> list[str]
+     return sorted(moved)
+ 
+ 
++_IDENTIFIER = re.compile(r"(^|_)(id|ids|key|code|no|num|number|seq|sequence|index|idx|version|zip|postcode|phone)$|^(id|key)_", re.I)
++
++
++def _unique(b, table: str, column: str) -> bool:
++    """A whole-number column with a different value on (almost) every row: a row number or an identifier, not an amount."""
++    with b.con() as c:
++        n, distinct = c.execute(f"SELECT COUNT(*), COUNT(DISTINCT {quoted(column)}) FROM {quoted(table)}").fetchone()
++    return bool(n) and distinct >= 0.95 * n
++
++
+ def repeats_the_report(case) -> str | None:
+     if not WITNESS or case.current is None:
+         return None
+diff --git a/secant_court/telemetry.py b/secant_court/telemetry.py
+index 7f96ca7..8141470 100644
+--- a/secant_court/telemetry.py
++++ b/secant_court/telemetry.py
+@@ -30,6 +30,7 @@ from .paths import Path as Way
+ from .paths import moment as seconds
+ from .paths import tells
+ from .said import Said
++from .signs import ASKED as ASKED_WORDS
+ from .signs import CLEAR, OWN, SILENT, WAITING, beliefs, certain, failing, grown, grows_at, jumped_alone, keeps, rose_clearly, signs, without_quiet
+ 
+ FILE = "telemetry.csv"
+@@ -88,6 +89,7 @@ class Reading:
+     waits: list[Move] = field(default_factory=list)  # time spent, from the typical request to the slowest
+     belief: float | None = None  # its share, where the learned signs decide
+     sure: bool = False  # and enough of it, with a plain sign, to be named alone
++    because: str | None = None  # real systems: a sign that puts it first by itself (came back small, held back), in words
+ 
+     @property
+     def slowed(self) -> float:
+@@ -249,7 +251,45 @@ def _silences(t: Telemetry, cut: int) -> dict[str, Move]:
+ 
+ 
+ def rank(t: Telemetry | None, since: float, said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> list[Reading]:
+-    return order(levels(t, since) if t else {}, said, ways)
++    moves = levels(t, since) if t else {}
++    return held_back_first(moves, order(moves, said, ways))
++
++
++SMALL_AGAIN = True
++HELD_BACK = True
++
++
++def came_back_small(found: list[Move]) -> bool:
++    """A service that was replaced or restarted and came back small: its own memory fell in one step, by a fifth or more and beyond its swings,
++    and the requests it gets fell to a quarter or less. A planned restart shows the memory fall alone; the requests stay."""
++    mem = [m for m in found if _of(("mem",), m) and m.usual > 0 and m.out and m.level <= 0.8 * m.usual]
++    asked = [m for m in found if _of(ASKED_WORDS, m) and m.usual > 0 and m.level <= 0.25 * m.usual]  # its usual level, not its swings: requests come in bursts
++    return bool(mem and asked)
++
++
++def held_back(found: list[Move]) -> bool:
++    """A neighbour seen only by its container (no requests or waits of its own), held back or suddenly busy: a database behind a service."""
++    if any(_of(ASKED_WORDS + WAITING, m) for m in found):
++        return False
++    busy = lambda m: (m.usual > 0 and m.level >= 3 * m.usual) or (m.usual == 0 and m.level > 0 and _of(("throttl",), m))
++    return any(_of(("throttl", "cpu"), m) and busy(m) for m in found)
++
++
++def held_back_first(moves: dict[str, list[Move]], nodes: list[Reading]) -> list[Reading]:
++    """Real systems recorded by others (TeaStore): the sick service often says nothing itself while its callers fail. A service that came back
++    small, or a container-only neighbour that is held back, is put first, never sure, when exactly one service shows it."""
++    if not nodes:
++        return nodes
++    for test, on, said in ((came_back_small, SMALL_AGAIN, "its memory fell in one step and the requests it gets fell to a quarter or less: it was restarted or replaced and came back small, while others failed"),
++                           (held_back, HELD_BACK, "it is seen only by its container, which was held back or suddenly busy, while the service in front of it slowed")):
++        hit = [n for n, found in moves.items() if on and test(found)]
++        if len(hit) != 1:
++            continue
++        first = next((r for r in nodes if r.node == hit[0]), None) or _reading(hit[0], moves[hit[0]])
++        top = max((r.belief or 0.0 for r in nodes), default=0.0)
++        return [replace(first, sure=False, because=said, belief=max(first.belief or 0.0, top) if first.belief is not None or top else None)] + \
++               [replace(r, sure=False) for r in nodes if r.node != hit[0]]
++    return nodes
+ 
+ 
+ def speaks(moves: dict[str, list[Move]], said: dict[str, Said] | None = None, ways: dict[str, Way] | None = None) -> bool:
+diff --git a/secant_court/where.py b/secant_court/where.py
+index 7601c1e..386bdce 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -32,10 +32,10 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     grew = grows(b.telemetry, started) if b.telemetry else {}
+     learned = bool(ranked) and ranked[0].belief is not None
+     clear = learned and ranked[0].sure
+-    out = [r for i, r in enumerate(ranked) if r.out or r.rise or (r.belief or 0) >= WORTH_NAMING or (learned and not clear and i < 2)]
++    out = [r for i, r in enumerate(ranked) if r.out or r.rise or r.because or (r.belief or 0) >= WORTH_NAMING or (learned and not clear and i < 2)]
+     def put(r: Reading, verdict: str | None = None) -> None:
+         sid, at = f"service:{r.node}", _clock(r.since) if r.since is not None else fired
+-        facts = [f"{', '.join(r.out[:3])} left the usual range"] * bool(r.out) + [r.move.text] * bool(r.out or r.rise) + _held(grew, r.node) + _heard(said, r.node) + _seen(ways, r.node)
++        facts = [r.because] * bool(r.because) + [f"{', '.join(r.out[:3])} left the usual range"] * bool(r.out) + [r.move.text] * bool(r.out or r.rise) + _held(grew, r.node) + _heard(said, r.node) + _seen(ways, r.node)
+         what = "; ".join(facts) or "its readings are as usual"
+         case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, log_lines=_heard(said, r.node), requests=_seen(ways, r.node), since=at,
+                                                                                          first=_first(r, out), own_time=r.since is not None, left=", ".join(r.out[:3]))), family="telemetry",
+@@ -50,7 +50,7 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     if not clear:
+         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
+         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
+-    shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
++    shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED or bool(out[0].because))
+     if not (b.spans or b.logs or (b.telemetry is not None and b.telemetry.series)):  # report 6: an alert and a map name nothing; the answer is "not enough evidence"
+         shows = False
+     again = {} if shows or not out else asks_again(b.spans, started)
+@@ -98,6 +98,12 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+         second_changes = []
+     onset = seconds(lead.at) if lead and shows and lead.at else started
+     errors = _own_errors(case, node, started) if node else []
++    if errors and FIRST_ERRORS:  # report 11: the trouble began no later than its own first new error line, so a change minutes later can't come before it
++        shapes = {re.sub(r"\d+", "#", m[:200]) for m in errors}
++        first = min((seconds(e["ts"]) for e in b.logs if e["node"] == node and e["ts"] and seconds(e["ts"]) >= started
++                     and re.sub(r"\d+", "#", e["msg"][:200]) in shapes), default=None)
++        if first is not None and first < onset:
++            onset = first
+     early = lambda until: [e["msg"] for e in b.logs if e["node"] == node and e["ts"] and onset <= seconds(e["ts"]) < until and not is_injection(e["msg"])
+                            and str(e.get("level") or "").upper() in ("ERROR", "WARN", "WARNING", "FATAL", "CRITICAL")] if node else []
+     trigger, how = _the_change(touching, errors, onset, early)
+@@ -237,10 +243,14 @@ def _the_change(touching: list[dict], errors: list[str], onset: float, early=Non
+         touching = [c for c in touching if not (after(c) and (REMEDY.search(str(c.get("summary") or "")) or MITIGATES.search(str(c.get("summary") or ""))))]
+     found, how = _which_change(touching, errors, onset)
+     repair_after = lambda c: seconds(str(c["at"])) > onset and REMEDY.search(str(c.get("summary") or ""))  # review R3: a fix logged in the first minutes is never sure
+-    if found is not None and AFTER_ONSET and early and seconds(str(found["at"])) > onset and (v := echoed(found, errors)):
++    if found is not None and AFTER_ONSET and early and seconds(str(found["at"])) > onset:
+         before = early(seconds(str(found["at"])))  # desk T2: errors written between the start and the change's record
+-        if before and not any(str(v).lower() in m.lower() for m in before):  # they don't carry its value: the trouble was there before it
++        v = echoed(found, errors)
++        same = [m for m in before if failures([m]) & failures(errors)]  # review R1: only earlier failures of the same kind count, not any warning
++        if same and v and not any(str(v).lower() in m.lower() for m in same):  # they don't carry its value: the trouble was there before it
+             return None, ""
++        if before and not v and failures(before) & failures(errors) and fit(found, failures(errors)) != 2:
++            return None, ""  # report 11: failures of the same kind came before it, and it can't make them: it didn't start them (one that can make them may be logged late)
+     if found is not None and AFTER_ONSET and (seconds(str(found["at"])) > onset or repair_after(found)):  # recorded after the start (desk T2: even by a minute): its clock may be off, but that is not shown, so never sure
+         how = f"recorded {max(1, round((seconds(str(found['at'])) - onset) / 60))} minutes after the trouble began there, so only if its recorded time is wrong; {how}"
+     return found, how
+@@ -254,6 +264,8 @@ TITLE_FAR = True
+ RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a rival; a runtime's fault can wait for the right request
+ LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
+ AFTER_ONSET = True
++FIRST_ERRORS = True
++RARE_NUMBER = True
+ AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
+ MITIGATES = re.compile(r"^\W*(rais\w*|increas\w*|bump\w*|scal\w* (up|out)|restart\w*|reboot\w*|fail ?over\w*|drain\w*|disabl\w*|turn\w* off|switch\w* off|"
+                        r"pause\w*|block\w*|throttl\w*|put\w* back|set\w* .{0,40}\bback\b|return\w* to|go\w* back|downgrad\w*|pin\w* .{0,30}\b(previous|old|last good)\b|"
+@@ -289,6 +301,10 @@ def _which_change(touching: list[dict], errors: list[str], onset: float) -> tupl
+             if RIVAL_UPGRADE and others:
+                 return None, ""
+             return c, said
++        loose = [(c, v) for c in touching if (v := echoed(c, errors, loose=True)) and onset - TRIGGER <= seconds(str(c["at"])) <= onset] if BY_VALUE and not echo and RARE_NUMBER else []
++        if len(loose) == 1 and not [r for r in broad if r is not loose[0][0]]:
++            c, v = loose[0]  # report 10: a rare number the change brought in, repeated by its errors without the setting's name: a lead, never sure
++            return c, f"the errors since the trouble began repeat {v!r}, a rare number this change brought in shortly before, though they don't name the setting ({errors[0][:80]})"
+         if not kinds:
+             return None, ""
+         able = [c for f, c in scored if f == 2]
+diff --git a/tests/test_report_11.py b/tests/test_report_11.py
+new file mode 100644
+index 0000000..48ba1a9
+--- /dev/null
++++ b/tests/test_report_11.py
+@@ -0,0 +1,19 @@
++"""Report 11: a service's name in a heading says nothing about the kind of table. A readings file with one column for each service and measure
++stays readings when a service is called "billing-job" or a measure "retries"; a narrow table whose whole headings are exit codes, attempts or job
++names is still a table of job runs (desk T7)."""
++from ingest.anything.assemble import _readings_shaped
++
++T = lambda i: f"2026-01-01T00:0{i}:00Z"
++
++
++def test_readings_whose_headings_hold_job_words_stay_readings():
++    assert _readings_shaped([dict(time=T(i), **{"billing-job_cpu": 1, "billing-job_mem": 2, "api_cpu": 3, "batch_latency": 4}) for i in range(3)])
++    assert _readings_shaped([dict(time=T(i), **{"api_retries": 1, "api_cpu": 2, "db_cpu": 3}) for i in range(3)])
++    wide = {f"svc{k}_{m}": k for k in range(6) for m in ("cpu", "mem", "job")}
++    assert _readings_shaped([dict(time=T(i), **wide) for i in range(3)])
++
++
++def test_a_narrow_table_of_job_runs_is_not_readings():
++    assert not _readings_shaped([dict(timestamp=T(i), duration_ms=5, exit_code=0) for i in range(3)])
++    assert not _readings_shaped([dict(at=T(i), runtime_seconds=5, attempt=1) for i in range(3)])
++    assert not _readings_shaped([dict(job="load", at=T(i), runtime_seconds=5, attempt=1) for i in range(3)])

@@ -1,0 +1,81 @@
+{
+ "id": "88c11fec67",
+ "family": "D",
+ "kind": "ledger_itself_is_wrong",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": true,
+ "ledger_wrong": true,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [
+  "report_amber_total_rpt"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "build_maple_shipments_stg",
+   "asked": "load_maple_shipments"
+  },
+  {
+   "asker": "build_maple_refunds_stg",
+   "asked": "load_maple_refunds"
+  },
+  {
+   "asker": "build_larch_value_int",
+   "asked": "build_maple_shipments_stg"
+  },
+  {
+   "asker": "build_larch_value_int",
+   "asked": "load_larch_rates"
+  },
+  {
+   "asker": "build_larch_value_int",
+   "asked": "load_amber_hubs"
+  },
+  {
+   "asker": "build_larch_back_int",
+   "asked": "build_maple_refunds_stg"
+  },
+  {
+   "asker": "build_larch_back_int",
+   "asked": "load_larch_rates"
+  },
+  {
+   "asker": "build_birch_cost_int",
+   "asked": "build_maple_shipments_stg"
+  },
+  {
+   "asker": "build_birch_cost_int",
+   "asked": "load_birch_fuel"
+  },
+  {
+   "asker": "build_amber_margin_fct",
+   "asked": "build_larch_value_int"
+  },
+  {
+   "asker": "build_amber_margin_fct",
+   "asked": "build_larch_back_int"
+  },
+  {
+   "asker": "build_amber_margin_fct",
+   "asked": "build_birch_cost_int"
+  },
+  {
+   "asker": "build_amber_total_rpt",
+   "asked": "build_amber_margin_fct"
+  }
+ ],
+ "published": 7967.82,
+ "ledger": 9959.77,
+ "gap": -0.2,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {},
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "the report is right, the ledger is wrong"
+}

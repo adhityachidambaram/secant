@@ -1,0 +1,132 @@
+{
+ "id": "3c7a167e6a",
+ "family": "H",
+ "kind": "healthy_busy_hour",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": true,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [
+  "exports",
+  "mapgrid",
+  "notices",
+  "storefront"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "storefront",
+   "asked": "tokens"
+  },
+  {
+   "asker": "storefront",
+   "asked": "exports"
+  },
+  {
+   "asker": "storefront",
+   "asked": "receipts"
+  },
+  {
+   "asker": "storefront",
+   "asked": "search"
+  },
+  {
+   "asker": "exports",
+   "asked": "exports-db"
+  },
+  {
+   "asker": "exports",
+   "asked": "notices"
+  },
+  {
+   "asker": "exports",
+   "asked": "tracking"
+  },
+  {
+   "asker": "exports",
+   "asked": "coupons-store"
+  },
+  {
+   "asker": "receipts",
+   "asked": "search"
+  },
+  {
+   "asker": "receipts",
+   "asked": "coupons"
+  },
+  {
+   "asker": "search",
+   "asked": "search-pg"
+  },
+  {
+   "asker": "search",
+   "asked": "tracking"
+  },
+  {
+   "asker": "search",
+   "asked": "catalog"
+  },
+  {
+   "asker": "search",
+   "asked": "coupons-store"
+  },
+  {
+   "asker": "notices",
+   "asked": "coupons"
+  },
+  {
+   "asker": "notices",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "notices",
+   "asked": "tokens"
+  },
+  {
+   "asker": "tracking",
+   "asked": "catalog"
+  },
+  {
+   "asker": "tracking",
+   "asked": "coupons"
+  },
+  {
+   "asker": "catalog",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "catalog",
+   "asked": "catalog-records"
+  },
+  {
+   "asker": "catalog",
+   "asked": "coupons"
+  },
+  {
+   "asker": "coupons",
+   "asked": "coupons-store"
+  },
+  {
+   "asker": "coupons",
+   "asked": "events"
+  },
+  {
+   "asker": "billing-worker",
+   "asked": "search-pg"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-14T03:49:49.000Z",
+ "alert_at": "2026-12-14T03:53:49.000Z",
+ "alert_on": "notices",
+ "fair": {},
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [],
+ "evidence_quality": "full",
+ "expected": "nothing is wrong, name no part"
+}

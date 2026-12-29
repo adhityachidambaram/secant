@@ -1,0 +1,248 @@
+{
+ "id": "af53b719e3",
+ "family": "B",
+ "kind": "harmless_alone_cold_cache_and_smaller_store",
+ "seed": 1,
+ "attempt": 9,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "customs-records",
+   "kind": "smaller_store",
+   "why": "The smaller machine carries the normal load.",
+   "starts_after_s": -420,
+   "accept": [
+    "customs-records"
+   ],
+   "change": "66ddd206"
+  },
+  {
+   "node": "hot-cache",
+   "kind": "cold_cache",
+   "why": "A restart emptied the cache; the old machine would have carried that.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "hot-cache"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "customs",
+  "customs-records",
+  "gateway",
+  "ledgerline",
+  "partners",
+  "quotes",
+  "reviews",
+  "slots",
+  "tracking"
+ ],
+ "causal_graph": [
+  {
+   "cause": "customs-records",
+   "effect": "customs"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "gateway"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "ledgerline"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "partners"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "quotes"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "reviews"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "slots"
+  },
+  {
+   "cause": "customs-records",
+   "effect": "tracking"
+  },
+  {
+   "cause": "hot-cache",
+   "effect": "customs"
+  },
+  {
+   "cause": "hot-cache",
+   "effect": "gateway"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "auth"
+  },
+  {
+   "asker": "gateway",
+   "asked": "tracking"
+  },
+  {
+   "asker": "gateway",
+   "asked": "customs"
+  },
+  {
+   "asker": "gateway",
+   "asked": "ledgerline"
+  },
+  {
+   "asker": "tracking",
+   "asked": "slots"
+  },
+  {
+   "asker": "tracking",
+   "asked": "quotes"
+  },
+  {
+   "asker": "tracking",
+   "asked": "postbridge"
+  },
+  {
+   "asker": "tracking",
+   "asked": "auth"
+  },
+  {
+   "asker": "tracking",
+   "asked": "customs-records"
+  },
+  {
+   "asker": "customs",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "customs",
+   "asked": "customs-records"
+  },
+  {
+   "asker": "customs",
+   "asked": "quotes"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "ledgerline-records"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "partners"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "quotes"
+  },
+  {
+   "asker": "slots",
+   "asked": "slots-db"
+  },
+  {
+   "asker": "slots",
+   "asked": "partners"
+  },
+  {
+   "asker": "slots",
+   "asked": "reviews"
+  },
+  {
+   "asker": "reviews",
+   "asked": "partners"
+  },
+  {
+   "asker": "reviews",
+   "asked": "quotes"
+  },
+  {
+   "asker": "reviews",
+   "asked": "queue"
+  },
+  {
+   "asker": "quotes",
+   "asked": "partners"
+  },
+  {
+   "asker": "partners",
+   "asked": "partners-pg"
+  },
+  {
+   "asker": "partners",
+   "asked": "customs-records"
+  },
+  {
+   "asker": "search-worker",
+   "asked": "ledgerline-records"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-01T23:11:27.000Z",
+ "alert_at": "2026-12-01T23:15:27.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "customs-records": [
+   "244 new warning or error lines of its own",
+   "589 new lines of others name it",
+   "its error moved",
+   "its cpu moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved",
+   "a change to it shortly before"
+  ],
+  "hot-cache": [
+   "23 new warning or error lines of its own",
+   "its hit_ratio moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": {
+  "alone": [
+   {
+    "fault": "smaller_store",
+    "more_failures": 0.001,
+    "times_slower": 0.99
+   },
+   {
+    "fault": "cold_cache",
+    "more_failures": -0.0,
+    "times_slower": 1.09
+   }
+  ],
+  "together": {
+   "more_failures": 0.504,
+   "times_slower": 1.37
+  }
+ },
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "smaller_store",
+   "node": "customs-records",
+   "load": "{'customs-records': 0.22}",
+   "traffic": "1.0",
+   "change": "{'target': 'customs-records', 'summary': 'Move to the smaller machine class', 'before': 'class: xlarge', 'after': 'class: large', 'kind': 'config', 'ahead': 11}",
+   "delay": "-420"
+  },
+  {
+   "kind": "cold_cache",
+   "node": "hot-cache",
+   "load": "{'customs-records': 0.3}",
+   "miss": "{'hot-cache': 0.95}",
+   "traffic": "1.0",
+   "gauges": "{('hot-cache', 'hit_ratio'): ('mul', 0.08)}",
+   "says": "[('hot-cache', 'WARN', 'started with an empty keyspace', 0.5, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name customs-records and hot-cache"
+}

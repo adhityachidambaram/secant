@@ -1,0 +1,123 @@
+{
+ "id": "cc345a312c",
+ "family": "H",
+ "kind": "healthy_alert_threshold_lowered",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": true,
+ "causes": [],
+ "monitor_change": "7ec125e6",
+ "affected": [],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "tokens"
+  },
+  {
+   "asker": "gateway",
+   "asked": "ledgerline"
+  },
+  {
+   "asker": "gateway",
+   "asked": "stock"
+  },
+  {
+   "asker": "gateway",
+   "asked": "labels"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "slots"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "tokens"
+  },
+  {
+   "asker": "stock",
+   "asked": "cache"
+  },
+  {
+   "asker": "stock",
+   "asked": "stock-records"
+  },
+  {
+   "asker": "stock",
+   "asked": "labels"
+  },
+  {
+   "asker": "stock",
+   "asked": "pickup"
+  },
+  {
+   "asker": "labels",
+   "asked": "slots"
+  },
+  {
+   "asker": "labels",
+   "asked": "pickup-pg"
+  },
+  {
+   "asker": "pickup",
+   "asked": "pickup-pg"
+  },
+  {
+   "asker": "pickup",
+   "asked": "search"
+  },
+  {
+   "asker": "pickup",
+   "asked": "slots"
+  },
+  {
+   "asker": "slots",
+   "asked": "search"
+  },
+  {
+   "asker": "slots",
+   "asked": "invoices"
+  },
+  {
+   "asker": "slots",
+   "asked": "bus"
+  },
+  {
+   "asker": "slots",
+   "asked": "pickup-pg"
+  },
+  {
+   "asker": "search",
+   "asked": "search-store"
+  },
+  {
+   "asker": "search",
+   "asked": "invoices"
+  },
+  {
+   "asker": "invoices",
+   "asked": "invoices-pg"
+  },
+  {
+   "asker": "shipping-worker",
+   "asked": "search-store"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-18T18:54:47.000Z",
+ "alert_at": "2026-12-18T18:55:17.000Z",
+ "alert_on": "gateway",
+ "fair": {},
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [],
+ "evidence_quality": "full",
+ "expected": "nothing is wrong, name no part"
+}

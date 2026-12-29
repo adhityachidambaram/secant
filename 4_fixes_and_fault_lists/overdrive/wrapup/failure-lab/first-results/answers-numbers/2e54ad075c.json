@@ -1,0 +1,103 @@
+{
+ "id": "2e54ad075c",
+ "family": "A",
+ "kind": "query_loses_small_hubs",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_karst_total_rpt",
+   "kind": "change",
+   "why": "Small hubs vanish from the total.",
+   "accept": [
+    "build_karst_total_rpt",
+    "rpt_karst_total"
+   ],
+   "change": "6d874b6"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "report_karst_total_rpt"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "build_amber_shipments_stg",
+   "asked": "load_amber_shipments"
+  },
+  {
+   "asker": "build_amber_refunds_stg",
+   "asked": "load_amber_refunds"
+  },
+  {
+   "asker": "build_willow_value_int",
+   "asked": "build_amber_shipments_stg"
+  },
+  {
+   "asker": "build_willow_value_int",
+   "asked": "load_willow_rates"
+  },
+  {
+   "asker": "build_willow_value_int",
+   "asked": "load_karst_hubs"
+  },
+  {
+   "asker": "build_willow_back_int",
+   "asked": "build_amber_refunds_stg"
+  },
+  {
+   "asker": "build_willow_back_int",
+   "asked": "load_willow_rates"
+  },
+  {
+   "asker": "build_opal_cost_int",
+   "asked": "build_amber_shipments_stg"
+  },
+  {
+   "asker": "build_opal_cost_int",
+   "asked": "load_opal_fuel"
+  },
+  {
+   "asker": "build_karst_margin_fct",
+   "asked": "build_willow_value_int"
+  },
+  {
+   "asker": "build_karst_margin_fct",
+   "asked": "build_willow_back_int"
+  },
+  {
+   "asker": "build_karst_margin_fct",
+   "asked": "build_opal_cost_int"
+  },
+  {
+   "asker": "build_karst_total_rpt",
+   "asked": "build_karst_margin_fct"
+  }
+ ],
+ "published": 4220.46,
+ "ledger": 7864.03,
+ "gap": -0.4633,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_karst_total_rpt": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "total",
+   "summary": "Leave noise out of the total",
+   "before": "SELECT day, ROUND(SUM(margin), 2) AS total FROM fct_karst_margin GROUP BY 1",
+   "after": "SELECT day, ROUND(SUM(margin), 2) AS total FROM fct_karst_margin WHERE margin > 600 GROUP BY 1"
+  }
+ ],
+ "expected": "name build_karst_total_rpt"
+}

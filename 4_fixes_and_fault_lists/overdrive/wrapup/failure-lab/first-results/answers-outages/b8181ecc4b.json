@@ -1,0 +1,215 @@
+{
+ "id": "b8181ecc4b",
+ "family": "B",
+ "kind": "one_of_two_recovers",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "slots",
+   "kind": "recovers",
+   "why": "Crashes, then heals after five minutes.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "slots"
+   ]
+  },
+  {
+   "node": "fleet-records",
+   "kind": "stays",
+   "why": "The slow store stays when the crashes are over.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "fleet-records"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "accounts",
+  "coupons",
+  "fleet",
+  "fleet-records",
+  "gateway",
+  "orders",
+  "pricing",
+  "slots"
+ ],
+ "causal_graph": [
+  {
+   "cause": "slots",
+   "effect": "gateway"
+  },
+  {
+   "cause": "slots",
+   "effect": "pricing"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "accounts"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "coupons"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "fleet"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "gateway"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "orders"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "pricing"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "slots"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "auth"
+  },
+  {
+   "asker": "gateway",
+   "asked": "accounts"
+  },
+  {
+   "asker": "gateway",
+   "asked": "pricing"
+  },
+  {
+   "asker": "gateway",
+   "asked": "coupons"
+  },
+  {
+   "asker": "accounts",
+   "asked": "cache"
+  },
+  {
+   "asker": "accounts",
+   "asked": "accounts-store"
+  },
+  {
+   "asker": "accounts",
+   "asked": "receipts"
+  },
+  {
+   "asker": "accounts",
+   "asked": "fleet"
+  },
+  {
+   "asker": "pricing",
+   "asked": "slots"
+  },
+  {
+   "asker": "coupons",
+   "asked": "fleet"
+  },
+  {
+   "asker": "coupons",
+   "asked": "smsroute"
+  },
+  {
+   "asker": "coupons",
+   "asked": "auth"
+  },
+  {
+   "asker": "slots",
+   "asked": "orders"
+  },
+  {
+   "asker": "slots",
+   "asked": "fleet-records"
+  },
+  {
+   "asker": "orders",
+   "asked": "orders-pg"
+  },
+  {
+   "asker": "orders",
+   "asked": "fleet"
+  },
+  {
+   "asker": "orders",
+   "asked": "receipts"
+  },
+  {
+   "asker": "fleet",
+   "asked": "fleet-records"
+  },
+  {
+   "asker": "fleet",
+   "asked": "receipts"
+  },
+  {
+   "asker": "fleet",
+   "asked": "events"
+  },
+  {
+   "asker": "receipts",
+   "asked": "receipts-pg"
+  },
+  {
+   "asker": "scoring-worker",
+   "asked": "accounts-store"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-19T14:44:58.000Z",
+ "alert_at": "2026-12-19T14:47:28.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "slots": [
+   "159 new warning or error lines of its own",
+   "37 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its restarts moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "fleet-records": [
+   "349 new warning or error lines of its own",
+   "508 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "recovers",
+   "node": "slots",
+   "fail": "{'slots': (0.6, 500, 'worker crashed: segmentation fault')}",
+   "traffic": "1.0",
+   "gauges": "{('slots', 'restarts'): ('rise', 1.0)}",
+   "lasts": "300"
+  },
+  {
+   "kind": "stays",
+   "node": "fleet-records",
+   "mult": "{'fleet-records': 25}",
+   "load": "{'fleet-records': 0.3}",
+   "traffic": "1.0",
+   "says": "[('fleet-records', 'WARN', 'statement took 2210 ms, sequential read over 61 M rows', 2, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name slots and fleet-records"
+}

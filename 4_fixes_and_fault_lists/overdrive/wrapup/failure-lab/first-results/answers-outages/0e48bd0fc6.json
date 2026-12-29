@@ -1,0 +1,151 @@
+{
+ "id": "0e48bd0fc6",
+ "family": "A",
+ "kind": "kubernetes_probe_too_strict",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "returns",
+   "kind": "kubernetes_probe_too_strict",
+   "why": "Healthy copies are killed because they answer the probe too slowly.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "returns"
+   ],
+   "change": "2c238100"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "storefront"
+ ],
+ "causal_graph": [
+  {
+   "cause": "returns",
+   "effect": "storefront"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "storefront",
+   "asked": "sessions"
+  },
+  {
+   "asker": "storefront",
+   "asked": "wallet"
+  },
+  {
+   "asker": "storefront",
+   "asked": "returns"
+  },
+  {
+   "asker": "storefront",
+   "asked": "notices"
+  },
+  {
+   "asker": "wallet",
+   "asked": "parcels"
+  },
+  {
+   "asker": "wallet",
+   "asked": "pickup"
+  },
+  {
+   "asker": "wallet",
+   "asked": "parcels-records"
+  },
+  {
+   "asker": "returns",
+   "asked": "kv"
+  },
+  {
+   "asker": "returns",
+   "asked": "returns-store"
+  },
+  {
+   "asker": "returns",
+   "asked": "profiles"
+  },
+  {
+   "asker": "notices",
+   "asked": "notices-pg"
+  },
+  {
+   "asker": "notices",
+   "asked": "parcels"
+  },
+  {
+   "asker": "notices",
+   "asked": "billing"
+  },
+  {
+   "asker": "parcels",
+   "asked": "parcels-records"
+  },
+  {
+   "asker": "parcels",
+   "asked": "pickup"
+  },
+  {
+   "asker": "billing",
+   "asked": "pickup"
+  },
+  {
+   "asker": "billing",
+   "asked": "fxfeed"
+  },
+  {
+   "asker": "billing",
+   "asked": "sessions"
+  },
+  {
+   "asker": "pickup",
+   "asked": "pickup-db"
+  },
+  {
+   "asker": "pickup",
+   "asked": "profiles"
+  },
+  {
+   "asker": "profiles",
+   "asked": "events"
+  },
+  {
+   "asker": "quotes-worker",
+   "asked": "pickup-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-12T19:53:46.000Z",
+ "alert_at": "2026-12-12T19:57:46.000Z",
+ "alert_on": "storefront",
+ "fair": {
+  "returns": [
+   "44 new warning or error lines of its own",
+   "81 new lines of others name it",
+   "its restarts moved",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "kubernetes_probe_too_strict",
+   "node": "returns",
+   "down": "{'returns': 0.55}",
+   "traffic": "1.0",
+   "gauges": "{('returns', 'restarts'): ('rise', 1.2)}",
+   "says": "[('returns', 'WARN', 'container will be restarted: liveness probe failed: context deadline exceeded', 1.5, 0)]",
+   "change": "{'target': 'returns', 'summary': 'Notice dead copies sooner', 'before': 'livenessProbe.timeoutSeconds: 10', 'after': 'livenessProbe.timeoutSeconds: 1', 'kind': 'config', 'ahead': 2}",
+   "pulse": "(90, 60)"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name returns"
+}

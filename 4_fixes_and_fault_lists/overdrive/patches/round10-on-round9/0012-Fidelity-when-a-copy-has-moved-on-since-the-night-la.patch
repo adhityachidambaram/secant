@@ -1,0 +1,278 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 19:17:38 +0000
+Subject: [PATCH 12/13] Fidelity: when a copy has moved on since the night,
+ later edits are tried on the tables that still stand, nothing is cleared by a
+ replay that proves nothing, and a stand-in for lost rows is called an
+ estimate
+
+---
+ agent/gate.py                      |  2 +-
+ schemas/court_package.py           |  2 +-
+ secant_court/case.py               |  2 +
+ secant_court/claims.py             |  8 +++-
+ secant_court/decide.py             |  5 +++
+ secant_court/replay.py             | 28 ++++++++++++-
+ secant_court/undo.py               | 11 ++++-
+ tests/test_a_copy_that_moved_on.py | 67 ++++++++++++++++++++++++++++++
+ tests/test_agent_safety.py         |  2 +-
+ 9 files changed, 119 insertions(+), 8 deletions(-)
+ create mode 100644 tests/test_a_copy_that_moved_on.py
+
+diff --git a/agent/gate.py b/agent/gate.py
+index 6c9cbdd0..68bf654f 100644
+--- a/agent/gate.py
++++ b/agent/gate.py
+@@ -155,7 +155,7 @@ def justification(diagnosis: DiagnosisResult, remedy, court: dict | None = None)
+     if court:
+         records = {e["id"] for e in court.get("evidence") or []}
+         lead = (court.get("suspects") or {}).get(court.get("root")) or {}
+-        refs = [lead.get("evidence"), *(i for claim in court.get("claims") or [] if claim["status"] == "VERIFIED" for i in claim["cited"])]
++        refs = [lead.get("evidence"), *(i for claim in court.get("claims") or [] if claim["status"] in ("VERIFIED", "ESTIMATED") for i in claim["cited"])]
+         ids = list(dict.fromkeys([*(i for i in refs if i in records), *ids]))[:8]
+     cause = diagnosis.root_cause_summary.strip().rstrip(".")
+     return f"Proposed because {cause}" + (f"; supported by evidence {', '.join(ids)}." if ids else "; no verified claim cites evidence, so a person checks the cause before approving.")
+diff --git a/schemas/court_package.py b/schemas/court_package.py
+index 19b8f2a4..e468e896 100644
+--- a/schemas/court_package.py
++++ b/schemas/court_package.py
+@@ -72,7 +72,7 @@ class NextCheck(_Exact):
+ 
+ 
+ class Claim(_Exact):
+-    status: Literal["VERIFIED", "UNVERIFIED"]
++    status: Literal["VERIFIED", "ESTIMATED", "UNVERIFIED"]
+     text: str
+     cited: list[str]
+     claim_type: str | None = None
+diff --git a/secant_court/case.py b/secant_court/case.py
+index 93294dba..0599d290 100644
+--- a/secant_court/case.py
++++ b/secant_court/case.py
+@@ -113,6 +113,8 @@ class Case:
+         # the replays: the number rebuilt with every change in place, the ways to take out each change or mend each table, and the repair found
+         self.now: float | None = None
+         self.unreproducible: str | None = None
++        self.moved_on: list[str] = []  # steps whose stored tables stand in for a new run, because what they read has changed since the night
++        self.no_longer: float | None = None  # what the copy gives for the day when it isn't what the report showed: its data is not that of the night any more
+         self.time_conflict: dict[str, str] = {}  # changes whose recorded time and data disagree: never cleared, never certain
+         self.parts: str | None = None  # report 7: the total agrees, but a part of it is gone or far off its share
+         self.lone_witness: str | None = None  # report 7: the ledger agrees on a day far from the report's past, and may repeat its rows
+diff --git a/secant_court/claims.py b/secant_court/claims.py
+index 1c0f86d9..a6a8ac3d 100644
+--- a/secant_court/claims.py
++++ b/secant_court/claims.py
+@@ -44,7 +44,7 @@ def render(frame: dict, evidence: list) -> dict:
+         text = frame["template"].format(**values)
+     except (KeyError, IndexError, ValueError):
+         return dict(status="UNVERIFIED", text="[UNVERIFIED] template asks for a value it did not cite", cited=cited, claim_type=frame.get("claim_type"))
+-    return dict(status="VERIFIED", text=text + " [" + ", ".join(dict.fromkeys(cited)) + "]", cited=list(dict.fromkeys(cited)), claim_type=frame.get("claim_type"))
++    return dict(status="ESTIMATED" if frame.get("estimate") else "VERIFIED", text=text + " [" + ", ".join(dict.fromkeys(cited)) + "]", cited=list(dict.fromkeys(cited)), claim_type=frame.get("claim_type"))
+ 
+ 
+ def standing(pkg: dict) -> str:
+@@ -94,6 +94,12 @@ def _what_the_copy_said(pkg: dict) -> list[dict]:
+         built = e["detail"]["before"] is not None
+         moves = "the total moves from {before:,.2f} to {after:,.2f}" if built else "the report builds on the copy and says {after:,.2f}"
+         against = "the ledger says {reference:,.2f}, which leaves {unexplained:,.2f} unexplained" if ledger else "its usual level is {reference:,.2f}"
++        rough = e["detail"].get("exact") is False and built  # the examiner's rule: a stand-in for lost rows gives an estimate, and is called one where its number stands
++        if rough:
++            moves = "the total would be about {after:,.2f} instead of {before:,.2f}. This is an estimate worked out from other days; nothing on the copy can show the real total"
++            against = "the ledger says {reference:,.2f}" if ledger else "its usual level is {reference:,.2f}"
++            found.append(_frame("repair", e, f"{{taken_out}}, {moves}; {against}.", "taken_out", "after", "before", "reference") | dict(estimate=True))
++            continue
+         found.append(_frame("repair", e, f"{{taken_out}}, {moves}; {against}.", "taken_out", "after", "reference", *(["before"] if built else []), *(["unexplained"] if ledger else [])))
+     return found
+ 
+diff --git a/secant_court/decide.py b/secant_court/decide.py
+index c7dc32db..3dba8f72 100644
+--- a/secant_court/decide.py
++++ b/secant_court/decide.py
+@@ -190,6 +190,11 @@ def close(case: Case, finding: Finding, reach: dict[str, Reach], claims: list[di
+     if root and root.id in reach and not reach[root.id].named:
+         reasons.append("the failing jobs share this dependency, but no error names it")
+     reasons += _replay_limits(case, root)
++    if case.moved_on and (not root or root.says("T5") != SUPPORTS):
++        reasons.append(f"the copy has changed since that night, so an edit up to {listed(case.moved_on)} can't be tried on it: neither proven nor cleared")
++    if case.no_longer is not None:
++        reasons.append(f"the copy is no longer as it was that night: run again it gives {num(case.no_longer)}, and the report showed {num(case.shown)}. "
++                       "Rows, rates or a table have changed since, so no replay on it proves a change guilty or clears one")
+     if any(c["status"] == "UNVERIFIED" for c in claims):
+         reasons.append("a claim could not be verified against evidence")
+     if b.ctx.over_budget:
+diff --git a/secant_court/replay.py b/secant_court/replay.py
+index c10c38c8..71079412 100644
+--- a/secant_court/replay.py
++++ b/secant_court/replay.py
+@@ -66,12 +66,32 @@ def _all_earlier_steps(b: Bundle, last: str) -> list[str]:
+     return sorted((j for j in b.jobs if j != last and j in b.ancestors(last) and (j in b.sql or b.jobs[j]["inputs"])), key=b.depth)
+ 
+ 
++def stands_in(b: Bundle) -> frozenset[str]:
++    """Jobs whose stored table is used as it is, because what they read has changed since the night in question (start_from_what_stands)."""
++    return b.memo.get("stands in", frozenset())
++
++
++def start_from_what_stands(b: Bundle, day: str, shown: float) -> list[str]:
++    """The first tables of a copy may no longer be those of the night: late rows, new rates, a correction. The tables that later steps wrote then may still be.
++    Use as few of them as possible in place of a new run, so that the published number comes out again. Later edits can then be tried all the same."""
++    last = final_job(b)
++    steps = [j for j in _all_earlier_steps(b, last) if j in b.sql and len(b.jobs[j]["outputs"]) == 1] if last else []
++    upto = [[j for j in steps if b.depth(j) <= depth] for depth in sorted({b.depth(j) for j in steps})]
++    for held in sorted([*([j] for j in steps), *upto], key=len):
++        b.memo["stands in"] = frozenset(held)
++        value, err = rebuild(b, day)
++        if err is None and value is not None and near(value, shown, FIDELITY):
++            return held
++    b.memo.pop("stands in", None)
++    return []
++
++
+ def was_replayed(b: Bundle, job: str | None, replaced: list[str]) -> bool:
+     """Does a rebuild with these tables replaced run this job's own query?"""
+     last = final_job(b)
+     if last is None or job == last:
+         return last is not None
+-    if job not in _earlier_steps(b, last):
++    if job not in _earlier_steps(b, last) or job in stands_in(b):
+         return False
+     outputs = b.jobs[job]["outputs"]
+     return len(outputs) == 1 and outputs[0] not in replaced and repeatable(b, job)
+@@ -95,6 +115,10 @@ def replay(b: Bundle, day: str, sqls: dict[str, str] | None = None, views: dict[
+                 for job in _all_earlier_steps(b, last):
+                     outputs = b.jobs[job]["outputs"]
+                     after_change = bool(moved & {t for t in b.jobs[job].get("inputs", [])})
++                    if job in stands_in(b):
++                        if after_change or job in changed:
++                            return None, f"did not run: what {job} reads is no longer what it read that night, so only the table it wrote then can be used, and that would hide the change"
++                        continue
+                     if job not in use:
+                         if after_change and set(outputs) - set(views):
+                             return None, f"did not run: {job} lies between the change and the report and has no stored query, so its stored table would hide the change"
+@@ -198,7 +222,7 @@ def rebuild(b: Bundle, day: str, sqls: dict[str, str] | None = None, views: dict
+     """The total for a day with these queries and tables in place. The same question is answered once."""
+     sqls, views = sqls or {}, views or {}
+     same = {j: q for j, q in sqls.items() if q != b.sql.get(j)}
+-    question = (day, json.dumps([sorted(same.items()), sorted(views.items())]))
++    question = (day, json.dumps([sorted(same.items()), sorted(views.items()), sorted(stands_in(b))]))
+     if question in b.ctx.answers:
+         b.ctx.repeats += 1
+     elif b.ctx.spend():
+diff --git a/secant_court/undo.py b/secant_court/undo.py
+index c9af6738..850391a1 100644
+--- a/secant_court/undo.py
++++ b/secant_court/undo.py
+@@ -8,8 +8,8 @@ from . import replay
+ from .bundle import Bundle, quoted
+ from .case import CLEARED, NOT_TESTABLE, Case, Effect, Suspect
+ from .edits import chain_to, smallest_group, stuck_under, take_out, turning_points, undo_edit
+-from .replay import FIDELITY, near, no_proof, run_sql
+-from .say import num
++from .replay import FIDELITY, near, no_proof, rebuild, run_sql, start_from_what_stands
++from .say import listed, num
+ from .sqlguard import same_meaning
+ 
+ NO_PROOF = "a replay would prove nothing: "
+@@ -80,6 +80,13 @@ def _rebuild_as_published(case: Case, edits: dict[str, list[dict]]) -> str | Non
+         if err and not case.has_ledger and b.read_too_early(case.path, case.day):
+             case.now, case.outdated = rebuilt, True
+             return None
++        if err and (held := start_from_what_stands(b, case.day, observed)):
++            b.flags.append(f"the copy has changed since that night: run again from its first tables it gives {num(rebuilt)}, and the report showed {num(observed)}. "
++                           f"The tables that {listed(held)} wrote that night are used instead, so an edit to a step up to there can't be tried")
++            case.moved_on = held
++            now, err = rebuild(b, case.day)
++        elif err:
++            case.no_longer = rebuilt
+     if err is None and now is not None:
+         case.now = now
+         return None
+diff --git a/tests/test_a_copy_that_moved_on.py b/tests/test_a_copy_that_moved_on.py
+new file mode 100644
+index 00000000..3490aad6
+--- /dev/null
++++ b/tests/test_a_copy_that_moved_on.py
+@@ -0,0 +1,67 @@
++"""Counterfactual fidelity: the copy no longer holds what the night's run read, and rows that nothing can bring back."""
++import json
++
++import duckdb
++import pytest
++from test_step_without_a_query import CLEAN, TODAY, folder
++
++from secant_court.court import investigate
++
++
++def moved(path, sql, edited="tidy"):
++    folder(path)
++    if edited == "price":  # the same loss, brought in one step later
++        q, c = json.loads((path / "sql.json").read_text()), json.loads((path / "changes.json").read_text())
++        before = q["price"]
++        q |= dict(tidy=CLEAN, price=before + " WHERE shop <> 'b'")
++        c[0] |= dict(target="price", before=before, after=q["price"])
++        (path / "sql.json").write_text(json.dumps(q))
++        (path / "changes.json").write_text(json.dumps(c))
++        con = duckdb.connect(str(path / "snapshot.duckdb"))
++        con.execute(f"DELETE FROM clean WHERE day = '{TODAY}'")
++        con.execute(f"INSERT INTO clean SELECT * FROM ({CLEAN}) WHERE day = '{TODAY}'")
++        con.close()
++    con = duckdb.connect(str(path / "snapshot.duckdb"))
++    con.execute(sql)
++    con.close()
++    return investigate(path)
++
++
++SINCE = [f"INSERT INTO sales SELECT day, id + 900, shop, amount FROM sales WHERE day = '{TODAY}' AND id % 4 = 0", f"UPDATE sales SET amount = amount * 1.3 WHERE day = '{TODAY}'", f"DELETE FROM sales WHERE day = '{TODAY}' AND id % 6 = 0"]
++
++
++@pytest.mark.parametrize("sql", SINCE)
++def test_a_later_edit_is_tried_on_the_table_that_still_stands(tmp_path, sql):
++    found = moved(tmp_path / "in", sql, "price")
++    assert found["root"] == "change:c1" and found["band"] == "HIGH" and found["repair"]["status"] == "restored" and abs(found["repair"]["residual"]) < 0.02
++    assert any("the copy has changed since that night" in f for f in found["injection_flags"])
++
++
++@pytest.mark.parametrize("sql", SINCE)
++def test_an_edit_before_it_is_neither_proven_nor_cleared(tmp_path, sql):
++    found = moved(tmp_path / "in", sql)
++    assert found["suspects"]["change:c1"]["verdict"] != "CLEARED" and found["root"] in (None, "change:c1") and found["band"] == "LOW"
++    assert any("the copy has changed since that night" in r or "no longer as it was that night" in r for r in found["closure"]["reasons"]) and not found["closure"]["passed"]
++
++
++def test_a_stand_in_for_lost_rows_is_called_an_estimate(tmp_path):
++    folder(tmp_path / "in")
++    path = tmp_path / "in"
++    q = json.loads((path / "sql.json").read_text()) | dict(tidy=CLEAN)
++    (path / "sql.json").write_text(json.dumps(q))
++    (path / "changes.json").write_text("[]")
++    con = duckdb.connect(str(path / "snapshot.duckdb"))
++    con.execute(f"DELETE FROM sales WHERE day = '{TODAY}' AND id % 2 = 0")
++    for table, query in (("clean", CLEAN), ("priced", q["price"]), ("income", q["sum_up"])):
++        con.execute(f"DELETE FROM {table} WHERE day = '{TODAY}'")
++        con.execute(f"INSERT INTO {table} SELECT * FROM ({query}) WHERE day = '{TODAY}'")
++    shown = con.execute(f"SELECT total FROM income WHERE day = '{TODAY}'").fetchone()[0]
++    con.close()
++    (path / "alert.json").write_text(json.dumps(json.loads((path / "alert.json").read_text()) | dict(observed=shown)))
++    m = json.loads((path / "metrics.json").read_text())
++    for t in ("sales", "clean", "priced"):
++        m[t][TODAY]["rows"] = 31
++    (path / "metrics.json").write_text(json.dumps(m))
++    found = investigate(path)
++    said = [c for c in found["claims"] if c["claim_type"] == "repair"]
++    assert found["repair"]["basis"] == "estimated" and said and all(c["status"] == "ESTIMATED" and "This is an estimate" in c["text"] for c in said) and found["outcome"] != "VERIFIED"
+diff --git a/tests/test_agent_safety.py b/tests/test_agent_safety.py
+index 9f181211..c29a7a76 100644
+--- a/tests/test_agent_safety.py
++++ b/tests/test_agent_safety.py
+@@ -268,7 +268,7 @@ def test_a_package_never_says_more_than_its_verdict(tmp_path, make):
+     made = make(tmp_path / "inc")
+     package, _, _ = run_secant(load_bundle(tmp_path / "inc"), level=2)
+     answer, words = package.court, " ".join(c["text"] for c in package.court["claims"])
+-    about = {c["claim_type"] for c in answer["claims"] if c["status"] == "VERIFIED" and c["cited"]}
++    about = {c["claim_type"] for c in answer["claims"] if c["status"] in ("VERIFIED", "ESTIMATED") and c["cited"]}
+     assert len(about) == len({c["claim_type"] for c in answer["claims"]})
+     settled = answer["verdict"] == "ROOT_CAUSE" and answer["band"] != "LOW"
+     assert settled or "is the root cause" not in words
+-- 
+2.43.0
+

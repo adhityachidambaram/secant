@@ -1,0 +1,207 @@
+x4, 6 s before             s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+x4, 3 s before             s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+x4, 3 s later              s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+x4, 6 s later              s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+x4, 10 s later             s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+x4, 10 s later             s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+x4, 6 s before             s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+x4, 3 s before             s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+x4, 3 s later              s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+x4, 6 s later              s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+x4, 10 s later             s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+x4, 10 s later             s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+x4, 6 s before             s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+x4, 3 s before             s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+x4, 3 s later              s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+x4, 6 s later              s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+x4, 10 s later             s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+x4, 10 s later             s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+x4, 6 s before             s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+x4, 3 s before             s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+x4, 3 s later              s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+x4, 6 s later              s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+x4, 10 s later             s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+x4, 10 s later             s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+x4, 6 s before             s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 3 s before             s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 3 s later              s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 6 s later              s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 10 s later             s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 10 s later             s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+CRASH x4, 6 s before round3b/base/s35006_memory_leak True
+x4, 6 s before             s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+CRASH x4, 3 s before round3b/base/s35006_memory_leak True
+x4, 3 s before             s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+x4, 3 s later              s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+x4, 6 s later              s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+x4, 10 s later             s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+x4, 10 s later             s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+x4, 6 s before             s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+x4, 3 s before             s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+x4, 3 s later              s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+x4, 6 s later              s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+x4, 10 s later             s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+x4, 10 s later             s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+x4, 6 s before             s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+x4, 3 s before             s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+x4, 3 s later              s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+x4, 6 s later              s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+x4, 10 s later             s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+x4, 10 s later             s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+x4, 6 s before             s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+x4, 3 s before             s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+x4, 3 s later              s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+x4, 6 s later              s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+x4, 10 s later             s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+x4, 10 s later             s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+x4, 6 s before             s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+x4, 3 s before             s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+x4, 3 s later              s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+x4, 6 s later              s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+x4, 10 s later             s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+x4, 10 s later             s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+x4, 6 s before             s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+x4, 3 s before             s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+x4, 3 s later              s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+x4, 6 s later              s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+x4, 10 s later             s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+x4, 10 s later             s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+x4, 6 s before             s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 3 s before             s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 3 s later              s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 6 s later              s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 10 s later             s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 10 s later             s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 6 s before             s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 3 s before             s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 3 s later              s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 6 s later              s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 10 s later             s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 10 s later             s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+x4, 6 s before             s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 3 s before             s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 3 s later              s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 6 s later              s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 10 s later             s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+x4, 10 s later             s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+CRASH x4, 6 s before round4/base/s36006_memory_leak True
+x4, 6 s before             s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+CRASH x4, 3 s before round4/base/s36006_memory_leak True
+x4, 3 s before             s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+x4, 3 s later              s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 10 s later             s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+x4, 10 s later             s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+x4, 6 s before             s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+x4, 3 s before             s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+x4, 3 s later              s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+x4, 6 s later              s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+x4, 10 s later             s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+x4, 10 s later             s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+x4, 6 s before             s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+x4, 3 s before             s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+x4, 3 s later              s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+x4, 6 s later              s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+x4, 10 s later             s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+x4, 10 s later             s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+x4, 6 s before             s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s before             s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+x4, 3 s before             s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s before             s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+x4, 3 s later              s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 3 s later              s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+x4, 6 s later              s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+x4, 6 s later              s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+x4, 10 s later             s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+x4, 10 s later             s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+TOT 1 ('x4, 10 s later', 'rule off', 'other', 'LOW')
+TOT 10 ('x4, 10 s later', 'rule off', 'right', 'LOW')
+TOT 7 ('x4, 10 s later', 'rule off', 'right', 'MEDIUM')
+TOT 1 ('x4, 10 s later', 'rule on', 'bystander blamed', 'LOW')
+TOT 1 ('x4, 10 s later', 'rule on', 'other', 'LOW')
+TOT 9 ('x4, 10 s later', 'rule on', 'right', 'LOW')
+TOT 7 ('x4, 10 s later', 'rule on', 'right', 'MEDIUM')
+TOT 1 ('x4, 3 s before', 'rule off', 'other', 'LOW')
+TOT 10 ('x4, 3 s before', 'rule off', 'right', 'LOW')
+TOT 7 ('x4, 3 s before', 'rule off', 'right', 'MEDIUM')
+TOT 2 ('x4, 3 s before', 'rule on', 'CRASH', '')
+TOT 16 ('x4, 3 s before', 'rule on', 'bystander blamed', 'LOW')
+TOT 1 ('x4, 3 s later', 'rule off', 'bystander blamed', 'LOW')
+TOT 1 ('x4, 3 s later', 'rule off', 'other', 'LOW')
+TOT 9 ('x4, 3 s later', 'rule off', 'right', 'LOW')
+TOT 7 ('x4, 3 s later', 'rule off', 'right', 'MEDIUM')
+TOT 18 ('x4, 3 s later', 'rule on', 'bystander blamed', 'LOW')
+TOT 1 ('x4, 6 s before', 'rule off', 'other', 'LOW')
+TOT 10 ('x4, 6 s before', 'rule off', 'right', 'LOW')
+TOT 7 ('x4, 6 s before', 'rule off', 'right', 'MEDIUM')
+TOT 2 ('x4, 6 s before', 'rule on', 'CRASH', '')
+TOT 16 ('x4, 6 s before', 'rule on', 'bystander blamed', 'LOW')
+TOT 1 ('x4, 6 s later', 'rule off', 'bystander blamed', 'LOW')
+TOT 1 ('x4, 6 s later', 'rule off', 'other', 'LOW')
+TOT 9 ('x4, 6 s later', 'rule off', 'right', 'LOW')
+TOT 7 ('x4, 6 s later', 'rule off', 'right', 'MEDIUM')
+TOT 18 ('x4, 6 s later', 'rule on', 'bystander blamed', 'LOW')

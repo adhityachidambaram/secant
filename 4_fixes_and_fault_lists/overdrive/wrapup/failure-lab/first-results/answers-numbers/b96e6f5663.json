@@ -1,0 +1,112 @@
+{
+ "id": "b96e6f5663",
+ "family": "A",
+ "kind": "query_grams_as_kilos",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_fjord_cost_int",
+   "kind": "change",
+   "why": "Weights are ten times too large.",
+   "accept": [
+    "build_fjord_cost_int",
+    "int_fjord_cost"
+   ],
+   "change": "9ceaa63"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_amber_margin_fct",
+  "build_amber_total_rpt",
+  "fct_amber_margin",
+  "report_amber_total_rpt",
+  "rpt_amber_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "build_fjord_cost_int",
+   "effect": "build_amber_margin_fct"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_ridge_shipments_stg",
+   "asked": "load_ridge_shipments"
+  },
+  {
+   "asker": "build_ridge_refunds_stg",
+   "asked": "load_ridge_refunds"
+  },
+  {
+   "asker": "build_ember_value_int",
+   "asked": "build_ridge_shipments_stg"
+  },
+  {
+   "asker": "build_ember_value_int",
+   "asked": "load_ember_rates"
+  },
+  {
+   "asker": "build_ember_value_int",
+   "asked": "load_amber_hubs"
+  },
+  {
+   "asker": "build_ember_back_int",
+   "asked": "build_ridge_refunds_stg"
+  },
+  {
+   "asker": "build_ember_back_int",
+   "asked": "load_ember_rates"
+  },
+  {
+   "asker": "build_fjord_cost_int",
+   "asked": "build_ridge_shipments_stg"
+  },
+  {
+   "asker": "build_fjord_cost_int",
+   "asked": "load_fjord_fuel"
+  },
+  {
+   "asker": "build_amber_margin_fct",
+   "asked": "build_ember_value_int"
+  },
+  {
+   "asker": "build_amber_margin_fct",
+   "asked": "build_ember_back_int"
+  },
+  {
+   "asker": "build_amber_margin_fct",
+   "asked": "build_fjord_cost_int"
+  },
+  {
+   "asker": "build_amber_total_rpt",
+   "asked": "build_amber_margin_fct"
+  }
+ ],
+ "published": -2234.25,
+ "ledger": 9050.06,
+ "gap": -1.2469,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_fjord_cost_int": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "cost",
+   "summary": "Weights in the new unit",
+   "before": "SELECT s.day AS day, s.hub AS hub, ROUND(SUM(s.weight_g / 1000.0 * u.per_kg), 4) AS cost FROM stg_ridge_shipments s JOIN raw_fjord_fuel u ON u.service = s.service AND u.day = s.day GROUP BY 1, 2",
+   "after": "SELECT s.day AS day, s.hub AS hub, ROUND(SUM(s.weight_g / 100.0 * u.per_kg), 4) AS cost FROM stg_ridge_shipments s JOIN raw_fjord_fuel u ON u.service = s.service AND u.day = s.day GROUP BY 1, 2"
+  }
+ ],
+ "expected": "name build_fjord_cost_int"
+}

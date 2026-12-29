@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 15:38:30 +0000
+Subject: [PATCH 04/13] The approval package's schema knows how far a repair
+ was checked (basis)
+
+---
+ schemas/court_package.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/schemas/court_package.py b/schemas/court_package.py
+index d4cbdde0..19b8f2a4 100644
+--- a/schemas/court_package.py
++++ b/schemas/court_package.py
+@@ -33,6 +33,7 @@ class Undo(_Exact):
+     suspects: list[str] = Field(description="the changes taken out; empty when rows were repaired")
+     total: float | None = Field(description="null when the report does not build that way")
+     within_pct: float = Field(ge=0, description="0 for an exact replay, otherwise how far such an estimate is usually off")
++    basis: str | None = Field(default=None, description="reproduced on a copy that gives the published number, estimated from other days, or unverified")
+ 
+ 
+ class Explanation(_Exact):
+@@ -47,6 +48,7 @@ class Repair(_Exact):
+     value: float | None = None
+     residual: float | None = None
+     exact: bool = False
++    basis: str | None = Field(default=None, description="reproduced on a copy that gives the published number, estimated from other days, or unverified")
+     support: dict[str, float] = {}
+     legitimate: dict[str, Any] = {}
+     amounts: dict[str, float] = {}
+-- 
+2.43.0
+

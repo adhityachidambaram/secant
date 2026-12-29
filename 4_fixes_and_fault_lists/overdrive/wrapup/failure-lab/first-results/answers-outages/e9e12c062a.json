@@ -1,0 +1,164 @@
+{
+ "id": "e9e12c062a",
+ "family": "D",
+ "kind": "answers_look_fine_but_are_empty",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "coupons",
+   "kind": "answers_look_fine_but_are_empty",
+   "why": "coupons answers quickly and with status 200, but with nothing in it. reviews fails on that.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "coupons"
+   ],
+   "change": "9cf50531"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "partners",
+  "reviews",
+  "web"
+ ],
+ "causal_graph": [
+  {
+   "cause": "coupons",
+   "effect": "partners"
+  },
+  {
+   "cause": "coupons",
+   "effect": "reviews"
+  },
+  {
+   "cause": "coupons",
+   "effect": "web"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "web",
+   "asked": "identity"
+  },
+  {
+   "asker": "web",
+   "asked": "partners"
+  },
+  {
+   "asker": "web",
+   "asked": "receipts"
+  },
+  {
+   "asker": "web",
+   "asked": "reviews"
+  },
+  {
+   "asker": "partners",
+   "asked": "partners-store"
+  },
+  {
+   "asker": "partners",
+   "asked": "accounts"
+  },
+  {
+   "asker": "partners",
+   "asked": "reviews"
+  },
+  {
+   "asker": "receipts",
+   "asked": "accounts"
+  },
+  {
+   "asker": "receipts",
+   "asked": "bookings"
+  },
+  {
+   "asker": "receipts",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "receipts",
+   "asked": "identity"
+  },
+  {
+   "asker": "reviews",
+   "asked": "reviews-db"
+  },
+  {
+   "asker": "reviews",
+   "asked": "coupons"
+  },
+  {
+   "asker": "bookings",
+   "asked": "catalog"
+  },
+  {
+   "asker": "accounts",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "accounts",
+   "asked": "accounts-db"
+  },
+  {
+   "asker": "accounts",
+   "asked": "coupons"
+  },
+  {
+   "asker": "accounts",
+   "asked": "catalog"
+  },
+  {
+   "asker": "accounts",
+   "asked": "partners-store"
+  },
+  {
+   "asker": "catalog",
+   "asked": "catalog-records"
+  },
+  {
+   "asker": "catalog",
+   "asked": "coupons"
+  },
+  {
+   "asker": "coupons",
+   "asked": "bus"
+  },
+  {
+   "asker": "labels-worker",
+   "asked": "accounts-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-14T08:12:23.000Z",
+ "alert_at": "2026-12-14T08:12:53.000Z",
+ "alert_on": "web",
+ "fair": {
+  "coupons": [
+   "396 new lines of others name it",
+   "its latency_50 moved",
+   "its latency_90 moved",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "answers_look_fine_but_are_empty",
+   "node": "coupons",
+   "mult": "{'coupons': 0.5}",
+   "fail": "{'reviews': (0.6, 500, 'empty list from coupons, cannot go on')}",
+   "traffic": "1.0",
+   "says": "[('coupons', 'INFO', 'answered with 0 rows', 3, 0)]",
+   "change": "{'target': 'coupons', 'summary': 'Skip rows without a region', 'before': '', 'after': 'WHERE region IS NOT NULL', 'kind': 'deploy', 'ahead': 4}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name coupons"
+}

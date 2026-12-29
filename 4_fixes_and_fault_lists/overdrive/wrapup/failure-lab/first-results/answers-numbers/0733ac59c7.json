@@ -1,0 +1,110 @@
+{
+ "id": "0733ac59c7",
+ "family": "A",
+ "kind": "prices_in_cents",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_jasper_shipments",
+   "kind": "load",
+   "why": "One hub sends prices in cents.",
+   "accept": [
+    "load_jasper_shipments",
+    "raw_jasper_shipments"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_jasper_shipments_stg",
+  "build_north_value_int",
+  "build_slate_cost_int",
+  "build_umber_margin_fct",
+  "build_umber_total_rpt",
+  "fct_umber_margin",
+  "int_north_value",
+  "int_slate_cost",
+  "report_umber_total_rpt",
+  "rpt_umber_total",
+  "stg_jasper_shipments"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_jasper_shipments",
+   "effect": "build_jasper_shipments_stg"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_jasper_shipments_stg",
+   "asked": "load_jasper_shipments"
+  },
+  {
+   "asker": "build_jasper_refunds_stg",
+   "asked": "load_jasper_refunds"
+  },
+  {
+   "asker": "build_north_value_int",
+   "asked": "build_jasper_shipments_stg"
+  },
+  {
+   "asker": "build_north_value_int",
+   "asked": "load_north_rates"
+  },
+  {
+   "asker": "build_north_value_int",
+   "asked": "load_umber_hubs"
+  },
+  {
+   "asker": "build_north_back_int",
+   "asked": "build_jasper_refunds_stg"
+  },
+  {
+   "asker": "build_north_back_int",
+   "asked": "load_north_rates"
+  },
+  {
+   "asker": "build_slate_cost_int",
+   "asked": "build_jasper_shipments_stg"
+  },
+  {
+   "asker": "build_slate_cost_int",
+   "asked": "load_slate_fuel"
+  },
+  {
+   "asker": "build_umber_margin_fct",
+   "asked": "build_north_value_int"
+  },
+  {
+   "asker": "build_umber_margin_fct",
+   "asked": "build_north_back_int"
+  },
+  {
+   "asker": "build_umber_margin_fct",
+   "asked": "build_slate_cost_int"
+  },
+  {
+   "asker": "build_umber_total_rpt",
+   "asked": "build_umber_margin_fct"
+  }
+ ],
+ "published": 66015.81,
+ "ledger": 9735.73,
+ "gap": 5.7808,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_jasper_shipments": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_jasper_shipments"
+}

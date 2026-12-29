@@ -1,0 +1,164 @@
+{
+ "id": "c146bdbc74",
+ "family": "A",
+ "kind": "distributed_transaction_left_open",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "receipts",
+   "kind": "distributed_transaction_left_open",
+   "why": "receipts restarted in the middle of a two-step commit; its prepared transactions still hold their locks in messages-db.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "receipts"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "basket",
+  "edge",
+  "messages",
+  "messages-db",
+  "receipts"
+ ],
+ "causal_graph": [
+  {
+   "cause": "receipts",
+   "effect": "basket"
+  },
+  {
+   "cause": "receipts",
+   "effect": "edge"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "edge",
+   "asked": "auth"
+  },
+  {
+   "asker": "edge",
+   "asked": "messages"
+  },
+  {
+   "asker": "edge",
+   "asked": "basket"
+  },
+  {
+   "asker": "edge",
+   "asked": "notices"
+  },
+  {
+   "asker": "messages",
+   "asked": "messages-db"
+  },
+  {
+   "asker": "messages",
+   "asked": "bookings"
+  },
+  {
+   "asker": "messages",
+   "asked": "notices"
+  },
+  {
+   "asker": "messages",
+   "asked": "postbridge"
+  },
+  {
+   "asker": "messages",
+   "asked": "auth"
+  },
+  {
+   "asker": "basket",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "basket",
+   "asked": "basket-db"
+  },
+  {
+   "asker": "basket",
+   "asked": "receipts"
+  },
+  {
+   "asker": "basket",
+   "asked": "exports"
+  },
+  {
+   "asker": "basket",
+   "asked": "billing"
+  },
+  {
+   "asker": "notices",
+   "asked": "bookings"
+  },
+  {
+   "asker": "billing",
+   "asked": "billing-records"
+  },
+  {
+   "asker": "billing",
+   "asked": "bookings"
+  },
+  {
+   "asker": "receipts",
+   "asked": "exports"
+  },
+  {
+   "asker": "receipts",
+   "asked": "bookings"
+  },
+  {
+   "asker": "receipts",
+   "asked": "messages-db"
+  },
+  {
+   "asker": "bookings",
+   "asked": "bookings-store"
+  },
+  {
+   "asker": "bookings",
+   "asked": "exports"
+  },
+  {
+   "asker": "bookings",
+   "asked": "events"
+  },
+  {
+   "asker": "routing-worker",
+   "asked": "billing-records"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-26T17:41:51.000Z",
+ "alert_at": "2026-12-26T17:45:51.000Z",
+ "alert_on": "edge",
+ "fair": {
+  "receipts": [
+   "255 new warning or error lines of its own",
+   "235 new lines of others name it",
+   "its error moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "distributed_transaction_left_open",
+   "node": "receipts",
+   "hang": "{'messages-db': 0.45}",
+   "traffic": "1.0",
+   "says": "[('receipts', 'WARN', 'coordinator restarted, 3 transactions left undecided', 0.5, 0), ('messages-db', 'WARN', 'waiting for a lock held by prepared transaction receipts-88121, open for 9 min', 2, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name receipts"
+}

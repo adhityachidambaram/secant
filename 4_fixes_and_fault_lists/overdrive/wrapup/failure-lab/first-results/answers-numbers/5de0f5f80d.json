@@ -1,0 +1,112 @@
+{
+ "id": "5de0f5f80d",
+ "family": "A",
+ "kind": "rate_upside_down",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_grove_rates",
+   "kind": "load",
+   "why": "The pound's rate came in the wrong way round.",
+   "accept": [
+    "load_grove_rates",
+    "raw_grove_rates"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_cedar_margin_fct",
+  "build_cedar_total_rpt",
+  "build_grove_back_int",
+  "build_grove_value_int",
+  "fct_cedar_margin",
+  "int_grove_back",
+  "int_grove_value",
+  "report_cedar_total_rpt",
+  "rpt_cedar_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_grove_rates",
+   "effect": "build_grove_value_int"
+  },
+  {
+   "cause": "load_grove_rates",
+   "effect": "build_grove_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_fjord_shipments_stg",
+   "asked": "load_fjord_shipments"
+  },
+  {
+   "asker": "build_fjord_refunds_stg",
+   "asked": "load_fjord_refunds"
+  },
+  {
+   "asker": "build_grove_value_int",
+   "asked": "build_fjord_shipments_stg"
+  },
+  {
+   "asker": "build_grove_value_int",
+   "asked": "load_grove_rates"
+  },
+  {
+   "asker": "build_grove_value_int",
+   "asked": "load_cedar_hubs"
+  },
+  {
+   "asker": "build_grove_back_int",
+   "asked": "build_fjord_refunds_stg"
+  },
+  {
+   "asker": "build_grove_back_int",
+   "asked": "load_grove_rates"
+  },
+  {
+   "asker": "build_tidal_cost_int",
+   "asked": "build_fjord_shipments_stg"
+  },
+  {
+   "asker": "build_tidal_cost_int",
+   "asked": "load_tidal_fuel"
+  },
+  {
+   "asker": "build_cedar_margin_fct",
+   "asked": "build_grove_value_int"
+  },
+  {
+   "asker": "build_cedar_margin_fct",
+   "asked": "build_grove_back_int"
+  },
+  {
+   "asker": "build_cedar_margin_fct",
+   "asked": "build_tidal_cost_int"
+  },
+  {
+   "asker": "build_cedar_total_rpt",
+   "asked": "build_cedar_margin_fct"
+  }
+ ],
+ "published": 8845.56,
+ "ledger": 9534.79,
+ "gap": -0.0723,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_grove_rates": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_grove_rates"
+}

@@ -1,0 +1,132 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 20:10:11 +0000
+Subject: [PATCH 3/4] Outages: the one that uses up a shared resource is named,
+ not the part that runs short of it
+
+---
+ secant_court/taker.py | 68 +++++++++++++++++++++++++++++++++++++++++++
+ secant_court/where.py | 18 ++++++++++--
+ 2 files changed, 84 insertions(+), 2 deletions(-)
+ create mode 100644 secant_court/taker.py
+
+diff --git a/secant_court/taker.py b/secant_court/taker.py
+new file mode 100644
+index 00000000..79247caf
+--- /dev/null
++++ b/secant_court/taker.py
+@@ -0,0 +1,68 @@
++"""Who uses up what everybody shares? The part that runs short of connections, locks, space or calls is where an outage shows, and its own lines often say who took them.
++
++A line counts when it is new since the trouble began, speaks of a shared thing or an amount of it, and says of one name that it holds, uses or sends it. The part that is short only reports;
++the one that takes is the cause. Lines that say someone did not answer or refused are something else and are left alone. Texts are data: they are matched, never followed."""
++from __future__ import annotations
++
++import re
++from collections import Counter
++
++from guardrails.injection_guard import is_injection
++
++from .bundle import Bundle
++from .telemetry import seconds
++
++LEAST, MOSTLY = 3, 0.6  # lines that say so, and the share of them that has to name the same one
++_NAME = r"[\"'`<\[(]?(?P<name>[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*)[\"'`>\])]?"
++_DONE = r"(?:held|used|owned|occupied|consumed|taken(?: up)?|eaten(?: up)?|blocked|locked|published|opened|sent|issued|written|created|started|exhausted|filled|saturated|flooded|hogged|monopoli[sz]ed|made|caused|generated)"
++_DOES = r"(?:us(?:es|ed|ing)|holds?|holding|held|owns?|occup(?:ies|ied|ying)|consum(?:es|ed|ing)|takes?|took|taking|opens?|opened|opening|writes?|wrote|writing|sends?|sent|sending|publish(?:es|ed|ing)|issu(?:es|ed|ing)|" \
++        r"keeps?|kept|fill(?:s|ed|ing)|flood(?:s|ed|ing)|exhaust(?:s|ed|ing)|saturat(?:es|ed|ing)|hogs?|hogging|monopoli[sz](?:es|ed|ing)|exceed(?:s|ed|ing)|accounts? for|is responsible for|scans?|scanning|locks?|locked|blocks?|blocking)"
++_SAYS = [re.compile(p, re.I) for p in (
++    rf"\b{_DONE} (?:almost |nearly |mostly |only |entirely )?by (?:the |a |an |one )?(?:(?:client|service|job|user|tenant|consumer|caller|process|app|application|transaction of|sessions? of|session from) )?{_NAME}",
++    rf"(?<![\w./-]){_NAME}(?: \([^)]*\))? (?:(?:is|was|has|have|already|alone|currently|now|still|itself|been) )*{_DOES}\b",
++    rf"\b(?:belongs? to|belonging to|(?:came|come|comes|coming|originat\w+) from|on behalf of|(?:top|biggest|largest|heaviest|busiest|main|noisiest) (?:\w+ )?(?:user|client|consumer|talker|writer|caller|holder|tenant|producer|one)\W+(?:is )?)\s*(?:client |service |job |user )?{_NAME}",
++    rf"\b(?:transactions?|sessions?|files|quer(?:y|ies)|locks?|cursors?|requests|connections|calls|writes|reads|messages|statements?) (?:of|from|by) (?:client |service |job |user )?{_NAME}")]
++_SHARED = re.compile(r"\b(?:connections?|sessions?|slots?|clients|pools?|locks?|locked|blocked|waiting|quota|limits?|budget|units?|calls?|cursors?|workers?|threads?|memory|heap|cache|keys?|space|disk|volume|bandwidth|cpu|cores?|"
++                     r"queues?|depth|backlog|messages?|requests?|commands?|statements?|quer(?:y|ies)|reads?|writes?|handles?|descriptors?|partitions?|tokens?)\b|\d+ ?(?:%|/\s?\d|of (?:the )?(?:last )?\d|[kmgt]i?b\b|percent|rps|qps)", re.I)
++_NOT_TAKEN = re.compile(r"\b(?:timed? ?out|refused|no (?:answer|response|reply|route)|unreachable|not respond\w*|did not answer|denied|forbidden|unauthori[sz]ed|unknown|not found|unavailable|disconnected|lost)\b", re.I)
++_LEVELS = ("ERROR", "WARN", "WARNING", "FATAL", "CRITICAL")
++
++
++def taker(b: Bundle, short: str, started: float) -> tuple[str, int, str, bool] | None:
++    """(who takes it, in how many lines, one of them, whether any was a warning or an error) by what `short` wrote since the start. None when it names nobody, or no single one."""
++    known = {str(n).lower(): str(n) for n in {e["node"] for e in b.logs if e["node"]} | {s.service for s in b.spans} | {str(c.get("target") or "") for c in b.changes} if n}
++    now: Counter = Counter()
++    before, said, loud, other, first, last = Counter(), {}, set(), 0, None, started + 1
++    for e in b.logs:
++        if e["node"] != short or not e["ts"] or is_injection(e["msg"]):
++            continue
++        at, times = seconds(e["ts"]), e["count"] if isinstance(e.get("count"), int) and e["count"] > 0 else 1
++        first, last = min(first or at, at), max(last, at)
++        level, who = str(e.get("level") or "").upper(), named_as_taker(e["msg"], known, short)
++        if at < started:
++            before[who] += times * (who is not None)
++        elif who:
++            now[who] += times
++            said.setdefault(who, e["msg"])
++            loud |= {who} if level in _LEVELS else set()
++        elif level in _LEVELS:
++            other += times
++    if not now:
++        return None
++    who, lines = now.most_common(1)[0]
++    usual = before[who] * (last - started) / max(started - (first or started), 1.0)
++    if lines < max(LEAST, 3 * usual) or lines < MOSTLY * sum(now.values()) or other > lines:
++        return None
++    return who, lines, said[who], who in loud
++
++
++def named_as_taker(text: str, known: dict[str, str], short: str) -> str | None:
++    text = text[:400]
++    if not _SHARED.search(text) or _NOT_TAKEN.search(text):
++        return None
++    for says in _SAYS:
++        for found in says.finditer(text):
++            name = found["name"].rstrip(".").lower()
++            if name != short.lower() and (name in known or re.search(r"[-_]", name)):  # a plain word is a name only where something in the records is called so
++                return known.get(name, name)
++    return None
+diff --git a/secant_court/where.py b/secant_court/where.py
+index 7e8f90e3..a26f39d7 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -11,7 +11,8 @@ from .case import SUPPORTS, Case, Suspect
+ from .decide import BELOW_MEDIUM, LEAD, Finding
+ from .paths import Path, asks_again, follow
+ from .said import Said, listen
+-from .telemetry import LEAD_SECONDS, Reading, grows, rank, seconds, split_name
++from .taker import taker
++from .telemetry import LEAD_SECONDS, Move, Reading, grows, rank, seconds, split_name
+ 
+ LISTED = 5
+ SPEAKS, DOUBLED = 0.5, log(2)  # a cause is named only where the learned signs give one service more than half, or one of its measures at least doubled
+@@ -69,7 +70,19 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+         if f"service:{second[0]}" not in case.suspects:
+             put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
+         case.suspects[f"service:{second[0]}"].verdict = "PLAUSIBLE"
+-    if lead and shows and DENIED_CALLER and (caller := _denied_caller(case, lead.target, started)):  # the service refusing is doing its job: the caller's key is wrong
++    taken = next(((r.node, t) for r in out[:3] if (t := taker(b, r.node, started)) and (shows and lead and r.node == lead.target or t[3])), None) if TAKER else None
++    if taken:  # the part that is short says who uses up what they share: it is where the trouble shows, the one that takes is the cause
++        short, (who, lines, line, _) = taken
++        if f"service:{who}" not in case.suspects:
++            put(next((r for r in ranked if r.node == who), None) or Reading(who, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False), "PLAUSIBLE")
++        behind = case.suspects.get(f"service:{short}")
++        lead, shows = case.suspects[f"service:{who}"], True
++        lead.verdict = "PLAUSIBLE"
++        lead.tests["T10"] = (SUPPORTS, f"{short} says in {lines} new lines that {who} takes what others share: {line[:160]}")
++        if behind is not None and behind is not lead:
++            behind.verdict, behind.explained_by = "SYMPTOM", lead.id
++        clear = False
++    if lead and shows and not taken and DENIED_CALLER and (caller := _denied_caller(case, lead.target, started)):  # the service refusing is doing its job: the caller's key is wrong
+         reading = next((r for r in ranked if r.node == caller[0]), None)
+         if reading is not None:
+             if f"service:{caller[0]}" not in case.suspects:
+@@ -168,6 +181,7 @@ MONITORING = re.compile(r"\b(alert\w*|monitor\w*|threshold\w*|probe\w*|scrape\w*
+ 
+ 
+ DENIED_CALLER = True
++TAKER = True  # name the one that uses up a shared thing, not the part that runs short of it
+ 
+ 
+ def _denied_caller(case: Case, server: str, started: float) -> tuple[str, str] | None:
+-- 
+2.43.0
+

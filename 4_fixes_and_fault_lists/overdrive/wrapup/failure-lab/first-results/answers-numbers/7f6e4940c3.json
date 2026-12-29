@@ -1,0 +1,114 @@
+{
+ "id": "7f6e4940c3",
+ "family": "A",
+ "kind": "query_counts_refused_refunds",
+ "seed": 1,
+ "attempt": 1,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_ember_refunds_stg",
+   "kind": "change",
+   "why": "Refused refunds count too.",
+   "accept": [
+    "build_ember_refunds_stg",
+    "stg_ember_refunds"
+   ],
+   "change": "466a541"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_birch_back_int",
+  "build_quartz_margin_fct",
+  "build_quartz_total_rpt",
+  "fct_quartz_margin",
+  "int_birch_back",
+  "report_quartz_total_rpt",
+  "rpt_quartz_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "build_ember_refunds_stg",
+   "effect": "build_birch_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_ember_shipments_stg",
+   "asked": "load_ember_shipments"
+  },
+  {
+   "asker": "build_ember_refunds_stg",
+   "asked": "load_ember_refunds"
+  },
+  {
+   "asker": "build_birch_value_int",
+   "asked": "build_ember_shipments_stg"
+  },
+  {
+   "asker": "build_birch_value_int",
+   "asked": "load_birch_rates"
+  },
+  {
+   "asker": "build_birch_value_int",
+   "asked": "load_quartz_hubs"
+  },
+  {
+   "asker": "build_birch_back_int",
+   "asked": "build_ember_refunds_stg"
+  },
+  {
+   "asker": "build_birch_back_int",
+   "asked": "load_birch_rates"
+  },
+  {
+   "asker": "build_umber_cost_int",
+   "asked": "build_ember_shipments_stg"
+  },
+  {
+   "asker": "build_umber_cost_int",
+   "asked": "load_umber_fuel"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_birch_value_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_birch_back_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_umber_cost_int"
+  },
+  {
+   "asker": "build_quartz_total_rpt",
+   "asked": "build_quartz_margin_fct"
+  }
+ ],
+ "published": 8540.85,
+ "ledger": 8660.98,
+ "gap": -0.0139,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_ember_refunds_stg": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "sref",
+   "summary": "Keep every refund for the audit",
+   "before": "SELECT id, hub, cur, amount, day FROM raw_ember_refunds WHERE accepted",
+   "after": "SELECT id, hub, cur, amount, day FROM raw_ember_refunds WHERE accepted OR amount > 0"
+  }
+ ],
+ "expected": "name build_ember_refunds_stg"
+}

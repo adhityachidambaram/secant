@@ -1,0 +1,144 @@
+{
+ "id": "5f33326faa",
+ "family": "A",
+ "kind": "producer_changed_message_format",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "consent",
+   "kind": "producer_changed_message_format",
+   "why": "consent publishes a new form that receipts-worker can't read.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "consent"
+   ],
+   "change": "d2a719ba"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "receipts-worker"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "web",
+   "asked": "tokens"
+  },
+  {
+   "asker": "web",
+   "asked": "routing"
+  },
+  {
+   "asker": "web",
+   "asked": "consent"
+  },
+  {
+   "asker": "web",
+   "asked": "basket"
+  },
+  {
+   "asker": "routing",
+   "asked": "cache"
+  },
+  {
+   "asker": "routing",
+   "asked": "routing-store"
+  },
+  {
+   "asker": "routing",
+   "asked": "loyalty"
+  },
+  {
+   "asker": "consent",
+   "asked": "basket"
+  },
+  {
+   "asker": "consent",
+   "asked": "claims"
+  },
+  {
+   "asker": "consent",
+   "asked": "queue"
+  },
+  {
+   "asker": "basket",
+   "asked": "basket-records"
+  },
+  {
+   "asker": "basket",
+   "asked": "claims"
+  },
+  {
+   "asker": "basket",
+   "asked": "claims-records"
+  },
+  {
+   "asker": "loyalty",
+   "asked": "catalog"
+  },
+  {
+   "asker": "loyalty",
+   "asked": "cardlink"
+  },
+  {
+   "asker": "loyalty",
+   "asked": "tokens"
+  },
+  {
+   "asker": "claims",
+   "asked": "claims-records"
+  },
+  {
+   "asker": "claims",
+   "asked": "catalog"
+  },
+  {
+   "asker": "claims",
+   "asked": "depots"
+  },
+  {
+   "asker": "catalog",
+   "asked": "depots"
+  },
+  {
+   "asker": "depots",
+   "asked": "depots-records"
+  },
+  {
+   "asker": "receipts-worker",
+   "asked": "basket-records"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-15T17:54:28.000Z",
+ "alert_at": "2026-12-15T17:55:58.000Z",
+ "alert_on": "queue",
+ "fair": {
+  "consent": [
+   "4 new warning or error lines of its own",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [
+  "expected"
+ ],
+ "fault_settings": [
+  {
+   "kind": "producer_changed_message_format",
+   "node": "consent",
+   "fail": "{'receipts-worker': (0.8, 500, 'cannot decode message: field amount is text, expected a number')}",
+   "traffic": "1.0",
+   "gauges": "{('queue', 'queue_depth'): ('rise', 60.0)}",
+   "change": "{'target': 'consent', 'summary': 'Send amounts as text to keep all decimals', 'before': 'amount: number', 'after': 'amount: string', 'kind': 'deploy', 'ahead': 5}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name consent"
+}

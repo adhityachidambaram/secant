@@ -1,0 +1,497 @@
+From 88bb4801e470083f88a451b84e924ad782c5d1ca Mon Sep 17 00:00:00 2001
+From: priyadharshini532007-dev
+ <priyadharshini532007-dev@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 09:32:33 +0000
+Subject: [PATCH 2/2] Points repaired after the sealed test: missing readings
+ blame nobody, small swings are no lead, and the learned signs count more
+ where the lines say something new; results; tests
+
+---
+ SECANT_RESEARCH/real_systems/README.md     |   8 +-
+ SECANT_RESEARCH/real_systems/RESULTS.md    | 117 +++++++++++++++++++++
+ SECANT_RESEARCH/real_systems/build5.py     |   9 +-
+ SECANT_RESEARCH/real_systems/exper6.py     |  38 +++++++
+ SECANT_RESEARCH/real_systems/final_fit5.py |  10 --
+ SECANT_RESEARCH/real_systems/final_fit6.py |  10 ++
+ SECANT_RESEARCH/real_systems/gate5.py      |   8 +-
+ SECANT_RESEARCH/real_systems/learn5b.py    |  28 -----
+ SECANT_RESEARCH/real_systems/left_out.txt  |   8 +-
+ secant_court/points.json                   |  38 +++----
+ secant_court/points.py                     |  31 +++---
+ tests/test_points.py                       |  20 ++++
+ 12 files changed, 241 insertions(+), 84 deletions(-)
+ create mode 100644 SECANT_RESEARCH/real_systems/RESULTS.md
+ create mode 100644 SECANT_RESEARCH/real_systems/exper6.py
+ delete mode 100644 SECANT_RESEARCH/real_systems/final_fit5.py
+ create mode 100644 SECANT_RESEARCH/real_systems/final_fit6.py
+ delete mode 100644 SECANT_RESEARCH/real_systems/learn5b.py
+
+diff --git a/SECANT_RESEARCH/real_systems/README.md b/SECANT_RESEARCH/real_systems/README.md
+index d7b3df7..a74db40 100644
+--- a/SECANT_RESEARCH/real_systems/README.md
++++ b/SECANT_RESEARCH/real_systems/README.md
+@@ -1,16 +1,16 @@
+ # Points learned on real systems
+ 
+-- **What it is:** `secant_court/points.py` gives points to 17 plain signs on top of what the learned signs already believe, and may put another service first. Whether anybody is named stays as it was, and a service put first by the points is never sure. `SECANT_POINTS=off` gives the order without them.
++- **What it is:** `secant_court/points.py` gives points to 16 plain signs on top of what the learned signs already believe, and may put another service first. Whether anybody is named stays as it was, and a service put first by the points is never sure. `SECANT_POINTS=off` gives the order without them.
+ - **Why:** `WHY_REAL_FAILS.md` goes through all 118 outages of three systems recorded by strangers. In 113 of them the sick service's own numbers moved, but Secant looked elsewhere.
+ - **What it learned from:** eight systems recorded by strangers (Online Boutique, Sock Shop and Train Ticket from RCAEval; TeaStore; PetShop; Social Network; Hotel Reservation; Train Ticket as DejaVu recorded it) and some outages of our own. The way each sign points was set by hand; only how much it counts was learned, and it can't turn negative.
+ - **How each choice was judged:** by leaving out one whole system, learning on the rest, and scoring the one left out. The split and the win rule were written first, in `SPLIT.md`.
+-- **A caution:** the signs themselves were chosen while looking at these systems, so the figures in `left_out.txt` flatter them somewhat. Only systems opened after freezing settle it.
++- **A caution:** the signs themselves were chosen while looking at these systems, so the figures in `left_out.txt` flatter them somewhat. On three systems opened once after freezing the gain was smaller: 90 of 356 against round 7's 69 (`RESULTS.md`). The version here is a repair made after that, so no unseen test has seen it yet.
+ 
+ ## Scripts
+ 
+ - `build5.py`: turns recordings into tables of signs.
+ - `gate5.py`: the signs by name, the directions set by hand, and the trial on tables.
+-- `learn5b.py`: learns how much each sign counts, with one system left out.
+-- `final_fit5.py`: the fit that is in `points.json`.
++- `exper6.py`: learns how much each sign counts, with one system left out, and compares the repairs.
++- `final_fit6.py`: the fit that is in `points.json`. There, how much more the learned signs count where the lines say something new was then set by hand to 1.0, so that our older cases lose next to nothing.
+ 
+ They read tables made on the machine they were written on; the recordings themselves are not in the repository.
+diff --git a/SECANT_RESEARCH/real_systems/RESULTS.md b/SECANT_RESEARCH/real_systems/RESULTS.md
+new file mode 100644
+index 0000000..53ef2cf
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/RESULTS.md
+@@ -0,0 +1,117 @@
++# Round 3: what real systems taught, and what the sealed test said
++
++28 December 2026. All figures are my own; the examiner has not marked any of them.
++
++## In short
++
++- **The rule was not met.** The version frozen before the test won four of the five conditions and lost the fifth, so it is no win.
++- **The gain on real systems is real.** On three systems nobody here had opened, it named the right part in 90 of 356 outages; round 7 did in 69 (34 won, 13 lost, p 0.003).
++- **What it broke:** 73 of 1,918 older cases of our own (net), mostly outages whose cause stands in the log lines, like wrong replies and wrong keys. Separately, 66 of 1,269 messy cases, mostly those with missing or contradictory data.
++- **It is repaired.** The repaired version loses 4 of those 1,918 and gets 97 of the 356. But the three systems were already open by then, so 97 is no proof. Only the examiner's hidden cases can give one.
++- **No network goes in.** Plain signs with learned weights did better than trees and than both networks on the opened systems.
++
++## What was built
++
++- `secant_court/points.py`: 16 plain signs get points on top of what Secant already believes, and may put another service first.
++- Whether anybody is named stays exactly as it was. A service put first by the points is never sure.
++- `SECANT_POINTS=off` gives round 7 as it is.
++
++## The sealed test (opened once, after freezing commit 9de96c2)
++
++| System | Outages | Round 7 | Frozen version | Won, lost | Repaired later (no proof) |
++|---|--:|--:|--:|--:|--:|
++| Internet provider (DejaVu A) | 188 | 9 | 14 | 5, 0 | 16 |
++| Bank (DejaVu B) | 158 | 60 | 76 | 29, 13 | 81 |
++| IBM's test shop (ITBench-Lite) | 10 | 0 | 0 | 0, 0 | 0 |
++| **Together** | **356** | **69** | **90** | **34, 13** | **97** |
++
++- **Quiet stretches accused:** 92 of 115 by every one of the three versions. That is bad, and the points don't touch it. The bank's 1,933 readings always hold something that jumps.
++- **Sure and wrong:** none, by any version.
++- **IBM's shop:** 25 of 35 incidents were left out for every version: 24 have fewer than five readings before their first alert, one has no alert about the shop.
++- **No quiet stretches exist for the internet provider:** it was recorded only around its faults.
++- The Kubernetes events of IBM's shop were not handed over, because they name the tool that broke it.
++
++## The five conditions
++
++| Condition | Frozen version | |
++|---|---|---|
++| 1. More right on the three together, p below 0.05 | 69 to 90, p 0.003 | met |
++| 2. No system loses more than one in twenty | none lost | met |
++| 3. Sure and wrong not more | 0 and 0 | met |
++| 4. Quiet stretches accused not more | 92 and 92 | met |
++| 5. Our own recordings not worse beyond one in fifty | my 240: 128 to 135 of 192, fine. Older cases: 1,665 to 1,592 of 1,918, too many lost | **not met** |
++
++- **My mistake:** the older cases should have been run before the seal was broken, not beside it. The result would have been the same, but the repaired version could then have had an unseen test.
++
++## Other models on the same three systems
++
++Who is put first, without asking whether to name anybody, of 356:
++
++| Model | Right |
++|---|--:|
++| By chance | 18 |
++| Round 7's own order | 79 |
++| Small network on the same signs | 91 |
++| Boosted trees on the same signs | 101 |
++| **Signs with learned points (frozen)** | **107** |
++
++- Round 2's network inside the whole of Secant: 57 right against round 7's 69. It accuses fewer quiet stretches, 56 of 115 against 92.
++
++## Leaving out one whole system at a time (whole Secant)
++
++| System left out | Outages | Round 6 | Frozen | Repaired |
++|---|--:|--:|--:|--:|
++| TeaStore | 41 | 11 | 33 | 37 |
++| PetShop | 68 | 25 | 34 | 33 |
++| Social Network | 9 | 1 | 2 | 2 |
++| Hotel Reservation | 200 | 87 | 103 | 86 |
++| Train Ticket (DejaVu D) | 156 | 43 | 68 | 68 |
++| **Together** | **474** | **167** | **240** | **226** |
++
++- Quiet stretches accused: 41 of 108 by all three.
++- TeaStore, sure and wrong: 12, then 5, then 2.
++- **A caution:** I chose the signs while looking at these systems, so these figures flatter them. The sealed test shows by how much: the gain there is smaller.
++- The repair gives back what was won on Hotel Reservation.
++
++## The repair, and what it was judged by
++
++Chosen on the older cases and on left-out systems only, never on the three opened ones:
++
++- **Missing readings blame nobody.** The frozen version counted readings that stop as a sign. With gaps in the data it accused whoever had the gap.
++- **Small swings are no lead.** Where nothing moves more than usual, the biggest swing is only noise.
++- **Where log lines say something new, Secant's own order counts about three times as much.** The points read numbers; Secant reads the lines.
++
++| Our own cases | Of | Round 7 | Frozen | Repaired |
++|---|--:|--:|--:|--:|
++| Older cases, known kinds | 1,008 | 981 | 949 | 982 |
++| Older cases, other kinds | 910 | 684 | 643 | 679 |
++| Healthy systems left alone | 434 | 426 | 426 | 426 |
++| Messy and damaged cases | 1,269 | 1,136 | 1,070 | 1,138 |
++| ... of these: missing data | 173 | 123 | 83 | 114 |
++| ... of these: contradictory data | 40 | 30 | 0 | 30 |
++| ... of these: several faults at once | 54 | 36 | 45 | 45 |
++| My 240 recordings, outages | 192 | 128 | 135 | 135 |
++
++- All of Secant's tests pass, with 13 new ones.
++- **The standing guard still says no**, because it allows no loss at all: 679 against 684 among the other kinds.
++- The 9 lost cases with missing data are one outage in nine forms.
++
++## What is still weak
++
++- **When to name nobody.** Round 7 and this version accuse 92 of 115 quiet stretches at the bank and 29 of 41 on TeaStore. This is now the largest fault on real systems, larger than the order.
++- **Machines and databases side by side**, without requests or log lines, as at the internet provider: 16 of 188 at best.
++- **IBM's shop:** none of 10, and the right service is hardly ever among the first three. Its faults are feature switches and cut connections that move few readings.
++
++## Files
++
++- `../WHY_REAL_FAILS.md`: why the real outages were missed, case by case.
++- `SPLIT3.md`: the split and the rule, written first. `frozen_commit.txt`: what was frozen, and when.
++- `verdict.txt`, `verdict_repaired.txt`, `verdict_network.txt`; `gate.txt`, `gate_repaired.txt`; `converted_*.txt` with checksums; the scripts and every answer as JSON.
++- `../secant-round3-real-signs.zip`: the repaired version as patches on round 7.
++
++## Data and licences
++
++- DejaVu A, B and D: Zenodo 6955909, CC BY 4.0. ITBench-Lite: IBM Research, Apache 2.0. Hotel Reservation: Zenodo 15589018, CC BY 4.0.
++- Not used: collections with a non-commercial licence or none stated (NURSE, AIOpsLab's, Eadro, AIOps 2025, OpenRCA), and AnoMod's Train Ticket, where nearly every fault hits one service.
++- **Changed in the converters before the system in question gave any answer:** the bank's "rr" is the share of requests that got a reply, not their number; quiet stretches are taken only where something was recorded; IBM's request counters, refreshed every second reading, are smoothed over two.
++- **Not quite as the split says:** IBM's converter was finished after the first answers on the internet provider were in. None on IBM's shop had been seen.
+diff --git a/SECANT_RESEARCH/real_systems/build5.py b/SECANT_RESEARCH/real_systems/build5.py
+index da5e489..792abab 100644
+--- a/SECANT_RESEARCH/real_systems/build5.py
++++ b/SECANT_RESEARCH/real_systems/build5.py
+@@ -50,7 +50,14 @@ def _one(job):
+     return [x for x in rows if len(x["nodes"]) > 1 and (x["y"].any() or x["healthy"])]
+ def main():
+     H = Path.home() / "data"; OUT.mkdir(exist_ok=True)
+-    where = dict(petshop=[(f, "petshop") for f in sorted((H / "r3/petall").iterdir())], social=[(f, "social") for f in sorted((H / "final2/real").glob("social*"))], teastore=[(f, "teastore") for f in sorted((H / "final/teastore").iterdir()) if f.is_dir()],
++    import importlib; K = Path.home() / "work/r7code/SECANT_RESEARCH"; sys.path[:0] = [str(K / "breaking_kit"), str(K / "benchmarking")]
++    def older():
++        import guard, third_test as tt; got = {}
++        for name, (first, last, new, studied) in guard.TESTS.items():
++            tt.TEST.update(first=first, last=last, new=new, studied=studied, alert=True)
++            for f in tt.recordings(): got[f] = (f, "older")
++        return list(got.values())
++    where = dict(older=older(), petshop=[(f, "petshop") for f in sorted((H / "r3/petall").iterdir())], social=[(f, "social") for f in sorted((H / "final2/real").glob("social*"))], teastore=[(f, "teastore") for f in sorted((H / "final/teastore").iterdir()) if f.is_dir()],
+                  rcaeval=[(f, "rcaeval") for f in sorted((H / "cache").glob("rcaeval*.pkl"))], live2=[(f, "live2") for f in sorted((H / "final2/live").iterdir()) if f.is_dir()], oldfinal=[(f, "oldfinal") for f in sorted((H / "final/live").iterdir()) if f.is_dir()],
+                  own=[(f, "own") for f in sorted((H / "cache").glob("*.pkl")) if f.name.startswith(("drawn", "kit"))], practice2=[(f, "practice2") for f in sorted((H / "practice2").iterdir()) if (f / "truth.json").exists()], dejavud=[(f, "dejavud") for f in sorted((H / "r3/dejavud").glob("*"))], hotel=[(f, "hotel") for f in sorted((H / "r3/hotel").glob("*"))], anomodtt=[(f, "anomodtt") for f in sorted((H / "r3/anomodtt").glob("*"))])
+     with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as pool:
+diff --git a/SECANT_RESEARCH/real_systems/exper6.py b/SECANT_RESEARCH/real_systems/exper6.py
+new file mode 100644
+index 0000000..abc8f0f
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/exper6.py
+@@ -0,0 +1,38 @@
++"""After the frozen version lost on the older cases: which repair keeps the gain on left-out real systems and loses nothing on the older cases? The older cases and the opened test systems are never learned from.
++Learning as in final_fit5 (own counts 2, floor .005, pull .01), one system left out each time."""
++import os
++os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
++import sys, multiprocessing as mp
++from concurrent.futures import ProcessPoolExecutor
++import numpy as np
++import gate5
++from gate5 import HAND, NAMES, table
++from learn5 import fam
++LINES = NAMES.index("new trouble in its lines"); NEWS = NAMES.index("its lines tell something new")
++def prepare(t, how):
++    x = t["x"].copy(); p = np.log(np.maximum(t["p"], .005)); said = x[:, NEWS if "news" in how else LINES].max() > 0; x[:, NEWS] = 0
++    if "nostop" in how: x[:, NAMES.index("its readings stopped")] = 0
++    cols = [p, p * said if "lines" in how else p * 0, x]
++    return np.column_stack(cols)
++def fit(rows, how, pull=.01, own=2, steps=250):
++    rows = [t for t in rows if not t["h"] and t["y"].any() and t["names"]]; n = {}
++    for t in rows: n[fam(t["sys"]), t["copy"]] = n.get((fam(t["sys"]), t["copy"]), 0) + 1
++    X = np.concatenate([prepare(t, how) for t in rows]); y = np.concatenate([t["y"] for t in rows]); L = np.array([len(t["y"]) for t in rows]); st = np.r_[0, np.cumsum(L)]; of = np.repeat(np.arange(len(rows)), L)
++    W = np.array([(1 if t["copy"] == "whol" else .5) * (own if fam(t["sys"]) == "own" else 1) / n[fam(t["sys"]), t["copy"]] for t in rows]); W /= W.sum()
++    c = np.r_[1.0, 0.3, [HAND[k] for k in NAMES]]; w = c.copy(); m = q = np.zeros_like(w)
++    for i in range(1, steps + 1):
++        z = X @ w; e = np.exp(z - np.maximum.reduceat(z, st[:-1])[of]); p = e / np.add.reduceat(e, st[:-1])[of]; r = np.add.reduceat(p * y, st[:-1])[of]
++        g = X.T @ ((p - p * y / np.maximum(r, 1e-12)) * W[of]) + pull * (w - c); m = .9 * m + .1 * g; q = .99 * q + .01 * g * g
++        w = np.maximum(w - .04 * (m / (1 - .9 ** i)) / (np.sqrt(q / (1 - .99 ** i)) + 1e-8), 0)
++    return w
++def job(j):
++    s, how = j; w = fit([t for t in ROWS if fam(t["sys"]) not in (fam(s), "old") and t["sys"] != "own2"], how); o = {}
++    for t in ROWS:
++        if t["sys"] == s and not t["h"] and t["y"].any():
++            k = o.setdefault(t["copy"], [0, 0, 0, 0]); a, b = bool(t["y"][int(np.argmax(t["p"]))]), bool(t["y"][int(np.argmax(prepare(t, how) @ w))]); k[0] += a; k[1] += b; k[2] += b and not a; k[3] += a and not b
++    return o, w
++if __name__ == "__main__":
++    ROWS = table(); S = ["Hot", "Pet", "Soc", "Tea", "TkD", "own2", "old"]; H = sys.argv[1:] or ["", "nostop", "lines", "nostop lines"]
++    with ProcessPoolExecutor(4, mp_context=mp.get_context("fork")) as ex: got = dict(zip([(s, h) for h in H for s in S], ex.map(job, [(s, h) for h in H for s in S])))
++    for h in H:
++        print(f"{h or 'bars only':14}", "  ".join(f"{s} {got[s, h][0]['whol'][0]}->{got[s, h][0]['whol'][1]} (+{got[s, h][0]['whol'][2]} -{got[s, h][0]['whol'][3]}) thin {got[s, h][0]['thin'][0]}->{got[s, h][0]['thin'][1]}" for s in S), "| belief", got["old", h][1][:2].round(2), flush=True)
+diff --git a/SECANT_RESEARCH/real_systems/final_fit5.py b/SECANT_RESEARCH/real_systems/final_fit5.py
+deleted file mode 100644
+index 7b32367..0000000
+--- a/SECANT_RESEARCH/real_systems/final_fit5.py
++++ /dev/null
+@@ -1,10 +0,0 @@
+-"""The chosen way: cap 1.5, our own recordings count as two systems, floor .005, pull .01. Writes the points for the engine, and those with one system left out. Round 2's 240 recordings (own2) are never learned from."""
+-import json, numpy as np, learn5b as B
+-from pathlib import Path
+-from learn5b import *
+-if __name__ == "__main__":
+-    B.ROWS = table(); out = Path.home() / "data/r3/points"; out.mkdir(exist_ok=True)
+-    for s in ("Hot", "Pet", "Soc", "Tea", "TkD", "own2"):
+-        r, w = B.job((s, 2, .005, .01)); d = {k: round(float(v), 3) for k, v in zip(NAMES, w[1:])}
+-        (out / ("all.json" if s == "own2" else f"without_{s}.json")).write_text(json.dumps(dict(belief=round(float(w[0]), 3), points={k: v for k, v in d.items() if v >= .02}), indent=1)); print(s, r)
+-    print((out / "all.json").read_text())
+diff --git a/SECANT_RESEARCH/real_systems/final_fit6.py b/SECANT_RESEARCH/real_systems/final_fit6.py
+new file mode 100644
+index 0000000..af774d8
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/final_fit6.py
+@@ -0,0 +1,10 @@
++"""The repaired points: small swings no longer count as a lead, a reading that stopped says nothing by itself, and the learned signs count more where the lines tell of new trouble. Writes them for the engine, and with one system left out."""
++import json, exper6 as X
++from pathlib import Path
++from gate5 import NAMES, table
++if __name__ == "__main__":
++    X.ROWS = table(); out = Path.home() / "data/r3/points6"; out.mkdir(exist_ok=True); how = "nostop lines"
++    for s in ("Hot", "Pet", "Soc", "Tea", "TkD", "old"):
++        r, w = X.job((s, how)); d = {k: round(float(v), 3) for k, v in zip(NAMES, w[2:])}; d.pop("its readings stopped"); print(s, r)
++        (out / ("all.json" if s == "old" else f"without_{s}.json")).write_text(json.dumps({"belief": round(float(w[0]), 3), "belief with news in the lines": round(float(w[1]), 3), "points": {k: v for k, v in d.items() if v >= .02}}, indent=1))
++    print((out / "all.json").read_text())
+diff --git a/SECANT_RESEARCH/real_systems/gate5.py b/SECANT_RESEARCH/real_systems/gate5.py
+index d6be45f..45efd1d 100644
+--- a/SECANT_RESEARCH/real_systems/gate5.py
++++ b/SECANT_RESEARCH/real_systems/gate5.py
+@@ -6,11 +6,11 @@ import numpy as np, loso
+ from stack import belief
+ from secant_court import points as PT
+ loso.T3 = Path.home() / "data/tables5"
+-NAMES = ("its readings stopped", "memory and load both fell", "memory stepped", "reached less by its askers", "first missing", "first missing below a failing asker", "only its container, busy or held", "held back", "restarts", "processor", "own readings", "typical delay", "tail delay", "added seconds", "own time", "errors", "requests fail", "fails with nobody below failing", "new trouble in its lines", "load fell against the rest", "strongest of all signs", "how many signs lead")
+-HAND = dict(zip(NAMES, (3.0, 4.0, 1.0, .5, 1.0, 1.5, .8, .5, .5, .7, .3, .4, .4, .4, .7, .4, .3, 1.5, .4, .3, .7, 1.0)))  # as set by hand, and what learning starts from
++NAMES = ("its readings stopped", "memory and load both fell", "memory stepped", "reached less by its askers", "first missing", "first missing below a failing asker", "only its container, busy or held", "held back", "restarts", "processor", "own readings", "typical delay", "tail delay", "added seconds", "own time", "errors", "requests fail", "fails with nobody below failing", "new trouble in its lines", "load fell against the rest", "strongest of all signs", "how many signs lead", "its lines tell something new")
++HAND = dict(zip(NAMES, (3.0, 4.0, 1.0, .5, 1.0, 1.5, .8, .5, .5, .7, .3, .4, .4, .4, .7, .4, .3, 1.5, .4, .3, .7, 1.0, 0.0)))  # as set by hand, and what learning starts from
+ OPEN = [NAMES.index(n) for n in ('held back', 'only its container, busy or held', 'restarts')]
+-ALL = ("hotel", "petshop", "social", "teastore", "dejavud", "rcaeval", "live2", "oldfinal", "practice2")
+-SHORT = {"Hotel": "Hot", "PetShop": "Pet", "Social Network": "Soc", "TeaStore": "Tea", "Ticket DejaVu": "TkD", "Online Boutique": "OB*", "Sock Shop": "SS*", "Train Ticket": "TT*", "live2": "own2", "oldfinal": "own1", "practice2": "ownp"}
++ALL = ("older", "hotel", "petshop", "social", "teastore", "dejavud", "rcaeval", "live2", "oldfinal", "practice2")
++SHORT = {"older": "old", "Hotel": "Hot", "PetShop": "Pet", "Social Network": "Soc", "TeaStore": "Tea", "Ticket DejaVu": "TkD", "Online Boutique": "OB*", "Sock Shop": "SS*", "Train Ticket": "TT*", "live2": "own2", "oldfinal": "own1", "practice2": "ownp"}
+ REAL = ("Hot", "Pet", "Soc", "Tea", "TkD")
+ def capped(x):
+     x = x.copy(); x[:, OPEN] = np.minimum(x[:, OPEN], 1.5); return x
+diff --git a/SECANT_RESEARCH/real_systems/learn5b.py b/SECANT_RESEARCH/real_systems/learn5b.py
+deleted file mode 100644
+index 81791b5..0000000
+--- a/SECANT_RESEARCH/real_systems/learn5b.py
++++ /dev/null
+@@ -1,28 +0,0 @@
+-"""How much our own recordings should weigh. live2 is never learned from here; the real systems are left out one by one. python learn5b.py"""
+-import learn5 as L, numpy as np, sys
+-from learn5 import *
+-def fit(rows, pull, floor, w0, a0, ownw, steps=250):
+-    k = {t["name"]: 0 for t in rows}
+-    return None
+-def job(j):
+-    s, ownw, floor, pull = j
+-    keep = [t for t in ROWS if t["sys"] != "own2" and (fam(t["sys"]) != fam(s) or s == "own2")]
+-    # own counts as `ownw` systems: repeat its family weight through a scaled copy count
+-    rows = [t for t in keep if not t["h"] and t["y"].any()]; n = {}
+-    for t in rows: n[fam(t["sys"]), t["copy"]] = n.get((fam(t["sys"]), t["copy"]), 0) + 1
+-    X = np.concatenate([np.c_[np.log(np.maximum(t["p"], floor)), t["x"]] for t in rows]); y = np.concatenate([t["y"] for t in rows]); l = np.array([len(t["y"]) for t in rows]); st = np.r_[0, np.cumsum(l)]; of = np.repeat(np.arange(len(rows)), l)
+-    W = np.array([(1 if t["copy"] == "whol" else .5) * (ownw if fam(t["sys"]) == "own" else 1) / n[fam(t["sys"]), t["copy"]] for t in rows]); W /= W.sum(); c = np.r_[1.0, [HAND[k] for k in NAMES]]; w = c.copy(); m = q = np.zeros_like(w)
+-    for i in range(1, 251):
+-        z = X @ w; e = np.exp(z - np.maximum.reduceat(z, st[:-1])[of]); p = e / np.add.reduceat(e, st[:-1])[of]; r = np.add.reduceat(p * y, st[:-1])[of]
+-        g = X.T @ ((p - p * y / np.maximum(r, 1e-12)) * W[of]) + pull * (w - c); m = .9 * m + .1 * g; q = .99 * q + .01 * g * g
+-        w = np.maximum(w - .04 * (m / (1 - .9 ** i)) / (np.sqrt(q / (1 - .99 ** i)) + 1e-8), 0)
+-    return run([t for t in ROWS if t["sys"] == s], dict(zip(NAMES, w[1:])), w[0], floor), w
+-if __name__ == "__main__":
+-    ROWS = table(); S = [s for s in SHORT.values() if any(t["sys"] == s for t in ROWS) and s not in ("own1", "ownp")]; show("Secant's own order", run([t for t in ROWS if t["sys"] in S], None))
+-    K = [(o, f, .01) for o in (1, 3, 6) for f in (.02, .005, .001)]; J = [(s, *k) for k in K for s in S]
+-    with ProcessPoolExecutor(4, mp_context=mp.get_context("fork")) as ex: got = dict(zip(J, ex.map(job, J)))
+-    for k in K:
+-        o = {}
+-        for s in S: o |= got[(s, *k)][0]
+-        show(f"own counts {k[0]}, floor {k[1]}", o)
+-    if "--w" in sys.argv: print({k: round(float(v), 2) for k, v in zip(["belief", *NAMES], got[("own2", 3, .005, .01)][1])})
+diff --git a/SECANT_RESEARCH/real_systems/left_out.txt b/SECANT_RESEARCH/real_systems/left_out.txt
+index 3fbec2f..b645b18 100644
+--- a/SECANT_RESEARCH/real_systems/left_out.txt
++++ b/SECANT_RESEARCH/real_systems/left_out.txt
+@@ -1,6 +1,6 @@
+-Tea 41 11->33 won 22 lost 0 p 0.00000 quiet accused 29->29 of 41, sure and wrong 12->5
+-Pet 68 25->34 won 9 lost 0 p 0.00391 quiet accused 7->7 of 52, sure and wrong 0->0
++Tea 41 11->37 won 26 lost 0 p 0.00000 quiet accused 29->29 of 41, sure and wrong 12->2
++Pet 68 25->33 won 8 lost 0 p 0.00781 quiet accused 7->7 of 52, sure and wrong 0->0
+ Soc 9 1->2 won 1 lost 0 p 1.00000 quiet accused 1->1 of 1, sure and wrong 0->0
+-Hot 200 87->103 won 27 lost 11 p 0.01385 quiet accused 4->4 of 10, sure and wrong 2->1
++Hot 200 87->86 won 9 lost 10 p 1.00000 quiet accused 4->4 of 10, sure and wrong 2->1
+ TkD 156 43->68 won 27 lost 2 p 0.00000 quiet accused 0->0 of 4, sure and wrong 0->0
+-ALL [167, 240, 86, 13, 41, 41] p 2.288987396986294e-14
++ALL [167, 226, 71, 12, 41, 41] p 2.394644905698785e-11
+diff --git a/secant_court/points.json b/secant_court/points.json
+index b9c128c..9aadb87 100644
+--- a/secant_court/points.json
++++ b/secant_court/points.json
+@@ -1,22 +1,22 @@
+ {
+- "belief": 0.466,
++ "belief": 0.443,
++ "belief with news in the lines": 1.0,
+  "points": {
+-  "its readings stopped": 2.245,
+-  "memory and load both fell": 4.099,
+-  "memory stepped": 1.805,
+-  "reached less by its askers": 1.357,
+-  "first missing": 0.555,
+-  "first missing below a failing asker": 1.101,
+-  "only its container, busy or held": 0.74,
+-  "held back": 2.082,
+-  "restarts": 0.553,
+-  "processor": 0.604,
+-  "typical delay": 0.741,
+-  "tail delay": 0.716,
+-  "errors": 0.955,
+-  "fails with nobody below failing": 0.655,
+-  "new trouble in its lines": 0.028,
+-  "strongest of all signs": 1.551,
+-  "how many signs lead": 0.688
++  "memory and load both fell": 4.046,
++  "memory stepped": 2.035,
++  "reached less by its askers": 1.546,
++  "first missing": 0.522,
++  "first missing below a failing asker": 1.141,
++  "only its container, busy or held": 0.689,
++  "held back": 1.998,
++  "restarts": 0.545,
++  "processor": 1.258,
++  "typical delay": 0.852,
++  "tail delay": 0.789,
++  "errors": 0.765,
++  "fails with nobody below failing": 0.604,
++  "new trouble in its lines": 0.176,
++  "strongest of all signs": 1.391,
++  "how many signs lead": 0.605
+  }
+-}
+\ No newline at end of file
++}
+diff --git a/secant_court/points.py b/secant_court/points.py
+index 210b883..28907f3 100644
+--- a/secant_court/points.py
++++ b/secant_court/points.py
+@@ -25,10 +25,12 @@ KINDS = (("held", ("throttl", "steal", "quota", "cfs")), ("again", ("restart", "
+          ("tail", ("latency-9", "latency-99", "p90", "p95", "p99")), ("wait", ("latency", "duration", "response", "-time", "wait", "delay", "lag", "seconds")), ("cpu", ("cpu",)), ("mem", ("mem", "heap", "rss")),
+          ("load", ("workload", "load", "request", "throughput", "traffic", "rps", "qps", "count")), ("own", ("disk", "socket", "net", "pool", "connection", "session", "queue", "thread", "handle", "fd", "io")))
+ _LEARNED = json.loads((Path(__file__).parent / "points.json").read_text(encoding="utf-8"))
+-BELIEF, POINTS = _LEARNED["belief"], _LEARNED["points"]  # what the learned signs believe, and every sign here, count this much
++BELIEF, WORDS, POINTS = _LEARNED["belief"], _LEARNED["belief with news in the lines"], _LEARNED["points"]  # what the learned signs believe, and every sign here, count this much
+ FLOOR = 0.005  # nobody is ruled out by the learned signs alone
+ OPEN = 1.5  # a sign without a measure for "much" stops counting here
+ TOP = log1p(300)
++LOUD = 5  # a service that writes this many times as many lines as before is saying something, whatever the lines say
++MOVED = log1p(3)  # three usual swings: less is what quiet services do too
+ 
+ 
+ def on() -> bool:
+@@ -68,9 +70,6 @@ def count(times: list[float], series: dict[str, list], since: float, spans: list
+         if n not in at or k is None:
+             continue
+         i, b, a = at[n], [v for v, x in zip(values, late) if v is not None and not x], [v for v, x in zip(values, late) if v is not None and x]
+-        if len(b) >= 5:
+-            raw["columns"][i] += 1
+-            raw["stopped"][i] += not a
+         has_load[i] |= k == "load"
+         has_delay[i] |= k in ("wait", "tail")
+         if len(b) < 2 or not a:
+@@ -86,27 +85,30 @@ def count(times: list[float], series: dict[str, list], since: float, spans: list
+     asked = _requests(spans, since, at)
+     if lines := list(lines):
+         first, last = min(x[0] for x in lines), max(x[0] for x in lines)
+-        trouble = np.zeros((size, 2))
++        trouble, written = np.zeros((size, 2)), np.zeros((size, 2))
+         for t, n, level, text, k in lines:
++            if n in at:
++                written[at[n], int(t >= since)] += k
+             if n in at and reports_trouble(level, text):
+                 trouble[at[n], int(t >= since)] += k
+-        per = trouble / np.array([max(since - first, 1.0), max(last - since, 1.0)])
++        length = np.array([max(since - first, 1.0), max(last - since, 1.0)])
++        per, all_ = trouble / length, written / length
++        raw["louder"] = ((written[:, 1] >= 20) & (all_[:, 1] > LOUD * all_[:, 0])).astype(float) * (written[:, 0].sum() > 0)
+         raw["trouble"], raw["trouble more"] = np.clip(np.log((per[:, 1] + 0.02) / (per[:, 0] + 0.02)), 0, 6), np.maximum(per[:, 1] - per[:, 0], 0)
+     up = lambda k: np.minimum(np.log1p(np.maximum(raw[k], 0)), TOP)
+-    share = lambda v: v / v.max() if v.max() > 0 else v * 0
++    share = lambda v, bar=0.0: v / max(v.max(), bar) if v.max() > 0 else v * 0  # of the largest, but where nothing moved more than usual the largest is only noise
+     fell = np.where(has_load, np.where(raw["load before"] > 0, np.clip(np.log((raw["load before"] + 0.5) / (raw["load after"] + 0.5)), -3, 5), 0), np.clip(asked["rate fell"], -3, 5))
+     known = has_load | asked["asked before"]
+     rest = np.where(known, np.clip(fell - (np.median(fell[known]) if known.any() else 0), -5, 5), 0)
+     hidden = ~asked["seen"] & ~has_load & ~has_delay & (bool(spans) or has_load.any())
+     use = np.maximum.reduce([up("cpu+"), up("held+"), up("own+"), up("mem+")])
+     strong = [np.maximum(up("wait+"), up("tail+")), up("err+"), raw["fell"] * 2, np.maximum(rest, 0), use, np.minimum(np.log1p(asked["own time"]), TOP), np.maximum(asked["first failing"], 0) * 5, raw["trouble"]]
+-    leads = sum(((v >= v.max() - 1e-9) & (v.max() > 0.7)).astype(float) for v in strong) / 4
+-    stopped = raw["stopped"] / np.maximum(raw["columns"], 1) * (raw["stopped"].sum() < 0.6 * max(raw["columns"].sum(), 1))  # where nearly all stop, the recording ended, not a service
+-    found = {"its readings stopped": np.where(stopped > 0.5, stopped, 0.0), "memory and load both fell": np.minimum(np.clip(raw["fell"], 0, 2), np.clip(np.maximum(rest, asked["reached less"]), 0, 2)), "memory stepped": share(np.maximum(raw["mem+"], raw["mem-"])), "reached less by its askers": asked["reached less"],
+-             "first missing": share(asked["missing"]), "first missing below a failing asker": np.clip(asked["missing"], 0, 1), "only its container, busy or held": hidden * np.minimum(np.maximum(up("cpu+"), up("held+")), OPEN), "held back": np.minimum(up("held+"), OPEN), "restarts": np.minimum(up("again+"), OPEN),
+-             "processor": share(up("cpu+")), "typical delay": share(up("wait+")), "tail delay": share(up("tail+")), "errors": share(up("err+")),
++    leads = sum(((v >= v.max() - 1e-9) & (v.max() > MOVED)).astype(float) for v in strong) / 4
++    found = {"memory and load both fell": np.minimum(np.clip(raw["fell"], 0, 2), np.clip(np.maximum(rest, asked["reached less"]), 0, 2)), "memory stepped": share(np.maximum(raw["mem+"], raw["mem-"]), 3.0), "reached less by its askers": asked["reached less"],
++             "first missing": share(asked["missing"], 0.05), "first missing below a failing asker": np.clip(asked["missing"], 0, 1), "only its container, busy or held": hidden * np.minimum(np.maximum(up("cpu+"), up("held+")), OPEN), "held back": np.minimum(up("held+"), OPEN), "restarts": np.minimum(up("again+"), OPEN),
++             "processor": share(up("cpu+"), MOVED), "typical delay": share(up("wait+"), MOVED), "tail delay": share(up("tail+"), MOVED), "errors": share(up("err+"), MOVED),
+              "fails with nobody below failing": np.clip(asked["first failing"], 0, 1), "new trouble in its lines": share(raw["trouble more"]),
+-             "strongest of all signs": share(np.maximum.reduce(strong)), "how many signs lead": leads}
++             "strongest of all signs": share(np.maximum.reduce(strong), MOVED), "how many signs lead": leads, "its lines tell something new": np.maximum(raw["trouble more"] > 0, raw["louder"])}
+     return {k: np.nan_to_num(np.asarray(v, float)) for k, v in found.items()}
+ 
+ 
+@@ -184,7 +186,8 @@ def regard(ranked: list, telemetry, since: float, spans: list, lines: Iterable[t
+         return ranked
+     belief = {r.node: r.belief if ranked[0].belief is not None else 0.5 ** (i + 1) for i, r in enumerate(ranked)}
+     signs = count(times, series, since, spans, lines, nodes)
+-    total = BELIEF * np.log([max(belief.get(n) or 0.0, FLOOR) for n in nodes]) + sum(p * signs[k] for k, p in POINTS.items())
++    words = WORDS if signs["its lines tell something new"].any() else 0.0  # the learned signs read the lines, the signs here read numbers: where the lines tell something new, the learned signs count more
++    total = (BELIEF + words) * np.log([max(belief.get(n) or 0.0, FLOOR) for n in nodes]) + sum(p * signs[k] for k, p in POINTS.items())
+     first = nodes[int(np.argmax(total))]
+     if first == ranked[0].node:
+         return ranked
+diff --git a/tests/test_points.py b/tests/test_points.py
+index 52783a6..9fb1d8e 100644
+--- a/tests/test_points.py
++++ b/tests/test_points.py
+@@ -86,3 +86,23 @@ def test_the_points_can_be_switched_off(monkeypatch):
+     assert not points.on()
+     monkeypatch.delenv("SECANT_POINTS")
+     assert points.on()
++
++
++def test_small_swings_are_no_lead_and_gaps_are_no_sign():
++    """Where nothing moved more than usual, the largest swing is only noise; and readings that are missing blame nobody by themselves."""
++    t, spans = _system()
++    found = points.count(t.times, t.series, SINCE, spans, [], list(NODES))
++    assert max(found["processor"]) < 0.8 and max(found["typical delay"]) < 0.8 and max(found["how many signs lead"]) == 0
++    t = Telemetry(t.times, {k: [None if k.startswith("ads_") and x >= SINCE else v for v, x in zip(vs, t.times)] for k, vs in t.series.items()})
++    ranked = _ranked("stock", "web", "cart", "ads")
++    assert points.regard(ranked, t, SINCE, spans, [], unread) is ranked
++
++
++def test_where_the_lines_say_something_new_the_order_before_counts_more():
++    t, spans = _system("stock", "gone")
++    r = _ranked("ads", "web", "cart", "stock")
++    flood = [(SINCE - 200 + 10 * i, "ads", "INFO", "one more item was put on the shelf", 1) for i in range(20)] + [(SINCE + i, "ads", "INFO", "one more item was put on the shelf", 1) for i in range(280)]
++    told = points.count(t.times, t.series, SINCE, spans, flood, list(NODES))["its lines tell something new"]
++    assert list(told) == [0, 0, 0, 1]
++    share = lambda lines: {x.node: x.belief for x in points.regard(r, t, SINCE, spans, lines, unread)}["ads"]
++    assert share(flood) > share([])
+-- 
+2.43.0
+

@@ -1,0 +1,7 @@
+Störung vom 2026-05-04, alle Zeiten UTC.
+09:12Z MIG-42: Schemaänderung; `customer_tier` in `customer_profile` in `tier_v2` umbenannt.
+09:16Z REL-41: Cache-Release, laut Änderungsnotiz ohne Schema- oder Abfrageänderung.
+09:20Z Bericht `customer_summary` enthält 82 statt 100 Kunden; 18 Profile haben weiterhin nur `customer_tier`.
+09:23Z Protokoll: „tier_v2 fehlt; Datensatz ausgelassen“.
+09:31Z Unabhängiges Ledger für den 04.05.2026: 100 Kunden.
+09:36Z Replay auf Kopie mit altem Feld-Mapping: 100 Kunden. Replay ohne REL-41, aber mit MIG-42: 82 Kunden.

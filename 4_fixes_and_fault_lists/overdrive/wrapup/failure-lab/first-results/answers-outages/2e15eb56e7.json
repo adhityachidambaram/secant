@@ -1,0 +1,149 @@
+{
+ "id": "2e15eb56e7",
+ "family": "A",
+ "kind": "certificate_expired",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "orders",
+   "kind": "certificate_expired",
+   "why": "The certificate that orders shows ran out.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "orders"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "gateway"
+ ],
+ "causal_graph": [
+  {
+   "cause": "orders",
+   "effect": "gateway"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "identity"
+  },
+  {
+   "asker": "gateway",
+   "asked": "invoices"
+  },
+  {
+   "asker": "gateway",
+   "asked": "orders"
+  },
+  {
+   "asker": "gateway",
+   "asked": "accounts"
+  },
+  {
+   "asker": "invoices",
+   "asked": "invoices-pg"
+  },
+  {
+   "asker": "invoices",
+   "asked": "dispatch"
+  },
+  {
+   "asker": "invoices",
+   "asked": "dispatch-db"
+  },
+  {
+   "asker": "orders",
+   "asked": "messages"
+  },
+  {
+   "asker": "orders",
+   "asked": "shipping"
+  },
+  {
+   "asker": "orders",
+   "asked": "smsroute"
+  },
+  {
+   "asker": "orders",
+   "asked": "identity"
+  },
+  {
+   "asker": "accounts",
+   "asked": "accounts-db"
+  },
+  {
+   "asker": "accounts",
+   "asked": "quotes"
+  },
+  {
+   "asker": "quotes",
+   "asked": "cache"
+  },
+  {
+   "asker": "quotes",
+   "asked": "quotes-records"
+  },
+  {
+   "asker": "quotes",
+   "asked": "shipping"
+  },
+  {
+   "asker": "shipping",
+   "asked": "messages"
+  },
+  {
+   "asker": "shipping",
+   "asked": "dispatch"
+  },
+  {
+   "asker": "shipping",
+   "asked": "queue"
+  },
+  {
+   "asker": "messages",
+   "asked": "dispatch"
+  },
+  {
+   "asker": "dispatch",
+   "asked": "dispatch-db"
+  },
+  {
+   "asker": "tariffs-worker",
+   "asked": "invoices-pg"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-20T08:49:20.000Z",
+ "alert_at": "2026-12-20T08:50:20.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "orders": [
+   "132 new warning or error lines of its own",
+   "132 new lines of others name it",
+   "its workload moved",
+   "its cpu moved",
+   "its connection moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "certificate_expired",
+   "node": "orders",
+   "edges": "{('*', 'orders'): (0.97, 'fast', 'x509: certificate has expired or is not yet valid')}",
+   "traffic": "1.0",
+   "gauges": "{('orders', 'cert_days_left'): ('set', -0.01)}",
+   "says": "[('orders', 'WARN', 'tls handshake error: remote error: bad certificate', 3, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name orders"
+}

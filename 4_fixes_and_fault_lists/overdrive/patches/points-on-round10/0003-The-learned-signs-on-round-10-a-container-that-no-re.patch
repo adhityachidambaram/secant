@@ -1,0 +1,167 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Tue, 29 Dec 2026 00:02:25 +0000
+Subject: [PATCH 3/3] The learned signs on round 10: a container that no
+ recorded request reaches is not put first, a sign that names one by itself
+ stays, and a service without readings is not outvoted; tests
+
+---
+ SECANT_RESEARCH/real_systems/build5.py | 10 +++-------
+ SECANT_RESEARCH/real_systems/exper6.py |  1 -
+ SECANT_RESEARCH/real_systems/gate5.py  |  3 +--
+ secant_court/points.py                 | 12 +++++++++---
+ secant_court/where.py                  |  6 +++---
+ tests/test_points.py                   |  9 +++++++++
+ 6 files changed, 25 insertions(+), 16 deletions(-)
+
+diff --git a/SECANT_RESEARCH/real_systems/build5.py b/SECANT_RESEARCH/real_systems/build5.py
+index 792abab4..90368785 100644
+--- a/SECANT_RESEARCH/real_systems/build5.py
++++ b/SECANT_RESEARCH/real_systems/build5.py
+@@ -1,19 +1,15 @@
+ """Tables of the few signs for every opened outage: python build3.py <source> ..."""
+ import os
+ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+-import importlib.util, hashlib, json, pickle, random, sys, warnings
++import hashlib, json, pickle, random, sys, warnings
+ from concurrent.futures import ProcessPoolExecutor
+-from dataclasses import replace
+ from pathlib import Path
+-import data
+ from build import calm, compact
+ from data import Outage
+ from features import thin, damage
+-from few import table3 as only3
+ from features import table
+ import numpy as np
+ from secant_court.telemetry import read
+-from secant_court.paths import Span
+ def table3(o):
+     """The few signs beside everything Secant and round 2's network read, and Secant's own belief is worked out from those later."""
+     nodes = sorted({c.rpartition("_")[0] for c in o.series} | {s.service for s in o.spans} | {x[1] for x in o.lines if x[1]})
+@@ -30,7 +26,7 @@ def table3(o):
+         if n in at: big[i], order[i] = t["x"][at[n]], at[n]
+     return a | dict(big=np.nan_to_num(big), order=order, known=t["known"], speaks=t["speaks"], rises=t["rises"])
+ OUT = Path.home() / "data/tables5"
+-import shutil; (Path.home() / "work/repo/secant_court/points.py").write_text((Path.home() / "work/r6code/secant_court/points.py").read_text()); from secant_court import points as PT; from gate5 import NAMES as SIGNS5; warnings.filterwarnings("ignore")
++(Path.home() / "work/repo/secant_court/points.py").write_text((Path.home() / "work/r6code/secant_court/points.py").read_text()); from secant_court import points as PT; from gate5 import NAMES as SIGNS5; warnings.filterwarnings("ignore")
+ def folder(f: Path, source: str) -> Outage:
+     """As data.recording, but with every node of the authors' service as right."""
+     from data import span
+@@ -50,7 +46,7 @@ def _one(job):
+     return [x for x in rows if len(x["nodes"]) > 1 and (x["y"].any() or x["healthy"])]
+ def main():
+     H = Path.home() / "data"; OUT.mkdir(exist_ok=True)
+-    import importlib; K = Path.home() / "work/r7code/SECANT_RESEARCH"; sys.path[:0] = [str(K / "breaking_kit"), str(K / "benchmarking")]
++    K = Path.home() / "work/r7code/SECANT_RESEARCH"; sys.path[:0] = [str(K / "breaking_kit"), str(K / "benchmarking")]
+     def older():
+         import guard, third_test as tt; got = {}
+         for name, (first, last, new, studied) in guard.TESTS.items():
+diff --git a/SECANT_RESEARCH/real_systems/exper6.py b/SECANT_RESEARCH/real_systems/exper6.py
+index abc8f0fb..ce70828b 100644
+--- a/SECANT_RESEARCH/real_systems/exper6.py
++++ b/SECANT_RESEARCH/real_systems/exper6.py
+@@ -5,7 +5,6 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+ import sys, multiprocessing as mp
+ from concurrent.futures import ProcessPoolExecutor
+ import numpy as np
+-import gate5
+ from gate5 import HAND, NAMES, table
+ from learn5 import fam
+ LINES = NAMES.index("new trouble in its lines"); NEWS = NAMES.index("its lines tell something new")
+diff --git a/SECANT_RESEARCH/real_systems/gate5.py b/SECANT_RESEARCH/real_systems/gate5.py
+index 45efd1d5..54ec7608 100644
+--- a/SECANT_RESEARCH/real_systems/gate5.py
++++ b/SECANT_RESEARCH/real_systems/gate5.py
+@@ -1,10 +1,9 @@
+ """The engine's own signs, Secant's own gate: how many right on every system, for a set of points. Nothing is fitted."""
+-import os, sys, pickle
++import os
+ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+ from pathlib import Path
+ import numpy as np, loso
+ from stack import belief
+-from secant_court import points as PT
+ loso.T3 = Path.home() / "data/tables5"
+ NAMES = ("its readings stopped", "memory and load both fell", "memory stepped", "reached less by its askers", "first missing", "first missing below a failing asker", "only its container, busy or held", "held back", "restarts", "processor", "own readings", "typical delay", "tail delay", "added seconds", "own time", "errors", "requests fail", "fails with nobody below failing", "new trouble in its lines", "load fell against the rest", "strongest of all signs", "how many signs lead", "its lines tell something new")
+ HAND = dict(zip(NAMES, (3.0, 4.0, 1.0, .5, 1.0, 1.5, .8, .5, .5, .7, .3, .4, .4, .4, .7, .4, .3, 1.5, .4, .3, .7, 1.0, 0.0)))  # as set by hand, and what learning starts from
+diff --git a/secant_court/points.py b/secant_court/points.py
+index 28907f3d..841a0920 100644
+--- a/secant_court/points.py
++++ b/secant_court/points.py
+@@ -175,8 +175,9 @@ def _requests(spans: list, since: float, at: dict[str, int]) -> dict[str, np.nda
+             "reached less": np.where((met[:, 0] >= 3) & (met[:, 1] >= 3), np.clip(np.log((before + 0.02) / (now + 0.02)), -4, 4), 0)}
+ 
+ 
+-def regard(ranked: list, telemetry, since: float, spans: list, lines: Iterable[tuple], unread) -> list:
+-    """The same readings, with another service first where the points clearly put one there; as they are where the points agree. `unread` makes the entry of a service that had none."""
++def regard(ranked: list, telemetry, since: float, spans: list, lines: Iterable[tuple], unread, tied=None) -> list:
++    """The same readings, with another service first where the points clearly put one there; as they are where the points agree. `unread` makes the entry of a service that had none.
++    `tied` says whether anything links a node to the trouble: where requests were recorded, a container that none of them reaches and no lines name (a nightly backup) is never put first."""
+     lines = list(lines)
+     series, times = (telemetry.series, telemetry.times) if telemetry else ({}, [])
+     if not ranked or not series:  # learned where there are readings: log lines and requests alone are left to the learned signs
+@@ -185,13 +186,18 @@ def regard(ranked: list, telemetry, since: float, spans: list, lines: Iterable[t
+     if len(nodes) < 2:
+         return ranked
+     belief = {r.node: r.belief if ranked[0].belief is not None else 0.5 ** (i + 1) for i, r in enumerate(ranked)}
++    if spans and ranked[0].node not in {c.rpartition("_")[0] for c in series}:  # the first one is known from requests or lines alone: beside services with readings it has fewer signs to show, which is no sign against it
++        return ranked
+     signs = count(times, series, since, spans, lines, nodes)
+     words = WORDS if signs["its lines tell something new"].any() else 0.0  # the learned signs read the lines, the signs here read numbers: where the lines tell something new, the learned signs count more
+     total = (BELIEF + words) * np.log([max(belief.get(n) or 0.0, FLOOR) for n in nodes]) + sum(p * signs[k] for k, p in POINTS.items())
++    if spans and tied:
++        asked = {x.service for x in spans}
++        total = np.where([n in asked or n == ranked[0].node or tied(n) for n in nodes], total, -np.inf)
+     first = nodes[int(np.argmax(total))]
+     if first == ranked[0].node:
+         return ranked
+-    e = np.exp(total - total.max())
++    e = np.exp(total - total.max())  # nothing is left for those that were ruled out
+     share = dict(zip(nodes, e / e.sum()))
+     known = {r.node: r for r in ranked}
+     head = known.get(first) or unread(first)
+diff --git a/secant_court/where.py b/secant_court/where.py
+index 19dc2b03..30f586d3 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -13,7 +13,7 @@ from . import points
+ from .paths import Path, asks_again, follow
+ from .said import Said, listen
+ from .taker import taker
+-from .telemetry import LEAD_SECONDS, Move, Reading, grows, rank, seconds, split_name
++from .telemetry import LEAD_SECONDS, Move, Reading, _tied, grows, rank, seconds, split_name
+ 
+ LISTED = 5
+ SPEAKS, DOUBLED = 0.5, log(2)  # a cause is named only where the learned signs give one service more than half, or one of its measures at least doubled
+@@ -32,8 +32,8 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     said, ways = _listen(case, started), follow(b.spans, started)
+     ranked = rank(b.telemetry, started, said, ways)
+     speaks_up = bool(ranked) and ((ranked[0].belief or 0) > SPEAKS or ranked[0].rise >= DOUBLED or bool(ranked[0].because))
+-    if points.on():  # whether anybody is named stays with the order before; the points may put another service first, never as a sure answer
+-        ranked = points.regard(ranked, b.telemetry, started, b.spans, _said_lines(case), lambda n: Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False))
++    if points.on() and not (ranked and ranked[0].because):  # a plain sign that puts one first by itself stays. Whether anybody is named stays with the order before; the points may put another service first, never as a sure answer
++        ranked = points.regard(ranked, b.telemetry, started, b.spans, _said_lines(case), lambda n: Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False), lambda n: _tied(n, said, ways))
+     grew = grows(b.telemetry, started) if b.telemetry else {}
+     learned = bool(ranked) and ranked[0].belief is not None
+     clear = learned and ranked[0].sure
+diff --git a/tests/test_points.py b/tests/test_points.py
+index 9fb1d8e6..cd4ef570 100644
+--- a/tests/test_points.py
++++ b/tests/test_points.py
+@@ -106,3 +106,12 @@ def test_where_the_lines_say_something_new_the_order_before_counts_more():
+     assert list(told) == [0, 0, 0, 1]
+     share = lambda lines: {x.node: x.belief for x in points.regard(r, t, SINCE, spans, lines, unread)}["ads"]
+     assert share(flood) > share([])
++
++
++def test_a_busy_container_that_no_request_reaches_is_not_put_first():
++    """Review W1 again: the points like a container that is busy and seen by nothing else. Where requests are recorded and nothing ties it to the trouble, it stays behind."""
++    t, spans = _system("stock", "replaced")
++    t.series["dump_cpu"] = [0.01 if at < SINCE else 9.0 for at in t.times]
++    free = points.regard(_ranked("web", "cart", "stock", "ads"), t, SINCE, spans, [], unread)
++    held = points.regard(_ranked("web", "cart", "stock", "ads"), t, SINCE, spans, [], unread, lambda n: False)
++    assert held[0].node == "stock" and {r.node for r in free} == {r.node for r in held} == {*NODES}
+-- 
+2.43.0
+

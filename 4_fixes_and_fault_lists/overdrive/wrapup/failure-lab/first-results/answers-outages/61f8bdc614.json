@@ -1,0 +1,176 @@
+{
+ "id": "61f8bdc614",
+ "family": "B",
+ "kind": "hidden_store_without_readings",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "exports-records",
+   "kind": "hidden_store_without_readings",
+   "why": "The store behind it is slow, but it sends no readings, traces or logs of its own: only its callers show it.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "exports-records"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "catalog",
+  "customs",
+  "exports",
+  "exports-records",
+  "gateway",
+  "tariffs"
+ ],
+ "causal_graph": [
+  {
+   "cause": "exports-records",
+   "effect": "catalog"
+  },
+  {
+   "cause": "exports-records",
+   "effect": "customs"
+  },
+  {
+   "cause": "exports-records",
+   "effect": "exports"
+  },
+  {
+   "cause": "exports-records",
+   "effect": "gateway"
+  },
+  {
+   "cause": "exports-records",
+   "effect": "tariffs"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "tokens"
+  },
+  {
+   "asker": "gateway",
+   "asked": "customs"
+  },
+  {
+   "asker": "gateway",
+   "asked": "catalog"
+  },
+  {
+   "asker": "gateway",
+   "asked": "basket"
+  },
+  {
+   "asker": "customs",
+   "asked": "catalog"
+  },
+  {
+   "asker": "customs",
+   "asked": "smsroute"
+  },
+  {
+   "asker": "customs",
+   "asked": "tokens"
+  },
+  {
+   "asker": "catalog",
+   "asked": "kv"
+  },
+  {
+   "asker": "catalog",
+   "asked": "catalog-pg"
+  },
+  {
+   "asker": "catalog",
+   "asked": "parcels"
+  },
+  {
+   "asker": "catalog",
+   "asked": "basket"
+  },
+  {
+   "asker": "catalog",
+   "asked": "tariffs"
+  },
+  {
+   "asker": "basket",
+   "asked": "shipping"
+  },
+  {
+   "asker": "basket",
+   "asked": "parcels-pg"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "parcels"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "exports"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "bus"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "parcels-pg"
+  },
+  {
+   "asker": "exports",
+   "asked": "exports-records"
+  },
+  {
+   "asker": "exports",
+   "asked": "shipping"
+  },
+  {
+   "asker": "exports",
+   "asked": "parcels"
+  },
+  {
+   "asker": "shipping",
+   "asked": "shipping-pg"
+  },
+  {
+   "asker": "shipping",
+   "asked": "parcels"
+  },
+  {
+   "asker": "parcels",
+   "asked": "parcels-pg"
+  },
+  {
+   "asker": "routing-worker",
+   "asked": "catalog-pg"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 17,
+ "starts_at": "2026-12-19T01:33:35.000Z",
+ "alert_at": "2026-12-19T01:34:35.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "exports-records": [
+   "129 new lines of others name it"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "hidden_store_without_readings",
+   "node": "exports-records",
+   "mult": "{'exports-records': 50}",
+   "traffic": "1.0"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name exports-records"
+}

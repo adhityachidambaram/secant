@@ -1,0 +1,163 @@
+{
+ "id": "784b8c197c",
+ "family": "D",
+ "kind": "suspicious_deploy_on_the_victim",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "ledgerline-pg",
+   "kind": "suspicious_deploy_on_the_victim",
+   "why": "The disk's burst credits are gone. The deploy on a caller a minute earlier only changed a label.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "ledgerline-pg"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "ledgerline",
+  "ledgerline-pg",
+  "web"
+ ],
+ "causal_graph": [
+  {
+   "cause": "ledgerline-pg",
+   "effect": "ledgerline"
+  },
+  {
+   "cause": "ledgerline-pg",
+   "effect": "web"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "web",
+   "asked": "identity"
+  },
+  {
+   "asker": "web",
+   "asked": "ledgerline"
+  },
+  {
+   "asker": "web",
+   "asked": "catalog"
+  },
+  {
+   "asker": "web",
+   "asked": "coupons"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "ledgerline-pg"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "billing"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "coupons"
+  },
+  {
+   "asker": "ledgerline",
+   "asked": "coupons-db"
+  },
+  {
+   "asker": "catalog",
+   "asked": "geocode"
+  },
+  {
+   "asker": "catalog",
+   "asked": "coupons-db"
+  },
+  {
+   "asker": "coupons",
+   "asked": "coupons-db"
+  },
+  {
+   "asker": "coupons",
+   "asked": "tracking"
+  },
+  {
+   "asker": "coupons",
+   "asked": "tariffs"
+  },
+  {
+   "asker": "billing",
+   "asked": "tracking"
+  },
+  {
+   "asker": "billing",
+   "asked": "smsroute"
+  },
+  {
+   "asker": "billing",
+   "asked": "identity"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "tracking"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "bus"
+  },
+  {
+   "asker": "tracking",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "tracking",
+   "asked": "tracking-db"
+  },
+  {
+   "asker": "tracking",
+   "asked": "geocode"
+  },
+  {
+   "asker": "geocode",
+   "asked": "geocode-db"
+  },
+  {
+   "asker": "depots-worker",
+   "asked": "tracking-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-21T11:05:27.000Z",
+ "alert_at": "2026-12-21T11:09:27.000Z",
+ "alert_on": "web",
+ "fair": {
+  "ledgerline-pg": [
+   "323 new warning or error lines of its own",
+   "129 new lines of others name it",
+   "its error moved",
+   "its cpu moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "suspicious_deploy_on_the_victim",
+   "node": "ledgerline-pg",
+   "mult": "{'ledgerline-pg': 30}",
+   "load": "{'ledgerline-pg': 0.3}",
+   "traffic": "1.0",
+   "gauges": "{('ledgerline-pg', 'io_credits'): ('set', 0.0)}",
+   "says": "[('ledgerline-pg', 'WARN', 'io burst balance 0, volume limited to its base rate', 1.5, 0)]",
+   "decoy": "{'target': 'ledgerline', 'summary': 'Rework how timeouts and slow answers are shown', 'before': 'label: late', 'after': 'label: slow', 'kind': 'deploy', 'ahead': 1}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name ledgerline-pg"
+}

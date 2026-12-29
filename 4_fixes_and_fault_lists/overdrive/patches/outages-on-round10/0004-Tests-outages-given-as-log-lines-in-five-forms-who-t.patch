@@ -1,0 +1,100 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 20:11:26 +0000
+Subject: [PATCH 4/4] Tests: outages given as log lines in five forms, who
+ takes a shared resource, nightly jobs stay jobs
+
+---
+ tests/test_service_lines.py | 80 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 tests/test_service_lines.py
+
+diff --git a/tests/test_service_lines.py b/tests/test_service_lines.py
+new file mode 100644
+index 00000000..f0ac6752
+--- /dev/null
++++ b/tests/test_service_lines.py
+@@ -0,0 +1,80 @@
++"""An outage that comes only as log lines of services is a service incident in whatever form the lines are, nightly jobs stay jobs, and the lines say who is behind it."""
++import json
++from datetime import datetime, timedelta
++
++import pytest
++
++from ingest.anything import read_any
++from secant_court.court import investigate
++from secant_court.taker import named_as_taker
++
++T0 = datetime(2026, 12, 20, 9, 0)
++CALLERS = [("cart", "ERROR", "stock-db timed out after 800 ms"), ("web", "ERROR", "upstream request failed with 503")]
++
++
++def _lines(extra):
++    out = [(60 * i, who, "INFO", f"handled {i + 3} messages") for i in range(75) for who in ("web", "cart", "stock-db", "mailer")]
++    return sorted(out + [(3600 + 15 * i + 5 * k, *line) for i in range(20) for k, line in enumerate(extra)])
++
++
++def _folder(root, form, extra, alert=None):
++    root.mkdir()
++    at = lambda s: (T0 + timedelta(seconds=s)).isoformat()
++    rows = _lines(extra)
++    keys = dict(service=("ts", "service", "level", "message"), component=("time", "component", "severity", "text"), k8s=("@timestamp", "kubernetes.container_name", "level", "log"))
++    if form in keys:
++        a, b, c, d = keys[form]
++        (root / "logs.jsonl").write_text("\n".join(json.dumps({a: at(s), b: w, c: level, d: m}) for s, w, level, m in rows))
++    elif form == "text":
++        (root / "app.log").write_text("\n".join(f"{at(s).replace('T', ' ')} {level} [{w}] {m}" for s, w, level, m in rows))
++    else:
++        (root / "logs").mkdir()
++        for who in {w for _, w, _, _ in rows}:
++            (root / "logs" / f"{who}.log").write_text("\n".join(f"{at(s)} {level} {m}" for s, w, level, m in rows if w == who))
++    (root / "alert.json").write_text(json.dumps(alert or dict(id="I1", service="web", title="error rate above 5%", fired_at=at(3840), started_at=at(3600))))
++    return root
++
++
++def _root(tmp_path, *args, **kw):
++    read_any(_folder(tmp_path / "in", *args, **kw), tmp_path / "out")
++    return investigate(tmp_path / "out")
++
++
++@pytest.mark.parametrize("form", ["service", "component", "k8s", "text", "files"])
++def test_lines_of_services_are_an_outage_in_every_form(tmp_path, form):
++    p = _root(tmp_path, form, [("stock-db", "WARN", "evicting keys, maxmemory reached"), *CALLERS])
++    assert (p["root"], p["band"]) == ("service:stock-db", "LOW")
++
++
++@pytest.mark.parametrize("line", ["{n} of 200 connections are held by nightly-sync", "nightly-sync opened {n} cursors and did not close them", "queue depth {n}, 81% of messages published by nightly-sync"])
++def test_the_one_that_takes_is_named_and_not_the_one_that_is_short(tmp_path, line):
++    p = _root(tmp_path, "service", [("stock-db", "WARN", line.format(n=187)), *CALLERS])
++    assert p["root"] == "service:nightly-sync" and p["suspects"]["service:stock-db"]["verdict"] == "SYMPTOM"
++
++
++def test_a_client_that_always_held_most_of_it_is_no_news(tmp_path):
++    folder = _folder(tmp_path / "in", "service", [("stock-db", "WARN", "segment 7 unreadable"), *CALLERS])
++    usual = "\n".join(json.dumps(dict(ts=(T0 + timedelta(seconds=s)).isoformat(), service="stock-db", level="WARN", message="90 of 200 connections are held by nightly-sync")) for s in range(0, 4500, 60))
++    (folder / "logs.jsonl").write_text((folder / "logs.jsonl").read_text() + "\n" + usual)
++    read_any(folder, tmp_path / "out")
++    assert investigate(tmp_path / "out")["root"] == "service:stock-db"
++
++
++@pytest.mark.parametrize("text, who", [
++    ("pool at capacity: report-run is using 90/100", "report-run"), ("lock on table entries held by backfill for 90 s, 12 waiting", "backfill"), ("connection to pay-api timed out, 3 calls used", None),
++    ("blocked by the firewall, 3 connections", None), ("memory used by stock-db: 91%", None), ("request refused by pay-api, quota 0", None), ("top user: crawler-7 (88 sessions)", "crawler-7"),
++])
++def test_who_is_said_to_take_it(text, who):
++    assert named_as_taker(text, {"backfill": "backfill", "stock-db": "stock-db"}, "stock-db") == who
++
++
++@pytest.mark.parametrize("key", ["job", "app", "service"])
++def test_nightly_jobs_stay_jobs(tmp_path, key):
++    folder = tmp_path / "in"
++    folder.mkdir()
++    rows = [(f"2026-12-{d:02d}T0{i + 1}:0{k}:00", job, level, text) for d in range(17, 21) for i, job in enumerate(("load-orders", "sum-daily", "export-tax"))
++            for k, (level, text) in enumerate([("INFO", f"{job} started"), ("ERROR", "could not read the source file: access denied") if (d, job) == (20, "sum-daily") else ("INFO", f"{job} finished, 1004 rows")])]
++    (folder / "logs.jsonl").write_text("\n".join(json.dumps({"ts": a, key: j, "level": level, "message": m}) for a, j, level, m in rows))
++    (folder / "alert.json").write_text(json.dumps({"id": "N", key: "sum-daily", "title": "sum-daily failed", "fired_at": "2026-12-20T06:00:00"}))
++    read_any(folder, tmp_path / "out")
++    assert investigate(tmp_path / "out")["root"] == "job:sum-daily"
+-- 
+2.43.0
+

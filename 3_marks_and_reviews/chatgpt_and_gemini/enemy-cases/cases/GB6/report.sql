@@ -1,0 +1,1 @@
+SELECT SUM(net_amount) FROM source_rows WHERE day = '2026-12-26';

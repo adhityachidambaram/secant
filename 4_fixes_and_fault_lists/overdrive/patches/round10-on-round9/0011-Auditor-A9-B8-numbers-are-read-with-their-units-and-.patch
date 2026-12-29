@@ -1,0 +1,154 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 19:12:14 +0000
+Subject: [PATCH 11/13] Auditor A9, B8: numbers are read with their units, and
+ of a long log a share of every kind of line is kept, on both sides of the
+ start
+
+---
+ ingest/anything/assemble.py       |  4 +++-
+ ingest/anything/lines.py          | 25 +++++++++++++++++++++
+ ingest/anything/meaning.py        | 16 ++++++++++++--
+ tests/test_units_and_long_logs.py | 36 +++++++++++++++++++++++++++++++
+ 4 files changed, 78 insertions(+), 3 deletions(-)
+ create mode 100644 tests/test_units_and_long_logs.py
+
+diff --git a/ingest/anything/assemble.py b/ingest/anything/assemble.py
+index 85909a4a..fc6aa396 100644
+--- a/ingest/anything/assemble.py
++++ b/ingest/anything/assemble.py
+@@ -556,7 +556,9 @@ class _Reading:
+         for name, value in dict(jobs=jobs, runs=runs, changes=changes, metrics=metrics, ledger=ledger,
+                                 past_incidents=self._past(), sql=self._queries(jobs), config=self.found.settings, alert=alert, alerts=self._other_alerts()).items():
+             self._put(out / f"{name}.json", value)
+-        entries = self.entries if len(self.entries) <= _LINES_KEPT else [e for e in self.entries if e["level"] in ("WARN", "ERROR") or e["ts"][:10] == self.day][-_LINES_KEPT:]
++        entries = lines.a_share_of_every_kind(self.entries, _LINES_KEPT, alert.get("started_at") or alert["fired_at"])
++        if len(entries) < len(self.entries):
++            self.assumed.append(f"of {len(self.entries):,} log lines {len(entries):,} are kept: some of every kind, before and after the start, and a kept line counts for the ones like it that were left out")
+         (out / "logs.jsonl").write_text("\n".join(json.dumps(self._masked(e)) for e in entries), encoding="utf-8")
+         if readings:
+             (out / "telemetry.csv").write_text(self._masked(readings), encoding="utf-8")
+diff --git a/ingest/anything/lines.py b/ingest/anything/lines.py
+index f81b06c0..0a4c2de1 100644
+--- a/ingest/anything/lines.py
++++ b/ingest/anything/lines.py
+@@ -2,7 +2,11 @@
+ from __future__ import annotations
+ 
+ import re
++from collections import defaultdict
+ from dataclasses import dataclass, field
++from typing import Any
++
++from secant_court.said import shape
+ 
+ from . import meaning
+ from .times import STAMP, moment
+@@ -165,3 +169,24 @@ def is_git_log(text: str) -> bool:
+ 
+ def is_diff(text: str) -> bool:
+     return bool(re.search(r"^diff --git |^--- .+\n\+\+\+ ", text, re.M))
++
++
++def a_share_of_every_kind(entries: list[dict[str, Any]], most: int, began: str) -> list[dict[str, Any]]:
++    """Auditor B8: when there are more lines than are kept, a noisy one must not push out the rare ones or the time before the start. Lines of one kind (the same
++    service, level and wording, on the same side of the start) are kept at even steps, as many of each kind as fit, and each counts for the ones after it."""
++    if len(entries) <= most:
++        return entries
++    kinds: dict[tuple, list[int]] = defaultdict(list)
++    for i, e in sorted(enumerate(entries), key=lambda x: x[1]["ts"]):
++        kinds[e.get("node"), e.get("level"), shape(str(e.get("msg") or "")), e["ts"] >= began].append(i)
++    room, left, kept = most, len(kinds), {}
++    for alike in sorted(kinds.values(), key=lambda x: (len(x), x[0])):  # the rarest kinds first: what they don't need goes to the others
++        if not room:
++            break
++        few = min(len(alike), max(room // left, 1))
++        room, left = room - few, left - 1
++        for k in range(few):
++            part = alike[k * len(alike) // few:(k + 1) * len(alike) // few]
++            count = sum(c if isinstance(c := entries[i].get("count"), int) and c > 0 else 1 for i in part)
++            kept[part[0]] = entries[part[0]] if count == 1 else {**entries[part[0]], "count": count}
++    return [kept[i] for i in sorted(kept)]
+diff --git a/ingest/anything/meaning.py b/ingest/anything/meaning.py
+index dda012f6..2bd67593 100644
+--- a/ingest/anything/meaning.py
++++ b/ingest/anything/meaning.py
+@@ -74,19 +74,31 @@ def measure(name: str) -> str | None:
+     return _MEASURES.get(name) or next((_MEASURES[end] for i in range(1, name.count("_") + 1) if (end := "_".join(name.split("_")[i:])) in _MEASURES), None)
+ 
+ 
++# auditor A9: what a number is counted in. 3GB is more than 512MB, and 250ms less than 1.2s. "5m" and "5B" can mean two things and are left as they stand.
++_COUNTED_IN = {"k": 1e3, "K": 1e3, "M": 1e6, "G": 1e9, "T": 1e12, "bn": 1e9, "Bn": 1e9, "BN": 1e9, "mn": 1e6, "Mn": 1e6, "lakh": 1e5, "cr": 1e7, "Cr": 1e7,
++               "kB": 1e3, "KB": 1e3, "kb": 1e3, "MB": 1e6, "mb": 1e6, "GB": 1e9, "gb": 1e9, "TB": 1e12, "tb": 1e12, "Ki": 2.0 ** 10, "Mi": 2.0 ** 20, "Gi": 2.0 ** 30, "Ti": 2.0 ** 40,
++               "KiB": 2.0 ** 10, "MiB": 2.0 ** 20, "GiB": 2.0 ** 30, "TiB": 2.0 ** 40, "ns": 1e-9, "us": 1e-6, "ms": 1e-3, "min": 60.0, "mins": 60.0, "h": 3600.0, "hrs": 3600.0}
++_BELOW = re.compile(r"^\s*\(\s*([$€£₹]?\s*[\d,]+(?:\.\d+)?)\s*\)\s*$")  # (500), as accounts write 500 less
++_COMMA = re.compile(r"^(\s*[-+]?\s*[$€£₹]?\s*)(\d{1,3}(?:\.\d{3})+|\d+),(\d{1,2})(\s*(?:%|[A-Za-z]{0,4})\s*)$")  # 1.234,56 and 12,5
++
++
+ def number(value: Any) -> float | None:
+-    """1234.5, "1,234.5", "$1,234.50" and "12%" (as 0.12)."""
++    """1234.5, "1,234.5", "$1,234.50", "12%" (as 0.12), "(500)" (as -500), "12,5" (as 12.5), "1.5M" and "512MB"."""
+     if isinstance(value, bool) or value is None:
+         return None
+     if isinstance(value, (int, float)):
+         return float(value) if value == value and abs(value) != float("inf") else None
++    if isinstance(value, str) and (m := _BELOW.match(value)):
++        return None if (found := number(m.group(1))) is None else -found
++    if isinstance(value, str) and (m := _COMMA.match(value)):
++        value = f"{m.group(1)}{m.group(2).replace('.', '')}.{m.group(3)}{m.group(4)}"
+     if not isinstance(value, str) or not (m := _NUMBER.match(value)) or is_day(value):
+         return None
+     try:
+         found = float(re.sub(r"[^\d.eE+-]", "", value.replace("%", "").rstrip("abcdfghijklmnopqrstuvwxyzABCDFGHIJKLMNOPQRSTUVWXYZ ")))
+     except ValueError:
+         return None
+-    return found / 100 if m.group(2) == "%" else found
++    return found / 100 if m.group(2) == "%" else found * _COUNTED_IN.get(m.group(2), 1)
+ 
+ 
+ def level(value: Any) -> str | None:
+diff --git a/tests/test_units_and_long_logs.py b/tests/test_units_and_long_logs.py
+new file mode 100644
+index 00000000..d27dc49d
+--- /dev/null
++++ b/tests/test_units_and_long_logs.py
+@@ -0,0 +1,36 @@
++"""Auditor A9 and B8: numbers with their units, and logs with more lines than are kept."""
++import pytest
++
++from ingest.anything.lines import a_share_of_every_kind
++from ingest.anything.meaning import number
++
++
++@pytest.mark.parametrize("said,value", [("1.5M", 1.5e6), ("2k", 2e3), ("3GB", 3e9), ("512MB", 512e6), ("2Gi", 2 ** 31), ("250ms", .25), ("0.25s", .25), ("12,5", 12.5), ("1.234,56", 1234.56), ("(500)", -500), ("3 lakh", 3e5),
++                                        ("1,234", 1234), ("1,234.5", 1234.5), ("$1,234.50", 1234.5), ("1,23,456.50", 123456.5), ("12%", .12), ("12 rows", 12), ("5B", 5), ("-4", -4), ("2026-12-21", None), ("(soon)", None)])
++def test_a_number_and_its_unit(said, value):
++    assert number(said) == (None if value is None else pytest.approx(value))
++
++
++def line(second, node, level, msg, **more):
++    return dict(ts=f"2026-12-21T{second // 3600:02d}:{second // 60 % 60:02d}:{second % 60:02d}", node=node, level=level, msg=msg, **more)
++
++
++def test_a_noisy_line_does_not_push_out_the_rare_ones_or_the_time_before():
++    noise = [line(s, "web", "WARN", f"slow render of page {s}") for s in range(0, 7200)]
++    rare = [line(4000 + s, "pay", "ERROR", f"pool exhausted after {s} tries") for s in range(0, 200, 10)] + [line(60, "pay", "INFO", "started")]
++    log = sorted(noise + rare, key=lambda e: e["ts"])
++    kept = a_share_of_every_kind(log, 500, "2026-12-21T01:00:00")
++    assert len(kept) <= 500 and [e["ts"] for e in kept] == sorted(e["ts"] for e in kept)
++    assert sum(e["node"] == "pay" for e in kept) == 21
++    for before in (True, False):
++        assert sum(e.get("count", 1) for e in kept if e["node"] == "web" and (e["ts"] < "2026-12-21T01:00:00") == before) == 3600
++
++
++def test_a_line_that_already_counts_for_several_keeps_its_count():
++    log = [line(s, "web", "INFO", "tick", count=3) for s in range(40)]
++    assert sum(e["count"] for e in a_share_of_every_kind(log, 10, "2026-12-22T00:00:00")) == 120
++
++
++def test_a_short_log_stays_as_it_is():
++    log = [line(s, "web", "INFO", "tick") for s in range(10)]
++    assert a_share_of_every_kind(log, 10, "2026-12-21T00:00:05") is log
+-- 
+2.43.0
+

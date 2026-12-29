@@ -1,0 +1,81 @@
+{
+ "id": "7fecd2fbc4",
+ "family": "H",
+ "kind": "healthy_query_rewritten",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": true,
+ "ledger_wrong": false,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [
+  "report_pine_total_rpt"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "build_fjord_shipments_stg",
+   "asked": "load_fjord_shipments"
+  },
+  {
+   "asker": "build_fjord_refunds_stg",
+   "asked": "load_fjord_refunds"
+  },
+  {
+   "asker": "build_ember_value_int",
+   "asked": "build_fjord_shipments_stg"
+  },
+  {
+   "asker": "build_ember_value_int",
+   "asked": "load_ember_rates"
+  },
+  {
+   "asker": "build_ember_value_int",
+   "asked": "load_pine_hubs"
+  },
+  {
+   "asker": "build_ember_back_int",
+   "asked": "build_fjord_refunds_stg"
+  },
+  {
+   "asker": "build_ember_back_int",
+   "asked": "load_ember_rates"
+  },
+  {
+   "asker": "build_vale_cost_int",
+   "asked": "build_fjord_shipments_stg"
+  },
+  {
+   "asker": "build_vale_cost_int",
+   "asked": "load_vale_fuel"
+  },
+  {
+   "asker": "build_pine_margin_fct",
+   "asked": "build_ember_value_int"
+  },
+  {
+   "asker": "build_pine_margin_fct",
+   "asked": "build_ember_back_int"
+  },
+  {
+   "asker": "build_pine_margin_fct",
+   "asked": "build_vale_cost_int"
+  },
+  {
+   "asker": "build_pine_total_rpt",
+   "asked": "build_pine_margin_fct"
+  }
+ ],
+ "published": 8158.66,
+ "ledger": 8158.66,
+ "gap": 0.0,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {},
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "nothing is wrong"
+}

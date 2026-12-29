@@ -1,0 +1,1 @@
+Incident at 09:00 UTC. Logs say service_a failed, but metrics say service_b failed. Clocks are skewed by 10 minutes. No ledger available.

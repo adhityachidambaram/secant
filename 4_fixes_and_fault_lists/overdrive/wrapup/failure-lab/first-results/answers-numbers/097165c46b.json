@@ -1,0 +1,110 @@
+{
+ "id": "097165c46b",
+ "family": "A",
+ "kind": "query_adds_refunds",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_delta_margin_fct",
+   "kind": "change",
+   "why": "Refunds are added, not taken off.",
+   "accept": [
+    "build_delta_margin_fct",
+    "fct_delta_margin"
+   ],
+   "change": "18d4ace"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_delta_total_rpt",
+  "report_delta_total_rpt",
+  "rpt_delta_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "build_delta_margin_fct",
+   "effect": "build_delta_total_rpt"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_umber_shipments_stg",
+   "asked": "load_umber_shipments"
+  },
+  {
+   "asker": "build_umber_refunds_stg",
+   "asked": "load_umber_refunds"
+  },
+  {
+   "asker": "build_opal_value_int",
+   "asked": "build_umber_shipments_stg"
+  },
+  {
+   "asker": "build_opal_value_int",
+   "asked": "load_opal_rates"
+  },
+  {
+   "asker": "build_opal_value_int",
+   "asked": "load_delta_hubs"
+  },
+  {
+   "asker": "build_opal_back_int",
+   "asked": "build_umber_refunds_stg"
+  },
+  {
+   "asker": "build_opal_back_int",
+   "asked": "load_opal_rates"
+  },
+  {
+   "asker": "build_north_cost_int",
+   "asked": "build_umber_shipments_stg"
+  },
+  {
+   "asker": "build_north_cost_int",
+   "asked": "load_north_fuel"
+  },
+  {
+   "asker": "build_delta_margin_fct",
+   "asked": "build_opal_value_int"
+  },
+  {
+   "asker": "build_delta_margin_fct",
+   "asked": "build_opal_back_int"
+  },
+  {
+   "asker": "build_delta_margin_fct",
+   "asked": "build_north_cost_int"
+  },
+  {
+   "asker": "build_delta_total_rpt",
+   "asked": "build_delta_margin_fct"
+  }
+ ],
+ "published": 8886.6,
+ "ledger": 8090.52,
+ "gap": 0.0984,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_delta_margin_fct": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "margin",
+   "summary": "Refunds are stored with a sign",
+   "before": "SELECT v.day AS day, v.hub AS hub, ROUND(v.value - COALESCE(b.back, 0) - COALESCE(c.cost, 0), 4) AS margin FROM int_opal_value v LEFT JOIN int_opal_back b ON b.day = v.day AND b.hub = v.hub LEFT JOIN int_north_cost c ON c.day = v.day AND c.hub = v.hub",
+   "after": "SELECT v.day AS day, v.hub AS hub, ROUND(v.value + COALESCE(b.back, 0) - COALESCE(c.cost, 0), 4) AS margin FROM int_opal_value v LEFT JOIN int_opal_back b ON b.day = v.day AND b.hub = v.hub LEFT JOIN int_north_cost c ON c.day = v.day AND c.hub = v.hub"
+  }
+ ],
+ "expected": "name build_delta_margin_fct"
+}

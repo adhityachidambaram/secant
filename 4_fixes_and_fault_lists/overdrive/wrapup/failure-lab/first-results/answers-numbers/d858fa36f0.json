@@ -1,0 +1,108 @@
+{
+ "id": "d858fa36f0",
+ "family": "A",
+ "kind": "yesterdays_file_again",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_inlet_refunds",
+   "kind": "load",
+   "why": "The refunds of the day before came again under today's date, five times as a retry.",
+   "accept": [
+    "load_inlet_refunds",
+    "raw_inlet_refunds"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_cedar_margin_fct",
+  "build_cedar_total_rpt",
+  "build_inlet_refunds_stg",
+  "build_quartz_back_int",
+  "fct_cedar_margin",
+  "int_quartz_back",
+  "report_cedar_total_rpt",
+  "rpt_cedar_total",
+  "stg_inlet_refunds"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_inlet_refunds",
+   "effect": "build_inlet_refunds_stg"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_inlet_shipments_stg",
+   "asked": "load_inlet_shipments"
+  },
+  {
+   "asker": "build_inlet_refunds_stg",
+   "asked": "load_inlet_refunds"
+  },
+  {
+   "asker": "build_quartz_value_int",
+   "asked": "build_inlet_shipments_stg"
+  },
+  {
+   "asker": "build_quartz_value_int",
+   "asked": "load_quartz_rates"
+  },
+  {
+   "asker": "build_quartz_value_int",
+   "asked": "load_cedar_hubs"
+  },
+  {
+   "asker": "build_quartz_back_int",
+   "asked": "build_inlet_refunds_stg"
+  },
+  {
+   "asker": "build_quartz_back_int",
+   "asked": "load_quartz_rates"
+  },
+  {
+   "asker": "build_willow_cost_int",
+   "asked": "build_inlet_shipments_stg"
+  },
+  {
+   "asker": "build_willow_cost_int",
+   "asked": "load_willow_fuel"
+  },
+  {
+   "asker": "build_cedar_margin_fct",
+   "asked": "build_quartz_value_int"
+  },
+  {
+   "asker": "build_cedar_margin_fct",
+   "asked": "build_quartz_back_int"
+  },
+  {
+   "asker": "build_cedar_margin_fct",
+   "asked": "build_willow_cost_int"
+  },
+  {
+   "asker": "build_cedar_total_rpt",
+   "asked": "build_cedar_margin_fct"
+  }
+ ],
+ "published": 8553.54,
+ "ledger": 9971.69,
+ "gap": -0.1422,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_inlet_refunds": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_inlet_refunds"
+}

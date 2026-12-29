@@ -1,0 +1,7 @@
+From: alerts@platform.internal
+To: data-oncall@platform.internal
+Subject: Critical outage in billing pipeline
+Date: Mon, 04 May 2026 09:15:00 UTC
+
+Incident summary: At 2026-05-04T09:00:00Z, the daily billing pipeline completely flatlined. 
+Root cause investigation confirmed that job_ingest_feed hung due to an upstream socket timeout, halting all downstream ingestion.

@@ -1,0 +1,373 @@
+diff --git a/SECANT_RESEARCH/breaking_kit/fit_calibration.py b/SECANT_RESEARCH/breaking_kit/fit_calibration.py
+new file mode 100644
+index 0000000..0420095
+--- /dev/null
++++ b/SECANT_RESEARCH/breaking_kit/fit_calibration.py
+@@ -0,0 +1,55 @@
++"""Gap 6: fits calibration.json on one set of kit answers and checks it on another, kept apart.
++
++  python fit_calibration.py --fit q9.json r9.json --check q10.json r10.json --out ../../secant_court/calibration.json
++qN.json: each answer's band and its count of independent sources (from the evidence_quality field); rN.json: run_kit.py's results for the same cases.
++A cell needs 20 answers; with fewer it is left out and the answer gets no calibrated figure."""
++from __future__ import annotations
++
++import argparse
++import json
++
++
++def joined(q: str, r: str) -> list[tuple[str, int, bool, float]]:
++    res = {x["case"]: x for x in json.load(open(r))["cases"]}
++    rows = []
++    for x in json.load(open(q)):
++        k = res.get(x["case"])
++        if not k or not x.get("root") or not k.get("named") or x.get("count") is None:
++            continue
++        if x["root"].partition(":")[2] != k["named"] and not x["root"].startswith("change:"):
++            continue  # a different answer than the one marked: left out
++        rows.append((x["band"], min(int(x["count"]), 3), k["result"] == "pass", float(k.get("confidence") or 0)))
++    return rows
++
++
++def scores(pairs: list[tuple[float, bool]]) -> dict:
++    n = len(pairs)
++    bins: dict[int, list] = {}
++    for c, y in pairs:
++        bins.setdefault(min(int(c * 10), 9), []).append((c, y))
++    ece = sum(len(v) / n * abs(sum(c for c, _ in v) / len(v) - sum(y for _, y in v) / len(v)) for v in bins.values())
++    return dict(answers=n, right=sum(y for _, y in pairs), brier=round(sum((c - y) ** 2 for c, y in pairs) / n, 3), ece=round(ece, 3))
++
++
++def main() -> None:
++    a = argparse.ArgumentParser()
++    a.add_argument("--fit", nargs=2, required=True)
++    a.add_argument("--check", nargs=2, required=True)
++    a.add_argument("--out", required=True)
++    x = a.parse_args()
++    fit = joined(*x.fit)
++    cells: dict[str, list[bool]] = {}
++    for band, n, y, _ in fit:
++        cells.setdefault(f"{band}|{n}", []).append(y)
++    table = {k: dict(p=round((sum(v) + 1) / (len(v) + 2), 3), n=len(v)) for k, v in cells.items() if len(v) >= 20}  # Laplace: never 0 or 1
++    check = joined(*x.check)
++    stated = scores([(c, y) for _, _, y, c in check])
++    got = [(table[f"{b}|{n}"]["p"], y) for b, n, y, _ in check if f"{b}|{n}" in table]
++    after = scores(got) if got else None
++    json.dump(dict(cells=table, measured_on=f"{len(fit)} answers of the kit's fresh outage set {x.fit[1]}", note="the team's own simulated outages; real outages are harder, so read it as an upper bound",
++                   check=dict(on=x.check[1], stated=stated, calibrated=after, covered=len(got))), open(x.out, "w"), indent=1)
++    print("fit on", len(fit), "| check on", len(check), "| stated", stated, "| calibrated", after, "covered", len(got))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/SECANT_RESEARCH/breaking_kit/v_rare.py b/SECANT_RESEARCH/breaking_kit/v_rare.py
+new file mode 100644
+index 0000000..1fdd20f
+--- /dev/null
++++ b/SECANT_RESEARCH/breaking_kit/v_rare.py
+@@ -0,0 +1,14 @@
++"""Report 10 item 2 (my own check): a changed number repeated by the errors without the setting's name."""
++from v_out import runc, T, B
++from v_num import say
++for b, k in B:
++    if k == 'wrong_key': continue
++    for tag, msg, o, n, dt, extra in (
++        ('guilty near, rare number', ' (waited 4750 ms)', 'retry_backoff_ms: 250', 'retry_backoff_ms: 4750', -300, []),
++        ('guilty near, round number', ' (waited 3000 ms)', 'retry_backoff_ms: 250', 'retry_backoff_ms: 3000', -300, []),
++        ('harmless far, rare number', ' (waited 4750 ms)', 'banner_ms: 250', 'banner_ms: 4750', -3000, []),
++        ('guilty near beside an upgrade', ' (waited 4750 ms)', 'retry_backoff_ms: 250', 'retry_backoff_ms: 4750', -300, [dict(id='up', summary='Upgrade Python runtime', dt=-120)])):
++        ch = [dict(id='g', summary='Tune the retry settings', before=o, after=n, dt=dt)] + extra
++        a, _ = runc(tag, b, ch, edit=say(msg))
++        T[tag, k, (a['root'] or '')[:8], a['band']] += 1
++for k, v in sorted(T.items(), key=str): print('T', v, k)
+diff --git a/secant_court/court.py b/secant_court/court.py
+index 3b7129b..b00b3e1 100644
+--- a/secant_court/court.py
++++ b/secant_court/court.py
+@@ -73,6 +73,17 @@ def investigate(path: str | Path, court: bool = True, disable: frozenset = froze
+         pkg = _no_incident(case, quiet) if quiet else _point_to_the_place(case) if by_place else _hold_court(case)
+         pkg.update(dict(calibrated_p=None, suspect_set=None) if by_place else belief.weigh(pkg), run=run_info(bool(proposed)), usage=_usage(b),
+                    write_attempts=list(b.ctx.write_attempts), seconds=round(time.perf_counter() - started, 3))
++        if DEPENDENCIES and (b.spans or b.logs or b.telemetry is not None):  # gap 5: who asks whom, each link marked by how sure it is
++            from . import deps
++            from .paths import moment
++            a = case.alert
++            try:
++                pkg["dependencies"] = deps.dependency_map(b, moment(str(a.get("started_at") or a["fired_at"])) - (0 if a.get("started_at") else 1800))
++            except Exception as why:  # the map is an aid to the reader; it never stops an answer
++                pkg["dependencies"] = dict(links=[], unknown_pairs=None, note=f"not drawn: {type(why).__name__}")
++        if pkg.get("verdict") != "FALSE_ALARM":  # gap 6: what stands behind the answer, duplicates collapsed, and what it is worth on cases kept apart
++            from .quality import evidence_quality
++            pkg["evidence_quality"] = evidence_quality(pkg)
+         pkg["within_budget"] = pkg["seconds"] <= BUDGET_SECONDS
+         b.ctx.tell("verdict", verdict=pkg["verdict"], root=pkg["root"], band=pkg["band"], causes=pkg.get("causes") or [])
+         return pkg
+@@ -133,6 +144,7 @@ def _hold_court(case: Case) -> dict:
+ 
+ 
+ ALERT_ALONE = True
++DEPENDENCIES = True
+ 
+ 
+ def _alert_alone(case: Case) -> bool:
+diff --git a/secant_court/deps.py b/secant_court/deps.py
+new file mode 100644
+index 0000000..b4bd9e7
+--- /dev/null
++++ b/secant_court/deps.py
+@@ -0,0 +1,142 @@
++"""Gap 5: who depends on whom, with how sure each link is and what it rests on.
++
++Every link is (caller, callee, level, evidence):
++  confirmed   requests were recorded going from one service to the other (request spans with parents, or inferred from timing as paths.py does)
++  probable    one service's own log lines name the other as the place a call went (an address, "target", "calling", "upstream", "from"), on at least
++              two lines, or before the trouble began as well: a habit of calling, not a passing mention
++  suspected   one mention only, or readings alone: the other's waits or failures rose first and this one's waits rose after it, within a few minutes
++  unknown     not listed; the number of service pairs left unknown is given
++
++A link is about who asks whom, never about who caused what: a dependency is not a cause. Texts are data: they are compared and counted, never followed.
++"""
++from __future__ import annotations
++
++import re
++from collections import defaultdict
++from dataclasses import dataclass, field
++
++from .paths import calls_between
++from .paths import moment as seconds
++
++CONFIRMED, PROBABLE, SUSPECTED = "confirmed", "probable", "suspected"
++_CALLING = re.compile(r"(target|calling|call(ed)? to|upstream|from|to|connect\w*( to)?|request\w* to|dial\w*|rpc|timeout (talking )?to|refused by|via)\s*[:=]?\s*$", re.I)
++_CALLED_BY = re.compile(r"(caller|client|requested by|called by)\s*[:=]?\s*$", re.I)  # the other one asks this one
++_ADDRESS = re.compile(r"(https?://|grpc://|tcp://|@)\s*$", re.I)
++LAG = 300  # seconds: a caller's waits rise within this time after the callee's
++
++
++@dataclass
++class Link:
++    caller: str
++    callee: str
++    level: str
++    evidence: list[str] = field(default_factory=list)
++
++    def as_dict(self) -> dict:
++        return dict(caller=self.caller, callee=self.callee, level=self.level, evidence=self.evidence[:3])
++
++
++_NAMED = re.compile(r"\b(?:calling|call(?:ed)? to|talking to|connect(?:ing|ed|ion)? to|target|upstream|dial(?:ing|ed)?|request(?:s|ed)? to|refused by)\s*[:=]?\s*"
++                    r"(?:https?://|grpc://|tcp://)?([a-z][a-z0-9_.-]{2,40}?)(?=[\s:/,;)\]'\"]|$)", re.I)
++_NOT_A_NAME = {"the", "this", "that", "server", "service", "host", "database", "upstream", "backend", "remote", "peer", "endpoint", "api", "it", "them",
++               "localhost", "order", "orders", "user", "users", "request", "requests", "port", "address", "unknown", "null", "none"}
++
++
++def _names(b) -> list[str]:
++    found = {s.service for s in b.spans if s.service} | {e["node"] for e in b.logs if e.get("node")}
++    if b.telemetry is not None:
++        from .telemetry import split_name
++        found |= {split_name(c)[0] for c in b.telemetry.series}
++    return sorted(n for n in found if n)
++
++
++def unseen(b) -> list[str]:
++    """Services that write nothing and have no requests or readings of their own, but that others' lines name as where their calls go, on two
++    lines or more: a dependency nobody documented. Only a name that follows a word of calling counts, never a bare word."""
++    known = {n.lower() for n in _names(b)}
++    count: dict[str, int] = defaultdict(int)
++    for e in b.logs:
++        for m in _NAMED.finditer(str(e.get("msg") or "")[:400]):
++            name = m[1].strip(".-_").lower()
++            if name and name not in known and name not in _NOT_A_NAME and not name.isdigit():
++                count[name] += e["count"] if isinstance(e.get("count"), int) and e["count"] > 0 else 1
++    return sorted(n for n, c in count.items() if c >= 2)
++
++
++def _from_lines(b, names: list[str], started: float | None) -> dict[tuple[str, str], list]:
++    """Lines in which a service names another as where its call went: (count, count before the start, an example)."""
++    from .said import _called
++    called = _called(names)
++    seen: dict[tuple[str, str], list] = defaultdict(lambda: [0, 0, ""])
++    for e in b.logs:
++        node, text = e.get("node"), str(e.get("msg") or "")[:400]
++        if node not in called or not text:
++            continue
++        for other, pattern in called.items():
++            if other == node:
++                continue
++            for m in pattern.finditer(text):
++                before = text[max(0, m.start() - 30):m.start()]
++                pair = (other, node) if _CALLED_BY.search(before) else (node, other) if _CALLING.search(before) or _ADDRESS.search(before) else None
++                if pair:
++                    hit = seen[pair]
++                    n = e["count"] if isinstance(e.get("count"), int) and e["count"] > 0 else 1
++                    hit[0] += n
++                    if started is not None and e.get("ts") and seconds(e["ts"]) < started:
++                        hit[1] += n
++                    hit[2] = hit[2] or text[:160]
++                    break
++    return seen
++
++
++def _from_readings(b, names: list[str], started: float | None) -> dict[tuple[str, str], str]:
++    """Readings alone: the callee's waits or failures left their usual range first, and the caller's waits within LAG seconds after."""
++    if b.telemetry is None or started is None:
++        return {}
++    from .signs import FAILING, WAITING
++    from .telemetry import levels
++    moves = levels(b.telemetry, started)
++    when: dict[str, tuple[float, str]] = {}
++    waits: dict[str, float] = {}
++    for node, found in moves.items():
++        trouble = [(m.since, m.measure) for m in found if m.out and m.since is not None and any(w in m.measure.lower() for w in WAITING + FAILING)]
++        if trouble:
++            when[node] = min(trouble)
++        slow = [m.since for m in found if m.out and m.since is not None and any(w in m.measure.lower() for w in WAITING)]
++        if slow:
++            waits[node] = min(slow)
++    out = {}
++    for callee, (at, measure) in when.items():
++        for caller, t in waits.items():
++            if caller != callee and 0 < t - at <= LAG:
++                out[(caller, callee)] = f"{callee}'s {measure} left its usual range first, and {caller}'s waits {t - at:.0f} s later"
++    return out
++
++
++def dependency_map(b, started: float | None = None) -> dict:
++    """The links, strongest first, and how many service pairs stay unknown."""
++    hidden = unseen(b)
++    names = sorted({*_names(b), *hidden})
++    links: dict[tuple[str, str], Link] = {}
++    for a, c, n in calls_between(b.spans) if b.spans else []:
++        links[(a, c)] = Link(a, c, CONFIRMED, [f"{n} recorded requests from {a} to {c}"])
++    traced = {s.service for s in b.spans}
++    for (a, c), (n, before, example) in _from_lines(b, names, started).items():
++        if a in traced and c in traced and (a, c) not in links:
++            continue  # both are in the recorded requests and never asked each other there: a line naming one in the other passes on a failure
++        if (a, c) in links:
++            links[(a, c)].evidence.append(f"{a}'s lines name {c} as where its calls went ({n} lines)")
++            continue
++        level = PROBABLE if (n >= 2 or before) and c not in hidden else SUSPECTED  # a name nobody else shows stays a suspicion
++        links[(a, c)] = Link(a, c, level, [f"{a}'s lines name {c} as where its calls went, {n} time{'s' * (n != 1)}"
++                                            + (f", {before} before the trouble began" if before else "") + f": {example!r}"])
++    for (a, c), said in (_from_readings(b, names, started) if not b.spans else {}).items():  # readings guess only where no requests were recorded
++        if (a, c) in links:
++            links[(a, c)].evidence.append(said)
++        elif (c, a) not in links:
++            links[(a, c)] = Link(a, c, SUSPECTED, [f"readings only: {said}"])
++    order = {CONFIRMED: 0, PROBABLE: 1, SUSPECTED: 2}
++    found = sorted(links.values(), key=lambda link: (order[link.level], link.caller, link.callee))
++    pairs = len(names) * (len(names) - 1)
++    return dict(links=[link.as_dict() for link in found], unknown_pairs=max(pairs - len(found), 0), unseen=hidden,
++                note="a link says who asks whom; it is never by itself a cause")
+diff --git a/secant_court/quality.py b/secant_court/quality.py
+new file mode 100644
+index 0000000..5d32f63
+--- /dev/null
++++ b/secant_court/quality.py
+@@ -0,0 +1,63 @@
++"""Gap 6: how much independent evidence stands behind the answer, and what the answer's confidence is worth on cases kept apart.
++
++Several readings of one service (its latency at the 50th and 90th percentile, its error count) are one source: they come from the same exporter and
++move together. Its own error lines, other services' lines that name it, the recorded requests, a recorded change tied to the failure, and a replay
++on a copy of the data are separate sources. Duplicates are collapsed and counted, so ten measures that moved never weigh more than one.
++
++calibrated: how often answers with the same band and the same number of independent sources were right on cases kept apart from those this table
++was fitted on (calibration.json, fitted by SECANT_RESEARCH/breaking_kit/fit_calibration.py). It never moves the band or the answer.
++"""
++from __future__ import annotations
++
++import json
++from functools import lru_cache
++from pathlib import Path
++
++FILE = Path(__file__).with_name("calibration.json")
++
++
++def evidence_quality(pkg: dict) -> dict:
++    root = pkg.get("root") or ""
++    kind, _, name = root.partition(":")
++    sources, duplicates, against = [], 0, []
++    target = name
++    if kind == "change":
++        ch = next((e["detail"] for e in pkg.get("evidence") or [] if e.get("kind") == "change" and e["detail"].get("id") == name), {})
++        target = ch.get("target") or ""
++        sources.append("a recorded change to it, tied to the failure")
++    for e in pkg.get("evidence") or []:
++        d = e.get("detail") or {}
++        if e.get("kind") == "telemetry" and d.get("node") == target:
++            if d.get("measures"):
++                sources.append("its own readings")
++                duplicates += max(len(d["measures"]) - 1, 0)
++            lines = d.get("log_lines") or []
++            if any("of its own" in x for x in lines):
++                sources.append("its own error lines")
++            if any("blamed" in x for x in lines):
++                sources.append("other services' lines that name it")
++            if d.get("requests"):
++                sources.append("the recorded requests")
++        elif e.get("kind") == "replay":
++            sources.append("a replay on a copy of the data")
++    sources = list(dict.fromkeys(sources))
++    if pkg.get("missing_evidence"):
++        against.append(f"{len(pkg['missing_evidence'])} kind(s) of evidence missing")
++    alive = [s for s, v in (pkg.get("suspects") or {}).items() if s != root and v.get("verdict") in ("PLAUSIBLE", "CONFIRMED")]
++    if alive:
++        against.append(f"{len(alive)} other suspect(s) still fit")
++    return dict(independent_sources=sources, count=len(sources), duplicates_collapsed=duplicates, against=against,
++                calibrated=calibrated(pkg.get("band"), len(sources)) if root else None)
++
++
++@lru_cache(maxsize=1)
++def _table() -> dict:
++    return json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
++
++
++def calibrated(band: str | None, count: int) -> dict | None:
++    t = _table()
++    cell = (t.get("cells") or {}).get(f"{band}|{min(count, 3)}")
++    if not cell:
++        return None
++    return dict(p=cell["p"], from_answers=cell["n"], measured_on=t.get("measured_on"), note=t.get("note"))
+diff --git a/tests/test_dependencies.py b/tests/test_dependencies.py
+new file mode 100644
+index 0000000..e15db4c
+--- /dev/null
++++ b/tests/test_dependencies.py
+@@ -0,0 +1,39 @@
++"""Gap 5: the dependency map marks each link by how sure it is, and a link is never a cause by itself."""
++import json
++from pathlib import Path
++
++from secant_court.court import investigate
++
++
++def _case(tmp: Path, spans: bool) -> Path:
++    d = tmp / "case"
++    d.mkdir()
++    t0 = 1798444800
++    logs = []
++    for i in range(40):
++        at = t0 + i * 30
++        logs.append(dict(ts=f"2026-12-28T10:{i // 2:02d}:{(i % 2) * 30:02d}Z", node="checkout", level="ERROR" if i >= 20 else "INFO",
++                         msg="payment call failed: timeout talking to payments" if i >= 20 else "calling payments for order 12"))
++    (d / "logs.jsonl").write_text("".join(json.dumps(x) + "\n" for x in logs))
++    (d / "alert.json").write_text(json.dumps(dict(id="a1", kind="service", node="checkout", service="checkout", day="2026-12-28", fired_at="2026-12-28T10:12:00Z", summary="checkout errors")))
++    return d
++
++
++def test_lines_that_name_a_callee_give_a_probable_link(tmp_path):
++    from secant_court.bundle import Bundle
++    from secant_court.deps import dependency_map
++    d = _case(tmp_path, spans=False)
++    with Bundle(d) as b:
++        found = dependency_map(b, 1798445000)
++    links = {(x["caller"], x["callee"]): x["level"] for x in found["links"]}
++    assert links.get(("checkout", "payments")) in ("probable", "suspected")
++    assert "never by itself a cause" in found["note"]
++
++
++def test_a_service_that_writes_nothing_is_found_from_its_callers_lines(tmp_path):
++    from secant_court.bundle import Bundle
++    from secant_court.deps import dependency_map
++    d = _case(tmp_path, spans=False)
++    with Bundle(d) as b:
++        found = dependency_map(b, 1798445000)
++    assert "payments" in found["unseen"]

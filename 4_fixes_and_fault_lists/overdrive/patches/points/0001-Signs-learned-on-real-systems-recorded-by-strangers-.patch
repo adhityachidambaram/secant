@@ -1,0 +1,963 @@
+From 9de96c272695092107b5feb821c7f1440f8e50cc Mon Sep 17 00:00:00 2001
+From: priyadharshini532007-dev
+ <priyadharshini532007-dev@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 08:27:29 +0000
+Subject: [PATCH 1/2] Signs learned on real systems recorded by strangers may
+ put another service first; whether anybody is named stays as it was;
+ SECANT_POINTS=off gives the order without them; tests
+
+---
+ .env.example                                  |   2 +
+ SECANT_RESEARCH/real_systems/README.md        |  16 ++
+ SECANT_RESEARCH/real_systems/SPLIT.md         |  57 ++++
+ .../real_systems/WHY_REAL_FAILS.md            | 264 ++++++++++++++++++
+ SECANT_RESEARCH/real_systems/build5.py        |  60 ++++
+ SECANT_RESEARCH/real_systems/final_fit5.py    |  10 +
+ SECANT_RESEARCH/real_systems/gate5.py         |  36 +++
+ SECANT_RESEARCH/real_systems/learn5b.py       |  28 ++
+ SECANT_RESEARCH/real_systems/left_out.txt     |   6 +
+ docs/setup.md                                 |   1 +
+ secant_court/points.json                      |  22 ++
+ secant_court/points.py                        | 195 +++++++++++++
+ secant_court/where.py                         |  15 +-
+ tests/test_points.py                          |  88 ++++++
+ 14 files changed, 796 insertions(+), 4 deletions(-)
+ create mode 100644 SECANT_RESEARCH/real_systems/README.md
+ create mode 100644 SECANT_RESEARCH/real_systems/SPLIT.md
+ create mode 100644 SECANT_RESEARCH/real_systems/WHY_REAL_FAILS.md
+ create mode 100644 SECANT_RESEARCH/real_systems/build5.py
+ create mode 100644 SECANT_RESEARCH/real_systems/final_fit5.py
+ create mode 100644 SECANT_RESEARCH/real_systems/gate5.py
+ create mode 100644 SECANT_RESEARCH/real_systems/learn5b.py
+ create mode 100644 SECANT_RESEARCH/real_systems/left_out.txt
+ create mode 100644 secant_court/points.json
+ create mode 100644 secant_court/points.py
+ create mode 100644 tests/test_points.py
+
+diff --git a/.env.example b/.env.example
+index e9a1383..a5da1ba 100644
+--- a/.env.example
++++ b/.env.example
+@@ -30,5 +30,7 @@ SECANT_REVIEW_MINUTES=20
+ SECANT_WATCH_SECONDS=0
+ # Investigations that may run at the same time (1 to 8).
+ SECANT_WORKERS=2
++# on: signs learned on real systems may put another service first in a service incident. off: the order without them
++SECANT_POINTS=on
+ # Only for scripted setups: the password `add-user` would otherwise ask for. Leave it out of files.
+ # SECANT_NEW_PASSWORD=
+diff --git a/SECANT_RESEARCH/real_systems/README.md b/SECANT_RESEARCH/real_systems/README.md
+new file mode 100644
+index 0000000..d7b3df7
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/README.md
+@@ -0,0 +1,16 @@
++# Points learned on real systems
++
++- **What it is:** `secant_court/points.py` gives points to 17 plain signs on top of what the learned signs already believe, and may put another service first. Whether anybody is named stays as it was, and a service put first by the points is never sure. `SECANT_POINTS=off` gives the order without them.
++- **Why:** `WHY_REAL_FAILS.md` goes through all 118 outages of three systems recorded by strangers. In 113 of them the sick service's own numbers moved, but Secant looked elsewhere.
++- **What it learned from:** eight systems recorded by strangers (Online Boutique, Sock Shop and Train Ticket from RCAEval; TeaStore; PetShop; Social Network; Hotel Reservation; Train Ticket as DejaVu recorded it) and some outages of our own. The way each sign points was set by hand; only how much it counts was learned, and it can't turn negative.
++- **How each choice was judged:** by leaving out one whole system, learning on the rest, and scoring the one left out. The split and the win rule were written first, in `SPLIT.md`.
++- **A caution:** the signs themselves were chosen while looking at these systems, so the figures in `left_out.txt` flatter them somewhat. Only systems opened after freezing settle it.
++
++## Scripts
++
++- `build5.py`: turns recordings into tables of signs.
++- `gate5.py`: the signs by name, the directions set by hand, and the trial on tables.
++- `learn5b.py`: learns how much each sign counts, with one system left out.
++- `final_fit5.py`: the fit that is in `points.json`.
++
++They read tables made on the machine they were written on; the recordings themselves are not in the repository.
+diff --git a/SECANT_RESEARCH/real_systems/SPLIT.md b/SECANT_RESEARCH/real_systems/SPLIT.md
+new file mode 100644
+index 0000000..9704ced
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/SPLIT.md
+@@ -0,0 +1,57 @@
++# Round 3: what may be learned from, what is sealed, and what counts as a win
++
++Written on 28 December 2026, 12:45 IST, before any training of round 3 and before any of the sealed archives was unpacked or read. The version to beat is the one `secant-l2/CURRENT.md` names when the candidate is frozen; now that is round 6 (5892c40).
++
++## Aim
++
++Learn from real systems recorded by other people, few and general signs first (`WHY_REAL_FAILS.md`), and judge every choice by leaving out one whole system at a time. Our own recordings only check that nothing gets worse.
++
++## Sealed, opened once
++
++| System | Outages | Licence | Made by |
++|---|--:|---|---|
++| **ITBench-Lite, SRE part** (ibm-research/ITBench-Lite): the OpenTelemetry demo shop on Kubernetes | 35 | Apache 2.0 | IBM Research |
++| **DejaVu system A** (Zenodo 6955909, A1 and A2): production system of an internet provider, faults injected by its engineers | about 188 | CC BY 4.0 | Tsinghua and partners |
++| **DejaVu system B** (same record): production system of a bank, faults injected by its engineers | about 158 | CC BY 4.0 | the same |
++
++- Only descriptions, papers, file names and sizes were read. The project looked at ITBench's program repository on 26 December (no recordings are in it) and never at the recordings. DejaVu's name occurs nowhere in the project.
++- Checksums: `round3/sealed.sha256`.
++- Each is converted after freezing by a script that fixes, before any answer of Secant is seen, which columns mean what. The same files go to both versions. Never handed over: ground truth, fault tables, dependency graphs of faults, and ITBench's own alerts except the time of the first one.
++- A right answer names the component the authors name: the service, container, database or machine, whatever measure of it they list. Where they list several, any of them.
++- Quiet cases: stretches of A and B at least 30 minutes away from every fault, as many as outages where the data allow it; ITBench's time before the fault where at least ten minutes exist.
++- Outages without readings before the fault, or whose component has no reading, request or line at all, are left out for both versions and counted.
++
++## May be learned from
++
++| System | Outages | Licence |
++|---|--:|---|
++| Online Boutique, Sock Shop, Train Ticket (RCAEval) | 735 | CC BY 4.0 |
++| TeaStore, PetShop, Social Network, opened in rounds 1 and 2 | 118 | CC BY 4.0 |
++| Train Ticket: AnoMod's part (Zenodo 18342898), DejaVu system D (Zenodo 6955909) | about 168 | CC BY 4.0 |
++| Hotel Reservation (Zenodo 15589018), if it can be read | not stated | CC BY 4.0 |
++| Our own drawn, recorded and simulated outages of rounds 1 and 2 | | the project's own |
++
++- Not used: DejaVu system C (one database, no services to choose from), NURSE and AIOpsLab's collection (non-commercial licences), Eadro and AIOps 2025 (no licence stated), OpenRCA (no licence stated on the copies found).
++
++## How choices are made
++
++- **Leave one system out:** Online Boutique, Sock Shop, Train Ticket (all three sources together), TeaStore, PetShop, Social Network and Hotel Reservation each take a turn. A model never learns from the system it is scored on.
++- Social Network's five outages in which nothing moves stay in; no answer is wrong there for everybody.
++- **Score:** the share of outages right with all the evidence, averaged over systems, so that a big set doesn't decide; quiet stretches accused are shown beside it.
++- Compared: the plain signs with fixed weights, a straight-line model over the few signs, boosted trees, the network, and round 6 as it is. Round 6 has learned from RCAEval, so on those three systems its figure flatters it.
++
++## The gate before the seal is broken
++
++The best model, inside the whole of Secant, must beat round 6 on the left-out systems that round 6 never learned from (TeaStore, PetShop, Social Network, Hotel Reservation if readable, Train Ticket's new sources): more right in total with p below 0.05, more right in at least two systems, and fewer quiet stretches accused or the same. If not, the round stops there and the seal stays whole for later.
++
++## What counts as a win, fixed now
++
++Whole Secant with the new part against the whole of the version to beat, on the same files, opened once:
++
++1. **The three sealed systems together, all the evidence:** more outages right, p below 0.05 in a paired exact test.
++2. **No system loses:** on none of the three fewer right by more than one outage in twenty.
++3. **Sure and wrong:** not more, over the three systems together.
++4. **Quiet stretches accused:** not more, over the systems that have them together.
++5. **Our own recordings** (round 2's 240, opened, and the guard set): not fewer right and not more healthy systems accused than the version to beat, beyond one in fifty; all of Secant's tests pass.
++
++All five, or it is not a win. Every figure is reported. If one of the sealed systems can't be read, it is left out for both, and at least two must remain.
+diff --git a/SECANT_RESEARCH/real_systems/WHY_REAL_FAILS.md b/SECANT_RESEARCH/real_systems/WHY_REAL_FAILS.md
+new file mode 100644
+index 0000000..f9d1802
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/WHY_REAL_FAILS.md
+@@ -0,0 +1,264 @@
++# Why Secant misses on real systems
++
++28 December 2026. All 118 outages of the three opened systems recorded by other people: TeaStore (41), PetShop (68), Social Network (9). "Secant" is round 6 (5892c40). My own figures, not marked by the examiner.
++
++These systems are opened. Rules may be drawn from them, but a rule drawn from here has to prove itself on a system that isn't in this file.
++
++## The answer
++
++- **In most cases the evidence was there and Secant didn't use it.** In 113 of 118 outages at least one of the sick service's own numbers moved well beyond its usual swings.
++- That alone isn't enough, because its neighbours' numbers move too. What counts is how often a sign points at the right one, and some do so far more often than Secant does.
++- **Five of the 118 can't be solved from their data.** Nothing moves beyond its usual swings. There "no name" is the right answer, and Secant gives it.
++
++| System | Secant right | Best single sign alone | How often that sign shows with nothing wrong |
++|---|--:|--:|--:|
++| TeaStore | 11 of 41 | memory fell by a fifth or more: 37 of 41 | 0 of 41 quiet stretches |
++| PetShop | 20 of 68 | errors up: 25 of 68; average delay up: 24 of 68 | 21 and 7 of 52 |
++| Social Network | 1 of 9 | requests fell to a quarter or less: 2 of 9 | 0 of 1 |
++
++A single sign says nothing about how the others vote, so these are not rival versions of Secant. They show which evidence is worth reading.
++
++## What goes wrong, and what a general rule would have to read
++
++### 1. A service that was replaced or restarted (TeaStore, 34 outages; 11 right)
++
++- **What happens:** the sick service comes back small or not at all. In 32 of the 34 its memory falls in one step, to between 9% and 75%, and in all 34 its requests fall to 4% or less. Its callers carry on and fail.
++- **What Secant does:** it blames the caller with the errors, the web page (20 times), because the sick service itself reports no error and no delay.
++- **Rule:** a sudden fall in a service's own memory is strong evidence against that service. With its requests gone at the same time, it was right in all 32 outages where both showed.
++- **Rule:** a service that reports nothing is not healthy when its callers used to reach it and no longer do.
++- **Beware:** a planned restart shows the same fall. It counts only together with failing callers or lost requests.
++
++### 2. A database without requests of its own (TeaStore, 7 outages; 0 right)
++
++- **What happens:** the database is held back (throttled 68% to 70% of the time instead of never: 3 outages) or its processor use rises about twentyfold (4 outages). Nobody records requests for it.
++- **What Secant does:** it blames the service in front of it, and is sure about it in all seven.
++- **Rule:** when a slow service has a neighbour that is seen only by its container, and that container is held back or suddenly busy, blame the neighbour. Right in 7 of 7; it showed in 1 of 41 quiet stretches.
++- **At the very least:** never be sure about the service in front while such a neighbour exists.
++
++### 3. A bystander that gets busy (TeaStore, 34 outages)
++
++- **What happens:** the callers ask the lookup service again and again. It goes from no requests to dozens.
++- **Rule:** requests that come from nowhere are a result of trouble, never its cause. This sign was strongest at the sick service in 0 of 34 outages.
++
++### 4. A fault that hits one request in a hundred (PetShop, slow search: 10 outages, 0 right)
++
++- **What happens:** the median and the 90% delay don't move at all. The 99% delay rises a hundredfold, and the average with it.
++- **Partly my fault:** my converter handed over only the 50% and 90% delays. With all five delay columns round 6 finds 25 of 68 instead of 20, and accuses 7 instead of 4 of 52 quiet stretches.
++- **Rule:** read the average and the 99% delay as well. The 99% delay ranks the search service first in 9 of these 10 outages.
++- **Beware:** the 99% delay also jumps in 28 of 52 quiet stretches, the average in only 7. Use the 99% delay to choose between services, not to decide that something is wrong.
++
++### 5. A slow part hidden behind its callers (PetShop, slow database table: 6 outages, 0 right)
++
++- **What happens:** every caller up to the front page gets slower by the same time, and callers with quieter pasts stand out more.
++- **Rule:** compare the added seconds, not only the added share. The deepest service that explains the others' added time is the one to blame. This needs to know who asks whom.
++- **When no requests are recorded,** a map of services has to come from the people who run the system. PetShop has one, and Secant doesn't read it in service outages.
++
++### 6. Small losses of answers (PetShop, 32 outages; 3 right)
++
++- **What happens:** a service answers 97% to 99% instead of 100%. Other parts fail all the time (some functions 5 requests in every 5 minutes), so their counts look bigger.
++- **Rule:** judge errors against the service's own past and as a share of its own requests. A part that always fails is not news.
++
++### 7. Nothing to see (Social Network, 5 outages)
++
++- **What happens:** three caches made smaller and two services killed, with about one request every five seconds. No reading, no request and no line changes.
++- **Rule:** none. A version that names somebody here is guessing.
++
++## What this means for training
++
++- The network of round 2 had practised with systems of ours, where the sick service usually reports its own trouble. On real systems it mostly doesn't.
++- The signs above are few, simple and carry meaning in any system. A small model over them may do more than a large network over many numbers. That is what round 3 tests, leaving out one whole system at a time.
++
++# How far each sign can be trusted
++
++"Seen" means more than six of the service's own usual swings, unless the name says otherwise.
++
++### TeaStore: 41 outages, 41 quiet stretches
++
++| Sign | Seen in outages | Strongest at the sick service | Seen at the sick service at all | Seen in quiet stretches |
++|---|--:|--:|--:|--:|
++| memory fell by a fifth or more | 37 | 37 | 37 | 0 |
++| load fell to a quarter or less | 38 | 34 | 34 | 0 |
++| memory fell and requests fell | 32 | 32 | 32 | 0 |
++| requests fell to a quarter or less | 38 | 30 | 34 | 0 |
++| cpu up | 30 | 21 | 23 | 0 |
++| throttled up | 7 | 7 | 7 | 1 |
++| held back or processor up, no requests of its own | 7 | 7 | 7 | 1 |
++| diskio up | 14 | 6 | 10 | 0 |
++| latency-50 up | 14 | 1 | 1 | 0 |
++| latency-90 up | 26 | 1 | 1 | 0 |
++| T.time up | 8 | 1 | 1 | 0 |
++| came from nowhere | 34 | 0 | 0 | 0 |
++| load up | 32 | 0 | 0 | 0 |
++| error up | 23 | 0 | 0 | 0 |
++| its requests fail | 23 | 0 | 1 | 0 |
++
++### PetShop: 68 outages, 52 quiet stretches
++
++| Sign | Seen in outages | Strongest at the sick service | Seen at the sick service at all | Seen in quiet stretches |
++|---|--:|--:|--:|--:|
++| error up | 52 | 25 | 32 | 21 |
++| latency-avg up | 64 | 24 | 52 | 7 |
++| latency-99 up | 64 | 20 | 45 | 28 |
++| latency-95 up | 63 | 12 | 41 | 35 |
++| latency-50 up | 45 | 8 | 20 | 4 |
++| latency-90 up | 56 | 8 | 27 | 30 |
++| load up | 38 | 1 | 4 | 14 |
++| load fell to a quarter or less | 41 | 0 | 0 | 17 |
++
++### Social: 9 outages, 1 quiet stretches
++
++| Sign | Seen in outages | Strongest at the sick service | Seen at the sick service at all | Seen in quiet stretches |
++|---|--:|--:|--:|--:|
++| requests fell to a quarter or less | 2 | 2 | 2 | 0 |
++| cpu up | 1 | 1 | 1 | 0 |
++| memory fell by a fifth or more | 1 | 1 | 1 | 0 |
++| its requests fail | 3 | 0 | 0 | 0 |
++| T.time up | 1 | 0 | 0 | 1 |
++
++# Case by case
++
++"Place" is the sick service's rank among all services on that sign. PetShop's signs come from all five delay columns, its Secant answers from the two that were handed over in the test. Being first on one of a dozen signs is a low bar: an innocent service is usually first on another. The table above is the fairer measure.
++
++## In short
++
++| System | What the evidence shows of the sick service | Outages | Right | Wrong | No name |
++|---|---|--:|--:|--:|--:|
++| PetShop | among the first three | 7 | 3 | 2 | 2 |
++| PetShop | hidden behind others | 8 | 1 | 5 | 2 |
++| PetShop | it stands out most | 53 | 16 | 9 | 28 |
++| Social Network | it stands out most | 4 | 1 | 2 | 1 |
++| Social Network | nothing moves | 5 | 0 | 0 | 5 |
++| TeaStore | it stands out most | 41 | 11 | 29 | 1 |
++
++## TeaStore, every outage
++
++| Case | Fault | Sick service | Its clearest signs | Read as | Round 6 |
++|---|---|---|---|---|---|
++| 20261016T002739Z_h1-image-cpu-throttle | cpu-throttle | teastore-image | memory fell to 25% (place 1); requests fell to 1% (place 1); disk (place 2) | it stands out most | wrong: teastore-webui |
++| 20261016T002739Z_h2-recommender-oom | oom | teastore-recommender | memory fell to 9% (place 1); requests fell to 3% (place 1); processor (place 1) | it stands out most | right |
++| 20261016T002739Z_h3-auth-jvm-heap | jvm-heap | teastore-auth | processor (place 1); memory fell to 32% (place 1); requests fell to 2% (place 1) | it stands out most | wrong: teastore-webui |
++| 20261016T002739Z_h4-db-cpu-throttle | cpu-throttle | teastore-db | throttled (place 1) | it stands out most | wrong: teastore-persistence |
++| 20261016T002739Z_h5-image-registry-misconfig | registry-misconfig | teastore-image | memory fell to 64% (place 1); requests fell to 2% (place 1); processor (place 2) | it stands out most | right |
++| 20261016T002739Z_h6-recommender-down | down | teastore-recommender | requests fell to 2% (place 1) | it stands out most | no name |
++| 20261016T151716Z_h1-image-cpu-throttle | cpu-throttle | teastore-image | memory fell to 25% (place 1); requests fell to 2% (place 1) | it stands out most | wrong: teastore-webui |
++| 20261016T151716Z_h2-recommender-oom | oom | teastore-recommender | disk (place 1); memory fell to 9% (place 1); requests fell to 1% (place 1) | it stands out most | wrong: teastore-persistence |
++| 20261016T151716Z_h3-auth-jvm-heap | jvm-heap | teastore-auth | processor (place 1); memory fell to 34% (place 1); requests fell to 2% (place 1) | it stands out most | wrong: teastore-webui |
++| 20261016T151716Z_h4-db-cpu-throttle | cpu-throttle | teastore-db | throttled (place 1); memory fell to 61% (place 1) | it stands out most | wrong: teastore-persistence |
++| 20261016T151716Z_h5-image-registry-misconfig | registry-misconfig | teastore-image | memory fell to 75% (place 1); requests fell to 2% (place 1); processor (place 2) | it stands out most | wrong: teastore-webui |
++| 20261016T151716Z_h6-recommender-down | down | teastore-recommender | requests fell to 3% (place 1) | it stands out most | wrong: teastore-persistence |
++| 20261016T223053Z_g1-auth-cpu-throttle | cpu-throttle | teastore-auth | memory fell to 23% (place 1); requests fell to 1% (place 1) | it stands out most | wrong: teastore-webui |
++| 20261016T223053Z_g2-persistence-down | down | teastore-persistence | memory fell to 67% (place 1); requests fell to 1% (place 1) | it stands out most | wrong: teastore-webui |
++| 20261016T223053Z_g3-image-memory-limit | memory-limit | teastore-image | disk (place 1); memory fell to 16% (place 1); requests fell to 3% (place 1) | it stands out most | right |
++| 20261016T223053Z_g4-db-memory-limit | memory-limit | teastore-db | throttled (place 1); processor (place 1); memory fell to 19% (place 1) | it stands out most | wrong: teastore-persistence |
++| 20261016T223053Z_g5-recommender-cpu-throttle | cpu-throttle | teastore-recommender | memory fell to 13% (place 1); requests fell to 1% (place 1); processor (place 1) | it stands out most | right |
++| 20261016T223053Z_g6-persistence-jvm-heap | jvm-heap | teastore-persistence | memory fell to 29% (place 1); requests fell to 3% (place 1); processor (place 1) | it stands out most | wrong: teastore-webui |
++| 20261017T050131Z_g1-auth-cpu-throttle | cpu-throttle | teastore-auth | memory fell to 14% (place 1); requests fell to 1% (place 2) | it stands out most | wrong: teastore-webui |
++| 20261017T050131Z_g2-persistence-down | down | teastore-persistence | memory fell to 75% (place 1); requests fell to 1% (place 1) | it stands out most | wrong: teastore-webui |
++| 20261017T050131Z_g3-image-memory-limit | memory-limit | teastore-image | memory fell to 15% (place 1); requests fell to 1% (place 1); processor (place 1) | it stands out most | right |
++| 20261017T050131Z_g4-db-memory-limit | memory-limit | teastore-db | throttled (place 1); processor (place 1); memory fell to 18% (place 1) | it stands out most | wrong: teastore-persistence |
++| 20261017T050131Z_g5-recommender-cpu-throttle | cpu-throttle | teastore-recommender | memory fell to 14% (place 1); requests fell to 0% (place 1); processor (place 1) | it stands out most | right |
++| 20261017T050131Z_g6-persistence-jvm-heap | jvm-heap | teastore-persistence | memory fell to 34% (place 1); requests fell to 2% (place 1); processor (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261013T051436Z_h3-auth-jvm-heap | jvm-heap | teastore-auth | processor (place 1); memory fell to 31% (place 1); requests fell to 3% (place 2) | it stands out most | wrong: teastore-webui |
++| early_20261013T061915Z_g1-auth-cpu-throttle | cpu-throttle | teastore-auth | memory fell to 20% (place 1); requests fell to 2% (place 2) | it stands out most | wrong: teastore-webui |
++| early_20261013T061915Z_g2-persistence-down | down | teastore-persistence | memory fell to 75% (place 1); requests fell to 3% (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261013T061915Z_g3-image-memory-limit | memory-limit | teastore-image | memory fell to 15% (place 1); requests fell to 3% (place 1); processor (place 1) | it stands out most | right |
++| early_20261013T061915Z_g4-db-memory-limit | memory-limit | teastore-db | throttled (place 1); processor (place 1); memory fell to 20% (place 1) | it stands out most | wrong: teastore-persistence |
++| early_20261013T061915Z_g5-recommender-cpu-throttle | cpu-throttle | teastore-recommender | memory fell to 14% (place 1); requests fell to 0% (place 1); processor (place 1) | it stands out most | right |
++| early_20261013T061915Z_g6-persistence-jvm-heap | jvm-heap | teastore-persistence | memory fell to 32% (place 1); requests fell to 1% (place 1); processor (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261013T143247Z_g1-auth-cpu-throttle | cpu-throttle | teastore-auth | memory fell to 20% (place 1); requests fell to 3% (place 1); disk (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261013T143247Z_g2-persistence-down | down | teastore-persistence | memory fell to 75% (place 1); requests fell to 2% (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261013T143247Z_g3-image-memory-limit | memory-limit | teastore-image | memory fell to 17% (place 1); requests fell to 2% (place 1); processor (place 1) | it stands out most | right |
++| early_20261013T143247Z_g4-db-memory-limit | memory-limit | teastore-db | throttled (place 1); processor (place 1); memory fell to 28% (place 1) | it stands out most | wrong: teastore-persistence |
++| early_20261013T143247Z_g5-recommender-cpu-throttle | cpu-throttle | teastore-recommender | memory fell to 14% (place 1); requests fell to 3% (place 1); processor (place 1) | it stands out most | right |
++| early_20261013T143247Z_g6-persistence-jvm-heap | jvm-heap | teastore-persistence | memory fell to 38% (place 1); requests fell to 2% (place 1); processor (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261016T075241Z_h1-image-cpu-throttle | cpu-throttle | teastore-image | memory fell to 26% (place 1); requests fell to 0% (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261016T075241Z_h3-auth-jvm-heap | jvm-heap | teastore-auth | median delay (place 1); request time (place 1); 90% delay (place 1) | it stands out most | wrong: teastore-webui |
++| early_20261016T075241Z_h4-db-cpu-throttle | cpu-throttle | teastore-db | throttled (place 1) | it stands out most | wrong: teastore-persistence |
++| early_20261016T075241Z_h5-image-registry-misconfig | registry-misconfig | teastore-image | memory fell to 71% (place 1); requests fell to 1% (place 1); processor (place 1) | it stands out most | right |
++
++## PetShop, every outage
++
++| Case | Fault | Sick service | Its clearest signs | Read as | Round 6 |
++|---|---|---|---|---|---|
++| hightraffic_test0 | latency | lambdastatusupdater | average delay (place 1); 90% delay (place 1); median delay (place 2) | it stands out most | right |
++| hightraffic_test1 | latency | lambdastatusupdater | 90% delay (place 2); 90% delay (place 3); 95% delay (place 3) | among the first three | right |
++| hightraffic_test10 | availability | payforadoption | errors (place 1); 95% delay (place 11); 99% delay (place 13) | it stands out most | no name |
++| hightraffic_test11 | availability | lambdastatusupdater | errors (place 1); errors (place 1) | it stands out most | no name |
++| hightraffic_test12 | availability | payforadoption | errors (place 1); 95% delay (place 9); 99% delay (place 14) | it stands out most | no name |
++| hightraffic_test13 | availability | lambdastatusupdater | errors (place 1); errors (place 1) | it stands out most | no name |
++| hightraffic_test14 | availability | petlistadoptions | errors (place 1) | it stands out most | wrong: lambda_step_priceLessThan55 |
++| hightraffic_test15 | availability | petlistadoptions | errors (place 2) | among the first three | wrong: lambda_step_priceLessThan55 |
++| hightraffic_test16 | availability | petlistadoptions | errors (place 1) | it stands out most | wrong: AWS::StepFunctions::StateMachine |
++| hightraffic_test17 | availability | petlistadoptions | errors (place 1); 95% delay (place 10) | it stands out most | no name |
++| hightraffic_test2 | latency | lambdastatusupdater | average delay (place 2); 90% delay (place 2); 95% delay (place 3) | among the first three | right |
++| hightraffic_test3 | latency | petInfo | average delay (place 7); 99% delay (place 8); 95% delay (place 14) | hidden behind others | wrong: lambda_step_priceLessThan55 |
++| hightraffic_test4 | latency | lambdastatusupdater | median delay (place 2); average delay (place 3); 90% delay (place 3) | among the first three | right |
++| hightraffic_test5 | latency | petInfo | average delay (place 6); 95% delay (place 6); 99% delay (place 8) | hidden behind others | wrong: servi-lista.us-west-2.elb.amazonaw |
++| hightraffic_test6 | latency | payforadoption | median delay (place 6); average delay (place 6); 90% delay (place 7) | hidden behind others | wrong: lambda_step_priceGreaterThan55_AWS |
++| hightraffic_test7 | latency | payforadoption | average delay (place 7); median delay (place 8); 90% delay (place 9) | hidden behind others | wrong: servi-petsi.us-west-2.elb.amazonaw |
++| hightraffic_test8 | latency | payforadoption | average delay (place 6); median delay (place 7); 90% delay (place 7) | hidden behind others | right |
++| hightraffic_test9 | latency | payforadoption | average delay (place 2); 90% delay (place 5); median delay (place 6) | among the first three | wrong: lambda_step_priceLessThan55_AWS::L |
++| hightraffic_train0 | latency | PetSearch | 99% delay (place 1); average delay (place 1); 90% delay (place 6) | it stands out most | wrong: servi-petsi.us-west-2.elb.amazonaw |
++| hightraffic_train1 | latency | PetSearch | 99% delay (place 1); average delay (place 7); 95% delay (place 8) | it stands out most | wrong: lambda_step_priceGreaterThan55_AWS |
++| hightraffic_train2 | latency | PetSearch | 99% delay (place 1); average delay (place 2); 95% delay (place 3) | it stands out most | wrong: AWS::StepFunctions::StateMachine |
++| hightraffic_train3 | latency | PetSearch | 99% delay (place 1); average delay (place 4); 95% delay (place 7) | it stands out most | wrong: lambda_step_priceGreaterThan55_AWS |
++| hightraffic_train4 | availability | PetSearch | errors (place 1); errors (place 2); average delay (place 6) | it stands out most | no name |
++| hightraffic_train5 | availability | PetSearch | errors (place 1); errors (place 3); 99% delay (place 3) | it stands out most | wrong: lambda_step_priceLessThan55 |
++| hightraffic_train6 | availability | PetSearch | errors (place 1); errors (place 2); 99% delay (place 2) | it stands out most | no name |
++| hightraffic_train7 | availability | PetSearch | errors (place 1); 99% delay (place 3); errors (place 4) | it stands out most | no name |
++| lowtraffic_test0 | latency | petInfo | 99% delay (place 5); average delay (place 5); 95% delay (place 5) | hidden behind others | no name |
++| lowtraffic_test1 | latency | lambdastatusupdater | average delay (place 1); 95% delay (place 1); median delay (place 2) | it stands out most | right |
++| lowtraffic_test10 | availability | petlistadoptions | errors (place 1) | it stands out most | no name |
++| lowtraffic_test11 | availability | petlistadoptions | errors (place 2) | among the first three | no name |
++| lowtraffic_test12 | availability | payforadoption | errors (place 1); 90% delay (place 1); 95% delay (place 2) | it stands out most | right |
++| lowtraffic_test13 | availability | petlistadoptions | errors (place 1) | it stands out most | no name |
++| lowtraffic_test14 | availability | lambdastatusupdater | errors (place 1); errors (place 1); average delay (place 1) | it stands out most | no name |
++| lowtraffic_test15 | availability | lambdastatusupdater | errors (place 1); errors (place 1); 99% delay (place 1) | it stands out most | no name |
++| lowtraffic_test16 | availability | payforadoption | errors (place 1); 95% delay (place 1); 99% delay (place 3) | it stands out most | no name |
++| lowtraffic_test17 | availability | petlistadoptions | errors (place 1) | it stands out most | no name |
++| lowtraffic_test2 | latency | payforadoption | 90% delay (place 1); median delay (place 1); average delay (place 1) | it stands out most | right |
++| lowtraffic_test3 | latency | payforadoption | 90% delay (place 1); median delay (place 1); average delay (place 1) | it stands out most | right |
++| lowtraffic_test4 | latency | payforadoption | median delay (place 1); 90% delay (place 1); average delay (place 1) | it stands out most | right |
++| lowtraffic_test5 | latency | lambdastatusupdater | average delay (place 1); 95% delay (place 1); median delay (place 2) | it stands out most | right |
++| lowtraffic_test6 | latency | petInfo | 99% delay (place 6); average delay (place 6); 95% delay (place 6) | hidden behind others | no name |
++| lowtraffic_test7 | latency | lambdastatusupdater | average delay (place 1); 95% delay (place 1); median delay (place 2) | it stands out most | right |
++| lowtraffic_test8 | latency | lambdastatusupdater | average delay (place 1); 95% delay (place 1); 99% delay (place 1) | it stands out most | right |
++| lowtraffic_test9 | latency | payforadoption | 90% delay (place 1); median delay (place 1); average delay (place 1) | it stands out most | right |
++| lowtraffic_train0 | latency | PetSearch | 99% delay (place 1); average delay (place 1); 95% delay (place 4) | it stands out most | no name |
++| lowtraffic_train1 | latency | PetSearch | 99% delay (place 1); average delay (place 1) | it stands out most | no name |
++| lowtraffic_train2 | latency | PetSearch | 99% delay (place 1); average delay (place 2) | it stands out most | wrong: servi-searc.us-west-2.elb.amazonaw |
++| lowtraffic_train3 | latency | PetSearch | 99% delay (place 1); average delay (place 1); 95% delay (place 3) | it stands out most | no name |
++| lowtraffic_train4 | availability | PetSearch | errors (place 1); 95% delay (place 1); average delay (place 1) | it stands out most | no name |
++| lowtraffic_train5 | availability | PetSearch | errors (place 1); 99% delay (place 1); average delay (place 2) | it stands out most | no name |
++| lowtraffic_train6 | availability | PetSearch | errors (place 1); 90% delay (place 1); 95% delay (place 1) | it stands out most | right |
++| lowtraffic_train7 | availability | PetSearch | errors (place 1); 95% delay (place 1); 99% delay (place 1) | it stands out most | no name |
++| temporaltraffic1_test0 | latency | payforadoption | median delay (place 1); average delay (place 1); 90% delay (place 2) | it stands out most | right |
++| temporaltraffic1_test1 | latency | petInfo | 95% delay (place 5); 99% delay (place 6); average delay (place 6) | hidden behind others | wrong: servi-searc.us-west-2.elb.amazonaw |
++| temporaltraffic1_test2 | latency | lambdastatusupdater | median delay (place 1); 95% delay (place 1); average delay (place 2) | it stands out most | right |
++| temporaltraffic1_test3 | availability | payforadoption | errors (place 1); 95% delay (place 1); 90% delay (place 3) | it stands out most | right |
++| temporaltraffic1_test4 | availability | petlistadoptions | errors (place 1) | it stands out most | no name |
++| temporaltraffic1_test5 | availability | lambdastatusupdater | errors (place 1); errors (place 2) | it stands out most | no name |
++| temporaltraffic1_train0 | latency | PetSearch | average delay (place 1) | it stands out most | no name |
++| temporaltraffic1_train1 | availability | PetSearch | errors (place 1); 99% delay (place 1); average delay (place 1) | it stands out most | wrong: servi-searc.us-west-2.elb.amazonaw |
++| temporaltraffic2_test0 | latency | petInfo | average delay (place 3); 95% delay (place 3); 99% delay (place 6) | among the first three | no name |
++| temporaltraffic2_test1 | latency | lambdastatusupdater | median delay (place 1); average delay (place 1); 90% delay (place 1) | it stands out most | right |
++| temporaltraffic2_test2 | latency | payforadoption | average delay (place 1); median delay (place 1); 90% delay (place 2) | it stands out most | right |
++| temporaltraffic2_test3 | availability | lambdastatusupdater | errors (place 1); errors (place 1); 99% delay (place 1) | it stands out most | no name |
++| temporaltraffic2_test4 | availability | petlistadoptions | errors (place 1) | it stands out most | no name |
++| temporaltraffic2_test5 | availability | payforadoption | errors (place 1); 95% delay (place 2); average delay (place 2) | it stands out most | no name |
++| temporaltraffic2_train0 | latency | PetSearch | 99% delay (place 1); average delay (place 1) | it stands out most | no name |
++| temporaltraffic2_train1 | availability | PetSearch | errors (place 1); 95% delay (place 1); 99% delay (place 1) | it stands out most | no name |
++
++## Social Network, every outage
++
++| Case | Fault | Sick service | Its clearest signs | Read as | Round 6 |
++|---|---|---|---|---|---|
++| social_Code_Stop_MediaService | Code_Stop | media-service | requests fell to 0% (place 1) | it stands out most | wrong: nginx-thrift |
++| social_Code_Stop_TextService | Code_Stop | text-service | requests fell to 0% (place 1) | it stands out most | right |
++| social_Code_Stop_UserService | Code_Stop | user-service | processor (place 1) | it stands out most | wrong: social-graph-service |
++| social_DB_Redis_CacheLimit_HomeTimeline | DB_Redis_CacheLimit | home-timeline-redis | nothing beyond its usual swings | nothing moves | no name |
++| social_DB_Redis_CacheLimit_SocialGraph | DB_Redis_CacheLimit | social-graph-redis | nothing beyond its usual swings | nothing moves | no name |
++| social_DB_Redis_CacheLimit_UserTimeline | DB_Redis_CacheLimit | user-timeline-redis | nothing beyond its usual swings | nothing moves | no name |
++| social_Svc_Kill_Media | Svc_Kill | media-service | nothing beyond its usual swings | nothing moves | no name |
++| social_Svc_Kill_SocialGraph | Svc_Kill | social-graph-service | memory fell to 18% (place 1) | it stands out most | no name |
++| social_Svc_Kill_UserTimeline | Svc_Kill | user-timeline-service | nothing beyond its usual swings | nothing moves | no name |
+diff --git a/SECANT_RESEARCH/real_systems/build5.py b/SECANT_RESEARCH/real_systems/build5.py
+new file mode 100644
+index 0000000..da5e489
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/build5.py
+@@ -0,0 +1,60 @@
++"""Tables of the few signs for every opened outage: python build3.py <source> ..."""
++import os
++os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
++import importlib.util, hashlib, json, pickle, random, sys, warnings
++from concurrent.futures import ProcessPoolExecutor
++from dataclasses import replace
++from pathlib import Path
++import data
++from build import calm, compact
++from data import Outage
++from features import thin, damage
++from few import table3 as only3
++from features import table
++import numpy as np
++from secant_court.telemetry import read
++from secant_court.paths import Span
++def table3(o):
++    """The few signs beside everything Secant and round 2's network read, and Secant's own belief is worked out from those later."""
++    nodes = sorted({c.rpartition("_")[0] for c in o.series} | {s.service for s in o.spans} | {x[1] for x in o.lines if x[1]})
++    a = dict(name=o.name, source=o.source, kind=o.kind, group=o.group, nodes=nodes, y=np.array([n in o.right for n in nodes], bool), healthy=not o.right, system=o.note.get("system", ""), case=np.zeros(8, np.float32))
++    if len(nodes) < 2: return a
++    found = PT.count(o.times, o.series, o.since, o.spans, o.lines, nodes); a["x"] = np.stack([found[k] for k in SIGNS5], 1).astype(np.float32)
++    key = OUT.parent / "big4" / (hashlib.md5(f"{o.source} {o.name} {o.since} {len(o.spans)} {len(o.lines)} {sum(v is not None for c in o.series.values() for v in c)}".encode()).hexdigest() + ".pkl")
++    if key.exists(): t = pickle.loads(key.read_bytes())
++    else:
++        t = table(o); key.parent.mkdir(exist_ok=True); key.write_bytes(pickle.dumps(dict(nodes=t["nodes"], x=t["x"], known=t["known"], speaks=t["speaks"], rises=t["rises"]), 5))
++    at = {n: i for i, n in enumerate(t["nodes"])}
++    big = np.zeros((len(a["nodes"]), t["x"].shape[1]), np.float32); order = np.full(len(a["nodes"]), -1)
++    for i, n in enumerate(a["nodes"]):
++        if n in at: big[i], order[i] = t["x"][at[n]], at[n]
++    return a | dict(big=np.nan_to_num(big), order=order, known=t["known"], speaks=t["speaks"], rises=t["rises"])
++OUT = Path.home() / "data/tables5"
++import shutil; (Path.home() / "work/repo/secant_court/points.py").write_text((Path.home() / "work/r6code/secant_court/points.py").read_text()); from secant_court import points as PT; from gate5 import NAMES as SIGNS5; warnings.filterwarnings("ignore")
++def folder(f: Path, source: str) -> Outage:
++    """As data.recording, but with every node of the authors' service as right."""
++    from data import span
++    t = json.loads((f / "truth.json").read_text()); right = (t.get("expect") or {}).get("services") or [n for n in (t.get("node"), *t.get("also", [])) if n]
++    r = read(f / "telemetry.csv"); n = sum(x < t["fault_off"] for x in r.times)
++    lines = [(x["time"], x["service"], x["level"], x["message"], x["count"]) for x in map(json.loads, (f / "logs.jsonl").read_text().splitlines()) if x["time"] < t["fault_off"]]
++    spans = [s for x in (f / "traces.jsonl").read_text().splitlines() if (s := span(json.loads(x))) and s.start < t["fault_off"]]
++    return Outage(f.name, source, t["kind"], f"{source} {f.name}", "learn", t["fault_on"], right, r.times[:n], {k: v[:n] for k, v in r.series.items()}, lines, spans, t["system"]["names"], dict(system=source))
++def _one(job):
++    f, source = job; rows = []
++    o = compact(pickle.loads(f.read_bytes()) if f.suffix == ".pkl" else folder(f, source))
++    jobs = [o] + ([calm(o)] if source in ("rcaeval", "dejavud") and o.since - o.times[0] > 200 else [])
++    for q in jobs:
++        r = random.Random(f"few {source} {q.name} {bool(q.right)}")
++        for keep in (1.0, 0.25): rows.append(table3(thin(q, keep, r)) | dict(copy=f"thin {keep}" if keep < 1 else "whole"))
++        for _ in range(1): rows.append(table3(damage(q, r)[0]) | dict(copy="damaged"))
++    return [x for x in rows if len(x["nodes"]) > 1 and (x["y"].any() or x["healthy"])]
++def main():
++    H = Path.home() / "data"; OUT.mkdir(exist_ok=True)
++    where = dict(petshop=[(f, "petshop") for f in sorted((H / "r3/petall").iterdir())], social=[(f, "social") for f in sorted((H / "final2/real").glob("social*"))], teastore=[(f, "teastore") for f in sorted((H / "final/teastore").iterdir()) if f.is_dir()],
++                 rcaeval=[(f, "rcaeval") for f in sorted((H / "cache").glob("rcaeval*.pkl"))], live2=[(f, "live2") for f in sorted((H / "final2/live").iterdir()) if f.is_dir()], oldfinal=[(f, "oldfinal") for f in sorted((H / "final/live").iterdir()) if f.is_dir()],
++                 own=[(f, "own") for f in sorted((H / "cache").glob("*.pkl")) if f.name.startswith(("drawn", "kit"))], practice2=[(f, "practice2") for f in sorted((H / "practice2").iterdir()) if (f / "truth.json").exists()], dejavud=[(f, "dejavud") for f in sorted((H / "r3/dejavud").glob("*"))], hotel=[(f, "hotel") for f in sorted((H / "r3/hotel").glob("*"))], anomodtt=[(f, "anomodtt") for f in sorted((H / "r3/anomodtt").glob("*"))])
++    with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as pool:
++        for s in sys.argv[1:]:
++            rows = [r for got in pool.map(_one, where[s], chunksize=2) for r in got]
++            (OUT / f"{s}.pkl").write_bytes(pickle.dumps(rows, 5)); print(s, len(where[s]), "cases", len(rows), "tables", flush=True)
++if __name__ == "__main__": main()
+diff --git a/SECANT_RESEARCH/real_systems/final_fit5.py b/SECANT_RESEARCH/real_systems/final_fit5.py
+new file mode 100644
+index 0000000..7b32367
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/final_fit5.py
+@@ -0,0 +1,10 @@
++"""The chosen way: cap 1.5, our own recordings count as two systems, floor .005, pull .01. Writes the points for the engine, and those with one system left out. Round 2's 240 recordings (own2) are never learned from."""
++import json, numpy as np, learn5b as B
++from pathlib import Path
++from learn5b import *
++if __name__ == "__main__":
++    B.ROWS = table(); out = Path.home() / "data/r3/points"; out.mkdir(exist_ok=True)
++    for s in ("Hot", "Pet", "Soc", "Tea", "TkD", "own2"):
++        r, w = B.job((s, 2, .005, .01)); d = {k: round(float(v), 3) for k, v in zip(NAMES, w[1:])}
++        (out / ("all.json" if s == "own2" else f"without_{s}.json")).write_text(json.dumps(dict(belief=round(float(w[0]), 3), points={k: v for k, v in d.items() if v >= .02}), indent=1)); print(s, r)
++    print((out / "all.json").read_text())
+diff --git a/SECANT_RESEARCH/real_systems/gate5.py b/SECANT_RESEARCH/real_systems/gate5.py
+new file mode 100644
+index 0000000..d6be45f
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/gate5.py
+@@ -0,0 +1,36 @@
++"""The engine's own signs, Secant's own gate: how many right on every system, for a set of points. Nothing is fitted."""
++import os, sys, pickle
++os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
++from pathlib import Path
++import numpy as np, loso
++from stack import belief
++from secant_court import points as PT
++loso.T3 = Path.home() / "data/tables5"
++NAMES = ("its readings stopped", "memory and load both fell", "memory stepped", "reached less by its askers", "first missing", "first missing below a failing asker", "only its container, busy or held", "held back", "restarts", "processor", "own readings", "typical delay", "tail delay", "added seconds", "own time", "errors", "requests fail", "fails with nobody below failing", "new trouble in its lines", "load fell against the rest", "strongest of all signs", "how many signs lead")
++HAND = dict(zip(NAMES, (3.0, 4.0, 1.0, .5, 1.0, 1.5, .8, .5, .5, .7, .3, .4, .4, .4, .7, .4, .3, 1.5, .4, .3, .7, 1.0)))  # as set by hand, and what learning starts from
++OPEN = [NAMES.index(n) for n in ('held back', 'only its container, busy or held', 'restarts')]
++ALL = ("hotel", "petshop", "social", "teastore", "dejavud", "rcaeval", "live2", "oldfinal", "practice2")
++SHORT = {"Hotel": "Hot", "PetShop": "Pet", "Social Network": "Soc", "TeaStore": "Tea", "Ticket DejaVu": "TkD", "Online Boutique": "OB*", "Sock Shop": "SS*", "Train Ticket": "TT*", "live2": "own2", "oldfinal": "own1", "practice2": "ownp"}
++REAL = ("Hot", "Pet", "Soc", "Tea", "TkD")
++def capped(x):
++    x = x.copy(); x[:, OPEN] = np.minimum(x[:, OPEN], 1.5); return x
++def table():
++    rows = []
++    for t in loso.load(ALL):
++        p, names = belief(t); s = SHORT.get(t["sys"], SHORT.get(t["source"], t["sys"])); rows.append(dict(sys=s, copy=t["copy"][:4], x=capped(t["x"].astype(float)), y=t["y"], h=t["healthy"], p=p, names=names, kind=t["kind"], name=t["name"], nodes=t["nodes"]))
++    return [t for t in rows if t["copy"] in ("whol", "thin")]
++def pick(t, w, a, floor): return int(np.argmax(a * np.log(np.maximum(t["p"], floor)) + t["x"] @ w))
++def run(rows, points, a=.7, floor=.005):
++    w = np.array([(points or {}).get(n, 0) for n in NAMES], float); out = {}
++    for t in rows:
++        if t["h"]: continue
++        j = pick(t, w, a, floor) if points else int(np.argmax(t["p"])); r = out.setdefault((t["sys"], t["copy"]), [0, 0]); r[0] += bool(t["names"] and t["y"][j]); r[1] += 1
++    return out
++def show(label, o, base=None):
++    S = [s for s in dict.fromkeys(SHORT.values()) if (s, "whol") in o]
++    print(f"{label[:34]:34}" + " ".join(f"{s} {o[s, 'whol'][0]:3}/{o[s, 'whol'][1]}|{o[s, 'thin'][0]:3}" for s in S) + f"  REAL {sum(o[s, 'whol'][0] for s in S if s in REAL)}|{sum(o[s, 'thin'][0] for s in S if s in REAL)} mean {np.mean([o[s, 'whol'][0] / o[s, 'whol'][1] for s in S if s in REAL]):.3f}  OWN {sum(o[s, 'whol'][0] for s in S if 'own' in s)}|{sum(o[s, 'thin'][0] for s in S if 'own' in s)}", flush=True)
++if __name__ == "__main__":
++    rows = table(); show("Secant's own order", run(rows, None)); show("points as they are", run(rows, HAND))
++    for a in (.7, 1.0, 1.4):
++        for f in (.02, .05, .1): show(f"belief {a} floor {f}", run(rows, HAND, a, f))
++    for n in NAMES: show("without " + n, run(rows, {k: v for k, v in HAND.items() if k != n}))
+diff --git a/SECANT_RESEARCH/real_systems/learn5b.py b/SECANT_RESEARCH/real_systems/learn5b.py
+new file mode 100644
+index 0000000..81791b5
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/learn5b.py
+@@ -0,0 +1,28 @@
++"""How much our own recordings should weigh. live2 is never learned from here; the real systems are left out one by one. python learn5b.py"""
++import learn5 as L, numpy as np, sys
++from learn5 import *
++def fit(rows, pull, floor, w0, a0, ownw, steps=250):
++    k = {t["name"]: 0 for t in rows}
++    return None
++def job(j):
++    s, ownw, floor, pull = j
++    keep = [t for t in ROWS if t["sys"] != "own2" and (fam(t["sys"]) != fam(s) or s == "own2")]
++    # own counts as `ownw` systems: repeat its family weight through a scaled copy count
++    rows = [t for t in keep if not t["h"] and t["y"].any()]; n = {}
++    for t in rows: n[fam(t["sys"]), t["copy"]] = n.get((fam(t["sys"]), t["copy"]), 0) + 1
++    X = np.concatenate([np.c_[np.log(np.maximum(t["p"], floor)), t["x"]] for t in rows]); y = np.concatenate([t["y"] for t in rows]); l = np.array([len(t["y"]) for t in rows]); st = np.r_[0, np.cumsum(l)]; of = np.repeat(np.arange(len(rows)), l)
++    W = np.array([(1 if t["copy"] == "whol" else .5) * (ownw if fam(t["sys"]) == "own" else 1) / n[fam(t["sys"]), t["copy"]] for t in rows]); W /= W.sum(); c = np.r_[1.0, [HAND[k] for k in NAMES]]; w = c.copy(); m = q = np.zeros_like(w)
++    for i in range(1, 251):
++        z = X @ w; e = np.exp(z - np.maximum.reduceat(z, st[:-1])[of]); p = e / np.add.reduceat(e, st[:-1])[of]; r = np.add.reduceat(p * y, st[:-1])[of]
++        g = X.T @ ((p - p * y / np.maximum(r, 1e-12)) * W[of]) + pull * (w - c); m = .9 * m + .1 * g; q = .99 * q + .01 * g * g
++        w = np.maximum(w - .04 * (m / (1 - .9 ** i)) / (np.sqrt(q / (1 - .99 ** i)) + 1e-8), 0)
++    return run([t for t in ROWS if t["sys"] == s], dict(zip(NAMES, w[1:])), w[0], floor), w
++if __name__ == "__main__":
++    ROWS = table(); S = [s for s in SHORT.values() if any(t["sys"] == s for t in ROWS) and s not in ("own1", "ownp")]; show("Secant's own order", run([t for t in ROWS if t["sys"] in S], None))
++    K = [(o, f, .01) for o in (1, 3, 6) for f in (.02, .005, .001)]; J = [(s, *k) for k in K for s in S]
++    with ProcessPoolExecutor(4, mp_context=mp.get_context("fork")) as ex: got = dict(zip(J, ex.map(job, J)))
++    for k in K:
++        o = {}
++        for s in S: o |= got[(s, *k)][0]
++        show(f"own counts {k[0]}, floor {k[1]}", o)
++    if "--w" in sys.argv: print({k: round(float(v), 2) for k, v in zip(["belief", *NAMES], got[("own2", 3, .005, .01)][1])})
+diff --git a/SECANT_RESEARCH/real_systems/left_out.txt b/SECANT_RESEARCH/real_systems/left_out.txt
+new file mode 100644
+index 0000000..3fbec2f
+--- /dev/null
++++ b/SECANT_RESEARCH/real_systems/left_out.txt
+@@ -0,0 +1,6 @@
++Tea 41 11->33 won 22 lost 0 p 0.00000 quiet accused 29->29 of 41, sure and wrong 12->5
++Pet 68 25->34 won 9 lost 0 p 0.00391 quiet accused 7->7 of 52, sure and wrong 0->0
++Soc 9 1->2 won 1 lost 0 p 1.00000 quiet accused 1->1 of 1, sure and wrong 0->0
++Hot 200 87->103 won 27 lost 11 p 0.01385 quiet accused 4->4 of 10, sure and wrong 2->1
++TkD 156 43->68 won 27 lost 2 p 0.00000 quiet accused 0->0 of 4, sure and wrong 0->0
++ALL [167, 240, 86, 13, 41, 41] p 2.288987396986294e-14
+diff --git a/docs/setup.md b/docs/setup.md
+index 8815758..d407182 100644
+--- a/docs/setup.md
++++ b/docs/setup.md
+@@ -150,6 +150,7 @@ Copy `.env.example`. Nothing in it is required. Docker compose reads `.env` by i
+ | `SECANT_WATCH_SECONDS` | 0 | Look for a new day this often. 0: only when asked |
+ | `SECANT_WORKERS` | 2 | Investigations at the same time |
+ | `SECANT_NEW_PASSWORD` | not set | For scripted setups, instead of the question from `add-user` |
++| `SECANT_POINTS` | on | In a service incident, signs learned on real systems may put another service first. `off` gives the order without them |
+ 
+ Budgets and confidence limits are in `config/budgets.yaml`, model settings in `config/model_config.yaml`. The words by which Secant sorts leads are in `config/concerns.yaml` (parts of a platform and how they fail) and `config/notices.yaml` (what a change says it does to the numbers). Add your platform's own names there.
+ 
+diff --git a/secant_court/points.json b/secant_court/points.json
+new file mode 100644
+index 0000000..b9c128c
+--- /dev/null
++++ b/secant_court/points.json
+@@ -0,0 +1,22 @@
++{
++ "belief": 0.466,
++ "points": {
++  "its readings stopped": 2.245,
++  "memory and load both fell": 4.099,
++  "memory stepped": 1.805,
++  "reached less by its askers": 1.357,
++  "first missing": 0.555,
++  "first missing below a failing asker": 1.101,
++  "only its container, busy or held": 0.74,
++  "held back": 2.082,
++  "restarts": 0.553,
++  "processor": 0.604,
++  "typical delay": 0.741,
++  "tail delay": 0.716,
++  "errors": 0.955,
++  "fails with nobody below failing": 0.655,
++  "new trouble in its lines": 0.028,
++  "strongest of all signs": 1.551,
++  "how many signs lead": 0.688
++ }
++}
+\ No newline at end of file
+diff --git a/secant_court/points.py b/secant_court/points.py
+new file mode 100644
+index 0000000..210b883
+--- /dev/null
++++ b/secant_court/points.py
+@@ -0,0 +1,195 @@
++"""A few plain signs that held on systems recorded by strangers, given points on top of what the learned signs believe.
++
++The learned signs grew up on small shops where the sick service usually reports its own trouble. On real systems it often does not: it was replaced and its memory starts afresh, its requests
++stop while its callers fail, or it is a database that only its container shows. Each number here is held against the service's own past, and a reading that jumps all the time says less when it
++jumps again. Which way a sign points was set by hand from what it means; how much it counts was learned from outages of eight systems recorded by strangers and some of our own
++(SECANT_RESEARCH/real_systems), and is the same for every system. No name of a service or a system plays a part.
++
++Only the order can change, never whether anybody is named: that stays with the learned signs and the rule. A service put first by the points is never sure.
++SECANT_POINTS=off gives the order without them."""
++from __future__ import annotations
++
++import json
++import os
++from collections import Counter, defaultdict
++from dataclasses import replace
++from math import log, log1p
++from pathlib import Path
++from typing import Iterable
++
++import numpy as np
++
++from .paths import ENOUGH, _walk
++
++KINDS = (("held", ("throttl", "steal", "quota", "cfs")), ("again", ("restart", "oom", "killed", "not_ready", "evict")), ("err", ("error", "fail", "refused", "timeout", "5xx", "4xx")),
++         ("tail", ("latency-9", "latency-99", "p90", "p95", "p99")), ("wait", ("latency", "duration", "response", "-time", "wait", "delay", "lag", "seconds")), ("cpu", ("cpu",)), ("mem", ("mem", "heap", "rss")),
++         ("load", ("workload", "load", "request", "throughput", "traffic", "rps", "qps", "count")), ("own", ("disk", "socket", "net", "pool", "connection", "session", "queue", "thread", "handle", "fd", "io")))
++_LEARNED = json.loads((Path(__file__).parent / "points.json").read_text(encoding="utf-8"))
++BELIEF, POINTS = _LEARNED["belief"], _LEARNED["points"]  # what the learned signs believe, and every sign here, count this much
++FLOOR = 0.005  # nobody is ruled out by the learned signs alone
++OPEN = 1.5  # a sign without a measure for "much" stops counting here
++TOP = log1p(300)
++
++
++def on() -> bool:
++    return os.environ.get("SECANT_POINTS", "on").lower() != "off"
++
++
++def kind_of(measure: str) -> str | None:
++    m = measure.lower()
++    return next((k for k, words in KINDS if any(w in m for w in words)), None)
++
++
++def _swings(before: list[float], after: list[float], floor: float) -> tuple[float, float, float]:
++    """How many of its usual swings the later middle lies off, signed, with the two middles. Its largest move over windows of the same length in its own past is taken into account."""
++    b, a = np.array(before, float), np.array(after, float)
++    m = float(np.median(b))
++    swing = max(1.4826 * float(np.median(np.abs(b - m))), 0.05 * abs(m), floor)
++    whole, early = float(np.median(a)), float(np.median(a[:max(1, (len(a) + 1) // 2)]))
++    n = whole if abs(whole - m) >= abs(early - m) else early
++    past, w = 0.0, max(1, min(len(a), len(b) // 6))
++    if len(b) >= 6:
++        k = len(b) // w
++        past = float(np.abs(np.median(b[len(b) - k * w:].reshape(k, w), 1) - m).max()) / swing
++    return (n - m) / swing * 3 / max(3.0, past) * min(1.0, (len(b) / 8) ** 0.5) * min(1.0, (len(a) / 3) ** 0.5), m, n
++
++
++def count(times: list[float], series: dict[str, list], since: float, spans: list, lines: Iterable[tuple], nodes: list[str]) -> dict[str, np.ndarray]:
++    """Every sign for every node, in the order of `nodes`."""
++    from .said import reports_trouble
++
++    size, at = len(nodes), {n: i for i, n in enumerate(nodes)}
++    raw = defaultdict(lambda: np.zeros(size))
++    late = [t >= since for t in times]
++    has_load, has_delay = np.zeros(size, bool), np.zeros(size, bool)
++    for column, values in series.items():
++        n, _, measure = column.rpartition("_")
++        k = kind_of(measure)
++        if n not in at or k is None:
++            continue
++        i, b, a = at[n], [v for v, x in zip(values, late) if v is not None and not x], [v for v, x in zip(values, late) if v is not None and x]
++        if len(b) >= 5:
++            raw["columns"][i] += 1
++            raw["stopped"][i] += not a
++        has_load[i] |= k == "load"
++        has_delay[i] |= k in ("wait", "tail")
++        if len(b) < 2 or not a:
++            continue
++        z, m, x = _swings(b, a, 1e-3 * max(map(abs, b)) + (0.5 if k in ("err", "load", "again") else 1e-9))
++        raw[k + "+"][i], raw[k + "-"][i] = max(raw[k + "+"][i], z), max(raw[k + "-"][i], -z)
++        if k in ("wait", "tail"):
++            raw["seconds"][i] = max(raw["seconds"][i], x - m)
++        if k == "mem" and m > 0 and z < -2:
++            raw["fell"][i] = max(raw["fell"][i], log((m + 1e-9) / (max(x, 0) + 1e-9)))
++        if k == "load":
++            raw["load before"][i], raw["load after"][i] = max(raw["load before"][i], m), max(raw["load after"][i], x)
++    asked = _requests(spans, since, at)
++    if lines := list(lines):
++        first, last = min(x[0] for x in lines), max(x[0] for x in lines)
++        trouble = np.zeros((size, 2))
++        for t, n, level, text, k in lines:
++            if n in at and reports_trouble(level, text):
++                trouble[at[n], int(t >= since)] += k
++        per = trouble / np.array([max(since - first, 1.0), max(last - since, 1.0)])
++        raw["trouble"], raw["trouble more"] = np.clip(np.log((per[:, 1] + 0.02) / (per[:, 0] + 0.02)), 0, 6), np.maximum(per[:, 1] - per[:, 0], 0)
++    up = lambda k: np.minimum(np.log1p(np.maximum(raw[k], 0)), TOP)
++    share = lambda v: v / v.max() if v.max() > 0 else v * 0
++    fell = np.where(has_load, np.where(raw["load before"] > 0, np.clip(np.log((raw["load before"] + 0.5) / (raw["load after"] + 0.5)), -3, 5), 0), np.clip(asked["rate fell"], -3, 5))
++    known = has_load | asked["asked before"]
++    rest = np.where(known, np.clip(fell - (np.median(fell[known]) if known.any() else 0), -5, 5), 0)
++    hidden = ~asked["seen"] & ~has_load & ~has_delay & (bool(spans) or has_load.any())
++    use = np.maximum.reduce([up("cpu+"), up("held+"), up("own+"), up("mem+")])
++    strong = [np.maximum(up("wait+"), up("tail+")), up("err+"), raw["fell"] * 2, np.maximum(rest, 0), use, np.minimum(np.log1p(asked["own time"]), TOP), np.maximum(asked["first failing"], 0) * 5, raw["trouble"]]
++    leads = sum(((v >= v.max() - 1e-9) & (v.max() > 0.7)).astype(float) for v in strong) / 4
++    stopped = raw["stopped"] / np.maximum(raw["columns"], 1) * (raw["stopped"].sum() < 0.6 * max(raw["columns"].sum(), 1))  # where nearly all stop, the recording ended, not a service
++    found = {"its readings stopped": np.where(stopped > 0.5, stopped, 0.0), "memory and load both fell": np.minimum(np.clip(raw["fell"], 0, 2), np.clip(np.maximum(rest, asked["reached less"]), 0, 2)), "memory stepped": share(np.maximum(raw["mem+"], raw["mem-"])), "reached less by its askers": asked["reached less"],
++             "first missing": share(asked["missing"]), "first missing below a failing asker": np.clip(asked["missing"], 0, 1), "only its container, busy or held": hidden * np.minimum(np.maximum(up("cpu+"), up("held+")), OPEN), "held back": np.minimum(up("held+"), OPEN), "restarts": np.minimum(up("again+"), OPEN),
++             "processor": share(up("cpu+")), "typical delay": share(up("wait+")), "tail delay": share(up("tail+")), "errors": share(up("err+")),
++             "fails with nobody below failing": np.clip(asked["first failing"], 0, 1), "new trouble in its lines": share(raw["trouble more"]),
++             "strongest of all signs": share(np.maximum.reduce(strong)), "how many signs lead": leads}
++    return {k: np.nan_to_num(np.asarray(v, float)) for k, v in found.items()}
++
++
++def _requests(spans: list, since: float, at: dict[str, int]) -> dict[str, np.ndarray]:
++    """What the requests say of every service. Who asked whom comes from the ids where there are any, and from the times where not, as in paths.py."""
++    size = len(at)
++    traces = defaultdict(list)
++    for s in spans:
++        traces[s.trace].append(s)
++    ordered = [sorted(found, key=lambda s: (s.start, -s.seconds)) for found in traces.values()]
++    calls = Counter((s.service, c.service) for s, asked in _walk([t for t in ordered if t[0].start < since], Counter()) for c in asked)
++    calls = Counter({pair: k for pair, k in calls.items() if k >= ENOUGH})
++    n, seen, bad, alone, met, reached = np.zeros(2), *(np.zeros((size, 2)) for _ in range(5))
++    unexplained = []  # failed requests with no failing one below: whether a usual callee is missing is known only once all are read
++    own, usual, times_asked, later, here, askers = defaultdict(lambda: ([], [])), defaultdict(lambda: defaultdict(list)), defaultdict(int), [], [], defaultdict(set)
++    for found in ordered:
++        late = int(found[0].start >= since)
++        n[late] += 1
++        for s, asked in _walk([found], calls):
++            have = {c.service for c in asked}
++            for c in have:
++                askers[c].add(s.service)
++            if late:
++                later.append((s, have))
++            elif have:
++                times_asked[s.service] += 1
++                for c in have:
++                    usual[s.service][c].append(min(k.start for k in asked if k.service == c) - s.start)
++            if s.service not in at:
++                continue
++            i = at[s.service]
++            seen[i, late] += 1
++            if s.failed:
++                bad[i, late] += 1
++                if not any(k.failed for k in asked):
++                    unexplained.append((i, late, s.service, have))
++            if len(own[i][late]) < 4000:
++                own[i][late].append(max(s.seconds - sum(k.seconds for k in asked), 0.0))
++        here.append((late, {s.service for s in found}))
++    for late, found in here:
++        for b, who in askers.items():
++            if b in at and who & found:
++                met[at[b], late] += 1
++                reached[at[b], late] += b in found
++    # which usual callee is the first one missing below an asker, in the order it usually asks them
++    order = {a: sorted((float(np.median(v)), c) for c, v in d.items() if len(v) >= max(3, 0.8 * times_asked[a])) for a, d in usual.items()}
++    for i, late, service, have in unexplained:
++        alone[i, late] += all(c in have for _, c in order.get(service, ()))
++    missing = np.zeros(size)
++    for s, have in later:
++        gone = next((c for _, c in order.get(s.service, ()) if c not in have), None)
++        if gone in at and (s.failed or have):
++            missing[at[gone]] += 1.0 if s.failed else 0.3
++    missing = missing / max(len({s.trace for s, _ in later}), 1)
++    own_time, own_seconds = np.zeros(size), np.zeros(size)
++    for i, (b, a) in own.items():
++        if len(b) >= 3 and a:
++            z, m, x = _swings(b, a, 1e-4)
++            own_time[i], own_seconds[i] = max(z, 0), max(float(np.mean(a) - np.mean(b)), x - m, 0)
++    before, now = reached[:, 0] / np.maximum(met[:, 0], 1), (reached[:, 1] + 0.25) / (met[:, 1] + 0.5)
++    share_of = lambda v: v[:, 1] / (seen[:, 1] + 1) - v[:, 0] / (seen[:, 0] + 1)
++    rate = np.where(seen[:, 0] >= 3, np.log((seen[:, 0] / max(n[0], 1) + 0.02) / (seen[:, 1] / max(n[1], 1) + 0.02)), 0) if n[0] >= 3 and n[1] >= 1 else np.zeros(size)
++    return {"fail": share_of(bad), "first failing": share_of(alone), "own time": own_time, "own seconds": own_seconds, "missing": missing, "rate fell": rate, "seen": seen.sum(1) > 0, "asked before": seen[:, 0] >= 3,
++            "reached less": np.where((met[:, 0] >= 3) & (met[:, 1] >= 3), np.clip(np.log((before + 0.02) / (now + 0.02)), -4, 4), 0)}
++
++
++def regard(ranked: list, telemetry, since: float, spans: list, lines: Iterable[tuple], unread) -> list:
++    """The same readings, with another service first where the points clearly put one there; as they are where the points agree. `unread` makes the entry of a service that had none."""
++    lines = list(lines)
++    series, times = (telemetry.series, telemetry.times) if telemetry else ({}, [])
++    if not ranked or not series:  # learned where there are readings: log lines and requests alone are left to the learned signs
++        return ranked
++    nodes = sorted({r.node for r in ranked} | {c.rpartition("_")[0] for c in series} | {s.service for s in spans} | {x[1] for x in lines if x[1]})
++    if len(nodes) < 2:
++        return ranked
++    belief = {r.node: r.belief if ranked[0].belief is not None else 0.5 ** (i + 1) for i, r in enumerate(ranked)}
++    signs = count(times, series, since, spans, lines, nodes)
++    total = BELIEF * np.log([max(belief.get(n) or 0.0, FLOOR) for n in nodes]) + sum(p * signs[k] for k, p in POINTS.items())
++    first = nodes[int(np.argmax(total))]
++    if first == ranked[0].node:
++        return ranked
++    e = np.exp(total - total.max())
++    share = dict(zip(nodes, e / e.sum()))
++    known = {r.node: r for r in ranked}
++    head = known.get(first) or unread(first)
++    return [replace(r, belief=float(share[r.node]), sure=False) for r in [head, *sorted((r for r in ranked if r.node != first), key=lambda r: -share[r.node])]]
+diff --git a/secant_court/where.py b/secant_court/where.py
+index 7601c1e..ce7687b 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -9,9 +9,10 @@ from guardrails.injection_guard import is_injection
+ 
+ from .case import SUPPORTS, Case, Suspect
+ from .decide import BELOW_MEDIUM, LEAD, Finding
++from . import points
+ from .paths import Path, asks_again, follow
+ from .said import Said, listen
+-from .telemetry import LEAD_SECONDS, Reading, grows, rank, seconds, split_name
++from .telemetry import LEAD_SECONDS, Move, Reading, grows, rank, seconds, split_name
+ 
+ LISTED = 5
+ SPEAKS, DOUBLED = 0.5, log(2)  # a cause is named only where the learned signs give one service more than half, or one of its measures at least doubled
+@@ -29,6 +30,9 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     started = seconds(str(case.alert.get("started_at") or fired)) - (0 if case.alert.get("started_at") else LEAD_SECONDS)
+     said, ways = _listen(case, started), follow(b.spans, started)
+     ranked = rank(b.telemetry, started, said, ways)
++    speaks_up = bool(ranked) and ((ranked[0].belief or 0) > SPEAKS or ranked[0].rise >= DOUBLED)
++    if points.on():  # whether anybody is named stays with the order before; the points may put another service first, never as a sure answer
++        ranked = points.regard(ranked, b.telemetry, started, b.spans, _said_lines(case), lambda n: Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False))
+     grew = grows(b.telemetry, started) if b.telemetry else {}
+     learned = bool(ranked) and ranked[0].belief is not None
+     clear = learned and ranked[0].sure
+@@ -50,7 +54,7 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     if not clear:
+         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
+         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
+-    shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
++    shows = bool(out) and speaks_up
+     if not (b.spans or b.logs or (b.telemetry is not None and b.telemetry.series)):  # report 6: an alert and a map name nothing; the answer is "not enough evidence"
+         shows = False
+     again = {} if shows or not out else asks_again(b.spans, started)
+@@ -479,10 +483,13 @@ def _busy_day(t, started: float, ways: dict[str, Path], said: dict[str, Said]) -
+     return max(up) - min(up) <= EVENLY
+ 
+ 
++def _said_lines(case: Case) -> list[tuple]:
++    return [(seconds(e["ts"]), e["node"], e["level"], e["msg"], max(e["count"], 0) if isinstance(e.get("count"), int) else 1) for e in case.b.logs if e["ts"] and not is_injection(e["msg"])]
++
++
+ def _listen(case: Case, started: float) -> dict[str, Said]:
+     """The log lines, counted. A line that tries to give instructions is evidence of nothing but itself."""
+-    b = case.b
+-    lines = [(seconds(e["ts"]), e["node"], e["level"], e["msg"], max(e["count"], 0) if isinstance(e.get("count"), int) else 1) for e in b.logs if e["ts"] and not is_injection(e["msg"])]
++    b, lines = case.b, _said_lines(case)
+     return listen(lines, started, {n for _, n, _, _, _ in lines if n} | {split_name(c)[0] for c in (b.telemetry.series if b.telemetry else ())} | {s.service for s in b.spans} | set(b.jobs))
+ 
+ 
+diff --git a/tests/test_points.py b/tests/test_points.py
+new file mode 100644
+index 0000000..52783a6
+--- /dev/null
++++ b/tests/test_points.py
+@@ -0,0 +1,88 @@
++"""Signs learned on real systems: a replaced service and a hidden database are found, names and order play no part, and nothing else than the first place can change."""
++from __future__ import annotations
++
++import random
++
++import pytest
++
++from secant_court import points
++from secant_court.paths import Span
++from secant_court.telemetry import Move, Reading, Telemetry
++
++SINCE = 1_000_300.0
++NODES = ("web", "cart", "stock", "ads")
++unread = lambda n: Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False)
++
++
++def _system(sick: str | None = None, how: str = "", seed: int = 1, names=NODES) -> tuple[Telemetry, list[Span]]:
++    """web asks cart and ads, cart asks stock; a reading every ten seconds, five minutes on either side."""
++    r, times = random.Random(seed), [SINCE - 300 + 10 * i for i in range(60)]
++    name = dict(zip(NODES, names))
++    series = {f"{name[n]}_{m}": [level * r.uniform(0.96, 1.04) for _ in times] for n in NODES for m, level in (("mem", 1e9), ("cpu", 0.2), ("workload", 50.0), ("latency-50", 0.02), ("error", 0.0))}
++    for i, t in enumerate(times):
++        if t < SINCE or not sick:
++            continue
++        if how == "replaced":
++            series[f"{name[sick]}_mem"][i] *= 0.2
++            series[f"{name[sick]}_workload"][i] = 0.0
++            series[f"{name['web']}_error"][i] = 30.0 * r.uniform(0.9, 1.1)
++        if how == "gone":
++            for m in ("mem", "cpu", "workload", "latency-50", "error"):
++                series[f"{name[sick]}_{m}"][i] = None
++            series[f"{name['web']}_error"][i] = 30.0 * r.uniform(0.9, 1.1)
++    spans = []
++    for i in range(300):
++        t = SINCE - 300 + 2 * i
++        dead = sick and t >= SINCE
++        for k, (n, up) in enumerate((("web", None), ("cart", 0), ("stock", 1), ("ads", 0))):
++            if dead and (n == sick or (sick == "cart" and n == "stock")):
++                continue
++            spans.append(Span(str(i), name[n], t + 0.001 * k, 0.05 - 0.01 * k, 500 if dead and n in ("web", {"stock": "cart"}.get(sick)) else 200, str(k), "" if up is None else str(up)))
++    return Telemetry(times, series), spans
++
++
++def _ranked(*order: str) -> list[Reading]:
++    return [Reading(n, unread(n).move, None, False, belief=b, sure=b > 0.9) for n, b in zip(order, (0.95, 0.03, 0.01, 0.01))]
++
++
++@pytest.mark.parametrize("how", ["replaced", "gone"])
++@pytest.mark.parametrize("sick", ["cart", "stock", "ads"])
++def test_a_service_that_was_replaced_or_fell_silent_is_put_before_its_failing_caller_but_never_as_sure(sick, how):
++    t, spans = _system(sick, how)
++    found = points.regard(_ranked("web", *(n for n in NODES[1:])), t, SINCE, spans, [], unread)
++    assert found[0].node == sick and not any(r.sure for r in found) and {r.node for r in found} == {*NODES}
++
++
++def test_where_the_points_agree_or_have_no_readings_nothing_changes():
++    t, spans = _system("stock", "replaced")
++    ranked = _ranked("stock", "web", "cart", "ads")
++    assert points.regard(ranked, t, SINCE, spans, [], unread) is ranked
++    ranked = _ranked("web", "stock", "cart", "ads")
++    assert points.regard(ranked, None, SINCE, spans, [], unread) is ranked and points.regard([], t, SINCE, spans, [], unread) == []
++
++
++def test_other_names_change_nothing():
++    a, b = ("web", "cart", "stock", "ads"), ("z1", "m2", "a3", "q4")
++    first = [points.regard(_ranked(*names), *_system("stock", "replaced", names=names)[:1], SINCE, _system("stock", "replaced", names=names)[1], [], unread)[0] for names in (a, b)]
++    assert (first[0].node, first[1].node) == ("stock", "a3") and first[0].belief == pytest.approx(first[1].belief)
++
++
++def test_a_database_that_only_its_container_shows_is_found():
++    t, spans = _system()
++    r = random.Random(3)
++    t.series["store-db_cpu"] = [0.01 * r.uniform(0.9, 1.1) * (30 if x >= SINCE else 1) for x in t.times]
++    t.series["store-db_throttled"] = [70.0 if x >= SINCE else 0.0 for x in t.times]
++    t.series["stock_latency-50"] = [v * (3 if x >= SINCE else 1) for v, x in zip(t.series["stock_latency-50"], t.times)]
++    assert points.regard(_ranked("stock", "web", "cart", "ads"), t, SINCE, spans, [], unread)[0].node == "store-db"
++
++
++def test_a_reading_that_always_jumps_counts_less():
++    calm, wild = [1.0, 1.1, 0.9, 1.0] * 10, [1.0, 1.1, 0.9, 1.0, 1.1, 0.9, 9.0, 9.0, 9.0] * 5
++    assert points._swings(calm, [9.0] * 3, 1e-9)[0] > 3 * points._swings(wild, [9.0] * 3, 1e-9)[0]
++
++
++def test_the_points_can_be_switched_off(monkeypatch):
++    monkeypatch.setenv("SECANT_POINTS", "off")
++    assert not points.on()
++    monkeypatch.delenv("SECANT_POINTS")
++    assert points.on()
+-- 
+2.43.0
+

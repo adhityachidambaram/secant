@@ -1,0 +1,81 @@
+{
+ "id": "69fa501ec7",
+ "family": "H",
+ "kind": "healthy_holiday",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": true,
+ "ledger_wrong": false,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [
+  "report_tidal_total_rpt"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "build_delta_shipments_stg",
+   "asked": "load_delta_shipments"
+  },
+  {
+   "asker": "build_delta_refunds_stg",
+   "asked": "load_delta_refunds"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "build_delta_shipments_stg"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "load_pine_rates"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "load_tidal_hubs"
+  },
+  {
+   "asker": "build_pine_back_int",
+   "asked": "build_delta_refunds_stg"
+  },
+  {
+   "asker": "build_pine_back_int",
+   "asked": "load_pine_rates"
+  },
+  {
+   "asker": "build_cedar_cost_int",
+   "asked": "build_delta_shipments_stg"
+  },
+  {
+   "asker": "build_cedar_cost_int",
+   "asked": "load_cedar_fuel"
+  },
+  {
+   "asker": "build_tidal_margin_fct",
+   "asked": "build_pine_value_int"
+  },
+  {
+   "asker": "build_tidal_margin_fct",
+   "asked": "build_pine_back_int"
+  },
+  {
+   "asker": "build_tidal_margin_fct",
+   "asked": "build_cedar_cost_int"
+  },
+  {
+   "asker": "build_tidal_total_rpt",
+   "asked": "build_tidal_margin_fct"
+  }
+ ],
+ "published": 4550.71,
+ "ledger": 4550.71,
+ "gap": 0.0,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {},
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "nothing is wrong"
+}

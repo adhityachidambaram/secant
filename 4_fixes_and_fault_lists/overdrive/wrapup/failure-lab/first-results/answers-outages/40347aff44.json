@@ -1,0 +1,241 @@
+{
+ "id": "40347aff44",
+ "family": "B",
+ "kind": "3_faults_at_once",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "bookings-pg",
+   "kind": "connections",
+   "why": "",
+   "starts_after_s": 0,
+   "accept": [
+    "bookings-pg"
+   ]
+  },
+  {
+   "node": "wallet",
+   "kind": "leak",
+   "why": "",
+   "starts_after_s": 60,
+   "accept": [
+    "wallet"
+   ]
+  },
+  {
+   "node": "fleet-records",
+   "kind": "connections",
+   "why": "",
+   "starts_after_s": 0,
+   "accept": [
+    "fleet-records"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "bookings",
+  "bookings-pg",
+  "catalog",
+  "fleet",
+  "fleet-records",
+  "gateway",
+  "wallet"
+ ],
+ "causal_graph": [
+  {
+   "cause": "bookings-pg",
+   "effect": "bookings"
+  },
+  {
+   "cause": "bookings-pg",
+   "effect": "gateway"
+  },
+  {
+   "cause": "wallet",
+   "effect": "catalog"
+  },
+  {
+   "cause": "wallet",
+   "effect": "gateway"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "bookings"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "fleet"
+  },
+  {
+   "cause": "fleet-records",
+   "effect": "gateway"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "identity"
+  },
+  {
+   "asker": "gateway",
+   "asked": "bookings"
+  },
+  {
+   "asker": "gateway",
+   "asked": "catalog"
+  },
+  {
+   "asker": "gateway",
+   "asked": "gifting"
+  },
+  {
+   "asker": "gateway",
+   "asked": "insurance"
+  },
+  {
+   "asker": "bookings",
+   "asked": "bookings-pg"
+  },
+  {
+   "asker": "bookings",
+   "asked": "fleet"
+  },
+  {
+   "asker": "bookings",
+   "asked": "wallet-records"
+  },
+  {
+   "asker": "catalog",
+   "asked": "accounts"
+  },
+  {
+   "asker": "catalog",
+   "asked": "wallet"
+  },
+  {
+   "asker": "catalog",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "catalog",
+   "asked": "identity"
+  },
+  {
+   "asker": "gifting",
+   "asked": "insurance"
+  },
+  {
+   "asker": "gifting",
+   "asked": "accounts"
+  },
+  {
+   "asker": "insurance",
+   "asked": "insurance-pg"
+  },
+  {
+   "asker": "insurance",
+   "asked": "pickup"
+  },
+  {
+   "asker": "insurance",
+   "asked": "events"
+  },
+  {
+   "asker": "wallet",
+   "asked": "wallet-records"
+  },
+  {
+   "asker": "wallet",
+   "asked": "pickup"
+  },
+  {
+   "asker": "wallet",
+   "asked": "accounts"
+  },
+  {
+   "asker": "fleet",
+   "asked": "cache"
+  },
+  {
+   "asker": "fleet",
+   "asked": "fleet-records"
+  },
+  {
+   "asker": "fleet",
+   "asked": "accounts"
+  },
+  {
+   "asker": "pickup",
+   "asked": "pickup-pg"
+  },
+  {
+   "asker": "pickup",
+   "asked": "accounts"
+  },
+  {
+   "asker": "geocode-worker",
+   "asked": "wallet-records"
+  }
+ ],
+ "stores_traced": false,
+ "parts": 19,
+ "starts_at": "2026-12-09T15:01:13.000Z",
+ "alert_at": "2026-12-09T15:03:13.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "bookings-pg": [
+   "131 new warning or error lines of its own",
+   "131 new lines of others name it",
+   "its error moved",
+   "its connection moved"
+  ],
+  "wallet": [
+   "38 new warning or error lines of its own",
+   "its mem moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ],
+  "fleet-records": [
+   "125 new warning or error lines of its own",
+   "125 new lines of others name it",
+   "its error moved",
+   "its connection moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "connections",
+   "node": "bookings-pg",
+   "fail": "{'bookings-pg': (0.2, 503, 'sorry, too many clients already')}",
+   "traffic": "1.0",
+   "gauges": "{('bookings-pg', 'connection'): ('set', 100.0)}"
+  },
+  {
+   "kind": "leak",
+   "node": "wallet",
+   "mult": "{'wallet': 10}",
+   "traffic": "1.0",
+   "gauges": "{('wallet', 'mem'): ('grow', 0.2)}",
+   "says": "[('wallet', 'WARN', 'heap still 95 percent full after a full collection', 1, 60)]",
+   "ramp": "300",
+   "delay": "60"
+  },
+  {
+   "kind": "connections",
+   "node": "fleet-records",
+   "fail": "{'fleet-records': (0.2, 503, 'sorry, too many clients already')}",
+   "traffic": "1.0",
+   "gauges": "{('fleet-records', 'connection'): ('set', 100.0)}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name bookings-pg and wallet and fleet-records"
+}

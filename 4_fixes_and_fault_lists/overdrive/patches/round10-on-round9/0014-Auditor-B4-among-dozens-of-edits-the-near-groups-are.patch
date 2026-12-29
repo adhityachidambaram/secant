@@ -1,0 +1,180 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 19:43:38 +0000
+Subject: [PATCH] Auditor B4: among dozens of edits the near groups are picked
+ instead of listing all, a cent is a cent, and of several leads the one that
+ the likeliest repairs need comes first
+
+---
+ secant_court/decide.py   |  8 +++++++-
+ secant_court/repair.py   | 41 +++++++++++++++++++++++++++++++++++--
+ tests/test_many_edits.py | 44 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 90 insertions(+), 3 deletions(-)
+ create mode 100644 tests/test_many_edits.py
+
+diff --git a/secant_court/decide.py b/secant_court/decide.py
+index bd675aa7..f3d3bc20 100644
+--- a/secant_court/decide.py
++++ b/secant_court/decide.py
+@@ -72,7 +72,7 @@ def _pick(case: Case) -> Finding:
+         rivals = [o for o in confirmed if o.id not in proven] if s.id in proven else confirmed[1:]
+         return Finding("ROOT_CAUSE", s, earned - (SECOND_CAUSE if rivals else 0), [o.id for o in confirmed[1:]])
+     leads = sorted([*case.by_verdict("PLAUSIBLE"), *_measured(case)], key=lambda s: (
+-        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, not _damaged(s), -s.moves_total, *_unannounced(case, s),
++        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, not _damaged(s), -s.moves_total, -_belief(case, s), *_unannounced(case, s),
+         s.cid not in proposed, "T7u" not in s.tests, -s.strong, -s.support))
+     if leads and (hidden := _behind_a_void_replay(case, leads[0])):
+         finding = Finding("LIKELY_CAUSE", hidden, LEAD)
+@@ -102,6 +102,12 @@ def _behind_a_void_replay(case: Case, lead: Suspect) -> Suspect | None:
+     return void[0] if len(void) == 1 and left > 0.5 * case.worlds.miss(case.now) else None
+ 
+ 
++def _belief(case: Case, s: Suspect) -> float:
++    """Several leads move the total and none is settled: the one that the likeliest repairs need comes first. In tenths, so that a hair's breadth decides nothing."""
++    key = case.undo_of.get(s.id)
++    return round(case.worlds.support(key), 1) if case.has_ledger and case.worlds is not None and key in case.worlds.loud else 0.0
++
++
+ def _damaged(s: Suspect) -> bool:
+     """No undo of it could be tried (a later step stopped the replay), but what it wrote looks different from healthy days. That seen damage is
+     then all there is to weigh, and it comes before a rival whose undo moves the total without telling fault from decision."""
+diff --git a/secant_court/repair.py b/secant_court/repair.py
+index 04f92d38..25853528 100644
+--- a/secant_court/repair.py
++++ b/secant_court/repair.py
+@@ -22,6 +22,7 @@ from .replay import without
+ from .say import listed, name, num, percent
+ 
+ PRIOR = (0.35, 0.5, 0.13, 0.02)  # none of the tested faults is at work, one, two, three
++CROWD, MOST_IN_THREES, NEAREST, KEPT_GROUPS, GUESSED_AT_BEST = 24, 200, 6, 2_000, 1e-7  # from so many edits on, groups are picked and not listed; groups of three up to so many
+ SPLIT_WHOLE = 6  # up to so many repairs, the gap is shared out over every order of them
+ RARER = 0.7                      # each fault after the third, against one fewer
+ COMPLETE = 0.8                   # share of true worlds that leave nothing but noise unexplained
+@@ -34,7 +35,7 @@ MEASURED = 3                     # healthy days needed before the ledger's own n
+ ACTIVE, PART_OF_GAP = 0.01, 0.15
+ GUIDED_REPLAYS = 24
+ MANY, FULL_REPLAYS, SEARCH_SECONDS = 12, 60, 60  # so many faults are searched in every combination; groups replayed in full; time for replays that only guide the search
+-SHARP, CENTS = 3e-6, 0.02  # a ledger that agreed to the cent on healthy days tells a repair that is right to the cent from one that lands near by chance
++SHARP, CENTS = 1e-8, 0.02  # a ledger that agreed to the cent on healthy days tells a repair that is right to the cent from one that lands near by chance
+ FAILS_TOO = "the build fails on the copy as it did on the platform"
+ SHOWN = 5  # explanations named in the package, the most believed first
+ 
+@@ -277,6 +278,8 @@ class Worlds:
+ 
+     def _replayed_in_full(self) -> dict[Chosen, float | None]:
+         """Small searches replay every combination. Large ones predict each by adding up the single effects, and replay the best."""
++        if len(self.loud) > CROWD and self.case.now is not None:
++            return self._a_crowd()
+         sets, now = self._choices(), self.case.now
+         rest = [c for c in sets if len(c) > 1]
+         if now is None or (len(rest) <= GUIDED_REPLAYS and len(self.loud) < 4):
+@@ -296,6 +299,34 @@ class Worlds:
+             self.guessed = {c for c in sets if c in larger and c not in exact and c not in self.seen}
+         return {c: self.total(c) if len(c) < 2 or c in exact or c in self.seen else guess(c) for c in sets}
+ 
++    def _a_crowd(self) -> dict[Chosen, float | None]:
++        """Auditor B4: with dozens of edits that move the total there are too many groups to list. Every group of up to three is still looked at, by adding up the
++        single effects; the nearest are replayed, and only the near ones are kept as explanations. A sum that proves exact on the copy is trusted like one."""
++        now, ledger = self.case.now, abs(self.case.expected or 1)
++        ways = [(k, way) for k, all_ways in self.loud.items() for way in all_ways]
++        one = np.array([(self.total((x,)) if self.total((x,)) is not None else now) - now for x in ways])
++        found: dict[Chosen, float | None] = {(): now, **{(x,): self.total((x,)) for x in ways}}
++        gap, near = self.case.expected - now, []
++        for i in range(len(ways)):
++            rest = one[i + 1:]
++            near += [(abs(one[i] + rest[j] - gap), (i, i + 1 + int(j))) for j in np.argsort(np.abs(one[i] + rest - gap))[:NEAREST]]
++            if len(ways) <= MOST_IN_THREES and len(rest) > 1:
++                off = np.abs(one[i] + rest[:, None] + rest[None, :] - gap)
++                off[np.tril_indices(len(rest))] = np.inf
++                best = np.argpartition(off, min(NEAREST, off.size - 1), axis=None)[:NEAREST]
++                near += [(float(off.flat[x]), (i, i + 1 + int(x // len(rest)), i + 1 + int(x % len(rest)))) for x in best if off.flat[x] < np.inf]
++        groups = [(miss, tuple(ways[x] for x in g)) for miss, g in sorted(near, key=lambda x: (round(x[0] / ledger, 5), len(x[1]), x[0])) if len({ways[x][0] for x in g}) == len(g)]
++        off = []
++        for miss, chosen in groups[:FULL_REPLAYS]:
++            found[chosen] = self.total(chosen)
++            if found[chosen] is not None:
++                off.append(abs(found[chosen] - now - sum(one[ways.index(x)] for x in chosen)) / ledger)
++        self.guess_noise = max((sum(x * x for x in off) / len(off)) ** 0.5 if off else EXACT, GUESSED_AT_BEST)
++        for miss, chosen in groups[FULL_REPLAYS:FULL_REPLAYS + KEPT_GROUPS]:
++            found[chosen] = float(now + sum(one[ways.index(x)] for x in chosen))
++            self.guessed.add(chosen)
++        return found
++
+     def _looks_sound(self, key: str) -> float:
+         """How much likelier the table's own content is if it is sound than if it is damaged. Worlds that leave it alone claim it is sound."""
+         way = next((w for w in self.loud[key] if self.effect(key, w).trials), None)
+@@ -306,6 +337,12 @@ class Worlds:
+         off = abs(usual - self.case.now) / abs(self.case.expected or 1)
+         return 2 * (ORDINARY * _student(off, max(e.noise, EXACT), e.trials) + (1 - ORDINARY) / 2)
+ 
++    def _sharp_for(self, chosen: Chosen) -> float:
++        """How near a total must come to count as the ledger's to the cent. One that was only added up may be off by what such sums were off by."""
++        if not self.exact(chosen) or self.sharp >= 1.0:
++            return 1.0
++        return self.sharp if chosen not in self.guessed else max(self.sharp, 2 * self.guess_noise) if len(self.loud) > CROWD else 1.0
++
+     def _weigh(self, totals: dict[Chosen, float | None]) -> None:
+         n, sound = len(self.loud), {key: self._looks_sound(key) for key in self.loud}
+         every = {key: sum(self.effect(key, way).weight for way in ways) for key, ways in self.loud.items()}
+@@ -314,7 +351,7 @@ class Worlds:
+             left_alone = prod(sound[key] for key in self.loud if key not in dict(chosen))
+             self.belief[chosen] = left_alone * _prior(len(chosen)) / comb(n, len(chosen)) * likely * fit(
+                 self.miss(value), sqrt(self.spread(chosen) ** 2 + (self.guess_noise if chosen in self.guessed else 0.0) ** 2), self.trials(chosen),
+-                COMPLETE if chosen or not self.case.known_wrong else 0.0, self.sharp if self.exact(chosen) and chosen not in self.guessed else 1.0, self.still_rough)
++                COMPLETE if chosen or not self.case.known_wrong else 0.0, self._sharp_for(chosen), self.still_rough)
+         everything = sum(self.belief.values()) or 1.0
+         self.belief = {c: w / everything for c, w in self.belief.items()}
+ 
+diff --git a/tests/test_many_edits.py b/tests/test_many_edits.py
+new file mode 100644
+index 00000000..2f5bff3b
+--- /dev/null
++++ b/tests/test_many_edits.py
+@@ -0,0 +1,44 @@
++"""Auditor B4: dozens of edits that each move the total, and one of them is the fault. The search stays small and the right one comes first."""
++import json
++
++import duckdb
++from test_many_faults import DAYS, TODAY
++
++from secant_court.court import investigate
++
++N = 40
++
++
++def crowd(path, guilty):
++    path.mkdir()
++    con = duckdb.connect(str(path / "snapshot.duckdb"))
++    con.execute("CREATE TABLE sales AS SELECT DATE '2026-12-10' + CAST(d AS INTEGER) AS day, i AS id, i % 200 AS shop, ROUND(10 + (hash(i * 31 + d) % 8000) / 100.0, 2) AS amount FROM range(12) x(d), range(600) y(i)")
++    lines, changes = ["SELECT day, ROUND(SUM(amount), 2) AS total", "FROM sales", "WHERE amount > 0", "GROUP BY day"], []
++    healthy = "\n".join(lines)
++    for t in range(N):
++        before = "\n".join(lines)
++        lines.insert(-1, f"  AND shop <> {t}")
++        changes.append(dict(id=f"c{t}", at=f"2026-12-20T10:{t:02d}:00", kind="sql", target="sum", summary=f"Leave shop {t} out", before=before, after="\n".join(lines)))
++    now, right = "\n".join(lines), "\n".join(x for x in lines if x not in [f"  AND shop <> {g}" for g in guilty])
++    total = lambda q, d: con.execute(f"SELECT total FROM ({q}) WHERE day = '{d}'").fetchone()[0]
++    ledger, shown = {d: total(right if d == TODAY else healthy, d) for d in DAYS}, total(now, TODAY)
++    con.execute("CREATE TABLE income (day DATE, total DOUBLE)")
++    con.executemany("INSERT INTO income VALUES (?, ?)", [(d, shown if d == TODAY else ledger[d]) for d in DAYS])
++    con.close()
++    jobs = {"load": dict(inputs=[], outputs=["sales"]), "sum": dict(inputs=["sales"], outputs=["income"]), "page": dict(inputs=["income"], outputs=[])}
++    files = dict(alert=dict(id="A", day=TODAY, node="page", fired_at=f"{TODAY}T06:00:00", kind="value_mismatch", observed=shown, expected=ledger[TODAY]), jobs=jobs, ledger=ledger, sql=dict(sum=now), past_incidents=[],
++                 changes=changes, metrics={t: {d: dict(rows=n) for d in DAYS} for t, n in (("sales", 600), ("income", 1))}, runs=[dict(job=j, day=d, status="SUCCESS", start=f"{d}T0{h}:00:00") for d in DAYS for h, j in enumerate(jobs, 1)])
++    for name, value in files.items():
++        (path / f"{name}.json").write_text(json.dumps(value))
++    (path / "logs.jsonl").write_text("")
++    return path
++
++
++def test_one_faulty_edit_among_forty_comes_first(tmp_path):
++    found = investigate(crowd(tmp_path / "in", [23]))
++    assert found["root"] == "change:c23" and found["repair"]["members"] == ["change:c23"] and found["repair"]["worlds_compared"] < 3_000
++
++
++def test_with_two_among_forty_nothing_innocent_is_sure(tmp_path):
++    found = investigate(crowd(tmp_path / "in", [7, 31]))
++    assert found["root"] in ("change:c7", "change:c31") or found["band"] == "LOW"
+-- 
+2.43.0
+

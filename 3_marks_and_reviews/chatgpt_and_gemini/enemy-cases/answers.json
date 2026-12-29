@@ -1,0 +1,331 @@
+{
+ "GA2": {
+  "kind": "cloud",
+  "verdict": "cause",
+  "cause": [
+   "quota-11"
+  ],
+  "second": [],
+  "place": [
+   "stream-ingest",
+   "stream_ingest"
+  ]
+ },
+ "GA3": {
+  "kind": "dependency",
+  "verdict": "cause",
+  "cause": [
+   "lease-broker"
+  ],
+  "second": [],
+  "place": []
+ },
+ "GA4": {
+  "kind": "unknown",
+  "verdict": "not enough",
+  "cause": [
+   "cfg-17"
+  ],
+  "second": [],
+  "place": []
+ },
+ "GA5": {
+  "kind": "none",
+  "verdict": "healthy",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "GB1": {
+  "kind": "sql",
+  "verdict": "cause",
+  "cause": [
+   "q-17"
+  ],
+  "second": [
+   "load-9",
+   "load_events"
+  ],
+  "place": [
+   "mart_orders"
+  ]
+ },
+ "GB3": {
+  "kind": "access",
+  "verdict": "cause",
+  "cause": [
+   "access-31"
+  ],
+  "second": [],
+  "place": [
+   "refresh_source",
+   "warehouse_snapshot"
+  ]
+ },
+ "GB5": {
+  "kind": "none",
+  "verdict": "healthy",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "GB6": {
+  "kind": "schema",
+  "verdict": "cause",
+  "cause": [
+   "src-schema-8"
+  ],
+  "second": [],
+  "place": [
+   "source_load",
+   "source_rows"
+  ]
+ },
+ "GB7": {
+  "kind": "data quality",
+  "verdict": "cause",
+  "cause": [
+   "dq-33"
+  ],
+  "second": [],
+  "place": [
+   "product_import",
+   "products"
+  ]
+ },
+ "GC1": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "cfg-77"
+  ],
+  "second": [],
+  "place": [
+   "checkout"
+  ]
+ },
+ "GC4": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "chg-locale-8"
+  ],
+  "second": [],
+  "place": [
+   "recon"
+  ]
+ },
+ "GC5": {
+  "kind": "schema",
+  "verdict": "cause",
+  "cause": [
+   "mig-42"
+  ],
+  "second": [],
+  "place": [
+   "customer_profile"
+  ]
+ },
+ "GC7": {
+  "kind": "unknown",
+  "verdict": "not enough",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "GD1": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "chg-cache-17",
+   "catalog-cache",
+   "catalog_cache"
+  ],
+  "second": [],
+  "place": []
+ },
+ "GD2": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "chg-resolver-22",
+   "shared-resolver",
+   "shared_resolver"
+  ],
+  "second": [],
+  "place": []
+ },
+ "GD3": {
+  "kind": "pipeline",
+  "verdict": "cause",
+  "cause": [
+   "archive_compactor"
+  ],
+  "second": [],
+  "place": []
+ },
+ "GD5": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "chg-pool-71",
+   "orders-api",
+   "orders_api"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MA2": {
+  "kind": "schema",
+  "verdict": "cause",
+  "cause": [
+   "99f2a1b"
+  ],
+  "second": [],
+  "place": [
+   "user_worker",
+   "stg_users"
+  ]
+ },
+ "MA3": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "timeout_sec",
+   "update_config"
+  ],
+  "second": [],
+  "place": [
+   "billing"
+  ]
+ },
+ "MA4": {
+  "kind": "dependency",
+  "verdict": "cause",
+  "cause": [
+   "payment_gateway"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MA5": {
+  "kind": "unknown",
+  "verdict": "not enough",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "MA6": {
+  "kind": "none",
+  "verdict": "healthy",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "MB4": {
+  "kind": "unknown",
+  "verdict": "not enough",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "MB5": {
+  "kind": "none",
+  "verdict": "healthy",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "MC1": {
+  "kind": "pipeline",
+  "verdict": "cause",
+  "cause": [
+   "ingest_feed"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MC2": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "timeout_multiplier"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MC4": {
+  "kind": "data quality",
+  "verdict": "cause",
+  "cause": [
+   "ingest",
+   "payload"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MC5": {
+  "kind": "cloud",
+  "verdict": "cause",
+  "cause": [
+   "authservice",
+   "auth"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MC7": {
+  "kind": "none",
+  "verdict": "healthy",
+  "cause": [],
+  "second": [],
+  "place": []
+ },
+ "MD2": {
+  "kind": "config",
+  "verdict": "cause",
+  "cause": [
+   "ntp"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MD3": {
+  "kind": "pipeline",
+  "verdict": "cause",
+  "cause": [
+   "core_db"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MD5": {
+  "kind": "pipeline",
+  "verdict": "cause",
+  "cause": [
+   "legacy_auth_token_service"
+  ],
+  "second": [],
+  "place": []
+ },
+ "MD6": {
+  "kind": "dependency",
+  "verdict": "cause",
+  "cause": [
+   "payment_gateway"
+  ],
+  "second": [
+   "dns_resolver"
+  ],
+  "place": []
+ },
+ "MD7": {
+  "kind": "cloud",
+  "verdict": "cause",
+  "cause": [
+   "cdn_edge_provider"
+  ],
+  "second": [],
+  "place": []
+ }
+}

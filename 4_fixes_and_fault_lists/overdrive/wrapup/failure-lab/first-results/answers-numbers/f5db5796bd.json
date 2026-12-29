@@ -1,0 +1,110 @@
+{
+ "id": "f5db5796bd",
+ "family": "A",
+ "kind": "half_the_file_missing",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_fjord_shipments",
+   "kind": "load",
+   "why": "The file ended early.",
+   "accept": [
+    "load_fjord_shipments",
+    "raw_fjord_shipments"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_fjord_shipments_stg",
+  "build_grove_cost_int",
+  "build_pine_value_int",
+  "build_quartz_margin_fct",
+  "build_quartz_total_rpt",
+  "fct_quartz_margin",
+  "int_grove_cost",
+  "int_pine_value",
+  "report_quartz_total_rpt",
+  "rpt_quartz_total",
+  "stg_fjord_shipments"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_fjord_shipments",
+   "effect": "build_fjord_shipments_stg"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_fjord_shipments_stg",
+   "asked": "load_fjord_shipments"
+  },
+  {
+   "asker": "build_fjord_refunds_stg",
+   "asked": "load_fjord_refunds"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "build_fjord_shipments_stg"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "load_pine_rates"
+  },
+  {
+   "asker": "build_pine_value_int",
+   "asked": "load_quartz_hubs"
+  },
+  {
+   "asker": "build_pine_back_int",
+   "asked": "build_fjord_refunds_stg"
+  },
+  {
+   "asker": "build_pine_back_int",
+   "asked": "load_pine_rates"
+  },
+  {
+   "asker": "build_grove_cost_int",
+   "asked": "build_fjord_shipments_stg"
+  },
+  {
+   "asker": "build_grove_cost_int",
+   "asked": "load_grove_fuel"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_pine_value_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_pine_back_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_grove_cost_int"
+  },
+  {
+   "asker": "build_quartz_total_rpt",
+   "asked": "build_quartz_margin_fct"
+  }
+ ],
+ "published": 5250.86,
+ "ledger": 10477.57,
+ "gap": -0.4988,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_fjord_shipments": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_fjord_shipments"
+}

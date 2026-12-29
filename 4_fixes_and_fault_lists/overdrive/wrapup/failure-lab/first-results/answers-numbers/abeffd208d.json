@@ -1,0 +1,130 @@
+{
+ "id": "abeffd208d",
+ "family": "B",
+ "kind": "two_faults_that_cancel",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_tidal_shipments",
+   "kind": "load",
+   "why": "Part of the day was loaded twice.",
+   "accept": [
+    "load_tidal_shipments",
+    "raw_tidal_shipments"
+   ]
+  },
+  {
+   "node": "build_vale_total_rpt",
+   "kind": "change",
+   "why": "A factor that by chance hides the doubled rows.",
+   "accept": [
+    "build_vale_total_rpt",
+    "rpt_vale_total"
+   ],
+   "change": "c01ddef"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_quartz_cost_int",
+  "build_tidal_shipments_stg",
+  "build_umber_value_int",
+  "build_vale_margin_fct",
+  "build_vale_total_rpt",
+  "fct_vale_margin",
+  "int_quartz_cost",
+  "int_umber_value",
+  "report_vale_total_rpt",
+  "rpt_vale_total",
+  "stg_tidal_shipments"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_tidal_shipments",
+   "effect": "build_tidal_shipments_stg"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_tidal_shipments_stg",
+   "asked": "load_tidal_shipments"
+  },
+  {
+   "asker": "build_tidal_refunds_stg",
+   "asked": "load_tidal_refunds"
+  },
+  {
+   "asker": "build_umber_value_int",
+   "asked": "build_tidal_shipments_stg"
+  },
+  {
+   "asker": "build_umber_value_int",
+   "asked": "load_umber_rates"
+  },
+  {
+   "asker": "build_umber_value_int",
+   "asked": "load_vale_hubs"
+  },
+  {
+   "asker": "build_umber_back_int",
+   "asked": "build_tidal_refunds_stg"
+  },
+  {
+   "asker": "build_umber_back_int",
+   "asked": "load_umber_rates"
+  },
+  {
+   "asker": "build_quartz_cost_int",
+   "asked": "build_tidal_shipments_stg"
+  },
+  {
+   "asker": "build_quartz_cost_int",
+   "asked": "load_quartz_fuel"
+  },
+  {
+   "asker": "build_vale_margin_fct",
+   "asked": "build_umber_value_int"
+  },
+  {
+   "asker": "build_vale_margin_fct",
+   "asked": "build_umber_back_int"
+  },
+  {
+   "asker": "build_vale_margin_fct",
+   "asked": "build_quartz_cost_int"
+  },
+  {
+   "asker": "build_vale_total_rpt",
+   "asked": "build_vale_margin_fct"
+  }
+ ],
+ "published": 10076.03,
+ "ledger": 10075.68,
+ "gap": 0.0,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_tidal_shipments": [
+   "the rows or the query of the day show it"
+  ],
+  "build_vale_total_rpt": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "total",
+   "summary": "Apply the season factor",
+   "before": "SELECT day, ROUND(SUM(margin), 2) AS total FROM fct_vale_margin GROUP BY 1",
+   "after": "SELECT day, ROUND(SUM(margin * 0.7874), 2) AS total FROM fct_vale_margin GROUP BY 1"
+  }
+ ],
+ "expected": "name load_tidal_shipments and build_vale_total_rpt"
+}

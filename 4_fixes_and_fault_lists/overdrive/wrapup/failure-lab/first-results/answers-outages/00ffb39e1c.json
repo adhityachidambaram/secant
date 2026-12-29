@@ -1,0 +1,119 @@
+{
+ "id": "00ffb39e1c",
+ "family": "H",
+ "kind": "healthy_deploys_only",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": true,
+ "causes": [],
+ "monitor_change": null,
+ "affected": [],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "public-api",
+   "asked": "sessions"
+  },
+  {
+   "asker": "public-api",
+   "asked": "slots"
+  },
+  {
+   "asker": "public-api",
+   "asked": "gifting"
+  },
+  {
+   "asker": "public-api",
+   "asked": "orders"
+  },
+  {
+   "asker": "slots",
+   "asked": "shipping"
+  },
+  {
+   "asker": "slots",
+   "asked": "insurance-db"
+  },
+  {
+   "asker": "gifting",
+   "asked": "orders"
+  },
+  {
+   "asker": "gifting",
+   "asked": "shipping"
+  },
+  {
+   "asker": "gifting",
+   "asked": "fxfeed"
+  },
+  {
+   "asker": "gifting",
+   "asked": "sessions"
+  },
+  {
+   "asker": "orders",
+   "asked": "shipping"
+  },
+  {
+   "asker": "orders",
+   "asked": "insurance"
+  },
+  {
+   "asker": "shipping",
+   "asked": "shipping-pg"
+  },
+  {
+   "asker": "shipping",
+   "asked": "partners"
+  },
+  {
+   "asker": "shipping",
+   "asked": "insurance-db"
+  },
+  {
+   "asker": "partners",
+   "asked": "partners-records"
+  },
+  {
+   "asker": "partners",
+   "asked": "insurance"
+  },
+  {
+   "asker": "partners",
+   "asked": "queue"
+  },
+  {
+   "asker": "insurance",
+   "asked": "kv"
+  },
+  {
+   "asker": "insurance",
+   "asked": "insurance-db"
+  },
+  {
+   "asker": "insurance",
+   "asked": "bookings"
+  },
+  {
+   "asker": "bookings",
+   "asked": "bookings-records"
+  },
+  {
+   "asker": "receipts-worker",
+   "asked": "insurance-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-16T20:05:53.000Z",
+ "alert_at": "2026-12-16T20:06:53.000Z",
+ "alert_on": "public-api",
+ "fair": {},
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [],
+ "evidence_quality": "full",
+ "expected": "nothing is wrong, name no part"
+}

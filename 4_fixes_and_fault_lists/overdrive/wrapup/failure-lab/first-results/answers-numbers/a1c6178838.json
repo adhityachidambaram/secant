@@ -1,0 +1,194 @@
+{
+ "id": "a1c6178838",
+ "family": "B",
+ "kind": "5_data_faults_at_once",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_amber_fuel",
+   "kind": "load",
+   "why": "The road price came in ten times too high.",
+   "accept": [
+    "load_amber_fuel",
+    "raw_amber_fuel"
+   ]
+  },
+  {
+   "node": "load_ridge_refunds",
+   "kind": "load",
+   "why": "The refunds of the day before came again under today's date, five times as a retry.",
+   "accept": [
+    "load_ridge_refunds",
+    "raw_ridge_refunds"
+   ]
+  },
+  {
+   "node": "load_ridge_shipments",
+   "kind": "load",
+   "why": "Part of the day was loaded twice.",
+   "accept": [
+    "load_ridge_shipments",
+    "raw_ridge_shipments"
+   ]
+  },
+  {
+   "node": "build_ridge_shipments_stg",
+   "kind": "change",
+   "why": "Parcels on the move no longer count.",
+   "accept": [
+    "build_ridge_shipments_stg",
+    "stg_ridge_shipments"
+   ],
+   "change": "3453ee9"
+  },
+  {
+   "node": "load_inlet_rates",
+   "kind": "load",
+   "why": "The pound's rate came in the wrong way round.",
+   "accept": [
+    "load_inlet_rates",
+    "raw_inlet_rates"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_amber_cost_int",
+  "build_inlet_back_int",
+  "build_inlet_value_int",
+  "build_maple_margin_fct",
+  "build_maple_total_rpt",
+  "build_ridge_refunds_stg",
+  "build_ridge_shipments_stg",
+  "fct_maple_margin",
+  "int_amber_cost",
+  "int_inlet_back",
+  "int_inlet_value",
+  "report_maple_total_rpt",
+  "rpt_maple_total",
+  "stg_ridge_refunds",
+  "stg_ridge_shipments"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_amber_fuel",
+   "effect": "build_amber_cost_int"
+  },
+  {
+   "cause": "load_ridge_refunds",
+   "effect": "build_ridge_refunds_stg"
+  },
+  {
+   "cause": "load_ridge_shipments",
+   "effect": "build_ridge_shipments_stg"
+  },
+  {
+   "cause": "build_ridge_shipments_stg",
+   "effect": "build_inlet_value_int"
+  },
+  {
+   "cause": "build_ridge_shipments_stg",
+   "effect": "build_amber_cost_int"
+  },
+  {
+   "cause": "load_inlet_rates",
+   "effect": "build_inlet_value_int"
+  },
+  {
+   "cause": "load_inlet_rates",
+   "effect": "build_inlet_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_ridge_shipments_stg",
+   "asked": "load_ridge_shipments"
+  },
+  {
+   "asker": "build_ridge_refunds_stg",
+   "asked": "load_ridge_refunds"
+  },
+  {
+   "asker": "build_inlet_value_int",
+   "asked": "build_ridge_shipments_stg"
+  },
+  {
+   "asker": "build_inlet_value_int",
+   "asked": "load_inlet_rates"
+  },
+  {
+   "asker": "build_inlet_value_int",
+   "asked": "load_maple_hubs"
+  },
+  {
+   "asker": "build_inlet_back_int",
+   "asked": "build_ridge_refunds_stg"
+  },
+  {
+   "asker": "build_inlet_back_int",
+   "asked": "load_inlet_rates"
+  },
+  {
+   "asker": "build_amber_cost_int",
+   "asked": "build_ridge_shipments_stg"
+  },
+  {
+   "asker": "build_amber_cost_int",
+   "asked": "load_amber_fuel"
+  },
+  {
+   "asker": "build_maple_margin_fct",
+   "asked": "build_inlet_value_int"
+  },
+  {
+   "asker": "build_maple_margin_fct",
+   "asked": "build_inlet_back_int"
+  },
+  {
+   "asker": "build_maple_margin_fct",
+   "asked": "build_amber_cost_int"
+  },
+  {
+   "asker": "build_maple_total_rpt",
+   "asked": "build_maple_margin_fct"
+  }
+ ],
+ "published": 103.52,
+ "ledger": 9571.88,
+ "gap": -0.9892,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_amber_fuel": [
+   "the rows or the query of the day show it"
+  ],
+  "load_ridge_refunds": [
+   "the rows or the query of the day show it"
+  ],
+  "load_ridge_shipments": [
+   "the rows or the query of the day show it"
+  ],
+  "build_ridge_shipments_stg": [
+   "the rows or the query of the day show it"
+  ],
+  "load_inlet_rates": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "sship",
+   "summary": "Only count parcels that arrived",
+   "before": "SELECT id, hub, cur, price, weight_g, service, day FROM raw_ridge_shipments WHERE state <> 'void'",
+   "after": "SELECT id, hub, cur, price, weight_g, service, day FROM raw_ridge_shipments WHERE state = 'delivered'"
+  }
+ ],
+ "expected": "name load_amber_fuel and load_ridge_refunds and load_ridge_shipments and build_ridge_shipments_stg and load_inlet_rates"
+}

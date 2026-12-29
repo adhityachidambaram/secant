@@ -1,0 +1,168 @@
+{
+ "id": "cfbdfb7ad3",
+ "family": "D",
+ "kind": "loudest_is_the_victim_too_many_questions",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "catalog",
+   "kind": "loudest_is_the_victim_too_many_questions",
+   "why": "catalog asks parcels-pg many times more often; the store only drowns in it.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "catalog"
+   ],
+   "change": "8d6e0178"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "accounts-worker",
+  "catalog",
+  "coupons",
+  "depots",
+  "gateway",
+  "parcels",
+  "parcels-pg"
+ ],
+ "causal_graph": [
+  {
+   "cause": "catalog",
+   "effect": "coupons"
+  },
+  {
+   "cause": "catalog",
+   "effect": "depots"
+  },
+  {
+   "cause": "catalog",
+   "effect": "gateway"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "identity"
+  },
+  {
+   "asker": "gateway",
+   "asked": "coupons"
+  },
+  {
+   "asker": "gateway",
+   "asked": "depots"
+  },
+  {
+   "asker": "gateway",
+   "asked": "parcels"
+  },
+  {
+   "asker": "coupons",
+   "asked": "coupons-store"
+  },
+  {
+   "asker": "coupons",
+   "asked": "catalog"
+  },
+  {
+   "asker": "coupons",
+   "asked": "search"
+  },
+  {
+   "asker": "depots",
+   "asked": "depots-store"
+  },
+  {
+   "asker": "depots",
+   "asked": "catalog"
+  },
+  {
+   "asker": "depots",
+   "asked": "orders"
+  },
+  {
+   "asker": "depots",
+   "asked": "events"
+  },
+  {
+   "asker": "parcels",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "parcels",
+   "asked": "parcels-pg"
+  },
+  {
+   "asker": "parcels",
+   "asked": "orders"
+  },
+  {
+   "asker": "search",
+   "asked": "orders"
+  },
+  {
+   "asker": "search",
+   "asked": "smsroute"
+  },
+  {
+   "asker": "search",
+   "asked": "identity"
+  },
+  {
+   "asker": "orders",
+   "asked": "dispatch"
+  },
+  {
+   "asker": "catalog",
+   "asked": "catalog-pg"
+  },
+  {
+   "asker": "catalog",
+   "asked": "dispatch"
+  },
+  {
+   "asker": "catalog",
+   "asked": "parcels-pg"
+  },
+  {
+   "asker": "accounts-worker",
+   "asked": "parcels-pg"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-06T17:51:12.000Z",
+ "alert_at": "2026-12-06T17:52:42.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "catalog": [
+   "411 new warning or error lines of its own",
+   "337 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "loudest_is_the_victim_too_many_questions",
+   "node": "catalog",
+   "mult": "{'parcels-pg': 15}",
+   "load": "{'parcels-pg': 0.8}",
+   "traffic": "1.0",
+   "gauges": "{('parcels-pg', 'workload'): ('mul', 14)}",
+   "says": "[('parcels-pg', 'INFO', 'top client by statements: catalog, 91 percent', 0.5, 60)]",
+   "change": "{'target': 'catalog', 'summary': 'Read each line on its own', 'before': 'one query per page', 'after': 'one query per line', 'kind': 'deploy', 'ahead': 3}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name catalog"
+}

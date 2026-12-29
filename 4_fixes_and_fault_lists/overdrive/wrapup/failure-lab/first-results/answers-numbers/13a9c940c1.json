@@ -1,0 +1,112 @@
+{
+ "id": "13a9c940c1",
+ "family": "A",
+ "kind": "rate_missing",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_jasper_rates",
+   "kind": "load",
+   "why": "One currency has no rate, so its parcels drop out of the join.",
+   "accept": [
+    "load_jasper_rates",
+    "raw_jasper_rates"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_jasper_back_int",
+  "build_jasper_value_int",
+  "build_opal_margin_fct",
+  "build_opal_total_rpt",
+  "fct_opal_margin",
+  "int_jasper_back",
+  "int_jasper_value",
+  "report_opal_total_rpt",
+  "rpt_opal_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_jasper_rates",
+   "effect": "build_jasper_value_int"
+  },
+  {
+   "cause": "load_jasper_rates",
+   "effect": "build_jasper_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_karst_shipments_stg",
+   "asked": "load_karst_shipments"
+  },
+  {
+   "asker": "build_karst_refunds_stg",
+   "asked": "load_karst_refunds"
+  },
+  {
+   "asker": "build_jasper_value_int",
+   "asked": "build_karst_shipments_stg"
+  },
+  {
+   "asker": "build_jasper_value_int",
+   "asked": "load_jasper_rates"
+  },
+  {
+   "asker": "build_jasper_value_int",
+   "asked": "load_opal_hubs"
+  },
+  {
+   "asker": "build_jasper_back_int",
+   "asked": "build_karst_refunds_stg"
+  },
+  {
+   "asker": "build_jasper_back_int",
+   "asked": "load_jasper_rates"
+  },
+  {
+   "asker": "build_birch_cost_int",
+   "asked": "build_karst_shipments_stg"
+  },
+  {
+   "asker": "build_birch_cost_int",
+   "asked": "load_birch_fuel"
+  },
+  {
+   "asker": "build_opal_margin_fct",
+   "asked": "build_jasper_value_int"
+  },
+  {
+   "asker": "build_opal_margin_fct",
+   "asked": "build_jasper_back_int"
+  },
+  {
+   "asker": "build_opal_margin_fct",
+   "asked": "build_birch_cost_int"
+  },
+  {
+   "asker": "build_opal_total_rpt",
+   "asked": "build_opal_margin_fct"
+  }
+ ],
+ "published": 7277.16,
+ "ledger": 10092.01,
+ "gap": -0.2789,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_jasper_rates": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_jasper_rates"
+}

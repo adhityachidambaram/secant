@@ -1,0 +1,149 @@
+{
+ "id": "bcd81f1ac4",
+ "family": "A",
+ "kind": "deployment_regression",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "billing",
+   "kind": "deployment_regression",
+   "why": "The new release fails on ordinary input.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "billing"
+   ],
+   "change": "a6d77436"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "billing",
+  "gateway"
+ ],
+ "causal_graph": [
+  {
+   "cause": "billing",
+   "effect": "gateway"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "identity"
+  },
+  {
+   "asker": "gateway",
+   "asked": "wallet"
+  },
+  {
+   "asker": "gateway",
+   "asked": "billing"
+  },
+  {
+   "asker": "gateway",
+   "asked": "gifting"
+  },
+  {
+   "asker": "wallet",
+   "asked": "wallet-db"
+  },
+  {
+   "asker": "wallet",
+   "asked": "basket"
+  },
+  {
+   "asker": "billing",
+   "asked": "billing-db"
+  },
+  {
+   "asker": "billing",
+   "asked": "gifting"
+  },
+  {
+   "asker": "gifting",
+   "asked": "cache"
+  },
+  {
+   "asker": "gifting",
+   "asked": "gifting-db"
+  },
+  {
+   "asker": "gifting",
+   "asked": "scoring"
+  },
+  {
+   "asker": "gifting",
+   "asked": "basket"
+  },
+  {
+   "asker": "scoring",
+   "asked": "fleet"
+  },
+  {
+   "asker": "basket",
+   "asked": "accounts"
+  },
+  {
+   "asker": "basket",
+   "asked": "bus"
+  },
+  {
+   "asker": "basket",
+   "asked": "gifting-db"
+  },
+  {
+   "asker": "fleet",
+   "asked": "fleet-db"
+  },
+  {
+   "asker": "fleet",
+   "asked": "accounts"
+  },
+  {
+   "asker": "accounts",
+   "asked": "postbridge"
+  },
+  {
+   "asker": "accounts",
+   "asked": "identity"
+  },
+  {
+   "asker": "accounts",
+   "asked": "gifting-db"
+  },
+  {
+   "asker": "tariffs-worker",
+   "asked": "gifting-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-04T10:29:25.000Z",
+ "alert_at": "2026-12-04T10:30:25.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "billing": [
+   "132 new warning or error lines of its own",
+   "132 new lines of others name it",
+   "its error moved",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "deployment_regression",
+   "node": "billing",
+   "fail": "{'billing': (0.55, 500, 'index 0 is out of bounds for an empty list')}",
+   "traffic": "1.0",
+   "change": "{'target': 'billing', 'summary': 'Release 7.19.0', 'before': '7.0.4', 'after': '7.1.0', 'kind': 'deploy', 'ahead': 2}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name billing"
+}

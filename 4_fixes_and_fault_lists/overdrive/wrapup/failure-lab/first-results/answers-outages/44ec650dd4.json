@@ -1,0 +1,186 @@
+{
+ "id": "44ec650dd4",
+ "family": "A",
+ "kind": "schema_migration_holds_lock",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "catalog-store",
+   "kind": "schema_migration_holds_lock",
+   "why": "The migration holds a lock on the table while it rewrites it.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "catalog-store"
+   ],
+   "change": "aea79aca"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "billing",
+  "catalog",
+  "catalog-store",
+  "labels",
+  "media-worker",
+  "pricing",
+  "public-api"
+ ],
+ "causal_graph": [
+  {
+   "cause": "catalog-store",
+   "effect": "billing"
+  },
+  {
+   "cause": "catalog-store",
+   "effect": "catalog"
+  },
+  {
+   "cause": "catalog-store",
+   "effect": "labels"
+  },
+  {
+   "cause": "catalog-store",
+   "effect": "media-worker"
+  },
+  {
+   "cause": "catalog-store",
+   "effect": "pricing"
+  },
+  {
+   "cause": "catalog-store",
+   "effect": "public-api"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "public-api",
+   "asked": "identity"
+  },
+  {
+   "asker": "public-api",
+   "asked": "claims"
+  },
+  {
+   "asker": "public-api",
+   "asked": "labels"
+  },
+  {
+   "asker": "public-api",
+   "asked": "pricing"
+  },
+  {
+   "asker": "claims",
+   "asked": "tracking"
+  },
+  {
+   "asker": "claims",
+   "asked": "billing-records"
+  },
+  {
+   "asker": "labels",
+   "asked": "catalog"
+  },
+  {
+   "asker": "labels",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "labels",
+   "asked": "identity"
+  },
+  {
+   "asker": "labels",
+   "asked": "billing-records"
+  },
+  {
+   "asker": "pricing",
+   "asked": "pricing-records"
+  },
+  {
+   "asker": "pricing",
+   "asked": "tracking"
+  },
+  {
+   "asker": "pricing",
+   "asked": "billing"
+  },
+  {
+   "asker": "pricing",
+   "asked": "queue"
+  },
+  {
+   "asker": "billing",
+   "asked": "billing-records"
+  },
+  {
+   "asker": "billing",
+   "asked": "catalog"
+  },
+  {
+   "asker": "billing",
+   "asked": "tracking"
+  },
+  {
+   "asker": "billing",
+   "asked": "orders"
+  },
+  {
+   "asker": "orders",
+   "asked": "orders-records"
+  },
+  {
+   "asker": "orders",
+   "asked": "tracking"
+  },
+  {
+   "asker": "catalog",
+   "asked": "hot-cache"
+  },
+  {
+   "asker": "catalog",
+   "asked": "catalog-store"
+  },
+  {
+   "asker": "catalog",
+   "asked": "tracking"
+  },
+  {
+   "asker": "media-worker",
+   "asked": "catalog-store"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-05T11:35:01.000Z",
+ "alert_at": "2026-12-05T11:39:01.000Z",
+ "alert_on": "public-api",
+ "fair": {
+  "catalog-store": [
+   "339 new warning or error lines of its own",
+   "471 new lines of others name it",
+   "its error moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved",
+   "a change to it shortly before"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "schema_migration_holds_lock",
+   "node": "catalog-store",
+   "hang": "{'catalog-store': 0.6}",
+   "traffic": "1.0",
+   "says": "[('catalog-store', 'WARN', 'still waiting for AccessExclusiveLock after 60 s', 2, 0)]",
+   "change": "{'target': 'catalog-store', 'summary': 'Add a column with a default to the largest table', 'before': '', 'after': \"ALTER TABLE entries ADD COLUMN origin TEXT DEFAULT 'web'\", 'kind': 'schema', 'ahead': 1}"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name catalog-store"
+}

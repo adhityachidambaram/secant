@@ -1,0 +1,114 @@
+{
+ "id": "d8dbc64dc7",
+ "family": "A",
+ "kind": "query_counts_refused_refunds",
+ "seed": 2,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "build_delta_refunds_stg",
+   "kind": "change",
+   "why": "Refused refunds count too.",
+   "accept": [
+    "build_delta_refunds_stg",
+    "stg_delta_refunds"
+   ],
+   "change": "b8097e3"
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_umber_back_int",
+  "build_willow_margin_fct",
+  "build_willow_total_rpt",
+  "fct_willow_margin",
+  "int_umber_back",
+  "report_willow_total_rpt",
+  "rpt_willow_total"
+ ],
+ "causal_graph": [
+  {
+   "cause": "build_delta_refunds_stg",
+   "effect": "build_umber_back_int"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_delta_shipments_stg",
+   "asked": "load_delta_shipments"
+  },
+  {
+   "asker": "build_delta_refunds_stg",
+   "asked": "load_delta_refunds"
+  },
+  {
+   "asker": "build_umber_value_int",
+   "asked": "build_delta_shipments_stg"
+  },
+  {
+   "asker": "build_umber_value_int",
+   "asked": "load_umber_rates"
+  },
+  {
+   "asker": "build_umber_value_int",
+   "asked": "load_willow_hubs"
+  },
+  {
+   "asker": "build_umber_back_int",
+   "asked": "build_delta_refunds_stg"
+  },
+  {
+   "asker": "build_umber_back_int",
+   "asked": "load_umber_rates"
+  },
+  {
+   "asker": "build_opal_cost_int",
+   "asked": "build_delta_shipments_stg"
+  },
+  {
+   "asker": "build_opal_cost_int",
+   "asked": "load_opal_fuel"
+  },
+  {
+   "asker": "build_willow_margin_fct",
+   "asked": "build_umber_value_int"
+  },
+  {
+   "asker": "build_willow_margin_fct",
+   "asked": "build_umber_back_int"
+  },
+  {
+   "asker": "build_willow_margin_fct",
+   "asked": "build_opal_cost_int"
+  },
+  {
+   "asker": "build_willow_total_rpt",
+   "asked": "build_willow_margin_fct"
+  }
+ ],
+ "published": 7905.8,
+ "ledger": 8025.91,
+ "gap": -0.015,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "build_delta_refunds_stg": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [
+  {
+   "key": "sref",
+   "summary": "Keep every refund for the audit",
+   "before": "SELECT id, hub, cur, amount, day FROM raw_delta_refunds WHERE accepted",
+   "after": "SELECT id, hub, cur, amount, day FROM raw_delta_refunds WHERE accepted OR amount > 0"
+  }
+ ],
+ "expected": "name build_delta_refunds_stg"
+}

@@ -1,0 +1,190 @@
+{
+ "id": "e3cad2538a",
+ "family": "B",
+ "kind": "harmless_alone_busy_hour_and_batch",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "billing-export",
+   "kind": "batch_reads",
+   "why": "The batch reads along; there is room for it on a normal day.",
+   "starts_after_s": -180,
+   "accept": [
+    "billing-export"
+   ]
+  },
+  {
+   "node": "gateway",
+   "kind": "busy_hour",
+   "why": "More customers than usual; the store carries that when the batch isn't running.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "gateway",
+    "load"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "depots",
+  "exports",
+  "gateway",
+  "receipts",
+  "routing",
+  "scoring",
+  "tariffs",
+  "tariffs-pg"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "gateway",
+   "asked": "auth"
+  },
+  {
+   "asker": "gateway",
+   "asked": "routing"
+  },
+  {
+   "asker": "gateway",
+   "asked": "exports"
+  },
+  {
+   "asker": "gateway",
+   "asked": "dispatch"
+  },
+  {
+   "asker": "routing",
+   "asked": "exports"
+  },
+  {
+   "asker": "routing",
+   "asked": "receipts"
+  },
+  {
+   "asker": "routing",
+   "asked": "queue"
+  },
+  {
+   "asker": "exports",
+   "asked": "scoring"
+  },
+  {
+   "asker": "exports",
+   "asked": "depots"
+  },
+  {
+   "asker": "exports",
+   "asked": "tariffs-pg"
+  },
+  {
+   "asker": "dispatch",
+   "asked": "depots"
+  },
+  {
+   "asker": "dispatch",
+   "asked": "fxfeed"
+  },
+  {
+   "asker": "dispatch",
+   "asked": "auth"
+  },
+  {
+   "asker": "depots",
+   "asked": "depots-records"
+  },
+  {
+   "asker": "depots",
+   "asked": "scoring"
+  },
+  {
+   "asker": "depots",
+   "asked": "tariffs-pg"
+  },
+  {
+   "asker": "scoring",
+   "asked": "scoring-records"
+  },
+  {
+   "asker": "scoring",
+   "asked": "tariffs"
+  },
+  {
+   "asker": "receipts",
+   "asked": "cache"
+  },
+  {
+   "asker": "receipts",
+   "asked": "receipts-store"
+  },
+  {
+   "asker": "receipts",
+   "asked": "tariffs"
+  },
+  {
+   "asker": "tariffs",
+   "asked": "tariffs-pg"
+  },
+  {
+   "asker": "labels-worker",
+   "asked": "depots-records"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-15T15:15:20.000Z",
+ "alert_at": "2026-12-15T15:17:50.000Z",
+ "alert_on": "gateway",
+ "fair": {
+  "billing-export": [],
+  "gateway": [
+   "1 new warning or error lines of its own",
+   "its workload moved",
+   "its error moved",
+   "its cpu moved",
+   "its connection moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": false,
+ "interaction_proof": {
+  "alone": [
+   {
+    "fault": "batch_reads",
+    "more_failures": -0.002,
+    "times_slower": 0.98
+   },
+   {
+    "fault": "busy_hour",
+    "more_failures": -0.002,
+    "times_slower": 1.06
+   }
+  ],
+  "together": {
+   "more_failures": 0.307,
+   "times_slower": 1.21
+  }
+ },
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "batch_reads",
+   "node": "billing-export",
+   "load": "{'tariffs-pg': 0.33}",
+   "traffic": "1.0",
+   "gauges": "{('billing-export', 'cpu'): ('set', 0.6)}",
+   "says": "[('billing-export', 'INFO', 'catch-up run started, reading from tariffs-pg', 0.4, 0)]",
+   "delay": "-180"
+  },
+  {
+   "kind": "busy_hour",
+   "node": "gateway",
+   "traffic": "1.75"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name billing-export and gateway"
+}

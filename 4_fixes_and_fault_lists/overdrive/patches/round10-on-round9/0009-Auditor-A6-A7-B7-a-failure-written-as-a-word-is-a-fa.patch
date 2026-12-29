@@ -1,0 +1,303 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 19:09:17 +0000
+Subject: [PATCH 09/13] Auditor A6, A7, B7: a failure written as a word is a
+ failure, series that differ in a label add up with their failures beside
+ them, counters are read by how fast they rise
+
+---
+ ingest/anything/series.py       | 101 ++++++++++++++++++++++++++++++++
+ ingest/anything/spans.py        |  39 ++++++++----
+ tests/test_bundle_formats.py    |   2 +-
+ tests/test_series_and_status.py |  60 +++++++++++++++++++
+ 4 files changed, 191 insertions(+), 11 deletions(-)
+ create mode 100644 ingest/anything/series.py
+ create mode 100644 tests/test_series_and_status.py
+
+diff --git a/ingest/anything/series.py b/ingest/anything/series.py
+new file mode 100644
+index 00000000..d6a554f6
+--- /dev/null
++++ b/ingest/anything/series.py
+@@ -0,0 +1,101 @@
++"""Prometheus series as the readings of a service. Series that differ only in a label say one thing together: requests by code or by path add up, and the
++failed ones stand beside them. A counter only ever rises, so what is read is how fast. A histogram's sum and count give the mean time."""
++from __future__ import annotations
++
++import re
++from collections import defaultdict
++from collections.abc import Callable, Iterable
++from statistics import median
++
++Sample = tuple[float, str, float]  # (time, <service>_<measure>, value)
++Raw = tuple[float, str, str, dict[str, str], float]  # (time, service, metric name, labels, value)
++
++_CODES = ("code", "status", "status_code", "http_status", "http_status_code", "http_response_status_code", "response_code", "grpc_code", "grpc_status", "outcome", "result", "status_class")
++_FAILED = re.compile(r"^(5\d\d|5xx|error|errors|failed|failure|fail|timeout|exception|server_error|unknown|deadline_?exceeded|internal|unavailable|data_?loss|resource_?exhausted|aborted)$", re.I)
++_PARTS = re.compile(r"_(sum|count|bucket)$")
++
++
++def readings(raw: Iterable[Raw], kinds: dict[str, str], measure: Callable[[str, dict[str, str]], str]) -> list[Sample]:
++    """kinds: what the # TYPE lines call each metric."""
++    raw = list(raw)
++    names = {name for _, _, name, _, _ in raw}
++    timed = {base for n in names if (base := _PARTS.sub("", n)) != n and (kinds.get(base) in ("histogram", "summary") or {f"{base}_sum", f"{base}_count"} <= names)}
++    groups: dict[tuple[str, str, str], dict[tuple, dict[float, float]]] = defaultdict(lambda: defaultdict(dict))
++    for at, node, name, labels, value in raw:
++        if name.endswith("_bucket") and _PARTS.sub("", name) in timed:  # the shares of a histogram: its sum and count say what is needed
++            continue
++        groups[node, name, labels.get("quantile", "")][tuple(sorted(labels.items()))][at] = value
++    out: list[Sample] = []
++    done: dict[tuple[str, str], dict[float, float]] = {}
++    for (node, name, quantile), series in groups.items():
++        base = _PARTS.sub("", name)
++        counts = kinds.get(name) == "counter" or name.endswith("_total") or base in timed and name != base
++        series, adds_up = _on_one_clock(series), counts
++        began = min(at for values in series.values() for at in values)
++        if counts := counts and any(len(values) > 1 for values in series.values()) and not _goes_up_and_down(series.values()):
++            series = {labels: _pace(values, began) for labels, values in series.items()}
++        if base in timed and name != base:
++            done[node, name] = _together(series.values(), sum)
++            continue
++        said = measure(name, dict(quantile=quantile) if quantile else {})
++        column = f"{node}_{said}"
++        whole = _together(series.values(), sum if adds_up or _coded(series) else max)
++        out += [(at, column, v) for at, v in whole.items()]
++        if _coded(series):
++            failed = _together((values for labels, values in series.items() if any(k in _CODES and _FAILED.match(v) for k, v in labels)), sum)
++            out += [(at, f"{node}_{_about(said, 'errors')}", failed.get(at, 0.0)) for at in whole]
++    for node, base in {(node, _PARTS.sub("", name)) for node, name in done}:
++        total, count = done.get((node, f"{base}_sum"), {}), done.get((node, f"{base}_count"), {})
++        said = measure(base, {})
++        mean = f"{node}_{_about(said, 'latency')}" if re.search(r"(seconds|_ms|duration|latency|time)$", base) else f"{node}_{said}"
++        out += [(at, mean, total[at] / count[at]) for at in total if count.get(at)]
++        out += [(at, f"{node}_{_about(said, 'requests')}", v) for at, v in count.items()]
++        if not count:
++            out += [(at, f"{node}_{said}", v) for at, v in total.items()]
++    return sorted(out, key=lambda s: s[0])
++
++
++def _about(said: str, what: str) -> str:
++    """http-requests about errors is http-errors: one name for one thing, so that errors are never read as load."""
++    words = [w for w in re.sub(r"requests?", "", said).split("-") if w and w != what]
++    return "-".join([*words, what])
++
++
++def _coded(series: dict[tuple, dict[float, float]]) -> bool:
++    """Told apart by how the requests ended. One code for all of them says nothing."""
++    return len({v for labels in series for k, v in labels if k in _CODES}) > 1
++
++
++def _on_one_clock(series: dict[tuple, dict[float, float]]) -> dict[tuple, dict[float, float]]:
++    """Targets are read a few seconds apart. Series of one service that never share a moment are put on the clock of their usual step."""
++    if len(series) < 2 or len({frozenset(values) for values in series.values()}) == 1 or set.intersection(*(set(v) for v in series.values())):
++        return series
++    steps = [b - a for values in series.values() for a, b in zip(sorted(values), sorted(values)[1:])]
++    if not steps or not (step := median(steps)):
++        return series
++    return {labels: {(at // step) * step: v for at, v in sorted(values.items())} for labels, values in series.items()}
++
++
++def _goes_up_and_down(series: Iterable[dict[float, float]]) -> bool:
++    """Called a counter and used as a level: it falls time and again. A counter falls only when its service starts anew."""
++    steps = [(values[a], values[b]) for values in series for a, b in zip(sorted(values), sorted(values)[1:])]
++    falls = sum(b < a for a, b in steps)
++    return falls > 2 and falls > 0.1 * len(steps)
++
++
++def _pace(values: dict[float, float], began: float) -> dict[float, float]:
++    """How much a counter rose a second. One that starts again at nothing has risen by what it shows; one that first shows up later rose from nothing."""
++    times = sorted(values)
++    steps = [b - a for a, b in zip(times, times[1:])]
++    out = {b: (values[b] - values[a] if values[b] >= values[a] else values[b]) / (b - a) for a, b in zip(times, times[1:])}
++    if times[0] > began and steps:
++        out[times[0]] = values[times[0]] / median(steps)
++    return out
++
++
++def _together(series: Iterable[dict[float, float]], how: Callable) -> dict[float, float]:
++    at: dict[float, list[float]] = defaultdict(list)
++    for values in series:
++        for t, v in values.items():
++            at[t].append(v)
++    return {t: how(v) for t, v in sorted(at.items())}
+diff --git a/ingest/anything/spans.py b/ingest/anything/spans.py
+index 826ee8b5..5eff24a1 100644
+--- a/ingest/anything/spans.py
++++ b/ingest/anything/spans.py
+@@ -11,6 +11,7 @@ import re
+ from collections import Counter, defaultdict
+ from typing import Any, Iterable
+ 
++from .series import readings
+ from .times import moment
+ 
+ # OTLP status codes: 0 unset, 1 ok, 2 error. Secant's spans carry an HTTP-like number; an error without a known number is 500.
+@@ -30,14 +31,29 @@ def _seconds(value: Any, unit: float) -> float | None:
+     return number / unit if math.isfinite(number) else None
+ 
+ 
++# auditor A7: how a request ended, in words. gRPC counts 0 to 16; those that are the caller's own fault are no failure of the service.
++_GRPC = ("OK", "CANCELLED", "UNKNOWN", "INVALID_ARGUMENT", "DEADLINE_EXCEEDED", "NOT_FOUND", "ALREADY_EXISTS", "PERMISSION_DENIED", "RESOURCE_EXHAUSTED", "FAILED_PRECONDITION", "ABORTED",
++         "OUT_OF_RANGE", "UNIMPLEMENTED", "INTERNAL", "UNAVAILABLE", "DATA_LOSS", "UNAUTHENTICATED")
++_WORDS = {"ERROR": 500, "ERR": 500, "FAILED": 500, "FAILURE": 500, "FAULT": 500, "STATUS_CODE_ERROR": 500, "TIMEOUT": 504, "TIMED_OUT": 504, "DEADLINE_EXCEEDED": 504, "UNAVAILABLE": 503,
++          "UNKNOWN": 500, "INTERNAL": 500, "INTERNAL_ERROR": 500, "DATA_LOSS": 500, "RESOURCE_EXHAUSTED": 503, "ABORTED": 500, "UNIMPLEMENTED": 501}
++
++
+ def _status(tags: dict[str, Any], error: bool) -> int:
++    """An HTTP-like number. A request that is marked as an error counts as one, also when its reply said 200."""
++    said = 200
+     for key in _STATUS_KEYS:
+         if key in tags:
+             try:
+-                return int(float(tags[key]))
++                said = int(float(tags[key]))
+             except (TypeError, ValueError):
+-                continue
+-    return 500 if error else 200
++                word = str(tags[key]).strip().upper().replace(" ", "_").removeprefix("STATUSCODE.")
++                if word not in _WORDS:
++                    continue
++                said = _WORDS[word]
++            if "grpc" in key and 0 < said < len(_GRPC):
++                said = _WORDS.get(_GRPC[said], 400)
++            break
++    return 500 if error and said < 400 else said
+ 
+ 
+ def _attrs(items: Any) -> dict[str, Any]:
+@@ -140,6 +156,7 @@ def spans_in(value: Any) -> tuple[str, list[dict]] | None:
+ 
+ # Prometheus -------------------------------------------------------------------------------------------------------------------------------------
+ _SAMPLE = re.compile(r"^([A-Za-z_:][A-Za-z0-9_:]*)(\{(.*)\})?\s+([-+]?(?:\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+|NaN|[-+]?Inf))(?:\s+(-?\d+))?\s*$")
++_TYPED = re.compile(r"^# TYPE (\S+) (\w+)")
+ _LABEL = re.compile(r'([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"((?:[^"\\]|\\.)*)"')
+ 
+ 
+@@ -155,17 +172,19 @@ def _node(labels: dict[str, str]) -> str | None:
+ 
+ def prometheus_text(text: str, scraped_at: float | None = None) -> list[tuple[float, str, float]]:
+     """(time, column, value). A sample without its own timestamp belongs to the scrape time, when one is known."""
+-    out = []
++    out, kinds = [], {}
+     for line in text.splitlines():
+         m = _SAMPLE.match(line.strip())
+         if not m:
++            if said := _TYPED.match(line):
++                kinds[said.group(1)] = said.group(2)
+             continue
+         name, labels, value, stamp = m.group(1), dict(_LABEL.findall(m.group(3) or "")), float(m.group(4)), m.group(5)
+         at = int(stamp) / 1000 if stamp else scraped_at
+         node = _node(labels)
+         if at is not None and node and math.isfinite(value):
+-            out.append((at, f"{node}_{_measure(name, labels)}", value))
+-    return out
++            out.append((at, node, name, labels, value))
++    return readings(out, kinds, _measure)
+ 
+ 
+ def prometheus_json(value: Any) -> list[tuple[float, str, float]] | None:
+@@ -180,8 +199,8 @@ def prometheus_json(value: Any) -> list[tuple[float, str, float]] | None:
+         for at, v in pairs:
+             number = _seconds(v, 1)
+             if node and number is not None:
+-                out.append((float(at), f"{node}_{_measure(name, labels)}", number))
+-    return out
++                out.append((float(at), node, name, labels, number))
++    return readings(out, {}, _measure)
+ 
+ 
+ def _measure(name: str, labels: dict[str, str]) -> str:
+@@ -235,8 +254,8 @@ def as_services(samples: list[tuple[float, str, float]], services: set[str], pod
+ 
+ 
+ def readings_csv(samples: Iterable[tuple[float, str, float]], also: str = "") -> str:
+-    """Rows on one clock, one column per reading, joined with readings already written as telemetry.csv text. Counters (names ending in _total)
+-    stay as written; the engine compares each column with itself."""
++    """Rows on one clock, one column per reading, joined with readings already written as telemetry.csv text. The engine compares each
++    column with itself."""
+     import csv
+     import io
+     from secant_court.paths import moment as seconds
+diff --git a/tests/test_bundle_formats.py b/tests/test_bundle_formats.py
+index 5a34777f..412e1eff 100644
+--- a/tests/test_bundle_formats.py
++++ b/tests/test_bundle_formats.py
+@@ -73,7 +73,7 @@ def test_an_error_without_a_status_number_counts_as_500_and_a_child_keeps_its_pa
+ 
+ def test_the_answer_of_the_prometheus_api_becomes_readings():
+     answer = dict(status="success", data=dict(resultType="matrix", result=[dict(metric=dict(__name__="http_errors_total", job="pay"), values=[[1798310606, "3"], [1798310607, "5"]])]))
+-    assert readers.prometheus_json(answer) == [(1798310606.0, "pay_http-errors", 3.0), (1798310607.0, "pay_http-errors", 5.0)]
++    assert readers.prometheus_json(answer) == [(1798310607.0, "pay_http-errors", 2.0)]  # a counter: what is read is how fast it rose
+ 
+ 
+ @pytest.fixture(scope="module")
+diff --git a/tests/test_series_and_status.py b/tests/test_series_and_status.py
+new file mode 100644
+index 00000000..949f16c5
+--- /dev/null
++++ b/tests/test_series_and_status.py
+@@ -0,0 +1,60 @@
++"""Auditor A6, A7, B7: readings that differ in a label, counters, and requests whose failure is written as a word."""
++import pytest
++
++from ingest.anything import spans
++
++
++def text(*rows, kind="counter", name="http_requests_total"):
++    return f"# TYPE {name} {kind}\n" + "\n".join(f"{name}{{{labels}}} {value} {at * 1000}" for labels, value, at in rows)
++
++
++def columns(samples):
++    out = {}
++    for at, name, value in samples:
++        out.setdefault(name, []).append((at, round(value, 6)))
++    return out
++
++
++def test_failed_requests_do_not_disappear_behind_the_good_ones():
++    rows = [(f'service="pay",code="{c}"', v, t) for t, bad, good in ((100, 0, 0), (110, 10, 1000), (120, 510, 1500)) for c, v in (("500", bad), ("200", good))]
++    got = columns(spans.prometheus_text(text(*rows)))
++    assert got["pay_http-requests"] == [(110, 101.0), (120, 100.0)] and got["pay_http-errors"] == [(110, 1.0), (120, 50.0)]
++
++
++def test_an_error_series_that_shows_up_later_rose_from_nothing():
++    rows = [('service="pay",code="200"', 100 * k, 100 + 10 * k) for k in range(4)] + [('service="pay",code="503"', 40, 120), ('service="pay",code="503"', 80, 130)]
++    assert columns(spans.prometheus_text(text(*rows)))["pay_http-errors"] == [(110, 0.0), (120, 4.0), (130, 4.0)]
++
++
++def test_a_counter_that_starts_anew_is_no_fall():
++    rows = [('service="pay"', v, 100 + 10 * k) for k, v in enumerate((1000, 1100, 1200, 50, 150))]
++    assert columns(spans.prometheus_text(text(*rows)))["pay_http-requests"] == [(110, 10.0), (120, 10.0), (130, 5.0), (140, 10.0)]
++
++
++def test_a_level_called_total_stays_a_level():
++    rows = [('service="pay"', v, 100 + 10 * k) for k, v in enumerate((5, 7, 4, 6, 3, 8, 2, 9))]
++    assert [v for _, v in columns(spans.prometheus_text(text(*rows)))["pay_http-requests"]] == [5, 7, 4, 6, 3, 8, 2, 9]
++
++
++def test_a_level_by_core_shows_its_highest():
++    rows = [(f'service="pay",cpu="{c}"', v, 100) for c, v in ((0, .2), (1, .9), (2, .4))]
++    assert spans.prometheus_text(text(*rows, kind="gauge", name="cpu_usage")) == [(100.0, "pay_cpu-usage", .9)]
++
++
++def test_a_histogram_says_the_mean_time():
++    said = "# TYPE request_seconds histogram\n" + "\n".join(f'request_seconds_{p}{{service="pay"{x}}} {v} {t}000' for t, s, n in ((100, 0, 0), (110, 5, 50), (120, 65, 90))
++                                                           for p, x, v in (("bucket", ',le="1"', n), ("bucket", ',le="+Inf"', n), ("sum", "", s), ("count", "", n)))
++    got = columns(spans.prometheus_text(said))
++    assert got == {"pay_latency": [(110, .1), (120, 1.5)], "pay_requests": [(110, 5.0), (120, 4.0)]}
++
++
++@pytest.mark.parametrize("word,code", [("ERROR", 500), ("DEADLINE_EXCEEDED", 504), ("Unavailable", 503), ("OK", 200), ("unset", 200), ("NOT_FOUND", 200), (200, 200), (503, 503)])
++def test_a_status_in_words(word, code):
++    assert spans._plain([dict(trace="t", service="a", start=1.0, duration_ms=5, status=word)])[0]["status"] == code
++
++
++@pytest.mark.parametrize("key,value,code", [("http.status_code", "200", 500), ("rpc.grpc.status_code", "0", 500), ("rpc.grpc.status_code", "14", 503), ("http.status_code", "404", 404)])
++def test_an_error_mark_wins_over_a_good_reply(key, value, code):
++    span = dict(traceId="1", spanId="2", startTimeUnixNano="1000000000", endTimeUnixNano="2000000000", status=dict(code=2), attributes=[dict(key=key, value=dict(intValue=value))])
++    said = dict(resourceSpans=[dict(resource=dict(attributes=[dict(key="service.name", value=dict(stringValue="a"))]), scopeSpans=[dict(spans=[span])])])
++    assert spans.spans_in(said)[1][0]["status"] == code
+-- 
+2.43.0
+

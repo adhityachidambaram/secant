@@ -1,0 +1,140 @@
+From dd718e590abb1be9f069c49980c1f74cd48d18e0 Mon Sep 17 00:00:00 2001
+From: priyadharshini532007-dev
+ <priyadharshini532007-dev@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 13:52:27 +0000
+Subject: [PATCH] A service is named from numbers alone only where something
+ stands out more than it did in the system's own past; SECANT_CALM=off gives
+ the answers without that question (not finished: no tests of its own yet)
+
+---
+ secant_court/calm.py  | 86 +++++++++++++++++++++++++++++++++++++++++++
+ secant_court/where.py |  6 ++-
+ 2 files changed, 90 insertions(+), 2 deletions(-)
+ create mode 100644 secant_court/calm.py
+
+diff --git a/secant_court/calm.py b/secant_court/calm.py
+new file mode 100644
+index 0000000..1c65f8f
+--- /dev/null
++++ b/secant_court/calm.py
+@@ -0,0 +1,86 @@
++"""Does anything stand out now that did not stand out before? The same question is put to earlier stretches of the system's own past, where nobody reported anything.
++
++On real systems something always moves: with a hundred readings one of them has doubled in any five minutes. So a service is named from numbers alone only where some service lies further off its usual
++than it did in every earlier stretch of the same length. Failing requests, new trouble in the lines and a service that fell silent speak for themselves and are never held back.
++SECANT_CALM=off gives the answers without this question."""
++from __future__ import annotations
++
++import os
++from collections import defaultdict
++from math import log1p
++
++import numpy as np
++
++from .points import kind_of
++from .said import reports_trouble
++
++STRETCHES = 12  # as many earlier stretches as the record holds, up to this
++STANDS_OUT = 0.4  # on a log scale of usual swings, about half as far again as ever before
++MOST = 3  # a service speaks with its three strongest readings, or with all it has
++FAILS = 0.02  # this much more of all requests fails than in any earlier stretch
++
++
++def on() -> bool:
++    return os.environ.get("SECANT_CALM", "on").lower() != "off"
++
++
++def stands_out(telemetry, since: float, spans: list, lines: list[tuple]) -> bool:
++    """False only where there is enough past to say so. The oldest stretch is left out: a record often begins while the system is still starting."""
++    if not telemetry or not telemetry.series:
++        return True
++    t = np.array(telemetry.times, float)
++    before, after = t < since, t >= since
++    if before.sum() < 6 or not after.any():
++        return True
++    step = float(np.median(np.diff(t)))
++    long = max(min(t[-1] - since + step, (since - t[0]) / 4), 2 * step)
++    many = int(min(STRETCHES, (since - t[0]) // long))
++    if many < 3:
++        return True
++    parts = [(t >= since) & (t < since + long)] + [(t >= since - (k + 1) * long) & (t < since - k * long) for k in range(many - 1)]
++    if _fails_more(spans, since, long, many) or _new_trouble(lines, since):
++        return True
++    off, columns = defaultdict(list), defaultdict(lambda: [0, 0])
++    for column, values in telemetry.series.items():
++        node, _, measure = column.rpartition("_")
++        x = np.array([np.nan if v is None else v for v in values], float)
++        there = np.isfinite(x)
++        past = x[before & there]
++        if len(past) >= 5:
++            columns[node][0] += 1
++            columns[node][1] += not (after & there).any()
++        if kind_of(measure) is None or len(past) < 4:
++            continue
++        middle = float(np.median(past))
++        swing = max(1.4826 * float(np.median(np.abs(past - middle))), 0.05 * abs(middle), 1e-3 * float(np.abs(past).max()) + 1e-9)
++        far = [log1p(min(abs(float(np.median(x[p & there])) - middle) / swing, 50)) if (p & there).any() else 0.0 for p in parts]
++        off[node].append(far[0] - max(far[1:]))
++    if any(gone == all_ for all_, gone in columns.values()):  # a service whose readings all end is no calm sight
++        return True
++    return max((float(np.mean(sorted(v)[-MOST:])) for v in off.values()), default=1.0) >= STANDS_OUT
++
++
++def _fails_more(spans: list, since: float, long: float, many: int) -> bool:
++    seen = defaultdict(lambda: [0, 0])
++    for s in spans:
++        k = int((s.start - since) // long)
++        if -many < k <= 0:
++            seen[k][0] += 1
++            seen[k][1] += s.failed
++    if 0 not in seen:
++        return False
++    share = lambda k: seen[k][1] / seen[k][0]
++    return share(0) - max((share(k) for k in seen if k < 0), default=0.0) > FAILS
++
++
++def _new_trouble(lines: list[tuple], since: float) -> bool:
++    if not lines:
++        return False
++    first, last, found = min(x[0] for x in lines), max(x[0] for x in lines), defaultdict(lambda: [0, 0])
++    written = defaultdict(lambda: [0, 0])
++    for t, n, level, text, k in lines:
++        written[n][t >= since] += k
++        if reports_trouble(level, text):
++            found[n][t >= since] += k
++    early, late = max(since - first, 1.0), max(last - since, 1.0)
++    return any(b / late > a / early for a, b in found.values()) or any(b >= 20 and a and b / late > 5 * a / early for a, b in written.values())
+diff --git a/secant_court/where.py b/secant_court/where.py
+index ce7687b..413b227 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -9,7 +9,7 @@ from guardrails.injection_guard import is_injection
+ 
+ from .case import SUPPORTS, Case, Suspect
+ from .decide import BELOW_MEDIUM, LEAD, Finding
+-from . import points
++from . import calm, points
+ from .paths import Path, asks_again, follow
+ from .said import Said, listen
+ from .telemetry import LEAD_SECONDS, Move, Reading, grows, rank, seconds, split_name
+@@ -31,6 +31,8 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     said, ways = _listen(case, started), follow(b.spans, started)
+     ranked = rank(b.telemetry, started, said, ways)
+     speaks_up = bool(ranked) and ((ranked[0].belief or 0) > SPEAKS or ranked[0].rise >= DOUBLED)
++    usual = speaks_up and calm.on() and not ranked[0].sure and not calm.stands_out(b.telemetry, started, b.spans, _said_lines(case))
++    speaks_up = speaks_up and not usual  # it moved as much before, when nobody complained: numbers alone name nobody here
+     if points.on():  # whether anybody is named stays with the order before; the points may put another service first, never as a sure answer
+         ranked = points.regard(ranked, b.telemetry, started, b.spans, _said_lines(case), lambda n: Reading(n, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False))
+     grew = grows(b.telemetry, started) if b.telemetry else {}
+@@ -57,7 +59,7 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     shows = bool(out) and speaks_up
+     if not (b.spans or b.logs or (b.telemetry is not None and b.telemetry.series)):  # report 6: an alert and a map name nothing; the answer is "not enough evidence"
+         shows = False
+-    again = {} if shows or not out else asks_again(b.spans, started)
++    again = {} if shows or usual or not out else asks_again(b.spans, started)
+     asker = next(iter(again)) if len(again) == 1 and f"service:{next(iter(again))}" in case.suspects else None
+     if asker:  # one service alone now asks a callee again after a good answer: the extra load starts there
+         lead, shows = case.suspects[f"service:{asker}"], True
+-- 
+2.43.0
+

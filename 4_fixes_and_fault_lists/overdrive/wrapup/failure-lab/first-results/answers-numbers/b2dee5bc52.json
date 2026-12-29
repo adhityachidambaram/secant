@@ -1,0 +1,110 @@
+{
+ "id": "b2dee5bc52",
+ "family": "A",
+ "kind": "rows_loaded_twice",
+ "seed": 1,
+ "attempt": 0,
+ "world": "warehouse",
+ "healthy": false,
+ "ledger_wrong": false,
+ "causes": [
+  {
+   "node": "load_north_shipments",
+   "kind": "load",
+   "why": "Part of the day was loaded twice.",
+   "accept": [
+    "load_north_shipments",
+    "raw_north_shipments"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "build_amber_cost_int",
+  "build_north_shipments_stg",
+  "build_quartz_margin_fct",
+  "build_quartz_total_rpt",
+  "build_vale_value_int",
+  "fct_quartz_margin",
+  "int_amber_cost",
+  "int_vale_value",
+  "report_quartz_total_rpt",
+  "rpt_quartz_total",
+  "stg_north_shipments"
+ ],
+ "causal_graph": [
+  {
+   "cause": "load_north_shipments",
+   "effect": "build_north_shipments_stg"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "build_north_shipments_stg",
+   "asked": "load_north_shipments"
+  },
+  {
+   "asker": "build_north_refunds_stg",
+   "asked": "load_north_refunds"
+  },
+  {
+   "asker": "build_vale_value_int",
+   "asked": "build_north_shipments_stg"
+  },
+  {
+   "asker": "build_vale_value_int",
+   "asked": "load_vale_rates"
+  },
+  {
+   "asker": "build_vale_value_int",
+   "asked": "load_quartz_hubs"
+  },
+  {
+   "asker": "build_vale_back_int",
+   "asked": "build_north_refunds_stg"
+  },
+  {
+   "asker": "build_vale_back_int",
+   "asked": "load_vale_rates"
+  },
+  {
+   "asker": "build_amber_cost_int",
+   "asked": "build_north_shipments_stg"
+  },
+  {
+   "asker": "build_amber_cost_int",
+   "asked": "load_amber_fuel"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_vale_value_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_vale_back_int"
+  },
+  {
+   "asker": "build_quartz_margin_fct",
+   "asked": "build_amber_cost_int"
+  },
+  {
+   "asker": "build_quartz_total_rpt",
+   "asked": "build_quartz_margin_fct"
+  }
+ ],
+ "published": 9468.17,
+ "ledger": 7635.8,
+ "gap": 0.24,
+ "has_ledger": true,
+ "solvable": true,
+ "fair": {
+  "load_north_shipments": [
+   "the rows or the query of the day show it"
+  ]
+ },
+ "evidence_quality": "full",
+ "leak_check": [],
+ "interaction_proof": null,
+ "fault_settings": [],
+ "expected": "name load_north_shipments"
+}

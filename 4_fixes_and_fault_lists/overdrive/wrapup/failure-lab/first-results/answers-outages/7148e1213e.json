@@ -1,0 +1,162 @@
+{
+ "id": "7148e1213e",
+ "family": "A",
+ "kind": "database_slow_query",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "claims-store",
+   "kind": "database_slow_query",
+   "why": "A query lost its index and reads the whole table.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "claims-store"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "claims",
+  "claims-store",
+  "reviews-worker",
+  "storefront"
+ ],
+ "causal_graph": [
+  {
+   "cause": "claims-store",
+   "effect": "claims"
+  },
+  {
+   "cause": "claims-store",
+   "effect": "reviews-worker"
+  },
+  {
+   "cause": "claims-store",
+   "effect": "storefront"
+  }
+ ],
+ "call_graph": [
+  {
+   "asker": "storefront",
+   "asked": "identity"
+  },
+  {
+   "asker": "storefront",
+   "asked": "invoices"
+  },
+  {
+   "asker": "storefront",
+   "asked": "claims"
+  },
+  {
+   "asker": "storefront",
+   "asked": "partners"
+  },
+  {
+   "asker": "invoices",
+   "asked": "kv"
+  },
+  {
+   "asker": "invoices",
+   "asked": "invoices-store"
+  },
+  {
+   "asker": "invoices",
+   "asked": "customs"
+  },
+  {
+   "asker": "claims",
+   "asked": "claims-store"
+  },
+  {
+   "asker": "claims",
+   "asked": "labels"
+  },
+  {
+   "asker": "claims",
+   "asked": "exports"
+  },
+  {
+   "asker": "claims",
+   "asked": "wallet"
+  },
+  {
+   "asker": "claims",
+   "asked": "queue"
+  },
+  {
+   "asker": "claims",
+   "asked": "invoices-store"
+  },
+  {
+   "asker": "partners",
+   "asked": "exports"
+  },
+  {
+   "asker": "partners",
+   "asked": "smsroute"
+  },
+  {
+   "asker": "partners",
+   "asked": "identity"
+  },
+  {
+   "asker": "exports",
+   "asked": "exports-db"
+  },
+  {
+   "asker": "exports",
+   "asked": "labels"
+  },
+  {
+   "asker": "wallet",
+   "asked": "customs"
+  },
+  {
+   "asker": "labels",
+   "asked": "customs"
+  },
+  {
+   "asker": "customs",
+   "asked": "customs-db"
+  },
+  {
+   "asker": "reviews-worker",
+   "asked": "claims-store"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-18T15:40:32.000Z",
+ "alert_at": "2026-12-18T15:43:02.000Z",
+ "alert_on": "storefront",
+ "fair": {
+  "claims-store": [
+   "390 new warning or error lines of its own",
+   "258 new lines of others name it",
+   "its error moved",
+   "its cpu moved",
+   "its connection moved",
+   "its latency_50 moved",
+   "its latency_90 moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "database_slow_query",
+   "node": "claims-store",
+   "mult": "{'claims-store': 25}",
+   "load": "{'claims-store': 0.3}",
+   "traffic": "1.0",
+   "says": "[('claims-store', 'WARN', 'statement took 3148 ms, sequential read over 45 M rows', 3, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name claims-store"
+}

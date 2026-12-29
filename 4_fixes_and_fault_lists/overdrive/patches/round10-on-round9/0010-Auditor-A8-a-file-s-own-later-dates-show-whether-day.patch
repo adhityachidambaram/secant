@@ -1,0 +1,178 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Mon, 28 Dec 2026 19:11:10 +0000
+Subject: [PATCH 10/13] Auditor A8: a file's own later dates show whether day
+ or month comes first, and clocks named by their letters (IST, PST) are read
+ in a log line as in a field
+
+---
+ ingest/anything/assemble.py    |  2 +-
+ ingest/anything/sources.py     |  7 +++++-
+ ingest/anything/times.py       | 44 +++++++++++++++++++++++++++++++---
+ tests/test_clocks_and_dates.py | 36 ++++++++++++++++++++++++++++
+ 4 files changed, 84 insertions(+), 5 deletions(-)
+ create mode 100644 tests/test_clocks_and_dates.py
+
+diff --git a/ingest/anything/assemble.py b/ingest/anything/assemble.py
+index f16adcef..85909a4a 100644
+--- a/ingest/anything/assemble.py
++++ b/ingest/anything/assemble.py
+@@ -566,7 +566,7 @@ class _Reading:
+         self._put(out / "manifest.json", manifest(self.found))
+         left = [f"{name}: {n} record(s) that fit no known kind" for name, n in self.unused.most_common(8) if n]
+         self._put(out / "source.json", dict(read=self.path.name, understood={k: len(v) for k, v in sorted(self.of.items())} | {"log lines": len(self.log), "commits": len(self.commits), "queries": len(self.found.queries), "spans": len(self.found.spans), "readings": len(self.found.samples)},
+-                                            assumed=list(dict.fromkeys([*self.assumed, *measured.assumed])), not_used=[*self.found.not_read, *left], left_over=sum(self.unused.values()), not_available=[*self.missing, *problems]))
++                                            assumed=list(dict.fromkeys([*self.found.assumed, *self.assumed, *measured.assumed])), not_used=[*self.found.not_read, *left], left_over=sum(self.unused.values()), not_available=[*self.missing, *problems]))
+         return out
+ 
+     def _whole_window(self, alert: dict) -> None:
+diff --git a/ingest/anything/sources.py b/ingest/anything/sources.py
+index 99144d3b..c90ca26c 100644
+--- a/ingest/anything/sources.py
++++ b/ingest/anything/sources.py
+@@ -18,7 +18,7 @@ from typing import Any
+ import yaml
+ 
+ from . import cloud, meaning, spans, stream
+-from .times import STAMP, moment
++from .times import STAMP, moment, one_way_round
+ 
+ LARGEST, MOST_FILES, DEEPEST = 50_000_000, 2_000, 12
+ MOST_UNPACKED = 4 * LARGEST  # bytes that all archives of a bundle together may unpack to
+@@ -57,6 +57,7 @@ class Found:
+     samples: list[tuple[float, str, float]] = field(default_factory=list)  # readings: (time, <service>_<measure>, value)
+     sample_files: dict[str, set[str]] = field(default_factory=dict)  # review R2: for each reading's name, the files it came from
+     files: dict[str, dict] = field(default_factory=dict)  # the ingestion manifest: one entry per file, with what became of it
++    assumed: list[str] = field(default_factory=list)  # what had to be decided while reading
+     seen: dict[str, str] = field(default_factory=dict)  # checksum of content: the first file that held it
+     unpacked: int = 0  # bytes that came out of archives so far
+     repeated_spans: int = 0  # requests found more than once and kept once
+@@ -352,6 +353,10 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
+     if not text.strip():
+         found.mark(name, IRRELEVANT, "empty", "empty")
+         return
++    if suffix not in (".sql", ".diff", ".patch", *_CODE):
++        text, doubt = one_way_round(text)
++        if doubt:
++            found.assumed.append(f"{name}: {doubt}")
+     before = (len(found.records), len(found.texts), len(found.spans), len(found.samples), len(found.not_read))
+     saved = _keep(found)
+     try:
+diff --git a/ingest/anything/times.py b/ingest/anything/times.py
+index 6932165f..7cf5f308 100644
+--- a/ingest/anything/times.py
++++ b/ingest/anything/times.py
+@@ -7,12 +7,17 @@ from typing import Any
+ 
+ _FORMATS = ("%Y/%m/%d %H:%M:%S", "%Y/%m/%d %H:%M", "%Y/%m/%d", "%d/%b/%Y:%H:%M:%S %z", "%d/%b/%Y %H:%M:%S", "%d %b %Y %H:%M:%S", "%d %b %Y %H:%M", "%d %B %Y %H:%M:%S",
+             "%d %B %Y %H:%M", "%d %B %Y", "%d %b %Y", "%b %d, %Y %H:%M:%S", "%b %d, %Y %H:%M", "%B %d, %Y %H:%M:%S", "%B %d, %Y %H:%M", "%B %d, %Y", "%b %d, %Y", "%b %d %Y %H:%M:%S",
+-            "%a %b %d %H:%M:%S %Y %z", "%a %b %d %H:%M:%S %Y", "%a, %d %b %Y %H:%M:%S %z", "%a, %d %b %Y %H:%M:%S", "%Y%m%dT%H%M%S", "%Y%m%d %H:%M:%S", "%Y%m%d%H%M%S",
++            "%b %d %H:%M:%S %Y", "%a %b %d %H:%M:%S %Y %z", "%a %b %d %H:%M:%S %Y", "%a, %d %b %Y %H:%M:%S %z", "%a, %d %b %Y %H:%M:%S", "%Y%m%dT%H%M%S", "%Y%m%d %H:%M:%S", "%Y%m%d%H%M%S",
+             "%m/%d/%Y %H:%M:%S", "%m/%d/%Y %H:%M", "%d/%m/%Y %H:%M:%S", "%d/%m/%Y %H:%M", "%d-%m-%Y %H:%M:%S", "%d-%m-%Y %H:%M", "%m/%d/%Y", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y %H:%M:%S", "%d.%m.%Y",
+             "%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %I:%M %p", "%Y-%m-%d %I:%M %p", "%Y-%m-%d %I:%M:%S %p")
+ _NAMED_ZONE = re.compile(r"\s*\(?\b(UTC|GMT|Z)\b\)?$", re.I)
+-_ISO = r"\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?(?:\s?(?:Z|UTC|[+-]\d\d:?\d\d))?)?"
+-STAMP = re.compile(rf"{_ISO}|\d{{4}}/\d\d/\d\d[ T]\d\d:\d\d(?::\d\d)?|\d\d/[A-Z][a-z]{{2}}/\d{{4}}:\d\d:\d\d:\d\d(?: [+-]\d{{4}})?|[A-Z][a-z]{{2}} [ \d]\d \d\d:\d\d:\d\d(?: \d{{4}})?")
++# auditor A8: clocks named by their letters, hours ahead of UTC. IST is India's here, CST the American one and BST the British summer: their most common use in logs.
++_ZONES = {"IST": 5.5, "PST": -8, "PDT": -7, "MST": -7, "MDT": -6, "CST": -6, "CDT": -5, "EST": -5, "EDT": -4, "BST": 1, "WET": 0, "WEST": 1, "CET": 1, "CEST": 2, "EET": 2, "EEST": 3, "MSK": 3,
++          "GST": 4, "PKT": 5, "SGT": 8, "HKT": 8, "AWST": 8, "JST": 9, "KST": 9, "AEST": 10, "AEDT": 11, "NZST": 12, "NZDT": 13}
++_LETTERS = "|".join(sorted(_ZONES, key=len, reverse=True))
++_CLOCK_NAME = re.compile(rf"(?<=\d)\s*\(?\b({_LETTERS}|UTC|GMT)\b\)?(?=$| \d{{4}}$)")
++_ISO = rf"\d{{4}}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:[.,]\d+)?)?(?:\s?(?:Z|UTC|[+-]\d\d:?\d\d|(?:{_LETTERS})\b)|[+-]\d\d(?![\d:-]))?)?"
++STAMP = re.compile(rf"{_ISO}|\d{{4}}/\d\d/\d\d[ T]\d\d:\d\d(?::\d\d)?(?:\s(?:{_LETTERS})\b)?|\d\d/[A-Z][a-z]{{2}}/\d{{4}}:\d\d:\d\d:\d\d(?: [+-]\d{{4}})?|[A-Z][a-z]{{2}} [ \d]\d \d\d:\d\d:\d\d(?: (?:UTC|GMT|{_LETTERS})(?= \d{{4}}\b))?(?: \d{{4}})?")
+ DAY = re.compile(r"^\d{4}-?\d\d-?\d\d$")
+ _SECONDS = ((1e8, 1e11, 1.0), (1e11, 1e14, 1e3), (1e14, 1e17, 1e6), (1e17, 1e20, 1e9))  # seconds, milliseconds, microseconds, nanoseconds since 1970
+ 
+@@ -22,7 +27,16 @@ def _of_number(value: float) -> datetime | None:
+     return datetime.fromtimestamp(value / unit, timezone.utc) if unit else None
+ 
+ 
++def _with_offset(m: re.Match[str]) -> str:
++    hours = _ZONES.get(m.group(1), 0)
++    return f" {'-' if hours < 0 else '+'}{int(abs(hours)):02d}{'30' if hours % 1 else '00'}"
++
++
+ def _of_text(text: str) -> datetime | None:
++    if named := _CLOCK_NAME.search(text.strip()):  # "Mon Dec 21 10:00:00 IST 2026", as date writes it, and "2026-12-21 10:00:00 IST"
++        text, at = text.strip(), _with_offset(named)
++        bare = _of_text(f"{text[:named.start()]}{text[named.end():]}")
++        return bare.replace(tzinfo=datetime.strptime(at.strip(), "%z").tzinfo) if bare and not bare.tzinfo else bare
+     text = _NAMED_ZONE.sub("+00:00", text.strip()).replace(",", ".") if re.match(r"\d{4}-\d\d-\d\d", text.strip()) else _NAMED_ZONE.sub(" +0000", text.strip())
+     if re.fullmatch(r"\d{9,19}(\.\d+)?", text) and not re.fullmatch(r"(19|20)\d{6}(\d{6})?", text):
+         return _of_number(float(text))
+@@ -40,6 +54,30 @@ def _of_text(text: str) -> datetime | None:
+     return None
+ 
+ 
++_SLASHED = re.compile(r"(?<![\d/.-])(\d{1,2})([/.-])(\d{1,2})\2(20\d\d)(?![\d/-])")
++
++
++def one_way_round(text: str) -> tuple[str, str | None]:
++    """Auditor A8: 03/04/2026 is the 3rd of April or the 4th of March, and a file writes all its dates the same way. A 13th or later in it shows which. Then every
++    such date of the file is written out as year, month, day. Returns the text and, when no date of the file shows which, a word about how they are read."""
++    found = [(int(a), mark, int(b)) for a, mark, b, _ in _SLASHED.findall(text) if 0 < int(a) <= 31 and 0 < int(b) <= 31]
++    if not found:
++        return text, None
++    day_first, month_first = any(a > 12 for a, _, _ in found), any(b > 12 for _, _, b in found)
++    if day_first and month_first:
++        return text, "dates of both kinds, day first and month first"
++    if not (day_first or month_first):
++        if any(mark == "/" and a != b for a, mark, b in found):
++            return text, "no date after the 12th shows whether the day or the month comes first; 03/04/2026 is read as March 4"
++        return text, None
++
++    def written(m: re.Match[str]) -> str:
++        first, second = int(m.group(1)), int(m.group(3))
++        month, of_month = (second, first) if day_first else (first, second)
++        return f"{m.group(4)}-{month:02d}-{of_month:02d}" if 0 < month <= 12 and 0 < of_month <= 31 else m.group(0)
++    return _SLASHED.sub(written, text), None
++
++
+ def moment(value: Any) -> str | None:
+     """The moment a field names, or None when it names none."""
+     if isinstance(value, dict):
+diff --git a/tests/test_clocks_and_dates.py b/tests/test_clocks_and_dates.py
+new file mode 100644
+index 00000000..6f91d6d9
+--- /dev/null
++++ b/tests/test_clocks_and_dates.py
+@@ -0,0 +1,36 @@
++"""Auditor A8: dates that can be read two ways, and clocks named by their letters."""
++import pytest
++
++from ingest.anything.sources import open_all
++from ingest.anything.times import STAMP, moment, one_way_round
++
++
++@pytest.mark.parametrize("said,utc", [("2026-12-21 10:00:00 IST", "04:30"), ("2026-12-21 10:00:00 PST", "18:00"), ("2026-12-21 10:00:00+05", "05:00"), ("2026-12-21 10:00:00+05:30", "04:30"),
++                                      ("Dec 21 10:00:00 IST 2026", "04:30"), ("Dec 21 10:00:00 UTC 2026", "10:00"), ("2026/12/21 10:00:00 CET", "09:00"), ("2026-12-21 10:00:00 UTC", "10:00"), ("2026-12-21T10:00:00Z", "10:00")])
++def test_a_clock_is_read_the_same_in_a_field_and_in_a_line(said, utc):
++    assert moment(said) == f"2026-12-21T{utc}:00" and moment(STAMP.search(f"[x] {said} ERROR orders: disk full").group(0)) == f"2026-12-21T{utc}:00"
++
++
++@pytest.mark.parametrize("line", ["2026-12-21 10:00:00 ESTIMATE is late", "2026-12-21 10:00:00 -12 items left", "2026-12-21 10:00:00-1 of 3"])
++def test_words_and_numbers_after_a_time_are_no_clock(line):
++    assert STAMP.search(line).group(0) == "2026-12-21 10:00:00"
++
++
++def test_one_late_date_tells_how_the_whole_file_writes_them():
++    assert one_way_round("03/04/2026,1\n13/04/2026,2") == ("2026-04-03,1\n2026-04-13,2", None)
++    assert one_way_round("03/04/2026,1\n04/13/2026,2") == ("2026-03-04,1\n2026-04-13,2", None)
++    assert one_way_round("03/04/2026 08:15:00") [0] == "03/04/2026 08:15:00" and "read as March 4" in one_way_round("03/04/2026")[1]
++    assert one_way_round("13/04/2026 04/13/2026") == ("13/04/2026 04/13/2026", "dates of both kinds, day first and month first")
++
++
++def test_dates_that_need_no_word():
++    for text in ("no dates", "2026-12-21", "05/05/2026", "https://x.example/12/25/2026/page", "3.4.2026"):
++        assert one_way_round(text) == (text, None)
++
++
++def test_the_doubt_is_written_down_and_a_table_is_read_one_way(tmp_path):
++    (tmp_path / "ledger.csv").write_text("day,amount\n03/04/2026,5\n04/04/2026,6\n13/04/2026,7\n")
++    (tmp_path / "runs.csv").write_text("job,day,status\norders,03/04/2026,failed\n")
++    found = open_all(tmp_path)
++    assert [r["day"] for r in found.tables["ledger"]] == ["2026-04-03", "2026-04-04", "2026-04-13"]
++    assert [a for a in found.assumed if a.startswith("runs.csv")] and not [a for a in found.assumed if a.startswith("ledger.csv")]
+-- 
+2.43.0
+

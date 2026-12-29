@@ -1,0 +1,167 @@
+no bystander               s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+no bystander               s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+bystander steady           s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+bystander steady           s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+bystander x4 at start      s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+bystander x4, 5 min later  s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+bystander x4, 5 min later  s35001_slow        truth=inventory -> LIKELY_CAUSE           root=service:inventory MEDIUM 0.55
+no bystander               s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+no bystander               s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+bystander steady           s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+bystander steady           s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+bystander x4 at start      s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+bystander x4, 5 min later  s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+bystander x4, 5 min later  s35002_bug         truth=readings  -> LIKELY_CAUSE           root=service:readings MEDIUM 0.55
+no bystander               s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+no bystander               s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+bystander steady           s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+bystander steady           s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+bystander x4 at start      s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+bystander x4, 5 min later  s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+bystander x4, 5 min later  s35003_refuses     truth=warehouse -> LIKELY_CAUSE           root=service:warehouse MEDIUM 0.55
+no bystander               s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+no bystander               s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+bystander steady           s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+bystander steady           s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+bystander x4 at start      s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+bystander x4, 5 min later  s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+bystander x4, 5 min later  s35004_lock        truth=tax       -> LIKELY_CAUSE           root=service:tax MEDIUM 0.55
+no bystander               s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+no bystander               s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander steady           s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander steady           s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander x4 at start      s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander x4, 5 min later  s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander x4, 5 min later  s35005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+no bystander               s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+no bystander               s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+bystander steady           s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+bystander steady           s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+bystander x4 at start      s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+bystander x4, 5 min later  s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+bystander x4, 5 min later  s35006_memory_leak truth=stream    -> LIKELY_CAUSE           root=service:stream LOW 0.45
+no bystander               s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+no bystander               s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+bystander steady           s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+bystander steady           s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+bystander x4 at start      s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+bystander x4, 5 min later  s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+bystander x4, 5 min later  s35007_slow_wire   truth=search    -> LIKELY_CAUSE           root=service:search LOW 0.45
+no bystander               s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+no bystander               s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+bystander steady           s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+bystander steady           s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+bystander x4 at start      s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+bystander x4, 5 min later  s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+bystander x4, 5 min later  s35008_cpu_burn    truth=tokens    -> LIKELY_CAUSE           root=service:tokens LOW 0.45
+no bystander               s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+no bystander               s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+bystander steady           s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+bystander steady           s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+bystander x4 at start      s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+bystander x4, 5 min later  s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+bystander x4, 5 min later  s35009_wrong_key   truth=settlement -> LIKELY_CAUSE           root=service:calendar LOW 0.45
+no bystander               s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+no bystander               s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+bystander steady           s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+bystander steady           s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+bystander x4 at start      s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+bystander x4, 5 min later  s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+bystander x4, 5 min later  s36001_slow        truth=billing   -> LIKELY_CAUSE           root=service:billing LOW 0.45
+no bystander               s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+no bystander               s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+bystander steady           s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+bystander steady           s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+bystander x4 at start      s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+bystander x4, 5 min later  s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+bystander x4, 5 min later  s36002_bug         truth=loyalty   -> LIKELY_CAUSE           root=service:loyalty MEDIUM 0.55
+no bystander               s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+no bystander               s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander steady           s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander steady           s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander x4 at start      s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander x4, 5 min later  s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander x4, 5 min later  s36003_refuses     truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+no bystander               s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+no bystander               s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander steady           s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander steady           s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander x4 at start      s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander x4, 5 min later  s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+bystander x4, 5 min later  s36004_lock        truth=luggage   -> LIKELY_CAUSE           root=service:luggage MEDIUM 0.55
+no bystander               s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+no bystander               s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander steady           s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander steady           s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander x4 at start      s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander x4, 5 min later  s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+bystander x4, 5 min later  s36005_crashes     truth=basket    -> LIKELY_CAUSE           root=service:basket LOW 0.45
+no bystander               s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+no bystander               s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+bystander steady           s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+bystander steady           s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+bystander x4 at start      s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4, 5 min later  s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+bystander x4, 5 min later  s36006_memory_leak truth=tickets   -> LIKELY_CAUSE           root=service:tickets LOW 0.45
+no bystander               s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+no bystander               s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+bystander steady           s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+bystander steady           s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+bystander x4 at start      s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+bystander x4, 5 min later  s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+bystander x4, 5 min later  s36007_slow_wire   truth=archive   -> LIKELY_CAUSE           root=service:archive LOW 0.45
+no bystander               s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+no bystander               s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+bystander steady           s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+bystander steady           s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+bystander x4 at start      s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+bystander x4, 5 min later  s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+bystander x4, 5 min later  s36008_cpu_burn    truth=luggage   -> LIKELY_CAUSE           root=service:luggage LOW 0.45
+no bystander               s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+no bystander               s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+bystander steady           s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+bystander steady           s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+bystander x4 at start      s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:nightlybackup LOW 0.45
+bystander x4 at start      s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+bystander x4, 5 min later  s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+bystander x4, 5 min later  s36009_wrong_key   truth=notify    -> LIKELY_CAUSE           root=service:notify LOW 0.45
+TOT 1 ('bystander steady', 'rule off', 'other', 'LOW')
+TOT 10 ('bystander steady', 'rule off', 'right', 'LOW')
+TOT 7 ('bystander steady', 'rule off', 'right', 'MEDIUM')
+TOT 1 ('bystander steady', 'rule on', 'other', 'LOW')
+TOT 10 ('bystander steady', 'rule on', 'right', 'LOW')
+TOT 7 ('bystander steady', 'rule on', 'right', 'MEDIUM')
+TOT 1 ('bystander x4 at start', 'rule off', 'bystander blamed', 'LOW')
+TOT 1 ('bystander x4 at start', 'rule off', 'other', 'LOW')
+TOT 9 ('bystander x4 at start', 'rule off', 'right', 'LOW')
+TOT 7 ('bystander x4 at start', 'rule off', 'right', 'MEDIUM')
+TOT 18 ('bystander x4 at start', 'rule on', 'bystander blamed', 'LOW')
+TOT 1 ('bystander x4, 5 min later', 'rule off', 'other', 'LOW')
+TOT 10 ('bystander x4, 5 min later', 'rule off', 'right', 'LOW')
+TOT 7 ('bystander x4, 5 min later', 'rule off', 'right', 'MEDIUM')
+TOT 1 ('bystander x4, 5 min later', 'rule on', 'other', 'LOW')
+TOT 10 ('bystander x4, 5 min later', 'rule on', 'right', 'LOW')
+TOT 7 ('bystander x4, 5 min later', 'rule on', 'right', 'MEDIUM')
+TOT 1 ('no bystander', 'rule off', 'other', 'LOW')
+TOT 10 ('no bystander', 'rule off', 'right', 'LOW')
+TOT 7 ('no bystander', 'rule off', 'right', 'MEDIUM')
+TOT 1 ('no bystander', 'rule on', 'other', 'LOW')
+TOT 10 ('no bystander', 'rule on', 'right', 'LOW')
+TOT 7 ('no bystander', 'rule on', 'right', 'MEDIUM')

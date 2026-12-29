@@ -1,0 +1,1694 @@
+diff --git a/ingest/anything/assemble.py b/ingest/anything/assemble.py
+index ec6855d..aaa1c48 100644
+--- a/ingest/anything/assemble.py
++++ b/ingest/anything/assemble.py
+@@ -88,6 +88,8 @@ class _Reading:
+         self.wrote_rows: list[tuple[str, str, float]] = []
+         self._sort()
+         self.entities.rows_of([*tables_in(self.found.databases), *(name.rpartition("/")[2] for name in self.found.tables)])
++        for service in sorted({s["service"] for s in self.found.spans if s.get("service")}):  # the services the requests name are known things: a change can name one
++            self.entities.add(service)
+         self.log, self.commits, self.stories = self._read_texts()
+         self._read_graph()
+         self.alert = self._pick_alert()
+@@ -326,8 +328,18 @@ class _Reading:
+             out.append(dict(ts=s.when("time", "start", "fired") or "", node=node, level=level, msg=text) | _repeated(s))
+         for s in self.of.get("health", []):
+             out.append(dict(ts=s.when("start", "time") or self.fired, node=s.text("region") or s.text("service"), level="ERROR", msg=f"status page of the provider: {s.text('message', 'title')}"))
++        pods = self.pods
++        for e in out:  # a line written by a pod is a line of its service
++            e["node"] = pods.get(e["node"], e["node"])
+         return sorted((e for e in out if e["ts"] and e["msg"]), key=lambda e: e["ts"])
+ 
++    @cached_property
++    def pods(self) -> dict[str, str]:
++        """Pod names in readings and log lines, and the service each is a copy of."""
++        names = {c.rpartition("_")[0] for _, c, _ in self.found.samples} | {x.node for x in self.log if x.node}
++        names |= {str(v) for s in self.of.get("log", []) for v in s.all("service", "pod", "container", "host", "name") if isinstance(v, str)}
++        return spans.pod_names(names, {s["service"] for s in self.found.spans if s.get("service")})
++
+     def _describe(self, job: str, s: Said) -> None:
+         """Where a job runs and as whom, from any record about it."""
+         for role in ("region", "account", "api", "environment"):
+@@ -502,8 +514,11 @@ class _Reading:
+         for job, day, rows in self.wrote_rows:
+             if len(tables := jobs.get(job, {}).get("outputs", [])) == 1:
+                 measured.count(tables[0], day, rows)
+-        readings = measured.finish()
++        readings = self._set_aside_unplaced(measured.finish(), measured.files)
+         if self.found.samples:
++            self.found.samples, renamed = spans.as_services(self.found.samples, {s["service"] for s in self.found.spans if s.get("service")}, self.pods)
++            if renamed:
++                self.assumed.append(f"readings named after pods were read as their services: {', '.join(f'{a} as {b}' for a, b in sorted(renamed.items())[:5])}" + (" and more" if len(renamed) > 5 else ""))
+             readings = spans.readings_csv(self.found.samples, readings or "")
+         jobs.setdefault(self.node, dict(inputs=[], outputs=[self.node], region=None, account=None, api=None))
+         if not self.drawn:
+@@ -586,8 +601,47 @@ class _Reading:
+         alert |= dict(fired_at=at, started_at=at, summary=said, description=f"{said} ({found.how_far:.0f} times its usual spread)" if loud else said)
+         self.assumed.append(f"no alert was found; the time of the incident is when {f"{found.node}'s {found.measure} first left its usual range" if loud else f'{found.node} first showed more {found.measure} than before'}")
+ 
++    def _set_aside_unplaced(self, readings: str | None, files: dict[str, set[str]] | None = None) -> str | None:
++        """Report 6: an extra file can add evidence, never take away what the others say. Beside requests of services, a table of readings over
++        time (a time column and numbers) is not data that a job wrote, and readings of a name that no request, log line or alert knows can't be
++        placed: both are listed as unused instead of changing what kind of incident this is or who is named."""
++        known = {s["service"] for s in self.found.spans if s.get("service")}
++        if not known:
++            return readings
++        known |= {e["node"] for e in self.entries if e.get("node") and (e.get("level") in ("WARN", "ERROR") and str(e.get("msg") or "").strip() or _words(e.get("msg")))} | ({self.node} if self.node else set())
++        # a log line that says something, at any level (review R2: a service without traces still writes its own lines), not a row of numbers read as one
++        for name, rows in list(self.found.tables.items()):
++            if _readings_shaped(rows):
++                del self.found.tables[name]
++                self.found.not_read.append(f"{name}: readings in another layout that could not be placed beside the others: not used")
++        if self.found.samples:
++            from secant_court.telemetry import split_name
++            owner_files: dict[str, set[str]] = {}
++            for n, where in self.found.sample_files.items():
++                owner_files.setdefault(split_name(n)[0], set()).update(where)
++            beside = {f for o, fs in owner_files.items() if o in known for f in fs}  # review R2: files that also hold a known service
++            unplaced = sorted({split_name(n)[0] for _, n, _ in self.found.samples} - known - set(self.pods) - {o for o, fs in owner_files.items() if fs & beside})
++            if unplaced and len(unplaced) < len({split_name(n)[0] for _, n, _ in self.found.samples}):
++                self.found.samples = [x for x in self.found.samples if split_name(x[1])[0] not in unplaced]
++                self.found.not_read.append(f"readings of {', '.join(unplaced[:5])}: no request, log line or alert names {'them' if len(unplaced) > 1 else 'it'}, so they can't be placed: not used")
++        if readings:
++            from secant_court.telemetry import split_name
++            head, *body = readings.splitlines()
++            cols = head.split(",")
++            files = files or {}
++            beside = {f for o, fs in files.items() if o in known for f in fs}  # review R2: a service without traces, read in the same file as known ones, stays
++            keep = [i for i, c in enumerate(cols) if i == 0 or split_name(c)[0] in known or split_name(c)[0] in self.pods or files.get(split_name(c)[0], set()) & beside]
++            if len(keep) < len(cols):
++                gone = sorted({split_name(cols[i])[0] for i in range(1, len(cols)) if i not in keep})
++                self.found.not_read.append(f"readings of {', '.join(gone[:5])}: no request, log line or alert names {'them' if len(gone) > 1 else 'it'}, so they can't be placed: not used")
++                pick = lambda line: ",".join(v for i, v in enumerate(line.split(",")) if i in keep)
++                readings = "\n".join([pick(head), *(pick(x) for x in body)]) + "\n" if len(keep) > 1 else None
++        return readings
++
+     def _about_services(self, changes: list[dict], rows: dict) -> bool:
+-        return bool(self.found.spans or self.found.samples) and not (changes or rows or self.found.databases or self.found.tables or self.of.get("run") or self.commits)
++        """Requests or service readings, and no job run, table or copy of data. A list of changes (deploys, settings) does not make it a data
++        incident: every company has one. The changes are kept and weighed against the place the evidence points to."""
++        return bool(self.found.spans or self.found.samples) and not (rows or self.found.databases or self.found.tables or self.of.get("run"))
+ 
+     def _masked(self, value: Any) -> Any:
+         return self.mask.redact_text(value) if isinstance(value, str) else self.mask.redact_payload(value)
+@@ -657,3 +711,26 @@ class _Reading:
+             record["value_column"] = column_with(snapshot, tables, self.day, observed)
+         return {k: v for k, v in record.items() if v not in (None, "")}
+ 
++
++def _words(msg) -> bool:
++    """A log line in words: three words of letters, not a row of numbers and names."""
++    return len(re.findall(r"\b[A-Za-z]{3,}\b", str(msg or ""))) >= 3
++
++
++def _readings_shaped(rows: list[dict]) -> bool:
++    """A table whose rows are moments: one column of times, the rest numbers (or one name column and numbers)."""
++    if len(rows) < 3 or not isinstance(rows[0], dict):
++        return False
++    cols = list(rows[0])
++    timeish = [c for c in cols if re.search(r"time|^ts$|date|^at$|stamp|epoch", str(c), re.I)]
++    numeric = [c for c in cols if c not in timeish and all(_number(r.get(c)) for r in rows[:20] if r.get(c) not in (None, ""))]
++    named = [c for c in cols if c not in timeish and c not in numeric]
++    return bool(timeish) and len(numeric) >= 1 and len(named) <= 1
++
++
++def _number(value: Any) -> bool:
++    try:
++        float(str(value))
++        return True
++    except ValueError:
++        return False
+diff --git a/ingest/anything/measurements.py b/ingest/anything/measurements.py
+index d349d07..88f604b 100644
+--- a/ingest/anything/measurements.py
++++ b/ingest/anything/measurements.py
+@@ -23,6 +23,8 @@ class Measured:
+         self.tables: dict[str, dict[str, dict[str, Any]]] = {}
+         self.usual: dict[str, dict[str, float]] = {}
+         self.readings: dict[tuple[str, str], list[tuple[str, float]]] = {}
++        self.files: dict[str, set[str]] = {}
++        self.file = ""  # review R2: the files each owner's readings came from
+         self.assumed: list[str] = []
+         self.counted: dict[str, dict[str, int]] = {}
+ 
+@@ -38,6 +40,7 @@ class Measured:
+                 self.tables[table] = {d: dict(rows=n) for d, n in sorted(days.items())}
+ 
+     def read(self, s: Said) -> None:
++        self.file = str(s.where[0]) if s.where else ""
+         said = s.text("metric") or ("" if s.has("job", "table") else s.text("name"))
+         owner = self._owner(s, said)
+         at = s.when("day") or s.when("time", "start", "end")
+@@ -90,6 +93,7 @@ class Measured:
+         if isinstance(value, float) and value.is_integer():
+             value = int(value)
+         self.readings.setdefault((owner, name), []).append((at, value))
++        self.files.setdefault(owner, set()).add(self.file)
+ 
+     def finish(self) -> str | None:
+         """Several readings a day are telemetry and are returned as the text of telemetry.csv; one a day describes the table's day."""
+diff --git a/ingest/anything/sources.py b/ingest/anything/sources.py
+index b97cb86..51d1b35 100644
+--- a/ingest/anything/sources.py
++++ b/ingest/anything/sources.py
+@@ -53,6 +53,7 @@ class Found:
+     notes: set[str] = field(default_factory=set)  # names of files a person wrote; they are no job
+     spans: list[dict] = field(default_factory=list)  # requests, in the shape secant_court/paths.py reads
+     samples: list[tuple[float, str, float]] = field(default_factory=list)  # readings: (time, <service>_<measure>, value)
++    sample_files: dict[str, set[str]] = field(default_factory=dict)  # review R2: for each reading's name, the files it came from
+     files: dict[str, dict] = field(default_factory=dict)  # the ingestion manifest: one entry per file, with what became of it
+     seen: dict[str, str] = field(default_factory=dict)  # checksum of content: the first file that held it
+     repeated_spans: int = 0  # requests found more than once and kept once
+@@ -227,9 +228,58 @@ def _tar_entries(name: str, content: bytes, found: Found, kind: str) -> list[tup
+         return None
+ 
+ 
++_ANSWER = re.compile(r"^(expected|answers?|answer[_-]?key|ground[_-]?truth|truth|labels?|solution|.*\.key)(\.[a-z0-9]+)*\.(json|ya?ml|csv|txt|md)$", re.I)
++
++
++_ANSWER_KEYS = {"expect", "expected", "answer", "answers", "root_cause", "ground_truth", "truth", "correct", "solution", "verdict", "label", "labels", "cause", "services", "fault"}
++
++
++def _answers(content: bytes) -> bool:
++    """Review F6: a name is not enough. The file is an answer key only when it is one small document whose top level is mostly answer words
++    (expected, answer, root_cause...), with no list of timed records in it. A change list, an alert or a log saved under such a name is read."""
++    if len(content) > 200_000:
++        return False
++    try:
++        doc = json.loads(content)
++    except ValueError:
++        try:
++            doc = yaml.safe_load(content)
++        except yaml.YAMLError:
++            return False
++    if not isinstance(doc, dict) or not doc:
++        return False
++    keys = {str(k).lower() for k in doc}
++    timed = any(isinstance(v, list) and v and isinstance(v[0], dict) and any(str(k).lower() in ("at", "time", "ts", "timestamp", "start", "fired_at") for k in v[0]) for v in doc.values())
++    strong = {"expect", "expected", "ground_truth", "root_cause", "answer", "answers", "correct", "truth"}
++    return not timed and (bool(keys & strong) or (bool(keys & _ANSWER_KEYS) and len(keys & _ANSWER_KEYS) * 3 >= len(keys)))
++
++
++WIDEST = 2_000  # columns
++
++
++def _keep(found: Found) -> tuple:
++    return tuple(len(getattr(found, f)) if isinstance(getattr(found, f), list) else dict(getattr(found, f)) if isinstance(getattr(found, f), dict) else None
++                 for f in ("records", "texts", "spans", "samples", "tables", "queries", "settings"))
++
++
++def _restore(found: Found, saved: tuple) -> None:
++    """Take back what a file that failed halfway had added."""
++    for f, was in zip(("records", "texts", "spans", "samples", "tables", "queries", "settings"), saved):
++        now = getattr(found, f)
++        if isinstance(now, list) and isinstance(was, int):
++            del now[was:]
++        elif isinstance(now, dict) and isinstance(was, dict):
++            for k in [k for k in now if k not in was]:
++                del now[k]
++
++
+ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
+     """Read one file by what it holds, and say in the manifest what became of it."""
+     place, size = PurePosixPath(_inner(name)), len(content)
++    if _ANSWER.search(place.name) and _answers(content):  # a test's answer lying in the folder is what someone expects, not what happened
++        found.mark(name, IRRELEVANT, "answer key", "its name says it holds an expected answer or labels, which are not evidence; it was not read", bytes=size)
++        found.not_read.append(f"{name}: an answer or label file, not evidence")
++        return
+     found.mark(name, PROCESSED, bytes=size)
+     sum_ = hashlib.sha256(content).hexdigest()
+     if sum_ in found.seen:
+@@ -268,7 +318,13 @@ def _read(name: str, content: bytes, real: Path | None, found: Found) -> None:
+         found.mark(name, IRRELEVANT, "empty", "empty")
+         return
+     before = (len(found.records), len(found.texts), len(found.spans), len(found.samples), len(found.not_read))
+-    kind = _read_text(name, text, suffix, place, where, found)
++    saved = _keep(found)
++    try:
++        kind = _read_text(name, text, suffix, place, where, found)
++    except (RecursionError, MemoryError, Exception) as why:  # report 6: one file that can't be read is named and set aside; the rest is still judged
++        _restore(found, saved)
++        found.mark(name, CORRUPTED, suffix.lstrip(".") or "file", f"could not be read ({type(why).__name__}): set aside, the rest is judged without it")
++        return
+     if kind is None:
+         return
+     status = found.files[name]["status"]
+@@ -324,6 +380,7 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
+     if spans.is_prometheus_text(text) and suffix not in (".csv", ".tsv", ".psv", ".yaml", ".yml"):
+         got = spans.prometheus_text(text, _scraped_at(text, place))
+         found.samples += got
++        _from(found, got, name)
+         if not got:
+             found.mark(name, MANUAL, "prometheus", "readings with no time and no service label")
+             return None
+@@ -346,11 +403,18 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
+             found.mark(name, CORRUPTED, "yaml", "not valid YAML")
+             return None
+     if suffix in (".csv", ".tsv", ".psv"):
++        head = text.split("\n", 1)[0]
++        if head.count(",") + head.count("\t") + head.count("|") >= WIDEST:  # report 6: a table with tens of thousands of columns is set aside before it is read
++            found.mark(name, MANUAL, "table", f"a table with more than {WIDEST:,} columns: set aside, the rest is judged without it")
++            return None
+         try:
+             rows = table_rows(text)
+         except csv.Error as exc:
+             found.mark(name, CORRUPTED, "table", f"not a readable table: {exc}"[:160])
+             return None
++        if not rows:  # only a heading line: nothing in it
++            found.mark(name, IRRELEVANT, "table", "only a heading line, no rows")
++            return None
+         found.records += [Record({meaning.spelled(k): v for k, v in r.items() if k and v not in (None, "")}, where) for r in rows]
+         found.tables["/".join(where)] = rows
+         return "table"
+@@ -440,6 +504,11 @@ def _json(text: str, where: tuple[str, ...], found: Found) -> str | None:
+     return _parsed(lines, where, found)
+ 
+ 
++def _from(found: Found, readings: list, file: str) -> None:
++    for _, name, _ in readings:
++        found.sample_files.setdefault(name, set()).add(str(file))
++
++
+ def _parsed(value: Any, where: tuple[str, ...], found: Found) -> str:
+     if got := spans.spans_in(value):
+         kind, requests = got
+@@ -447,6 +516,7 @@ def _parsed(value: Any, where: tuple[str, ...], found: Found) -> str:
+         return kind
+     if (readings := spans.prometheus_json(value)) is not None:
+         found.samples += readings
++        _from(found, readings, where[0] if where else "")
+         return "prometheus"
+     walk(value, where, found)
+     return "json"
+diff --git a/ingest/anything/spans.py b/ingest/anything/spans.py
+index bc94fea..826ee8b 100644
+--- a/ingest/anything/spans.py
++++ b/ingest/anything/spans.py
+@@ -8,7 +8,7 @@ from __future__ import annotations
+ import math
+ from decimal import Decimal
+ import re
+-from collections import defaultdict
++from collections import Counter, defaultdict
+ from typing import Any, Iterable
+ 
+ from .times import moment
+@@ -192,6 +192,48 @@ def _measure(name: str, labels: dict[str, str]) -> str:
+     return re.sub(r"[^A-Za-z0-9-]+", "-", base).strip("-") or "value"
+ 
+ 
++_POD = re.compile(r"^(.+?)-(?:[a-z0-9]{5,10}-)?[a-z0-9]{5,}$")
++
++
++_K8S = "[bcdfghjklmnpqrstvwxz2456789]"  # the letters Kubernetes uses in the hash and suffix of a pod's name: no vowels, so words rarely fit
++_K8S_POD = re.compile(rf"^(.+?)-{_K8S}{{6,10}}-{_K8S}{{5}}$")
++
++
++def _generated(suffix: str) -> bool:
++    """A suffix a machine gave: it holds a digit, or only the consonants Kubernetes draws from. A word such as "history" or "worker" is not one."""
++    return any(ch.isdigit() for ch in suffix) or re.fullmatch(rf"{_K8S}+(-{_K8S}+)?", suffix) is not None
++
++
++def pod_names(names: Iterable[str], services: set[str]) -> dict[str, str]:
++    """Which names are pods of a service, and of which. A name is read as a pod when what is left after its suffix is a service the requests
++    know, or when it has the exact shape Kubernetes gives a pod (checkout-7c9d8f6b5c-x2k9p) and a second pod of the same service is seen too."""
++    names = set(names)
++    shaped = {n: m.group(1) for n in names if (m := _K8S_POD.match(n))}
++    copies = Counter(shaped.values())
++    out: dict[str, str] = {}
++    for n in names - services:
++        m = _POD.match(n)
++        if m and m.group(1) in services and _generated(n[len(m.group(1)) + 1:]):  # review F5: "order-history" is a service of its own, not a copy of "order"
++            out[n] = m.group(1)
++        elif n in shaped and (shaped[n] in services or copies[shaped[n]] >= 2):
++            out[n] = shaped[n]
++    return out
++
++
++def as_services(samples: list[tuple[float, str, float]], services: set[str], pods: dict[str, str] | None = None) -> tuple[list[tuple[float, str, float]], dict[str, str]]:
++    """Readings labelled with a pod or instance name (payments-7f9c6d-x2k4q) belong to the service (payments). Two pods of one service at one
++    moment are averaged into one reading."""
++    nodes = {c.rpartition("_")[0] for _, c, _ in samples}
++    renamed = {n: s for n, s in (pods if pods is not None else pod_names(nodes, services)).items() if n in nodes}
++    if not renamed:
++        return samples, {}
++    together: dict[tuple[float, str], list[float]] = defaultdict(list)
++    for at, column, value in samples:
++        node, _, measure = column.rpartition("_")
++        together[(at, f"{renamed.get(node, node)}_{measure}")].append(value)
++    return [(at, column, sum(v) / len(v)) for (at, column), v in together.items()], renamed
++
++
+ def readings_csv(samples: Iterable[tuple[float, str, float]], also: str = "") -> str:
+     """Rows on one clock, one column per reading, joined with readings already written as telemetry.csv text. Counters (names ending in _total)
+     stay as written; the engine compares each column with itself."""
+diff --git a/secant_court/bundle.py b/secant_court/bundle.py
+index 62e96aa..67f72ba 100644
+--- a/secant_court/bundle.py
++++ b/secant_court/bundle.py
+@@ -4,6 +4,7 @@ Every string is redacted as it is loaded. A malformed record is left out and rep
+ The data snapshot is attached READ_ONLY with file and network access switched off."""
+ from __future__ import annotations
+ 
++import re
+ from pathlib import Path
+ 
+ import duckdb
+@@ -350,7 +351,9 @@ class Bundle:
+     def number_column(self, table: str, besides: str | None) -> str | None:
+         """The column the alert is about when it names one, else the first number."""
+         numbers = [n for n, t in self.columns(table) if is_number(t) and n != besides]
+-        return next((n for n in numbers if n == self.alert.get("value_column")), next(iter(numbers), None))
++        if wanted := self.alert.get("value_column"):  # the alert names its column: another column is another number, never a stand-in
++            return next((n for n in numbers if n == wanted), None)
++        return next(iter(numbers), None)
+ 
+     def key_columns(self, table: str, day: str) -> list[str]:
+         """What makes a row one row: the first column that never repeats within an earlier day, else all columns together."""
+@@ -373,5 +376,13 @@ class Bundle:
+         if not number or not self.ctx.spend():
+             return None
+         with self.con() as c:
+-            return c.execute(f"SELECT CAST(SUM({quoted(number)}) AS DOUBLE) FROM {quoted(table)} WHERE {day_of(day_col)} = ?", [day]).fetchone()[0]
++            total, rows = c.execute(f"SELECT CAST(SUM({quoted(number)}) AS DOUBLE), COUNT(*) FROM {quoted(table)} WHERE {day_of(day_col)} = ?", [day]).fetchone()
++        return None if rows > 1 and not_addable(number) else total
+ 
++
++_NOT_ADDED = re.compile(r"(^|_)(avg|average|mean|median|rate|ratio|pct|percent|percentage|share|per)(_|$)", re.I)
++
++
++def not_addable(column: str) -> bool:
++    """A mean, a rate or a share per row cannot be added up into the day's number: two regions' averages summed are no average."""
++    return bool(_NOT_ADDED.search(column))
+diff --git a/secant_court/case.py b/secant_court/case.py
+index 833ab03..5ea18e0 100644
+--- a/secant_court/case.py
++++ b/secant_court/case.py
+@@ -112,6 +112,12 @@ class Case:
+         # the replays: the number rebuilt with every change in place, the ways to take out each change or mend each table, and the repair found
+         self.now: float | None = None
+         self.unreproducible: str | None = None
++        self.time_conflict: dict[str, str] = {}  # changes whose recorded time and data disagree: never cleared, never certain
++        self.parts: str | None = None  # report 7: the total agrees, but a part of it is gone or far off its share
++        self.lone_witness: str | None = None  # report 7: the ledger agrees on a day far from the report's past, and may repeat its rows
++        self.parts_table: str | None = None
++        self.ledger_strong = False  # the ledger is far from its own past and said to be unfinished, and no job says work was left out
++        self.ledger_doubt: str | None = None  # a reason to doubt the ledger that is not enough to dismiss the alert: it caps certainty
+         self.outdated = False  # the copy rebuilds the right number, the published one is an older build
+         self.undos: dict[str, dict] = {}
+         self.options: dict[str, list[Effect]] = {}
+diff --git a/secant_court/claims.py b/secant_court/claims.py
+index 6e04590..1c0f86d 100644
+--- a/secant_court/claims.py
++++ b/secant_court/claims.py
+@@ -111,10 +111,22 @@ def _the_cause(pkg: dict) -> list[dict]:
+     else:
+         frames = [_frame("root_cause", e, f"Jobs that use {{called}}: {{used_by}}, of which {{stopped}} stopped the same way. It {says}.", "called", "used_by", "stopped")
+                   for e in _records(pkg, "census") if e["detail"]["shared"] == root]
+-        frames += [_frame("root_cause", e, f"{{node}} was the first to leave its usual range, at {{since}}. It {says}.", "node", "since") for e in _records(pkg, "telemetry") if e["detail"]["node"] == name]
++        frames += [_place_frame(e, says) for e in _records(pkg, "telemetry") if e["detail"]["node"] == name]
+     return frames[:1]
+ 
+ 
++def _place_frame(e: dict, says: str) -> dict:
++    """Report 7: say only what the reading shows. First, with its own time, only when no other listed place left its range as early."""
++    d = e["detail"]
++    if d.get("first", True) and d.get("measures") and d.get("own_time", True):
++        return _frame("root_cause", e, f"{{node}} was the first to leave its usual range, at {{since}}. It {says}.", "node", "since")
++    if d.get("measures") and d.get("own_time", True):
++        return _frame("root_cause", e, f"{{node}} left its usual range at {{since}} ({{left}}), though another place did so as early or earlier. It {says}.", "node", "since", "left")
++    if d.get("measures"):
++        return _frame("root_cause", e, f"{{node}} is out of its usual range ({{left}}); when it began isn't shown. It {says}.", "node", "left")
++    return _frame("root_cause", e, f"{{node}} is the likeliest place, though none of its readings left the usual range: {{strongest}}. It {says}.", "node", "strongest")
++
++
+ def _job_frame(e: dict, says: str) -> dict:
+     if e["kind"] == "order":
+         return _frame("root_cause", e, f"The job {{job}} wrote {{writes}} at {{written_at}}, after {{reader}} had read it at {{read_at}}. It {says}.", "job", "writes", "written_at", "reader", "read_at")
+diff --git a/secant_court/court.py b/secant_court/court.py
+index 10948df..bb0e381 100644
+--- a/secant_court/court.py
++++ b/secant_court/court.py
+@@ -120,9 +120,67 @@ def _hold_court(case: Case) -> dict:
+         _real_business(case, pkg, odd)
+     elif closing := observe.nothing_left(case):
+         _dismiss(case, pkg, closing)
++    if _only_the_page(case, pkg):
++        _nothing_to_compare(case, pkg)
++    if (case.parts or case.lone_witness) and (pkg.get("verdict") == "FALSE_ALARM" or not pkg.get("root")):
++        _total_alone(case, pkg)
++    if case.ledger_strong and pkg.get("verdict") != "FALSE_ALARM" and not any(s.says("T5") == SUPPORTS for s in case.suspects.values()):
++        _cannot_tell(case, pkg)  # nothing undone on a copy brings the report to the ledger, and the ledger may be unfinished: which is wrong is open
+     return pkg
+ 
+ 
++def _only_the_page(case: Case, pkg: dict) -> bool:
++    """Report 7: no ledger, the number within its own usual range, nothing failed, and the one lead is that the page showing it looks unusual."""
++    root = (pkg.get("suspects") or {}).get(pkg.get("root") or "") or {}
++    tests = {t for t, x in (root.get("tests") or {}).items() if (x[0] if isinstance(x, (list, tuple)) else x) == SUPPORTS}
++    return (NOTHING_TO_COMPARE and not case.has_ledger and case.matches_reference and not case.bad_runs and not case.parts and not case.lone_witness
++            and pkg.get("root") == f"job:{case.node}" and pkg.get("band") == "LOW" and tests == {"T7c"})
++
++
++def _nothing_to_compare(case: Case, pkg: dict) -> None:
++    lead = pkg.get("root")
++    claims.taint(case.b.evidence)
++    pkg.update(no_cause(), outcome="NOTHING_TO_COMPARE", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.3,
++               severity=dict(level="UNKNOWN", reason="no ledger to hold the number against"),
++               next_checks=[_check(f"Compare the page that {lead} writes with the table it reads.", "the page is where the number went wrong", "the page shows its table as it is"),
++                            _check("Find an independent total for the day: a ledger, or a count at the source.", "the number can be judged against it", "the day can't be judged")],
++               why=f"Nothing to compare with: there is no ledger, the number is within its own usual range ({case.reference}), and nothing failed. "
++                   f"The page that shows it looks unusual, which alone doesn't show a fault.")
++    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
++
++
++def _total_alone(case: Case, pkg: dict) -> None:
++    """Report 7: the total agrees with the ledger, but its parts don't, or the ledger only repeats a report far from its past. Never "all is well"."""
++    claims.taint(case.b.evidence)
++    writers = case.b.producers(case.parts_table) if case.parts_table else []
++    root = f"job:{writers[0]}" if len(writers) == 1 else f"table:{case.parts_table}" if case.parts_table else None
++    found = case.parts or case.lone_witness
++    pkg.update(no_cause(), outcome="TOTAL_AGREES_PARTS_DO_NOT" if case.parts else "LEDGER_MAY_REPEAT_THE_REPORT", band="LOW", confidence=0.35 if root else 0.3,
++               verdict="LIKELY_CAUSE" if root else "INSUFFICIENT_EVIDENCE", root=root,
++               severity=dict(level="SEV2" if case.parts else "UNKNOWN", reason=found),
++               next_checks=[_check(f"Check the rows that came into {case.parts_table} today." if case.parts_table else "Check where the ledger's number comes from.",
++                                   "the fault is found there", "the report may be right after all")],
++               why=("The total agrees with the ledger, but its parts don't: " if case.parts else "The ledger agrees, but that doesn't settle it: ") + found)
++    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
++
++
++NOTHING_TO_COMPARE = True
++
++
++def _check(check: str, yes: str, no: str) -> dict:
++    """A next check in the shape every reader of the package expects (report 8: a bare sentence stopped the approval page)."""
++    return dict(check=check, if_yes=yes, if_no=no, bits=1.0)
++
++
++def _cannot_tell(case: Case, pkg: dict) -> None:
++    """Report and ledger disagree and the evidence does not settle which is wrong. Not "no incident", and no cause."""
++    claims.taint(case.b.evidence)
++    pkg.update(no_cause(), outcome="REPORT_AND_LEDGER_DISAGREE", verdict="INSUFFICIENT_EVIDENCE", band="LOW", confidence=0.3,
++               severity=dict(level="UNKNOWN", reason=case.ledger_doubt), next_checks=[_check("Check that the ledger for the day is complete; then run this again.", "the report can be judged against it", "the report is the one to check")],
++               why=f"Report and ledger disagree, and I can't tell which is wrong: {case.ledger_doubt}")
++    pkg["claims"] = [claims.render(f, pkg["evidence"]) for f in claims.frames_for(pkg)]
++
++
+ def along_the_calls(order: list[str], root: str | None, edges: list[tuple[str, str, int]]) -> list[str]:
+     """The chain from the named service out to those that wait on it: first its askers, then theirs, as the requests show who asks whom.
+     Services that moved but are no asker of anything before them keep their order by time, after the others. Without requests the order stays by time."""
+diff --git a/secant_court/decide.py b/secant_court/decide.py
+index abcef21..a82607f 100644
+--- a/secant_court/decide.py
++++ b/secant_court/decide.py
+@@ -72,7 +72,7 @@ def _pick(case: Case) -> Finding:
+         rivals = [o for o in confirmed if o.id not in proven] if s.id in proven else confirmed[1:]
+         return Finding("ROOT_CAUSE", s, earned - (SECOND_CAUSE if rivals else 0), [o.id for o in confirmed[1:]])
+     leads = sorted([*case.by_verdict("PLAUSIBLE"), *_measured(case)], key=lambda s: (
+-        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, -s.moves_total, *_unannounced(case, s),
++        s.turn is None, s.turn or 0, SUPPORTS not in (s.says("T5"), s.says("T8")), -s.has_mechanism, -s.bond, s.opposed, not _damaged(s), -s.moves_total, *_unannounced(case, s),
+         s.cid not in proposed, "T7u" not in s.tests, -s.strong, -s.support))
+     if leads:
+         s = leads[0]
+@@ -86,6 +86,13 @@ def _pick(case: Case) -> Finding:
+     return Finding("INSUFFICIENT_EVIDENCE", alive[0] if alive else None, NO_LEAD)
+ 
+ 
++def _damaged(s: Suspect) -> bool:
++    """No undo of it could be tried (a later step stopped the replay), but what it wrote looks different from healthy days. That seen damage is
++    then all there is to weigh, and it comes before a rival whose undo moves the total without telling fault from decision."""
++    outcome, why = s.tests.get("T3", ("", ""))
++    return outcome == SUPPORTS and "feeds the mismatched metric" not in why and "T5" not in s.tests and "T8" not in s.tests
++
++
+ def _measured(case: Case) -> list[Suspect]:
+     """The alert says the number is wrong, no ledger says by how much, and undoing these changes on the copy moves it: they come before what merely sits nearby."""
+     return [s for s in case.by_verdict("NOT_TESTABLE") if s.kind == "change" and s.moves_total] if case.known_wrong and not case.has_ledger else []
+@@ -133,6 +140,10 @@ def _cap(case: Case, finding: Finding) -> None:
+         finding.missing.append(f"{MECHANISM}: a model, not matching evidence, tied this change to the error")
+     if root and _only_an_unusual_day(case, root):
+         finding.cap(BELOW_MEDIUM, "without a ledger, a table that looks different from other days can be real business")
++    if root and root.id in case.time_conflict:
++        finding.cap(BELOW_MEDIUM, case.time_conflict[root.id])
++    if root and case.ledger_doubt:
++        finding.cap(BELOW_MEDIUM, case.ledger_doubt)
+     if any(not m.startswith((LEDGER, MECHANISM, REACH)) for m in finding.missing):
+         finding.cap(BELOW_MEDIUM, "a whole evidence source is missing")
+     elif any(m.startswith(LEDGER) for m in finding.missing):
+diff --git a/secant_court/mechanism.py b/secant_court/mechanism.py
+new file mode 100644
+index 0000000..c14b648
+--- /dev/null
++++ b/secant_court/mechanism.py
+@@ -0,0 +1,131 @@
++"""What a change did, and whether that could produce an error: the mechanism, not the shared words.
++
++An error line says what went wrong in a kind of failure (a key was missing, a caller was refused, a lock was held, access was denied...). A
++change says what it did (moved a limit, rotated a key, changed how a field is read, added a dashboard...). A change can be the cause only when what
++it did can produce that kind of failure. Words that the change's title shares with the error count for nothing on their own: a dashboard for
++"permission denied" cannot deny anything, and "Bump the http client" can break parsing without naming a single field.
++"""
++from __future__ import annotations
++
++import re
++
++ANY = "any"
++
++# kinds of failure, read from error lines
++FAILURES: dict[str, re.Pattern] = {
++    "data": re.compile(r"\b(key ?error|type ?error|value ?error|attribute ?error|index ?error|null ?pointer|nil pointer|none ?type|undefined|"
++                       r"cannot (parse|decode|convert|read property)|pars(e|ing) (error|failed)|unmarshal|deserializ\w*|serializ\w*|malformed|invalid (json|format|input|value)|"
++                       r"schema|missing (field|column|key)|unexpected (token|type|field)|not a number|nan\b|overflow|encoding|unicode)\b", re.I),
++    "refused": re.compile(r"\b(too many requests|rate.?limit\w*|throttl\w*|429|quota|over capacity|back ?pressure|shed\w*|request limit)\b", re.I),
++    "contention": re.compile(r"\b(locked|deadlock\w*|lock wait|lock timeout|could not obtain lock|serializ\w* failure|write conflict|busy|contention|single writer)\b", re.I),
++    "access": re.compile(r"\b(permission|denied|forbidden|unauthori[sz]ed|unauthenticated|401|403|access|credential\w*|token|api.?key|signature|certificate|tls|ssl|expired)\b", re.I),
++    "slow": re.compile(r"\b(time.?out|timed out|deadline|latency|slow|took \d+|504|gateway|exceed\w*)\b", re.I),
++    "connection": re.compile(r"\b(connection (refused|reset|closed)|refused|unreachable|no route|dns|resolve|econn\w*|broken pipe|remote ?disconnected|503|unavailable|pool exhausted)\b", re.I),
++    "resource": re.compile(r"\b(out of memory|oom\w*|memory|heap|killed|exit code 137|disk (full|space)|no space|too many open files|file descriptors|cpu)\b", re.I),
++}
++
++# what a change does, read from its title (and its type), and the kinds of failure that can follow
++ACTS: list[tuple[re.Pattern, set[str]]] = [
++    (re.compile(r"\b(upgrad\w*|bump\w*|dependenc\w*|librar\w*|lock ?file|framework|runtime|sdk|client version|base image|rollback|roll back|revert\w*|rewrite|refactor\w*|migrat\w*)\b", re.I), {ANY}),
++    (re.compile(r"\b(pars\w*|serializ\w*|deserializ\w*|decod\w*|encod\w*|schema|field\w*|column\w*|format\w*|type\w*|model\w*|payload|contract|response shape|json|protobuf|float|integer|string|null\w*|optional|rename\w*|remove\w* .*(field|column|key))\b", re.I), {"data"}),
++    (re.compile(r"\b(rate|limit\w*|quota\w*|throttl\w*|concurren\w*|burst|requests per|qps|rps|batch size|retr(y|ies)|backoff|poll\w*)\b", re.I), {"refused", "slow", "connection"}),
++    (re.compile(r"\b(database|db|store|storage|sqlite|session store|transaction\w*|isolation|writer\w*|index\w*|table\w*|replica\w*|shard\w*|lock(s|ing|ed)?\b(?! ?file))\b", re.I), {"contention", "slow", "data", "connection"}),
++    (re.compile(r"\b(key|keys|credential\w*|secret\w*|token\w*|password\w*|certificat\w*|cert|tls|ssl|iam|role\w*|permission\w*|scope\w*|auth\w*|oauth|rotat\w*|service account)\b", re.I), {"access", "connection"}),
++    (re.compile(r"\b(time.?out\w*|deadline\w*|pool\w*|connection\w*|keep.?alive|proxy|route\w*|routing|dns|endpoint\w*|load balanc\w*|network|mesh|sidecar|synchronous|blocking|lookup\w*|call\w* to)\b", re.I), {"slow", "connection", "refused"}),
++    (re.compile(r"\b(memory|heap|cache\w*|buffer\w*|worker\w*|thread\w*|process\w*|replica count|scale\w*|cpu|resource\w*|requests and limits|gc|garbage|in.memory|rounds|hash\w*)\b", re.I), {"resource", "slow", "contention"}),
++    (re.compile(r"\b(feature flag|flag|toggle|enable\w*|disable\w*|turn\w* (on|off)|config\w*|setting\w*)\b", re.I), {"data", "refused", "slow", "connection", "access"}),
++]
++# what cannot make a running service fail: words, looks, records about the system, checks that run elsewhere
++INERT = re.compile(r"\b(dashboard\w*|panel\w*|chart\w*|graph\w*|doc\w*|readme|runbook\w*|comment\w*|typo\w*|copy|wording|translat\w*|footer|banner|text|"
++                   r"lint\w*|test\w*|ci\b|pipeline badge|changelog|log (level|format|retention|message\w*|lines?)|logging|retention|metric names?|label\w* on metrics|"
++                   r"trac(e|es|ing) sampl\w*|annotat\w*|board\w*|alert\w*|monitor\w*|paging|on.?call|owner\w*|codeowners|description\w*)\b", re.I)
++_TOOLING = re.compile(r"\b(lint\w*|test\w*|ci\b|docs?\b|documentation|readme|changelog|formatter|pre-?commit)\b", re.I)  # tools that never run in production
++
++
++def failures(lines: list[str]) -> set[str]:
++    """The kinds of failure that a service's own error lines show."""
++    return {k for line in lines for k, p in FAILURES.items() if p.search(line)}
++
++
++def acts(change: dict) -> set[str] | None:
++    """The kinds of failure that what this change did could cause: an empty set when it cannot touch a running service, None when its title does
++    not say what it did. A title may do several things ("Add a dashboard and lower the rate limit"): each part counts on its own, and a part about
++    looks, records or checks does nothing to what runs, whatever else it names."""
++    found: set[str] = set()
++    inert = False
++    for part in _PARTS.split(str(change.get("summary") or "")):
++        if not part.strip():
++            continue
++        hits = sorted((h.start(), h.end(), i) for i, (p, _) in enumerate(ACTS) for h in p.finditer(part))
++        # review F7: an inert word that only qualifies what follows ("text column", "test provider") does not make the part inert, and a part that
++        # opens by doing something to what runs ("Parse ...", "Upgrade ...") acts whatever it names after
++        start = len(part) - len(part.lstrip())
++        lone = [m for m in INERT.finditer(part) if m.start() == start or not any(0 <= h[0] - m.end() <= 1 for h in hits)]  # an opening inert word is the verb: "Graph ..."
++        opens = bool(hits) and hits[0][0] == start and (ACTS[hits[0][2]][1] != {ANY} or not _TOOLING.search(part))
++        if lone and not opens:
++            inert = True
++            continue
++        # in a compound such as "database password" or "session cache", the last word says what was changed: the earlier one only says whose
++        kept = [h for j, h in enumerate(hits) if not any(o[0] > h[0] and 0 <= o[0] - h[1] <= 1 and o[2] != h[2] for o in hits[j + 1:])]
++        for _, _, i in kept:
++            found |= ACTS[i][1]
++    return found if found else (set() if inert else None)
++
++
++_PARTS = re.compile(r"\s+and\s+|;|,\s+(?=[a-z]+ )|\s+then\s+", re.I)
++
++
++_TOKEN = re.compile(r"[A-Za-z_][\w.\-]*[A-Za-z0-9]|\d+(?:\.\d+)?\s*(?:ms|s|m|h|mb|gb|kb|%)?", re.I)
++_COMMON = {"true", "false", "none", "null", "yes", "no", "on", "off", "the", "and", "for", "with", "from", "to", "of", "in", "a", "an", "is"}
++
++
++def recorded(change: dict) -> tuple[str, str]:
++    """What the change recorded as changed: the old and new text (before and after, or the two sides of its diff)."""
++    return str(change.get("before") or ""), str(change.get("after") or "")
++
++
++def keys(change: dict) -> str:
++    """The names of the settings or fields the change recorded, as words: the strongest description of what it did."""
++    old, new = recorded(change)
++    names = re.findall(r"([A-Za-z_][\w.\-]*)\s*[:=]", f"{old}\n{new}")
++    return " ".join(dict.fromkeys(n.replace("_", " ").replace(".", " ").replace("-", " ") for n in names))
++
++
++_COMMENT = re.compile(r"(#|//|--\s).*$|/\*.*?\*/", re.M | re.S)
++_QUOTED = re.compile(r"[\"'`]([^\"'`\n]{2,80})[\"'`]")
++
++
++def _particular(w: str, quoted: set[str]) -> bool:
++    """Review R1: a value counts only when it is particular: a number, an id, a path or a name with its own marks, or a quoted setting.
++    An everyday word ("requests", "database") ties nothing: errors are full of them."""
++    w = w.strip()
++    return bool(re.search(r"\d", w) or re.search(r"\w[_./:\\-]\w", w) or re.search(r"[a-z][A-Z]", w) or w.lower() in quoted)
++
++
++def echoed(change: dict, errors: list[str]) -> str | None:
++    """A value the change brought in (in its new side, not its old, and not in a comment) that the errors repeat: the strongest tie between a
++    change and errors, when the value is particular."""
++    old, new = (_COMMENT.sub(" ", side) for side in recorded(change))
++    if not new.strip():
++        return None
++    quoted = {q.strip().lower() for q in _QUOTED.findall(new)}
++    was = {w.lower() for w in _TOKEN.findall(old)}
++    brought = [w for w in dict.fromkeys(_TOKEN.findall(new)) if w.lower() not in was and w.lower() not in _COMMON and len(w.strip()) >= 2 and _particular(w, quoted)]
++    text = "\n".join(errors).lower()
++    for w in brought:
++        if re.search(rf"(?<![\w.]){re.escape(w.strip().lower())}(?![\w])", text):
++            return w.strip()
++    return None
++
++
++def fit(change: dict, kinds: set[str]) -> int | None:
++    """How well what the change did fits these kinds of failure: 2 when it does a specific thing that can produce them, 1 when it changes so much
++    (an upgrade, a migration, a rewrite) that it could produce anything, 0 when it could not, None when its title does not say what it did."""
++    named = keys(change)
++    from_keys = acts(dict(summary=named)) if named else None
++    did = from_keys if from_keys is not None else acts(change)  # what it recorded as changed outweighs its title; the title speaks only when the keys say nothing
++    if did is None:
++        return None
++    if did & kinds:
++        return 2
++    return 1 if ANY in did else 0
+diff --git a/secant_court/observe.py b/secant_court/observe.py
+index 876ed7e..226151d 100644
+--- a/secant_court/observe.py
++++ b/secant_court/observe.py
+@@ -1,15 +1,17 @@
+ """Duty 1: is this a real incident, how bad is it, and which alerts belong together."""
+ from __future__ import annotations
+ 
++import re
+ import statistics
+ from datetime import date, datetime, timedelta
+ 
+ from .bundle import Bundle, day_of, quoted
+ from .case import CLEARED, Case, Suspect
+ from .contract import SOURCE, independent_total
++from . import parts
+ from .health import speaks_of
+ from .replay import FIDELITY, near
+-from .say import listed, percent
++from .say import listed, num, percent
+ from .tolerance import usual_gap
+ 
+ _ISO_DAY = r"^\d{4}-\d{2}-\d{2}"
+@@ -57,13 +59,72 @@ def _published_history(b: Bundle, table: str, day: str) -> list[float]:
+     return [v for (v,) in rows if v is not None]
+ 
+ 
++COMPARABLE = 0.05  # largest share by which report and ledger may differ and still be said to agree
++
++
++LEDGER_DOUBT = True
++_LEDGER_WORDS = re.compile(r"\b(ledger|settlement|finance|reconcil\w*|general books|close of books)\b", re.I)
++_WORK_LEFT = re.compile(r"\b(skip\w*|dropp\w*|duplicat\w*|twice|double.?count\w*|re-?read|read again|reprocess\w*|replay\w*|partial\w*|incomplete|truncat\w*|"
++                        r"missing (rows|files|batch\w*|partition\w*|records)|late (files|data|rows)|retried|ran again|rerun)\b", re.I)
++_UNFINISHED = re.compile(r"\b(partial\w*|incomplete|unfinished|still (closing|loading|running|open)|not (yet )?(closed|final\w*|complete\w*)|pending|provisional|preliminary|delayed|missing batch\w*)\b", re.I)
++
++
++def ledger_in_doubt(case: Case) -> str | None:
++    """The ledger is evidence too, and can be wrong. It is doubted when the report's own number sits where it always sits, no job failed, and
++    either the ledger moved far from its own past or a line says it is not finished. Then the mismatch says nothing about the report."""
++    b = case.b
++    day, ledger_today, now = case.day, b.ledger.get(case.day), case.current
++    if ledger_today is None or now is None or any(r["status"] != "SUCCESS" for r in case.day_runs):
++        return None
++    if ledger_today >= now:  # an unfinished ledger lacks part of the day, so it falls short of the report; a higher one is not unfinished
++        return None
++    days = sorted({r["day"] for r in b.runs if r["day"] < day})[-14:]
++    mine = [v for d in days if (v := case.published(d)) is not None]
++    theirs = [b.ledger[d] for d in sorted(b.ledger) if d < day][-14:]
++    if len(mine) < 3 or now in mine:  # the same number as an earlier day may be an old copy, not a usual one
++        return None
++    lo, hi, mid = min(mine), max(mine), statistics.median(mine)
++    spread = max(hi - lo, 0.04 * abs(mid))  # how far the report's own days wander, never less than a few percent
++    off = lambda v: max(lo - v, v - hi, 0.0)
++    if off(now) > spread or off(ledger_today) < spread + 2 * off(now):  # the report is not where it usually sits, or the ledger is not far from it
++        return None
++    ledger_odd = len(theirs) >= 3 and abs(ledger_today - statistics.median(theirs)) > max(max(theirs) - min(theirs), 0.04 * abs(statistics.median(theirs)))
++    pipeline = set(b.jobs)  # a line written by a job on the way to the report speaks about that job's work, whatever words it uses
++    said = next((e["msg"] for e in b.logs if day <= (e.get("ts") or "")[:10] <= str(case.alert.get("fired_at") or day)[:10] and e.get("node") not in pipeline and _LEDGER_WORDS.search(e["msg"]) and _UNFINISHED.search(e["msg"])), None)
++    if not (ledger_odd or said):  # a reason to doubt it, beyond the mismatch itself
++        return None
++    if work := next((e["msg"] for e in b.logs if (e.get("ts") or "")[:10] == day and (e.get("node") in pipeline or not _LEDGER_WORDS.search(e["msg"])) and _WORK_LEFT.search(e["msg"])), None):
++        case.ledger_doubt = f"the ledger may be unfinished, but a log line says work on the way to the report was left out or done twice (\"{work[:100]}\"), which comes first"
++        return None  # report 5: a log that says work was skipped or repeated is evidence about that job; reassurance waits until it is explained
++    if not (ledger_odd and said):  # reassurance needs more proof than an accusation: both the ledger's own past and a word that it is unfinished
++        case.ledger_doubt = "the ledger itself may be unfinished (" + ("it is far from its own past" if ledger_odd else f"a line says so: \"{said[:80]}\"") + "), so no cause is named with certainty"
++        return None
++    m_mid = mid
++    reasons = [f"the report's {num(now)} is where it sits on other days (about {num(m_mid)})"]
++    if ledger_odd:
++        reasons.append(f"the ledger's {num(ledger_today)} is far from its own usual {num(statistics.median(theirs))}")
++    if said:
++        reasons.append(f"a log line says so: \"{said[:120]}\"")
++    return "; ".join(reasons) + ". Check that the ledger for the day is complete before anything in the report is changed"
++
++
+ def false_alarm(case: Case) -> dict | None:
+     """The number is right and nothing failed: unusual is not the same as wrong. Returns the closing fields, or None for a real incident."""
+     a = case.alert
++    if LEDGER_DOUBT and (doubt := ledger_in_doubt(case)):  # review F3, report 5: doubt about the ledger never closes an incident as fine
++        case.ledger_doubt, case.ledger_strong = f"report and ledger disagree, and the ledger itself is in doubt: {doubt}", True
+     if not case.matches_reference:
+         return None
++    if case.allowed > COMPARABLE:  # agreeing within more than a few percent is not agreeing: the two numbers cannot be compared
++        return None
+     if not case.has_ledger:  # nobody confirms the number, so it is not dismissed before every change was tried on the copy: nothing_left() does that
+         return None
++    if found := parts.parts_disagree(case):  # report 7: a total that agrees proves little while its parts don't
++        case.parts = found
++        return None
++    if found := parts.repeats_the_report(case):  # report 7: a second witness counts only if it saw something of its own
++        case.lone_witness = found
++        return None
+     if case.ran_again:
+         return dict(confidence=0.85, band="HIGH", why=f"Recovered by itself [{agreement(case)}]")
+     if any(r["status"] != "SUCCESS" for r in case.day_runs) or a.get("kind") == "value_mismatch" or odd_tables(case):
+@@ -103,7 +164,8 @@ def _nothing_unusual(case: Case, untried: list[Suspect]) -> dict | None:
+     e = case.b.cite("metric", dict(day=case.day, now=round(case.current, 2), usual_level=round(case.expected, 2), tables_unlike_other_days=0, changes_undone_on_the_copy=len(undone)))
+     rests = [f"Undoing {len(undone)} change{'s' * (len(undone) != 1)} on the copy does not move it. " if undone else "",
+              f"{listed(s.id for s in on_the_page)} only touched the page that shows the number and could not be tried: if the page differs from its table, start there. " if on_the_page else ""]
+-    return dict(confidence=0.45, band="LOW", why=f"No fault found: every job ran, and the number and every table on the way to it look like other days. {''.join(rests)}"
++    return dict(confidence=0.45, band="LOW", outcome="NOTHING_TO_COMPARE", verdict="INSUFFICIENT_EVIDENCE",  # report 7: no ledger is not "all is well"
++                severity=dict(level="UNKNOWN", reason="no ledger to hold the number against"), why=f"Nothing to compare with, and no fault found: every job ran, and the number and every table on the way to it look like other days. {''.join(rests)}"
+                                                  f"There is no ledger, so a small fault inside the usual range is not ruled out [{e}]")
+ 
+ 
+diff --git a/secant_court/parts.py b/secant_court/parts.py
+new file mode 100644
+index 0000000..86236e7
+--- /dev/null
++++ b/secant_court/parts.py
+@@ -0,0 +1,116 @@
++"""Examiner report 7: a total that agrees proves little while its parts don't, and a second witness counts only if it saw something of its own.
++
++parts_disagree(): the report's own inputs, split by a column with a few values (a country, a currency, a region). A part that was there on
++every earlier day and is gone today, or whose share of the day's amount is far from every earlier day, is a finding even when the sum fits.
++
++repeats_the_report(): the ledger agrees, but on a day when the report is far from its own past. A ledger made from the same rows would agree
++too, so its agreement doesn't settle that the number is right. The same rows held more than once today, and never before, settle that it isn't.
++"""
++from __future__ import annotations
++
++import statistics
++
++from .bundle import day_of, quoted
++from .say import num, percent
++
++PARTS = True
++WITNESS = True
++_FEW = (2, 12)  # a column whose values split the day into this many parts
++_DAYS = 14
++_SHARE_DAYS = 7
++_FAR = 1.6  # the report this many times its usual level, or below its inverse, is far from its own past
++
++
++def _inputs(case) -> list[str]:
++    """Tables on the way to the report, the report's own input aside, that the snapshot holds: where the day's rows pass."""
++    b = case.b
++    return sorted(t for t in case.path_tables if t in b.tables() and t not in case.report_inputs)
++
++
++def _split(case, table: str) -> tuple[str, str, str, dict[str, dict[str, tuple[int, float]]]] | None:
++    """The column that splits the table into a few parts on every day, and for each day each part's rows and amount."""
++    b, day = case.b, case.day
++    at = b.day_column(table, day)
++    number = b.number_column(table, at) if at else None
++    if not at or not b.ctx.spend():
++        return None
++    for name, kind in b.columns(table):
++        if name == at or kind != "VARCHAR":
++            continue
++        amount = f"SUM(CAST({quoted(number)} AS DOUBLE))" if number else "COUNT(*)"
++        with b.con() as c:
++            rows = c.execute(f"SELECT {day_of(at)} AS d, CAST({quoted(name)} AS VARCHAR), COUNT(*), {amount} FROM {quoted(table)} "
++                             f"WHERE {day_of(at)} <= ? GROUP BY 1, 2", [day]).fetchall()
++        days: dict[str, dict[str, tuple[int, float]]] = {}
++        for d, part, n, total in rows:
++            days.setdefault(str(d), {})[str(part)] = (n, float(total or 0))
++        past = [d for d in sorted(days) if d < day][-_DAYS:]
++        sizes = [len(days[d]) for d in past]
++        if len(past) >= 3 and day in days and _FEW[0] <= min(sizes) and max(sizes) <= _FEW[1] and len(set(sizes)) == 1:
++            return name, at, number or "rows", {d: days[d] for d in [*past, day]}
++    return None
++
++
++def parts_disagree(case) -> str | None:
++    if not PARTS:
++        return None
++    day, found = case.day, []
++    for table in _inputs(case):
++        split = _split(case, table)
++        if not split:
++            continue
++        column, _, measure, days = split
++        past, today = [d for d in days if d < day], days[day]
++        always = set.intersection(*(set(days[d]) for d in past))
++        if gone := sorted(always - set(today)):
++            found.append(f"{table}.{column} has no rows for {', '.join(gone)} today, though {'it' if len(gone) == 1 else 'each'} had rows on every one of the last {len(past)} days")
++        whole = sum(v for _, v in today.values()) or 0.0
++        for part in sorted(always & set(today)) if len(past) >= _SHARE_DAYS else ():  # a share's usual spread needs a week of days to be known
++            shares = [days[d][part][1] / (sum(v for _, v in days[d].values()) or 1) for d in past]
++            share, mid = today[part][1] / (whole or 1), statistics.median(shares)
++            width = max(max(shares) - min(shares), 0.02)
++            if gone and abs(share - mid) > 2 * width or abs(share - mid) > 4 * width:
++                found.append(f"{part} in {table}.{column} makes up {percent(share)} of the day's {measure} today, against {percent(min(shares))} to {percent(max(shares))} on earlier days")
++    if not found:
++        return None
++    case.parts_table = next(t for t in _inputs(case) if any(f.startswith(t + ".") or f" in {t}." in f for f in found))
++    return "; ".join(found[:3])
++
++
++def repeats_the_report(case) -> str | None:
++    if not WITNESS or case.current is None:
++        return None
++    b, day = case.b, case.day
++    held = {d for t in case.report_inputs for d in b.days_held(t).get(b.day_column(t, day) or "", set())}
++    past = sorted(d for d in held if d < day)[-_DAYS:]
++    history = [v for d in past if (v := case.published(d)) is not None]
++    if len(history) < 3:
++        return None
++    usual = statistics.median(history)
++    if not usual or 1 / _FAR < case.current / usual < _FAR:
++        return None
++    said = (f"the report's {num(case.current)} is {case.current / usual:.1f} times its usual {num(usual)}, and the ledger shows the same; "
++            f"a ledger built from the same rows would agree too, so its agreement doesn't show the number is right")
++    if twice := _held_twice(case):
++        case.parts_table = twice[0]
++        said += f". {twice[1]}"
++    return said
++
++
++def _held_twice(case) -> tuple[str, str] | None:
++    """Rows of today that are exact copies of each other, in an input that held no copies on earlier days."""
++    b, day = case.b, case.day
++    for table in _inputs(case):
++        at = b.day_column(table, day)
++        names = [quoted(n) for n, _ in b.columns(table)]
++        if not at or not names or not b.ctx.spend():
++            continue
++        cols = ", ".join(names)
++        with b.con() as c:
++            rows = c.execute(f"SELECT {day_of(at)} >= ?, COUNT(*), COUNT(*) - COUNT(DISTINCT ({cols})) FROM {quoted(table)} WHERE {day_of(at)} <= ? GROUP BY 1",
++                             [day, day]).fetchall()
++        got = {bool(today): (n, extra) for today, n, extra in rows}
++        n, extra = got.get(True, (0, 0))
++        if n and extra >= 0.2 * n and got.get(False, (0, 0))[1] == 0:
++            return table, f"{table} holds {extra} of its {n} rows for the day more than once, and no copies on earlier days"
++    return None
+diff --git a/secant_court/paths.py b/secant_court/paths.py
+index f4062fc..6d8d053 100644
+--- a/secant_court/paths.py
++++ b/secant_court/paths.py
+@@ -299,6 +299,47 @@ def calls_between(spans: Iterable[Span]) -> list[tuple[str, str, int]]:
+     return sorted(((a, b, n) for (a, b), n in found.items() if n >= ENOUGH and a != b), key=lambda x: (-x[2], x[0], x[1]))
+ 
+ 
++ASKS_AGAIN = 0.15  # of a service's requests, now and as a rise on before: twice the largest rise of any healthy learning recording (0.07)
++
++
++def asks_again(spans: Iterable[Span], since: float) -> dict[str, float]:
++    """The services that now, in clearly more of their requests than before, ask one callee again after it has already answered well
++    (a retry follows a failure; asking again after a good answer is the service's own doing: a cache that emptied, a loop that asks twice).
++    Each with the share of its requests in which it does so now."""
++    traces: dict[str, list[Span]] = defaultdict(list)
++    for s in spans:
++        traces[s.trace].append(s)
++    ordered = [sorted(found, key=lambda s: (s.start, -s.seconds)) for found in traces.values()]
++    earlier, later = [t for t in ordered if t[0].start < since], [t for t in ordered if t[0].start >= since]
++    if len(earlier) < ENOUGH or len(later) < ENOUGH:
++        return {}
++    calls = Counter((s.service, c.service) for s, asked in _walk(earlier, Counter()) for c in asked)
++    calls = Counter({pair: n for pair, n in calls.items() if n >= ENOUGH})
++
++    def again(asked: list[Span]) -> bool:
++        answered = set()
++        for c in sorted(asked, key=lambda c: c.start):
++            if c.service in answered:
++                return True
++            if not c.failed:
++                answered.add(c.service)
++        return False
++
++    def share(walked) -> dict[str, tuple[int, int]]:
++        found: dict[str, list[int]] = defaultdict(lambda: [0, 0])
++        for s, asked in walked:
++            found[s.service][0] += again(asked)
++            found[s.service][1] += 1
++        return found
++    before, after = share(_walk(earlier, calls)), share(_walk(later, calls))
++    out = {}
++    for n, (k, m) in after.items():
++        kb, mb = before.get(n, (0, 0))
++        if m >= ENOUGH and mb >= ENOUGH and k / m >= ASKS_AGAIN and k / m - kb / mb >= ASKS_AGAIN:
++            out[n] = round(k / m, 2)
++    return out
++
++
+ def tells(paths: dict[str, Path] | None) -> bool:
+     """Is there anything in the requests that points somewhere?"""
+     return any(max(p.gained, p.late, p.begins, p.missing, p.cut, p.stalls, p.spoils) >= 1 / 3 or p.asks for p in (paths or {}).values())
+diff --git a/secant_court/repair.py b/secant_court/repair.py
+index dc9b02f..c554a18 100644
+--- a/secant_court/repair.py
++++ b/secant_court/repair.py
+@@ -263,6 +263,8 @@ def acts_on(case: Case, s: Suspect) -> list[str]:
+ def _verdict(case: Case, worlds: Worlds, key: str, direct: bool = False) -> tuple[str, str]:
+     if key not in worlds.loud:
+         return _barely_moves(case, worlds, key)
++    if worlds.total(((key, worlds.loud[key][0]),)) is None:  # the replay without it did not run to the end: nothing was compared
++        return NOT_TESTABLE, f"the report could not be rebuilt on the copy without the damage in {key}, so the experiment says nothing"
+     belief, best, shift = worlds.support(key), worlds.best, _shift(case, worlds, key)
+     if "SETS" in case.disable:
+         return SUPPORTS, shift
+diff --git a/secant_court/replay.py b/secant_court/replay.py
+index 947027e..2e673db 100644
+--- a/secant_court/replay.py
++++ b/secant_court/replay.py
+@@ -11,7 +11,7 @@ from decimal import Decimal
+ 
+ import duckdb
+ 
+-from .bundle import Bundle, quoted
++from .bundle import Bundle, not_addable, quoted
+ from .edits import undo_edit
+ from .sqlguard import inspect
+ 
+@@ -86,9 +86,13 @@ def replay(b: Bundle, day: str, sqls: dict[str, str] | None = None, views: dict[
+             for table, body in views.items():
+                 c.execute(f"CREATE OR REPLACE TEMP VIEW {quoted(table)} AS {body}")
+             with time_limit(c, b.ctx.replay_seconds):
++                moved = set(views)  # tables this replay changes: a step that reads one and cannot run here leaves the experiment void
+                 for job in _earlier_steps(b, last):
+                     outputs = b.jobs[job]["outputs"]
++                    after_change = bool(moved & {t for t in b.jobs[job].get("inputs", [])})
+                     if len(outputs) != 1 or outputs[0] in views or refused(b, use[job]) or (job not in changed and not repeatable(b, job)):
++                        if after_change and job not in changed:
++                            return None, f"did not run: {job} lies between the change and the report and cannot be run again here, so its stored table would hide the change"
+                         continue
+                     try:
+                         c.execute(f"CREATE OR REPLACE TEMP VIEW {quoted(outputs[0])} AS {use[job].strip().rstrip(';')}")
+@@ -97,7 +101,11 @@ def replay(b: Bundle, day: str, sqls: dict[str, str] | None = None, views: dict[
+                     except duckdb.Error:
+                         if job in changed or job in failed:
+                             raise
+-                        # a step that ran on the platform but not here (another SQL dialect) keeps its stored table
++                        if after_change:
++                            return None, f"did not run: {job} lies between the change and the report and does not run here, so its stored table would hide the change"
++                        continue  # a step that ran on the platform but not here (another SQL dialect), on no changed path, keeps its stored table
++                    if job in changed or after_change:
++                        moved.update(outputs)
+                 return day_total(*_result(c, use[last]), day, b.alert.get("value_column")), None
+         except duckdb.InterruptException:
+             b.ctx.stopped += 1
+@@ -122,9 +130,11 @@ def day_total(names: list[str], rows: list[tuple], day: str, wanted: str | None
+         return None
+     of_day = [r for r in rows if str(r[at])[:10] == day]
+     numbers = [i for i in range(len(names)) if i != at and all(isinstance(r[i], (int, float, Decimal)) or r[i] is None for r in of_day) and any(r[i] is not None for r in of_day)]
+-    number = next((i for i in numbers if names[i] == wanted), next(iter(numbers), None))
++    number = next((i for i in numbers if names[i] == wanted), None) if wanted else next(iter(numbers), None)  # a named column that is missing: no number
+     if number is None:
+         return None
++    if len(of_day) > 1 and not_addable(names[number]):
++        return None
+     return float(of_day[0][number]) if len(of_day) == 1 else round(float(sum(r[number] or 0 for r in of_day)), 6)
+ 
+ 
+diff --git a/secant_court/sqlguard.py b/secant_court/sqlguard.py
+index 646f600..c103f35 100644
+--- a/secant_court/sqlguard.py
++++ b/secant_court/sqlguard.py
+@@ -16,6 +16,7 @@ CLOCK = {"now", "today", "current_date", "current_timestamp", "current_time", "g
+          "transaction_timestamp", "current_localtimestamp", "current_localtime", "localtimestamp", "localtime"}
+ UNREPEATABLE = {"random", "setseed", "uuid", "uuidv4", "uuidv7", "gen_random_uuid", "nextval", "currval", "txid_current",
+                 "current_connection_id", "current_transaction_id", "current_query_id"}
++WHO = {"current_user", "session_user", "current_role", "current_setting"}  # the answer depends on who runs it, or on that session's settings
+ SAFE_TABLE_FUNCTIONS = {"range", "generate_series", "unnest", "repeat"}
+ _local = threading.local()
+ 
+@@ -62,7 +63,7 @@ class _Found:
+                 self.functions.add(str(node.get("function_name")).lower())
+             elif node.get("class") == "COLUMN_REF":
+                 name = str((node.get("column_names") or [""])[-1]).lower()
+-                (self.functions if name in CLOCK else self.columns).add(name)
++                (self.functions if name in CLOCK | WHO else self.columns).add(name)
+             elif node.get("class") == "STAR":
+                 self.star = True
+             self.columns |= {str(name).lower() for name in node.get("using_columns") or []}
+@@ -103,6 +104,8 @@ def inspect(sql: str) -> Eligibility:
+         return Eligibility("outside", f"reads outside the snapshot ({', '.join(outside)})", **parts)
+     if drawn := sorted(found.functions & UNREPEATABLE):
+         return Eligibility("unrepeatable", f"{', '.join(drawn)}() gives a new value on every run", **parts)
++    if who := sorted(found.functions & WHO):
++        return Eligibility("unrepeatable", f"{', '.join(who)} depends on who runs it, so the copy may not see the same rows", **parts)
+     if clock := sorted(found.functions & CLOCK):
+         return Eligibility("clock", f"reads the clock ({', '.join(clock)})", **parts)
+     return Eligibility("replayable", **parts)
+diff --git a/secant_court/trial.py b/secant_court/trial.py
+index 43869d6..3bf1988 100644
+--- a/secant_court/trial.py
++++ b/secant_court/trial.py
+@@ -16,6 +16,10 @@ CLOCK_SKEW_S = 120
+ _WRITES = re.compile(r"\b(truncate|delete from|drop table|overwrote|overwrite|insert into|reloaded|replaced)\b", re.I)
+ 
+ 
++REPORT_RUN = True  # report 5: judge a late edit against the last run of the job that wrote the number, not only its own job's
++TIME_WHEN_CHANGED = True  # report 4: when today's data no longer gives the published number, the recorded time is not overruled
++
++
+ class Trial:
+     def __init__(self, case: Case) -> None:
+         self.case, self.b = case, case.b
+@@ -90,12 +94,65 @@ class Trial:
+ 
+     def _timing(self, s: Suspect) -> tuple[str, str]:
+         fired = self.case.alert["fired_at"]
++        if s.at <= fired and (late := self._after_its_run(s, fired)):  # one recorded time against the data: the data decides, else a conflict
++            return late
+         if s.at <= fired:
+             return SUPPORTS, "happened before the alert"
+         if seconds_between(s.at, fired) <= CLOCK_SKEW_S:
+             return NOT_TESTABLE, f"within {CLOCK_SKEW_S} s after the alert: clocks may disagree"
+         return CLEARED, "happened after the alert"
+ 
++    def _after_its_run(self, s: Suspect, fired: str) -> tuple[str, str] | None:
++        """A cause comes before its effect, but a recorded time can be wrong: changes are logged late and jobs are run again by hand. If the job
++        that the change acts on last ran before it, the published number itself decides where it can: when the query with the edit undone
++        reproduces the published number, the edit was not in place and is ruled out; when only the query as exported reproduces it, the edit
++        was in place and its recorded time is wrong. Otherwise the two records disagree: a conflict to report, never a clearing."""
++        if s.kind != "change" or s.target not in self.b.jobs:
++            return None
++        said = None
++        runs = [r for r in self.case.day_runs if r["job"] == s.target and r["status"] in ("SUCCESS", "FAILED")]
++        before_alert = [r for r in runs if r.get("start") and r["start"] <= fired]
++        if runs and before_alert and all(r.get("start") for r in runs) and not any(r["start"] >= s.at for r in before_alert):
++            said = f"made at {s.at}, after {s.target} last ran at {max(r['start'] for r in before_alert)}, with no later run recorded before the alert"
++        report = self.case.node  # report 5: whatever job it changed, an edit after the last run of the job that wrote the number cannot have made that number
++        wrote = [r for r in self.case.day_runs if r["job"] == report and r.get("start") and r["start"] <= fired and r["status"] in ("SUCCESS", "FAILED")]
++        if said is None and REPORT_RUN and wrote and s.at > max(r["start"] for r in wrote):
++            said = f"made at {s.at}, after {report}, which wrote the published number, last ran at {max(r['start'] for r in wrote)}"
++        if said is None:
++            return None
++        in_place = self._in_place(s)
++        if in_place is False:
++            return CLEARED, f"{said}; with it undone the query gives the published number, so it was not in place when the number was made"
++        if in_place is True:
++            return SUPPORTS, f"{said}; but only the query with it in place gives the published number, so it was in place and its recorded time is wrong"
++        if TIME_WHEN_CHANGED:  # review F4: time says after the run, and the data can't say otherwise: a conflict to report; it is neither cleared nor ever certain
++            why = ("neither version of the query gives the published number from today's data, so the data has changed since the run"
++                   if in_place == "changed" else "the data can't tell whether it was in place")
++            self.case.time_conflict[s.id] = f"{said}; {why}: its recorded time and the data are in conflict, so it can't be certain"
++        return None
++
++    def _in_place(self, s: Suspect) -> bool | str | None:
++        """Which version of the query made the published number: True with the edit, False without it, None when the data cannot tell."""
++        from .edits import undo_edit
++        from .replay import FIDELITY, near, run_sql
++        ch = next((c for c in self.b.changes if f"change:{c['id']}" == s.id), None)
++        observed = self.case.alert.get("observed")
++        current = self.b.sql.get(s.target)
++        if not ch or observed is None or not current or not ch.get("before") or not ch.get("after"):
++            return None
++        undone = undo_edit(current, ch["before"], ch["after"])
++        if undone is None:
++            return None
++        day = self.case.day
++        with_it, err1 = run_sql(self.b, current, day, job=s.target)
++        without, err2 = run_sql(self.b, undone, day, job=s.target)
++        if err1 or err2 or with_it is None or without is None:
++            return None
++        made_with, made_without = near(with_it, observed, FIDELITY), near(without, observed, FIDELITY)
++        if not made_with and not made_without:
++            return "changed"
++        return True if made_with and not made_without else False if made_without and not made_with else None
++
+     def _lineage(self, s: Suspect, jobs: list[str], on_path: list[str], written: list[str]) -> tuple[tuple[str, str], list[str]]:
+         if on_path:
+             return (SUPPORTS, f"on the path via {on_path[0]}"), on_path
+diff --git a/secant_court/undo.py b/secant_court/undo.py
+index ed15819..ba834f6 100644
+--- a/secant_court/undo.py
++++ b/secant_court/undo.py
+@@ -180,7 +180,7 @@ def _silent_edits(case: Case, job: str, chain: list[dict]) -> set[str]:
+ 
+ 
+ def _same_total(case: Case, a: float | None, c: float | None) -> bool:
+-    return a is c if a is None or c is None else abs(a - c) <= _SAME * abs(case.expected)
++    return False if a is None or c is None else abs(a - c) <= _SAME * abs(case.expected)  # a query that gives nothing proves nothing
+ 
+ 
+ def _earlier_table(case: Case, s: Suspect, table: str, at: str) -> None:
+diff --git a/secant_court/where.py b/secant_court/where.py
+index 1e20ce7..aa4cb79 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -1,6 +1,7 @@
+ """An incident with nothing but readings, log lines and requests: no runs, no recorded changes, no data to replay. The answer is a place, not a cause."""
+ from __future__ import annotations
+ 
++import re
+ from datetime import datetime, timezone
+ from math import exp, log
+ 
+@@ -8,7 +9,7 @@ from guardrails.injection_guard import is_injection
+ 
+ from .case import SUPPORTS, Case, Suspect
+ from .decide import BELOW_MEDIUM, LEAD, Finding
+-from .paths import Path, follow
++from .paths import Path, asks_again, follow
+ from .said import Said, listen
+ from .telemetry import LEAD_SECONDS, Reading, grows, rank, seconds, split_name
+ 
+@@ -19,7 +20,7 @@ WORTH_NAMING = 0.05  # of the belief: a service whose readings look usual is sti
+ 
+ def only_telemetry(case: Case) -> bool:
+     b = case.b
+-    return (b.telemetry is not None or bool(b.logs) or bool(b.spans)) and not (b.runs or b.changes or b.has_snapshot)
++    return (b.telemetry is not None or bool(b.logs) or bool(b.spans)) and not (b.runs or b.has_snapshot) and (not b.changes or case.alert.get("kind") == "service")
+ 
+ 
+ def look(case: Case) -> tuple[Finding, list[str]]:
+@@ -32,13 +33,16 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+     learned = bool(ranked) and ranked[0].belief is not None
+     clear = learned and ranked[0].sure
+     out = [r for i, r in enumerate(ranked) if r.out or r.rise or (r.belief or 0) >= WORTH_NAMING or (learned and not clear and i < 2)]
+-    for r in out[:LISTED]:
++    def put(r: Reading, verdict: str | None = None) -> None:
+         sid, at = f"service:{r.node}", _clock(r.since) if r.since is not None else fired
+         facts = [f"{', '.join(r.out[:3])} left the usual range"] * bool(r.out) + [r.move.text] * bool(r.out or r.rise) + _held(grew, r.node) + _heard(said, r.node) + _seen(ways, r.node)
+         what = "; ".join(facts) or "its readings are as usual"
+-        case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, log_lines=_heard(said, r.node), requests=_seen(ways, r.node), since=at)), family="telemetry",
+-                                     tests=dict(T1=(SUPPORTS, "happened before the alert"), T10=(SUPPORTS, what)), verdict="PLAUSIBLE" if r is out[0] else "SYMPTOM" if _behind(r, out[0]) else "OPEN",
+-                                     explained_by=f"service:{out[0].node}" if r is not out[0] and _behind(r, out[0]) else None, strong=0, support=2)
++        case.suspects[sid] = Suspect(sid, "shared", r.node, at, what, b.cite("telemetry", dict(node=r.node, measures=r.out, strongest=r.move.text, log_lines=_heard(said, r.node), requests=_seen(ways, r.node), since=at,
++                                                                                         first=_first(r, out), own_time=r.since is not None, left=", ".join(r.out[:3]))), family="telemetry",
++                                     tests=dict(T1=(SUPPORTS, "happened before the alert"), T10=(SUPPORTS, what)), verdict=verdict or ("PLAUSIBLE" if r is out[0] else "SYMPTOM" if _behind(r, out[0]) else "OPEN"),
++                                     explained_by=f"service:{out[0].node}" if verdict is None and r is not out[0] and _behind(r, out[0]) else None, strong=0, support=2)
++    for r in out[:LISTED]:
++        put(r)
+     order = sorted(out, key=lambda r: r.since if r.since is not None else float("inf"))
+     lead = next(iter(case.suspects.values()), None)
+     if not learned:
+@@ -47,16 +51,389 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+         near = [r for i, r in enumerate(out[:3]) if i < 2 or r.belief is None or r.belief >= WORTH_NAMING]
+         case.places = [(r.node, r.belief if learned else r.rise) for r in near] if len(near) > 1 and (learned or near[1].rise) else []
+     shows = bool(out) and ((out[0].belief or 0) > SPEAKS or out[0].rise >= DOUBLED)
+-    finding = Finding("LIKELY_CAUSE" if lead and shows else "INSUFFICIENT_EVIDENCE", lead if shows else None, LEAD if clear else BELOW_MEDIUM - 0.05 * (not out),
+-                      missing=["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
++    if not (b.spans or b.logs or (b.telemetry is not None and b.telemetry.series)):  # report 6: an alert and a map name nothing; the answer is "not enough evidence"
++        shows = False
++    again = {} if shows or not out else asks_again(b.spans, started)
++    asker = next(iter(again)) if len(again) == 1 and f"service:{next(iter(again))}" in case.suspects else None
++    if asker:  # one service alone now asks a callee again after a good answer: the extra load starts there
++        lead, shows = case.suspects[f"service:{asker}"], True
++    if shows and _busy_day(b.telemetry, started, ways, said):  # more of the same everywhere, and nothing failing or slowing: a busy hour, not a fault
++        shows, asker = False, None
++        case.places = []
++        for s in case.suspects.values():
++            s.verdict = "OPEN"
++    second = _second_cause(b.spans, started, ways, lead.target if lead and shows else None, {r.node for r in ranked})
++    if not second and SECOND_FROM_PLACES and lead and shows:
++        second = _second_place(case, said, out, lead.target)
++    if second:  # a separate fault of its own: listed beside the named one, never in its place
++        if f"service:{second[0]}" not in case.suspects:
++            put(next(r for r in ranked if r.node == second[0]), "PLAUSIBLE")
++        case.suspects[f"service:{second[0]}"].verdict = "PLAUSIBLE"
++    if lead and shows and DENIED_CALLER and (caller := _denied_caller(case, lead.target, started)):  # the service refusing is doing its job: the caller's key is wrong
++        reading = next((r for r in ranked if r.node == caller[0]), None)
++        if reading is not None:
++            if f"service:{caller[0]}" not in case.suspects:
++                put(reading, "PLAUSIBLE")
++            refusing = lead
++            lead = case.suspects[f"service:{caller[0]}"]
++            lead.verdict = "PLAUSIBLE"
++            lead.tests["T10"] = (SUPPORTS, caller[1])
++            refusing.verdict, refusing.explained_by = "SYMPTOM", lead.id
++    node = lead.target if lead and shows else None
++    touching, elsewhere = _changes_near(case, node, started)
++    for ch in touching:  # a change to the place the evidence points to: a suspect, listed beside the place
++        sid = f"change:{ch['id']}"
++        case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
++                                     tests=dict(T10=(SUPPORTS, f"it changed {ch['target']}, where the evidence points")))
++    if second and SECOND_CHANGES:  # the second cause's own changes are listed beside it, as the named one's are
++        near2, _ = _changes_near(case, second[0], started)
++        for ch in near2:
++            sid = f"change:{ch['id']}"
++            if sid not in case.suspects or case.suspects[sid].verdict != "PLAUSIBLE":
++                case.suspects[sid] = Suspect(sid, "change", ch["target"], ch["at"], ch["summary"], b.cite("change", ch), sub=ch.get("kind"), cid=ch["id"], verdict="PLAUSIBLE", strong=0, support=1,
++                                             tests=dict(T10=(SUPPORTS, f"it changed {ch['target']}, the second cause")))
++        elsewhere = [c for c in elsewhere if c not in near2]
++        second_changes = near2
++    else:
++        second_changes = []
++    onset = seconds(lead.at) if lead and shows and lead.at else started
++    errors = _own_errors(case, node, started) if node else []
++    trigger, how = _the_change(touching, errors, onset)
++    root = lead if shows else None
++    lead_reading = next((r for r in out if r.node == node), None)
++    hoards = bool(lead_reading) and any(HOARDS.search(m) for m in lead_reading.out)
++    reason_of_its_own = bool(node) and (said.get(node, Said()).own >= 1 or bool(errors) or node in grew or hoards)  # its own new error lines, or memory, disk or handles it takes
++    sure = clear and not asker and reason_of_its_own
++    if trigger:  # the change to that service that its own words or its timing single out: the change is the cause, the service is where it shows
++        root = case.suspects[f"change:{trigger['id']}"]
++        root.tests["T1"] = (SUPPORTS, how)
++        lead.explained_by = root.id
++        sure = clear and not asker and how.startswith("its own error lines")
++    monitor = None if shows else _monitor_change(case, started)
++    if monitor:  # nothing is wrong at any service, and the alerting itself was changed just before: the alert, not the system, is the likely fault
++        sid = f"change:{monitor['id']}"
++        root = case.suspects[sid] = Suspect(sid, "change", monitor["target"], monitor["at"], monitor["summary"], b.cite("change", monitor), sub=monitor.get("kind"), cid=monitor["id"],
++                                            verdict="PLAUSIBLE", strong=0, support=1, tests=dict(T1=(SUPPORTS, "made shortly before the alert"),
++                                                                                                 T10=(SUPPORTS, "it changed the alerting or monitoring, and no service shows trouble")))
++    finding = Finding("LIKELY_CAUSE" if (lead and shows) or monitor else "INSUFFICIENT_EVIDENCE", root, LEAD if sure else BELOW_MEDIUM - 0.05 * (not out),
++                      missing=[] if touching else ["change history, runs and data: telemetry shows where the fault sits, not why, and nothing can be undone on a copy"])
++    if root is not None and not sure and not monitor:
++        finding.open_reasons.append(f"{node} is where the trouble shows; nothing in its own records says why it started there, so it may be felt there and caused elsewhere")
++    if monitor:
++        finding.open_reasons.append(f"no service shows trouble, and the change {monitor['id']} ({str(monitor.get('summary') or '')[:80]}) altered the alerting itself shortly before the alert fired: the alert may be wrong, not the system")
++    if asker:
++        finding.open_reasons.append(f"named because {asker} alone now asks a callee again after a good answer in {again[asker]:.0%} of its requests, more than before, "
++                                    "so the extra load starts there; the readings alone would not name it, so it is not certain")
++    if second:
++        finding.open_reasons.append(f"a second, separate cause is likely as well: {second[0]} {second[1]}, which the named service does not explain; check both")
++    if lead and not shows and _busy_day(b.telemetry, started, ways, said):
++        finding.open_reasons.append("more requests reached nearly every service, all by about the same share, and none failed, waited clearly longer or wrote new errors: a busy period, not a fault of one service")
+     if lead and not shows:
+         finding.open_reasons.append("nothing clearly wrong: no request or log line points at a service and no measure doubled; a reading out of its usual range alone names no cause")
++    if trigger:
++        finding.open_reasons.append(f"the change {trigger['id']} to {trigger['target']} ({str(trigger.get('summary') or '')[:80]}) is named as the cause: {how}; nothing could be undone on a copy to prove it")
++    if [c for c in touching if c is not trigger]:
++        listed = "; ".join(f"the change {c['id']} to {c['target']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in touching if c is not trigger)
++        finding.open_reasons.append(f"{listed} also touched the service the evidence points to; "
++                                    f"{'its own error lines state another reason' if errors and not trigger else 'neither its words nor its time single it out'}: listed, not named")
++    if second_changes:
++        finding.open_reasons.append(f"{listed_changes(second_changes)} changed {second[0]}, the second cause, shortly before its trouble: listed to check, not named")
++    if elsewhere:
++        finding.open_reasons.append(f"{len(elsewhere)} recorded change{'s' * (len(elsewhere) > 1)} ({', '.join(c['id'] for c in elsewhere[:5])}) touch other services than the one the evidence points to, or came too early; none is taken as the cause")
+     if case.places:
+         finding.open_reasons.append(f"not sure between {', '.join(n for n, _ in case.places)}")
+-    finding.open_reasons.append("no recorded change, so the place is known and the reason is not")
++    if not touching:
++        finding.open_reasons.append("no recorded change touched it, so the place is known and the reason is not")
+     return finding, [r.node for r in order]
+ 
+ 
++HOARDS = re.compile(r"mem|heap|rss|disk|swap|inode|handle|(^|_)fd|thread|goroutine", re.I)  # resources a service takes for itself: more load alone rarely explains them
++PASSED_ON = re.compile(r"upstream|target|\bfrom\b|returned|answered|calling|call to|rpc error|connect|unavailable|refused by", re.I)
++MONITOR_FIRES = True  # report 4: name a monitoring change only when it could have made this alert fire
++BY_VALUE = True  # report 5: a recorded new value repeated in the errors names the change
++BY_MECHANISM = True  # report 4: what a change did, not the words in its title, decides whether it is the cause
++TIME_NAMES = False  # a lone change just before, with nothing said against it, is named as the cause (False: listed as the first thing to check)
++TRIGGER = 1800  # seconds: a change to the faulty service this soon before its trouble began may be named by its time alone, when nothing contradicts it
++NEAR_CHANGE = 24 * 3600  # seconds before the trouble in which a change to the faulty service is a suspect; its time may be wrong
++LATE = 6 * 3600  # seconds after: a change recorded this late may still be the cause, if its clock or its record is off
++MONITORING = re.compile(r"\b(alert\w*|monitor\w*|threshold\w*|probe\w*|scrape\w*|exporter\w*|dashboard\w*|paging|pager|slo|sli|synthetic\w*|health ?check\w*)\b", re.I)
++
++
++DENIED_CALLER = True
++
++
++def _denied_caller(case: Case, server: str, started: float) -> tuple[str, str] | None:
++    """When a service's own new errors only say that it denied access, it is doing its job: the fault is in what it was sent. If exactly one
++    caller's requests to it are denied, that caller's key, token or rights are wrong, and the caller is the cause. When many callers are denied,
++    the server's own access rules changed, and the server stays the cause."""
++    from .mechanism import failures
++    own = _own_errors(case, server, started)
++    if not own or failures(own) != {"access"}:
++        return None
++    callers: dict[str, int] = {}
++    for e in case.b.logs:
++        if not e["ts"] or seconds(e["ts"]) < started or not e["node"] or e["node"] == server:
++            continue
++        if re.search(rf"\b{re.escape(server)}\b", e["msg"]) and "access" in failures([e["msg"]]):
++            callers[e["node"]] = callers.get(e["node"], 0) + 1
++    if len(callers) != 1:
++        return None
++    (caller, n), = callers.items()
++    return caller, f"{server} denies access in its own new errors, and {caller} alone is denied when it calls {server} ({n} lines): {caller}'s key or rights are wrong, {server} only refuses them"
++
++
++def _own_errors(case: Case, node: str, started: float) -> list[str]:
++    """The service's own error and warning lines since the trouble began that are new, or at least three times as frequent as before, and that
++    name no other service: what the service itself says went wrong."""
++    others = {s.service for s in case.b.spans} | {e["node"] for e in case.b.logs if e["node"]}
++    others.discard(node)
++    before: dict[str, float] = {}
++    after: dict[str, float] = {}
++    text: dict[str, str] = {}
++    first = last = None
++    for e in case.b.logs:
++        if not e["ts"]:
++            continue
++        at = seconds(e["ts"])
++        first, last = min(first or at, at), max(last or at, at)
++        if e["node"] != node or str(e.get("level") or "").upper() not in ("ERROR", "WARN", "WARNING", "FATAL", "CRITICAL") or is_injection(e["msg"]):
++            continue
++        shape = re.sub(r"\d+", "#", e["msg"][:200])
++        n = e["count"] if isinstance(e.get("count"), int) and e["count"] > 0 else 1
++        if at < started:
++            before[shape] = before.get(shape, 0) + n
++        elif not (PASSED_ON.search(e["msg"]) and any(re.search(rf"\b{re.escape(o)}\b", e["msg"]) for o in others if o)):  # a failure passed on from another service is not its own
++            after[shape] = after.get(shape, 0) + n
++            text.setdefault(shape, e["msg"])
++    if first is None:
++        return []
++    span_before, span_after = max(started - first, 1.0), max(last - started, 1.0)
++    rose = [s for s, n in after.items() if s not in before or n / span_after >= 3 * before[s] / span_before]
++    return [text[s] for s in sorted(rose, key=lambda s: -after[s])][:20]
++
++
++def listed_changes(cs: list[dict]) -> str:
++    return "; ".join(f"the change {c['id']} at {c['at']} ({str(c.get('summary') or '')[:80]})" for c in cs)
++
++
++def _first(r: Reading, out: list[Reading]) -> bool:
++    """Report 7: "first to leave its usual range" only for a node with a reading out of range, at a time of its own, before every other listed node."""
++    return bool(r.out) and r.since is not None and all(o is r or (o.since is not None and o.since > r.since) for o in out[:LISTED])
++
++
++def _the_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
++    """Which change to the service is the cause. What a change did comes first: it must be able to produce the kind of failure that the service's
++    own new errors show, and be the only change near the trouble that is. Shared words only add to that, never decide alone (report 4: a harmless
++    deploy sharing the error's words was blamed, a guilty one in other words was missed). Time alone names nothing when NAME_BY_TIME is off."""
++    from .mechanism import echoed, failures, fit
++    from .words import bond
++    after = lambda c: seconds(str(c["at"])) > onset + AFTER_SKEW
++    if AFTER_ONSET:  # review F1: a repair made after the trouble began is the answer to it, not its cause; it is listed, never named
++        touching = [c for c in touching if not (after(c) and REMEDY.search(str(c.get("summary") or "")))]
++    found, how = _which_change(touching, errors, onset)
++    repair_after = lambda c: seconds(str(c["at"])) > onset and REMEDY.search(str(c.get("summary") or ""))  # review R3: a fix logged in the first minutes is never sure
++    if found is not None and AFTER_ONSET and (after(found) or repair_after(found)):  # recorded after the start: its clock may be off, but that is not shown, so never sure
++        how = f"recorded {(seconds(str(found['at'])) - onset) / 60:.0f} minutes after the trouble began there, so only if its recorded time is wrong; {how}"
++    return found, how
++
++
++RIVAL_UPGRADE = True
++SILENT_RIVAL = True
++RIVAL_WINDOW = 4 * 3600  # review R1: an upgrade three hours before is still a rival; a runtime's fault can wait for the right request
++LONE_UPGRADE = False  # report 6 asked to name a lone upgrade; on the guard set it blamed harmless near upgrades (near 90 to 51 of 99), a coin toss without a value that ties it, so it is listed
++AFTER_ONSET = True
++AFTER_SKEW = 600  # seconds: a change recorded this soon after the start may be one logged a little late
++REMEDY = re.compile(r"\b(fix\w*|hotfix\w*|revert\w*|roll ?back\w*|restor\w*|mitigat\w*|workaround|undo\w*|recover\w*|patch\w*|"
++                    r"(rais|increas|lift|shorten|reduc|lower)\w* .{0,40}\b(after|because of|due to)\b)", re.I)
++
++
++def _which_change(touching: list[dict], errors: list[str], onset: float) -> tuple[dict | None, str]:
++    from .mechanism import echoed, failures, fit
++    from .words import bond
++    if errors:
++        if not BY_MECHANISM:
++            return _by_words(touching, errors)
++        kinds = failures(errors)
++        scored = [(fit(c, kinds), c) for c in touching] if kinds else [(None, c) for c in touching]
++        broad = [c for f, c in scored if f == 1 and onset - RIVAL_WINDOW <= seconds(str(c["at"])) <= onset + AFTER_SKEW]
++        if SILENT_RIVAL:  # review R1: a change just before the start whose record says nothing of what it did ("Release 4.2.0") could have done anything too
++            broad += [c for f, c in scored if f is None and onset - TRIGGER <= seconds(str(c["at"])) <= onset + AFTER_SKEW]
++        echo = [(c, v) for c in touching if (v := echoed(c, errors))] if BY_VALUE else []
++        if len(echo) == 1:  # report 5: a particular value the change brought in, repeated by the errors, outweighs any title
++            c, v = echo[0]
++            if RIVAL_UPGRADE and any(r is not c for r in broad):  # review R1: the rival comes first, for a value too
++                return None, ""
++            return c, f"its own error lines since the trouble began repeat {v!r}, the value this change brought in ({errors[0][:80]})"
++        if not kinds:
++            return None, ""
++        able = [c for f, c in scored if f == 2]
++        if able and any(r not in able for r in broad) and RIVAL_UPGRADE:  # review F2: an upgrade or migration near the trouble could do anything: a rival, so both are listed
++            return None, ""
++        if len(able) > 1:  # two changes that could both do it: the place is named, the changes are listed to check
++            near = [c for c in able if onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE]
++            able = near if len(near) == 1 else []
++        if not able and len(broad) == 1 and LONE_UPGRADE and onset - TRIGGER <= seconds(str(broad[0]["at"])) <= onset + AFTER_SKEW:
++            c = broad[0]  # report 6: an upgrade, migration or rewrite, the only change near the trouble, can produce any failure: named, never sure
++            return c, f"the only change to it in the half hour before, an upgrade or rewrite that can produce any failure, though nothing ties it to these errors ({errors[0][:80]})"
++        if len(able) != 1:
++            return None, ""
++        c = able[0]
++        words = max(bond(str(c.get("summary") or ""), e) for e in errors)
++        if not (onset - 2 * 3600 <= seconds(str(c["at"])) <= onset + LATE) and words < 1:  # long before, and nothing but its kind ties it to the errors
++            return None, ""
++        how = (f"its own error lines since the trouble began show {', '.join(sorted(kinds))} failures, and this change, the only one to it that could cause such failures, "
++               f"{'also speaks of the same thing' if words >= 1 else 'is the one near the trouble'} ({errors[0][:80]})")
++        return c, how if words >= 1 else "what it did can cause " + how.split("and this change, ", 1)[1]
++    near = [c for c in touching if onset - TRIGGER <= seconds(str(c["at"])) <= onset + 60]
++    if len(near) == 1 and TIME_NAMES:
++        c = near[0]
++        return c, f"made {max(0, onset - seconds(str(c['at']))) / 60:.0f} minutes before the trouble began there, the only change to it then; its own records state no other reason"
++    return None, ""
++
++
++def _by_words(touching: list[dict], errors: list[str]) -> tuple[dict | None, str]:
++    """Round 3's rule, kept to compare: the change whose title shares most words with the service's own new errors."""
++    from .words import bond
++    scored = [(max(bond(str(c.get("summary") or ""), e) for e in errors), c) for c in touching]
++    agree = [(s, c) for s, c in scored if s >= 1]
++    if not agree:
++        return None, ""
++    top = max(s for s, _ in agree)
++    best = [c for s, c in agree if s == top]
++    strong = "its own error lines since the trouble began speak of the same thing as this change" if top >= 2 else "one word of its own new error lines is also in this change, a weak link"
++    return best[0], f"{strong} ({errors[0][:80]})"
++
++
++def _monitor_change(case: Case, started: float) -> dict | None:
++    """A change to alerting or monitoring itself in the two hours before the alert, when it is the only such change."""
++    fired = seconds(str(case.alert["fired_at"]))
++    found = [c for c in case.b.changes or [] if MONITORING.search(f"{c.get('summary') or ''} {c.get('target') or ''} {c.get('file') or ''}")
++             and fired - 2 * 3600 <= seconds(str(c["at"])) <= fired]
++    if MONITOR_FIRES:  # report 4: a change that only mentions monitoring is not one that made this alert fire
++        found = [c for c in found if _could_fire(c, case.alert)]
++    return found[0] if len(found) == 1 else None
++
++
++ALERT_EDIT = re.compile(r"\b(threshold\w*|alert(ing)? rule\w*|rule\w*|condition\w*|sensitiv\w*|evaluation\w*|window\w*|for \d+ ?(s|m|min|minutes|seconds)\b|"
++                        r"severit\w*|percent\w*|percentile|p9\d|budget|burn rate|baseline|limit\w*|trigger\w*|fire\w*|page\w* when)\b", re.I)
++ALERT_ACT = re.compile(r"\b(lower\w*|rais\w*|tighten\w*|loosen\w*|chang\w*|set\w*|add\w*|new|enabl\w*|turn\w* on|reduc\w*|increas\w*|decreas\w*|shorten\w*|replac\w*|switch\w*)\b", re.I)
++
++
++def _could_fire(change: dict, alert: dict) -> bool:
++    """Whether a change to monitoring could have made this alert fire: it changes when an alert fires (a threshold, a rule, a window), and what it
++    changes is about this alert (its words or its name), or it names no other alert."""
++    from .words import bond
++    text = str(change.get("summary") or "")
++    if not (ALERT_EDIT.search(text) and ALERT_ACT.search(text)):
++        return False
++    about = " ".join(str(alert.get(k) or "") for k in ("name", "summary", "description", "metric", "title", "labels"))
++    return not about.strip() or bond(text, about) >= 1 or str(alert.get("name") or "~").lower() in text.lower()
++
++
++def _changes_near(case: Case, node: str | None, started: float) -> tuple[list[dict], list[dict]]:
++    """Recorded changes split in two: those made to the service the evidence points to, in the hours before the trouble began, and all others.
++    The place comes from the evidence first; a change counts only where it could touch that place at that time."""
++    changes = list(case.b.changes or [])
++    if not changes:
++        return [], []
++    near = []
++    for c in changes:
++        at = seconds(str(c["at"]))
++        names = {str(c.get("target") or "").lower(), *(str(r).lower() for r in c.get("reaches") or [])}
++        touches = node is not None and (node.lower() in names or re.search(rf"\b{re.escape(node.lower())}\b", str(c.get("summary") or "").lower()) is not None)
++        if touches and started - NEAR_CHANGE <= at <= started + LATE:
++            near.append(c)
++    return near, [c for c in changes if c not in near]
++
++
++SECOND_FROM_PLACES = True
++OWN_MANY = 10  # new error lines of its own that a second place needs before it is called a second cause
++
++
++def _second_place(case: Case, said: dict[str, Said], out: list[Reading], named: str) -> tuple[str, str] | None:
++    """When the evidence cannot choose between two places, the other one is a second cause of its own if it writes many new errors of its own,
++    few of them about the named one, and its readings did not move after the named one's on borrowed trouble alone."""
++    lead = next((r for r in out if r.node == named), None)
++    for n, _ in case.places:
++        if n == named:
++            continue
++        s, r = said.get(n, Said()), next((x for x in out if x.node == n), None)
++        if s.own >= OWN_MANY and s.blames.get(named, 0) * 2 <= s.own and r is not None and lead is not None and not _behind(r, lead):
++            return n, f"writes {s.own:.0f} new errors of its own, few of them about {named}, and its trouble did not start after {named}'s"
++    return None
++
++
++SECOND_CHANGES = True  # list the second cause's own recent changes beside it
++
++
++def _second_cause(spans, started: float, ways: dict[str, Path], named: str | None, known: set[str]) -> tuple[str, str] | None:
++    """Two faults can start together. Another service counts as a second cause only where its own work holds a large part of the lost time,
++    or failures start there, and this is new: its own failures or its own time grew against before. A service that only asks the named one
++    and fails with it is a symptom, not a second cause."""
++    if not named:
++        return None
++    def own(n: str, after: bool) -> tuple[float, float]:
++        got = [s for s in spans if s.service == n and (s.start >= started) == after]
++        return (sum(s.failed and not s.refused for s in got) / len(got), sorted(s.seconds for s in got)[len(got) // 2]) if got else (0.0, 0.0)
++    traces: dict[str, list] = {}
++    for s in spans:
++        traces.setdefault(s.trace, []).append(s)
++    with_named = lambda n: [x for x in traces.values() if any(s.service == n and s.failed and s.start >= started for s in x)]
++    on_named = lambda n: sum(1 for x in with_named(n) if any(s.service == named and s.failed for s in x))
++    best = None
++    for n, p in ways.items():
++        if n == named or n not in known:
++            continue
++        work, fails = max(p.gained, p.stalls), p.begins
++        if max(work, fails) < 1 / 3 or (work < 1 / 3 and (named in p.whom or on_named(n) >= len(with_named(n)) / 2)):  # it asks the named one, or fails with it: a symptom
++            continue
++        if named in p.whom and not _slow_without(n, named, traces, started):  # it asks the named one: only time lost where the named one answered well is its own
++            continue
++        (fb, tb), (fa, ta) = own(n, False), own(n, True)
++        new = (fails >= 1 / 3 and fa >= 0.1 and fa > 2 * fb + 0.02) or (work >= 1 / 3 and tb > 0 and ta >= 2 * tb)
++        if new and (best is None or max(work, fails) > best[1]):
++            best = (n, max(work, fails), "does most of the standing still" if work >= fails else "is where failures start")
++    return (best[0], best[2]) if best else None
++
++
++def _slow_without(n: str, named: str, traces: dict[str, list], started: float) -> bool:
++    """Is n slow even in the requests where the named service answered well? Then its lost time is its own, not the named one's."""
++    before = sorted(s.seconds for x in traces.values() for s in x if s.service == n and s.start < started)
++    clean = sorted(s.seconds for x in traces.values() if any(c.service == named and not c.failed for c in x) and not any(c.service == named and c.failed for c in x)
++                   for s in x if s.service == n and s.start >= started)
++    return len(before) >= 5 and len(clean) >= 5 and clean[len(clean) // 2] >= 2 * before[len(before) // 2]
++
++
++BUSY, EVERYWHERE, EVENLY, CALM = log(1.3), 0.8, log(1.3), log(1.5)  # load up by 30% at four services in five, within 30% of each other, and no wait up by half
++
++
++def _busy_day(t, started: float, ways: dict[str, Path], said: dict[str, Said]) -> bool:
++    """More requests at nearly every service, all by about the same share, while no service fails more, waits clearly longer, or writes
++    new error lines: the load came from outside and every service carried it. No one service is the cause, so none is named."""
++    if t is None or any(max(p.gained, p.late, p.begins, p.missing, p.cut, p.stalls, p.spoils, p.refused) >= 1 / 3 or p.asks for p in ways.values()):
++        return False
++    if any(s.trouble or s.down for s in said.values()):
++        return False
++    cut = next((i for i, x in enumerate(t.times) if x >= started), len(t.times))
++    rises: dict[str, dict[str, float]] = {}
++    for column, values in t.series.items():
++        node, measure = split_name(column)
++        before, after = [v for v in values[:cut] if v is not None], [v for v in values[cut:] if v is not None]
++        if len(before) < 3 or len(after) < 3:
++            continue
++        b, a = sum(before) / len(before), sum(after) / len(after)
++        kind = "load" if "workload" in measure or "request" in measure else "error" if "error" in measure else "wait" if "latency" in measure or "duration" in measure else None
++        if kind == "error" and a > b + max(0.1 * b, 0.05):
++            return False
++        if kind in ("load", "wait") and b > 0:
++            rises.setdefault(node, {})[kind] = log(max(a, 1e-9) / b)
++    load = [r["load"] for r in rises.values() if "load" in r]
++    if len(load) < 3 or sum(x >= BUSY for x in load) < EVERYWHERE * len(rises) or any(r.get("wait", 0.0) >= CALM for r in rises.values()):
++        return False
++    up = [x for x in load if x >= BUSY]
++    return max(up) - min(up) <= EVENLY
++
++
+ def _listen(case: Case, started: float) -> dict[str, Said]:
+     """The log lines, counted. A line that tries to give instructions is evidence of nothing but itself."""
+     b = case.b
+diff --git a/tests/test_no_ledger.py b/tests/test_no_ledger.py
+index 73893fc..59cf0d9 100644
+--- a/tests/test_no_ledger.py
++++ b/tests/test_no_ledger.py
+@@ -121,10 +121,11 @@ def test_the_change_that_moved_a_number_known_to_be_wrong_comes_before_its_neigh
+ 
+ 
+ @pytest.mark.parametrize("case", ["quiet", "reordered"])
+-def test_an_alert_with_nothing_behind_it_is_closed_without_calling_the_number_proven(tmp_path, case):
++def test_an_alert_with_nothing_behind_it_says_there_is_nothing_to_compare_with(tmp_path, case):
++    """Examiner report 7: without a ledger, a day that looks usual is "nothing to compare with", never "all is well"."""
+     company.build(tmp_path / "case", 7, case)
+     pkg = court.investigate(take_the_ledger_out(tmp_path / "case"))
+-    assert (pkg["verdict"], pkg["band"], pkg["root"]) == ("FALSE_ALARM", "LOW", None) and "not ruled out" in pkg["why"]
++    assert (pkg["verdict"], pkg["outcome"], pkg["band"], pkg["root"]) == ("INSUFFICIENT_EVIDENCE", "NOTHING_TO_COMPARE", "LOW", None) and "not ruled out" in pkg["why"]
+ 
+ 
+ def test_a_number_that_a_later_run_replaced_is_no_longer_an_incident(tmp_path):
+@@ -152,12 +153,12 @@ def test_a_recent_change_that_could_not_be_tried_keeps_the_question_open(tmp_pat
+     assert pkg["verdict"] != "FALSE_ALARM" and pkg["band"] == "LOW"
+ 
+ 
+-def test_a_new_change_to_the_page_alone_is_named_when_the_alert_is_closed(tmp_path):
++def test_a_new_change_to_the_page_alone_is_named_when_there_is_nothing_to_compare_with(tmp_path):
+     company.build(tmp_path / "case", 7, "quiet")
+     folder = take_the_ledger_out(tmp_path / "case")
+     pkg = court.investigate(folder)
+     page = [c["id"] for c in json.loads((folder / "changes.json").read_text(encoding="utf-8")) if "dashboard" in c["target"] and c["at"] > "2026-12-20"]
+-    assert page and pkg["verdict"] == "FALSE_ALARM" and all(f"change:{i}" in pkg["why"] for i in page)
++    assert page and pkg["outcome"] == "NOTHING_TO_COMPARE" and all(f"change:{i}" in pkg["why"] for i in page)
+ 
+ 
+ def test_a_second_run_that_still_carries_the_fault_is_not_called_corrected(tmp_path):
+diff --git a/tests/test_unfinished_ledger_page.py b/tests/test_unfinished_ledger_page.py
+new file mode 100644
+index 0000000..5d772c2
+--- /dev/null
++++ b/tests/test_unfinished_ledger_page.py
+@@ -0,0 +1,43 @@
++"""Examiner report 8: when a log line says the ledger is unfinished and Secant agrees, the run must still give its answer, with the doubt written
++into it, and the approval page must be drawn. Round 4 stopped there with an error on 15 of 24 such days."""
++import json
++
++from agent.graph import run_secant
++from bench.scenarios import forge
++from report.html_renderer import render_approval_html
++from secant_court import court
++from secant_court.bundle import Bundle
++from secant_court.replay import final_job, run_sql
++from tools.evidence_folder import load_bundle
++
++
++def _unfinished(folder):
++    alert = json.loads((folder / "alert.json").read_text(encoding="utf-8"))
++    day = alert["day"]
++    with Bundle(folder) as b:
++        last = final_job(b)
++        past = sorted({r["day"] for r in b.runs if r["day"] < day})[-14:]
++        history = {d: v for d in past if (v := run_sql(b, b.sql[last], d)[0]) is not None}
++        right = run_sql(b, b.sql[last], day)[0]
++    part = round(right * 0.7, 2)
++    (folder / "ledger.json").write_text(json.dumps({**history, day: part}), encoding="utf-8")
++    (folder / "alert.json").write_text(json.dumps(dict(alert, observed=right, expected=part)), encoding="utf-8")
++    with open(folder / "logs.jsonl", "a", encoding="utf-8") as f:
++        f.write(json.dumps(dict(ts=f"{day}T02:05:00", node="finance_close", level="WARN", msg=f"finance ledger for {day} is still closing: 2 of 5 settlement batches not loaded")) + "\n")
++    return len(history)
++
++
++def test_an_unfinished_ledger_gives_an_answer_with_the_doubt_in_it(tmp_path, monkeypatch):
++    folder = tmp_path / "case"
++    forge.build(folder, 9, "pipeline_failure", false_alarm=True)
++    assert _unfinished(folder) >= 3
++    from secant_court import observe
++    said = "a log line says so: \"finance ledger is still closing\". Check that the ledger for the day is complete"
++    monkeypatch.setattr(observe, "ledger_in_doubt", lambda case: said)  # Secant agrees that the ledger is unfinished: the path that stopped round 4
++    pkg = court.investigate(folder)
++    assert pkg["outcome"] == "REPORT_AND_LEDGER_DISAGREE" and "still closing" in pkg["why"]
++    assert pkg["verdict"] != "FALSE_ALARM" and pkg["band"] == "LOW"
++    assert all(isinstance(c, dict) and {"check", "if_yes", "if_no"} <= set(c) for c in pkg.get("next_checks") or [])
++    package, _, state = run_secant(load_bundle(folder), level=2)
++    page = render_approval_html(package, state.evidence_store)
++    assert "ledger" in page.lower()
+diff --git a/tests/test_unseen_kinds.py b/tests/test_unseen_kinds.py
+index a299368..4665555 100644
+--- a/tests/test_unseen_kinds.py
++++ b/tests/test_unseen_kinds.py
+@@ -111,3 +111,18 @@ def test_secant_s_own_fix_first_and_the_team_s_template_only_where_the_court_has
+     used = chosen_remedy(escalate, template)
+     assert used.proposed_change == template.proposed_change and used.only_if.startswith("The evidence does not settle") and "logs" in used.only_if
+     assert chosen_remedy(escalate, None) is None
++
++
++def test_a_service_that_asks_again_after_a_good_answer_is_found_and_a_retry_after_a_failure_is_not():
++    from secant_court.paths import Span, asks_again
++    def made(again_from: int, status: int) -> list:
++        spans = []
++        for i in range(40):
++            t = float(i)
++            spans.append(Span(f"t{i}", "front", t, 0.05, id=f"a{i}"))
++            spans.append(Span(f"t{i}", "store", t + 0.01, 0.005, status=status if i >= again_from else 200, id=f"b{i}", parent=f"a{i}"))
++            if i >= again_from and i % 3 == 0:  # one request in three asks the store again
++                spans.append(Span(f"t{i}", "store", t + 0.02, 0.005, status=200, id=f"c{i}", parent=f"a{i}"))
++        return spans
++    assert set(asks_again(made(20, 200), 20.0)) == {"front"}
++    assert asks_again(made(20, 500), 20.0) == {}  # asking again after a failure is a retry

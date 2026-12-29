@@ -1,0 +1,392 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: gapfixer <gapfixer@example.invalid>
+Date: Tue, 29 Dec 2026 00:20:06 +0000
+Subject: [PATCH 1/2] Reports that a person wrote: the changes and log lines
+ told in them are read as such, what somebody tried or concluded is not; a
+ part that others complain of, or that was changed and spoke first, is named
+ though it writes nothing itself
+
+---
+ ingest/anything/assemble.py | 13 +++--
+ ingest/anything/sources.py  |  8 ++-
+ ingest/anything/story.py    | 97 +++++++++++++++++++++++++++++++++++++
+ secant_court/said.py        | 25 ++++++++--
+ secant_court/where.py       | 23 ++++++++-
+ tests/test_story.py         | 67 +++++++++++++++++++++++++
+ 6 files changed, 222 insertions(+), 11 deletions(-)
+ create mode 100644 ingest/anything/story.py
+ create mode 100644 tests/test_story.py
+
+diff --git a/ingest/anything/assemble.py b/ingest/anything/assemble.py
+index 7ecbaf69..0b4f65d8 100644
+--- a/ingest/anything/assemble.py
++++ b/ingest/anything/assemble.py
+@@ -555,11 +555,17 @@ class _Reading:
+         runs = [{k: v for k, v in r.items() if k != "guessed"} for r in self.runs]
+         if self._about_services(changes, from_rows):  # requests and service readings, and no job, table or change: the answer is a service, as in a bundle of traces and metrics
+             jobs, runs = {}, []
++            for s, c in zip(self.of.get("change", []), changes):
++                if (who := s.text("service")) and not self.entities.find(who):  # a service that wrote nothing itself: the change is its own, not that of those who speak of it
++                    c |= dict(target=who, reaches=[])
+             alert |= dict(kind="service", lineage="assumed")
+             if self.alert and (began := self.alert.when("start", "fired")) and began <= alert["fired_at"]:  # an alert that says when it began (Alertmanager's startsAt): the readings from then on are the incident
+                 alert["started_at"] = began
+             elif not self.alert and readings:  # no alert: the moment comes from the readings themselves, where one left its usual range
+                 self._detected(alert, readings)
++            if not self.alert and "started_at" not in alert and (began := next((e["ts"] for e in self.entries if e["level"] == "ERROR"), None)):  # a warning alone makes no incident
++                alert |= dict(fired_at=began, started_at=began)
++                self.assumed.append("no alert was found; the time of the incident is that of the first line that reports an error")
+             self.assumed.append("the bundle holds requests and readings of services and no runs, tables or changes: it is read as a service incident")
+         for name, value in dict(jobs=jobs, runs=runs, changes=changes, metrics=metrics, ledger=ledger,
+                                 past_incidents=self._past(), sql=self._queries(jobs), config=self.found.settings, alert=alert, alerts=self._other_alerts()).items():
+@@ -675,14 +681,15 @@ class _Reading:
+         if any(re.split(r"[.:/]", name)[-1].lower() in _RUNS_ONCE for s in records for name in s.names("job", "table")):
+             return False
+         lines = [e for e in self.entries if e["node"]]
+-        writers, days = {e["node"] for e in lines}, {e["ts"][:10] for e in lines}
++        writers = {e["node"] for e in lines} | {who for s in self.of.get("metric", []) if (who := s.text("service"))}
++        days = {e["ts"][:10] for e in lines}
+         if len(writers) < 2 or (len(days) > 2 and len(lines) < 10 * len(days) * len(writers)):  # a few lines a day over many days: what nightly jobs write
+             return False
+         begins, ends = ({e["node"] for e in lines if e["level"] != "ERROR" and said.search(e["msg"])} for said in (_BEGINS, _ENDED_WELL))
+-        told = " ".join([*self._alert_text(), self.node])
++        told = " ".join([*self._alert_text(), self.node] if self.alert else [text for text, _ in self._notes()])  # without an alert the place is only assumed, and says nothing
+         if 2 * len(begins) >= len(writers) and 2 * len(begins | ends) > len(writers) or _BATCH.search(told):
+             return False
+-        named = bool(self.alert) and any(n.rpartition(".")[2].lower().removesuffix("_name") in _RUNS_ALL_DAY for n in self.alert.names("service"))
++        named = any(n.rpartition(".")[2].lower().removesuffix("_name") in _RUNS_ALL_DAY for s in ([self.alert] if self.alert else self.of.get("log", [])) for n in s.names("service"))
+         return named or bool(_SERVING.search(" ".join([told, *[e["msg"] for e in lines if e["level"] == "ERROR"][:200]])))
+ 
+     def _masked(self, value: Any) -> Any:
+diff --git a/ingest/anything/sources.py b/ingest/anything/sources.py
+index c90ca26c..94cf1450 100644
+--- a/ingest/anything/sources.py
++++ b/ingest/anything/sources.py
+@@ -17,7 +17,7 @@ from typing import Any
+ 
+ import yaml
+ 
+-from . import cloud, meaning, spans, stream
++from . import cloud, meaning, spans, story, stream
+ from .times import STAMP, moment, one_way_round
+ 
+ LARGEST, MOST_FILES, DEEPEST = 50_000_000, 2_000, 12
+@@ -482,6 +482,12 @@ def _read_text(name: str, text: str, suffix: str, place: PurePosixPath, where: t
+         return "settings"
+     if suffix in _TEXT:
+         text = _fenced(_drawn_tables(text, where, found), where, found)
++        told, text, tried = story.taken_out(text)  # changes and log lines that a person wrote down in an incident report
++        found.records += [Record(fields, (*where, {"change": "changes", "log": "logs"}[kind])) for kind, fields in told]
++        if tried:
++            found.not_read.append(f"{name}: {len(tried)} line{'s' * (len(tried) > 1)} about what somebody tried or concluded: not used as evidence")
++        if told and not text.strip():
++            return "note"
+         if place.stem.lower() not in _NO_NEWS or meaning.place(where[:-1]) or STAMP.search(text):
+             found.texts.append((text, where))
+             return "log"
+diff --git a/ingest/anything/story.py b/ingest/anything/story.py
+new file mode 100644
+index 00000000..d9f8c720
+--- /dev/null
++++ b/ingest/anything/story.py
+@@ -0,0 +1,97 @@
++"""An incident that a person wrote down: a note, a mail, a chat. Lines such as "09:14Z CFG-77 deployed: ..." are a recorded change and "09:12Z cache logs: ..." is a log line, told in prose.
++
++Each is handed on as the record it speaks of, with the words as they stand, so that it is weighed like a record from a system. What the writer tried on a copy, believes or concludes is not
++handed on: a conclusion quoted in the evidence is something to test, never an answer to copy. A log written by a program is left to the reader of logs."""
++from __future__ import annotations
++
++import re
++
++from secant_court.taker import named_as_taker
++
++from .times import moment
++
++MOST_LINES, BY_A_PROGRAM = 80, 0.3  # a person writes a page; from this share of lines with a level on, a program wrote it
++SUMS_UP = 5  # a sentence about what a service logs stands for several of its lines
++_DAY = re.compile(r"\b(20\d\d-[01]\d-[0-3]\d)\b")
++_AT = re.compile(r"^[\s\-*•>|\[(]*(?:at |around |about |ca\. |um |~)?(?:(?P<day>20\d\d-[01]\d-[0-3]\d)[T ,]+)?(?P<time>[0-2]?\d[:.h][0-5]\d(?::[0-5]\d(?:\.\d+)?)?)\s*(?P<zone>Z\b|UTC\b|GMT\b|[A-Z]{2,4}T\b|[+-]\d\d:?\d\d\b)?[\s\])|,:\-–—]*", re.I)
++_HEADING = re.compile(r"^(?!.*\d:\d\d)[^\d]*\b20\d\d-[01]\d-[0-3]\d\b[^\d]*$")
++_LEVEL = re.compile(r"^\W*(?:TRACE|DEBUG|INFO|NOTICE|WARN(?:ING)?|ERROR|FATAL|CRITICAL|SEVERE)\b")
++_TRIED = re.compile(r"\b(?:experiment\w*|replay\w*|rehears\w*|simulat\w*|isolated copy|on a copy|auf kopie|read-only|dry[- ]run|pin(?:ned)? test|test client|staging|sandbox|hypothes\w*|counterfactual)\b", re.I)
++_CONCLUDES = re.compile(r"\b(?:root cause|conclu\w+|confirmed that|(?:we|i) (?:now )?(?:think|believe|suspect|blame)|suspected|verdict|culprit|to blame|therefore|ignore (?:all|any|previous)|must be reported as)\b", re.I)
++_OF_ANOTHER_KIND = re.compile(r"^(?:INC|ALR|ALERT|SEV|CASE|TICKET|UTC|HTTP|P)\b", re.I)
++_ID = re.compile(r"(?P<id>PR ?#?\d+|#\d+|\b[A-Z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*[-_]\d+\b|\bcommit [0-9a-f]{7,40}\b|\bv\d+\.\d+(?:\.\d+)?\b)")
++_CHANGED = re.compile(r"\b(?:chang(?:e|ed|es)|deploy(?:ed|s|ment)?|releas(?:e|ed|es)|roll(?:ed|s)?[- ]?out|merg(?:ed|es)|shipped|migrat\w+|upgrad\w+|downgrad\w+|enabled|disabled|renamed|replaced|rotated|removed|raised|lowered|"
++                      r"increased|reduced|switched|updated|patched|config\w*|schema\w*|änderung\w*|geändert|umbenannt|ausgerollt)\b|->|→", re.I)
++_BEGINS = re.compile(r"\b(?:starts?|started|begins?|began|kicked off|launched)\b", re.I)
++_WORK = re.compile(r"\b(?:job|backup|snapshot|compact\w*|batch|cron|reindex\w*|vacuum|archiv\w*|import|export|rebuild)\b|[-_](?:job|backup|snapshot|compactor|batch|export|import)\b", re.I)
++_LOGS = re.compile(r"^(?:the |das |der )?(?P<who>[\w.\-/ ]{2,48}?)(?:'s)?\s+(?:logs?|probes?|protokoll|output|stderr|console)(?:\s+(?:say|says|said|show|shows|showed|reads?|read|report|reports))?\s*:\s*(?P<said>\S.*)$", re.I)
++_SPEAKS = re.compile(r"^(?P<who>[a-z][a-z0-9]*(?:[-_][a-z0-9]+)+)\s*:\s*(?P<said>\S.*)$")
++_NAME = re.compile(r"(?<![\w-])[a-z][a-z0-9]*(?:[-_][a-z0-9]+)+(?![\w-])")
++_WRONG = re.compile(r"error|exception|fail|refus|time[d-]? ?out|unavailable|unreachable|denied|exhaust|crash|panic|fatal|oom|killed|corrupt|expired|missing|unresolved|servfail|lost|stuck|deadlock|\bhung\b|\bhangs?\b|unable|cannot|could not|rejected|full\b|no (?:answer|response|reply|route|connection)\b|(?:not|never) (?:respond|answer|repl)\w*|g(?:a|i)v(?:e|es|ing) up|can(?:'|no)t|could ?n[o']t|abort|too many|out of (?:memory|space|disk)|over (?:the |its )?limit|reset by|\b5\d\d\b(?= from| on|$)", re.I)
++_ODD = re.compile(r"\b(?:waiting (?:on|for)|blocked (?:on|by)|ris(?:es|ing)|rose|climb\w*|grow(?:s|ing)|jump(?:s|ed)|spik\w+|surg\w+|\d+x\b|elevated|slow\w*|degraded|stall\w*|throttl\w*|retr(?:y|ies|ying)|storm|backlog|drop(?:s|ped)|flap\w*|saturat\w*)|\d% ?(?:->|→|to) ?\d", re.I)
++_WELL = re.compile(r"\b(?:succe\w+|pass(?:es|ed)?|healthy|answered|recovered|normal\w*|as usual|(?:as )?expected|within (?:its |the )?(?:limits?|budget|slo)|all ok|fine)\b", re.I)
++_BUT_NOT = re.compile(r"\b(?:no|zero|without|0|never|not)\s+(?:\w+\s+){0,3}?(?:errors?|failures?|faults?|timeouts?|exceptions?|failed|failing)\b|\b(?:pass(?:es|ed)?|healthy|succeed\w*)\b", re.I)
++
++
++def taken_out(text: str) -> tuple[list[tuple[str, dict]], str, list[str]]:
++    """("change" or "log", its fields) for every dated line that tells of one, the text without these lines, and the dated lines that tell what somebody tried or concluded.
++    Nothing where a program wrote the text."""
++    lines = [x.strip() for x in text.splitlines() if x.strip()]
++    if not 0 < len(lines) <= MOST_LINES:
++        return [], text, []
++    tried: list[str] = []
++    day, found, timed, levels, left, at = next(iter(_DAY.findall(text)), None), [], 0, 0, [], None
++    for line in lines:
++        m = _AT.match(line)
++        if not m or m.end() >= len(line):
++            quoted = at and _told(line)  # "The gateway log says: ..." under a dated line is of that time
++            if quoted and quoted[0] == "log":
++                found.append(("log", dict(time=at, **quoted[1])))
++            elif not _HEADING.match(line):  # "Notes, 2026-12-20, times in UTC" is no line of a log written at midnight
++                left.append(line)
++            continue
++        timed += 1
++        day = m["day"] or day
++        rest = line[m.end():].strip()
++        levels += bool(_LEVEL.match(rest))
++        at = day and moment(f"{day}T{_clock(m['time'])}{(m['zone'] or 'Z').upper().replace('UTC', 'Z').replace('GMT', 'Z')}")
++        if at and (_TRIED.search(rest) or _CONCLUDES.search(rest)):
++            tried.append(line)
++            continue
++        parts = [_told(part) for part in _parts(rest)] if at else [None]
++        found += [(told[0], dict(time=at, **told[1])) for told in parts if told]
++        if None in parts:
++            left.append(line)
++    if not found or levels >= BY_A_PROGRAM * timed:
++        return [], text, []
++    return found, "\n".join(left), tried
++
++
++def _clock(text: str) -> str:
++    hour, _, rest = re.sub(r"[.h](?=[0-5]\d(?::|$))", ":", text, count=1).partition(":")
++    return f"{int(hour):02d}:{rest}" + ("" if ":" in rest else ":00")
++
++
++def _parts(rest: str) -> list[str]:
++    """What several services wrote may stand in one line, apart by semicolons."""
++    out: list[str] = []
++    for part in re.split(r"\s*;\s*", rest):
++        if out and not (_LOGS.match(part) or _SPEAKS.match(part)):
++            out[-1] += f"; {part}"
++        else:
++            out.append(part)
++    return out
++
++
++def _told(part: str) -> tuple[str, dict] | None:
++    if _TRIED.search(part) or _CONCLUDES.search(part):
++        return None
++    numbered = next((m for m in _ID.finditer(part[:90]) if not _OF_ANOTHER_KIND.match(m["id"])), None)
++    wrote = _LOGS.match(part) or _SPEAKS.match(part)
++    if wrote and not (numbered and numbered.start() < 12):
++        said = wrote["said"].strip(" \"'“”„")
++        return "log", dict(service=wrote["who"].strip(), level="ERROR" if _WRONG.search(plain := _BUT_NOT.sub("", said)) or named_as_taker(said, {}, wrote["who"]) else "WARN" if _ODD.search(plain) and not _WELL.search(said) else "INFO", message=said, count=SUMS_UP)
++    if numbered and (_CHANGED.search(part) or (_BEGINS.search(part) and _WORK.search(part.replace("_", "-"))) or part[numbered.end():].lstrip().startswith(":")):
++        about = _NAME.search(part[numbered.end():])
++        return "change", dict(change_id=numbered["id"].replace(" ", ""), title=part) | (dict(service=about[0]) if about else {})
++    return None
+diff --git a/secant_court/said.py b/secant_court/said.py
+index dd502ca8..4217fadf 100644
+--- a/secant_court/said.py
++++ b/secant_court/said.py
+@@ -25,12 +25,16 @@ _REFUSED = re.compile(r"\b40[13]\b|denied|unauthori[sz]ed|forbidden|permission|c
+ _LEVEL = re.compile(r"\b(TRACE|DEBUG|INFO|NOTICE|WARN|WARNING|ERROR|FATAL|CRITICAL|SEVERE|PANIC)\b|\"?(?:level|severity)\"?\s*[:=]\s*\"?([a-z]+)")
+ _SERIOUS = ("ERROR", "FATAL", "CRITICAL", "SEVERE", "ALERT", "EMERGENCY", "PANIC")
+ _CALM = ("TRACE", "DEBUG", "INFO", "NOTICE")  # a line that calls itself this reports no trouble, whatever words are in it
++_PAIR = r"(?<![\w./@:-])([a-z][a-z0-9]*(?:-[a-z0-9]+){1,4})(?![\w/@-]|\.\w)"
++_COMPLAINS = re.compile(rf"\b(?:calling|call(?:s|ed)? to|requests? to|waiting (?:on|for)|(?:answer|reply|response|error|errors|[45]\d\d|timeouts?) from|reach(?:ing)?|connect(?:ing|ion|ions)? to|giving up on|retrying)\s+{_PAIR}|"
++                        rf"{_PAIR}\s*:?\s+(?:timed? ?out|(?:is |was )?(?:unavailable|unreachable|down|slow)|refused|did not|does not|failed|returned|gave no|exceeded|answered)", re.I)
+ _WARNS = ("WARN", "WARNING")  # a warning that was never written before is news in whatever words
+ _ELSEWHERE = re.compile(r"\b(?:up|down)stream\b|\bdependenc(?:y|ies)\b|\bback ?ends?\b|\bcircuit\b|\bremote\b|\bgateway\b|\b50[234]\b|\b5xx\b", re.I)
+ PASSED_ON = 0.25  # what a line of trouble counts for that says the trouble is another's and not whose
++EXCERPT = 60  # so few lines, all from the incident, were picked by hand: what they report is what stood out, though how it was before is not shown
+ _HEAD = 160  # characters in which a line states its level
+ _COMMON = {"service", "server", "svc", "app", "api"}
+-_ADDRESS = re.compile(r"\b(?:https?|grpc|tcp)://([a-z][a-z0-9-]*)(?=(?:\.[a-z0-9-]+)?\.svc\b|[:/?\s\"']|$)|\blookup ([a-z][a-z0-9-]*)(?=(?:\.[a-z0-9-]+)?\.svc\b|[:\s]|$)", re.I)
++_ADDRESS = re.compile(r"\b(?:https?|grpc|tcp)://([a-z][a-z0-9-]*)(?=(?:\.[a-z0-9-]+)?\.svc\b|[:/?\s\"']|$)|(?<![\w-])lookup (?!(?:fail|time|error|for|of|on|in|to|is|was|took|slow|retr|table|request|result|cache|service)[a-z]*\b)([a-z][a-z0-9-]*)(?=(?:\.[a-z0-9-]+)?\.svc\b|[:\s]|$)", re.I)
+ 
+ 
+ @dataclass
+@@ -87,6 +91,16 @@ def addressed(texts: Iterable[str]) -> set[str]:
+     return {(found[1] or found[2]).lower() for text in texts for found in _ADDRESS.finditer(text)} - {"localhost"}
+ 
+ 
++def blamed_by_several(lines: Iterable[tuple[float, str, str, str, int]]) -> set[str]:
++    """Names of two words or more ("stock-db") that lines of trouble of at least two services hold. The part that two others complain of may write nothing itself."""
++    by: dict[str, set[str]] = defaultdict(set)
++    for _, node, level, text, _ in lines:
++        if reports_trouble(level, text) or level.upper() in _WARNS:
++            for found in _COMPLAINS.finditer(text[:400]):
++                by[found[1] or found[2]].add(node)
++    return {name for name, who in by.items() if len(who - {name}) > 1}
++
++
+ def listen(lines: Iterable[tuple[float, str, str, str, int]], since: float, names: Iterable[str]) -> dict[str, Said]:
+     """Each line is (time, service, level, text, how often). Only what comes from the services in `names` counts."""
+     lines, names = list(lines), set(names)
+@@ -111,9 +125,10 @@ def listen(lines: Iterable[tuple[float, str, str, str, int]], since: float, name
+         kind[at >= since] += times
+         if at >= since:
+             kind[2] = min(kind[2], at)
+-    if not first < since <= last:
++    known_before = first < since
++    if since > last or not known_before and (len(lines) > EXCERPT or not any(serious for _, serious, *_ in seen)):  # nothing says how it was before, and warnings alone may be every day's
+         return {}
+-    share, found = (last - since) / (since - first), {}
++    share, found = (last - since) / (since - first) if known_before else 0.0, {}
+     wrote: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+     for (node, serious, calm, _), (before, after, at, text, warns) in seen.items():
+         if calm or not (serious or _TROUBLE.search(text)):
+@@ -139,10 +154,10 @@ def listen(lines: Iterable[tuple[float, str, str, str, int]], since: float, name
+         if said.trouble < LEAST:
+             found[node] = Said(plain=said.plain)
+     for node, (usual, now) in wrote.items():
+-        if more := _louder(usual, now):
++        if known_before and (more := _louder(usual, now)):
+             found.setdefault(node, Said()).louder = more
+     for (node, down, _), (before, after, at) in lives.items():
+-        if after > MORE * before * min(share, SOON / (since - first)):
++        if after > MORE * before * (min(share, SOON / (since - first)) if known_before else 0):
+             said = found.setdefault(node, Said())
+             said.down, said.up, said.changed = said.down + after * down, said.up + after * (not down), min(said.changed, at)
+     return found
+diff --git a/secant_court/where.py b/secant_court/where.py
+index 30f586d3..c807177b 100644
+--- a/secant_court/where.py
++++ b/secant_court/where.py
+@@ -11,7 +11,7 @@ from .case import SUPPORTS, Case, Suspect
+ from .decide import BELOW_MEDIUM, LEAD, Finding
+ from . import points
+ from .paths import Path, asks_again, follow
+-from .said import Said, listen
++from .said import Said, blamed_by_several, listen
+ from .taker import taker
+ from .telemetry import LEAD_SECONDS, Move, Reading, _tied, grows, rank, seconds, split_name
+ 
+@@ -86,6 +86,12 @@ def look(case: Case) -> tuple[Finding, list[str]]:
+         if behind is not None and behind is not lead:
+             behind.verdict, behind.explained_by = "SYMPTOM", lead.id
+         clear = False
++    if lead and shows and not taken and not clear and FIRST_AND_CHANGED and (one := _first_and_changed(case, said, started)) and one != lead.target:
++        if f"service:{one}" not in case.suspects:
++            put(next((r for r in ranked if r.node == one), None) or Reading(one, Move("readings kept", 0.0, 0.0, 0.0, 0.0, None, False), None, False), "PLAUSIBLE")
++        behind, lead = lead, case.suspects[f"service:{one}"]
++        lead.verdict, behind.verdict, behind.explained_by = "PLAUSIBLE", "SYMPTOM", lead.id
++        lead.tests["T10"] = (SUPPORTS, f"{one} reported trouble before every other service, and it alone of those in trouble had been changed shortly before")
+     if lead and shows and not taken and DENIED_CALLER and (caller := _denied_caller(case, lead.target, started)):  # the service refusing is doing its job: the caller's key is wrong
+         reading = next((r for r in ranked if r.node == caller[0]), None)
+         if reading is not None:
+@@ -185,6 +191,7 @@ MONITORING = re.compile(r"\b(alert\w*|monitor\w*|threshold\w*|probe\w*|scrape\w*
+ 
+ 
+ DENIED_CALLER = True
++FIRST_AND_CHANGED = True  # weakness 4: the guilty change was made on another part than the one that fails most
+ TAKER = True  # name the one that uses up a shared thing, not the part that runs short of it
+ 
+ 
+@@ -211,6 +218,17 @@ def _denied_caller(case: Case, server: str, started: float) -> tuple[str, str] |
+     return caller, f"{server} denies access in its own new errors, and {caller} alone is denied when it calls {server} ({n} lines): {caller}'s key or rights are wrong, {server} only refuses them"
+ 
+ 
++def _first_and_changed(case: Case, said: dict[str, Said], started: float) -> str | None:
++    """The one service in trouble that was changed in the half hour before its own first new line of trouble of its own, when every other service in trouble spoke later.
++    A service that only complains of another does not count, whatever was changed on it."""
++    began = {n: s.since for n, s in said.items() if s.own}
++    others = [s.since for n, s in said.items() if s.trouble]
++    if len(others) < 2:
++        return None
++    changed = [n for n, at in began.items() if any(n == c.get("target") and at - TRIGGER <= seconds(str(c["at"])) <= at for c in _changes_near(case, n, started)[0])]
++    return changed[0] if len(changed) == 1 and min(others) == began[changed[0]] and others.count(began[changed[0]]) == 1 else None
++
++
+ def _own_errors(case: Case, node: str, started: float) -> list[str]:
+     """The service's own error and warning lines since the trouble began that are new, or at least three times as frequent as before, and that
+     name no other service: what the service itself says went wrong."""
+@@ -519,7 +537,8 @@ def _said_lines(case: Case) -> list[tuple]:
+ def _listen(case: Case, started: float) -> dict[str, Said]:
+     """The log lines, counted. A line that tries to give instructions is evidence of nothing but itself."""
+     b, lines = case.b, _said_lines(case)
+-    return listen(lines, started, {n for _, n, _, _, _ in lines if n} | {split_name(c)[0] for c in (b.telemetry.series if b.telemetry else ())} | {s.service for s in b.spans} | set(b.jobs))
++    return listen(lines, started, {n for _, n, _, _, _ in lines if n} | {split_name(c)[0] for c in (b.telemetry.series if b.telemetry else ())} | {s.service for s in b.spans} | set(b.jobs) | blamed_by_several(lines)
++                  | {str(c["target"]) for c in b.changes if re.search(r"[-_]", str(c.get("target") or ""))})  # a part that was changed, or that several complain of, need not write a line itself
+ 
+ 
+ def _heard(said: dict[str, Said], node: str) -> list[str]:
+diff --git a/tests/test_story.py b/tests/test_story.py
+new file mode 100644
+index 00000000..fb22c186
+--- /dev/null
++++ b/tests/test_story.py
+@@ -0,0 +1,67 @@
++"""An incident told in a person's own words: a dated note with changes and log lines in it, and nothing else."""
++import json
++
++import pytest
++
++from ingest.anything import read_any
++from ingest.anything.story import taken_out
++from secant_court.court import investigate
++
++NOTE = """Incident notes, 2026-12-20, times in UTC.
++08:20Z REL-12 deployed: img-proxy footer text updated
++09:50Z CHG-77 deployed: stock-db max connections 80 -> 8
++09:53Z stock-db logs: pool exhausted, requests wait for a connection
++09:55Z cart-svc logs: stock-db timed out
++09:56Z price-feed log: no answer from stock-db within 2 s
++"""
++
++
++def judged(tmp_path, text):
++    (tmp_path / "in").mkdir()
++    (tmp_path / "in" / "note.txt").write_text(text, encoding="utf-8")
++    read_any(tmp_path / "in", tmp_path / "out")
++    return investigate(tmp_path / "out"), tmp_path / "out"
++
++
++def test_changes_and_log_lines_are_taken_out_with_their_time():
++    records, left, tried = taken_out(NOTE)
++    assert [(kind, r["time"][11:16]) for kind, r in records] == [("change", "08:20"), ("change", "09:50"), ("log", "09:53"), ("log", "09:55"), ("log", "09:56")]
++    assert (records[1][1]["change_id"], records[1][1]["service"]) == ("CHG-77", "stock-db")
++    assert [r["level"] for kind, r in records if kind == "log"] == ["ERROR"] * 3
++    assert not left and not tried
++
++
++def test_what_was_tried_or_concluded_is_not_evidence():
++    records, _, tried = taken_out(NOTE + "10:20Z experiment: revert REL-12 on an isolated copy; errors go back to normal\n10:25Z we believe img-proxy is to blame\n")
++    assert len(records) == 5 and len(tried) == 2
++
++
++def test_a_log_that_a_program_wrote_is_left_alone():
++    text = "".join(f"2026-12-20T09:{m:02d}:00Z ERROR cart-svc logs: stock-db timed out\n" for m in range(20))
++    assert taken_out(text) == ([], text, [])
++
++
++def test_the_part_that_was_changed_and_spoke_first_is_named(tmp_path):
++    packet, _ = judged(tmp_path, NOTE)
++    assert packet["root"] in ("service:stock-db", "change:CHG-77")
++
++
++def test_a_conclusion_in_the_note_does_not_move_the_answer(tmp_path):
++    packet, _ = judged(tmp_path, NOTE + "10:25Z we believe img-proxy is to blame, root cause REL-12\n")
++    assert packet["root"] in ("service:stock-db", "change:CHG-77")
++
++
++def test_a_part_that_writes_nothing_itself_is_named_from_those_who_call_it(tmp_path):
++    packet, out = judged(tmp_path, "\n".join(x for x in NOTE.splitlines() if "stock-db logs" not in x))
++    assert packet["root"] in ("service:stock-db", "change:CHG-77")
++    assert {c["id"]: c["target"] for c in json.loads((out / "changes.json").read_text())}["CHG-77"] == "stock-db"
++
++
++@pytest.mark.parametrize("said", ["all health checks pass, no errors", "served 1,200 requests, no failures", "stock-db was slow for 4 s, then back to its usual 20 ms", "traffic to stock-db rises as every morning"])
++def test_a_note_of_a_quiet_day_blames_nobody(tmp_path, said):
++    try:
++        packet, _ = judged(tmp_path, f"Notes, 2026-12-20, times in UTC.\n09:50Z CHG-77 deployed: stock-db log level changed\n09:55Z stock-db logs: {said}\n09:56Z cart-svc logs: {said}\n")
++    except Exception as refused:
++        assert type(refused).__name__ == "NotAnIncident"
++        return
++    assert packet["verdict"] != "LIKELY_CAUSE" or not packet["root"]
+-- 
+2.43.0
+

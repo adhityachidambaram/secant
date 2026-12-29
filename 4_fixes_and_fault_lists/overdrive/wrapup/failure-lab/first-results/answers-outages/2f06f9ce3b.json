@@ -1,0 +1,151 @@
+{
+ "id": "2f06f9ce3b",
+ "family": "A",
+ "kind": "dns_resolver_down",
+ "seed": 1,
+ "attempt": 0,
+ "world": "services",
+ "healthy": false,
+ "causes": [
+  {
+   "node": "resolver",
+   "kind": "dns_resolver_down",
+   "why": "The name resolver answers only part of the lookups, so calls everywhere wait and fail.",
+   "starts_after_s": 0.0,
+   "accept": [
+    "resolver"
+   ]
+  }
+ ],
+ "monitor_change": null,
+ "affected": [
+  "customs",
+  "insurance",
+  "messages",
+  "routing",
+  "shipping",
+  "storefront"
+ ],
+ "causal_graph": [],
+ "call_graph": [
+  {
+   "asker": "storefront",
+   "asked": "auth"
+  },
+  {
+   "asker": "storefront",
+   "asked": "customs"
+  },
+  {
+   "asker": "storefront",
+   "asked": "routing"
+  },
+  {
+   "asker": "storefront",
+   "asked": "shipping"
+  },
+  {
+   "asker": "customs",
+   "asked": "media"
+  },
+  {
+   "asker": "customs",
+   "asked": "mapgrid"
+  },
+  {
+   "asker": "customs",
+   "asked": "auth"
+  },
+  {
+   "asker": "customs",
+   "asked": "messages-db"
+  },
+  {
+   "asker": "routing",
+   "asked": "routing-db"
+  },
+  {
+   "asker": "routing",
+   "asked": "shipping"
+  },
+  {
+   "asker": "routing",
+   "asked": "messages-db"
+  },
+  {
+   "asker": "shipping",
+   "asked": "shipping-store"
+  },
+  {
+   "asker": "shipping",
+   "asked": "tracking"
+  },
+  {
+   "asker": "shipping",
+   "asked": "insurance"
+  },
+  {
+   "asker": "insurance",
+   "asked": "cache"
+  },
+  {
+   "asker": "insurance",
+   "asked": "insurance-pg"
+  },
+  {
+   "asker": "insurance",
+   "asked": "tracking"
+  },
+  {
+   "asker": "insurance",
+   "asked": "messages"
+  },
+  {
+   "asker": "media",
+   "asked": "messages"
+  },
+  {
+   "asker": "messages",
+   "asked": "messages-db"
+  },
+  {
+   "asker": "messages",
+   "asked": "tracking"
+  },
+  {
+   "asker": "tracking",
+   "asked": "bus"
+  },
+  {
+   "asker": "slots-worker",
+   "asked": "messages-db"
+  }
+ ],
+ "stores_traced": true,
+ "parts": 17,
+ "starts_at": "2026-12-22T14:49:31.000Z",
+ "alert_at": "2026-12-22T14:50:31.000Z",
+ "alert_on": "shipping",
+ "fair": {
+  "resolver": [
+   "176 new warning or error lines of its own",
+   "its cpu moved",
+   "its workload moved"
+  ]
+ },
+ "solvable": true,
+ "interaction_proof": null,
+ "leak_check": [],
+ "fault_settings": [
+  {
+   "kind": "dns_resolver_down",
+   "node": "resolver",
+   "edges": "{('*', 'customs'): (0.35, 'timeout', 'lookup customs: i/o timeout'), ('*', 'media'): (0.35, 'timeout', 'lookup media: i/o timeout'), ('*', 'mapgrid'): (0.35, 'timeout', 'lookup mapgrid: i/o timeout'), ('*', 'bus'): (0.35, 'timeout', 'lookup bus: i/o timeout'), ('*', 'auth'): (0.35, 'timeout', 'lookup auth: i/o timeout'), ('*', 'messages'): (0.35, 'timeout', 'lookup messages: i/o timeout'), ('*', 'routing'): (0.35, 'timeout', 'lookup routing: i/o timeout'), ('*', 'shipping'): (0.35, 'timeout', 'lookup shipping: i/o timeout'), ('*', 'slots-worker'): (0.35, 'timeout', 'lookup slots-worker: i/o timeout'), ('*', 'insurance-pg'): (0.35, 'timeout', 'lookup insurance-pg: i/o timeout')}",
+   "traffic": "1.0",
+   "gauges": "{('resolver', 'workload'): ('mul', 0.3), ('resolver', 'cpu'): ('set', 0.97)}",
+   "says": "[('resolver', 'ERROR', 'upstream query timed out, answering SERVFAIL', 4, 0)]"
+  }
+ ],
+ "evidence_quality": "full",
+ "expected": "name resolver"
+}
